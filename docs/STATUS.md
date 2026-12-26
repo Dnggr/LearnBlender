@@ -101,10 +101,10 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 7-05, idle: the first clip of the fighter, with a name, Fake User and overlap, 12 steps, 7 checks
 - [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, each move with its key and number, 22 steps, 10 checks
 - [x] Lesson 7-07, attack: warning, strike, follow-through and recovery, each move with its key and number, 15 steps, 10 checks
-- [x] Lesson 7-08, project: Idle, Walk, Attack and Hit of one fighter, and a file with nothing left over, 12 steps, 12 checks
+- [x] Lesson 7-08, project: Idle, Walk, Attack and Hit of one fighter, and a file with nothing left over, 13 steps, 12 checks
 - [x] Lesson 8-01, FBX export: a prop with its scale applied, its origin at the foot and nothing else in the file, and the first Unity project, 17 steps, 6 checks, 4 ticks for Unity
 - [x] Lesson 8-02, Scale and axes: a chest that is too big and looks to the side, and the export settings that give rotation 0 and scale 1 in Unity, 12 steps, 9 checks, 4 ticks for Unity
-- [x] Lesson 8-03, Animation clips: the fighter with 20 bones and four clips in one FBX file, and the tabs Rig and Animation in Unity, 13 steps, 6 checks, 5 ticks for Unity
+- [x] Lesson 8-03, Animation clips: the fighter with 20 bones and four clips in one FBX file, and the tabs Rig and Animation in Unity, 14 steps, 6 checks, 5 ticks for Unity
 - [x] Lesson 8-04, project: the fighter walks in Unity with an Animator Controller and a script to download, 20 steps, 4 checks, 7 ticks for Unity
 
 Viewer:
@@ -114,6 +114,7 @@ Viewer:
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
 - [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 4-01, 4-02, 4-03, 5-04 and level 6
+- [x] The panel Animation with the action, its shield, its X, its slot and the open list of clips: in 7-05 to 7-08 and in 8-03. The right side of the export window: in 8-01, 8-02 and 8-03
 - [x] Unity's Animator window under the model, with states, arrows and parameters (`animator`): in 8-04, steps 2 to 12. Unity's Inspector as a panel: in all of level 8
 - [x] The UV Editor at the left of the 3D view, with the map, the selection and the picture (`uv`), in every step in the UV Editing workspace: in 3-03, 3-04, 3-06, 3-07 and 3-08. The crate of 3-03 stays closed as in Blender and folds open only while Unwrap plays, with its sides filled from both sides
 - [x] A step can show Blender's Timeline or Graph Editor under the model (`timeline`): keyframes, selection, holds, playhead, Start and End, with a ring round what to use. In all steps of 7-01 to 7-08 but one, and the clip plays in the same strip
@@ -509,6 +510,7 @@ Lesson 7-04, squash and stretch:
 Lesson 7-05, idle:
 
 - [ ] The Object tab in Pose Mode has the panel Animation. It is closed, and has the name of the clip and the shield
+- [ ] The panel Animation looks as on the page: a button with a list, the name, the shield, a sign for a copy and X, and under it the same row for the slot Rig without a shield
 - [ ] The Timeline shows only the diamonds of the selected bones
 - [ ] View > Channels in the Timeline opens the list at the left, and after the arrow at Summary it has the lines Rig, Idle, Hips, Flame and Hand.R, as in the picture
 - [ ] Only Flame gets keyframes at 13 and 37 when only Flame is selected
@@ -531,13 +533,13 @@ Lesson 7-07, attack:
 
 Lesson 7-08, project:
 
-- [ ] The icon beside the name Idle opens a list with four clips
+- [ ] The icon beside the name Idle opens a list with four clips, each with an F in front of its name
 - [ ] Purge Unused Data opens a small window, and removes RigAction after its shield is off
 - [ ] A file with four own clips passes 12 of 12
 
 Lesson 8-01, FBX export:
 
-- [ ] The export window shows Selected Objects on its right side
+- [ ] The export window shows Selected Objects on its right side, and the panels Include and Transform are open there
 - [ ] Unity Hub: sign in, the tab Installs with Install Editor, a Unity 6 with LTS behind its number, and the free plan Personal
 - [ ] Unity Hub: the tab Projects, New project, the template Universal 3D (some versions may call it 3D (URP)), a name, Create project
 - [ ] A new project opens with a scene that has only a camera, a light and settings: Hierarchy on the left, Scene in the middle, Inspector on the right, Project at the bottom
@@ -548,7 +550,7 @@ Lesson 8-01, FBX export:
 
 Lesson 8-02, Scale and axes:
 
-- [ ] Operator Presets is at the top of the export settings, the plus is there and saves the name Unity Prop
+- [ ] Operator Presets is at the top of the export settings as a menu with a plus and a minus. The plus asks for a name, with the button OK, and the menu keeps its title after that
 - [ ] After a preset is chosen, the name and the folder are those of the old file
 - [ ] In Unity the chest has Rotation 0, 0, 0 and Scale 1, 1, 1
 - [ ] The blue arrow comes out of the lock
@@ -556,9 +558,9 @@ Lesson 8-02, Scale and axes:
 
 Lesson 8-03, Animation clips:
 
-- [ ] Object Types, Only Deform Bones, Add Leaf Bones and All Actions are where the steps say
+- [ ] Object Types, Only Deform Bones, Add Leaf Bones and All Actions are where the pictures of the steps show them. Object Types has six buttons under each other
 - [ ] Unity shows the four clips with names such as Rig|Idle
-- [ ] The tabs Rig and Animation in the Inspector have the rows that steps 9 to 11 show, in that order
+- [ ] The tabs Rig and Animation in the Inspector have the rows that steps 10 to 12 show, in that order
 - [ ] Loop Time makes Idle and Walk go on
 - [ ] No arm or leg is twisted in Unity
 - [ ] Your own fighter passes 6 of 6

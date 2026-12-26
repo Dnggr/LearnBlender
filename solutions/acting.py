@@ -13,6 +13,7 @@ import bpy
 import animating
 import common
 import facts
+import panels
 import rigging
 
 CHANNELS = ("location", "rotation_quaternion", "scale")
@@ -112,8 +113,15 @@ def make(rig, name: str, clip: tuple, until: str | None = None):
             return
 
 
-def follow(rig, text: str):
-    """Does what the text of a step says, word for word: the frames, the bones, the keys and the numbers. A key or a number that it can't read stops the script."""
+# What each of these words in a step uses of the panel with the action. The panel of the step has a ring round it, and round nothing else.
+RINGS = {"tab": "Object", "arrow": "arrow of Animation", "list": "list", "choose": "list", "name": "name", "shield": "shield", "x": "X"}
+
+
+def follow(rig, text: str, before_x=lambda: None) -> set:
+    """Does what the text of a step says, word for word: the frames, the bones, the keys and the numbers. A key or a number that it can't read stops the script.
+
+    It returns what the step uses of the panel with the action. `before_x` is called ahead of the click that takes the action away.
+    """
     scene, data, diamond = bpy.context.scene, rig.animation_data_create(), 0
     bones = "|".join(re.escape(name) for name in sorted(rig.pose.bones.keys(), key=len, reverse=True))
     known = {
@@ -121,12 +129,15 @@ def follow(rig, text: str):
         "bone": rf"click ({bones})(?!\w|\.\w)", "typed": r"\b([GR]), ([XYZ]), (-?[\d.]+) and Enter", "clear": r"Alt \+ ([GR])", "all": r"press A\b",
         "paste": r"Shift \+ Ctrl \+ V", "copy": r"Ctrl \+ C", "save": r"\b(?:press|then|and) I\b", "diamond": r"diamond at frame (\d+)", "double": r"Shift \+ D[.,]? type (\d+)",
         "name": r"double-click [^.]*type (\w+) and press Enter", "shield": "click the (?:small )?shield", "choose": r"choose (Walk|Attack|Idle|RigAction)\b", "purge": "Purge Unused Data",
+        "tab": "Object tab", "arrow": "open the panel Animation|click the small arrow in front of its name", "list": r"the icon on the left of the name \w+|open the list with the clips",
     }
     read = "|".join(f"(?P<{name}>{form})" for name, form in known.items())
     left = re.search(r"[^.]*(\band Enter\b|(?:Shift|Ctrl|Alt) \+ (?!(?:Ctrl \+ )?S\b)|\bI\b)[^.]*", re.sub(read, "", text, flags=re.IGNORECASE))
     if left:
         common.fail(f"the script can't read all of this step, and left: {left[0].strip()}")
+    used = set()
     for match in re.finditer(read, text, re.IGNORECASE):
+        used |= {RINGS[match.lastgroup]} if match.lastgroup in RINGS else set()
         said = [part for part in match.groups() if part is not None][1:]
         match match.lastgroup:
             case "frame":
@@ -138,6 +149,7 @@ def follow(rig, text: str):
             case "mode":
                 enter_pose_mode(rig)
             case "x":
+                before_x()
                 data.action = None
             case "bone":
                 pick_bones(rig, said[0])
@@ -166,15 +178,22 @@ def follow(rig, text: str):
                 data.action = bpy.data.actions[said[0]]
             case "purge":
                 bpy.ops.outliner.orphans_purge()
+    return used
 
 
 def prove_steps(lesson, done=lambda name: None) -> str:
-    """Types what the texts of a lesson say, step by step, and compares the fighter and the Timeline with the page. `done` is for what no text can say to a script."""
+    """Types what the texts of a lesson say, step by step, and compares the fighter, the Timeline and the panel with the action with the page. `done` is for what no text can say to a script."""
     step = animating.Following(lesson, meshes=("Fighter", "Sword", "Shield"))
     clips = json.loads((common.repo_root() / "lessons" / "assets" / lesson["id"] / "build.json").read_text())["clips"]
     for name, said in step.steps.items():
-        follow(bpy.data.objects["Rig"], said["text"])
+        panel = said.get("panel", {"tab": None, "rows": []})
+        look = lambda: panels.assert_panel(said, name)  # noqa: B023, E731
+        used, rings = follow(bpy.data.objects["Rig"], said["text"], look if "before" in panel else lambda: None), panels.rings_of(panel)
+        if used != rings:
+            common.fail(f"{name} uses {sorted(used)} of the panel with the action, and the page has a ring round {sorted(rings)}")
         done(name)
+        if "before" not in panel:
+            look()
         if "timeline" in said:
             step.at(name)
         if "timeline" in said and "clip" in said:
@@ -182,7 +201,8 @@ def prove_steps(lesson, done=lambda name: None) -> str:
             keys = sorted({round(key.co.x) for layer in action.layers for strip in layer.strips for bag in strip.channelbags for curve in bag.fcurves for key in curve.keyframe_points})
             if keys != clips[said["clip"]]["keys"]:
                 common.fail(f"{name} plays {said['clip']} with keyframes at {clips[said['clip']]['keys']}, and the steps make them at {keys}")
-    return step.done()
+    shown = sum("panel" in said for said in step.steps.values())
+    return f"{step.done()}. In {shown} steps the panel with the action is Blender's"
 
 
 def read_pose(rig) -> dict:

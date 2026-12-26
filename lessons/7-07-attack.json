@@ -28,7 +28,17 @@
       "mode": "object",
       "select": ["rig"],
       "active": "rig",
-      "timeline": { "frame": 1, "start": 1, "end": 33, "keys": [] }
+      "timeline": { "frame": 1, "start": 1, "end": 33, "keys": [] },
+      "panel": {
+        "tab": "Object",
+        "point": true,
+        "before": true,
+        "rows": [
+          { "header": "Animation", "point": "arrow" },
+          { "action": "Idle", "shield": true, "point": "X" },
+          { "slot": "Rig" }
+        ]
+      }
     },
     {
       "id": "s3",
@@ -38,7 +48,15 @@
       "model": "guard",
       "mode": "pose",
       "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
-      "timeline": { "frame": 1, "start": 1, "end": 33, "keys": [1], "selected": [1] }
+      "timeline": { "frame": 1, "start": 1, "end": 33, "keys": [1], "selected": [1] },
+      "panel": {
+        "tab": "Object",
+        "rows": [
+          { "header": "Animation" },
+          { "action": "Attack", "shield": true, "point": ["name", "shield"] },
+          { "slot": "Rig" }
+        ]
+      }
     },
     {
       "id": "s4",

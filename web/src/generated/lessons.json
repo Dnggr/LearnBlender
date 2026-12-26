@@ -54231,6 +54231,23 @@
           "selected": [
             1
           ]
+        },
+        "panel": {
+          "tab": "Object",
+          "point": true,
+          "rows": [
+            {
+              "header": "Animation",
+              "point": "arrow"
+            },
+            {
+              "action": "RigAction",
+              "shield": false
+            },
+            {
+              "slot": "Rig"
+            }
+          ]
         }
       },
       {
@@ -54307,6 +54324,25 @@
           ],
           "selected": [
             1
+          ]
+        },
+        "panel": {
+          "tab": "Object",
+          "rows": [
+            {
+              "header": "Animation"
+            },
+            {
+              "action": "Idle",
+              "shield": true,
+              "point": [
+                "name",
+                "shield"
+              ]
+            },
+            {
+              "slot": "Rig"
+            }
           ]
         }
       },
@@ -54986,6 +55022,25 @@
           "start": 1,
           "end": 24,
           "keys": []
+        },
+        "panel": {
+          "tab": "Object",
+          "point": true,
+          "before": true,
+          "rows": [
+            {
+              "header": "Animation",
+              "point": "arrow"
+            },
+            {
+              "action": "Idle",
+              "shield": true,
+              "point": "X"
+            },
+            {
+              "slot": "Rig"
+            }
+          ]
         }
       },
       {
@@ -55125,6 +55180,25 @@
           ],
           "selected": [
             1
+          ]
+        },
+        "panel": {
+          "tab": "Object",
+          "rows": [
+            {
+              "header": "Animation"
+            },
+            {
+              "action": "Walk",
+              "shield": true,
+              "point": [
+                "name",
+                "shield"
+              ]
+            },
+            {
+              "slot": "Rig"
+            }
           ]
         }
       },
@@ -56240,6 +56314,25 @@
           "start": 1,
           "end": 33,
           "keys": []
+        },
+        "panel": {
+          "tab": "Object",
+          "point": true,
+          "before": true,
+          "rows": [
+            {
+              "header": "Animation",
+              "point": "arrow"
+            },
+            {
+              "action": "Idle",
+              "shield": true,
+              "point": "X"
+            },
+            {
+              "slot": "Rig"
+            }
+          ]
         }
       },
       {
@@ -56318,6 +56411,25 @@
           ],
           "selected": [
             1
+          ]
+        },
+        "panel": {
+          "tab": "Object",
+          "rows": [
+            {
+              "header": "Animation"
+            },
+            {
+              "action": "Attack",
+              "shield": true,
+              "point": [
+                "name",
+                "shield"
+              ]
+            },
+            {
+              "slot": "Rig"
+            }
           ]
         }
       },
@@ -57121,7 +57233,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file. Click the rig. In the Properties editor, open the Object tab, and open the panel Animation with its small arrow. Click the icon on the left of the name Idle. A list opens with all clips in the file: Attack, Idle, RigAction and Walk.",
+        "text": "In a new file, delete the grey cube and load the starter file. Click the rig. In the Properties editor, open the Object tab, and open the panel Animation with its small arrow. Click the icon on the left of the name Idle. A list opens with all clips in the file: Attack, Idle, RigAction and Walk. The F in front of a name means Fake User.",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -57147,6 +57259,36 @@
             31,
             37,
             49
+          ]
+        },
+        "panel": {
+          "tab": "Object",
+          "point": true,
+          "rows": [
+            {
+              "header": "Animation",
+              "point": "arrow"
+            },
+            {
+              "action": "Idle",
+              "shield": true,
+              "point": "list"
+            },
+            {
+              "item": "F Attack"
+            },
+            {
+              "item": "F Idle"
+            },
+            {
+              "item": "F RigAction"
+            },
+            {
+              "item": "F Walk"
+            },
+            {
+              "slot": "Rig"
+            }
           ]
         }
       },
@@ -57183,11 +57325,69 @@
           "point": [
             "end"
           ]
+        },
+        "panel": {
+          "tab": "Object",
+          "rows": [
+            {
+              "header": "Animation"
+            },
+            {
+              "action": "Idle",
+              "shield": true,
+              "point": "list"
+            },
+            {
+              "slot": "Rig"
+            }
+          ]
         }
       },
       {
         "id": "s3",
-        "text": "RigAction is a test that somebody forgot. Unity would take it too, and then nobody knows what it is for. Choose RigAction in the list and click the shield, so that it is off. Then choose Idle again. Now nothing uses RigAction.",
+        "text": "RigAction is a test that somebody forgot. Unity would take it too, and then nobody knows what it is for. Choose RigAction in the list and click the shield, so that it is off.",
+        "model": "guard",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            10
+          ],
+          "selected": [
+            1,
+            10
+          ]
+        },
+        "panel": {
+          "tab": "Object",
+          "rows": [
+            {
+              "header": "Animation"
+            },
+            {
+              "action": "RigAction",
+              "shield": false,
+              "point": [
+                "list",
+                "shield"
+              ]
+            },
+            {
+              "slot": "Rig"
+            }
+          ]
+        }
+      },
+      {
+        "id": "s3b",
+        "text": "Click the icon again and choose Idle. Now nothing uses RigAction, and no shield protects it.",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -57213,6 +57413,22 @@
             31,
             37,
             49
+          ]
+        },
+        "panel": {
+          "tab": "Object",
+          "rows": [
+            {
+              "header": "Animation"
+            },
+            {
+              "action": "Idle",
+              "shield": true,
+              "point": "list"
+            },
+            {
+              "slot": "Rig"
+            }
           ]
         }
       },
@@ -57246,6 +57462,31 @@
             37,
             49
           ]
+        },
+        "panel": {
+          "tab": "Object",
+          "rows": [
+            {
+              "header": "Animation"
+            },
+            {
+              "action": "Idle",
+              "shield": true,
+              "point": "list"
+            },
+            {
+              "item": "F Attack"
+            },
+            {
+              "item": "F Idle"
+            },
+            {
+              "item": "F Walk"
+            },
+            {
+              "slot": "Rig"
+            }
+          ]
         }
       },
       {
@@ -57264,6 +57505,23 @@
           "keys": [],
           "point": [
             "end"
+          ]
+        },
+        "panel": {
+          "tab": "Object",
+          "before": true,
+          "rows": [
+            {
+              "header": "Animation"
+            },
+            {
+              "action": "Idle",
+              "shield": true,
+              "point": "X"
+            },
+            {
+              "slot": "Rig"
+            }
           ]
         }
       },
@@ -57343,6 +57601,25 @@
           ],
           "selected": [
             1
+          ]
+        },
+        "panel": {
+          "tab": "Object",
+          "rows": [
+            {
+              "header": "Animation"
+            },
+            {
+              "action": "Hit",
+              "shield": true,
+              "point": [
+                "name",
+                "shield"
+              ]
+            },
+            {
+              "slot": "Rig"
+            }
           ]
         }
       },
@@ -57566,6 +57843,22 @@
           ],
           "point": [
             "end"
+          ]
+        },
+        "panel": {
+          "tab": "Object",
+          "rows": [
+            {
+              "header": "Animation"
+            },
+            {
+              "action": "Idle",
+              "shield": true,
+              "point": "list"
+            },
+            {
+              "slot": "Rig"
+            }
           ]
         }
       }
@@ -57959,7 +58252,32 @@
         "select": [
           "brazier"
         ],
-        "active": "brazier"
+        "active": "brazier",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Include"
+            },
+            {
+              "label": "Limit to",
+              "tick": true,
+              "name": "Selected Objects",
+              "point": true
+            },
+            {
+              "tick": false,
+              "name": "Visible Objects"
+            },
+            {
+              "tick": false,
+              "name": "Active Collection"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s10",
@@ -58405,7 +58723,32 @@
         "select": [
           "chest"
         ],
-        "active": "chest"
+        "active": "chest",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Include"
+            },
+            {
+              "label": "Limit to",
+              "tick": true,
+              "name": "Selected Objects",
+              "point": true
+            },
+            {
+              "tick": false,
+              "name": "Visible Objects"
+            },
+            {
+              "tick": false,
+              "name": "Active Collection"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s6",
@@ -58416,7 +58759,35 @@
         "select": [
           "chest"
         ],
-        "active": "chest"
+        "active": "chest",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "label": "Scale",
+              "number": "1.00"
+            },
+            {
+              "label": "Apply Scalings",
+              "menu": "FBX All",
+              "point": true
+            },
+            {
+              "label": "Forward",
+              "menu": "-Z Forward"
+            },
+            {
+              "label": "Up",
+              "menu": "Y Up"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s7",
@@ -58427,7 +58798,39 @@
         "select": [
           "chest"
         ],
-        "active": "chest"
+        "active": "chest",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Apply Scalings",
+              "menu": "FBX All"
+            },
+            {
+              "label": "Forward",
+              "menu": "-Z Forward"
+            },
+            {
+              "label": "Up",
+              "menu": "Y Up"
+            },
+            {
+              "more": true
+            },
+            {
+              "tick": true,
+              "name": "Apply Transform",
+              "warning": true,
+              "point": true
+            }
+          ]
+        }
       },
       {
         "id": "s8",
@@ -58438,18 +58841,64 @@
         "select": [
           "chest"
         ],
-        "active": "chest"
+        "active": "chest",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Apply Scalings",
+              "menu": "FBX All"
+            },
+            {
+              "label": "Forward",
+              "menu": "-Z Forward",
+              "point": true
+            },
+            {
+              "label": "Up",
+              "menu": "Y Up",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "tick": true,
+              "name": "Apply Transform",
+              "warning": true
+            }
+          ]
+        }
       },
       {
         "id": "s9",
-        "text": "You need these settings for every prop. At the top of the settings are the Operator Presets, a menu or a small button with a list. Click the plus there and use the name Unity Prop. From now on you only choose Unity Prop.",
+        "text": "You need these settings for every prop. At the top of the settings is the menu Operator Presets. Click the plus beside it, give the name Unity Prop and click OK. From now on you only choose Unity Prop in that menu.",
         "menu": "Operator Presets",
         "model": "front",
         "mode": "object",
         "select": [
           "chest"
         ],
-        "active": "chest"
+        "active": "chest",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "menu": "Operator Presets",
+              "plus": true,
+              "point": "plus"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s10",
@@ -58782,7 +59231,37 @@
         "select": [
           "rig"
         ],
-        "active": "rig"
+        "active": "rig",
+        "panel": {
+          "tab": "Object",
+          "point": true,
+          "rows": [
+            {
+              "header": "Animation",
+              "point": "arrow"
+            },
+            {
+              "action": "Idle",
+              "shield": true,
+              "point": "list"
+            },
+            {
+              "item": "F Attack"
+            },
+            {
+              "item": "F Hit"
+            },
+            {
+              "item": "F Idle"
+            },
+            {
+              "item": "F Walk"
+            },
+            {
+              "slot": "Rig"
+            }
+          ]
+        }
       },
       {
         "id": "s2",
@@ -58793,18 +59272,77 @@
         "select": [
           "rig"
         ],
-        "active": "rig"
+        "active": "rig",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Include"
+            },
+            {
+              "label": "Limit to",
+              "tick": false,
+              "name": "Selected Objects",
+              "point": true
+            },
+            {
+              "tick": false,
+              "name": "Visible Objects"
+            },
+            {
+              "tick": false,
+              "name": "Active Collection"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s3",
-        "text": "In the same panel, find Object Types. Click Armature, hold Shift and click Mesh. Now only these two are blue. The rig, the body, the sword and the shield go into the file, but no camera and no light.",
+        "text": "In the same panel, find Object Types. Click Armature, hold Shift and click Mesh. Now only these two are on. The rig, the body, the sword and the shield go into the file, but no camera and no light.",
         "menu": "Include > Object Types",
         "model": "guard",
         "mode": "object",
         "select": [
           "rig"
         ],
-        "active": "rig"
+        "active": "rig",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Include"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Object Types",
+              "buttons": [
+                "Empty",
+                "Camera",
+                "Lamp",
+                "Armature",
+                "Mesh",
+                "Other"
+              ],
+              "on": [
+                "Armature",
+                "Mesh"
+              ],
+              "stacked": true,
+              "point": [
+                "Armature",
+                "Mesh"
+              ]
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s4",
@@ -58815,7 +59353,40 @@
         "select": [
           "rig"
         ],
-        "active": "rig"
+        "active": "rig",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Apply Scalings",
+              "menu": "FBX All",
+              "point": true
+            },
+            {
+              "label": "Forward",
+              "menu": "-Z Forward"
+            },
+            {
+              "label": "Up",
+              "menu": "Y Up"
+            },
+            {
+              "more": true
+            },
+            {
+              "tick": false,
+              "name": "Apply Transform",
+              "warning": true,
+              "point": true
+            }
+          ]
+        }
       },
       {
         "id": "s5",
@@ -58826,7 +59397,28 @@
         "select": [
           "rig"
         ],
-        "active": "rig"
+        "active": "rig",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Armature",
+              "point": "arrow"
+            },
+            {
+              "more": true
+            },
+            {
+              "tick": true,
+              "name": "Only Deform Bones",
+              "point": true
+            },
+            {
+              "tick": true,
+              "name": "Add Leaf Bones"
+            }
+          ]
+        }
       },
       {
         "id": "s6",
@@ -58837,18 +59429,83 @@
         "select": [
           "rig"
         ],
-        "active": "rig"
+        "active": "rig",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Armature"
+            },
+            {
+              "more": true
+            },
+            {
+              "tick": true,
+              "name": "Only Deform Bones"
+            },
+            {
+              "tick": false,
+              "name": "Add Leaf Bones",
+              "point": true
+            }
+          ]
+        }
       },
       {
         "id": "s7",
-        "text": "Open the panel Animation. All Actions is ticked, and it must stay so: it puts every clip into the same file. Save these settings in Operator Presets with the name Unity Fighter. Type fighter.fbx as the name and click Export FBX.",
+        "text": "Open the panel Animation. All Actions is ticked, and it must stay so: it puts every clip into the same file.",
         "menu": "Animation > All Actions",
         "model": "guard",
         "mode": "object",
         "select": [
           "rig"
         ],
-        "active": "rig"
+        "active": "rig",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Animation",
+              "tick": true,
+              "point": "arrow"
+            },
+            {
+              "more": true
+            },
+            {
+              "tick": true,
+              "name": "All Actions",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s7b",
+        "text": "Save these settings for the next fighter. Click the plus beside Operator Presets, at the top of the settings. Give the name Unity Fighter and click OK. Then type fighter.fbx as the name of the file and click Export FBX.",
+        "menu": "Operator Presets",
+        "model": "guard",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "menu": "Operator Presets",
+              "plus": true,
+              "point": "plus"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s8",

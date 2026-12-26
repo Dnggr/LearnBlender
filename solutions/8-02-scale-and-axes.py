@@ -207,4 +207,4 @@ def prove_facts(lesson):
 
 
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(80_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), shipping.prove_window(lesson, {"use_selection": True, **shipping.PROP})], {}, limits=(80_000, 0), near=0.02)

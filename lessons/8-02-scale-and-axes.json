@@ -58,7 +58,17 @@
       "model": "front",
       "mode": "object",
       "select": ["chest"],
-      "active": "chest"
+      "active": "chest",
+      "panel": {
+        "tab": "Export FBX",
+        "rows": [
+          { "header": "Include" },
+          { "label": "Limit to", "tick": true, "name": "Selected Objects", "point": true },
+          { "tick": false, "name": "Visible Objects" },
+          { "tick": false, "name": "Active Collection" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s6",
@@ -67,7 +77,18 @@
       "model": "front",
       "mode": "object",
       "select": ["chest"],
-      "active": "chest"
+      "active": "chest",
+      "panel": {
+        "tab": "Export FBX",
+        "rows": [
+          { "header": "Transform" },
+          { "label": "Scale", "number": "1.00" },
+          { "label": "Apply Scalings", "menu": "FBX All", "point": true },
+          { "label": "Forward", "menu": "-Z Forward" },
+          { "label": "Up", "menu": "Y Up" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s7",
@@ -76,7 +97,19 @@
       "model": "front",
       "mode": "object",
       "select": ["chest"],
-      "active": "chest"
+      "active": "chest",
+      "panel": {
+        "tab": "Export FBX",
+        "rows": [
+          { "header": "Transform" },
+          { "more": true },
+          { "label": "Apply Scalings", "menu": "FBX All" },
+          { "label": "Forward", "menu": "-Z Forward" },
+          { "label": "Up", "menu": "Y Up" },
+          { "more": true },
+          { "tick": true, "name": "Apply Transform", "warning": true, "point": true }
+        ]
+      }
     },
     {
       "id": "s8",
@@ -85,16 +118,35 @@
       "model": "front",
       "mode": "object",
       "select": ["chest"],
-      "active": "chest"
+      "active": "chest",
+      "panel": {
+        "tab": "Export FBX",
+        "rows": [
+          { "header": "Transform" },
+          { "more": true },
+          { "label": "Apply Scalings", "menu": "FBX All" },
+          { "label": "Forward", "menu": "-Z Forward", "point": true },
+          { "label": "Up", "menu": "Y Up", "point": true },
+          { "more": true },
+          { "tick": true, "name": "Apply Transform", "warning": true }
+        ]
+      }
     },
     {
       "id": "s9",
-      "text": "You need these settings for every prop. At the top of the settings are the Operator Presets, a menu or a small button with a list. Click the plus there and use the name Unity Prop. From now on you only choose Unity Prop.",
+      "text": "You need these settings for every prop. At the top of the settings is the menu Operator Presets. Click the plus beside it, give the name Unity Prop and click OK. From now on you only choose Unity Prop in that menu.",
       "menu": "Operator Presets",
       "model": "front",
       "mode": "object",
       "select": ["chest"],
-      "active": "chest"
+      "active": "chest",
+      "panel": {
+        "tab": "Export FBX",
+        "rows": [
+          { "menu": "Operator Presets", "plus": true, "point": "plus" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s10",

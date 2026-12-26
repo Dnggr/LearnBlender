@@ -28,7 +28,17 @@
       "mode": "object",
       "select": ["rig"],
       "active": "rig",
-      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
+      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] },
+      "panel": {
+        "tab": "Object",
+        "point": true,
+        "before": true,
+        "rows": [
+          { "header": "Animation", "point": "arrow" },
+          { "action": "Idle", "shield": true, "point": "X" },
+          { "slot": "Rig" }
+        ]
+      }
     },
     {
       "id": "s3",
@@ -98,7 +108,15 @@
       "model": "contact",
       "mode": "pose",
       "select": [],
-      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [1], "selected": [1] }
+      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [1], "selected": [1] },
+      "panel": {
+        "tab": "Object",
+        "rows": [
+          { "header": "Animation" },
+          { "action": "Walk", "shield": true, "point": ["name", "shield"] },
+          { "slot": "Rig" }
+        ]
+      }
     },
     {
       "id": "s10",
