@@ -27,6 +27,8 @@ REACH = 0.4
 STRIKE, FAST = 3, 0.5
 # A point that goes less than this in so many frames does not strike at all, in meters.
 STILL = 0.3
+# How much of these a small fighter needs, for each meter that its hips are high in the rest pose. A grown one needs all of them.
+FOR_ITS_SIZE = 1.6
 # Two blows are not the same when they meet the enemy so far apart, or come from directions that differ so much.
 APART, OTHER_WAY = 0.15, 0.8
 CHANNELS = {b"Lcl Translation": 0, b"Lcl Rotation": 1, b"Lcl Scaling": 2}
@@ -320,16 +322,20 @@ def hit_lands(context, file: str, rig: str, point: str, action: str, body: str =
     way = places(action)
     here = way[frame]
     speed = {at: (way[at] - way[max(at - STRIKE, first)]).length for at in way}
-    if max(speed.values()) < STILL:
+    part = min(1.0, max(FOR_ITS_SIZE * moves.place(hips).z, 0.1))
+    if max(speed.values()) < STILL * part:
         return Fault(f'"{point}" does not move in "{action}" in "{file}"', _point_at(context, rig, point))
     front = moves.place(hips, clip, (frame - first) * second).y - here.y
-    if front < REACH:
+    reach = REACH * part
+    if front < reach:
         armature = context.scene.objects.get(rig)
-        ahead = armature.matrix_world.to_3x3() @ Vector((0, -1, 0)) if armature else Vector((0, -1, 0))
-        if ahead.normalized().y > -0.8:
-            return Fault(f'"{rig}" is turned, so the fighter does not look to the front, along -Y. In Object Mode, click it, press Alt + R, and export again', objects_at(armature))
+        # Which way the rig looks in the file. In the scene it may be turned for a picture.
+        above = moves.find(rig)
+        ahead = moves.matrix(moves.way_up(hips if above is None else above)[-1 if above is None else 0 :]).to_3x3() @ Vector((0, -1, 0))
+        if ahead.normalized().z < 0.8:
+            return Fault(f'"{rig}" is turned in "{file}", so the fighter does not look to the front, along -Y. In Object Mode, click it, press Alt + R, and export again', objects_at(armature))
         where = "behind" if front < 0 else "in front of"
-        return Fault(f'At frame {frame} of "{action}", "{point}" is {abs(front) * 100:.0f} cm {where} the hips, needs {REACH * 100:.0f} cm in front or more', _point_at(context, rig, point))
+        return Fault(f'At frame {frame} of "{action}", "{point}" is {abs(front) * 100:.0f} cm {where} the hips, needs {reach * 100:.0f} cm in front or more', _point_at(context, rig, point))
     if speed[frame] < FAST * max(speed.values()):
         top = max(speed, key=lambda at: speed[at])
         when = "The blow is over at" if frame > top else "The blow is still slow at"

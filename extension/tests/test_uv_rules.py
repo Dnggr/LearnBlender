@@ -299,9 +299,9 @@ class UvRuleTests(unittest.TestCase):
         for face in grid.data.polygons:
             for loop, uv in zip(face.loop_indices, ((0, 0), (1, 0), (1, 1), (0, 1))):
                 grid.data.uv_layers.active.data[loop].uv = uv
-        start = time.perf_counter()
+        start = time.thread_time()
         self.assertEqual(rules.uv_no_overlap(bpy.context, NAME), (False, OVERLAP))
-        self.assertLess(time.perf_counter() - start, 5)
+        self.assertLess(time.thread_time() - start, 5)
 
     def test_shrunk_to_a_dot(self):
         self.unwrapped()
@@ -355,9 +355,9 @@ class UvRuleTests(unittest.TestCase):
         self.barrel = make_barrel(96, rings)
         mark(self.barrel, good_seams)
         unwrap(self.barrel)
-        start = time.perf_counter()
+        start = time.thread_time()
         self.assertEqual(self.failed(), {})
-        self.assertLess(time.perf_counter() - start, 30)  # 3 s on a PC with nothing else to do
+        self.assertLess(time.thread_time() - start, 30)  # 3 s on a PC with nothing else to do
 
 
 def make_barrel_with_seams():

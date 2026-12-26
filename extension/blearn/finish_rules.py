@@ -143,7 +143,7 @@ def fbx_has_clips(context, file: str, rig: str, actions: list[str]) -> Result:
 
 
 def fbx_same_body(context, file: str, name: str, tolerance: float = 0.02) -> Result:
-    """A body on bones is as big in the file as it is now without its pose, and has as many triangles.
+    """A body on bones is as big in the file as it is now without its pose, and has as many triangles, the same UV map and its bones.
 
     `fbx_same_size` measures what you see, and the file holds the body as it was built, whatever clip plays.
     """
@@ -162,6 +162,8 @@ def fbx_same_body(context, file: str, name: str, tolerance: float = 0.02) -> Res
         now = rules._triangles(bm)
     if thing["triangles"] != now:
         return False, f'"{name}" has {thing["triangles"]} triangles in "{file}", and {now} now. Export it again'
+    if thing["loose"] and any(modifier.type == "ARMATURE" and modifier.object for modifier in context.scene.objects[name].modifiers):
+        return False, f'{thing["loose"]} point{"" if thing["loose"] == 1 else "s"} of "{name}" follow{"s" if thing["loose"] == 1 else ""} no bone in "{file}". Bind it, and export it again'
     if any(modifier.show_viewport and modifier.type != "ARMATURE" for modifier in context.scene.objects[name].modifiers):
         return OK  # what it adds can't be told from the pose
     with rules._open_mesh(context, name) as (obj, bm, failure):
@@ -169,11 +171,23 @@ def fbx_same_body(context, file: str, name: str, tolerance: float = 0.02) -> Res
             return failure
         size = obj.matrix_world.to_scale()
         places = [vert.co * size for vert in bm.verts]
+        # The file has the corners in the same order. A game takes the first map.
+        layer = next(iter(bm.loops.layers.uv.values()), None)
+        corners = [loop[layer].uv.copy() for face in bm.faces for loop in face.loops] if layer else None
     # Sorted, because the axes in the file are others.
     here = sorted(max(place[axis] for place in places) - min(place[axis] for place in places) for axis in range(3))
-    if all(abs(there - one) <= max(tolerance * one, 0.001) for there, one in zip(sorted(thing["size"]), here)):
-        return OK
-    return False, f'"{name}" has another size in "{file}" than now. Export it again'
+    if any(abs(there - one) > max(tolerance * one, 0.001) for there, one in zip(sorted(thing["size"]), here)):
+        return False, f'"{name}" has another size in "{file}" than now. Export it again'
+    if corners and _other_map(thing["map"], corners):
+        return False, f'"{name}" has another UV map in "{file}" than now, so the paint would lie in wrong places. Export it again'
+    return OK
+
+
+def _other_map(there: list | None, here: list) -> bool:
+    """Do more than a few corners lie in another place of the picture?"""
+    if there is None or len(there) != len(here):
+        return True
+    return sum(math.dist(one, other) > 0.005 for one, other in zip(there, here)) > 0.01 * len(here)
 
 
 def _moves_bones(action) -> bool:

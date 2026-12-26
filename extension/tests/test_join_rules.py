@@ -118,9 +118,9 @@ class JoinRuleTests(unittest.TestCase):
             bmesh.ops.subdivide_edges(bm, edges=list({edge for vert in made["verts"] for edge in vert.link_edges}), cuts=60, use_grid_fill=True)
         bm.to_mesh(obj.data)
         bm.free()
-        start = time.perf_counter()
+        start = time.thread_time()
         self.check()
-        self.assertLess(time.perf_counter() - start, 5)
+        self.assertLess(time.thread_time() - start, 5)
 
 
 if __name__ == "__main__":

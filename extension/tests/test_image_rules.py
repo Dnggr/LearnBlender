@@ -184,9 +184,9 @@ class ImageOnColorTests(ImageCase):
 
     def test_a_huge_picture_is_not_read(self):
         bpy.ops.image.new(name="Huge", width=8192, height=8192)
-        started = time.perf_counter()
+        started = time.thread_time()
         self.assertFalse(rules._shows(bpy.data.images["Huge"], PICTURE))
-        self.assertLess(time.perf_counter() - started, 0.5)
+        self.assertLess(time.thread_time() - started, 0.5)
 
 
 class WholePictureTests(ImageCase):

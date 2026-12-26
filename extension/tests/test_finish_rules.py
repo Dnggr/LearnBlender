@@ -54,6 +54,28 @@ def wall(name, size, at):
     return scenes._placed(bm, name, at)
 
 
+def on_bones(obj):
+    """A rig with a bone in each box of the tower, and the tower follows it. No bone holds a point yet."""
+    armature = bpy.data.armatures.new("Rig")
+    rig = bpy.data.objects.new("Rig", armature)
+    bpy.context.scene.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    for number, name in enumerate(BONES):
+        bone = armature.edit_bones.new(name)
+        bone.head, bone.tail = (0, 0, 0.6 * number), (0, 0, 0.6 * number + 0.5)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    obj.parent = rig
+    obj.modifiers.new("Armature", "ARMATURE").object = rig
+    return armature
+
+
+def hold(obj):
+    """Each bone holds its own box."""
+    for number, name in enumerate(BONES):
+        obj.vertex_groups.new(name=name).add([vert.index for vert in obj.data.vertices if number <= vert.co.z / 0.61 <= number + 1], 1, "REPLACE")
+
+
 RED, DARK, LIGHT, BLUE = (0.6, 0.2, 0.15), (0.4, 0.13, 0.1), (0.8, 0.3, 0.22), (0.15, 0.2, 0.6)
 
 
@@ -119,22 +141,44 @@ class FinishRuleTests(unittest.TestCase):
 
     def test_bones_that_hold_nothing(self):
         obj = tower()
-        armature = bpy.data.armatures.new("Rig")
-        rig = bpy.data.objects.new("Rig", armature)
-        bpy.context.scene.collection.objects.link(rig)
-        bpy.context.view_layer.objects.active = rig
-        bpy.ops.object.mode_set(mode="EDIT")
-        for number, name in enumerate(BONES):
-            bone = armature.edit_bones.new(name)
-            bone.head, bone.tail = (0, 0, 0.6 * number), (0, 0, 0.6 * number + 0.5)
-        bpy.ops.object.mode_set(mode="OBJECT")
+        armature = on_bones(obj)
         self.bad("0 bones move", "bones_used", rig="Rig", name="Fighter", least=3)
-        for number, name in enumerate(BONES):
-            obj.vertex_groups.new(name=name).add([vert.index for vert in obj.data.vertices if number <= vert.co.z / 0.61 <= number + 1], 1, "REPLACE")
+        hold(obj)
         self.good("bones_used", rig="Rig", name="Fighter", least=3)
         armature.bones["High"].use_deform = False
         self.bad("Only 2 bones move", "bones_used", rig="Rig", name="Fighter", least=3)
         self.bad("No armature named", "bones_used", rig="Bones", name="Fighter", least=3)
+
+    def test_the_body_in_the_file_is_the_one_here(self):
+        obj = tower()
+        on_bones(obj)
+        with tempfile.TemporaryDirectory(prefix="blearn-") as folder:
+            bpy.ops.wm.save_as_mainfile(filepath=str(Path(folder) / "fighter.blend"))
+
+            def export():
+                bpy.ops.export_scene.fbx(filepath=str(Path(folder) / "fighter.fbx"), apply_scale_options="FBX_SCALE_ALL", add_leaf_bones=False)
+
+            same = {"rule": "fbx_same_body", "file": "fighter.fbx", "name": "Fighter"}
+            export()
+            self.bad('24 points of "Fighter" follow no bone in "fighter.fbx"', **same)
+            hold(obj)
+            self.bad('24 points of "Fighter" follow no bone in "fighter.fbx"', **same)
+            export()
+            self.good(**same)
+            # A second map is for something else.
+            obj.data.uv_layers.new(name="Second")
+            export()
+            self.good(**same)
+            for corner in obj.data.uv_layers[0].data:
+                corner.uv.x = 1 - corner.uv.x
+            self.bad('"Fighter" has another UV map in "fighter.fbx" than now', **same)
+            export()
+            self.good(**same)
+            for name in ("Second", "UVMap"):
+                obj.data.uv_layers.remove(obj.data.uv_layers[name])
+            export()
+            obj.data.uv_layers.new(name="UVMap")
+            self.bad('"Fighter" has another UV map in "fighter.fbx" than now', **same)
 
     def test_the_place(self):
         obj = tower()

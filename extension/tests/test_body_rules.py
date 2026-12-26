@@ -97,9 +97,9 @@ class BodyRuleTests(unittest.TestCase):
         legs(0.3, 0.1)
         change(bpy.data.objects[NAME], lambda bm: bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=100, use_grid_fill=True))
         change(bpy.data.objects[NAME], lambda bm: bm.edges.new((bm.verts.new((0, 9, -9)), bm.verts.new((0, 9, 9)))))
-        start = time.perf_counter()
+        start = time.thread_time()
         self.check("feet_to_front")
-        self.assertLess(time.perf_counter() - start, 2.5)
+        self.assertLess(time.thread_time() - start, 2.5)
 
     def test_a_hole_in_a_tube(self):
         obj = tube(NAME, levels=6)

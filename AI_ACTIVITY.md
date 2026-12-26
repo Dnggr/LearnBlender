@@ -729,3 +729,4 @@ Tested:
 - Lesson 10-04 was played: body strokes now go right through the model, so front, sides and back are painted at once. Show me says the right number of Ctrl + Z after painting.
 - A review of the code since the last push to main: a check that hung on an unwrapped model, two that ended in an error, and slow checks on models with many faces are repaired.
 - Lesson 10-08, the last project, is written: the finished fighter with paint, clips, arena, picture, video and export. All 71 lessons exist. A step can now offer a .blend file.
+- Lesson 10-08 was played twice, with the starter and with own files that still have a Mirror and a separate head: the order of the plan is safer now, and the check of fighter.fbx sees an unbound body and an old map.

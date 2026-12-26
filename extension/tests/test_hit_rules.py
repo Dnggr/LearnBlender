@@ -7,7 +7,7 @@ from math import radians
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 import scenes
 from blearn import checker
@@ -214,7 +214,32 @@ class HitRuleTests(unittest.TestCase):
         mark("Attack", 12)
         self.rig.rotation_euler.z = radians(180)
         self.export()
-        self.check("hit_lands", '"Rig" is turned, so the fighter does not look to the front, along -Y. In Object Mode, click it, press Alt + R, and export again', file="fighter.fbx", **THERE, action="Attack")
+        self.check("hit_lands", '"Rig" is turned in "fighter.fbx", so the fighter does not look to the front, along -Y. In Object Mode, click it, press Alt + R, and export again', file="fighter.fbx", **THERE, action="Attack")
+
+    def test_a_rig_that_is_turned_for_a_picture_after_the_export(self):
+        add_point()
+        marker = mark("Attack", 12)
+        self.export()
+        self.rig.rotation_euler.z = radians(-70)
+        self.check("hit_lands", file="fighter.fbx", **THERE, action="Attack")
+        marker.frame = 9
+        self.check("hit_lands", 'At frame 9 of "Attack", "Hit Point" is 52 cm behind the hips, needs 40 cm in front or more', file="fighter.fbx", **THERE, action="Attack")
+
+    def test_a_small_fighter_has_a_short_reach(self):
+        add_point()
+        marker = mark("Attack", 12)
+        # All of it is 40 percent as large, and all scales are applied.
+        size = Matrix.Scale(0.4, 4)
+        self.rig.data.transform(size)
+        bpy.data.objects["Sword"].data.transform(size)
+        for name in ("Sword", "Hit Point"):
+            thing = bpy.data.objects[name]
+            thing.location *= 0.4
+            thing.matrix_parent_inverse.translation *= 0.4
+        self.export()
+        self.check("hit_lands", file="fighter.fbx", **THERE, action="Attack")
+        marker.frame = 9
+        self.check("hit_lands", 'At frame 9 of "Attack", "Hit Point" is 21 cm behind the hips, needs 23 cm in front or more', file="fighter.fbx", **THERE, action="Attack")
 
     def test_an_empty_that_was_made_small_with_s(self):
         add_point().scale = (0.3, 0.3, 0.3)
