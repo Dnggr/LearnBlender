@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "A face or an animal is hard to build from clean faces. Sculpting is like working with clay: you push and pull the surface with brushes.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a ball of clay.",
+      "text": "A face or an animal is hard to build from clean faces. Sculpting is like working with clay: you push and pull the surface with brushes.\nIn a new file, delete the gray cube. Click the Blearn tab, pick this lesson and press Load starter file. You get a ball of clay.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "ball",
@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Click the ball. Press Ctrl + Tab and choose Sculpt Mode. A row of brushes opens at the bottom of the viewport. The circle round the mouse shows how large the brush is.",
+      "text": "Click the ball. Press Numpad . to bring it close. No numpad? Choose View > Frame Selected. Then zoom out a little, so there is room around it.\nPress Ctrl + Tab and choose Sculpt Mode. A row of brushes opens at the bottom of the viewport. The circle round the mouse shows how large the brush is.",
       "key": "Ctrl + Tab",
       "menu": "Mode menu > Sculpt Mode",
       "model": "ball",
@@ -35,7 +35,7 @@
     },
     {
       "id": "s4",
-      "text": "Press F, move the mouse and click. That sets the size of the brush.",
+      "text": "Press F, move the mouse and click. That sets the size of the brush. To the right the circle grows, and to the left it shrinks.",
       "key": "F",
       "model": "ball",
       "mode": "sculpt",
@@ -43,7 +43,7 @@
     },
     {
       "id": "s5",
-      "text": "Press Shift + F, move the mouse and click. That sets the strength of the brush.",
+      "text": "Press Shift + F, move the mouse and click. That sets the strength of the brush. To the right it gets stronger. The number in the circle shows how strong.",
       "key": "Shift + F",
       "model": "ball",
       "mode": "sculpt",
@@ -116,7 +116,7 @@
     },
     {
       "id": "s14",
-      "text": "Let go of Ctrl. Press F and make the brush smaller. Draw a line above one eye, from the middle to the outside. That is the brow. It makes a face look strong or angry.",
+      "text": "Let go of Ctrl. Press F and make the brush smaller. Draw a line above one eye, from the middle to the outside. Go over it again until you see it well. That is the brow. It makes a face look strong or angry.",
       "key": "F",
       "model": "brow",
       "mode": "sculpt",
@@ -124,14 +124,14 @@
     },
     {
       "id": "s15",
-      "text": "Draw a short line down the middle, from between the eyes. That is the ridge of the nose.",
+      "text": "Draw a short line down the middle, from between the eyes. Go over it a few times. That is the ridge of the nose.",
       "model": "ridge",
       "mode": "sculpt",
       "view": "front"
     },
     {
       "id": "s16",
-      "text": "Press Numpad 3. Press G and make the brush small. Pull the tip of the nose to the left, away from the face.",
+      "text": "Press Numpad 3. Press G and make the brush as large as the nose.\nPut the mouse on the outer edge of the face, where the nose is. Pull it to the left, away from the face. If you begin further inside, you pull a cheek and not the nose.",
       "key": "Numpad 3, G",
       "model": "nose",
       "mode": "sculpt",
@@ -139,7 +139,7 @@
     },
     {
       "id": "s17",
-      "text": "Press Numpad 1. Press Shift + C for the Crease Polish brush. It cuts a thin line. Draw the mouth from the middle to one side.",
+      "text": "Press Numpad 1. Press Shift + C for the Crease Polish brush. It cuts a thin line. Draw the mouth from the middle to one side, and go over it until it is deep. Do you see no line? Make the brush a little larger.",
       "key": "Shift + C",
       "model": "mouth_line",
       "mode": "sculpt",
@@ -155,7 +155,7 @@
     },
     {
       "id": "s19",
-      "text": "Press I for the Inflate/Deflate brush. It blows the clay up like a balloon. Touch the cheek with it.",
+      "text": "Press I for the Inflate/Deflate brush. It blows the clay up like a balloon. Rub the cheek with it for a moment.",
       "key": "I",
       "model": "round_cheeks",
       "mode": "sculpt",
@@ -163,7 +163,7 @@
     },
     {
       "id": "s20",
-      "text": "Press Numpad 3, then G. Pull the chin a little to the left once more.",
+      "text": "Press Numpad 3, then G. Put the mouse on the outer edge of the chin. Pull it a little to the left once more.",
       "key": "Numpad 3, G",
       "model": "cheeks",
       "mode": "sculpt",
@@ -360,11 +360,15 @@
       "fix": "Press F, move the mouse to the middle of the screen and click. The [ and ] keys make it smaller and larger step by step."
     },
     {
+      "problem": "The head has two noses side by side.",
+      "fix": "In the side view you pulled the face beside the nose, and Symmetry did the same on the other side. Press Ctrl + Z. Put the mouse on the outer edge of the face, and pull again."
+    },
+    {
       "problem": "The nose got flat after you made the surface smooth.",
       "fix": "Smooth pulls everything toward the middle. Press Ctrl + Z. Use a smaller brush, and stay away from the parts that must stay sharp."
     },
     {
-      "problem": "You press Tab to leave, and orange points cover the head.",
+      "problem": "You press Tab to leave, and small black points cover the head.",
       "fix": "Tab goes to Edit Mode. Press Tab again. The menu on Ctrl + Tab has all modes."
     }
   ],
@@ -386,7 +390,7 @@
       "name": "Clay",
       "within": 0.015,
       "share": 0.95,
-      "hint": "Turn on Symmetry: the X beside the butterfly, at the top right of the viewport in Sculpt Mode. If only a small place is different, click the small arrow after X, Y and Z and press Symmetrize. It copies one half to the other."
+      "hint": "Turn on Symmetry: the X beside the butterfly, at the top right of the viewport in Sculpt Mode. If only a small place is different, click the small arrow after X, Y and Z and press Symmetrize. With -X to +X it copies the half that is on the left in the front view. For the other half, choose +X to -X under Direction."
     },
     {
       "rule": "relief",
@@ -397,7 +401,7 @@
       "up": [0.25, 0.75],
       "by": 0.18,
       "reach": 0.12,
-      "hint": "Look from the side with Numpad 3. Press G, make the brush a bit larger than the nose, and pull it to the left, away from the face. Then make the brush smaller and pull the tip again. The face must look to the front, the side you see with Numpad 1."
+      "hint": "Look from the side with Numpad 3. Press G and make the brush a bit larger than the nose. Put the mouse on the outer edge of the face and pull to the left. Then make the brush smaller and pull the tip again. If you see two noses from the front, you began too far inside: press Ctrl + Z. The face must look to the front, the side you see with Numpad 1."
     },
     {
       "rule": "relief",
@@ -473,7 +477,7 @@
   "hints": [
     "Start as with the head: Symmetry, then the big shape, then the eyes. Leave the nose and the ears for the end, because every large stroke moves them.",
     "Pull the nose in the side view and the ears in the front view. Pull twice each time: first with a large brush, so the root is thick, and then with a small brush, so the tip is thin. A single pull with a small brush makes a thorn.",
-    "Click the X beside the butterfly. Press Numpad 1. With G and a large brush, push the sides in and pull the chin down. With V and Ctrl held, press the eyes in. With V alone, draw the brow. With Shift + C, draw the mouth. Press Numpad 3, then G, and pull the nose out by a third of the height of the head. Press Numpad 1 and pull each ear out by as much. Hold Shift to smooth. Press Ctrl + Tab and choose Object Mode."
+    "Click the X beside the butterfly. Press Numpad 1. With G and a large brush, push the sides in and pull the chin down. With V and Ctrl held, press the eyes in. With V alone, draw the brow and the ridge of the nose. With Shift + C, draw the mouth. Press Numpad 3, then G. Put the mouse on the outer edge of the face, at the nose, and pull it out by a third of the height of the head. Press Numpad 1 and pull each ear out by as much. Hold Shift to smooth. Press Ctrl + Tab and choose Object Mode."
   ],
   "cards": [
     {
