@@ -1,19 +1,15 @@
-"use client";
-
 import { useEffect, useState } from "react";
-import { loadDeck, saveDeck, type Deck } from "@/lib/srs";
+import { loadDeck, type Deck } from "@/lib/srs";
 
-/** The spaced-repetition schedule, loaded from and saved to this device. */
-export function useDeck() {
-  const [deck, setDeck] = useState<Deck>({});
-  const [loaded, setLoaded] = useState(false);
+/** The review cards of this browser and the time they were read at. The deck is null until then. */
+export function useDeck(): { deck: Deck | null; readAt: number } {
+  const [state, setState] = useState<{ deck: Deck | null; readAt: number }>({ deck: null, readAt: 0 });
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- loading saved data once on mount
-    setDeck(loadDeck());
-    setLoaded(true);
+    const read = () => setState({ deck: loadDeck(), readAt: Date.now() });
+    read();
+    // A pass that arrives in another tab adds cards.
+    window.addEventListener("storage", read);
+    return () => window.removeEventListener("storage", read);
   }, []);
-  useEffect(() => {
-    if (loaded) saveDeck(deck);
-  }, [deck, loaded]);
-  return { deck, setDeck, loaded };
+  return state;
 }

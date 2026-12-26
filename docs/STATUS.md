@@ -55,7 +55,8 @@ Lesson screen:
 - [x] Going Back to a step that only changes the view no longer cuts to the earlier view
 - [x] Lessons 2-10 and 3-01 no longer tell the learner to load the starter a second time on "Your turn" (`exerciseContinues`)
 - [x] "Your turn" is a list in all 55 lessons, one thing a line, instead of one block of text
-- [x] The review screen no longer promises a review deck
+- [x] The page Review asks the cards of passed lessons again when they are due, and the home page says how many. It was planned in `PLAN.md` from the start
+- [x] "Keep your progress" on the page Lessons saves the progress to a file and loads it again, also in another browser
 - [x] The opened hint gets the keyboard focus; the 404 page has a title
 
 Text and checkers:
@@ -160,10 +161,6 @@ Checkers, looked at and left as they are on purpose:
 - UV unwrap: Smart UV Project fails, and the lesson says so
 - Remesh: a cactus that is inside out passes. Remesh never makes one, and the lesson does not teach which way a face looks
 - Level 6: a body and a rig that were moved, both with the location applied, fail. The origin of a character belongs between its feet
-
-Code:
-
-- [ ] `useDeck.ts`, and `isDue` and `formatGap` in `srs.ts`, are used by no page
 
 Other:
 

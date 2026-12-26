@@ -663,3 +663,4 @@ Tested:
 - All texts for the learner use US spelling now, as Blender does: gray, toward and "period key" on the numpad. A lesson number such as 1-02 is no longer cut in two at the end of a line.
 - The view in a lesson keeps its place when the window changes size, also after it was slid to the side.
 - An accessibility scan (axe) of all pages and six lessons found two small things: a number on the model now says its number to a screen reader, and orange names in the Outliner stand out a little more.
+- Two parts of PLAN.md that were never built are there now. The page Review asks the cards of passed lessons again, each just before it would be forgotten. "Keep your progress" on the page Lessons saves everything the browser remembers to a file and adds such a file to another browser.

@@ -625,10 +625,14 @@ Everything is in `localStorage`. Missing, corrupt or blocked storage reads as em
 | Key | Value |
 | --- | --- |
 | `blearn:progress:v1` | Passed lessons, by lesson id |
-| `blearn:srs:v1` | The review deck, by card |
+| `blearn:srs:v1` | The review cards of passed lessons and when each is due, by lesson id and place in `cards` (`2-03-extrude:0`) |
 | `blearn:step:v1` | The place each lesson was left at, by lesson id: a step id, or `start`, `mistakes`, `exercise` or `review`. A place the lesson no longer has is ignored |
 | `blearn:ticks:v1` | What is ticked in the Unity list of each lesson, by its text |
 | `blearn:tapped:v1` | There once a number on a model was tapped |
+
+The page Review (`ReviewApp.tsx`) asks the cards that are due, one at a time. A pass adds the cards of its lesson. A card that was known comes back after 1 day, 4 days and then ever later, and one that was not known comes again in the same round (`srs.ts`). The home page says how many are due.
+
+"Keep your progress" under the list of lessons saves all of this but the last key to a file (`backup.ts`). Loading such a file adds to what the browser has and removes nothing: a pass stays a pass, and a card keeps the schedule that has come further. The file is read by the same functions as the storage, so a damaged part counts as empty.
 
 ## Result link
 

@@ -41,6 +41,25 @@ export function review(card: Card | undefined, grade: Grade, now = Date.now()): 
 
 export const isDue = (c: Card | undefined, now = Date.now()) => !!c && c.due <= now;
 
+/** The key of a lesson's card in the deck. */
+export const cardId = (lessonId: string, index: number) => `${lessonId}:${index}`;
+
+/** The cards of these lessons that are due, in the order of the course. A card that a lesson no longer has does not count. */
+export const dueCards = (deck: Deck, lessons: { id: string; cards: number }[], now = Date.now()): string[] =>
+  lessons.flatMap(({ id, cards }) => Array.from({ length: cards }, (_, i) => cardId(id, i))).filter((id) => isDue(deck[id], now));
+
+/** Saves one answer and returns the deck with it. It reads the deck again, because another tab may have added cards. */
+export function gradeCard(id: string, grade: Grade, now = Date.now(), storage?: Storage): Deck {
+  const deck = loadDeck(storage);
+  const next = { ...deck, [id]: review(deck[id], grade, now) };
+  try {
+    saveDeck(next, storage);
+  } catch {
+    // Storage is full or blocked, so the answer only lasts until the page closes.
+  }
+  return next;
+}
+
 /** "10 min", "1 day", "4 days", "2 months" */
 export function formatGap(ms: number): string {
   if (ms < 50 * MIN) return `${Math.max(1, Math.round(ms / MIN))} min`;
@@ -54,9 +73,9 @@ export function formatGap(ms: number): string {
 export function loadDeck(storage?: Storage): Deck {
   try {
     const d = JSON.parse((storage ?? localStorage).getItem(SRS_STORE) ?? "null") as Deck | null;
-    if (!d || typeof d !== "object") return {};
+    if (!d || typeof d !== "object" || Array.isArray(d)) return {};
     const out: Deck = {};
-    for (const [id, c] of Object.entries(d)) if (c && typeof c.due === "number" && typeof c.ease === "number") out[id] = c;
+    for (const [id, c] of Object.entries(d)) if (c && [c.due, c.ease, c.interval, c.reps, c.lapses].every(Number.isFinite)) out[id] = c;
     return out;
   } catch {
     return {};

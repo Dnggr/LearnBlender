@@ -10,7 +10,7 @@ import { Confetti, Icon } from "./ui";
 function savedMessage(saved: Recorded): string {
   if (!saved.lesson) return "Your browser blocked saving, so the lesson is not ticked off. Allow this site to store data, then press Send to site in Blender again.";
   if (!saved.cards) return "The lesson is ticked off, but your browser had no room for its review cards.";
-  return "The lesson is ticked off, and its review cards are saved in this browser.";
+  return "The lesson is ticked off, and its cards are waiting for you on the page Review.";
 }
 
 /** Reads the result in the address after `#`, shows it, and saves it if it is a pass. */
@@ -42,6 +42,11 @@ export default function ResultApp() {
           </p>
           {saved && <p className="mt-3 text-muted leading-relaxed">{savedMessage(saved)}</p>}
           <BackLink lesson={verdict.lesson} />
+          {saved?.cards && (
+            <Link href="/review" className="btn btn-ghost mt-3 ml-3 px-6 py-3.5 text-base">
+              Review the cards
+            </Link>
+          )}
         </>
       );
     case "failed":

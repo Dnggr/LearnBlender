@@ -9,4 +9,4 @@ export const LESSONS = generated as unknown as Lesson[];
 
 export const getLesson = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id);
 
-export const LESSON_ROWS: LessonRow[] = LESSONS.map((l) => ({ id: l.id, level: l.level, order: l.order, number: lessonNumber(l), title: l.title }));
+export const LESSON_ROWS: LessonRow[] = LESSONS.map((l) => ({ id: l.id, level: l.level, order: l.order, number: lessonNumber(l), title: l.title, cards: l.cards.length }));

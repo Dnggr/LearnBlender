@@ -389,6 +389,8 @@ export interface LessonRow {
   order: number;
   number: string;
   title: string;
+  /** how many review cards it has */
+  cards: number;
 }
 
 /** The start of a text, to recognise it by. */

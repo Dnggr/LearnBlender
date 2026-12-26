@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { formatGap, isDue, review } from "./srs";
+import { cardId, dueCards, formatGap, gradeCard, isDue, loadDeck, newCard, review, saveDeck } from "./srs";
+import { fakeStorage, throwingStorage } from "./testStorage";
 
 const DAY = 86_400_000;
 
@@ -33,5 +34,20 @@ describe("spaced repetition", () => {
     expect(formatGap(DAY)).toBe("1 day");
     expect(formatGap(4 * DAY)).toBe("4 days");
     expect(formatGap(90 * DAY)).toBe("3 months");
+  });
+  it("finds the due cards in the order of the course, and no card that a lesson lost", () => {
+    const deck = { "b:0": newCard(0), "a:1": newCard(0), "a:0": review(undefined, "good", 0), "a:7": newCard(0), "gone:0": newCard(0) };
+    const lessons = [{ id: "a", cards: 2 }, { id: "b", cards: 1 }];
+    expect(dueCards(deck, lessons, 0)).toEqual(["a:1", "b:0"]);
+    expect(dueCards(deck, lessons, DAY)).toEqual(["a:0", "a:1", "b:0"]);
+  });
+  it("saves an answer without losing what another tab added", () => {
+    const storage = fakeStorage();
+    saveDeck({ [cardId("a", 0)]: newCard(0), [cardId("b", 0)]: newCard(0) }, storage);
+    const next = gradeCard("a:0", "good", 0, storage);
+    expect(next["a:0"].due).toBe(DAY);
+    expect(loadDeck(storage)).toEqual(next);
+    expect(Object.keys(next)).toEqual(["a:0", "b:0"]);
+    expect(gradeCard("a:0", "good", 0, throwingStorage())["a:0"].reps).toBe(1);
   });
 });
