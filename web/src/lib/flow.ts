@@ -25,6 +25,20 @@ export const placeOf = (screen: Screen): string => (screen.kind === "step" ? scr
 export const screenAt = (screens: Screen[], saved: string | null): number =>
   Math.max(0, screens.findIndex((screen) => placeOf(screen) === saved));
 
+/** What an entry of the browser's history keeps of a lesson: which one, and the place in it. */
+export interface PlaceInHistory {
+  blearn?: { lesson: string; place: string };
+}
+
+/**
+ * The place that an address or an entry of the browser's history stands for, or null. The entry wins from a step after
+ * `#` (`/learn/2-03-extrude#s5`), which is only where the learner came in.
+ */
+export function placeInHistory(lessonId: string, state: PlaceInHistory | null, hash: string): string | null {
+  if (state?.blearn?.lesson === lessonId) return state.blearn.place;
+  return hash.slice(1) || null;
+}
+
 const NAMES = { start: "Start", mistakes: "Common mistakes", exercise: "Your turn", review: "Review" };
 
 export const labelOf = (screen: Screen, screens: Screen[]): string =>

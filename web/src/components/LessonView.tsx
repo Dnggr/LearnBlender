@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { animatorBounds } from "@/lib/animator";
 import type { Build } from "@/lib/build";
-import { isSecondTap, labelOf, placeOf, screenAt, screensOf } from "@/lib/flow";
+import { isSecondTap, labelOf, placeInHistory, placeOf, screenAt, screensOf, type PlaceInHistory } from "@/lib/flow";
 import { buildUrl, exerciseFrame, frameForStep, ghostForStep } from "@/lib/frames";
 import { hotspotsForModel } from "@/lib/hotspots";
 import { layoutOf } from "@/lib/keyframes";
@@ -103,15 +103,22 @@ export default function LessonView({ lesson, nextId }: { lesson: Lesson; nextId?
     setChange(next.kind === "step" && !renderOf(lesson, next) ? stepChange(lesson, next.stepId, frame) : null);
   };
 
-  // Come back to the screen from last time.
+  /** The place that this entry of the browser's history stands for, if this lesson has it. */
+  const placeHere = () => screens.map(placeOf).find((one) => one === placeInHistory(lesson.id, history.state, location.hash)) ?? null;
+  /** The entry as it is, with a place in it. Next keeps its own things there. */
+  const entryAt = (index: number) => ({ ...history.state, blearn: { lesson: lesson.id, place: placeOf(screens[index]) } }) satisfies PlaceInHistory;
+
+  // Come back to the screen of this entry of the history, or else to the one from last time.
   const comeBack = useEffectEvent(() => {
     setCue(!hasTapped());
-    show(screenAt(screens, loadStep(lesson.id, screens.map(placeOf))));
+    const index = screenAt(screens, placeHere() ?? loadStep(lesson.id, screens.map(placeOf)));
+    history.replaceState(entryAt(index), "");
+    show(index);
   });
   // eslint-disable-next-line react-hooks/set-state-in-effect -- the server can't know what this browser saved
   useEffect(() => comeBack(), [lesson]);
 
-  const goTo = (index: number) => {
+  const showAndRemember = (index: number) => {
     const focused = document.activeElement!;
     const fromBar = bar.current!.contains(focused);
     // Safari gives a tapped button no focus, so then there is none to lose. The list gives its focus back by itself.
@@ -123,6 +130,25 @@ export default function LessonView({ lesson, nextId }: { lesson: Lesson; nextId?
     // Back, or Next at the last screen, may be gone. What took its place gets the focus.
     if (hadFocus && document.activeElement === document.body) (fromBar ? bar.current!.querySelector<HTMLElement>("[data-forward]") : text.current)!.focus();
   };
+
+  /** Goes to a screen. Each one is an entry in the browser's history, so its Back button goes one screen back. */
+  const goTo = (index: number) => {
+    if (index !== at) history.pushState(entryAt(index), "", location.pathname);
+    showAndRemember(index);
+  };
+
+  /** Back or Forward of the browser. On the way out of the lesson the entry is of another page. */
+  const onHistory = useEffectEvent(() => {
+    const place = placeHere();
+    if (place === null || place === placeOf(screen)) return;
+    setListOpen(false);
+    showAndRemember(screenAt(screens, place));
+  });
+  useEffect(() => {
+    const listener = () => onHistory();
+    window.addEventListener("popstate", listener);
+    return () => window.removeEventListener("popstate", listener);
+  }, []);
 
   /**
    * Opens a part, which plays at once. The part that is open starts again. The numbers are hidden while it plays, so
