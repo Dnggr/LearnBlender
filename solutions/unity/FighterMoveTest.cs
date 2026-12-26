@@ -28,7 +28,8 @@ namespace UnityEngine {
     if(from!="Any State"&&from!=now||a.Groups["exit"].Success&&!(Ends.ContainsKey(now)&&t>Ends[now])||when!=""&&on.Contains(when)!=(must!="false"))continue;
     if(must=="")on.Remove(when);
     Go(a.Groups["to"].Value);return;}}}
- public class MonoBehaviour{public Transform transform=new Transform();public Animator a=new Animator();public T GetComponent<T>() where T:class=>a as T;}
+ public class CharacterController{public Vector3 last;public int calls;public bool SimpleMove(Vector3 v){last=v;calls++;return true;}}
+ public class MonoBehaviour{public Transform transform=new Transform();public Animator a=new Animator();public CharacterController c;public T GetComponent<T>() where T:class=>a as T??c as T;}
 }
 namespace UnityEngine.InputSystem{public class Key{public bool isPressed,wasPressedThisFrame;}
  public class Keyboard{public static Keyboard current;public Key wKey=new Key(),aKey=new Key(),sKey=new Key(),dKey=new Key(),hKey=new Key(),spaceKey=new Key();}}
@@ -46,4 +47,7 @@ class Test{static void Is(string w,bool ok){Console.WriteLine((ok?"ok   ":"FAIL 
   k.dKey.isPressed=true;var from=f.transform.position;run(50);var d=new UnityEngine.Vector3(f.transform.position.x-from.x,0,f.transform.position.z-from.z);Is("W and D are not faster, and it turns by 45",Math.Abs(d.magnitude-1.2f)<0.001&&Math.Abs(f.transform.rotation.yaw-45)<0.01);
   f.a.log.Clear();k.spaceKey.wasPressedThisFrame=true;from=f.transform.position;run(3);k.spaceKey.wasPressedThisFrame=true;run(20);k.spaceKey.wasPressedThisFrame=true;run(20);Is("one attack from three presses, on the spot",string.Join(",",f.a.log)=="Attack"&&f.transform.position==from);
   k.hKey.wasPressedThisFrame=true;run(8);Is("a hit stops the attack",f.a.now=="Hit");k.spaceKey.wasPressedThisFrame=true;run(60);Is("after the hit it walks on, with no late attack",string.Join(",",f.a.log)=="Attack,Hit,Idle,Walk");
-  k.wKey.isPressed=k.dKey.isPressed=false;run(20);from=f.transform.position;run(20);Is("no key: it stands in Idle",f.a.now=="Idle"&&f.transform.position==from);}}
+  k.wKey.isPressed=k.dKey.isPressed=false;run(20);from=f.transform.position;run(20);Is("no key: it stands in Idle",f.a.now=="Idle"&&f.transform.position==from);
+  var c=f.c=new UnityEngine.CharacterController();T.GetMethod("Awake",P).Invoke(f,null);k.wKey.isPressed=k.dKey.isPressed=true;from=f.transform.position;run(50);
+  Is("with a Character Controller, that one moves it, at 1.2 m in one second",f.transform.position==from&&c.calls==50&&Math.Abs(c.last.magnitude-1.2f)<0.001);
+  k.wKey.isPressed=k.dKey.isPressed=false;run(20);Is("it is still pulled down while it stands",c.calls==70&&c.last.magnitude==0);}}

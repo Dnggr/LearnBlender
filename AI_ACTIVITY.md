@@ -721,3 +721,4 @@ Tested:
 - The Blearn tab picks a lesson from a menu of levels. The one long list ended at 5-01 on a small screen.
 - Lessons 10-06 and 10-07 were played by somebody who had not written them. A beaten enemy no longer sinks into the floor, the F key stops the fighter at once, and 10-06 no longer lets the learner delete the whole scene by mistake.
 - Every first step that needs a starter file now says to pick the lesson first. After a restart the panel shows the lesson of last time.
+- Somebody who knows Unity read every Unity step of levels 8 to 10. FighterMove.cs uses a Character Controller when the fighter has one, because without it the fighter walked through every wall of the arena. The lessons now also say what happens to the clips when fighter.fbx is replaced. All of this still has to be tried in Unity; docs/STATUS.md lists it by risk.

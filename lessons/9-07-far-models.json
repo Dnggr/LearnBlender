@@ -294,7 +294,7 @@
     },
     {
       "id": "s19",
-      "text": "Open your Unity project from level 8. Drag rock.fbx into the folder Assets, and from there into the Hierarchy window. Click rock there. The Inspector shows a part that you never added: LOD Group. Unity made it, because the names end in _LOD0, _LOD1 and _LOD2.",
+      "text": "Open your Unity project from level 8. Drag rock.fbx into the folder Assets, and from there into the Hierarchy window. Click rock there and set its Position Z to 4, away from your fighter. The Inspector shows a part that you never added: LOD Group. Unity made it, because the names end in _LOD0, _LOD1 and _LOD2.",
       "model": "start",
       "mode": "unity",
       "panel": {
@@ -351,7 +351,7 @@
     },
     {
       "id": "s22",
-      "text": "Click Add Component, type Mesh Collider and click it in the list. Tick Convex. Thin green lines show the shape in the Scene window. The player bumps into it, whichever rock you see. Your crates can fall on it too.",
+      "text": "Click Add Component, type Mesh Collider and click it in the list. Tick Convex. Thin green lines show the shape in the Scene window. A player can bump into it, whichever rock you see. Your fighter still walks through it. You change that at the end of lesson 9-08.",
       "model": "bumper",
       "mode": "unity",
       "panel": {

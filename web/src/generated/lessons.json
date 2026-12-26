@@ -62769,7 +62769,7 @@
       },
       {
         "id": "s12",
-        "text": "In the Hub, open the tab Installs and click Install Editor. Take the newest Unity 6 with LTS behind its number. LTS means that this version gets repairs for a long time. The download is big, so it takes a while.",
+        "text": "In the Hub, open the tab Installs and click Install Editor. Take the newest Unity 6 with LTS behind its number. LTS means that this version gets repairs for a long time. If a window asks which modules to add, leave the ticks as they are. The download is big, so it takes a while.",
         "model": "ready",
         "mode": "object",
         "select": [
@@ -62779,7 +62779,7 @@
       },
       {
         "id": "s13",
-        "text": "Open the tab Projects and click New project. Choose the template Universal 3D. Type a name, for example Arena, and click Create project. The first start takes some minutes. Keep this project for all of level 8.",
+        "text": "Open the tab Projects and click New project. Choose the template Universal 3D. If there is a button Download template, click it first. Type a name, for example Arena, and click Create project. The first start takes some minutes. Keep this project for all of level 8.",
         "model": "ready",
         "mode": "object",
         "select": [
@@ -63092,7 +63092,7 @@
       },
       {
         "see": "Beside a cube from Unity it has the right size.",
-        "fix": "Choose GameObject > 3D Object > Cube. That cube is 1 meter big. If your brazier is far too big or small, look at its Dimensions in Blender with N."
+        "fix": "Choose GameObject > 3D Object > Cube. That cube is 1 meter big. Set its Position to 1.5, 0.5, 0, or it can hide the brazier. If your brazier is far too big or small, look at its Dimensions in Blender with N."
       },
       {
         "see": "Nothing else came along: no crate, no camera, no light.",
@@ -63435,7 +63435,7 @@
       },
       {
         "id": "s12",
-        "text": "Hold the mouse over the Scene window. Press F to see the chest, and W for the Move tool. The blue arrow is Z, and in Unity Z is forward. It comes out of the lock. When a script says forward, the chest now looks in the right direction.",
+        "text": "Click the chest in the Hierarchy window. With the mouse over the Scene window, press F to see it, and W for the Move tool. The blue arrow is Z, and in Unity Z is forward. It comes out of the lock. When a script says forward, the chest now looks in the right direction.",
         "key": "F, W",
         "model": "unity",
         "mode": "unity"
@@ -64178,7 +64178,7 @@
       },
       {
         "id": "s12",
-        "text": "Choose a clip and look at the bottom of the Inspector. There is a small window with your fighter and a play button. Look at each clip once. The walk must go on without a jump, and the feet must stay on the floor.",
+        "text": "Choose a clip and look at the bottom of the Inspector. There is a small window with your fighter and a play button. If you see only a bar, drag it up. Look at each clip once. The walk must go on without a jump, and the feet must stay on the floor.",
         "model": "guard",
         "mode": "unity",
         "clip": "fight"
@@ -64281,6 +64281,10 @@
       {
         "problem": "The walk stops after one second.",
         "fix": "Click fighter.fbx, open the tab Animation, choose Rig|Walk, tick Loop Time and click Apply."
+      },
+      {
+        "problem": "You exported again, and now a clip ends too early or stands still at its end.",
+        "fix": "Unity keeps the old length of each clip. Click fighter.fbx, open the tab Animation and choose the clip. End must be the last frame of the clip in Blender, minus 1. Type it and click Apply."
       },
       {
         "problem": "Your changes in the Inspector are gone.",
@@ -65194,7 +65198,7 @@
       },
       {
         "id": "s14c",
-        "text": "Is your brazier still in the scene? It stands in the same place as the fighter. Click it in the Hierarchy window and set its Position X to 2.",
+        "text": "Is your brazier still in the scene? It stands in the same place as the fighter. Click it in the Hierarchy window and set its Position X to 2. Is your signpost there too? Set its Position X to 4.",
         "model": "guard",
         "mode": "unity",
         "panel": {
@@ -65272,7 +65276,7 @@
       },
       {
         "id": "s17",
-        "text": "Click the fighter. The script is in the Inspector now, with the numbers Speed and Turn Speed. Speed is 1.2, because in the walk clip the feet go back about 1.2 meters in one second. If both are the same, the feet do not slide.",
+        "text": "Click the fighter. The script is in the Inspector now, with the numbers Speed and Turn Speed. Speed is 1.2, because in the walk clip the feet go back about 1.2 meters in one second. If both are the same, the feet do not slide. Press Ctrl + S to save the scene.",
         "model": "guard",
         "mode": "unity",
         "panel": {
@@ -75681,7 +75685,7 @@
       },
       {
         "id": "s19",
-        "text": "Open your Unity project from level 8. Drag rock.fbx into the folder Assets, and from there into the Hierarchy window. Click rock there. The Inspector shows a part that you never added: LOD Group. Unity made it, because the names end in _LOD0, _LOD1 and _LOD2.",
+        "text": "Open your Unity project from level 8. Drag rock.fbx into the folder Assets, and from there into the Hierarchy window. Click rock there and set its Position Z to 4, away from your fighter. The Inspector shows a part that you never added: LOD Group. Unity made it, because the names end in _LOD0, _LOD1 and _LOD2.",
         "model": "start",
         "mode": "unity",
         "panel": {
@@ -75760,7 +75764,7 @@
       },
       {
         "id": "s22",
-        "text": "Click Add Component, type Mesh Collider and click it in the list. Tick Convex. Thin green lines show the shape in the Scene window. The player bumps into it, whichever rock you see. Your crates can fall on it too.",
+        "text": "Click Add Component, type Mesh Collider and click it in the list. Tick Convex. Thin green lines show the shape in the Scene window. A player can bump into it, whichever rock you see. Your fighter still walks through it. You change that at the end of lesson 9-08.",
         "model": "bumper",
         "mode": "unity",
         "panel": {
@@ -77415,11 +77419,11 @@
       },
       {
         "see": "The fighter from level 8 stands on the floor and not in it.",
-        "fix": "The slabs are 20 cm high. Set his Position Y to 0.2."
+        "fix": "The slabs are 20 cm high. Set his Position Y to 0.2. If the ground flickers, delete the Plane from lesson 8-04: it lies in the same place."
       },
       {
-        "see": "The arena has green lines when you click a piece with a Mesh Collider, so nobody walks through a wall.",
-        "fix": "In the Hierarchy window, open arena and select all its parts with Shift. Click Add Component and choose Mesh Collider. Leave Convex off, because nothing here moves."
+        "see": "The fighter stops at the walls.",
+        "fix": "In the Hierarchy window, open arena and select all its parts with Shift. Click Add Component and choose Mesh Collider. Leave Convex off. Then click the fighter, add the component Character Controller and set Center to 0, 0.98, 0, Radius to 0.3 and Height to 1.8. If he still walks through walls, download FighterMove.cs again in lesson 8-04."
       }
     ],
     "hints": [
@@ -85649,7 +85653,7 @@
       },
       {
         "id": "s19",
-        "text": "Press play, click into the picture of the game and press Space. You must see this:\n- The sword goes back, and the enemy still stands.\n- The sword comes forward, and in that moment the enemy flies back.\n- The Console window says: Enemy was hit. Health: 2.\nAfter the third blow the enemy falls on its back.",
+        "text": "Press play, click into the picture of the game and press Space. You see:\n- The sword goes back, and the enemy still stands.\n- The sword comes forward, and in that moment the enemy flies back.\n- The Console, a tab beside Project, says: Enemy was hit. Health: 2.\nAfter the third blow the enemy falls on its back.",
         "key": "Space",
         "model": "facing",
         "mode": "unity",
@@ -85792,6 +85796,14 @@
       {
         "problem": "Both fighters attack when you press Space.",
         "fix": "Click Enemy. Fighter Move is still in its Inspector. Click its three dots and choose Remove Component."
+      },
+      {
+        "problem": "The attack in Unity stops too early, or the fighter stands still after it.",
+        "fix": "Your new clip has another length, and Unity keeps the old one. Click fighter.fbx, open the tab Animation and choose Rig|Attack. End must be the last frame in Blender, minus 1. Then click Apply."
+      },
+      {
+        "problem": "In your arena, the fighters stand in the floor.",
+        "fix": "The slabs of lesson 9-08 are 20 cm high. Set Position Y to 0.2 for both fighters."
       },
       {
         "problem": "Rig|Heavy is not among the clips in Unity.",

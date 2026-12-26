@@ -128,7 +128,7 @@
     },
     {
       "id": "s12",
-      "text": "In the Hub, open the tab Installs and click Install Editor. Take the newest Unity 6 with LTS behind its number. LTS means that this version gets repairs for a long time. The download is big, so it takes a while.",
+      "text": "In the Hub, open the tab Installs and click Install Editor. Take the newest Unity 6 with LTS behind its number. LTS means that this version gets repairs for a long time. If a window asks which modules to add, leave the ticks as they are. The download is big, so it takes a while.",
       "model": "ready",
       "mode": "object",
       "select": ["brazier"],
@@ -136,7 +136,7 @@
     },
     {
       "id": "s13",
-      "text": "Open the tab Projects and click New project. Choose the template Universal 3D. Type a name, for example Arena, and click Create project. The first start takes some minutes. Keep this project for all of level 8.",
+      "text": "Open the tab Projects and click New project. Choose the template Universal 3D. If there is a button Download template, click it first. Type a name, for example Arena, and click Create project. The first start takes some minutes. Keep this project for all of level 8.",
       "model": "ready",
       "mode": "object",
       "select": ["brazier"],
@@ -350,7 +350,7 @@
     },
     {
       "see": "Beside a cube from Unity it has the right size.",
-      "fix": "Choose GameObject > 3D Object > Cube. That cube is 1 meter big. If your brazier is far too big or small, look at its Dimensions in Blender with N."
+      "fix": "Choose GameObject > 3D Object > Cube. That cube is 1 meter big. Set its Position to 1.5, 0.5, 0, or it can hide the brazier. If your brazier is far too big or small, look at its Dimensions in Blender with N."
     },
     {
       "see": "Nothing else came along: no crate, no camera, no light.",
