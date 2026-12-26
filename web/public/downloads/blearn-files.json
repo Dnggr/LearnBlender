@@ -1,6 +1,7 @@
 {
   "zip": "blearn-0.1.0.zip",
   "files": {
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "__init__.py": "e261701b38240f153404402cd87557ea86d91592b45dce03703b45eee8655c70",
     "animation_rules.py": "d3a3600a6d0ef58c845a0165e98173c52a26ad44fc386c9556b0862f3eac5869",
     "blender_manifest.toml": "41fa4ee8c7b9489f8df7a908de10f372090b256a83cdfe5cce426b4501cb0a0c",

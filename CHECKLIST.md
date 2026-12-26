@@ -76,7 +76,7 @@ Reported on 2026-12-24 and not fixed. The ids match `docs/reports/2026-12-24/`.
 - X-3: after four lost WebGL contexts the viewer stops until the page is reloaded, even if each recovery worked. On a graphics card shared with Blender over a long session, "This device can't show the 3D model" can be wrong. Count only losses that come close together, or offer Try again.
 - X-5: `sync:check` compares the files inside the zip with a saved list, but not the zip's own bytes. Committing the new list without the new zip passes. Store the zip's SHA-256 in the list as well.
 - R-13: scale inherited from a scaled parent passes. Harmless here; decide before the export lessons.
-- R-17: the add-on declares GPL-3.0-or-later, but the repo and the zip hold no licence text. The owner should choose the licence for the whole repo before sharing it.
+- R-17, done on 2026-12-26: the owner chose GPL-3.0-or-later for the whole repo. The text is in `LICENSE` and in the zip.
 
 Small gaps left from the task reviews:
 

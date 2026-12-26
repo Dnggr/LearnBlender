@@ -60,7 +60,11 @@ export default function ExtensionPage() {
         <a href={`/downloads/blearn-${VERSION}.zip`} download className="btn btn-primary mt-8 px-6 py-3.5 text-base">
           Download for Blender
         </a>
-        <p className="mt-3 text-sm text-muted">Version {VERSION}. Needs Blender 5.2 LTS or newer.</p>
+        <p className="mt-3 text-sm text-muted">Version {VERSION}. Needs Blender 5.2 LTS or newer. Free software under the{" "}
+          <a href="https://www.gnu.org/licenses/gpl-3.0.html" className="text-accent-text underline underline-offset-4">
+            GPL, version 3 or later
+          </a>
+          .</p>
 
         <h2 className="mt-12 font-display text-2xl font-semibold">Install it</h2>
         <ol className="mt-5 grid gap-6">

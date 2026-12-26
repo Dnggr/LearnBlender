@@ -49,6 +49,19 @@ There are 8 levels and 53 lessons. Each level ends in a project, and passing the
 | 7. Animation | 8 | Keyframes, Graph Editor, timing, bouncing ball, idle, walk, attack | Idle, walk and attack clips | Keyframe range, first and last pose match, clip names |
 | 8. Into Unity | 4 | FBX export, scale and axes, clips, Animator setup | Fighter moving in Elemental Bound | Applied transforms, export settings, clip list |
 
+**Added on 2026-12-26: level 9, "Build a world".** The first eight levels make props and a fighter, but not the place they stand in. Level 9 makes that place, an arena of ruins, with tools that no lesson used so far. It came after the plan, so the numbers of the other lessons and the progress of learners stay as they are. Geometry nodes, which the plan left out of version 1, are now one lesson.
+
+| Lesson | Skill | You build | What the extension checks |
+| --- | --- | --- | --- |
+| 9-01 | Snapping and a grid | A kit of wall and floor pieces that fit | Sizes on the grid, origins in the corner, pieces that meet without a gap |
+| 9-02 | Boolean modifier | A gate in a wall | The opening goes through, the cutter is hidden from the render, clean faces |
+| 9-03 | Curves | A rope or a chain, and a bent iron bracket | A real curve with thickness, few enough points |
+| 9-04 | Proportional editing | A hill for the arena | Smooth slopes, a flat middle, no holes |
+| 9-05 | Geometry Nodes | Stones scattered over the ground | A node group with points and instances, different turns and sizes |
+| 9-06 | One color picture | A palette for the whole kit | One material, each face on one color |
+| 9-07 | Models for far away | A rock with three levels of detail and a simple collision model | Names for Unity, fewer triangles each time, the same outline |
+| 9-08 | Project | An arena of ruins for your fighter | All of the above, in one scene |
+
 Level 8 finishes inside Unity. The extension checks the Blender side, and you tick a short checklist for the Unity side.
 
 ## Lesson format

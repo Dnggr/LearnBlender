@@ -1,6 +1,7 @@
 {
   "name": "blearn",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
     "sync": "node scripts/sync-lessons.mjs",

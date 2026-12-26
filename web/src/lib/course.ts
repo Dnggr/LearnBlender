@@ -17,6 +17,7 @@ export const LEVELS: Level[] = [
   { number: 6, name: "Rigging", learn: "Armatures, parenting, weight painting, constraints, IK and Rigify." },
   { number: 7, name: "Animation", learn: "Keyframes, the Graph Editor and timing, then a bouncing ball, an idle, a walk and an attack." },
   { number: 8, name: "Into Unity", learn: "FBX export, scale and axes, animation clips and the Animator." },
+  { number: 9, name: "Build a world", learn: "Modular pieces, Boolean, curves, hills, Geometry Nodes, one color picture for all, and light models for far away." },
 ];
 
 type Placed = Pick<Lesson, "id" | "level" | "order">;

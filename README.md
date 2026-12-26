@@ -101,4 +101,6 @@ Nothing is online yet, so `siteUrl` in `blearn.config.json` is `http://localhost
 
 ## License
 
-The extension names GPL-3.0-or-later in its manifest, which extensions.blender.org asks for. The repository itself has no license file yet, so for the site and the lessons nobody else has a right to use them. That is for the owner to decide.
+Blearn is free software under the GNU General Public License, version 3 or any later version (GPL-3.0-or-later). That goes for everything in this repository: the site, the extension, the lessons, the models and the pictures. The full text is in [LICENSE](LICENSE), and a copy of it is in the extension zip.
+
+In short: anyone may use, change and share Blearn, also for money. Who shares a changed version must give its source under the same license. There is no warranty. What you make in Blender with the help of a lesson is yours.
