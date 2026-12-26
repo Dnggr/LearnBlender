@@ -51468,7 +51468,7 @@
       },
       {
         "id": "s4",
-        "text": "Press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.\nThen press the period key on the numpad, or choose View > Frame Selected. The foot comes close. Turn the wheel a little toward you until you see the whole boot.",
+        "text": "Press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.\nThen press the period key on the numpad, or choose View > Frame Selected. Turn the wheel a little toward you until you see the whole boot.\nYou read Foot.R there, because the feet lie behind each other. Foot.L is still selected.",
         "key": "Numpad 3",
         "menu": "View > Viewpoint > Right",
         "model": "rest",
@@ -51606,7 +51606,7 @@
       },
       {
         "id": "s13",
-        "text": "Hold the left mouse button and paint over each corner of the boot, until the toe and all of the sole are red. The color change at the ankle may stay.\nThe brush paints only what you see, so turn the view for the other side, the back and the sole.",
+        "text": "Hold the left mouse button and paint over each corner of the boot, until the toe and all of the sole are red. The color change at the ankle may stay.\nThen turn the view for the other side, the back and the sole. Keep the mouse on the boot, or you also paint the body behind it.",
         "model": "red",
         "mode": "weight",
         "select": [
@@ -52846,7 +52846,7 @@
       },
       {
         "id": "s5",
-        "text": "You need a handle for the foot. Press Tab for Edit Mode. Click Foot.L, the bone in the boot. The left foot lies in front of the right one here.\nThe name of the active bone is at the top left of the viewport. Does it say Foot.R? Then click once more.",
+        "text": "You need a handle for the foot. Press Tab for Edit Mode. Click Foot.L, the bone in the boot. The left foot lies in front of the right one here.\nThe name beside the bone stays Foot.R, so read the name of the active bone at the top left of the viewport. Is that Foot.R? Then click once more.",
         "key": "Tab",
         "model": "rest",
         "mode": "edit",
@@ -53190,7 +53190,7 @@
       },
       {
         "id": "s20",
-        "text": "Press Numpad 1. Click Knee Pole.L, press G, move the mouse to the side and click. The knee follows. Then press Alt + G to put the pole back.",
+        "text": "Move the mouse back over the fighter and press Numpad 1. Click Knee Pole.L, press G, move the mouse to the side and click. The knee follows. Then press Alt + G to put the pole back.",
         "key": "Alt + G",
         "menu": "Pose > Clear Transform > Location",
         "model": "poled",
@@ -55011,7 +55011,7 @@
       },
       {
         "id": "s18",
-        "text": "Click a bone, hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint. Press Numpad 3.\n- Turn on Auto Normalize and the X at the top right.\n- Hold Alt and click Head. Paint the face red.\n- Hold Alt and click Foot.L, twice if you get the handle. Paint the boot red below the ankle.\nStuck? Lesson 6-03.",
+        "text": "Click a bone, but not at the same spot as before. Hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint. Press Numpad 3.\n- Turn on Auto Normalize and the X at the top right.\n- Hold Alt and click Head. Paint the face red.\n- Hold Alt and click Foot.L, twice if you get the handle. Paint the boot red below the ankle.\nStuck? Lesson 6-03.",
         "key": "Ctrl + Tab",
         "model": "red",
         "mode": "weight",
