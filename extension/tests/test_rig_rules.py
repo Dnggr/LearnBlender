@@ -344,6 +344,11 @@ class RigRuleTests(unittest.TestCase):
         self.check("only_modifiers", '"Body" still has "Mirror"', name="Body", types=["ARMATURE"])
         body.modifiers.remove(body.modifiers["Mirror"])
         self.check("only_modifiers", name="Body", types=["ARMATURE"])
+        # Shade Auto Smooth in a Japanese Blender: only the node group keeps its English name.
+        nodes = body.modifiers.new("角度でスムーズ", "NODES")
+        self.check("only_modifiers", '"Body" still has "角度でスムーズ"', name="Body", types=["ARMATURE"])
+        nodes.node_group = bpy.data.node_groups.new("Smooth by Angle", "GeometryNodeTree")
+        self.check("only_modifiers", name="Body", types=["ARMATURE"])
 
     def test_bones_per_point_and_sums(self):
         _obj, body = self.bound()

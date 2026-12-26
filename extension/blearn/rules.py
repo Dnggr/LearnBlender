@@ -1119,8 +1119,13 @@ _NOT_COUNTED = {"CAMERA", "LIGHT"}
 
 
 def only_shades(modifier) -> bool:
-    """Whether a modifier changes only the shading, as the one that Shade Auto Smooth adds."""
-    return modifier.type in ("WEIGHTED_NORMAL", "NORMAL_EDIT") or modifier.name.startswith("Smooth by Angle")
+    """Whether a modifier changes only the shading, as the one that Shade Auto Smooth adds.
+
+    A Blender in another language translates the name of that modifier, but not the name of its node group.
+    """
+    if modifier.type in ("WEIGHTED_NORMAL", "NORMAL_EDIT"):
+        return True
+    return modifier.type == "NODES" and modifier.node_group is not None and modifier.node_group.name.startswith("Smooth by Angle")
 
 
 def _shown_with_more(context, obj) -> bool:

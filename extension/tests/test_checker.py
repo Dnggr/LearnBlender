@@ -1,6 +1,7 @@
 import json
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import bpy
 
@@ -125,6 +126,16 @@ class CheckerTests(unittest.TestCase):
         results = self.run_checks(checks)
         self.assertEqual([r["ok"] for r in results], [True, False, True, True, True, True])
         self.assertRegex(results[1]["detail"], r"^This check could not run: .*nonsense")
+
+    def test_an_error_beside_a_rule_does_not_stop_the_check(self):
+        """What looks for the place of a problem or for its advice can fail as a rule can."""
+        scenes.make_bench(legs=3)
+        for name in ("place_of", "nothing_to_judge"):
+            with self.subTest(name), mock.patch.object(checker, name, side_effect=ReferenceError("gone")):
+                results = self.run_checks()
+                self.assertEqual([r["ok"] for r in results], [True, True, True, False, True, True])
+                self.assertEqual((results[3]["detail"], results[3]["has_place"]), ("Rests on 3 places, needs 4", name != "place_of"))
+                self.assertEqual(results[3]["hint"], self.lesson["checks"][3]["hint"])
 
     def test_results_keep_lesson_order_and_labels(self):
         results = self.run_checks()

@@ -24,6 +24,12 @@ _last_results: dict | None = None
 _picked_lesson: str | None = None
 
 
+def _preferences():
+    """The settings of this extension, or None where it runs without being installed."""
+    addon = bpy.context.preferences.addons.get(__package__)
+    return addon.preferences if addon else None
+
+
 def current_results(context) -> list[dict] | None:
     """Return the last Check's results if they are for the selected lesson."""
     if _last_results and _last_results["lesson_id"] == context.window_manager.blearn_lesson:
@@ -40,6 +46,10 @@ def _set_last_results(value: dict | None):
 def _on_lesson_change(window_manager, _context):
     global _picked_lesson
     _picked_lesson = window_manager.blearn_lesson
+    preferences = _preferences()
+    if preferences and preferences.lesson != _picked_lesson:
+        preferences.lesson = _picked_lesson
+        bpy.context.preferences.is_dirty = True  # so that Blender saves them when it closes
     if _last_results and _last_results["lesson_id"] != window_manager.blearn_lesson:
         _set_last_results(None)
 
@@ -73,7 +83,14 @@ class BLEARN_OT_check(bpy.types.Operator):
 
     def execute(self, context):
         lesson = _selected_lesson(context)
-        results = run_checks(context, lesson)
+        # A heavy model takes a while, and Blender stands still in that time.
+        if context.window:
+            context.window.cursor_modal_set("WAIT")
+        try:
+            results = run_checks(context, lesson)
+        finally:
+            if context.window:
+                context.window.cursor_modal_restore()
         _set_last_results({"lesson_id": lesson["id"], "results": results})
         passed, total = summarize(results)
         self.report({"INFO"}, f"{passed} / {total} checks passed")
@@ -90,22 +107,33 @@ class BLEARN_OT_load_starter(bpy.types.Operator):
     @classmethod
     def poll(cls, context):
         lesson = _selected_lesson(context)
-        return lesson is not None and lessons.starter_path(lesson) is not None
+        if lesson is None:
+            return False
+        if lessons.starter_path(lesson):
+            return True
+        cls.poll_message_set("The starter file is missing. Install the Blearn extension again" if lesson.get("starter") else "This lesson has no starter file")
+        return False
 
     def execute(self, context):
         path = lessons.starter_path(_selected_lesson(context))
         if context.mode != "OBJECT":
             bpy.ops.object.mode_set(mode="OBJECT")
-        with bpy.data.libraries.load(str(path), link=False) as (source, target):
-            target.objects = source.objects
-            # Clips that no object plays right now. The others come with their object.
-            target.actions = source.actions
-            names = list(source.objects)
+        try:
+            with bpy.data.libraries.load(str(path), link=False) as (source, target):
+                target.objects = source.objects
+                # Clips that no object plays right now. The others come with their object.
+                target.actions = source.actions
+                names = list(source.objects)
+        except OSError:
+            self.report({"ERROR"}, "The starter file can't be read. Install the Blearn extension again")
+            return {"CANCELLED"}
 
         for obj in context.selected_objects:
             obj.select_set(False)
+        # Nothing can be put into a collection that is linked from another file.
+        collection = context.collection if context.collection.is_editable else context.scene.collection
         for obj in target.objects:
-            context.collection.objects.link(obj)
+            collection.objects.link(obj)
             obj.select_set(True)
             context.view_layer.objects.active = obj
         for action in target.actions:
@@ -293,6 +321,8 @@ class BlearnPreferences(bpy.types.AddonPreferences):
         name="Site address",
         description="Leave empty to use the built-in address",
     )
+    # The lesson of the last time, so that nobody has to look for it after a restart.
+    lesson: bpy.props.StringProperty(options={"HIDDEN"})
 
     def draw(self, _context):
         self.layout.prop(self, "site_url")
@@ -311,6 +341,7 @@ _register_classes, _unregister_classes = bpy.utils.register_classes_factory(
 
 
 def register():
+    global _picked_lesson
     # Read the lessons first, so a broken one can't leave the add-on half registered.
     items = [(item["id"], _heading(item), "") for item in lessons.all_lessons()]
     _register_classes()
@@ -322,6 +353,11 @@ def register():
         update=_on_lesson_change,
     )
     bpy.app.handlers.load_post.append(_on_file_load)
+    preferences = _preferences()
+    # When Blender starts, it opens a file after this, and _on_file_load picks the lesson.
+    if preferences and lessons.get_lesson(preferences.lesson):
+        _picked_lesson = preferences.lesson
+        bpy.context.window_manager.blearn_lesson = _picked_lesson
 
 
 def unregister():
