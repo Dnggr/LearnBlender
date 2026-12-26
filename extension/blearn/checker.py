@@ -2,7 +2,7 @@
 
 import traceback
 
-from . import arena_rules, body_rules, ground_rules, kit_rules, lod_rules, node_rules, palette_rules  # noqa: F401  they only add their rules to RULES
+from . import arena_rules, body_rules, ground_rules, hit_rules, kit_rules, lod_rules, node_rules, palette_rules  # noqa: F401  they only add their rules to RULES
 from .animation_rules import nothing_to_judge
 from .curve_rules import is_a_curve
 from .fbx_rules import no_fbx_to_judge

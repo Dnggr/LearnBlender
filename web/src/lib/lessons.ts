@@ -176,7 +176,7 @@ export interface PanelPicture {
   /** what the Inspector is about, as its top line says it */
   of?: string;
   /** for the Data tab: what the active object is, which gives the tab its picture */
-  kind?: "camera" | "light" | "armature" | "mesh" | "curve";
+  kind?: "camera" | "light" | "armature" | "mesh" | "curve" | "empty";
   /** the learner clicks the tab itself in the step */
   point?: true;
   /** the step takes away what the learner clicks, so the panel is shown as it was before */
@@ -230,8 +230,10 @@ export interface TimelinePicture extends Diamonds {
   start?: number;
   end?: number;
   rows?: ChannelRow[];
-  /** what the learner uses in the step. A number is the diamond at that frame */
-  point?: ("start" | "end" | "frame" | "playhead" | "view" | number)[];
+  /** the markers of the scene, with their names. Only the Timeline shows them here */
+  markers?: { frame: number; name: string }[];
+  /** what the learner uses in the step. A number is the diamond at that frame, and "marker" the menu with that name */
+  point?: ("start" | "end" | "frame" | "playhead" | "view" | "marker" | number)[];
 }
 
 export interface Step {

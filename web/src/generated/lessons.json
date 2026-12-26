@@ -77420,5 +77420,922 @@
         "a": "A flat, free middle and a way in that is wide and high enough"
       }
     ]
+  },
+  {
+    "id": "10-07-the-hit",
+    "level": 10,
+    "order": 7,
+    "title": "The attack hits",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/empties.html",
+    "why": "Until now, your sword goes through everybody like air. A game must know two things: which point of the sword hits, and in which frame. You decide both in Blender, because only there you see the blow. Then one short script does the rest.",
+    "goal": {
+      "model": "facing",
+      "caption": "The last of three blows. The ball round the blade reaches the enemy in frame 12, and the enemy falls. The enemy is gray here, so that you can tell them apart.",
+      "clip": "fight"
+    },
+    "starter": "starter.blend",
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. It is the fighter of lesson 8-03 with its four clips. To bring it close, move the mouse over it and press the period key on the numpad. No numpad? Choose View > Frame Selected.",
+        "model": "guard",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 250,
+          "keys": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ],
+          "selected": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ]
+        }
+      },
+      {
+        "id": "s2",
+        "text": "In the Object tab, open the panel Animation with its small arrow. Click the icon on the left of the name Idle and choose Attack. Then set End to 33, at the top right of the Timeline.",
+        "menu": "Object tab > Animation",
+        "model": "guard",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            9,
+            12,
+            15,
+            21,
+            33
+          ],
+          "selected": [
+            1,
+            9,
+            12,
+            15,
+            21,
+            33
+          ],
+          "holds": [
+            [
+              15,
+              21
+            ]
+          ],
+          "point": [
+            "end"
+          ]
+        },
+        "panel": {
+          "tab": "Object",
+          "point": true,
+          "rows": [
+            {
+              "header": "Animation",
+              "point": "arrow"
+            },
+            {
+              "action": "Attack",
+              "shield": true,
+              "point": "list"
+            },
+            {
+              "slot": "Rig"
+            }
+          ]
+        }
+      },
+      {
+        "id": "s3",
+        "text": "Which frame hits? Go to frame 9: the sword is far behind the body. Now hold the mouse over the viewport and press the Right Arrow three times. At frame 12 the sword points at the enemy. This is the hit frame.",
+        "key": "Right Arrow",
+        "model": "strike",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "timeline": {
+          "frame": 12,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            9,
+            12,
+            15,
+            21,
+            33
+          ],
+          "selected": [
+            1,
+            9,
+            12,
+            15,
+            21,
+            33
+          ],
+          "holds": [
+            [
+              15,
+              21
+            ]
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s4",
+        "text": "Write it down in the file, so that you still know it next month. Stay at frame 12. At the top of the Timeline, choose Marker > Add Marker. Then choose Marker > Rename Marker, type Attack and press Enter. Drag the line above the Timeline up, until you see the small triangle with the name.",
+        "menu": "Marker > Add Marker",
+        "model": "strike",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "timeline": {
+          "frame": 12,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            9,
+            12,
+            15,
+            21,
+            33
+          ],
+          "selected": [
+            1,
+            9,
+            12,
+            15,
+            21,
+            33
+          ],
+          "holds": [
+            [
+              15,
+              21
+            ]
+          ],
+          "markers": [
+            {
+              "frame": 12,
+              "name": "Attack"
+            }
+          ],
+          "point": [
+            "marker"
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "text": "Now the point that hits. Hold the mouse over the viewport, press Shift + A and choose Empty > Sphere. A big ball of thin lines appears at the feet. An empty has no faces. It is only a place with a name, and no player ever sees it.",
+        "key": "Shift + A",
+        "menu": "Add > Empty > Sphere",
+        "model": "ball",
+        "mode": "object",
+        "select": [
+          "ball"
+        ],
+        "active": "ball",
+        "timeline": {
+          "frame": 12,
+          "start": 1,
+          "end": 33,
+          "keys": [],
+          "markers": [
+            {
+              "frame": 12,
+              "name": "Attack"
+            }
+          ]
+        }
+      },
+      {
+        "id": "s6",
+        "text": "With the mouse over the viewport, press F2, type Hit Point and press Enter. The script looks for exactly this name, with the large letters and the space. Then open the green Data tab and set Size to 0.3. The ball gets smaller. Everything inside it will be hit.",
+        "key": "F2",
+        "model": "small",
+        "mode": "object",
+        "select": [
+          "ball"
+        ],
+        "active": "ball",
+        "timeline": {
+          "frame": 12,
+          "start": 1,
+          "end": 33,
+          "keys": [],
+          "markers": [
+            {
+              "frame": 12,
+              "name": "Attack"
+            }
+          ]
+        },
+        "panel": {
+          "tab": "Data",
+          "kind": "empty",
+          "point": true,
+          "rows": [
+            {
+              "header": "Empty"
+            },
+            {
+              "label": "Display As",
+              "menu": "Sphere"
+            },
+            {
+              "label": "Size",
+              "number": "0.3 m",
+              "point": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s7",
+        "text": "Hang it on the sword. The ball is still selected. Hold Shift and click the blade of the sword. Press Ctrl + P and choose Object (Without Inverse). The ball jumps into the glove. That is right: it stands on the origin of the sword now, and that is in the grip.",
+        "key": "Ctrl + P",
+        "menu": "Set Parent To > Object (Without Inverse)",
+        "model": "grip",
+        "mode": "object",
+        "select": [
+          "ball",
+          "sword"
+        ],
+        "active": "sword",
+        "timeline": {
+          "frame": 12,
+          "start": 1,
+          "end": 33,
+          "keys": [],
+          "markers": [
+            {
+              "frame": 12,
+              "name": "Attack"
+            }
+          ]
+        }
+      },
+      {
+        "id": "s8",
+        "text": "Click one of the lines of the ball, so that only the ball is selected. Press G, then Z two times, type 0.5 and press Enter. One Z means up. The second Z means the ball's own Z, and that goes along the blade. Now the ball is round the front half of the blade.",
+        "key": "G, Z, Z",
+        "model": "blade",
+        "mode": "object",
+        "select": [
+          "ball"
+        ],
+        "active": "ball",
+        "timeline": {
+          "frame": 12,
+          "start": 1,
+          "end": 33,
+          "keys": [],
+          "markers": [
+            {
+              "frame": 12,
+              "name": "Attack"
+            }
+          ]
+        }
+      },
+      {
+        "id": "s9",
+        "text": "Hold the mouse over the viewport and press Space. The ball must stay on the blade the whole time. It hangs on the sword, the sword hangs on Hand.R, and so all bones of the arm move it. Press Space again to stop.",
+        "key": "Space",
+        "model": "ready",
+        "mode": "object",
+        "select": [
+          "ball"
+        ],
+        "active": "ball",
+        "clip": "swing",
+        "timeline": {
+          "start": 1,
+          "end": 33,
+          "keys": [],
+          "markers": [
+            {
+              "frame": 12,
+              "name": "Attack"
+            }
+          ]
+        }
+      },
+      {
+        "id": "s10",
+        "text": "Save your file. Choose File > Export > FBX (.fbx). At the top right, open Operator Presets and choose Unity Fighter from lesson 8-03. If it is not there, set three things yourself:\n- In Transform: Apply Scalings to FBX All.\n- In Armature: Only Deform Bones on.\n- In Armature: Add Leaf Bones off.",
+        "menu": "File > Export > FBX (.fbx)",
+        "model": "ready",
+        "mode": "object",
+        "select": [
+          "ball"
+        ],
+        "active": "ball",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "menu": "Operator Presets",
+              "plus": true,
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s11",
+        "text": "One thing is new. In the panel Include, at Object Types, three must be on: Empty, Armature and Mesh. Hold Shift and click the one that is off. Without Empty, your Hit Point stays in Blender. Then type fighter.fbx as the name and click Export FBX.",
+        "menu": "Include > Object Types",
+        "model": "ready",
+        "mode": "object",
+        "select": [
+          "ball"
+        ],
+        "active": "ball",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Include"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Object Types",
+              "buttons": [
+                "Empty",
+                "Camera",
+                "Lamp",
+                "Armature",
+                "Mesh",
+                "Other"
+              ],
+              "on": [
+                "Empty",
+                "Armature",
+                "Mesh"
+              ],
+              "stacked": true,
+              "point": [
+                "Empty",
+                "Armature",
+                "Mesh"
+              ]
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "text": "Open your Unity project from lesson 8-04. In the Project window, right-click fighter.fbx and choose Show in Explorer. On a Mac it is Reveal in Finder. Copy the new fighter.fbx into this folder and replace the old one. Go back to Unity and wait. All your settings stay, because the name is the same.",
+        "model": "ready",
+        "mode": "unity"
+      },
+      {
+        "id": "s13",
+        "text": "Did the point arrive? Type Hit Point into the search field at the top of the Hierarchy window. You must see one line. Click it and look at the Scene window: the colored arrows stand on the blade. No line? Then Empty was off in the export. Click the X in the search field at the end.",
+        "model": "ready",
+        "mode": "unity"
+      },
+      {
+        "id": "s14",
+        "text": "Download the second script with the button below. Do not change its name. Drag it into the folder Assets and wait. Then drag it onto fighter in the Hierarchy window, the top object, where Fighter Move is too. It needs Fighter Move from lesson 8-04.",
+        "model": "ready",
+        "mode": "unity",
+        "download": "FighterHit.cs"
+      },
+      {
+        "id": "s15",
+        "text": "Click the fighter and find Fighter Hit in the Inspector. Hit Frame is 12, the frame of your marker. Reach is 0.3, the Size of your ball. In the Scene window you see a red ball round the blade. If not, turn on Gizmos at the top right of that window.",
+        "model": "ready",
+        "mode": "unity",
+        "panel": {
+          "tab": "Inspector",
+          "of": "fighter",
+          "rows": [
+            {
+              "header": "Animator",
+              "tick": true,
+              "closed": true
+            },
+            {
+              "header": "Fighter Move (Script)",
+              "tick": true,
+              "closed": true
+            },
+            {
+              "header": "Fighter Hit (Script)",
+              "tick": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Hit Frame",
+              "number": "12",
+              "point": true
+            },
+            {
+              "label": "Heavy Hit Frame",
+              "number": "16"
+            },
+            {
+              "label": "Reach",
+              "number": "0.3",
+              "point": true
+            },
+            {
+              "label": "Health",
+              "number": "3"
+            }
+          ]
+        }
+      },
+      {
+        "id": "s16",
+        "text": "Now somebody to hit. Click fighter in the Hierarchy window and press Ctrl + D. On a Mac it is Cmd + D. Press F2, or Enter on a Mac, and name the copy Enemy. In the Inspector, click the three dots of Fighter Move and choose Remove Component. If not, your keys would move both.",
+        "key": "Ctrl + D",
+        "model": "ready",
+        "mode": "unity",
+        "panel": {
+          "tab": "Inspector",
+          "of": "Enemy",
+          "before": true,
+          "rows": [
+            {
+              "header": "Animator",
+              "tick": true,
+              "closed": true
+            },
+            {
+              "header": "Fighter Move (Script)",
+              "tick": true,
+              "closed": true,
+              "point": true
+            },
+            {
+              "header": "Fighter Hit (Script)",
+              "tick": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s17",
+        "text": "The enemy stands inside your fighter. Under Transform, give it a place of its own:\n- Set Position to 0, 0, 1.5.\n- Set Rotation to 0, 180, 0.\nNow they look at each other. Your fighter must stand at 0, 0, 0 with the Rotation 0, 0, 0. Click it and look.",
+        "model": "facing",
+        "mode": "unity",
+        "view": "right",
+        "panel": {
+          "tab": "Inspector",
+          "of": "Enemy",
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "label": "Position",
+              "xyz": [
+                "0",
+                "0",
+                "1.5"
+              ],
+              "point": true
+            },
+            {
+              "label": "Rotation",
+              "xyz": [
+                "0",
+                "180",
+                "0"
+              ],
+              "point": true
+            },
+            {
+              "label": "Scale",
+              "xyz": [
+                "1",
+                "1",
+                "1"
+              ]
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s18",
+        "text": "Unity can't find a body without a collider. Click Enemy, click Add Component at the lower end of the Inspector, type Capsule Collider and choose it.\n- Set Center to 0, 0.9, 0.\n- Set Radius to 0.3.\n- Set Height to 1.8.\nThin green lines stand round the body now, from the floor to the head.",
+        "model": "facing",
+        "mode": "unity",
+        "view": "right",
+        "panel": {
+          "tab": "Inspector",
+          "of": "Enemy",
+          "rows": [
+            {
+              "header": "Capsule Collider",
+              "tick": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Center",
+              "xyz": [
+                "0",
+                "0.9",
+                "0"
+              ],
+              "point": true
+            },
+            {
+              "label": "Radius",
+              "number": "0.3",
+              "point": true
+            },
+            {
+              "label": "Height",
+              "number": "1.8",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s19",
+        "text": "Press play, click into the picture of the game and press Space. You must see this:\n- The sword goes back, and the enemy still stands.\n- The sword comes forward, and in that moment the enemy flies back.\n- The Console window says: Enemy was hit. Health: 2.\nAfter the third blow the enemy falls on its back.",
+        "key": "Space",
+        "model": "facing",
+        "mode": "unity",
+        "view": "right",
+        "clip": "fight"
+      },
+      {
+        "id": "s20",
+        "text": "See what the hit frame does. Stop the game. Click the fighter, set Hit Frame to 24 and play again. The sword is already on its way home when the enemy flies back. It feels wrong at once. Stop, and set Hit Frame to 12 again.",
+        "model": "facing",
+        "mode": "unity",
+        "view": "right",
+        "panel": {
+          "tab": "Inspector",
+          "of": "fighter",
+          "rows": [
+            {
+              "header": "Fighter Hit (Script)",
+              "tick": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Hit Frame",
+              "number": "12",
+              "point": true
+            },
+            {
+              "label": "Heavy Hit Frame",
+              "number": "16"
+            },
+            {
+              "label": "Reach",
+              "number": "0.3"
+            },
+            {
+              "label": "Health",
+              "number": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "point",
+        "label": "Hit Point",
+        "at": [
+          -0.0353,
+          -1.2514,
+          1.482
+        ],
+        "models": [
+          "blade"
+        ],
+        "faces": [
+          "ball"
+        ],
+        "how": "The ball is an empty. Only its middle, its name and what it hangs on go to Unity. How big it is, you write into Reach.",
+        "step": "s8"
+      },
+      {
+        "id": "sword",
+        "label": "Sword",
+        "at": [
+          0.0052,
+          -1.1282,
+          1.1597
+        ],
+        "models": [
+          "grip"
+        ],
+        "faces": [
+          "sword"
+        ],
+        "how": "The sword is an object of its own and hangs on the bone Hand.R since lesson 6-02. What hangs on the sword goes with it. If you give the fighter another weapon, give that one a Hit Point too.",
+        "step": "s7"
+      },
+      {
+        "id": "enemy",
+        "label": "Enemy",
+        "at": [
+          -0.326,
+          -1.2719,
+          1.2565
+        ],
+        "models": [
+          "facing"
+        ],
+        "faces": [
+          "enemy"
+        ],
+        "how": "The enemy is the same fighter with the same clips. It has the script too, because that counts its health and lets it fall. Only Fighter Move is missing, so no key moves it.",
+        "step": "s16"
+      }
+    ],
+    "exerciseModel": "own",
+    "exerciseClip": "answer",
+    "exercise": "Give your own fighter a second attack that takes more health. Open your file with the clips from lesson 7-08. If you have none, load the starter file again in a new file.\nIn Blender:\n- Make a new clip named Heavy, as in lesson 7-07. It begins and ends in the first pose of the Idle. It hits from another side or in another height than Attack.\n- Find both hit frames and give each a marker: Attack and Heavy. Heavy hits at least 4 frames later than Attack, because a strong blow must warn longer.\n- Hang a Hit Point on your weapon, in the front half.\n- Save, and export fighter.fbx into the same folder.\nPress Check my work. Then in Unity:\n- Replace fighter.fbx. Make the state Heavy with its Trigger and its two arrows, as you did for Attack in lesson 8-04.\n- Click your fighter and write your two hit frames into Fighter Hit. The key F plays Heavy.",
+    "mistakes": [
+      {
+        "problem": "The enemy never flies back, and the Console says that the fighter has no Hit Point.",
+        "fix": "The empty is not in the file, or it has another name. In Blender, look at its name: Hit Point. Export again with Empty, Armature and Mesh on, and replace fighter.fbx in Unity."
+      },
+      {
+        "problem": "The enemy never flies back, and the Console says nothing.",
+        "fix": "It has no Capsule Collider, or Center is still 0, 0, 0. Or it stands too far away: set its Position Z to 1.5 and stand at 0, 0, 0."
+      },
+      {
+        "problem": "In Blender, the ball stays in the air when the sword moves.",
+        "fix": "It hangs on nothing. Click the ball, hold Shift and click the sword, press Ctrl + P and choose Object (Without Inverse). The sword comes last."
+      },
+      {
+        "problem": "Unity shows a red error with the name FighterMove.",
+        "fix": "The script needs FighterMove.cs from lesson 8-04 in the folder Assets. Download it there and drag it into Assets."
+      },
+      {
+        "problem": "Both fighters attack when you press Space.",
+        "fix": "Click Enemy. Fighter Move is still in its Inspector. Click its three dots and choose Remove Component."
+      },
+      {
+        "problem": "Rig|Heavy is not among the clips in Unity.",
+        "fix": "Click fighter.fbx and open the tab Animation. Click the plus under the list Clips, set Source Take to Rig|Heavy, name the clip Rig|Heavy and click Apply. Unity keeps your old list, because you changed Loop Time in it."
+      }
+    ],
+    "checks": [
+      {
+        "rule": "action_kept",
+        "label": "There is a clip named Heavy",
+        "object": "Rig",
+        "action": "Heavy",
+        "hint": "Choose Idle in the panel Animation and click the X beside its name. In Pose Mode, at frame 1, press A and then I. Name the new action Heavy and click the shield."
+      },
+      {
+        "rule": "same_pose",
+        "label": "Heavy begins in the first pose of the Idle",
+        "object": "Rig",
+        "action": "Heavy",
+        "frame": 1,
+        "like": "Idle",
+        "like_frame": 1,
+        "hint": "Choose Idle, go to frame 1, press A and Ctrl + C. Choose Heavy, go to frame 1, press Ctrl + V and then I."
+      },
+      {
+        "rule": "same_pose",
+        "label": "Heavy ends in the first pose of the Idle",
+        "object": "Rig",
+        "action": "Heavy",
+        "frame": -1,
+        "like": "Idle",
+        "like_frame": 1,
+        "hint": "Choose Idle, go to frame 1, press A and Ctrl + C. Choose Heavy, go to its last keyframe, press Ctrl + V and then I."
+      },
+      {
+        "rule": "hit_point_held",
+        "label": "Hit Point hangs on the weapon in the hand",
+        "rig": "Rig",
+        "point": "Hit Point",
+        "bones": [
+          "Hand.R",
+          "Hand.L"
+        ],
+        "hint": "In Object Mode, click the empty, hold Shift and click the weapon. Press Ctrl + P and choose Object (Without Inverse). The weapon itself must hang on the bone of a hand, as in lesson 6-02."
+      },
+      {
+        "rule": "hit_point_in_blade",
+        "label": "Hit Point is in the front part of the weapon",
+        "rig": "Rig",
+        "point": "Hit Point",
+        "bones": [
+          "Hand.R",
+          "Hand.L"
+        ],
+        "hint": "Click the empty, press G, then Z two times, and move it along the blade. If your weapon points another way, use X or Y in place of Z. The middle of the ball must be in the weapon."
+      },
+      {
+        "rule": "hit_marked",
+        "label": "Each attack has its marker, and Heavy hits later",
+        "actions": [
+          "Attack",
+          "Heavy"
+        ],
+        "later": 4,
+        "hint": "Choose the clip and go to its hit frame. In the Timeline, choose Marker > Add Marker, then Marker > Rename Marker, and type the name of the clip. To take one away, click its triangle and choose Marker > Delete Marker."
+      },
+      {
+        "rule": "file_beside",
+        "label": "fighter.fbx is in the folder of your .blend",
+        "file": "fighter.fbx",
+        "hint": "Save your .blend. Then choose File > Export > FBX (.fbx), go to the same folder, type fighter.fbx and click Export FBX."
+      },
+      {
+        "rule": "fbx_scale",
+        "label": "In the file its scale is 1",
+        "file": "fighter.fbx",
+        "hint": "In the panel Transform of the export window, set Apply Scalings to FBX All and leave Scale at 1."
+      },
+      {
+        "rule": "fbx_bones",
+        "label": "Only the bones that move the body are in the file",
+        "file": "fighter.fbx",
+        "rig": "Rig",
+        "hint": "In the panel Armature of the export window, tick Only Deform Bones and turn Add Leaf Bones off."
+      },
+      {
+        "rule": "fbx_clips",
+        "label": "The file holds all five clips, as they are now",
+        "file": "fighter.fbx",
+        "rig": "Rig",
+        "actions": [
+          "Idle",
+          "Walk",
+          "Attack",
+          "Hit",
+          "Heavy"
+        ],
+        "hint": "In the panel Animation of the export window, tick All Actions. If you changed a clip after the export, export again with the same name."
+      },
+      {
+        "rule": "fbx_hit_point",
+        "label": "Hit Point is in the file, where it is now",
+        "file": "fighter.fbx",
+        "rig": "Rig",
+        "point": "Hit Point",
+        "bones": [
+          "Hand.R",
+          "Hand.L"
+        ],
+        "hint": "In the panel Include of the export window, at Object Types, Empty, Armature and Mesh must be on. Selected Objects must be off. If you moved the empty after the export, export again."
+      },
+      {
+        "rule": "hit_lands",
+        "label": "Attack hits in the frame of its marker",
+        "file": "fighter.fbx",
+        "rig": "Rig",
+        "point": "Hit Point",
+        "action": "Attack",
+        "hint": "Choose Attack and go through its frames with the Right Arrow. The hit frame is the first one in which the weapon points at the enemy. Click the triangle of the marker, press G and move it there."
+      },
+      {
+        "rule": "hit_lands",
+        "label": "Heavy hits in the frame of its marker, in its own way",
+        "file": "fighter.fbx",
+        "rig": "Rig",
+        "point": "Hit Point",
+        "action": "Heavy",
+        "unlike": "Attack",
+        "hint": "In the hit frame the weapon is in front of the body and still fast. It takes about 3 frames from the wind-up to there. Heavy needs poses of its own, not those of Attack. If you changed a pose after the export, export again."
+      }
+    ],
+    "tickList": [
+      {
+        "see": "Hit Point is in the Hierarchy window, and a red ball is round the weapon.",
+        "fix": "Export again with Empty on at Object Types, and replace fighter.fbx. Then turn on Gizmos in the Scene window and click the fighter."
+      },
+      {
+        "see": "Space: the enemy flies back exactly when the weapon reaches it.",
+        "fix": "Write the frame of your marker into Hit Frame. If the enemy flies back too early, your number is too small."
+      },
+      {
+        "see": "F: the fighter plays Heavy and does not walk at the same time.",
+        "fix": "The Animator needs a state Heavy, a Trigger Heavy, an arrow from Any State with this condition, and an arrow to Idle with Has Exit Time on."
+      },
+      {
+        "see": "Heavy takes two from the health, and one blow never counts twice.",
+        "fix": "Read the numbers in the Console window. If Heavy takes nothing, write the frame of its marker into Heavy Hit Frame."
+      },
+      {
+        "see": "When its health is 0, the enemy falls on its back and stays there.",
+        "fix": "If it falls to the front, it looks away from you. Set its Rotation to 0, 180, 0."
+      },
+      {
+        "see": "From far away, your weapon hits nothing.",
+        "fix": "If it does, Reach is too big. Make it as big as the ball in Blender."
+      }
+    ],
+    "hints": [
+      "Begin with the poses of Heavy, then the marker, then the export. The two checks about the blow read the file, so they need an export after each change.",
+      "The markers belong to the scene and not to a clip. So you see both, whatever clip you choose. The name says which clip each belongs to.",
+      "For Heavy, take a blow from above if your Attack comes from the side. Lift the weapon over the head at frame 13, and at frame 16 it points at the enemy."
+    ],
+    "selfCheck": [
+      {
+        "ask": "Does the ball in Blender cover the part of the weapon that should hurt, and no more?",
+        "fix": "Move the empty along the blade, or change its Size. Write the same number into Reach in Unity."
+      },
+      {
+        "ask": "Do you see in the wind-up which of the two attacks comes?",
+        "fix": "Make the two wind-ups different: one to the side, one over the head. The player must be able to answer."
+      },
+      {
+        "ask": "Does the hit feel strong?",
+        "fix": "Hold the pose after the hit a few frames longer in Blender, and throw the chest back further in the clip Hit."
+      },
+      {
+        "ask": "Is it fair that Heavy takes twice as much?",
+        "fix": "If it is always the better choice, let it warn longer, or give it a longer way back to the guard."
+      }
+    ],
+    "cards": [
+      {
+        "q": "What does a game need to know so that an attack hits?",
+        "a": "A point on the weapon, and the frame in which it hits"
+      },
+      {
+        "q": "What is an empty?",
+        "a": "An object without faces: only a place with a name, which can hang on something"
+      },
+      {
+        "q": "Which three Object Types does a fighter with a Hit Point need in the export?",
+        "a": "Empty, Armature and Mesh"
+      },
+      {
+        "q": "What does Object (Without Inverse) do in the menu of Ctrl + P?",
+        "a": "The child jumps to the origin of its parent and takes over its axes"
+      },
+      {
+        "q": "How do you move something along its own Z axis?",
+        "a": "G, then Z two times"
+      },
+      {
+        "q": "How do you note a frame in the Timeline?",
+        "a": "Marker > Add Marker, then Marker > Rename Marker"
+      },
+      {
+        "q": "Why does the enemy need a collider?",
+        "a": "Unity finds a body only by its collider"
+      }
+    ]
   }
 ]

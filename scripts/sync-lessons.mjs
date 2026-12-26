@@ -172,7 +172,7 @@ function animatorProblems({ animator: picture, mode, nodes, timeline }, where) {
 
 const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector", "Render", "World", "Object", "Export FBX", "Material"];
 /** Blender gives the Data tab another picture for each kind of object. */
-const DATA_KINDS = ["camera", "light", "armature", "mesh", "curve"];
+const DATA_KINDS = ["camera", "light", "armature", "mesh", "curve", "empty"];
 /** What a row of a panel can hold, and what may stand beside it. */
 const PANEL_ROWS = {
   header: ["inside", "closed", "tick", "list"],
@@ -320,7 +320,9 @@ function timelineProblems({ timeline: picture, clip, graph }, where) {
       if (![undefined, "arrow", "name"].includes(row.point) || (row.point === "arrow" && row.axis)) problems.push(`${line}.point must be its arrow, if it has one, or its name`);
       diamonds(row, line);
     });
-  const spots = [...(graph ? [] : ["start", "end", "frame", "playhead", "view"]), ...(Array.isArray(picture.keys) ? picture.keys : [])];
+  const { markers } = picture;
+  if (markers !== undefined && !(!graph && Array.isArray(markers) && markers.length > 0 && markers.every((marker) => isText(marker?.name) && Number.isInteger(marker.frame)))) problems.push(`${at}.markers must be a list of names with a whole frame, and only in the Timeline`);
+  const spots = [...(graph ? [] : ["start", "end", "frame", "playhead", "view", ...(picture.markers ? ["marker"] : [])]), ...(Array.isArray(picture.keys) ? picture.keys : [])];
   if (picture.point !== undefined && !(Array.isArray(picture.point) && picture.point.every((spot) => spots.includes(spot)))) problems.push(`${at}.point is not in the picture`);
   return problems;
 }

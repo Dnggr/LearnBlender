@@ -5,6 +5,8 @@ import type { ChannelRow, Lesson, TimelinePicture } from "./lessons";
 /** The line with the frame numbers. */
 export const NUMBERS = 22;
 export const LINE = 18;
+/** The line at the bottom with the markers of the scene. */
+export const MARKERS = 18;
 /** The Graph Editor has more lines, and nothing in them but names. */
 export const GRAPH_LINE = 16;
 const LEAST_GRAPH = 128;
@@ -25,7 +27,8 @@ export function layoutOf(lesson: Lesson): Layout | null {
   if (steps.length === 0) return null;
   const frames = steps.flatMap(({ timeline }) => [timeline!.start ?? [], timeline!.end === NEW_FILE_END ? [] : (timeline!.end ?? []), timeline!.keys].flat());
   const height = Math.max(...steps.map(({ timeline, graph }) => (graph ? Math.max(LEAST_GRAPH, timeline!.rows!.length * GRAPH_LINE - NUMBERS) : (timeline!.rows?.length ?? 1) * LINE) + 8));
-  return { first: Math.min(...frames), last: Math.max(...frames), height };
+  const marked = steps.some(({ timeline }) => timeline!.markers);
+  return { first: Math.min(...frames), last: Math.max(...frames), height: height + (marked ? MARKERS : 0) };
 }
 
 /** The first and the last frame that a picture has room for: those of the lesson, and more or fewer only where these don't fit. */
@@ -39,7 +42,7 @@ export function spanOf(layout: Layout | null, picture: TimelinePicture | undefin
 export const pictureOf = (clip: Clip): TimelinePicture => ({ start: firstFrame(clip), end: endFrame(clip), keys: clip.keys });
 
 /** What the picture shows, in words. */
-export function timelineInWords({ frame, start, end, keys, selected = [], holds = [], rows = [] }: TimelinePicture, graph: boolean): string {
+export function timelineInWords({ frame, start, end, keys, selected = [], holds = [], rows = [], markers = [] }: TimelinePicture, graph: boolean): string {
   const list = (frames: number[]) => (frames.length === 1 ? `frame ${frames[0]}` : `the frames ${frames.join(", ")}`);
   const line = (row: ChannelRow) => `${row.name}: ${[row.open === false && "closed", row.hidden && "hidden", row.lit && "selected", row.keys && list(row.keys)].filter(Boolean).join(", ") || "open"}`;
   return [
@@ -49,6 +52,7 @@ export function timelineInWords({ frame, start, end, keys, selected = [], holds 
     selected.length > 0 && `Selected: ${list(selected)}`,
     ...holds.map(([from, to]) => `Nothing moves from ${from} to ${to}`),
     ...rows.map(line),
+    ...markers.map((marker) => `Marker ${marker.name} at ${marker.frame}`),
   ]
     .filter(Boolean)
     .join(". ")
