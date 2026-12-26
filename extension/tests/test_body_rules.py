@@ -1,6 +1,7 @@
 """Tests for the rules about the parts of a body: arms on both sides, feet to the front, a jaw and a mouth."""
 
 import math
+import time
 import unittest
 
 import bmesh
@@ -90,6 +91,15 @@ class BodyRuleTests(unittest.TestCase):
             bpy.data.batch_remove(bpy.data.objects)
             legs(front, back)
             self.check("feet_to_front")
+
+    def test_a_dense_body_is_fast(self):
+        """No place between the ends of an edge is looked at in a sculpt, where an edge is shorter than a hair."""
+        legs(0.3, 0.1)
+        change(bpy.data.objects[NAME], lambda bm: bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=100, use_grid_fill=True))
+        change(bpy.data.objects[NAME], lambda bm: bm.edges.new((bm.verts.new((0, 9, -9)), bm.verts.new((0, 9, 9)))))
+        start = time.perf_counter()
+        self.check("feet_to_front")
+        self.assertLess(time.perf_counter() - start, 2.5)
 
     def test_a_hole_in_a_tube(self):
         obj = tube(NAME, levels=6)
