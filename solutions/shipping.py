@@ -33,12 +33,13 @@ def add_origin(obj, size=0.045):
     return mark
 
 
-def export(path: Path, stages: dict, parts: dict, paints: dict, slots: dict | None = None, shown: tuple = (), apart=None):
+def export(path: Path, stages: dict, parts: dict, paints: dict, slots: dict | None = None, shown: tuple = (), apart=None, strips: dict | None = None, **more):
     """Writes the build.json of a lesson with several objects.
 
     `stages` maps a shape to a function that builds the scene. `parts` maps a group to the name of its object, or to a
     name and a function that says for a face, in the axes of the object, whether it is in the group. The first group that
     fits a face gets it. An object that is not in a scene is folded to a point. `paints` maps a group to its color.
+    `strips` maps the name of a group of edges to the group of faces that has them, as for a bevel. `more` goes to export_build.
     """
     named = {group: part if isinstance(part, tuple) else (part, None) for group, part in parts.items()}
     order = list(dict.fromkeys(name for name, _test in named.values()))
@@ -80,7 +81,10 @@ def export(path: Path, stages: dict, parts: dict, paints: dict, slots: dict | No
     made = {name: [group for group, (owner, _test) in named.items() if owner == name] for name in order}
     whole = {own[0] if len(own) == 1 else name.lower(): own for name, own in made.items()}
     looks = {group: {"color": paint["color"], "metallic": paint.get("metallic", 0), "roughness": paint.get("roughness", 0.7)} for group, paint in paints.items()}
-    common.export_build(path, mesh, placed, groups, objects=whole, paints={shape: looks for shape in placed}, apart=apart)
+    if strips:
+        numbers = {edge.key: edge.index for edge in mesh.edges}
+        more["edge_groups"] = {name: sorted({numbers[key] for face in groups[group] for key in mesh.polygons[face].edge_keys}) for name, group in strips.items()}
+    common.export_build(path, mesh, placed, groups, objects=whole, paints={shape: looks for shape in placed}, apart=apart, **more)
 
 
 def crate(name="Test Crate", size=0.5, place=(0, 0)):

@@ -43,6 +43,39 @@ def linked(obj, at, turn=0):
     return other
 
 
+def cutter(at, size, round=False, name="Cutter"):
+    """A box, or a cylinder that lies along Y."""
+    obj = scenes.make_box(size=(1, 1, 1), name=name)
+    if round:
+        turn = Matrix.Rotation(math.radians(90), 3, "X")
+        _edit(obj, lambda bm: (bm.clear(), bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=0.5, radius2=0.5, depth=1, matrix=turn.to_4x4())))
+    obj.data.transform(Matrix.Diagonal((*size, 1)))
+    obj.location, obj.hide_render = at, True
+    return obj
+
+
+def cut_wall(*cutters, name="Wall"):
+    """A wall of 4 x 1 x 6 m with a Boolean modifier for each cutter."""
+    wall = piece(name, (4, 1, 6), detail=False)
+    for obj in cutters:
+        modifier = wall.modifiers.new("Boolean", "BOOLEAN")
+        modifier.object = obj
+    return wall
+
+
+def tower():
+    """Two slits of 0.2 x 1.6 m and a round window of 1.2 m."""
+    slits = [cutter((x, 0.5, 2), (0.2, 2, 1.6), name="Slit") for x in (1, 3)]
+    return cut_wall(*slits, cutter((2, 0.5, 4.4), (1.2, 2, 1.2), round=True, name="Window"))
+
+
+def apply_all(obj):
+    bpy.context.view_layer.update()
+    mesh = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    obj.modifiers.clear()
+    obj.data = mesh
+
+
 def run(gap=0.0):
     """Pillar, low wall, pillar, low wall, pillar."""
     pillar, low = piece(PILLAR, (1, 1, 3)), piece(LOW, (3, 1, 1))
@@ -54,10 +87,10 @@ class KitRuleTests(unittest.TestCase):
     def setUp(self):
         scenes.reset()
 
-    def check(self, rule, detail="", shows=None, **options):
+    def check(self, rule, detail="", shows=None, modes=("OBJECT", "EDIT"), **options):
         """In Object Mode and in Edit Mode the rule says the same, and Show me selects `shows`."""
         bpy.context.view_layer.update()
-        for mode in ("OBJECT", "EDIT"):
+        for mode in modes:
             bpy.context.view_layer.objects.active = next(obj for obj in bpy.context.scene.objects if obj.type == "MESH" and obj.visible_get())
             bpy.ops.object.mode_set(mode=mode)
             with self.subTest(rule, mode=mode):
@@ -194,6 +227,98 @@ class KitRuleTests(unittest.TestCase):
         parts[4].location.x = -1
         self.check("kit_between", f'"{parts[3].name}" has no "{PILLAR}" at one of its ends', {parts[3].name}, name=LOW, other=PILLAR)
 
+    def test_openings(self):
+        wall = tower()
+        count = {"name": "Wall", "count": 3}
+        self.check("openings", modes=["OBJECT"], **count)
+        bpy.context.view_layer.objects.active = wall
+        self.check_in_edit_mode(wall, "openings", '"Wall" has 0 openings all the way through, needs 3. In Edit Mode the Boolean modifier does nothing. Press Tab, then check again', **count)
+        self.check("openings", '"Wall" has 3 openings all the way through, needs 2', {"Wall"}, modes=["OBJECT"], name="Wall", count=2)
+        apply_all(wall)
+        self.check("openings", **count)
+        wall.rotation_euler, wall.location = (0, 0, 0.7), (3, 4, 5)
+        self.check("openings", **count)
+
+    def check_in_edit_mode(self, obj, rule, detail, **options):
+        """What the rule says while this object is the one in Edit Mode."""
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.mode_set(mode="EDIT")
+        self.assertEqual(checker.check_now(bpy.context, {"rule": rule, **options})[:2], (False, detail))
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+    def test_an_opening_that_starts_at_the_ground(self):
+        gate = cutter((2, 0.5, 1), (2, 2, 4))
+        cut_wall(gate)
+        self.check("openings", modes=["OBJECT"], name="Wall", count=1)
+        gate.scale.x = 3  # as wide as the wall and more: then there is no wall round it
+        self.check("openings", modes=["OBJECT"], detail='"Wall" has 0 openings all the way through, needs 1', shows={"Wall"}, name="Wall", count=1)
+
+    def test_why_an_opening_is_missing(self):
+        wall = tower()
+        third = wall.modifiers[-1]
+        window = third.object
+        say = lambda reason: self.check("openings", f'"Wall" has 2 openings all the way through, needs 3{reason}', {"Wall"}, modes=["OBJECT"], name="Wall", count=3)
+        third.object = None
+        say(f'. The modifier "{third.name}" has no Object, so it cuts nothing')
+        third.object = window
+        third.show_viewport = False
+        say(f'. The modifier "{third.name}" is switched off in the viewport')
+        third.show_viewport, third.operation = True, "UNION"
+        say(f'. The modifier "{third.name}" is on Union, needs Difference')
+        third.operation = "DIFFERENCE"
+        window.location.y = -0.5  # to the middle of the wall
+        say(". A hole stops inside the wall")
+        window.location.y = -5
+        say("")
+
+    def test_opening_shapes(self):
+        wall = tower()
+        slit = {"name": "Wall", "shape": "slit", "count": 2, "width": [0.1, 0.4], "height": 1}
+        window = {"name": "Wall", "shape": "round", "width": [1, 3.5]}
+        self.check("opening_shape", modes=["OBJECT"], **slit)
+        self.check("opening_shape", modes=["OBJECT"], **window)
+        first, _second, third = [modifier.object for modifier in wall.modifiers]
+        first.scale.z = 0.5
+        self.check("opening_shape", "A slit is about 0.2 m wide and 0.8 m high, needs to be at least 1 m high", {"Wall"}, modes=["OBJECT"], **slit)
+        first.scale.z, first.scale.x = 1, 3
+        self.check("opening_shape", "A slit is about 0.6 m wide and 1.6 m high, needs to be at most 0.4 m wide", {"Wall"}, modes=["OBJECT"], **slit)
+        first.scale.x = 7
+        self.check("opening_shape", '1 opening of "Wall" is a slit, much higher than wide, needs 2', {"Wall"}, modes=["OBJECT"], **slit)
+        first.scale.x = 1
+        third.scale = (0.5, 1, 0.5)
+        self.check("opening_shape", "The round opening is about 0.6 m wide and 0.6 m high, needs to be at least 1 m wide", {"Wall"}, modes=["OBJECT"], **window)
+        third.scale = (1, 1, 0.6)
+        self.check("opening_shape", '0 openings of "Wall" are round, needs 1', {"Wall"}, modes=["OBJECT"], **window)
+
+    def test_a_square_or_a_diamond_is_not_round(self):
+        square = cutter((2, 0.5, 3), (1.5, 2, 1.5))
+        cut_wall(square)
+        for turn in (0, 45):
+            square.rotation_euler.y = math.radians(turn)
+            self.check("opening_shape", '0 openings of "Wall" are round, needs 1', {"Wall"}, modes=["OBJECT"], name="Wall", shape="round", width=[1, 3])
+
+    def test_hidden_cutters(self):
+        wall = tower()
+        self.check("cutters_hidden", name="Wall")
+        parts = [modifier.object for modifier in wall.modifiers]
+        parts[2].hide_render = False
+        self.check("cutters_hidden", '"Window" comes out in the render', {"Window"}, name="Wall")
+        parts[0].hide_render = False
+        self.check("cutters_hidden", '"Slit" and "Window" come out in the render', {"Slit", "Window"}, name="Wall")
+        parts[1].hide_render = False
+        everything = {obj.name for obj in parts}
+        self.check("cutters_hidden", '"Slit" and 2 other cutters come out in the render', everything, name="Wall")
+        apply_all(wall)
+        shown = checker.check_now(bpy.context, {"rule": "cutters_hidden", "name": "Wall"})
+        self.assertEqual((shown[0], set(shown[2].objects)), (False, everything), "a cutter that is left after Apply")
+        for obj in parts:
+            bpy.data.objects.remove(obj)
+        self.check("cutters_hidden", name="Wall")
+        # A bar in the window and a floor at the foot of the wall are part of the building.
+        cutter((2, 0.5, 4.4), (1.2, 0.1, 0.1), name="Bar").hide_render = False
+        cutter((2, -1, -0.1), (4, 2, 0.2), name="Floor").hide_render = False
+        self.check("cutters_hidden", name="Wall")
+
     def test_nothing_there(self):
         piece(PILLAR, (1, 1, 3))
         missing = f'No object named "{LOW}" in this scene'
@@ -206,6 +331,9 @@ class KitRuleTests(unittest.TestCase):
             ("kit_on_grid", {"names": [LOW, PILLAR], "step": 1}),
             ("kit_fits", {"names": [LOW, PILLAR]}),
             ("kit_between", {"name": LOW, "other": PILLAR}),
+            ("openings", {"name": LOW, "count": 1}),
+            ("opening_shape", {"name": LOW, "shape": "round"}),
+            ("cutters_hidden", {"name": LOW}),
         ):
             self.check(rule, missing, **options)
         self.check("kit_fits", "There is only one piece, so nothing can meet", names=[PILLAR])

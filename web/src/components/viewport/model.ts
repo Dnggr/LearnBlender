@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { blendShapes, cageFaces, clayFaces, drawnFaces, edgeLines, edgeSides, faceNormal, groupFaces, modifierFaces, movedEdges, passesThrough, placeOf, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
+import { blendShapes, cageFaces, clayFaces, drawnFaces, edgeLines, edgeSides, faceNormal, groupFaces, modifierFaces, movedEdges, passesThrough, placeOf, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, wireFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
 import { editedFaces, marksParts, objectFaces, objectOutlines, objectSides, picksObjects } from "../../lib/objects";
 import { alike, facePaints, mixNumbers, paintNumbers, placeIn, uvAt, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
@@ -265,7 +265,9 @@ export function createModel(pixelRatio: number, bones = false) {
     const ends = [mix < 1 ? look : to, mix > 0 ? to : look];
     // A cage is not filled. On the way between two looks that goes for both, so that it never hides the surface inside it.
     const cages = ends.map((style) => cageFaces(build!, style.model));
-    const hollow = cages[0].size + cages[1].size > 0 ? new Set([...cages[0], ...cages[1]]) : NO_FACES;
+    // Neither is an object with Display As on Wire, which keeps its lines in every mode.
+    const unfilled = [...cages, ...ends.map((style) => wireFaces(build!, style.model))];
+    const hollow = unfilled.some((faces) => faces.size > 0) ? new Set(unfilled.flatMap((faces) => [...faces])) : NO_FACES;
     // The other modes have no lines on a cage, nor on the surface a modifier makes of it, nor on clay.
     const [plainFrom, plainTo] = ends.map((style, end) => {
       if (style.mode === "edit" && !bones) {
@@ -310,7 +312,7 @@ export function createModel(pixelRatio: number, bones = false) {
     // between two shapes it goes from the one to the other: worked out on the way, a strip that opens would jump.
     const smooth = THREE.MathUtils.lerp(...(ends.map((style) => (build!.smooth?.includes(style.model) ? 1 : 0)) as [number, number]), mix);
     const [roundFrom, roundTo] = smooth > 0 ? ends.map((style) => roundsOf(style.model)) : [];
-    const split = triangles(build, solid);
+    const split = triangles(build, solid, positions);
     const normals = new Map(solid.map((face) => {
       const normal = faceNormal(build!.faces[face], positions);
       return [face, smooth > 0 ? unit(normal) : normal];

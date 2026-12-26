@@ -1,4 +1,4 @@
-"""The rules of level 9 about a modular kit: pieces with sizes on a grid that meet without a gap.
+"""The rules of level 9 about a modular kit: pieces with sizes on a grid that meet without a gap, and openings in a wall.
 
 A piece is a mesh object, and its linked copies are the visible objects with the same mesh. A piece is measured as the
 box round what is shown of it, because the pieces of a kit meet at their boxes: detail that goes inwards changes nothing.
@@ -9,6 +9,7 @@ import math
 from typing import NamedTuple
 
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 from . import rules
 from .places import Fault, objects_at
@@ -257,6 +258,178 @@ def kit_between(context, name: str, other: str, reach: float = 0.5) -> Result:
     return OK
 
 
+class _Opening(NamedTuple):
+    # In meters: across the wall, and up.
+    width: float
+    height: float
+    # How much of its own box is open, from 0 to 1. A circle fills 0.79 of it.
+    filled: float
+
+
+# How far apart the lines are that look through a wall, in meters, and how many of them at most along one side.
+STEP, MOST = 0.04, 220
+
+
+def _areas(cells: set) -> list[set]:
+    """Cells of a grid that hang together by their sides, the largest area first. Areas of a few cells are left out."""
+    found, left = [], set(cells)
+    while left:
+        area, stack = set(), [left.pop()]
+        while stack:
+            across, up = cell = stack.pop()
+            area.add(cell)
+            for beside in ((across - 1, up), (across + 1, up), (across, up - 1), (across, up + 1)):
+                if beside in left:
+                    left.remove(beside)
+                    stack.append(beside)
+        # A line that hits just the edge between two faces can slip through. That is one cell, and no opening.
+        if len(area) >= 4:
+            found.append(area)
+    return sorted(found, key=len, reverse=True)
+
+
+def _look_through(context, name: str) -> tuple:
+    """The openings of a wall, how many hollows stop inside it, and why it can't be measured.
+
+    Straight lines go through the box of the wall along its shortest side. Where they meet nothing, the wall is open.
+    So it makes no difference whether a modifier cuts the opening, and an opening may touch the ground, as a gate does.
+    """
+    with rules._open_shown(context, name) as (obj, bm, failure):
+        if failure:
+            return None, None, failure
+        low, high = _box([vert.co for vert in bm.verts if vert.link_faces])
+        tree = BVHTree.FromBMesh(bm)
+        scale = [max(abs(value), 1e-9) for value in obj.scale]
+    size = [length * by for length, by in zip(high - low, scale)]
+    thin = min(range(3), key=lambda axis: size[axis])
+    if size[thin] < 1e-4:
+        return None, None, (False, f'"{name}" is flat, so it is no wall')
+    # Up is Z, but for a floor, where it is Y.
+    across, up = [axis for axis in range(3) if axis != thin]
+    step = max(STEP, size[across] / MOST, size[up] / MOST)
+    counts = [max(1, round(size[axis] / step)) for axis in (across, up)]
+    steps = [(high[axis] - low[axis]) / count for axis, count in zip((across, up), counts)]
+    ahead = Vector([1.0 if axis == thin else 0.0 for axis in range(3)])
+    depth = high[thin] - low[thin]
+    opened, hollow = set(), set()
+    for one in range(counts[0]):
+        for other in range(counts[1]):
+            start = Vector((0, 0, 0))
+            # A little beside the middle of the cell, so that a line does not run along the edge between two faces.
+            start[across], start[up] = low[across] + (one + 0.513) * steps[0], low[up] + (other + 0.487) * steps[1]
+            start[thin] = low[thin] - depth
+            place, *_rest = tree.ray_cast(start, ahead)
+            if place is None:
+                opened.add((one, other))
+            elif place[thin] - low[thin] > 0.3 * depth:
+                hollow.add((one, other))
+            else:
+                start[thin] = high[thin] + depth
+                place, *_rest = tree.ray_cast(start, -ahead)
+                if place is not None and high[thin] - place[thin] > 0.3 * depth:
+                    hollow.add((one, other))
+    openings = []
+    for area in _areas(opened):
+        wide, tall = [max(cell[side] for cell in area) - min(cell[side] for cell in area) + 1 for side in (0, 1)]
+        openings.append(_Opening(wide * steps[0] * scale[across], tall * steps[1] * scale[up], len(area) / (wide * tall)))
+    return openings, len(_areas(hollow)), None
+
+
+def _why_no_hole(context, name: str) -> str:
+    """What is wrong with a Boolean modifier of a wall in which an opening is missing, or ""."""
+    obj = context.scene.objects[name]
+    for modifier in obj.modifiers:
+        if modifier.type != "BOOLEAN":
+            continue
+        if obj.data.is_editmode and not modifier.show_in_editmode:
+            return "In Edit Mode the Boolean modifier does nothing. Press Tab, then check again"
+        if not modifier.show_viewport:
+            return f'The modifier "{modifier.name}" is switched off in the viewport'
+        if modifier.operand_type == "OBJECT" and modifier.object is None:
+            return f'The modifier "{modifier.name}" has no Object, so it cuts nothing'
+        if modifier.operation != "DIFFERENCE":
+            return f'The modifier "{modifier.name}" is on {modifier.operation.title()}, needs Difference'
+    return ""
+
+
+def openings(context, name: str, count: int) -> Result:
+    """Exactly this many openings go all the way through a wall."""
+    found, hollows, problem = _look_through(context, name)
+    if problem:
+        return problem
+    if len(found) == count:
+        return OK
+    through = f"{len(found)} opening{'' if len(found) == 1 else 's'}"
+    detail = f'"{name}" has {through} all the way through, needs {count}'
+    if len(found) < count:
+        if reason := _why_no_hole(context, name):
+            detail += f". {reason}"
+        elif hollows:
+            detail += ". A hole stops inside the wall"
+    return Fault(detail, objects_at(context.scene.objects[name]))
+
+
+def opening_shape(context, name: str, shape: str, count: int = 1, width: list[float] | None = None, height: float = 0.0) -> Result:
+    """At least `count` openings are a `slit`, much higher than wide, or `round`.
+
+    `width` is the least and the most in meters, and `height` the least. Both are measured with lines that are some
+    centimeters apart, so that much is allowed.
+    """
+    found, _hollows, problem = _look_through(context, name)
+    if problem:
+        return problem
+    place = objects_at(context.scene.objects[name])
+    word = {"slit": "a slit, much higher than wide", "round": "round"}[shape]
+    if shape == "round":
+        # A small opening is measured with few lines, so there the part that is open is less exact.
+        like = [one for one in found if 0.7 < one.filled < 0.87 + STEP / (2 * one.width) and abs(one.width - one.height) <= 0.15 * max(one.width, one.height) + STEP]
+    else:
+        like = [one for one in found if one.height >= 2.5 * one.width]
+    if len(like) < count:
+        return Fault(f'{len(like)} opening{"" if len(like) == 1 else "s"} of "{name}" {"is" if len(like) == 1 else "are"} {word}, needs {count}', place)
+    least, most = width or (0.0, math.inf)
+    good = [one for one in like if least - STEP - 1e-6 <= one.width <= most + STEP + 1e-6 and one.height >= height - STEP - 1e-6]
+    if len(good) >= count:
+        return OK
+    wrong = next(one for one in like if one not in good)
+    size = f"about {_meters(round(wrong.width, 1))} m wide and {_meters(round(wrong.height, 1))} m high"
+    needs = [f"at least {_meters(least)} m wide"] if wrong.width < least - STEP else [f"at most {_meters(most)} m wide"] if wrong.width > most + STEP else [f"at least {_meters(height)} m high"]
+    return Fault(f'{"The round opening" if shape == "round" else "A slit"} is {size}, needs to be {needs[0]}', place)
+
+
+def _cutters(context, wall) -> list:
+    """The objects that cut a wall, and those that go through it and stick out on both sides, as a cutter does after Apply.
+
+    Something that only stands in an opening, such as a frame, is no cutter.
+    """
+    found = []
+    for modifier in wall.modifiers:
+        if modifier.type == "BOOLEAN":
+            found += [modifier.object] if modifier.operand_type == "OBJECT" else list(modifier.collection.all_objects) if modifier.collection else []
+    piece, problem = _piece(context, wall)
+    for obj in context.scene.objects:
+        if problem or obj.type != "MESH" or obj == wall or obj in found or not obj.data.polygons or rules.no_place(obj):
+            continue
+        # The box of the mesh as Blender keeps it, also for an object that is hidden.
+        low, high = _box([obj.matrix_world @ Vector(corner) for corner in obj.bound_box])
+        thin = min(range(3), key=lambda axis: piece.high[axis] - piece.low[axis])
+        through = low[thin] < piece.low[thin] - TOUCH and high[thin] > piece.high[thin] + TOUCH
+        if through and min(_shared(piece, _Piece(obj, low, high, 0))) > TOUCH:
+            found.append(obj)
+    return [obj for obj in found if obj is not None and obj.name in context.scene.objects]
+
+
+def cutters_hidden(context, name: str) -> Result:
+    """No cutter of a wall comes out in a render. One that was deleted after Apply is fine too."""
+    if problem := rules.not_a_mesh(context, name):
+        return False, problem
+    shown = [obj for obj in _cutters(context, context.scene.objects[name]) if obj.type == "MESH" and not rules.hidden_in_render(context, obj.name)[0]]
+    if not shown:
+        return OK
+    names = " and ".join(f'"{obj.name}"' for obj in shown) if len(shown) < 3 else f'"{shown[0].name}" and {len(shown) - 1} other cutters'
+    return Fault(f"{names} {'comes' if len(shown) == 1 else 'come'} out in the render", objects_at(*shown))
+
+
 KIT_RULES = {
     "kit_size": kit_size,
     "kit_origin": kit_origin,
@@ -266,5 +439,8 @@ KIT_RULES = {
     "kit_on_grid": kit_on_grid,
     "kit_fits": kit_fits,
     "kit_between": kit_between,
+    "openings": openings,
+    "opening_shape": opening_shape,
+    "cutters_hidden": cutters_hidden,
 }
 rules.RULES |= KIT_RULES

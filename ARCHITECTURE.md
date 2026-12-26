@@ -374,6 +374,17 @@ Blender coordinates, in meters:
 - Increment snapping goes in steps of 1 m in the perspective view at every zoom, but in steps of 0.1 or 0.01 m in the views of the numpad. The lesson stays in the perspective view, and a mistake says why.
 - Pieces that touch have sides in the same place, so the replay needs `doubled=True` from step 14 on.
 
+## The gate and the tower wall: 9-02
+
+- The steps cut an arched gate of 2 x 3 m into a wall of 4 x 0.5 x 4 m. The exercise is a tower wall of 4 x 1 x 6 m with two slits and a round window. The builders are in `solutions/ruins.py`: `gate_wall`, `gate_cutter`, `tower_wall`, `tower_cutters`, and `cut`, which adds the modifiers and applies them. The project of the level can import `gate_wall` and `tower_wall`.
+- The cutter stays in `build.json` after step 16, folded to a point. Its brown color is only there so that it stands out from the wall. From step 11 on it is in `wire` (see Build data).
+- `openings` looks through the wall with a grid of straight lines, about 4 cm apart. A line that meets nothing is open, and open cells side by side are one opening. So a live modifier and an applied one are the same, and a gate that touches the ground counts. The price: sizes are right to about 4 cm, and an opening that runs through the wall at a slant is seen smaller or not at all.
+- `opening_shape` knows a circle by how much of its box is open (0.79). A square has 1 and a diamond 0.5.
+- A live Boolean does nothing in Edit Mode, unless the learner switches that on. Then `openings` finds none and says to press Tab.
+- `cutters_hidden` also finds a cutter whose modifier was applied: a mesh that goes through the wall and sticks out on both sides. A frame inside an opening is no cutter.
+- There is no check on n-gons. A flat face with many corners is fine in a game, and the text says when it is not: a wall that bends, or Subdivision Surface.
+- The pipette of the modifier misses when you click the side of a cutter close to the wall ("Failed to set value"). The text sends the mouse to the front end.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
@@ -405,6 +416,8 @@ Blender coordinates, in meters:
 - For a bevel, make one edge group of every edge of the finished strip's faces: the long sides, the ends and any edges between segments. In the shape before the bevel it shows as the original edge, and after it as the selected strip, without changing `select`. One long side alone stays a line, and the strip's faces show nothing before the bevel.
 - Edge and vertex groups may overlap and don't have to cover the mesh. A name is used only once among the three kinds, because a lesson names a group without saying its kind. In a shape where a part is folded, its edges and vertices are found where they lie.
 - `byModifier` is optional and maps the name of a shape to the groups of faces that a modifier makes in it: `{ "mirrored": ["copy_grip"] }`. They are faces like the others, with their own vertices, so they fold and blend the same way. In an Edit Mode step the viewer draws them as Blender does: shaded, without lines or points, and never orange. An edge they share with the learner's mesh keeps its line. In Object Mode they look like the rest. A step or an action can't `select` them in that shape. A shape that is not named has them as mesh, so the same faces become selectable in the shape after Apply. A lesson without modifiers has no such key.
+- `wire` is optional and maps the name of a shape to the groups of faces of objects that show as lines only, as with Display As > Wire: `{ "seen": ["cutter"] }`. Their faces are not filled, so you look through them.
+- A face may have a corner that points inwards, such as the front of a wall round a gate. `triangles` in `web/src/lib/build.ts` cuts such a face into triangles that stay inside it. All others are still a fan from their first corner.
 - `cage` is optional and goes with `byModifier`. It maps the name of a shape to the groups of faces that are the learner's mesh under a surface that a modifier makes of it, as Subdivision Surface does: `{ "log": ["cage_ends", "cage_sides"] }`. The viewer never fills these faces. In Edit Mode it draws their lines and points over the surface, and they are what a step selects. In Object Mode it draws nothing of them, and the surface has no lines. The dashed lines of the goal and the arrows leave the surface out. A shape that is not named has these faces as an ordinary mesh.
 - `smooth` is optional and lists the shapes that are shaded smooth. The viewer then lights each point with the mean of the faces round it. Points in one place share that light, so a folded strip leaves no crease. Between a flat and a smooth shape the shading blends.
 - `clay` is optional and lists the shapes whose mesh is so dense that its lines would hide the form, as in a sculpt. The viewer draws their edges only in Edit Mode, and no dashes or arrows lead to them. A clean mesh that is built on top of clay still has its dashes. `clayGroups` lists groups of faces that are clay in every shape and in Edit Mode too: the sculpt under a light mesh (5-04).

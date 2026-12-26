@@ -6,7 +6,7 @@ Blender draws no panel without a window. Four things take the place of that:
   it is told to draw. So the labels, their order and what is left out are the script's own.
 - The panel of a node group, as the new Array is one, lists the inputs of the group. The modifier says which show.
 - The panels of the older modifiers are drawn in C++. Their rows are copied into `DRAWN_IN_C` from the source of
-  5.2.6 (source/blender/modifiers/intern/MOD_mirror.cc, MOD_subsurf.cc, MOD_shrinkwrap.cc and MOD_armature.cc).
+  5.2.6 (source/blender/modifiers/intern/MOD_mirror.cc, MOD_subsurf.cc, MOD_shrinkwrap.cc, MOD_armature.cc and MOD_boolean.cc).
 - The row of an action, the row of its slot and the row Operator Presets are drawn in C++ too. `Layout.template_action`,
   `Layout.template_search` and `_export` say what they copy.
 
@@ -57,6 +57,14 @@ DRAWN_IN_C = {
         lambda out, mod: out.prop(mod, "target"),
         lambda out, mod: out.prop(mod, "offset"),
         lambda out, mod: out.prop(mod, "vertex_group"),
+    ),
+    # As it is with one object as the cutter.
+    "BOOLEAN": (
+        lambda out, mod: out.toggles(None, *_choices(mod, "operation")),
+        lambda out, mod: out.prop(mod, "operand_type"),
+        lambda out, mod: out.prop(mod, "object"),
+        lambda out, mod: out.toggles("Solver", *_choices(mod, "solver")),
+        lambda out, mod: out.header("Solver Options", inside=True, closed=True),
     ),
     "ARMATURE": (
         lambda out, mod: out.prop(mod, "object"),

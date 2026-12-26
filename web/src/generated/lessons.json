@@ -66540,5 +66540,1184 @@
         "a": "What sticks out runs into the piece beside it"
       }
     ]
+  },
+  {
+    "id": "9-02-boolean",
+    "level": 9,
+    "order": 2,
+    "title": "Boolean modifier: a gate in a wall",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/booleans.html",
+    "why": "Gates, windows and arrow slits are holes in a wall. Making them by hand with cuts and deleted faces is slow, and an arch is hard to get right. The Boolean modifier takes the shape of one object out of another one, and you can still move the hole afterwards.",
+    "goal": {
+      "model": "gate",
+      "caption": "A wall of the kit, 4 m long and 4 m high, with a gate that a fighter walks through."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Start a new Blender file. This wall belongs to the kit of lesson 9-01, but it is larger: 4 m long and 4 m high. Click the gray cube, press F2, type GateWall and press Enter. The name is one word.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "wall"
+        ],
+        "active": "wall",
+        "closeup": [
+          "wall_body",
+          "front"
+        ]
+      },
+      {
+        "id": "s2",
+        "text": "With the mouse over the cube, press Tab, then A. Give it the size of the wall:\n- Press S, then X, type 2 and press Enter.\n- Press S, then Z, type 2 and press Enter.\n- Press S, then Y, type 0.25 and press Enter.\nIt is 4 m long, 4 m high and 0.5 m thick.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "model": "sized",
+        "mode": "edit",
+        "active": "wall",
+        "selectMode": "vertex",
+        "select": [
+          "wall_body",
+          "front"
+        ],
+        "closeup": [
+          "wall_body",
+          "front"
+        ]
+      },
+      {
+        "id": "s3",
+        "text": "Bring a bottom corner to the orange dot, as with every piece of the kit:\n- Press G, then X, type 2 and press Enter.\n- Press G, then Y, type 0.25 and press Enter.\n- Press G, then Z, type 2 and press Enter.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "model": "wall",
+        "mode": "edit",
+        "active": "wall",
+        "selectMode": "vertex",
+        "select": [
+          "wall_body",
+          "front"
+        ],
+        "closeup": [
+          "wall_body",
+          "front"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "Press Tab. Now the cutter: a second object with the shape of the hole. Move the mouse over the viewport, press Shift + A, then choose Mesh > Cube. Press F2, type Cutter and press Enter. It stands at the end of the wall for now.",
+        "key": "Shift + A",
+        "menu": "Add > Mesh > Cube",
+        "model": "block",
+        "mode": "object",
+        "select": [
+          "cutter"
+        ],
+        "active": "cutter",
+        "closeup": [
+          "wall_body",
+          "front",
+          "cutter_body",
+          "cutter_arch"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "Press Tab, then A. Make the cutter 3.5 m high, with 0.5 m of it below the ground:\n- Press S, then Z, type 1.75 and press Enter.\n- Press G, then Z, type 1.25 and press Enter.\nThe gate starts at the ground, so the cutter must stick out there too.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "model": "tall",
+        "mode": "edit",
+        "active": "cutter",
+        "selectMode": "vertex",
+        "select": [
+          "cutter_body",
+          "cutter_arch"
+        ],
+        "closeup": [
+          "wall_body",
+          "front",
+          "cutter_body",
+          "cutter_arch"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "Press 2 on the number row for edge select. Click the left edge of the top, the one that runs toward the wall. Hold Shift and click the right edge that runs beside it. Two edges are selected.",
+        "key": "2",
+        "model": "tall",
+        "mode": "edit",
+        "active": "cutter",
+        "selectMode": "edge",
+        "select": [
+          "arch_edges"
+        ],
+        "closeup": [
+          "cutter_body",
+          "cutter_arch"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "Press Ctrl + B, type 0.9 and don't press Enter yet. Turn the mouse wheel away from you until the text at the top of the viewport says Segments: 6. Then press Enter. The two bevels make a round arch. No wheel? Press S and type 6 before you press Enter.",
+        "key": "Ctrl + B",
+        "menu": "Edge > Bevel Edges",
+        "model": "arched",
+        "mode": "edit",
+        "active": "cutter",
+        "selectMode": "edge",
+        "select": [
+          "arch_edges"
+        ],
+        "closeup": [
+          "cutter_body",
+          "cutter_arch"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Press Tab. Press G, then X, type 2 and press Enter. The cutter stands in the middle of the wall. It is 2 m deep and the wall is only 0.5 m thick, so it sticks out at the front and at the back. That is what cuts the hole all the way through.",
+        "key": "G",
+        "menu": "Object > Transform > Move",
+        "model": "placed",
+        "mode": "object",
+        "select": [
+          "cutter"
+        ],
+        "active": "cutter",
+        "closeup": [
+          "wall_body",
+          "front",
+          "cutter_body",
+          "cutter_arch"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "Click the wall, above the cutter. In the Properties editor, click the blue wrench: the tab Modifiers. Click Add Modifier, go to Generate and click Boolean. Difference is on: it takes the other object out of this one. Nothing changes yet, because Object is still empty.",
+        "menu": "Add Modifier > Generate > Boolean",
+        "model": "placed",
+        "mode": "object",
+        "select": [
+          "wall"
+        ],
+        "active": "wall",
+        "closeup": [
+          "wall_body",
+          "front",
+          "cutter_body",
+          "cutter_arch"
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "Boolean"
+            },
+            {
+              "buttons": [
+                "Intersect",
+                "Union",
+                "Difference"
+              ],
+              "on": [
+                "Difference"
+              ]
+            },
+            {
+              "label": "Operand Type",
+              "menu": "Object"
+            },
+            {
+              "label": "Object",
+              "object": ""
+            },
+            {
+              "label": "Solver",
+              "buttons": [
+                "Float",
+                "Exact",
+                "Manifold"
+              ],
+              "on": [
+                "Exact"
+              ]
+            },
+            {
+              "header": "Solver Options",
+              "inside": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s10",
+        "text": "In the Boolean panel, click the small pipette at the right end of the field Object. Move the mouse to the front end of the cutter until a label says Object: Cutter, and click. The wall has a gate now, but the cutter still stands in it. No label? Click the field Object instead and choose Cutter from the list.",
+        "model": "covered",
+        "mode": "object",
+        "select": [
+          "wall"
+        ],
+        "active": "wall",
+        "closeup": [
+          "wall_body",
+          "front",
+          "cutter_body",
+          "cutter_arch"
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "Boolean"
+            },
+            {
+              "buttons": [
+                "Intersect",
+                "Union",
+                "Difference"
+              ],
+              "on": [
+                "Difference"
+              ]
+            },
+            {
+              "label": "Operand Type",
+              "menu": "Object"
+            },
+            {
+              "label": "Object",
+              "object": "Cutter",
+              "point": true
+            },
+            {
+              "label": "Solver",
+              "buttons": [
+                "Float",
+                "Exact",
+                "Manifold"
+              ],
+              "on": [
+                "Exact"
+              ]
+            },
+            {
+              "header": "Solver Options",
+              "inside": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s11",
+        "text": "Click the cutter. In the Properties editor, click the tab Object, the orange square. Scroll down with the mouse wheel, and open Viewport Display with a click on its title. Set Display As to Wire. Now you see only the lines of the cutter, and you look through the gate.",
+        "menu": "Object tab > Viewport Display > Display As",
+        "model": "seen",
+        "mode": "object",
+        "select": [
+          "cutter"
+        ],
+        "active": "cutter",
+        "closeup": [
+          "wall_body",
+          "front",
+          "cutter_body",
+          "cutter_arch"
+        ],
+        "panel": {
+          "tab": "Object",
+          "point": true,
+          "rows": [
+            {
+              "more": true
+            },
+            {
+              "header": "Viewport Display",
+              "point": "arrow"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Display As",
+              "menu": "Wire",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "text": "A render would still show the cutter as a solid block. In the Outliner at the top right, find the line Cutter and click the small camera at its right end. The camera is only an outline now, so the cutter stays out of every render. The gate stays.",
+        "model": "seen",
+        "mode": "object",
+        "select": [
+          "cutter"
+        ],
+        "active": "cutter",
+        "closeup": [
+          "wall_body",
+          "front",
+          "cutter_body",
+          "cutter_arch"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "The hole follows the cutter. With the mouse over the viewport, press G, then X, and move the mouse a little. The gate moves along the wall. Then press Esc, and it is back in the middle. This works as long as the modifier is there.",
+        "key": "G",
+        "menu": "Object > Transform > Move",
+        "model": "seen",
+        "mode": "object",
+        "select": [
+          "cutter"
+        ],
+        "active": "cutter",
+        "closeup": [
+          "wall_body",
+          "front",
+          "cutter_body",
+          "cutter_arch"
+        ]
+      },
+      {
+        "id": "s14",
+        "text": "Click the wall and look at Solver in the tab Modifiers. This is how Blender works out the hole:\n- Exact is the safe choice, also when two sides lie in one plane.\n- Manifold is the fastest, but both objects must be closed.\n- Float is simple and fast, and fails sooner.\nKeep Exact.",
+        "model": "seen",
+        "mode": "object",
+        "select": [
+          "wall"
+        ],
+        "active": "wall",
+        "closeup": [
+          "wall_body",
+          "front",
+          "cutter_body",
+          "cutter_arch"
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "Boolean"
+            },
+            {
+              "buttons": [
+                "Intersect",
+                "Union",
+                "Difference"
+              ],
+              "on": [
+                "Difference"
+              ]
+            },
+            {
+              "label": "Operand Type",
+              "menu": "Object"
+            },
+            {
+              "label": "Object",
+              "object": "Cutter"
+            },
+            {
+              "label": "Solver",
+              "buttons": [
+                "Float",
+                "Exact",
+                "Manifold"
+              ],
+              "on": [
+                "Exact"
+              ],
+              "point": "Exact"
+            },
+            {
+              "header": "Solver Options",
+              "inside": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s15",
+        "text": "The gate is where you want it, so make it part of the mesh. Click the small arrow in the top row of the Boolean panel and choose Apply. The panel is gone and the gate stays. Apply only when you want to work on the wall in Edit Mode, as in the next steps.",
+        "menu": "The small arrow of the Boolean panel > Apply",
+        "model": "seen",
+        "mode": "object",
+        "select": [
+          "wall"
+        ],
+        "active": "wall",
+        "closeup": [
+          "wall_body",
+          "front",
+          "cutter_body",
+          "cutter_arch"
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "before": true,
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "Boolean",
+              "point": "menu"
+            },
+            {
+              "buttons": [
+                "Intersect",
+                "Union",
+                "Difference"
+              ],
+              "on": [
+                "Difference"
+              ]
+            },
+            {
+              "label": "Operand Type",
+              "menu": "Object"
+            },
+            {
+              "label": "Object",
+              "object": "Cutter"
+            },
+            {
+              "label": "Solver",
+              "buttons": [
+                "Float",
+                "Exact",
+                "Manifold"
+              ],
+              "on": [
+                "Exact"
+              ]
+            },
+            {
+              "header": "Solver Options",
+              "inside": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s16",
+        "text": "The wall doesn't need the cutter any more. Click one of the lines of the cutter, move the mouse over empty space in the viewport and press Delete. Don't do this before Apply: without its cutter, the modifier has nothing to cut with, and the hole closes.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "model": "cut",
+        "mode": "object",
+        "select": [],
+        "closeup": [
+          "wall_body",
+          "front"
+        ]
+      },
+      {
+        "id": "s17",
+        "text": "Click the wall and press Tab, then 3 for face select. Click the front of the wall. All of it lights up, round the arch too: it is one face with 20 corners. A face with more than 4 corners is called an n-gon. The Boolean leaves one at the front and one at the back.",
+        "key": "3",
+        "model": "cut",
+        "mode": "edit",
+        "active": "wall",
+        "selectMode": "face",
+        "select": [
+          "front"
+        ],
+        "closeup": [
+          "wall_body",
+          "front"
+        ]
+      },
+      {
+        "id": "s18",
+        "text": "One face round the whole arch is handy now. Give it a frame:\n- Press I, type 0.2 and press Enter.\n- Press E, type -0.1 and press Enter.\nThe panel runs along the edges of the wall and round the arch. It goes inwards, so the wall keeps its size.",
+        "key": "I",
+        "menu": "Face > Inset Faces",
+        "model": "gate",
+        "mode": "edit",
+        "active": "wall",
+        "selectMode": "face",
+        "select": [
+          "front"
+        ],
+        "closeup": [
+          "wall_body",
+          "front"
+        ]
+      },
+      {
+        "id": "s19",
+        "text": "Is an n-gon bad? Press Ctrl + T to see what a game makes of it: triangles. On a flat face that is fine, so press Ctrl + Z and keep the n-gon. Keep the triangles only if you want to bend the wall or use Subdivision Surface. There an n-gon gives dents.",
+        "key": "Ctrl + T",
+        "menu": "Face > Triangulate Faces",
+        "model": "gate",
+        "mode": "edit",
+        "active": "wall",
+        "selectMode": "face",
+        "select": [
+          "front"
+        ],
+        "closeup": [
+          "wall_body",
+          "front"
+        ]
+      },
+      {
+        "id": "s20",
+        "text": "Press Tab. The gate is 2 m wide and 3 m high, and the wall is still 4 m long with its origin in the corner. So it fits between the other walls of your kit. Choose File > Save As and save it as gate.blend.",
+        "key": "Tab",
+        "menu": "File > Save As",
+        "model": "gate",
+        "mode": "object",
+        "select": [
+          "wall"
+        ],
+        "active": "wall",
+        "closeup": [
+          "wall_body",
+          "front"
+        ]
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "grid",
+        "label": "A cube for the wall",
+        "at": [
+          1,
+          -0.25,
+          0.4
+        ],
+        "also": [
+          [
+            1,
+            -0.25,
+            0.7
+          ],
+          [
+            1,
+            -0.25,
+            0
+          ]
+        ],
+        "models": [
+          "cube",
+          "sized"
+        ],
+        "how": "Give the wall its size before you cut. The hole is measured from the wall, and a Boolean on a wall with a wrong scale is hard to repair later. A plain box is also the best start: the simpler both objects are, the cleaner the cut.",
+        "step": "s2"
+      },
+      {
+        "id": "wall_size",
+        "label": "Wall of 4 x 4 m",
+        "at": [
+          3.5,
+          0,
+          3.5
+        ],
+        "also": [
+          [
+            3.5,
+            0,
+            2
+          ],
+          [
+            0.5,
+            0,
+            3.5
+          ]
+        ],
+        "models": [
+          "wall",
+          "block",
+          "tall",
+          "arched",
+          "placed",
+          "covered",
+          "seen",
+          "cut"
+        ],
+        "faces": [
+          "front"
+        ],
+        "make": [
+          {
+            "text": "Click the gray cube. Press Tab, then A.",
+            "keys": [
+              "Tab",
+              "A"
+            ],
+            "mode": "edit",
+            "model": "cube",
+            "selectMode": "vertex",
+            "active": "wall",
+            "select": [
+              "wall_body",
+              "front"
+            ],
+            "closeup": [
+              "wall_body",
+              "front"
+            ]
+          },
+          {
+            "text": "Press S and X and type 2, press S and Z and type 2, press S and Y and type 0.25.",
+            "keys": [
+              "S",
+              "X"
+            ],
+            "model": "sized"
+          },
+          {
+            "text": "Press G and X and type 2, press G and Y and type 0.25, press G and Z and type 2.",
+            "keys": [
+              "G"
+            ],
+            "model": "wall",
+            "main": true
+          }
+        ],
+        "how": "The sizes are two steps of the 2 m grid. So a gate wall takes the place of two walls in a row, and two walls on top of each other are as high as it is.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "step": "s3"
+      },
+      {
+        "id": "below",
+        "label": "Below the ground",
+        "at": [
+          2,
+          -1,
+          -0.25
+        ],
+        "also": [
+          [
+            1.4,
+            -1,
+            -0.25
+          ],
+          [
+            2.6,
+            -1,
+            -0.25
+          ],
+          [
+            3,
+            -0.6,
+            -0.25
+          ]
+        ],
+        "models": [
+          "placed",
+          "covered"
+        ],
+        "faces": [
+          "cutter_body"
+        ],
+        "how": "The cutter goes past the wall on every side where the hole is open: at the front, at the back and below. If its underside were exactly at the ground, two faces would lie in one plane. Then a thin skin or a flicker can stay.",
+        "step": "s5"
+      },
+      {
+        "id": "arch",
+        "label": "Arch",
+        "at": [
+          2.74,
+          -1,
+          2.74
+        ],
+        "also": [
+          [
+            2.74,
+            -0.5,
+            2.74
+          ],
+          [
+            2,
+            -1,
+            3
+          ],
+          [
+            1.26,
+            -1,
+            2.74
+          ],
+          [
+            2.925,
+            -0.7,
+            2.44
+          ]
+        ],
+        "models": [
+          "placed",
+          "covered"
+        ],
+        "faces": [
+          "cutter_arch"
+        ],
+        "from": "s8",
+        "make": [
+          {
+            "text": "Click the cutter. Press Tab, then 2 for edge select.",
+            "keys": [
+              "Tab",
+              "2"
+            ],
+            "mode": "edit",
+            "model": "tall",
+            "selectMode": "edge",
+            "active": "cutter",
+            "select": [],
+            "closeup": [
+              "cutter_body",
+              "cutter_arch"
+            ]
+          },
+          {
+            "text": "Click the left edge of the top, then hold Shift and click the right one.",
+            "keys": [
+              "Click",
+              "Shift",
+              "Click"
+            ],
+            "select": [
+              "arch_edges"
+            ]
+          },
+          {
+            "text": "Press Ctrl + B, type 0.9, turn the wheel until Segments is 6 and press Enter.",
+            "keys": [
+              "Ctrl",
+              "B",
+              "0.9",
+              "Wheel"
+            ],
+            "model": "arched",
+            "main": true
+          }
+        ],
+        "how": "The cutter is 2 m wide, and each bevel takes 0.9 m of it. So the two quarter circles nearly meet in the middle. A bevel of 0.5 m gives a wide gate with round corners. More segments make it rounder and cost more faces.",
+        "key": "Ctrl + B",
+        "menu": "Edge > Bevel Edges",
+        "step": "s7"
+      },
+      {
+        "id": "hole",
+        "label": "Hole",
+        "at": [
+          1,
+          0.25,
+          1.5
+        ],
+        "also": [
+          [
+            1,
+            0.25,
+            0.8
+          ],
+          [
+            1.3,
+            0.25,
+            2.75
+          ],
+          [
+            1,
+            0.4,
+            0.4
+          ]
+        ],
+        "models": [
+          "seen",
+          "cut"
+        ],
+        "faces": [
+          "tunnel"
+        ],
+        "from": "s8",
+        "make": [
+          {
+            "text": "Click the wall. In the tab Modifiers, choose Add Modifier > Generate > Boolean.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "wall"
+            ],
+            "active": "wall"
+          },
+          {
+            "text": "Click the pipette beside Object, then click the front end of the cutter.",
+            "keys": [
+              "Click"
+            ],
+            "model": "covered",
+            "main": true
+          },
+          {
+            "text": "Click the cutter. In the tab Object, open Viewport Display and set Display As to Wire.",
+            "keys": [
+              "Click"
+            ],
+            "model": "seen",
+            "select": [
+              "cutter"
+            ],
+            "active": "cutter"
+          }
+        ],
+        "how": "The modifier compares the two shapes and keeps what is only in the wall. It also makes the new faces inside the hole, so the wall stays closed. Union would join both shapes, and Intersect would keep only what they share.",
+        "menu": "Add Modifier > Generate > Boolean",
+        "step": "s10"
+      },
+      {
+        "id": "wire_cutter",
+        "label": "Cutter as Wire",
+        "at": [
+          3,
+          -1,
+          1
+        ],
+        "also": [
+          [
+            3,
+            -1,
+            1.6
+          ],
+          [
+            3,
+            -1,
+            0.3
+          ],
+          [
+            2,
+            -1,
+            3
+          ],
+          [
+            3,
+            0,
+            -0.5
+          ]
+        ],
+        "models": [
+          "seen"
+        ],
+        "from": "s10",
+        "make": [
+          {
+            "text": "Click the cutter. In the tab Object, open Viewport Display.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "cutter"
+            ],
+            "active": "cutter"
+          },
+          {
+            "text": "Set Display As to Wire.",
+            "keys": [
+              "Click"
+            ],
+            "model": "seen",
+            "main": true
+          }
+        ],
+        "how": "Wire shows only the lines. Bounds shows only a box round the object, which is calmer with many cutters. Both are only for the viewport. For renders there is the small camera in the Outliner.",
+        "menu": "Object tab > Viewport Display > Display As",
+        "step": "s11"
+      },
+      {
+        "id": "frame",
+        "label": "Frame round the arch",
+        "at": [
+          2.78,
+          0,
+          2.78
+        ],
+        "also": [
+          [
+            2,
+            0,
+            3.1
+          ],
+          [
+            3.1,
+            0,
+            1
+          ],
+          [
+            0.1,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            3.9
+          ]
+        ],
+        "models": [
+          "gate"
+        ],
+        "faces": [
+          "rim"
+        ],
+        "from": "s16",
+        "make": [
+          {
+            "text": "Click the wall. Press Tab, then 3 for face select, and click its front.",
+            "keys": [
+              "Tab",
+              "3",
+              "Click"
+            ],
+            "mode": "edit",
+            "model": "cut",
+            "selectMode": "face",
+            "active": "wall",
+            "select": [
+              "front"
+            ],
+            "closeup": [
+              "wall_body",
+              "front"
+            ]
+          },
+          {
+            "text": "Press I and type 0.2, then press E and type -0.1.",
+            "keys": [
+              "I",
+              "0.2",
+              "E",
+              "-0.1"
+            ],
+            "model": "gate",
+            "main": true
+          }
+        ],
+        "how": "Inset goes along every edge of a face, and this face has the arch as one of its edges. So the frame is just as wide everywhere. With triangles instead of the n-gon you would have to select all of them first.",
+        "key": "I",
+        "menu": "Face > Inset Faces",
+        "step": "s18"
+      },
+      {
+        "id": "flat_front",
+        "label": "N-gon",
+        "at": [
+          0.5,
+          0.1,
+          3.5
+        ],
+        "also": [
+          [
+            3.5,
+            0.1,
+            3.5
+          ],
+          [
+            2,
+            0.1,
+            3.5
+          ],
+          [
+            3.5,
+            0.1,
+            2
+          ]
+        ],
+        "models": [
+          "gate"
+        ],
+        "faces": [
+          "front"
+        ],
+        "how": "This face is flat, so it looks right with any triangles that a game makes of it. An n-gon causes trouble when it is bent, when it is shaded smooth over an edge, and under Subdivision Surface. Then press Ctrl + T on it, or cut it into four-sided faces with the Knife, K.",
+        "step": "s19"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "There is no hole after you chose the cutter.",
+        "fix": "The cutter stands in it. Click the cutter, open Viewport Display in the tab Object and set Display As to Wire. If the wall is still whole, click the wall and look at the Boolean panel: Difference must be on, and Object must be Cutter."
+      },
+      {
+        "problem": "The wall is gone, and only a piece in the shape of the gate is left.",
+        "fix": "Two things can cause that. Intersect is on instead of Difference. Or the modifier is on the cutter, so it takes the wall out of the cutter. Then remove it with the X in its panel, click the wall and add the modifier there."
+      },
+      {
+        "problem": "The hole does not go all the way through, or a thin skin is left in it.",
+        "fix": "The cutter ends inside the wall or exactly at its side. Click the cutter, press S, then Y, type 2 and press Enter. It must stick out at the front and at the back. For a gate it must also stick out below."
+      },
+      {
+        "problem": "You deleted the cutter, and the wall is whole again.",
+        "fix": "The modifier still needed it. Press Ctrl + Z to get the cutter back. Click the wall, choose Apply behind the small arrow of the Boolean panel, and delete the cutter after that."
+      },
+      {
+        "problem": "When you choose Apply, a window opens that says Make data single-user.",
+        "fix": "The wall is a linked copy from Alt + D, and all its copies use one mesh. Click Apply in that window. The wall gets a mesh of its own with the hole, and its copies stay as they are."
+      },
+      {
+        "problem": "In Edit Mode the hole is gone.",
+        "fix": "A Boolean that is not applied shows only in Object Mode. That is right, because your own mesh has no hole yet. Press Tab, and it is back. Choose Apply before you work on the edges of the hole."
+      }
+    ],
+    "exercise": "Now cut a wall for a tower, without step-by-step help. Start a new Blender file.\n- TowerWall is 4 m long, 1 m thick and 6 m high. Its origin is in a bottom corner, and its scale is 1.\n- It has two arrow slits. Each is 0.1 to 0.4 m wide and at least 1 m high.\n- Above them is one round window, at least 1 m wide.\n- All three openings go through the whole wall. There are no others.\n- No cutter shows in a render. You may apply the modifiers and delete the cutters, or keep both.",
+    "exerciseModel": "tower",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "Your wall is named TowerWall",
+        "name": "TowerWall",
+        "mesh": true,
+        "hint": "In Object Mode, click the wall, press F2, type TowerWall in one word and press Enter."
+      },
+      {
+        "rule": "scale_applied",
+        "label": "Its scale is 1",
+        "name": "TowerWall",
+        "hint": "You changed its size in Object Mode. Click the wall, press Ctrl + A with the mouse over the viewport and choose Scale. The cutters may have any scale."
+      },
+      {
+        "rule": "kit_size",
+        "label": "It is 4 x 1 x 6 m",
+        "name": "TowerWall",
+        "size": [
+          4,
+          1,
+          6
+        ],
+        "hint": "Start from a new cube, which is 2 m along each side. In Edit Mode, S, X, 2 makes it 4 m long, S, Y, 0.5 makes it 1 m thick and S, Z, 3 makes it 6 m high."
+      },
+      {
+        "rule": "kit_origin",
+        "label": "Its origin is in a bottom corner",
+        "name": "TowerWall",
+        "hint": "Click the wall and press Tab, then A. From a cube with the right size, press G, X, 2, then G, Y, 0.5, then G, Z, 3. The orange dot must be at a bottom corner."
+      },
+      {
+        "rule": "openings",
+        "label": "Three openings go all the way through",
+        "name": "TowerWall",
+        "count": 3,
+        "hint": "Each cutter needs a Boolean modifier of its own on the wall, with Difference on and the cutter in Object. Each cutter must stick out at the front and at the back. In the tab Modifiers of the wall, count the panels, and look for an empty Object."
+      },
+      {
+        "rule": "opening_shape",
+        "label": "Two are arrow slits, 0.1 to 0.4 m wide and 1 m high or more",
+        "name": "TowerWall",
+        "shape": "slit",
+        "count": 2,
+        "width": [
+          0.1,
+          0.4
+        ],
+        "height": 1,
+        "hint": "Click the cutter of the slit and press N for its size: Dimensions X is the width of the slit and Z its height. Change them with S and X or Z. The opening changes at once while the modifier is there."
+      },
+      {
+        "rule": "opening_shape",
+        "label": "One is a round window, 1 m wide or more",
+        "name": "TowerWall",
+        "shape": "round",
+        "width": [
+          1,
+          3.5
+        ],
+        "hint": "Use a cylinder as the cutter: Shift + A, then Mesh > Cylinder. It stands upright, so turn it with R, X, 90. Then it goes through the wall from the front to the back. Scale it with S so that it stays round."
+      },
+      {
+        "rule": "cutters_hidden",
+        "label": "No cutter shows in a render",
+        "name": "TowerWall",
+        "hint": "In the Outliner, find the line of each cutter and click the small camera at its right end. If you applied its modifier, you can also delete the cutter."
+      },
+      {
+        "rule": "no_holes",
+        "label": "The wall is closed, with no missing faces",
+        "name": "TowerWall",
+        "modifiers": true,
+        "hint": "An opening has faces inside it, all round. If they are missing, a cutter has a missing face itself, or you deleted faces of the wall. Make that cutter again from a new cube or cylinder. A new cylinder has both of its ends closed."
+      },
+      {
+        "rule": "faces_outward",
+        "label": "All its faces look outwards",
+        "name": "TowerWall",
+        "modifiers": true,
+        "hint": "Click the wall, press Tab, then A, and press Shift + N. Do the same with each cutter that you still have."
+      },
+      {
+        "rule": "triangles_at_most",
+        "label": "It is light: at most 600 triangles",
+        "name": "TowerWall",
+        "count": 600,
+        "hint": "The cutters give their corners to the wall. A cylinder with 24 or 32 Vertices is round enough. Remove Bevel or Subdivision Surface from the cutters."
+      }
+    ],
+    "hints": [
+      "It is the same work as with the gate, three times. The wall comes from a cube, the slits from two thin boxes, and the window from a cylinder that lies on its side. The wall gets one Boolean modifier for each cutter.",
+      "Shape the wall in Edit Mode, with a bottom corner at the orange dot. Make each cutter longer than the wall is thick, and put it halfway through the wall. Then click the wall, and for each cutter choose Add Modifier > Generate > Boolean and pick its front end with the pipette. Last, click the small camera of each cutter in the Outliner.",
+      "Wall: name the gray cube TowerWall. Press Tab, then A. S, X, 2. S, Y, 0.5. S, Z, 3. G, X, 2. G, Y, 0.5. G, Z, 3. Press Tab.\nSlits: add a cube. S, X, 0.1. S, Z, 0.8. G, X, 1. G, Y, 0.5. G, Z, 2. Then press Shift + D, X, 2 for the other one.\nWindow: add a cylinder. R, X, 90. S, 0.6. S, Y, 2. G, X, 2. G, Y, 0.5. G, Z, 4.4.\nClick the wall and add three Boolean modifiers, one for each cutter. In the Outliner, click the small camera of each cutter."
+    ],
+    "cards": [
+      {
+        "q": "What does the Boolean modifier do with Difference?",
+        "a": "It takes the shape of another object out of this one"
+      },
+      {
+        "q": "Which object gets the Boolean modifier?",
+        "a": "The one that gets the hole. The cutter goes into its field Object."
+      },
+      {
+        "q": "How large must a cutter be?",
+        "a": "So large that it sticks out on every side where the hole is open"
+      },
+      {
+        "q": "See through the cutter in the viewport",
+        "a": "Object tab > Viewport Display > Display As: Wire or Bounds"
+      },
+      {
+        "q": "Keep an object out of renders",
+        "a": "Click the small camera at the right end of its line in the Outliner"
+      },
+      {
+        "q": "Which Solver is the safe choice for a Boolean?",
+        "a": "Exact, also when two sides lie in one plane"
+      },
+      {
+        "q": "When do you apply a Boolean?",
+        "a": "When you want to edit the mesh round the hole. Delete the cutter only after that."
+      },
+      {
+        "q": "What is an n-gon?",
+        "a": "A face with more than 4 corners"
+      },
+      {
+        "q": "When is an n-gon no problem?",
+        "a": "On a flat side that does not bend. The game makes triangles of it."
+      }
+    ]
   }
 ]

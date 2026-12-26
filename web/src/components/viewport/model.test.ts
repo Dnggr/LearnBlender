@@ -437,6 +437,23 @@ describe("createModel", () => {
     }
   });
 
+  it("draws only the lines of an object that shows as wire", () => {
+    const build = parseBuild({
+      v: 1,
+      faces: [[0, 1, 2, 3], [4, 5, 6, 7]],
+      groups: { wall: [0], cutter: [1] },
+      shapes: { solid: [0, 0, 0, 4, 0, 0, 4, 4, 0, 0, 4, 0, 0, 0, 1, 4, 0, 1, 4, 4, 1, 0, 4, 1], seen: [0, 0, 0, 4, 0, 0, 4, 4, 0, 0, 4, 0, 0, 0, 1, 4, 0, 1, 4, 4, 1, 0, 4, 1] },
+      wire: { seen: ["cutter"] },
+    });
+    for (const [shape, filled] of [["solid", 2], ["seen", 1]] as const) {
+      const model = modelOf(build);
+      model.show(lookOf({ model: shape, mode: "object", select: [], view: "above" }));
+      const [faces, , edges] = drawn(model);
+      expect(faces![4], shape).toHaveLength(filled * 2 * 9);
+      expect(edges![0], shape).toBe(8);
+    }
+  });
+
   describe("with a cage under the surface that a modifier makes of it", () => {
     // A square that is the learner's mesh, and a roof of two faces inside it that a modifier makes of it once it is `soft`.
     const cageBuild = parseBuild({
