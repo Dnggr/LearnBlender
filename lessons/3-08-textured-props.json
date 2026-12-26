@@ -267,7 +267,7 @@
     },
     {
       "id": "s6c",
-      "text": "Click the Fill tool. Type A8703A in the left color field, a dull bronze. Click beside the color picker to close it. Then click the foot. The rim turns bronze too, because it is selected.",
+      "text": "Click the Fill tool. Type A8703A in the left color field, a dull bronze. Click beside the color picker to close it. Then click the rim. The foot turns bronze too, because it is selected.",
       "menu": "Tools at the left edge > Fill",
       "model": "painted",
       "mode": "paint",
