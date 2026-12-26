@@ -20,6 +20,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import facts  # noqa: E402
 
 LESSON_ID = "2-06-bevel"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -769,7 +770,7 @@ def taken_back(lesson, what, details, bevels):
 
 
 def one_edge_taken_back(width):
-    """The same accident on the one edge of step 6: Ctrl + Z, and the bevel that the step asks for."""
+    """The same accident on the one edge of step 7: Ctrl + Z, and the bevel that the step asks for."""
     stone = build_stone()
     select_edges(stone, front_top_edge)
     with in_viewport():
@@ -779,7 +780,7 @@ def one_edge_taken_back(width):
         bpy.ops.ed.undo()
     run_bevel(TRY_WIDTH)
     leave_edit_mode()
-    return expect("  the same in step 6: faces by number of corners", sides(bpy.data.objects["Stone"]), {4: 5, 5: 2})
+    return expect("  the same in step 7: faces by number of corners", sides(bpy.data.objects["Stone"]), {4: 5, 5: 2})
 
 
 def corners_now(obj):
@@ -1004,7 +1005,7 @@ def main():
     common.save_starter(starter, [build_stone()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_fixes(lesson), *prove_facts()]
+    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_fixes(lesson), *prove_facts(), facts.opens_with_starter(lesson)]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")

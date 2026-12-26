@@ -20,6 +20,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import facts  # noqa: E402
 import panels  # noqa: E402
 
 LESSON_ID = "2-07-mirror"
@@ -1222,7 +1223,7 @@ def prove_facts():
 def prove_panels(lesson):
     """The Properties editor in the steps is what Blender has after them, and before Apply. Returns a summary line."""
     new = lambda: build_mirrored(clipping=False)  # noqa: E731
-    return panels.assert_panels(lesson, {"s3": build_half, "s4": new, "s5": new, "s6": build_mirrored, "s21": build_sword})
+    return panels.assert_panels(lesson, {"s4": build_half, "s5": new, "s6": new, "s7": build_mirrored, "s22": build_sword})
 
 
 def time_checks(lesson):
@@ -1252,7 +1253,7 @@ def main():
     common.save_starter(starter, [build_half()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_fixes(lesson), *prove_facts(), prove_panels(lesson), time_checks(lesson)]
+    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_fixes(lesson), *prove_facts(), prove_panels(lesson), time_checks(lesson), facts.opens_with_starter(lesson)]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")

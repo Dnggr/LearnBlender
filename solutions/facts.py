@@ -6,6 +6,7 @@ A solution script calls these to prove its text. They end the run when Blender s
 from pathlib import Path
 
 import bpy
+from mathutils import Vector
 
 import common
 
@@ -126,6 +127,112 @@ def load_starter(lesson: dict) -> list:
     for action in here.actions:
         action.use_fake_user = True
     return here.objects
+
+
+def turn_view(operator: str, **options):
+    """A key or a menu entry that changes the view, without Blender's smooth way there."""
+    bpy.context.preferences.view.smooth_view = 0
+    with in_viewport():
+        result = getattr(bpy.ops.view3d, operator)(**options)
+    if result != {"FINISHED"}:
+        common.fail(f"view3d.{operator} gave {result}")
+
+
+def on_screen(points) -> tuple[list, list, tuple]:
+    """Where places are in the 3D viewport, in pixels to the right of its middle and above it, and half its size.
+
+    Blender works out its own matrices for this only when it draws, so they are worked out here.
+    """
+    with in_viewport():
+        region, view = bpy.context.region, bpy.context.space_data.region_3d
+        lens = bpy.context.space_data.lens
+    right, up, back = view.view_rotation.to_matrix().col
+    # Blender's viewport has a sensor of 72 mm, over the longer side of the view.
+    zoom = max(region.width, region.height) * lens / 72
+    across, above = [], []
+    for point in points:
+        way = Vector(point) - view.view_location
+        depth = view.view_distance - way.dot(back) if view.view_perspective == "PERSP" else view.view_distance
+        across.append(way.dot(right) * zoom / depth)
+        above.append(way.dot(up) * zoom / depth)
+    return across, above, (region.width / 2, region.height / 2)
+
+
+NOTCHES = {4: "four", 6: "six"}
+FRAME = "ress the full stop key on the numpad (View > Frame Selected)"
+
+
+def goes_close(lesson: dict, step: dict, small, whole, least: int, notches: int = 0, side: str | None = None, closer: bool = True) -> str:
+    """Prove a step that goes close: with Frame Selected, the mouse wheel or both, as its text says.
+
+    `small` are corners of what the learner clicks or looks at after it. Before the step it must be less than
+    `least` pixels one way, and after it at least that much both ways. With `closer` off it may be larger before,
+    when the step is there to bring the rest into the view. All of `whole` must be in the view after it.
+    `notches` is how far the wheel is rolled, with a minus for towards the learner. `side` is from where the
+    small part is seen, when a later step turns the view. The scene must be as it is before the step.
+    A learner who follows only the last hint needs Frame Selected too, so it must say it.
+    """
+    with in_viewport():
+        view = bpy.context.space_data.region_3d
+
+    def size() -> tuple[int, int]:
+        turned = view.view_rotation.copy()
+        if side:
+            turn_view("view_axis", type=side)
+        across, above, _half = on_screen(small)
+        view.view_rotation, view.view_perspective = turned, "PERSP"
+        return round(max(across) - min(across)), round(max(above) - min(above))
+
+    before = size()
+    keys = Keys()
+    if step["key"] == "Numpad .":
+        expect("Numpad . in the 3D viewport starts", keys.on("3D View", "NUMPAD_PERIOD"), ["view3d.view_selected"])
+        with in_viewport():
+            if step["menu"] != "View > Frame Selected" or "Frame Selected" not in menu_rows("VIEW3D_MT_view"):
+                common.fail("Numpad . is View > Frame Selected in the menus")
+        # In Edit Mode with nothing selected, Frame Selected does nothing.
+        if step["mode"] != "object" or not bpy.context.selected_objects:
+            common.fail("the step goes close with nothing selected or in Edit Mode")
+        if FRAME not in lesson["hints"][2] or "Press Tab" in lesson["hints"][2].split(FRAME)[0]:
+            common.fail("the last hint does not go close before Edit Mode")
+        turn_view("view_selected")
+    elif step["key"] != "Mouse Wheel":
+        common.fail(f"the key {step['key']} does not go close")
+    if notches:
+        words = f"{NOTCHES[abs(notches)]} notches {'away from' if notches > 0 else 'towards'} you"
+        if words not in step["text"] or (step["key"] == "Numpad ." and words not in lesson["hints"][2]):
+            common.fail(f"the step or the last hint does not say {words}")
+        expect("the wheel in the 3D viewport starts", keys.on("3D View", "WHEELINMOUSE" if notches > 0 else "WHEELOUTMOUSE"), ["view3d.zoom"])
+        for _notch in range(abs(notches)):
+            turn_view("zoom", delta=1 if notches > 0 else -1)
+    across, above, half = on_screen(whole)
+    far = [round(max(map(abs, places))) for places in (across, above)]
+    # The menus of the viewport lie over its upper edge.
+    if far[0] > half[0] or far[1] > half[1] * 0.9:
+        common.fail(f"after going close, something is {far} pixels from the middle, and the view ends at {half}")
+    after = size()
+    if (closer and min(before) >= least) or min(after) < least:
+        common.fail(f"the small part is {before} pixels before going close and {after} after it, and {least} is the limit")
+    return f"step {lesson['steps'].index(step) + 1}, {step['key']}: what to click next is {before[0]} x {before[1]} pixels before it and {after[0]} x {after[1]} after it, and the whole model fits in the view"
+
+
+def opens_with_starter(lesson: dict) -> str:
+    """Steps 1 and 2 of a lesson with a starter file: Delete for the cube of the new file, and N for the sidebar."""
+    clear, load = lesson["steps"][:2]
+    keys = Keys()
+    expect("the keys and menus of steps 1 and 2", [(step["key"], step["menu"]) for step in (clear, load)], [("Delete", "Object > Delete"), ("N", "View > Sidebar")])
+    # The picture of step 1 is ahead of Blender, and its text says so.
+    if clear["model"] != load["model"] or clear.get("select") or "in step 2" not in clear["text"] or "Load starter file" not in load["text"]:
+        common.fail("step 1 must show what step 2 loads, and say so")
+    expect("Delete in Object Mode starts", keys.on("Object Mode", "DEL", "PRESS"), ["object.delete"])
+    expect("N in the 3D viewport starts", keys.on("3D View Generic", "N"), ["wm.context_toggle"])
+    if "Delete" not in menu_rows("VIEW3D_MT_object"):
+        common.fail("the Object menu has no Delete")
+    bpy.ops.wm.read_factory_settings()
+    expect("selected in a new file", [obj.name for obj in bpy.context.selected_objects], ["Cube"])
+    bpy.ops.object.delete(use_global=False, confirm=False)
+    expect("the meshes after Delete", [obj.name for obj in bpy.context.scene.objects if obj.type == "MESH"], [])
+    return "steps 1 and 2: Delete takes the cube of the new file away, N opens the sidebar"
 
 
 def passes(lesson: dict, what: str) -> str:

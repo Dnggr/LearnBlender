@@ -20,6 +20,7 @@ import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import facts  # noqa: E402
 
 LESSON_ID = "2-02-select-loops"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -1382,6 +1383,14 @@ def prove_fixes(lesson):
     return proofs
 
 
+def prove_close(lesson):
+    """Frame Selected in step 3 makes the faces of the post large enough to click."""
+    (post,) = facts.load_starter(lesson)
+    whole = [vert.co.copy() for vert in post.data.vertices]
+    ring = [(x, y, z) for x in (0.5,) for y in (-0.13, 0.13) for z in (0.8, 1.2)]
+    return facts.goes_close(lesson, lesson["steps"][2], ring, whole, 80)
+
+
 def check_hotspots(lesson):
     """Returns how many hotspots each shape in the steps and the goal has."""
     shown = common.lesson_models(lesson)
@@ -1412,6 +1421,8 @@ def main():
         *prove_facts(new_file),
         *prove_checks(lesson),
         *prove_fixes(lesson),
+        facts.opens_with_starter(lesson),
+        prove_close(lesson),
     ]
     on_surface = check_hotspots(lesson)
 

@@ -191,7 +191,7 @@ Blender coordinates, in metres:
 Saving changes nothing in the model, so lesson 1-05 changes a small pile between its saves:
 
 - The steps use Blender's own new file. The cube is the first crate, a copy stands on it (`Cube.001`), a cylinder is the barrel at x 3, and a third crate (`Cube.002`) is the work that is not saved when Blender closes.
-- `build.json` holds the shapes `one`, `two`, `three`, `broken` (the upper crate deleted), `tall` and `tower` (the exercise). Each picture is the scene in the file that its step talks about. Step 9 shows what is in `crates.blend1` and step 19 what is in `crates2.blend`, and their texts say so.
+- `build.json` holds the shapes `one`, `two`, `three`, `broken` (the upper crate deleted), `tall` and `tower` (the exercise). Each picture is the scene in the file that its step talks about. Step 9 shows what is in `crates.blend1` and step 20 what is in `crates2.blend`, and their texts say so.
 - What the Blender File View window and the title bar show is only said in words. There are no pictures of Blender's interface.
 - The solution script saves and opens real files in a new folder inside the temporary folder, and checks after each step which files are there and which objects each holds. It removes the folder at the end. It never calls File > Recover.
 - Blender clears "has unsaved changes" (`bpy.data.is_dirty`) when a window handles the news of a save or of an opened file. Without a window every file with a name says it has changes. So the solution script and `extension/tests/test_file_rules.py` run the checks with a context that carries that one flag, and no script can prove that Ctrl + S clears it. A person has to.
@@ -209,9 +209,9 @@ Blender coordinates, in metres:
 
 - The starter holds two meshes, `Broken stand` at the origin and `Broken bowl` at (1.1, 1.2, 0). Each is rings of corners round the Z axis: the stand has 6 corners in a ring and the bowl 8.
 - Each has the same three faults: one part only lies against the rest (6 double points on the stand, 8 on the bowl), three wall faces look inwards, and one face has more than four corners (the top of the stand, the floor inside the bowl).
-- `build.json` holds the shapes `broken`, `lid` (the top lifted 0.2), `stand`, `repaired` and `bowl`. The first three show both models of the starter, and from step 3 on a `closeup` looks at the stand. `repaired` (the goal) and `bowl` (the exercise) show one model alone, with the other folded to a point. They are a second scene (`apart`).
+- `build.json` holds the shapes `broken`, `lid` (the top lifted 0.2), `stand`, `repaired` and `bowl`. The first three show both models of the starter, and from step 4 on a `closeup` looks at the stand. `repaired` (the goal) and `bowl` (the exercise) show one model alone, with the other folded to a point. They are a second scene (`apart`).
 - The `corners_in_place` check of the lesson lists the 40 places of the bowl's corners. The solution script proves that they are the starter's.
-- Steps 13 and 14 show the groups `inside_out` and `bowl_inside_out` in red with `inwards`, and step 15 only that of the bowl. The part "Faces that look inwards" shows it in orange when it is tapped.
+- Steps 14 and 15 show the groups `inside_out` and `bowl_inside_out` in red with `inwards`, and step 16 only that of the bowl. The part "Faces that look inwards" shows it in orange when it is tapped.
 
 ## Section, fence, drum and column for 2-08
 

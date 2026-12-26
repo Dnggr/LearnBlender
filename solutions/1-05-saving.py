@@ -220,7 +220,7 @@ def lift(z):
 def follow(last):
     """Do the lesson's steps 1 to `last`. What each step says about the scene and the files is checked here.
 
-    After step 9 and step 19 the scene is the one in the file that the step's picture shows.
+    After step 9 and step 20 the scene is the one in the file that the step's picture shows.
     """
 
     def check(step, objects, selected, name, on_disk, star=False):
@@ -277,24 +277,25 @@ def follow(last):
     if last >= 16:
         open_file("crates1.blend1")
         check(16, ["Cube", "Cube.001", "Cylinder"], "Cylinder", "crates1.blend1", with_backup)
+    # Step 17 opens the window of Save As. The file is still the backup.
     at_the_end = [*with_backup, "crates2.blend"]
-    if last >= 17:
-        save_as("crates2.blend")
-        check(17, ["Cube", "Cube.001", "Cylinder"], "Cylinder", "crates2.blend", at_the_end)
-    tall = ["Cube", "Cube.001", "Cube.002", "Cylinder"]
     if last >= 18:
+        save_as("crates2.blend")
+        check(18, ["Cube", "Cube.001", "Cylinder"], "Cylinder", "crates2.blend", at_the_end)
+    tall = ["Cube", "Cube.001", "Cube.002", "Cylinder"]
+    if last >= 19:
         click("Cube.001")
         copy_up()
-        check(18, tall, "Cube.002", "crates2.blend", at_the_end, star=True)
-    if last == 19:
+        check(19, tall, "Cube.002", "crates2.blend", at_the_end, star=True)
+    if last == 20:
         # Don't Save: the picture is the file, which has no third crate.
         open_file("crates2.blend")
-        check(19, ["Cube", "Cube.001", "Cylinder"], "Cylinder", "crates2.blend", at_the_end)
+        check(20, ["Cube", "Cube.001", "Cylinder"], "Cylinder", "crates2.blend", at_the_end)
         return
-    # Step 20: Last Session is the scene as it was when Blender closed, so it is the scene of step 18.
-    if last >= 21:
+    # Step 21: Last Session is the scene as it was when Blender closed, so it is the scene of step 19.
+    if last >= 22:
         save()
-        check(21, tall, "Cube.002", "crates2.blend", [*at_the_end, "crates2.blend1"])
+        check(22, tall, "Cube.002", "crates2.blend", [*at_the_end, "crates2.blend1"])
         expect("crates2.blend at the end", inside("crates2.blend"), tall)
 
 
@@ -325,9 +326,9 @@ def tower_scene():
 MODELS = {
     "one": lambda: follow(6),
     "two": lambda: follow(8),
-    "three": lambda: follow(17),
+    "three": lambda: follow(18),
     "broken": lambda: follow(13),
-    "tall": lambda: follow(22),
+    "tall": lambda: follow(23),
     "tower": tower_scene,
 }
 
@@ -587,7 +588,7 @@ def prove_facts():
     ]
 
     # Each step of the lesson, with the files on the disk after it. `follow` ends the run when one differs.
-    follow(22)
+    follow(23)
     facts += [
         "the first save makes crates.blend, and only the second one crates.blend1",
         "Save Incremental makes crates1.blend and leaves crates.blend with two crates",
@@ -628,7 +629,7 @@ def prove_facts():
 
 
 # The step after which the scene is what an action of a part shows, by the action's shape.
-AFTER = {"two": 8, "three": 11, "tall": 18}
+AFTER = {"two": 8, "three": 11, "tall": 19}
 
 
 def prove_selection(lesson):
@@ -764,7 +765,7 @@ def prove_checks(lesson):
     passes("a third version open")
 
     # What a beginner gets wrong, and the hint's way out of it.
-    follow(22)
+    follow(23)
     fails(
         "the files of the finished steps",
         {

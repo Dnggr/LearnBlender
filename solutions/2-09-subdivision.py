@@ -23,6 +23,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import facts  # noqa: E402
 import panels  # noqa: E402
 
 LESSON_ID = "2-09-subdivision"
@@ -1046,6 +1047,14 @@ def check_hotspots(lesson):
     return {model: common.assert_hotspots_on_surface(lesson, model, MODELS[model]()) for model in sorted(shown)}
 
 
+def prove_close(lesson):
+    """Frame Selected in step 3 and in the last hint makes the short edges large enough for the mouse."""
+    facts.load_starter(lesson)
+    end = [(0.6, y, z) for y in (-0.2, 0.2) for z in (0, 0.4)]
+    block = [(x, y, z) for x in (-0.6, 0.6) for y in (-0.2, 0.2) for z in (0, 0.4)]
+    return facts.goes_close(lesson, lesson["steps"][2], end, block, 100)
+
+
 def time_checks(lesson):
     """How long the checks take on a stone with many faces. Returns a summary line."""
     stone = set_up(build_stone(), levels=3, render_levels=3)
@@ -1069,7 +1078,7 @@ def main():
     common.save_starter(starter, [build_block()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_apply(lesson), *prove_keys(), *prove_facts(), panels.assert_panels(lesson, {"s4": build_sub1, "s5": build_sub2, "s15": build_log}), time_checks(lesson)]
+    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_apply(lesson), *prove_keys(), *prove_facts(), panels.assert_panels(lesson, {"s5": build_sub1, "s6": build_sub2, "s16": build_log}), time_checks(lesson), facts.opens_with_starter(lesson), prove_close(lesson)]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")

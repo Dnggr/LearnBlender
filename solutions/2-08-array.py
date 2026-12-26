@@ -28,6 +28,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import facts  # noqa: E402
 import panels  # noqa: E402
 
 LESSON_ID = "2-08-array"
@@ -170,7 +171,7 @@ def delete_object(obj):
 
 
 def build_section():
-    """Steps 1 to 3: the drum is deleted and the section is clicked."""
+    """Steps 1 to 4: the drum is deleted and the section is clicked."""
     section, drum = build_start()
     delete_object(drum)
     select_only(section)
@@ -278,7 +279,7 @@ def extrude(obj, pick, length, leave=True):
 
 
 def build_three():
-    """Step 6: the modifier as it is when new."""
+    """Step 7: the modifier as it is when new."""
     section = build_section()
     add_array(section)
     return section
@@ -509,11 +510,11 @@ def prove_groups(build, lesson):
     proofs = []
     names = {"section": "Section", "drum": "Drum"}
     section, drum = build_start()
-    proofs.append(common.assert_objects_selected(step_of(lesson, "s1"), names, "step 1"))
-    delete_object(drum)
     proofs.append(common.assert_objects_selected(step_of(lesson, "s2"), names, "step 2"))
+    delete_object(drum)
+    proofs.append(common.assert_objects_selected(step_of(lesson, "s3"), names, "step 3"))
     select_only(section)
-    for step in lesson["steps"][2:]:
+    for step in lesson["steps"][3:]:
         if step["mode"] == "object":
             proofs.append(common.assert_objects_selected(step, names, f"step {step['id']}"))
     section = build_five()
@@ -522,13 +523,13 @@ def prove_groups(build, lesson):
         bpy.ops.object.mode_set(mode="OBJECT")
     count = common.assert_group_selected(build, "post_top", "five", section.data)
     proofs.append(f"group post_top is the click on five: {count} face")
-    expect("step 12 selects", step_of(lesson, "s12")["select"], ["post_top"])
+    expect("step 14 selects", step_of(lesson, "s14")["select"], ["post_top"])
 
     section = build_five()
     extrude(section, post_top, POST)
     count = common.assert_group_selected(build, "post_top", "posts", section.data)
     proofs.append(f"group post_top is still selected after E on posts: {count} face")
-    expect("step 13 selects", step_of(lesson, "s13")["select"], ["post_top"])
+    expect("step 15 selects", step_of(lesson, "s15")["select"], ["post_top"])
 
     fence = build_applied()
     with in_viewport():
@@ -536,13 +537,13 @@ def prove_groups(build, lesson):
         expect("the select mode after Apply and Tab", tuple(bpy.context.tool_settings.mesh_select_mode), (False, False, True))
         bpy.ops.mesh.select_all(action="SELECT")
         bpy.ops.object.mode_set(mode="OBJECT")
-    selected = step_of(lesson, "s17")["select"]
+    selected = step_of(lesson, "s19")["select"]
     proofs.append(assert_faces_selected(build, selected, "applied", fence.data, "A after Apply selects"))
     with in_viewport():
         bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.mesh.fill_holes()
         bpy.ops.object.mode_set(mode="OBJECT")
-    selected = step_of(lesson, "s18")["select"]
+    selected = step_of(lesson, "s20")["select"]
     proofs.append(assert_faces_selected(build, selected, "fence", fence.data, "after Fill Holes is selected"))
     return proofs
 
@@ -899,7 +900,6 @@ KEYS = (
     ("3D View Generic", "N", "wm.context_toggle", {"data_path": "space_data.show_region_ui"}),
     ("Object Mode", "DEL", "object.delete", {"use_global": False, "confirm": False}),
     ("3D View", "NUMPAD_PERIOD", "view3d.view_selected", {}),
-    ("3D View", "HOME", "view3d.view_all", {"center": False}),
     ("Object Non-modal", "TAB", "object.mode_set", {"mode": "EDIT", "toggle": True}),
     ("Mesh", "THREE", "mesh.select_mode", {"type": "FACE"}),
     ("Mesh", "E", "view3d.edit_mesh_extrude_move_normal", {}),
@@ -989,7 +989,6 @@ def prove_keys():
     names_of = {
         "Fill Holes": bpy.ops.mesh.fill_holes,
         "Apply Modifier": bpy.ops.object.modifier_apply,
-        "Frame All": bpy.ops.view3d.view_all,
     }
     for name, operator in names_of.items():
         expect("the name of an operator", operator.get_rna_type().name, name)
@@ -1164,8 +1163,21 @@ def check_hotspots(lesson):
 
 def prove_panels(lesson):
     """The Properties editor in the steps is what Blender has after them, and before Apply. Returns a summary line."""
-    scenes = {"s5": build_section, "s6": build_three, "s7": build_apart, "s8": build_metres, "s9": build_touching, "s10": build_five, "s15": build_merged, "s16": build_merged}
+    scenes = {"s6": build_section, "s7": build_three, "s8": build_apart, "s9": build_metres, "s10": build_touching, "s11": build_five, "s17": build_merged, "s18": build_merged}
     return panels.assert_panels(lesson, scenes)
+
+
+def prove_close(lesson):
+    """Frame Selected in step 12 shows the whole fence with room for its posts, and the face to click large enough."""
+    facts.load_starter(lesson)
+    section = bpy.data.objects["Section"]
+    facts.click(section)
+    facts.turn_view("view_selected")  # step 5
+    add_array(section)
+    set_fields(section, Count=5)
+    top = [(x, y, 0.2) for x in (0.15, 0.35) for y in (-0.1, 0.1)]
+    fence = [(x, y, z) for x in (0, 2.5) for y in (-0.1, 0.1) for z in (0, 0.2 + POST)]
+    return facts.goes_close(lesson, lesson["steps"][11], top, fence, 20, closer=False)
 
 
 def time_checks(lesson):
@@ -1203,6 +1215,8 @@ def main():
         *prove_facts(),
         prove_panels(lesson),
         time_checks(lesson),
+        facts.opens_with_starter(lesson),
+        prove_close(lesson),
     ]
     on_surface = check_hotspots(lesson)
 
