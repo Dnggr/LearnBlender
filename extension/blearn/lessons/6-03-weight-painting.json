@@ -39,7 +39,7 @@
     },
     {
       "id": "s4",
-      "text": "Press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.\nThen press the period key on the numpad, or choose View > Frame Selected. The foot comes close. Turn the wheel a little toward you until you see the whole boot.",
+      "text": "Press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.\nThen press the period key on the numpad, or choose View > Frame Selected. Turn the wheel a little toward you until you see the whole boot.\nYou read Foot.R there, because the feet lie behind each other. Foot.L is still selected.",
       "key": "Numpad 3",
       "menu": "View > Viewpoint > Right",
       "model": "rest",
@@ -131,7 +131,7 @@
     },
     {
       "id": "s13",
-      "text": "Hold the left mouse button and paint over each corner of the boot, until the toe and all of the sole are red. The color change at the ankle may stay.\nThe brush paints only what you see, so turn the view for the other side, the back and the sole.",
+      "text": "Hold the left mouse button and paint over each corner of the boot, until the toe and all of the sole are red. The color change at the ankle may stay.\nThen turn the view for the other side, the back and the sole. Keep the mouse on the boot, or you also paint the body behind it.",
       "model": "red",
       "mode": "weight",
       "select": ["foot_l"],
