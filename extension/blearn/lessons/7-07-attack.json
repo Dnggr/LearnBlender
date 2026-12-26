@@ -42,7 +42,7 @@
     },
     {
       "id": "s3",
-      "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, click the name RigAction, type Attack and press Enter. Click the shield beside it.",
+      "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, click the name RigAction, type Attack and press Enter. Click the shield beside it. Drag the line above the Timeline up, until you see the diamond.",
       "key": "Ctrl + Tab, A, I",
       "menu": "Pose > Animation > Insert Keyframe",
       "model": "guard",
