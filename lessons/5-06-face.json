@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "A face has to blink, speak and shout, so it needs rings of faces round the eyes and the mouth. In a new file, click the gray cube. Press F2, type Head and press Enter.",
+      "text": "A face has to blink, speak and shout, so it needs rings of faces round the eyes and the mouth.\nIn a new file, click the gray cube. Press F2, type Head and press Enter.",
       "key": "F2",
       "model": "start",
       "mode": "object",
@@ -21,7 +21,7 @@
     },
     {
       "id": "s2",
-      "text": "Press Tab for Edit Mode. Press S, then X, type 0.75. Press S, then Y, type 0.95. Press S, then Z, type 1.15. Press G, then Z, type 1.15. Press Enter after each number. It is ten times too large, like the hand.",
+      "text": "Press Tab for Edit Mode. Then make a block for the head:\n- Press S, X, 0.75 and Enter.\n- Press S, Y, 0.95 and Enter.\n- Press S, Z, 1.15 and Enter.\n- Press G, Z, 1.15 and Enter.\nIt is ten times too large, like the hand.",
       "key": "Tab, S, G",
       "model": "block",
       "mode": "edit",
@@ -30,23 +30,23 @@
     },
     {
       "id": "s3",
-      "text": "A face is as wide as five eyes. So it needs five columns. Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front. Put the mouse over the upper edge of the front, press Ctrl + R and turn the wheel until you see four lines. Click, then right-click.",
+      "text": "A face is as wide as five eyes, so it needs five columns. Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front.\nPut the mouse over the upper edge of the front and press Ctrl + R. Turn the wheel until you see four lines. Click, then right-click.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
       "model": "columns",
       "mode": "edit",
-      "selectMode": "edge",
+      "selectMode": "vertex",
       "select": ["column_lines"],
       "view": "front"
     },
     {
       "id": "s4",
-      "text": "Put the mouse over an upright edge, press Ctrl + R and turn the wheel until you see six lines. Click, then right-click. Now there are seven rows, and the one in the middle is for the eyes. The eyes are at half of the height of the head. Almost all beginners put them too high.",
+      "text": "Put the mouse over an upright edge and press Ctrl + R. Turn the wheel until you see six lines. Click, then right-click.\nThe row in the middle is for the eyes, at half of the height of the head. Almost all beginners put them too high.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
       "model": "rows",
       "mode": "edit",
-      "selectMode": "edge",
+      "selectMode": "vertex",
       "select": ["row_lines"],
       "view": "front"
     },
@@ -57,7 +57,7 @@
       "menu": "Edge > Loop Cut and Slide",
       "model": "cuts",
       "mode": "edit",
-      "selectMode": "edge",
+      "selectMode": "vertex",
       "select": ["side_lines"]
     },
     {
@@ -67,13 +67,13 @@
       "menu": "Mesh > Transform > To Sphere",
       "model": "round",
       "mode": "edit",
-      "selectMode": "edge",
+      "selectMode": "vertex",
       "select": ["rest", "chin", "eyes", "eye_inner", "nose", "nose_tip", "mouth", "mouth_inner", "ear_right", "ear_left"]
     },
     {
       "id": "s7",
-      "text": "Press Numpad 1, then 1 on the number row for vertex select. Press Alt + A to select nothing. Press Alt + Z. This is X-ray: you see through the head, and you can select the points at the back too.",
-      "key": "1, Alt + A, Alt + Z",
+      "text": "The points at the back must be selected too. So get ready:\n- Press Numpad 1.\n- Press Alt + A to select nothing.\n- Press Alt + Z for X-ray. Now you see and select through the head.",
+      "key": "Numpad 1, Alt + A, Alt + Z",
       "model": "round",
       "mode": "edit",
       "selectMode": "vertex",
@@ -82,7 +82,7 @@
     },
     {
       "id": "s8",
-      "text": "Now select with a box. Put the mouse left of the chin, hold the left button and drag over the lower side of the head. The lower side is curved, so take all its points and stop just under the next row.",
+      "text": "Now select with a box. Put the mouse left of the chin, hold the left button and drag over the lower side of the head. It is curved, so take all its points and stop just under the next row.",
       "model": "round",
       "mode": "edit",
       "selectMode": "vertex",
@@ -91,7 +91,7 @@
     },
     {
       "id": "s9",
-      "text": "Press S, then X, type 0.8 and press Enter. Press G, then Y, type -0.15 and press Enter. The chin comes toward you. You see that only from the side.",
+      "text": "Shape the chin:\n- Press S, X, 0.8 and Enter.\n- Press G, Y, -0.15 and Enter.\nThe chin comes toward you. You see that only from the side.",
       "key": "S, X, G, Y",
       "menu": "Mesh > Transform > Scale",
       "model": "chin_low",
@@ -133,7 +133,7 @@
     },
     {
       "id": "s13",
-      "text": "Press I, type 0.03 and press Enter. Press I, type 0.04 and press Enter. Now two rings go round each eye. When an eyelid closes, the rings follow it.",
+      "text": "Make two rings round each eye:\n- Press I, 0.03 and Enter.\n- Press I, 0.04 and Enter.\nWhen an eyelid closes, the rings follow it.",
       "key": "I",
       "menu": "Face > Inset Faces",
       "model": "eye_rings",
@@ -144,7 +144,7 @@
     },
     {
       "id": "s14",
-      "text": "The two small faces are still selected. Press G, then Y, type 0.08 and press Enter. The sockets lie deeper than the face now. That gives a shadow, and the shadow makes the look.",
+      "text": "The two small faces are still selected. Press G, then Y, type 0.08 and press Enter. The sockets lie deeper than the face now. The shadow in them makes the look.",
       "key": "G, Y",
       "menu": "Mesh > Transform > Move",
       "model": "eyes",
@@ -164,7 +164,7 @@
     },
     {
       "id": "s16",
-      "text": "Turn the view a little, so that you see the nose grow. Press E, type 0.24 and press Enter. Press S, then X, type 0.7 and press Enter. This is a nose from two faces.",
+      "text": "Turn the view a little, so that you see the nose grow:\n- Press E, 0.24 and Enter.\n- Press S, X, 0.7 and Enter.\nThis is a nose from two faces.",
       "key": "E, S, X",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "nose_block",
@@ -194,7 +194,7 @@
     },
     {
       "id": "s19",
-      "text": "Press I. If each face gets its own border, press I once more, so that the three share one. Type 0.03 and press Enter. Press I, type 0.04 and press Enter.",
+      "text": "Make two rings round the mouth:\n- Press I. If each face gets its own border, press I once more, so that the three share one. Type 0.03 and press Enter.\n- Press I, 0.04 and Enter.",
       "key": "I",
       "menu": "Face > Inset Faces",
       "model": "lip_rings",
@@ -205,7 +205,7 @@
     },
     {
       "id": "s20",
-      "text": "Press S, then X, type 0.8 and press Enter. Press S, then Z, type 0.4 and press Enter. The mouth is flat now.",
+      "text": "Make the mouth flat:\n- Press S, X, 0.8 and Enter.\n- Press S, Z, 0.4 and Enter.",
       "key": "S, X, Z",
       "menu": "Mesh > Transform > Scale",
       "model": "lips_flat",
@@ -226,7 +226,7 @@
     },
     {
       "id": "s22",
-      "text": "Ears reach from the eyes down to the tip of the nose. Turn the view until you see the right side. In the row of the eyes, click the face in the middle. Hold Shift and click the one below it.",
+      "text": "Ears reach from the eyes down to the tip of the nose. Turn the view until you see the right side.\nIn the row of the eyes, click the face in the middle. Hold Shift and click the one below it.",
       "model": "mouth",
       "mode": "edit",
       "selectMode": "face",
@@ -253,7 +253,7 @@
     },
     {
       "id": "s25",
-      "text": "Press G, then Y, type 0.08 and press Enter. Press S, then Y, type 0.6 and press Enter.",
+      "text": "Move the ears back a little and make them narrower:\n- Press G, Y, 0.08 and Enter.\n- Press S, Y, 0.6 and Enter.",
       "key": "G, Y, S",
       "menu": "Mesh > Transform > Move",
       "model": "ears",
@@ -263,7 +263,7 @@
     },
     {
       "id": "s26",
-      "text": "Press Tab for Object Mode. Press Shift + A, then choose Mesh and UV Sphere. A large ball appears in the head. In the panel at the bottom left, set Segments to 16 and Rings to 8. That is enough for an eye.",
+      "text": "Press Tab for Object Mode. Press Shift + A, then choose Mesh and UV Sphere. In the panel at the bottom left, set:\n- Segments to 16\n- Rings to 8\nThe ball is still much too large. So few faces are enough for an eye.",
       "key": "Tab, Shift + A",
       "menu": "Add > Mesh > UV Sphere",
       "model": "ball",
@@ -273,7 +273,7 @@
     },
     {
       "id": "s27",
-      "text": "In the same panel, set Radius to 0.15. Set Location X to 0.345, Y to -0.93 and Z to 1.15. The ball sits in the socket.",
+      "text": "Put the ball into the socket. In the same panel, set:\n- Radius to 0.15\n- Location X to 0.345\n- Y to -0.93\n- Z to 1.15",
       "menu": "Add UV Sphere > Radius",
       "model": "one_eye",
       "mode": "object",
@@ -283,9 +283,9 @@
     },
     {
       "id": "s28",
-      "text": "Make the eye dark. In the Material tab, press New. Click the field of Base Color, type 16181D at Hex and press Enter. Set Roughness to 0.2, so that the eye shines. To see it, move the mouse over the viewport, press Z and click Material Preview.",
+      "text": "Make the eye dark. In the Material tab, press New. Then:\n- Click the field of Base Color, type 16181D at Hex and press Enter.\n- Set Roughness to 0.2, so that the eye shines.\nYou see no change yet.",
       "menu": "Material tab > New",
-      "model": "dark_eye",
+      "model": "one_eye",
       "mode": "object",
       "active": "eye_first",
       "select": ["eye_first"],
@@ -302,6 +302,17 @@
           { "more": true }
         ]
       }
+    },
+    {
+      "id": "s28b",
+      "text": "Only Material Preview shows the color. Move the mouse over the viewport, press Z and click Material Preview.",
+      "key": "Z",
+      "menu": "Z > Material Preview",
+      "model": "dark_eye",
+      "mode": "object",
+      "active": "eye_first",
+      "select": ["eye_first"],
+      "view": "front"
     },
     {
       "id": "s29",
@@ -380,7 +391,7 @@
           "keys": ["Ctrl", "R"],
           "model": "rows",
           "mode": "edit",
-          "selectMode": "edge",
+          "selectMode": "vertex",
           "select": ["row_lines"]
         },
         {
