@@ -40,7 +40,7 @@
     },
     {
       "id": "s4",
-      "text": "Keep the mouse over the viewport and press the period key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+      "text": "Keep the mouse over the viewport and press the period key on the numpad. The crate comes so close that you don't see its lower end. Turn the mouse wheel toward you a few notches, until you see the whole crate. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "gray",
@@ -165,7 +165,7 @@
     },
     {
       "id": "s11",
-      "text": "Click the field beside Hex, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The crate is still all brown. You made the iron, but no face uses it.",
+      "text": "Click the field beside Hex, type 7A7D82 and press Enter. Then click anywhere outside the picker, and it closes. The crate is still all brown. You made the iron, but no face uses it.",
       "key": "Enter",
       "model": "wooden",
       "mode": "object",
@@ -176,8 +176,8 @@
     },
     {
       "id": "s12",
-      "text": "Double-click the number beside Metallic, type 1 and press Enter. The iron is ready.",
-      "key": "Double Click",
+      "text": "Click the middle of the number beside Metallic, type 1 and press Enter. The iron is ready.",
+      "key": "Left Click",
       "menu": "Material tab > Surface > Metallic",
       "model": "wooden",
       "mode": "object",
@@ -377,7 +377,7 @@
     },
     {
       "id": "s25",
-      "text": "Click the field beside Hex, type 5A3417 and press Enter. Then move the mouse away. The box gets darker, and the crate does too. You changed one material, so it changes on every object that uses it.",
+      "text": "Click the field beside Hex, type 5A3417 and press Enter. Click anywhere outside the picker to close it. The box gets darker, and the crate does too. You changed one material, so it changes on every object that uses it.",
       "key": "Enter",
       "model": "dark",
       "mode": "object",
@@ -444,7 +444,7 @@
     },
     {
       "id": "s29",
-      "text": "Click the field beside Hex, type 3F6B4F and press Enter. Then move the mouse away. Only the box turns green. The crate keeps its dark wood.",
+      "text": "Click the field beside Hex, type 3F6B4F and press Enter. Click anywhere outside the picker to close it. Only the box turns green. The crate keeps its dark wood.",
       "key": "Enter",
       "model": "finished",
       "mode": "object",
@@ -786,7 +786,7 @@
   "hints": [
     "One object can be made of two things when it has two material slots. You did this with the crate: first the slots and their materials, then the faces. Which part of the hammer is the largest? Its material can go in the first slot.",
     "Work in Object Mode first. Give the hammer two slots, one with wood and one with iron. Then go to Edit Mode. The parts of the hammer are not joined to each other, so L picks the whole part under the mouse. Pick the head and the ring, choose the row of the iron and press Assign.",
-    "Click the hammer and open the Material tab. Press New, name the material Handle wood and set Base Color to 8A5A2B. Press the plus button, press New, name it Hammer iron, set Base Color to 7A7D82 and Metallic to 1. Move the mouse over the viewport and press Tab, then 3, then Alt + A. Put the mouse over the head and press L. Put the mouse over the ring at the lower end of the handle and press L again. Click the row Hammer iron and press Assign."
+    "Click the hammer and press the period key on the numpad. Open the Material tab. Press New, name the material Handle wood and set Base Color to 8A5A2B. Press the plus button, press New, name it Hammer iron, set Base Color to 7A7D82 and Metallic to 1. Move the mouse over the viewport and press Tab, then 3, then Alt + A. Put the mouse over the head and press L. Put the mouse over the ring at the lower end of the handle and press L again. Click the row Hammer iron and press Assign."
   ],
   "cards": [
     {

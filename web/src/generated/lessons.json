@@ -21392,7 +21392,7 @@
       },
       {
         "id": "s5",
-        "text": "Press Z. A round menu with four names opens around the mouse. Click Material Preview. The brazier now stands in soft light. Before, you were in Solid view, which is fast but does not show a material as it really looks. The first time, Blender may need a few seconds.",
+        "text": "Press Z. A round menu with four names opens around the mouse. Click Material Preview. The brazier now stands in soft light. Before, you were in Solid view, which is fast but does not show a material as it really looks. The first time, the models may be gone for a few seconds, while Blender gets ready.",
         "key": "Z",
         "menu": "The third of the four round buttons at the top right of the viewport",
         "model": "bare",
@@ -21517,7 +21517,7 @@
       },
       {
         "id": "s10",
-        "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The brazier is a darker gray now.",
+        "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then click anywhere outside the picker, and it closes. Don't press Esc, because that brings the old color back. The brazier is a darker gray now.",
         "key": "Enter",
         "model": "painted",
         "mode": "object",
@@ -21567,7 +21567,7 @@
       },
       {
         "id": "s11",
-        "text": "Double-click the number beside Metallic, type 1 and press Enter. The brazier gets darker, and it mirrors what is around it, as metal does. Use 1 for bare metal and 0 for everything else, such as wood, stone or skin.",
+        "text": "Click the middle of the number beside Metallic, type 1 and press Enter. The brazier gets darker, and it mirrors what is around it, as metal does. Use 1 for bare metal and 0 for everything else, such as wood, stone or skin.",
         "menu": "Material tab > Surface > Metallic",
         "model": "metal",
         "mode": "object",
@@ -21617,7 +21617,7 @@
       },
       {
         "id": "s12",
-        "text": "Double-click the number beside Roughness, type 0.2 and press Enter. The reflections get sharper, as if many hands had rubbed the iron smooth. At 0 a surface is a perfect mirror. At 1 it is as dull as chalk.",
+        "text": "Click the middle of the number beside Roughness, type 0.2 and press Enter. The reflections get sharper, as if many hands had rubbed the iron smooth. At 0 a surface is a perfect mirror. At 1 it is as dull as chalk.",
         "menu": "Material tab > Surface > Roughness",
         "model": "iron",
         "mode": "object",
@@ -22608,8 +22608,8 @@
       },
       {
         "id": "s24",
-        "text": "The left stop is already chosen, so the number under the strip is 0. Double-click Pos beside that number, type 0.45 and press Enter. The dark parts of the clouds turn black. Everything below 0.45 now gets the color of the left stop.",
-        "key": "Double Click",
+        "text": "The left stop is already chosen, so the number under the strip is 0. Click the middle of the field Pos beside that number, type 0.45 and press Enter. The dark parts of the clouds turn black. Everything below 0.45 now gets the color of the left stop.",
+        "key": "Left Click",
         "model": "dark",
         "mode": "object",
         "nodes": {
@@ -22898,8 +22898,8 @@
       },
       {
         "id": "s26",
-        "text": "Double-click Pos, type 0.55 and press Enter. The clouds break up into black and white patches. The closer the two stops are, the harder the edge between the patches is.",
-        "key": "Double Click",
+        "text": "Click the middle of the field Pos, type 0.55 and press Enter. The clouds break up into black and white patches. The closer the two stops are, the harder the edge between the patches is.",
+        "key": "Left Click",
         "model": "patches",
         "mode": "object",
         "nodes": {
@@ -23188,7 +23188,7 @@
       },
       {
         "id": "s28",
-        "text": "Find Hex in the color picker. Click the field beside it, type B5602D and press Enter. Then move the mouse away, and the picker closes. The white patches turn into rust.",
+        "text": "Find Hex in the color picker. Click the field beside it, type B5602D and press Enter. Then click anywhere outside the picker, and it closes. The white patches turn into rust.",
         "key": "Enter",
         "model": "rust",
         "mode": "object",
@@ -23623,7 +23623,7 @@
       },
       {
         "id": "s31",
-        "text": "Find Hex in the color picker. Click the field beside it, type 3C3F45 and press Enter. Then move the mouse away, and the picker closes. The black patches turn into dark iron. The texture says where each color goes. The Color Ramp says which colors there are.",
+        "text": "Find Hex in the color picker. Click the field beside it, type 3C3F45 and press Enter. Then click anywhere outside the picker, and it closes. The black patches turn into dark iron. The texture says where each color goes. The Color Ramp says which colors there are.",
         "key": "Enter",
         "model": "fine",
         "mode": "object",
@@ -23768,8 +23768,8 @@
       },
       {
         "id": "s32",
-        "text": "Now go to the Noise Texture node. Double-click the number beside Scale, type 3 and press Enter. The patches get larger. A smaller number makes a larger pattern. A larger number makes a finer one.",
-        "key": "Double Click",
+        "text": "Now go to the Noise Texture node. Click the middle of the number beside Scale, type 3 and press Enter. The patches get larger. A smaller number makes a larger pattern. A larger number makes a finer one.",
+        "key": "Left Click",
         "model": "brazier",
         "mode": "object",
         "nodes": {
@@ -24518,9 +24518,9 @@
             "model": "painted"
           },
           {
-            "text": "Double-click the number beside Metallic, type 1 and press Enter.",
+            "text": "Click the middle of the number beside Metallic, type 1 and press Enter.",
             "keys": [
-              "Double Click",
+              "Click",
               "1",
               "Enter"
             ],
@@ -24756,9 +24756,9 @@
             "model": "metal"
           },
           {
-            "text": "Double-click the number beside Roughness, type 0.2 and press Enter.",
+            "text": "Click the middle of the number beside Roughness, type 0.2 and press Enter.",
             "keys": [
-              "Double Click",
+              "Click",
               "0.2",
               "Enter"
             ],
@@ -25288,16 +25288,16 @@
             "model": "ramp"
           },
           {
-            "text": "On the Color Ramp node, double-click Pos, type 0.45 and press Enter.",
+            "text": "On the Color Ramp node, click the middle of Pos, type 0.45 and press Enter.",
             "keys": [
-              "Double Click",
+              "Click",
               "0.45",
               "Enter"
             ],
             "model": "dark"
           },
           {
-            "text": "Click the right handle on the strip. Double-click Pos, type 0.55 and press Enter.",
+            "text": "Click the right handle on the strip. Click the middle of Pos, type 0.55 and press Enter.",
             "keys": [
               "Click",
               "0.55",
@@ -25665,9 +25665,9 @@
             "model": "fine"
           },
           {
-            "text": "Double-click the number beside Scale, type 3 and press Enter.",
+            "text": "Click the middle of the number beside Scale, type 3 and press Enter.",
             "keys": [
-              "Double Click",
+              "Click",
               "3",
               "Enter"
             ],
@@ -25676,7 +25676,7 @@
           }
         ],
         "how": "Scale says how often the pattern fits on the model. A small number spreads the pattern out, so the patches are large. Large patches are easy to see from far away, as a player sees the brazier. Very fine ones turn into a flicker.",
-        "key": "Double Click",
+        "key": "Left Click",
         "step": "s32"
       }
     ],
@@ -25767,7 +25767,7 @@
         "name": "Crate",
         "setting": "Metallic",
         "at_most": 0.1,
-        "hint": "On the Principled BSDF node, double-click the number beside Metallic, type 0 and press Enter. If a wire ends at Metallic, drag its end off the dot and let go over empty space. The number comes back. If the material has another shader, add Principled BSDF with Shift + A. Drag from its BSDF to Surface on Material Output, and from Color on the Color Ramp to its Base Color."
+        "hint": "On the Principled BSDF node, click the middle of the number beside Metallic, type 0 and press Enter. If a wire ends at Metallic, drag its end off the dot and let go over empty space. The number comes back. If the material has another shader, add Principled BSDF with Shift + A. Drag from its BSDF to Surface on Material Output, and from Color on the Color Ramp to its Base Color."
       },
       {
         "rule": "material_setting",
@@ -25775,13 +25775,13 @@
         "name": "Crate",
         "setting": "Roughness",
         "at_least": 0.7,
-        "hint": "On the Principled BSDF node, double-click the number beside Roughness, type 0.8 and press Enter. If a wire ends at Roughness, drag its end off the dot and let go over empty space. The number comes back. The numbers under Viewport Display in the Material tab don't count. They only change Solid view."
+        "hint": "On the Principled BSDF node, click the middle of the number beside Roughness, type 0.8 and press Enter. If a wire ends at Roughness, drag its end off the dot and let go over empty space. The number comes back. The numbers under Viewport Display in the Material tab don't count. They only change Solid view."
       }
     ],
     "hints": [
       "Wood is two browns in a pattern. You already made two colors in a pattern on the brazier, with a texture, a Color Ramp and Principled BSDF in a row. Here only the pattern, the colors and the shine are different.",
       "Click the crate and work in the Shading layout. Press New at the top of the Shader Editor and give the material its own name. Set Roughness first. Then add a texture and wire it to Base Color. Drop a Color Ramp on the wire. Wave Texture draws stripes, and its Distortion makes them wavy, as in real wood.",
-      "Click the crate. Click Shading at the top of the window and press New at the top of the Shader Editor. Set Roughness to 0.8 and leave Metallic at 0. Put the mouse over the Shader Editor, press Shift + A and add Texture > Wave Texture. In the node, change the menu that says X to Z and set Distortion to 5. Drag from its Color to Base Color. Press Shift + A, choose Color > Color Ramp and click when the wire lights up. Click the left handle, click the color field and type 5A3417 beside Hex. Click the right handle and type A86F3C in the same way."
+      "Click the crate. Click Shading at the top of the window and press New at the top of the Shader Editor. Set Roughness to 0.8 and leave Metallic at 0. Put the mouse over the Shader Editor, press Shift + A and add Texture > Wave Texture. In the node, change the menu that says X to Z and set Distortion to 5. Drag from its Color to Base Color. Press Shift + A, choose Color > Color Ramp and click when the wire lights up. Click the left handle, click the color field, type 5A3417 beside Hex and press Enter. Click outside the picker to close it. Click the right handle and type A86F3C in the same way."
     ],
     "cards": [
       {
@@ -25883,7 +25883,7 @@
       },
       {
         "id": "s4",
-        "text": "Keep the mouse over the viewport and press the period key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Keep the mouse over the viewport and press the period key on the numpad. The crate comes so close that you don't see its lower end. Turn the mouse wheel toward you a few notches, until you see the whole crate. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "gray",
@@ -26099,7 +26099,7 @@
       },
       {
         "id": "s11",
-        "text": "Click the field beside Hex, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The crate is still all brown. You made the iron, but no face uses it.",
+        "text": "Click the field beside Hex, type 7A7D82 and press Enter. Then click anywhere outside the picker, and it closes. The crate is still all brown. You made the iron, but no face uses it.",
         "key": "Enter",
         "model": "wooden",
         "mode": "object",
@@ -26110,8 +26110,8 @@
       },
       {
         "id": "s12",
-        "text": "Double-click the number beside Metallic, type 1 and press Enter. The iron is ready.",
-        "key": "Double Click",
+        "text": "Click the middle of the number beside Metallic, type 1 and press Enter. The iron is ready.",
+        "key": "Left Click",
         "menu": "Material tab > Surface > Metallic",
         "model": "wooden",
         "mode": "object",
@@ -26517,7 +26517,7 @@
       },
       {
         "id": "s25",
-        "text": "Click the field beside Hex, type 5A3417 and press Enter. Then move the mouse away. The box gets darker, and the crate does too. You changed one material, so it changes on every object that uses it.",
+        "text": "Click the field beside Hex, type 5A3417 and press Enter. Click anywhere outside the picker to close it. The box gets darker, and the crate does too. You changed one material, so it changes on every object that uses it.",
         "key": "Enter",
         "model": "dark",
         "mode": "object",
@@ -26660,7 +26660,7 @@
       },
       {
         "id": "s29",
-        "text": "Click the field beside Hex, type 3F6B4F and press Enter. Then move the mouse away. Only the box turns green. The crate keeps its dark wood.",
+        "text": "Click the field beside Hex, type 3F6B4F and press Enter. Click anywhere outside the picker to close it. Only the box turns green. The crate keeps its dark wood.",
         "key": "Enter",
         "model": "finished",
         "mode": "object",
@@ -28276,7 +28276,7 @@
     "hints": [
       "One object can be made of two things when it has two material slots. You did this with the crate: first the slots and their materials, then the faces. Which part of the hammer is the largest? Its material can go in the first slot.",
       "Work in Object Mode first. Give the hammer two slots, one with wood and one with iron. Then go to Edit Mode. The parts of the hammer are not joined to each other, so L picks the whole part under the mouse. Pick the head and the ring, choose the row of the iron and press Assign.",
-      "Click the hammer and open the Material tab. Press New, name the material Handle wood and set Base Color to 8A5A2B. Press the plus button, press New, name it Hammer iron, set Base Color to 7A7D82 and Metallic to 1. Move the mouse over the viewport and press Tab, then 3, then Alt + A. Put the mouse over the head and press L. Put the mouse over the ring at the lower end of the handle and press L again. Click the row Hammer iron and press Assign."
+      "Click the hammer and press the period key on the numpad. Open the Material tab. Press New, name the material Handle wood and set Base Color to 8A5A2B. Press the plus button, press New, name it Hammer iron, set Base Color to 7A7D82 and Metallic to 1. Move the mouse over the viewport and press Tab, then 3, then Alt + A. Put the mouse over the head and press L. Put the mouse over the ring at the lower end of the handle and press L again. Click the row Hammer iron and press Assign."
     ],
     "cards": [
       {

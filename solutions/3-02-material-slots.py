@@ -50,7 +50,7 @@ CRATE_BANDS = (
 LOWER, UPPER = 2, 6  # the lines under the wide faces of the two bands
 BOX_SIZE, BOX_BORDER, BOX_DEPTH = 0.45, 0.07, 0.03
 BOX_AT = (0.8, 0.05, 0.0)  # beside the crate, on the right in this page's picture
-HAMMER_AT = (-1.0, 0.2, 0.0)
+HAMMER_AT = (-0.8, -0.85, 0.0)  # left of the crate in a new file, so that the crate does not hide the ring
 # The hammer: its head as cross-sections along X, and the two round parts as radius, foot and top.
 HEAD_HEIGHT = 0.8
 HEAD = ((-0.2, 0.07), (-0.16, 0.09), (0.16, 0.09), (0.2, 0.07))
