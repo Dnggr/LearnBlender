@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+from replay import click_at, cut, from_starter  # noqa: E402
 
 LESSON_ID = "2-05-loop-cut"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -153,23 +154,28 @@ MODELS = {
     "wall": build_wall,
 }
 
-GROUPS = ("shelf_fronts", "gap_fronts", "shelf_sides", "top", "battlement_sides", "ends", "back", "under")
+# The lowest and the highest strip have cut lines on one side only, so they are not selected after the cut.
+GROUPS = ("outer_fronts", "middle_front", "gap_fronts", "shelf_sides", "top", "battlement_sides", "ends", "end_rims", "back", "back_rims", "under")
 
 
 def group_of(normal, center):
     """The part a face of the mesh with every part belongs to."""
     row = round((center.z - 0.05) / 0.1)
+    outer = row in (0, SHELF_CUTS)
+    shelf = "outer_fronts" if outer else "middle_front"
     if center.y < -DEPTH / 2 - 0.01:
-        return "shelf_fronts" if normal.y < -0.99 else "shelf_sides"
+        return shelf if normal.y < -0.99 else "shelf_sides"
     if center.z > HEIGHT + 0.01 and abs(normal.z) < 0.01:
         return "battlement_sides"
     if normal.y < -0.99:
-        return "shelf_fronts" if row in SHELF_STRIPS else "gap_fronts"
+        return shelf if row in SHELF_STRIPS else "gap_fronts"
     if normal.y > 0.99:
-        return "back"
+        return "back_rims" if outer else "back"
     if normal.z > 0.99:
         return "top"
-    return "under" if normal.z < -0.99 else "ends"
+    if normal.z < -0.99:
+        return "under"
+    return "end_rims" if outer else "ends"
 
 
 def extrude_region(bm, faces, offset, layer):
@@ -225,6 +231,15 @@ def build_shapes():
     bm.verts.sort(key=lambda vert: vert.co.dot(weights))
     bm.faces.sort(key=lambda face: face.calc_center_median().dot(weights))
 
+    # The eight lines round the board. The edges of a shelf that lie on them are copies.
+    bm.verts.index_update()
+    lines = [
+        tuple(vert.index for vert in edge.verts)
+        for edge in bm.edges
+        if all(not vert[shelf_layer].length and 0.01 < vert.co.z < HEIGHT - 0.01 for vert in edge.verts)
+        and abs(edge.verts[0].co.z - edge.verts[1].co.z) < 1e-5
+    ]
+
     shapes = {name: [] for name in MODELS}
     for vert in bm.verts:
         shelf, battlement = vert[shelf_layer], vert[wall_layer]
@@ -240,7 +255,8 @@ def build_shapes():
     groups = {name: [] for name in GROUPS}
     for face in mesh.polygons:
         groups[group_of(face.normal, face.center)].append(face.index)
-    return mesh, shapes, groups
+    numbers = {frozenset(edge.vertices): edge.index for edge in mesh.edges}
+    return mesh, shapes, groups, {"cut_lines": sorted(numbers[frozenset(line)] for line in lines)}
 
 
 def export_shapes(path):
@@ -456,6 +472,23 @@ def prove_select_mode(start, after_cut, after_3):
     return f"{first}, {then}"
 
 
+def prove_steps(lesson):
+    """Every step after the starter file, done in Blender and compared with its picture. Returns a summary line."""
+
+    def upright(edge):
+        return edge.calc_length() > 0.8 and abs(edge.verts[0].co.z - edge.verts[1].co.z) > 0.8
+
+    def slide_ends():
+        # See prove_select_mode.
+        bpy.ops.mesh.select_mode(type="VERT")
+
+    middles = [0.1 * strip + 0.05 for strip in SHELF_STRIPS]
+    lines = from_starter(lesson)
+    lines.step(3).step(4).step(5).step(6).step(7, lambda: cut(SHELF_CUTS, upright)).step(8, slide_ends).step(9)
+    lines.step(10, click_at("face", *[(0, -DEPTH / 2, z) for z in middles]))
+    return lines.step(11).step(12).step(13).all_after(2).line()
+
+
 def prove_facts():
     """What the lesson says about loop cut, tried in this Blender. Returns summary lines."""
     board = build_board()
@@ -532,8 +565,8 @@ def main():
     common.save_starter(starter, [build_board()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    # In a window the cut goes back to vertex select, so only the 3 of step 9 changes the select mode. See prove_select_mode.
-    proofs = [*export_shapes(build_file), common.assert_select_modes(lesson), *prove_checks(lesson), *prove_facts(), facts.opens_with_starter(lesson), prove_close(lesson)]
+    # The steps are compared in prove_steps. The actions of the hotspots start in Object Mode and end their slides.
+    proofs = [*export_shapes(build_file), prove_steps(lesson), common.assert_select_modes({**lesson, "steps": []}), *prove_checks(lesson), *prove_facts(), facts.opens_with_starter(lesson), prove_close(lesson)]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")

@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the board. The picture on this page already shows the board, with the outline it gets when you load it in step 2.",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the board. The picture here already shows the board, as it looks after you load it in step 2.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "board",
@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A plain board called Board appears, already selected and standing on the grid.",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A plain board called Board stands on the grid. It is already selected.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "board",
@@ -28,7 +28,7 @@
     },
     {
       "id": "s3",
-      "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the board, then press the full stop key on the numpad to fill the view with the board. No numpad? Choose View > Frame Selected at the top of the viewport. You are about to click thin strips, and they are much easier to hit from close by.",
+      "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the board and press the full stop key on the numpad. The board fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "board",
@@ -36,71 +36,77 @@
     },
     {
       "id": "s4",
-      "text": "Keep the mouse over the board and press Tab to enter Edit Mode. A dot appears on every corner. The board has only six faces, and its large front is one of them. To get three shelves out of that front, you first need more lines on it.",
+      "text": "Press Tab for Edit Mode. The board has only six faces, and its large front is one of them. To get three shelves out of that front, you first need more lines on it.",
       "key": "Tab",
       "model": "board",
       "mode": "edit",
-      "selectMode": "vertex"
+      "selectMode": "vertex",
+      "select": []
     },
     {
       "id": "s5",
-      "text": "Put the mouse over one of the upright edges at the side of the front and press Ctrl + R. A yellow line appears that lies flat across the board. It shows where the cut will go, and nothing is cut yet. If the yellow line stands upright, move the mouse closer to an upright edge.",
+      "text": "Put the mouse over an upright edge at the side of the front and press Ctrl + R. A yellow line lies flat across the board. It shows where the cut will go. Does it stand upright? Then move the mouse closer to an upright edge.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
       "model": "board",
       "mode": "edit",
-      "selectMode": "vertex"
+      "selectMode": "vertex",
+      "select": []
     },
     {
       "id": "s6",
-      "text": "Keep the mouse where it is and type 8. The one yellow line turns into eight, all evenly spaced. Turning the mouse wheel changes the number too, and so do Page Up and Page Down, but typing works on every laptop. The top of the viewport shows the number of cuts.",
+      "text": "Keep the mouse where it is and type 8. Now there are eight yellow lines, all evenly spaced. The mouse wheel and Page Up change the number too, but only before you click.",
       "key": "8",
       "model": "board",
       "mode": "edit",
-      "selectMode": "vertex"
+      "selectMode": "vertex",
+      "select": []
     },
     {
       "id": "s7",
-      "text": "Click once with the left button to make the cuts. The front is now nine strips. In your Blender the new lines are highlighted and follow the mouse, because Blender lets you slide them. Don't click left again and don't press any other key yet.",
+      "text": "Click once with the left button to make the cuts. The front is nine strips now. The new lines are selected and follow the mouse, because Blender lets you slide them. Don't click left again and don't press a key yet.",
       "key": "Left Click",
       "model": "strips",
       "mode": "edit",
-      "selectMode": "vertex"
+      "selectMode": "edge",
+      "select": ["cut_lines"]
     },
     {
       "id": "s8",
-      "text": "Click the right button to end the slide. The cuts stay, and the lines go back to where they were, evenly spaced. Each strip is now 0.1 m high.",
+      "text": "Click the right button to end the slide. The lines go back to where they were, evenly spaced. Each strip is 0.1 m high. All points of the lines are selected, and so are the faces between them.",
       "key": "Right Click",
       "model": "strips",
       "mode": "edit",
-      "selectMode": "vertex"
+      "selectMode": "vertex",
+      "select": ["cut_lines"]
     },
     {
       "id": "s9",
-      "text": "Press 3 on the number row for face select. The dots go away, and a click now picks a whole strip. Without this you would click points instead of strips. In Blender many strips are highlighted now, because all their corners were selected. That is fine, because your next click replaces them.",
+      "text": "Press 3 on the number row for face select. A click now picks a whole strip, not a point. Many strips are still selected. That is fine, because your next click replaces them.",
       "key": "3",
       "model": "strips",
       "mode": "edit",
-      "selectMode": "face"
+      "selectMode": "face",
+      "select": ["gap_fronts", "middle_front", "back", "ends"]
     },
     {
       "id": "s10",
-      "text": "Click the lowest strip on the front. Then hold Shift and click the strip in the middle and the highest one. Count to be sure: there are three plain strips between each pair of highlighted ones.",
+      "text": "Click the lowest strip on the front. Then hold Shift and click the strip in the middle and the highest one. Count to be sure: three plain strips lie between each pair.",
       "key": "Shift + Left Click",
       "model": "strips",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["shelf_fronts"]
+      "select": ["outer_fronts", "middle_front"]
     },
     {
       "id": "s11",
-      "text": "Press E, type 0.3, then press Enter. All three strips move 0.3 m forward together and become shelves. The strips you did not select stay behind as the back of the bookshelf.",
+      "text": "Press E, type 0.3 and press Enter. All three strips move 0.3 m forward together and become shelves. The other strips stay behind as the back of the bookshelf.",
       "key": "E",
       "menu": "Face > Extrude Faces",
       "model": "bookshelf",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["shelf_fronts"]
+      "select": ["outer_fronts", "middle_front"]
     },
     {
       "id": "s12",
@@ -129,7 +135,7 @@
         [-0.35, 0, 0.9], [0, 0, 0.9], [0.35, 0, 0.9]
       ],
       "models": ["board"],
-      "faces": ["shelf_fronts", "gap_fronts", "top", "ends", "back", "under"],
+      "faces": ["outer_fronts", "middle_front", "gap_fronts", "top", "ends", "end_rims", "back", "back_rims", "under"],
       "how": "This is the starter board, 1.4 m wide, 0.9 m high and 0.2 m thick. It has no cut lines at all, so its whole front is one face and there is nothing small enough to pull out. Every face has four sides, which is what a loop cut needs.",
       "step": "s2"
     },
@@ -188,13 +194,13 @@
         [0.55, -0.1, 0.05], [0.55, -0.1, 0.45], [0.55, -0.1, 0.85]
       ],
       "models": ["strips"],
-      "faces": ["shelf_fronts"],
+      "faces": ["outer_fronts", "middle_front"],
       "make": [
         { "text": "Put the mouse over the board. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
         { "text": "With the mouse over an upright edge, press Ctrl + R and type 8.", "keys": ["Ctrl", "R", "8"] },
         { "text": "Left-click to cut, then right-click so the lines stay evenly spaced.", "keys": ["Left Click", "Right Click"], "model": "strips" },
         { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
-        { "text": "Click the lowest strip, then Shift-click the middle one and the highest one.", "keys": ["Click", "Shift + Click"], "select": ["shelf_fronts"], "main": true }
+        { "text": "Click the lowest strip, then Shift-click the middle one and the highest one.", "keys": ["Click", "Shift + Click"], "select": ["outer_fronts", "middle_front"], "main": true }
       ],
       "how": "These three strips become the shelves. There are three plain strips between each pair, so the shelves end up evenly spaced without any measuring.",
       "key": "Shift + Left Click",
@@ -214,12 +220,12 @@
         [-0.5, -0.3, 0.1], [0, -0.3, 0.1], [0.5, -0.3, 0.1],
         [0.7, -0.25, 0.05], [0.7, -0.25, 0.45], [0.7, -0.25, 0.85]
       ],
-      "faces": ["shelf_fronts", "shelf_sides"],
+      "faces": ["outer_fronts", "middle_front", "shelf_sides"],
       "make": [
         { "text": "Put the mouse over the board. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
         { "text": "With the mouse over an upright edge, press Ctrl + R and type 8.", "keys": ["Ctrl", "R", "8"] },
         { "text": "Left-click to cut, then right-click so the lines stay evenly spaced.", "keys": ["Left Click", "Right Click"], "model": "strips" },
-        { "text": "Press 3, click the lowest strip, then Shift-click the middle one and the highest one.", "keys": ["3", "Click", "Shift + Click"], "selectMode": "face", "select": ["shelf_fronts"] },
+        { "text": "Press 3, click the lowest strip, then Shift-click the middle one and the highest one.", "keys": ["3", "Click", "Shift + Click"], "selectMode": "face", "select": ["outer_fronts", "middle_front"] },
         { "text": "Press E to extrude, type 0.3 and press Enter.", "keys": ["E", "0.3", "Enter"], "model": "bookshelf", "main": true }
       ],
       "how": "The strips come from one loop cut, so every shelf is 0.1 m thick. One extrude on all three makes them equally deep.",
@@ -244,7 +250,7 @@
         { "text": "Put the mouse over the board. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
         { "text": "With the mouse over an upright edge, press Ctrl + R and type 8.", "keys": ["Ctrl", "R", "8"] },
         { "text": "Left-click to cut, then right-click so the lines stay evenly spaced.", "keys": ["Left Click", "Right Click"], "model": "strips" },
-        { "text": "Press 3 and select the lowest, the middle and the highest strip. Leave three strips between them.", "keys": ["3", "Click", "Shift + Click"], "selectMode": "face", "select": ["shelf_fronts"] },
+        { "text": "Press 3 and select the lowest, the middle and the highest strip. Leave three strips between them.", "keys": ["3", "Click", "Shift + Click"], "selectMode": "face", "select": ["outer_fronts", "middle_front"] },
         { "text": "Press E, type 0.3 and press Enter. The strips you left out stay behind.", "keys": ["E", "0.3", "Enter"], "model": "bookshelf", "main": true }
       ],
       "how": "Three strips of 0.1 m make each space 0.3 m high. Both spaces are equal, because the right-click kept the cuts even and you left out the same number of strips each time.",
@@ -261,7 +267,7 @@
         [-0.7, 0, 0.25], [-0.7, 0, 0.65]
       ],
       "models": ["bookshelf"],
-      "faces": ["top", "ends", "back"],
+      "faces": ["top", "ends", "end_rims", "back", "back_rims"],
       "how": "This is what is left of the starter board. Extruding only moves the strips you selected, so the board stays where it was and holds the shelves together. The cut lines still run round it, and they don't change its shape.",
       "step": "s11"
     }
