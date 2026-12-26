@@ -52482,7 +52482,7 @@
             "view": "above"
           }
         ],
-        "how": "Which side of a bone is the front depends on its roll. If -Z is wrong for your own character, try the other buttons. One of them is right.",
+        "how": "Which side of a bone is the front depends on its roll, the turn of the bone around its own length. If -Z is wrong for your own character, try the other buttons. One of them is right.",
         "key": "Shift + Ctrl + C",
         "step": "s10"
       },
