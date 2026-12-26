@@ -5158,6 +5158,31 @@ def normal_map(context, name: str) -> Result:
         return (False, problem) if problem else OK
 
 
+def _box_fits(bm, box: list) -> list:
+    """The ways in which a box from corner to corner can have become the box of this mesh: see `_fits`.
+
+    A box looks the same from more than one side, so there can be more than one way.
+    """
+    low, size = _box([Vector(corner) for corner in box])
+    now, now_size = _box([vert.co for vert in bm.verts])
+
+    def moved(place):
+        return Vector(start + (at - first) * new / old for at, first, old, start, new in zip(place, low, size, now, now_size))
+
+    found = [vert.co for vert in bm.verts if vert.link_faces]
+    corners = [Vector(corner) for corner in itertools.product(*zip(low, low + size))]
+    tree = KDTree(len(found))
+    for number, point in enumerate(found):
+        tree.insert(point, number)
+    tree.balance()
+    turned = [
+        fit
+        for fit in _fits_turned(found, corners, 0.002)
+        if all(tree.find(fit(corner))[2] <= 0.004 * fit.scale for corner in corners)
+    ]
+    return [moved, *turned]
+
+
 def baked_normals(
     context, name: str, places: list, source: str, tolerance: float = 0.12, box: list | None = None
 ) -> Result:
@@ -5166,7 +5191,7 @@ def baked_normals(
     `places` are points on the object, each as [x, y, z, "#RRGGBB"] in its own coordinates: the picture must have
     this color there. A mean over a part of the surface would not do, because the two sides of a bump cancel out.
     `normal_places(context, name, points)` gives them. `box` is the lowest and the highest corner of the mesh as it
-    was handed out: the places then go along when its location or its scale was applied.
+    was handed out: the places then go along when its location, rotation or scale was applied.
     """
     with _open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
@@ -5175,16 +5200,14 @@ def baked_normals(
         if problem:
             return False, problem
         points = [place[:3] for place in places]
-        if box:
-            low, size = _box([Vector(corner) for corner in box])
-            now, now_size = _box([vert.co for vert in bm.verts])
-            points = [
-                [start + (at - first) * new / old for at, first, old, start, new in zip(point, low, size, now, now_size)]
-                for point in points
-            ]
-        found = _bytes_at(image, bm, uvs, points)
         wanted = numpy.array([[int(place[3][start : start + 2], 16) / 255 for start in (1, 3, 5)] for place in places])
-        wrong = numpy.abs(found - wanted).max(axis=1) > tolerance
+        best = None
+        for fit in _box_fits(bm, box) if box else [Vector]:
+            seen = _bytes_at(image, bm, uvs, [fit(point) for point in points])
+            off = numpy.abs(seen - wanted).max(axis=1) > tolerance
+            if best is None or off.sum() < best[1].sum():
+                best = seen, off
+        found, wrong = best
         if not wrong.any():
             return OK
         if found.max() < 0.02:

@@ -269,7 +269,7 @@ Blender coordinates, in metres:
 - The starter has `Door high`, `Door low`, `Stone high` and `Stone low`. `solutions/relief.py` builds them: a detailed model without a UV map, and a plain box with 6 faces and a UV map. The box is 3 mm smaller on every side, so it lies hidden inside the other one. The details stand out by 4 cm, and the lesson sets Extrusion to 5 cm.
 - The bakes are real. The solution script does every step in Blender's own new file and compares what is selected after each one.
 - `normal_map` follows the wires from Normal back to the picture: Normal Map node, Tangent Space, Strength, and Non-Color on the picture.
-- `baked_normals` compares the picture at given points of the model with the bake of the solution script. A mean over a part of the picture would not do, because the two sides of a bump cancel out. `box` moves the points along when the location or the scale was applied. `normal_places` gives the points with their colors, and the script prints them when the stone changes.
+- `baked_normals` compares the picture at given points of the model with the bake of the solution script. A mean over a part of the picture would not do, because the two sides of a bump cancel out. `box` moves the points along when the transforms were applied. `normal_places` gives the points with their colors, and the script prints them when the stone changes.
 - `image_own` and `image_kept` look at the normal map with `use: "normal"`.
 - Seen in 5.2.6: a change of Color Space throws away a baked picture that is not saved. So the lesson sets Non-Color before the bake.
 - The detailed models are `clay` in the shapes `grey` and `iron`, so they have no lines there. The shape `faces` is the same door with its lines, for the step in Edit Mode.

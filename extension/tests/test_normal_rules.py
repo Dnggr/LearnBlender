@@ -142,6 +142,13 @@ class BakedNormalsTests(NormalCase):
         self.fails(self.baked(), "at 2 of 4 places")
         self.assertEqual(self.ask("baked_normals", places=self.places, source="Stone high", box=box), OK)
 
+    def test_applied_rotation(self):
+        box = [[-0.4, -0.4, -0.4], [0.4, 0.4, 0.4]]
+        for vert in self.crate.data.vertices:
+            vert.co = (-vert.co.y, vert.co.x, vert.co.z)
+        self.assertFalse(self.baked()[0])
+        self.assertEqual(self.ask("baked_normals", places=self.places, source="Stone high", box=box), OK)
+
     def test_flat(self):
         self.wired(self.relief("Flat", FLAT, FLAT))
         self.assertEqual(self.baked(), (False, '"Flat" is blue everywhere, so nothing of "Stone high" is in it'))
