@@ -1067,8 +1067,8 @@
       "a": "Late, and only when you must change single copies or the ends. After Apply the copies no longer follow your piece."
     },
     {
-      "q": "Apply a modifier",
-      "a": "Ctrl + A with the mouse over its panel, in Object Mode. Or the down arrow in the panel's top row, then Apply."
+      "q": "Why do you close the ends of a fence only after Apply?",
+      "a": "Before that, the face at the end is copied into every joint, hidden inside the fence"
     },
     {
       "q": "Close the open ends of a mesh",

@@ -10987,7 +10987,7 @@
     "order": 3,
     "title": "Extrude: build a table",
     "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/face/extrude_faces.html",
-    "why": "Extrude grows new geometry out of faces you already have, so one simple block can become a table, a sword or a whole building. In a game, many low-poly props start this way, including the tables and crates that fill a tavern or an arena.",
+    "why": "Extrude grows new geometry out of faces you already have, so one simple block can become a table, a sword or a whole building. In a game, many props with few faces, called low-poly, start this way, including the tables and crates that fill a tavern or an arena.",
     "goal": {
       "model": "table",
       "caption": "A four-legged table made from one slab, with every leg pulled out of the slab itself."
@@ -17679,8 +17679,8 @@
         "a": "Late, and only when you must change single copies or the ends. After Apply the copies no longer follow your piece."
       },
       {
-        "q": "Apply a modifier",
-        "a": "Ctrl + A with the mouse over its panel, in Object Mode. Or the down arrow in the panel's top row, then Apply."
+        "q": "Why do you close the ends of a fence only after Apply?",
+        "a": "Before that, the face at the end is copied into every joint, hidden inside the fence"
       },
       {
         "q": "Close the open ends of a mesh",
