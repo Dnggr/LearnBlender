@@ -16,6 +16,8 @@ _MODES = {"OBJECT": "Object Mode", "BONE": "Pose Mode"}  # and Edit Mode for the
 _BRUSHES = {"SCULPT": "Sculpt Mode", "TEXTURE_PAINT": "Texture Paint", "WEIGHT_PAINT": "Weight Paint", "VERTEX_PAINT": "Vertex Paint"}
 _PARTS = {"VERT": ("point", "points"), "EDGE": ("edge", "edges"), "FACE": ("face", "faces")}
 _GONE = "This problem is gone, so there is nothing to show. Press Check my work again"
+# The number of the check that was shown last and what was said, for the panel. The bar at the bottom is easy to miss.
+last_shown: tuple[int, str] | None = None
 
 
 class BLEARN_OT_show_me(bpy.types.Operator):
@@ -32,10 +34,12 @@ class BLEARN_OT_show_me(bpy.types.Operator):
         return lessons.get_lesson(context.window_manager.blearn_lesson) is not None
 
     def execute(self, context):
+        global last_shown
         checks = lessons.get_lesson(context.window_manager.blearn_lesson)["checks"]
         if not 0 <= self.number < len(checks):
             return {"CANCELLED"}
         kind, message, changed = show(context, checks[self.number])
+        last_shown = (self.number, message)
         self.report({kind}, message)
         return {"FINISHED"} if changed else {"CANCELLED"}
 

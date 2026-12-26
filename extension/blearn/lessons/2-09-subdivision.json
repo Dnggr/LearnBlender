@@ -44,7 +44,7 @@
     },
     {
       "id": "s5",
-      "text": "In the Properties editor at the bottom right of the window, click the wrench. The tab shows a panel called Subdivision. In it, Levels Viewport is 1, because you pressed Ctrl + 1. Each level cuts every face in four once more.",
+      "text": "In the Properties editor at the bottom right of the window, click the wrench. The tab shows a panel called Subdivision. In it, Levels Viewport is 1, because you pressed Ctrl + 1. A narrow panel cuts both names short. Each level cuts every face in four once more.",
       "key": "Left Click",
       "model": "sub1",
       "mode": "object",
@@ -386,7 +386,7 @@
       "fix": "The small faces have become your mesh. Press Ctrl + Z until the Subdivision panel is back and the mesh is simple again. If that is too far back, delete the object and load a fresh starter block."
     }
   ],
-  "exercise": "Now make a stone to sit on by the fire, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. Load a fresh starter block.\n- Give it a Subdivision Surface modifier with Levels Viewport 2, and shade it smooth.\n- The top and the underside are flat this time, each with a tight edge all the way round.\n- The sides stay round: seen from above, the stone is an oval without corners.\n- Leave the modifier on and don't apply it, because the checker looks at it.\n- Name the object Stone.",
+  "exercise": "Now make a stone to sit on by the fire, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. The new file has closed the sidebar, so press N again. Load a fresh starter block.\n- Give it a Subdivision Surface modifier with Levels Viewport 2, and shade it smooth.\n- The top and the underside are flat this time, each with a tight edge all the way round.\n- The sides stay round: seen from above, the stone is an oval without corners.\n- Leave the modifier on and don't apply it, because the checker looks at it.\n- Name the object Stone.",
   "exerciseModel": "stone",
   "starter": "starter.blend",
   "checks": [
@@ -426,7 +426,7 @@
       "label": "Top and underside are flat, each with a tight edge",
       "name": "Stone",
       "axis": "Z",
-      "hint": "If the check for the modifier fails, fix that first. Then press Tab to enter Edit Mode. Put the mouse over one of the four short upright edges at the corners and press Ctrl + R, so that the yellow line lies level round the block. Click once, move the mouse up until the line is close to the top, and click again. Make a second cut the same way and move it down, close to the underside. A line you made before that is too far from the edge can stay. Press Tab when you are done."
+      "hint": "If the check for the modifier fails, fix that first. Then press Tab to enter Edit Mode. Put the mouse over one of the four short upright edges at the corners and press Ctrl + R, so that the yellow line lies level round the block. Click once, move the mouse up until the line is close to the top, and click again. Make a second cut the same way and move it down, close to the underside. Close means at most a sixth of the height of the block. A line you made before that is too far from the edge can stay. Press Tab when you are done."
     },
     {
       "rule": "round_sides",

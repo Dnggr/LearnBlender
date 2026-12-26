@@ -236,7 +236,7 @@
   ],
   "mistakes": [
     {
-      "problem": "You pressed E, then cancelled with right-click or Esc. The legs look gone, but the new faces are still there, lying exactly on top of the old edges.",
+      "problem": "You pressed E, then canceled with right-click or Esc. The legs look gone, but the new faces are still there, lying exactly on top of the old edges.",
       "fix": "Press Ctrl + Z until the extra faces are undone. If you noticed too late, press A in Edit Mode to select everything, then M and choose By Distance to merge the doubled points."
     },
     {
@@ -287,7 +287,7 @@
       "label": "Rests on 4 feet of equal length",
       "name": "Bench",
       "count": 4,
-      "hint": "Is a leg missing, or is one longer or shorter than the others? Press Ctrl + Z until the legs are gone, select all four corner squares under the slab and extrude them in one go. If that also undid your backrest, make it again afterwards."
+      "hint": "Is only one leg missing? In Edit Mode, press 3, click its corner square under the slab and extrude it 0.7 m. Is one leg longer or shorter than the others? Press Ctrl + Z until the legs are gone, select all four corner squares under the slab and extrude them in one go. If that also undid your backrest, make it again afterwards."
     },
     {
       "rule": "top_coverage",

@@ -4,10 +4,10 @@
   "order": 6,
   "title": "Bevel: a stone block",
   "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/edge/bevel.html",
-  "why": "A bevel cuts a sharp edge away and puts a narrow face or a rounding in its place. No real object has perfectly sharp edges, so a bevelled edge catches the light the way a real one does, while a sharp edge makes a game model look fake.",
+  "why": "A bevel cuts a sharp edge away and puts a narrow face or a rounding in its place. No real object has perfectly sharp edges, so a beveled edge catches the light the way a real one does, while a sharp edge makes a game model look fake.",
   "goal": {
     "model": "seat",
-    "caption": "A stone seat with a round edge all the way round its top, bevelled out of a plain block."
+    "caption": "A stone seat with a round edge all the way round its top, beveled out of a plain block."
   },
   "steps": [
     {
@@ -228,9 +228,9 @@
         { "text": "Put the mouse over the stone. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
         { "text": "Press 2 on the number row for edge select.", "keys": ["2"], "selectMode": "edge" },
         { "text": "Click one edge at the top, then Shift-click the other three.", "keys": ["Click", "Shift + Click"], "select": ["ring"] },
-        { "text": "Press Ctrl + B and type 0.05. All four edges are bevelled at once.", "keys": ["Ctrl + B", "0.05"], "model": "chamfer", "main": true }
+        { "text": "Press Ctrl + B and type 0.05. All four edges are beveled at once.", "keys": ["Ctrl + B", "0.05"], "model": "chamfer", "main": true }
       ],
-      "how": "Two strips meet here in one clean line. That works because all four top edges were selected and bevelled in one go, so Blender could fit the strips to each other. Every face still has four corners.",
+      "how": "Two strips meet here in one clean line. That works because all four top edges were selected and beveled in one go, so Blender could fit the strips to each other. Every face still has four corners.",
       "key": "Ctrl + B",
       "menu": "Edge > Bevel Edges",
       "step": "s11"
@@ -318,7 +318,7 @@
     },
     {
       "problem": "The corners of the stone are cut off and the edges between them are still sharp.",
-      "fix": "You bevelled the vertices instead of the edges, with Ctrl + Shift + B or by pressing V while the bevel was running. Press Ctrl + Z until the stone is plain again. Then press Ctrl + B without Shift, type the width and press Enter."
+      "fix": "You beveled the vertices instead of the edges, with Ctrl + Shift + B or by pressing V while the bevel was running. Press Ctrl + Z until the stone is plain again. Then press Ctrl + B without Shift, type the width and press Enter."
     },
     {
       "problem": "After you typed the width, the stone turned into a tangle of faces that is larger than the stone was.",
@@ -345,7 +345,7 @@
       "fix": "In Object Mode, click the old block and press Delete. Then click the new one, press F2 and name it Block."
     }
   ],
-  "exercise": "Now bevel a whole stone, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the stone. Load a fresh starter stone. Turn it into a block for an old wall.\n- All twelve edges have a bevel, about 0.1 m wide. Flat or round, both are fine.\n- No face has more than four corners, and no face is missing.\n- Bevel the mesh itself, without a modifier.\n- If you resize the stone in Object Mode, apply the scale.\n- Name the object Block.",
+  "exercise": "Now bevel a whole stone, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the stone. The new file has closed the sidebar, so press N again. Load a fresh starter stone. Turn it into a block for an old wall.\n- All twelve edges have a bevel, about 0.1 m wide. Flat or round, both are fine.\n- No face has more than four corners, and no face is missing.\n- Bevel the mesh itself, without a modifier.\n- If you resize the stone in Object Mode, apply the scale.\n- Name the object Block.",
   "exerciseModel": "block",
   "starter": "starter.blend",
   "checks": [
@@ -371,7 +371,7 @@
       "rule": "no_intersecting_faces",
       "label": "No faces pass through each other",
       "name": "Block",
-      "hint": "The bevel is wider than the stone has room for, or the stone was bevelled twice. Press Ctrl + Z until the stone is plain again, or delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A to select everything and bevel it once. Type 0.1 for the width, with the decimal point in it, and press Enter. Name the stone Block when you are done."
+      "hint": "The bevel is wider than the stone has room for, or the stone was beveled twice. Press Ctrl + Z until the stone is plain again, or delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A to select everything and bevel it once. Type 0.1 for the width, with the decimal point in it, and press Enter. Name the stone Block when you are done."
     },
     {
       "rule": "no_sharp_edges",

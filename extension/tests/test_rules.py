@@ -760,12 +760,16 @@ class SunkenPanelTests(unittest.TestCase):
     def test_three_panels_ok(self):
         scenes.make_board()
         self.assertEqual(self.count(), (True, ""))
-        self.assertEqual(self.depth(), (True, ""))
+        self.assertEqual(self.depth(tolerance=0.005), (True, ""))
 
     def test_two_panels(self):
         scenes.make_board(panels=2)
         self.assertEqual(self.count(), (False, "Has 2 sunken panels, needs 3"))
         self.assertEqual(self.depth(), (True, ""))
+
+    def test_nearly_deep_enough_fails_with_the_tolerance_of_the_lesson(self):
+        scenes.make_board(depth=0.05)
+        self.assertFalse(self.depth(tolerance=0.005)[0])
 
     def test_flat_board_has_none(self):
         scenes.make_board(panels=0)

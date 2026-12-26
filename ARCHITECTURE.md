@@ -638,7 +638,7 @@ What a tap does:
 
 ## Show me
 
-A failed check that knows where its problem is gets the button Show me in the panel. It selects that place and brings it into view. The rules still only read. This button is in `show_me.py`.
+A failed check that knows where its problem is gets the button Show me in the panel. It selects that place and brings it into view. The rules still only read. This button is in `show_me.py`. What it says, such as "press Alt + Z to see through it", stands under the button too until the next Check, because the bar at the bottom of the window is easy to miss.
 
 - **A place comes from the rule itself.** A rule fails with `Fault(detail, place)` from `places.py` instead of `(False, detail)`. It still unpacks as two values, so no caller has to know. `mesh_at`, `points_at`, `bones_at` and `objects_at` make a place from the parts that the rule counted for its message, so the two can't disagree. A rule about one object or bone as a whole, such as `scale_applied`, needs no code: its name in `places.WHOLE` says which key of the check to select.
 - **No place, no button.** That is right for what is missing (an object, a hollow in a bowl, a corner that was deleted) and for what is not in the 3D viewport (files, render settings, nodes). A result says only `has_place`. No numbers of faces are kept, and none go into the result link.

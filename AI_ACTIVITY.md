@@ -693,3 +693,6 @@ Tested:
 - The owner chose the license: GPL-3.0-or-later for the whole repository. `LICENSE` holds the text, the extension zip has a copy, and the page Extension names it. Level 9, "Build a world", is planned: eight lessons that end in an arena for the fighter.
 - The site has a page Keys: every important key, what it does and the lesson that teaches it. The page Lessons has a search field. Lesson 1-02 now also names Redo, Shift + Ctrl + Z, which no lesson did.
 - The page that shows a result no longer loads the text of every lesson. A lamp that points away now gets the advice to turn it, and not to give it a huge Power.
+- Lesson 9-05 teaches Geometry Nodes: stones scattered over sand, then grass in a yard. The site draws the Geometry Node Editor.
+- 14 lessons of levels 1 and 2 were played a second time with their corrected texts. All exercises pass. Small changes: a view that hides the door, a barrel that starts inside the crates, a file name used twice, the sidebar that closes with a new file, and US spelling. The check for the panels in 2-04 let 0.05 m pass as 0.06 m; it no longer does.
+- The Blearn tab now says under the button Show me what was selected, not only the thin bar at the bottom.

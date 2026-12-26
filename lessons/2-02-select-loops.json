@@ -452,7 +452,7 @@
     },
     {
       "problem": "After S the rings above and below changed size too, though you selected only one ring.",
-      "fix": "Proportional Editing is on, a tool that drags the neighbours along. If S is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and scale the ring again."
+      "fix": "Proportional Editing is on, a tool that drags the neighbors along. If S is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and scale the ring again."
     },
     {
       "problem": "After S and Shift + Z you see only thin lines, and you can look through the post.",

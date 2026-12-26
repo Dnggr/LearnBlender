@@ -108,7 +108,7 @@ class AddonTests(unittest.TestCase):
         results = ui.current_results(bpy.context)
         self.assertEqual([r["ok"] for r in results], [True, True, True, False, True, True])
         self.assertEqual(results[3]["detail"], "Rests on 3 places, needs 4")
-        self.assertIn("Is a leg missing", results[3]["hint"])
+        self.assertIn("Is only one leg missing", results[3]["hint"])
 
     def test_check_correct_bench(self):
         scenes.make_bench()
@@ -150,6 +150,22 @@ class AddonTests(unittest.TestCase):
             told[told.index((result["label"], "ERROR")) :][:4],
             [(result["label"], "ERROR"), (result["detail"], "BLANK1"), "blearn.show_me", (result["hint"], "BLANK1")],
         )
+
+    def test_the_panel_says_what_show_me_did_until_the_next_check(self):
+        scenes.make_bench(legs=3)
+        bpy.ops.blearn.check()
+
+        def told():
+            layout = LayoutRecorder()
+            ui._draw_results(layout, ui.current_results(bpy.context), 9999)
+            return [text for text, _icon in layout.labels if "selected in Edit Mode" in text]
+
+        self.assertEqual(told(), [])
+        bpy.ops.blearn.show_me(number=3)
+        self.assertEqual(len(told()), 1)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        bpy.ops.blearn.check()
+        self.assertEqual(told(), [])
 
     def test_no_text_is_cut_in_a_narrow_sidebar(self):
         scenes.make_bench(legs=3)

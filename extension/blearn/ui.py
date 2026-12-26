@@ -10,7 +10,7 @@ import bpy
 from bpy.app.handlers import persistent
 from mathutils import Vector
 
-from . import lessons
+from . import lessons, show_me
 from .checker import run_checks, summarize
 from .result_link import make_payload, result_url
 from .show_me import BLEARN_OT_show_me
@@ -34,6 +34,7 @@ def current_results(context) -> list[dict] | None:
 def _set_last_results(value: dict | None):
     global _last_results
     _last_results = value
+    show_me.last_shown = None
 
 
 def _on_lesson_change(window_manager, _context):
@@ -246,6 +247,11 @@ def _draw_results(layout, results: list[dict], room: float):
             button = column.row()
             button.label(text="", icon="BLANK1")
             button.operator(BLEARN_OT_show_me.bl_idname, icon="VIEWZOOM").number = number
+            if show_me.last_shown and show_me.last_shown[0] == number:
+                first, *rest = _wrap(show_me.last_shown[1], room)
+                column.label(text=first, icon="RESTRICT_SELECT_OFF")
+                for line in rest:
+                    column.label(text=line, icon="BLANK1")
         for line in _wrap(hint, room):
             column.label(text=line, icon="BLANK1")
 

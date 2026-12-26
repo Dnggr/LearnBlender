@@ -725,7 +725,7 @@
     {
       "rule": "file_saved",
       "label": "The stack is saved in a file",
-      "hint": "Move the mouse over the 3D viewport and press Ctrl + S. In the Blender File View window, click a folder that you will find again. Click the name field at the bottom, press Ctrl + A, type stack.blend and press Enter. Then click Save Blender File."
+      "hint": "Move the mouse over the 3D viewport and press Ctrl + S. In the Blender File View window, click a folder that you will find again. Click the name field at the bottom, press Ctrl + A, type my-stack.blend and press Enter. Then click Save Blender File."
     }
   ],
   "hints": [
