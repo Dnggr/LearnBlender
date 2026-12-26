@@ -336,7 +336,7 @@
       "fix": "It makes triangles that run in all directions. That is fine for a stone, but an arm tears when it bends."
     }
   ],
-  "exercise": "Now do the leg. It stands beside the arm in the same file and is called LegSculpt.\n- Make a new mesh with the name Leg that lies on it, from the hip down to the ankle.\n- It has 40 to 120 faces, and each has four corners.\n- Three rings lie close together at the knee, which is about 0.45 m above the ground.\n- All faces point outward.\nBoth ends can stay open, because the foot and the body come there later. Leave the modifier on or apply it, as you like.",
+  "exercise": "Now do the leg. It stands beside the arm in the same file and is called LegSculpt.\n- Make a new mesh with the name Leg that lies on it, from the hip down to the ankle.\n- It has 40 to 120 faces, and each has four corners.\n- Three rings lie close together at the knee, which is about 0.45 m above the ground.\n- All faces point outward.\n- It has no holes and no double points.\nBoth ends can stay open, because the foot and the body come there later. Leave the modifier on or apply it, as you like.",
   "exerciseModel": "leg",
   "starter": "starter.blend",
   "exerciseContinues": true,
@@ -369,6 +369,18 @@
       "name": "Leg",
       "target": "LegSculpt",
       "hint": "In Edit Mode, press A and then Shift + N."
+    },
+    {
+      "rule": "tube_whole",
+      "label": "It has no holes between its ends",
+      "name": "Leg",
+      "hint": "A face is missing. In Edit Mode, press 2 for edge select. Hold Alt and click an edge of the hole. Then press F."
+    },
+    {
+      "rule": "no_doubled_vertices",
+      "label": "No double points",
+      "name": "Leg",
+      "hint": "They come from E and then Esc. In Edit Mode, press A, then M, and choose By Distance."
     },
     {
       "rule": "hugs",

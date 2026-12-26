@@ -162,6 +162,8 @@ def prove_checks(lesson):
     bad("the Voxel Size Blender starts with", "The faces are small")
     cactus(plan={name: part for name, part in CACTUS.items() if name == "Trunk"})
     bad("a trunk without arms", "It has an arm")
+    cactus(plan={name: part for name, part in CACTUS.items() if not name.endswith(".R")})
+    bad("only one arm", "It has an arm")
     cactus(plan={name: (tuple(value * (2 if axis == 0 and name != "Trunk" else 1) for axis, value in enumerate(middle)), half, cuts) for name, (middle, half, cuts) in CACTUS.items()})
     bad("arms that don't touch the trunk", "The cactus is one skin")
     obj = cactus()

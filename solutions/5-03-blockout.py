@@ -11,7 +11,7 @@ from pathlib import Path
 import bmesh
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -176,6 +176,9 @@ def prove_checks(lesson):
     bad("feet that overlap", "Its feet stand apart")
     changed(foot=lambda half, middle, lean, below: (half, (middle[0], middle[1], middle[2] + 0.1), lean, below), shin=None)
     bad("nothing under the legs", "It stands")
+    turned = facts_mesh(changed())
+    turned.data.transform(Matrix.Rotation(math.pi, 4, "Z"))
+    bad("it looks to the back", "It looks to the front")
     obj = changed()
     obj.scale = (1.1, 1.1, 1.0)
     bpy.context.view_layer.update()
