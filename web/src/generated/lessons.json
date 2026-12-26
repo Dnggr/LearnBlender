@@ -80417,7 +80417,7 @@
       },
       {
         "id": "s2",
-        "text": "First comes the brazier alone. In the Outliner, right-click Rig and choose Delete Hierarchy. The fighter is gone, with all that hangs on its bones. It comes back in the exercise.\nThe 3D model on this page leaves the floor and the lamps out.",
+        "text": "First comes the brazier alone. After loading, everything is selected. So click Rig in the Outliner first, and only then right-click it and choose Delete Hierarchy. The fighter is gone, with all that hangs on its bones. The brazier and the lamps are still there.\nThe 3D model on this page leaves the floor and the lamps out.",
         "menu": "Outliner > right-click > Delete Hierarchy",
         "model": "room",
         "mode": "object",
@@ -80482,7 +80482,7 @@
       },
       {
         "id": "s7",
-        "text": "Now hang the camera on the empty. In the Outliner, click Camera, then hold Ctrl and click Turntable. Move the mouse back over the viewport, press Ctrl + P and choose Object. A dashed line goes from one to the other. In the Outliner, Camera is now inside Turntable.",
+        "text": "Now hang the camera on the empty. In the Outliner, click Camera, then hold Ctrl and click Turntable. Move the mouse back over the viewport, press Ctrl + P and choose Object. A dashed line goes from one to the other. In the Outliner, Camera is now under Turntable. Click its small arrow to see it.",
         "key": "Ctrl + P",
         "menu": "Object > Parent > Object",
         "model": "linked",
@@ -80633,7 +80633,7 @@
         "id": "s14",
         "text": "Hold the mouse over the Timeline. Press A to select both keyframes. Press T and choose Linear. Now the speed is the same in every frame. Play it again with Space: you can't tell where the loop begins. Stuck? Lesson 7-03.",
         "key": "A, T",
-        "menu": "Key > Interpolation Mode > Linear",
+        "menu": "Timeline > right-click > Interpolation Mode > Linear",
         "model": "linked",
         "mode": "object",
         "select": [
@@ -80780,7 +80780,7 @@
       },
       {
         "id": "s18",
-        "text": "Now the place. At the top of the panel Output is a field with a path, such as /tmp. Click it, press Ctrl + A, type //test.mp4 and press Enter. The two slashes mean: the folder of this .blend. Without them you will look for your video for a long time.",
+        "text": "Now the place. Roll the mouse wheel up again. At the top of the panel Output is a field with a path, such as /tmp. Click it, press Ctrl + A, type //test.mp4 and press Enter. The two slashes mean: the folder of this .blend. Without them you will look for your video for a long time.",
         "menu": "Output tab > Output > Output Path",
         "model": "linked",
         "mode": "object",
@@ -81024,7 +81024,7 @@
         "fix": "You typed 360 and did not press I. Set it again at frame 121, and press I with the mouse over the viewport."
       }
     ],
-    "exercise": "Film your fighter while it strikes. Start with a new file and the starter file. This time, delete the brazier.\n- The fighter stands beside the middle of the floor. Click its Rig and press Alt + G, and it is under the lamps.\n- The camera goes all the way around it, always at the same speed, and the loop has no jump.\n- The video takes 4 to 10 seconds, at 24 to 30 fps, and the whole clip Attack is in it.\n- In every picture it is whole, with its sword, and it fills at least 40% of the height or the width.\n- The video is an .mp4 with the codec H.264, 960 pixels wide or more, in the folder of your .blend.\nMake a small test first. Then save and check.",
+    "exercise": "Film your fighter while it strikes. Start with a new file and the starter file. This time, click the brazier, so that only it is selected, and delete it.\n- The fighter stands beside the middle of the floor. Click its Rig and press Alt + G, and it is under the lamps.\n- The camera goes all the way around it, always at the same speed, and the loop has no jump.\n- The video takes 4 to 10 seconds, at 24 to 30 fps, and the whole clip Attack is in it.\n- In every picture it is whole, with its sword, and it fills at least 40% of the height or the width.\n- The video is an .mp4 with the codec H.264, 960 pixels wide or more, in the folder of your .blend.\nMake a small test first. Then save and check.",
     "exerciseRender": {
       "file": "own.webp",
       "label": "Six pictures of the video. The fighter strikes with its sword while the camera goes around it"
@@ -81047,7 +81047,7 @@
         "label": "It is whole and large in every picture",
         "name": "Fighter",
         "least": 0.4,
-        "hint": "Look through the camera with Numpad 0 and drag the playhead over all frames. The sword reaches far in the strike. Click the camera and change its Location, or aim it higher or lower with Rotation X."
+        "hint": "Look through the camera with Numpad 0 and drag the playhead over all frames. The sword reaches far in the strike. Click the camera, which is under the empty in the Outliner, and change its Location, or aim it higher or lower with Rotation X."
       },
       {
         "rule": "clip_in_video",
@@ -81078,13 +81078,14 @@
         "rule": "video_beside",
         "label": "The video is in the folder of your .blend",
         "width": 960,
+        "of_steps": "turntable.mp4",
         "hint": "Save the .blend first. In the Output tab, set % to 50 and the path to //attack.mp4. Then press Ctrl + F12 and wait until the last picture is done."
       }
     ],
     "hints": [
       "It is the same machine as before: an empty in the middle, a camera that hangs on it, two keyframes. The fighter is taller than the brazier and its sword reaches far, so the camera must go further back.",
       "Empty first, then the camera, then Ctrl + P. Give the empty two keyframes, one frame after End for the second, and make them Linear. Drag the playhead over frames 9 to 21 while you look through the camera: there the sword reaches the furthest. The attack plays by itself, because its keyframes are already on the Rig.",
-      "Delete the brazier, then Alt + G on the Rig. Add an empty and a camera. Set the camera's Location X to 0, Y to -7.5 and Z to 2.8, and its Rotation X to 76, Y to 0 and Z to 0. Click Camera, Ctrl + click the empty, Ctrl + P > Object. End 120. The empty: Rotation Z 0 at frame 1, 360 at frame 121, both Linear. Output tab: 50%, Video, MPEG-4, //attack.mp4. Ctrl + F12."
+      "Click the brazier and delete it. Click the Rig and press Alt + G. Add an empty and a camera. Set the camera's Location X to 0, Y to -7.5 and Z to 2.8, and its Rotation X to 76, Y to 0 and Z to 0. Click Camera, Ctrl + click the empty, Ctrl + P > Object. End 120. The empty: Rotation Z 0 at frame 1, 360 at frame 121, both Linear. Output tab: 50%, Video, MPEG-4, //attack.mp4. Ctrl + F12."
     ],
     "cards": [
       {

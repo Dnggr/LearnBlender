@@ -322,6 +322,22 @@ class VideoRuleTests(unittest.TestCase):
                 (folder / "Film 2.MP4").write_bytes(right)
                 self.check("video_beside", width=960)
 
+    def test_the_video_of_the_steps_does_not_count(self):
+        with tempfile.TemporaryDirectory() as place:
+            folder = Path(place)
+            bpy.ops.wm.save_as_mainfile(filepath=str(folder / "work.blend"))
+            (folder / "Turntable.mp4").write_bytes(mp4())
+            asked = {"width": 960, "of_steps": "turntable.mp4"}
+            self.scene.render.filepath = "//attack.mp4"
+            self.check("video_beside", '"turntable.mp4" is the video of the steps', **asked)
+            # Who films the fighter under this name again has the right one.
+            for path in ("//turntable.mp4", "//turntable", str(folder / "turntable.mp4")):
+                self.scene.render.filepath = path
+                self.check("video_beside", **asked)
+            self.scene.render.filepath = "//test.mp4"
+            (folder / "attack.mp4").write_bytes(mp4())
+            self.check("video_beside", **asked)
+
     def test_a_video_of_blender(self):
         with tempfile.TemporaryDirectory() as place:
             film = bpy.data.scenes.new("Film")
