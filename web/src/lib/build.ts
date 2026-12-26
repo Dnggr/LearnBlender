@@ -1,6 +1,7 @@
 import { EVERY_FACE, imageProblem, paintProblem, type Paint, type Picture } from "./paint";
 import { clipProblem, type Clip } from "./clip";
 import type { Rig } from "./rig";
+import { turnsBetween, withTurns } from "./turns";
 
 /**
  * A lesson's mesh, exported from Blender by its solution script as build.json.
@@ -303,7 +304,10 @@ export function mixPositions(a: Positions, b: Positions, t: number, out: Float32
   return out;
 }
 
-/** The positions part way (`mix`, 0 to 1) from one shape to another, through the shapes that `between` names. */
+/**
+ * The positions part way (`mix`, 0 to 1) from one shape to another, through the shapes that `between` names. A part that
+ * turns keeps its size on the way, see `turnsBetween`. All other points go straight.
+ */
 export function blendShapes(build: Build, from: string, to: string, mix: number): Float32Array {
   const stopsOf = (a: string, b: string) => {
     const ways = build.between && Object.hasOwn(build.between, a) ? build.between[a] : {};
@@ -313,7 +317,9 @@ export function blendShapes(build: Build, from: string, to: string, mix: number)
   const at = Math.min(1, Math.max(0, mix)) * (stops.length - 1);
   const index = Math.min(stops.length - 2, Math.floor(at));
   const [start, end] = [stops[index], stops[index + 1]].map((name) => shapePositions(build, name));
-  return mixPositions(start, end, at - index, start);
+  const straight = mixPositions(start, end, at - index, start);
+  // At a stage itself nothing is part way.
+  return at === index ? straight : withTurns(straight, turnsBetween(build, stops[index], stops[index + 1]), build.shapes[stops[index]], at - index);
 }
 
 /** The edges that are marked as a seam in a shape. */

@@ -365,7 +365,8 @@ Blender coordinates, in metres:
 - `clay` is optional and lists the shapes whose mesh is so dense that its lines would hide the form, as in a sculpt. The viewer draws their edges only in Edit Mode, and no dashes or arrows lead to them. A clean mesh that is built on top of clay still has its dashes. `clayGroups` lists groups of faces that are clay in every shape and in Edit Mode too: the sculpt under a light mesh (5-04).
 
 - `seams` is optional and maps the name of a shape to the edge groups that are marked as a seam in it: `{ "marked": ["uprights"] }`. Edit Mode draws them in `#db2512`, Blender's `seam` colour in the theme of 5.2.6, under the orange of a selection. `assert_seams` in `solutions/common.py` proves a shape.
-- `between` is optional and names the shapes that a blend passes through: `{ "marked": { "flat": ["open_1", "open_2"] } }`. The way back passes through them too. A blend moves each corner straight, so a part that turns by 90 degrees would shrink without them.
+- `between` is optional and names the shapes that a blend passes through: `{ "marked": { "flat": ["open_1", "open_2"] } }`. The way back passes through them too. A blend moves each corner straight, so a part that bends or unfolds by 90 degrees would shrink without them. A stiff part needs none, see the next line. For a rig, `export_rig` fills it in: a blend between two stages that one clip has goes through the frames of that clip.
+- A stiff part of a build without a rig really turns on the way (`web/src/lib/turns.ts`). The viewer finds the parts that hang together and that only turn, move or change size from one shape to the other, by 20 degrees or more. Parts with the same turn go together, round the line that stays in place, as a lid on its hinge, or else round their middle, which goes straight.
 
 ### Paints
 
@@ -418,7 +419,7 @@ A lesson about several objects joins them into the one mesh of `build.json`, eac
 - In an action, `active` belongs to its `select`: an action that gives `select` without `active` leaves no object active, and one that gives neither keeps both. An action that changes the mode while objects or faces are selected must give `select`, because the names mean something else in the other mode.
 - In Edit Mode `select` names groups of faces, edges or vertices as in every build, and `active` is not allowed.
 - An object that a shape does not have yet, or no longer has, is folded like any other part. It then has no line.
-- An object moves, turns or changes size between two shapes as every part does: each vertex goes straight to its new place. A turn of 30 degrees looks right. One of 90 degrees or more would shrink the object on the way.
+- An object moves, turns or changes size between two shapes as every part does. A turn keeps its size on the way, see `between` above. With a rig, each vertex goes straight to its new place.
 - `export_build` takes `objects` and refuses an object that shares a vertex with other faces. `assert_objects_selected` in `solutions/common.py` proves that a step or action selects exactly what is selected in Blender at that point, and that its `active` is Blender's active object.
 
 The groups of 2-03, all named from the finished bench:

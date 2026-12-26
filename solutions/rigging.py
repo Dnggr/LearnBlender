@@ -735,11 +735,35 @@ def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: d
         clay_groups=[name for name, kind, _bone in pieces if kind != "bone"] + names[len(pieces):],
         rig={"object": "rig", "body": "fighter", "bones": names},
         weights=heat or None,
-        between=between,
+        between=_ways(stages, played, between) or None,
         clips=played or None,
         apart=sorted(far) or None,
     )
     return names
+
+
+def _ways(stages, played: dict, given: dict | None) -> dict:
+    """The shapes that a blend from one stage to another passes through: those of a clip that has both.
+
+    A blend moves each point straight, so a sword that turns by 170 degrees would shrink to nothing on the way. Where a
+    clip has the way from the one to the other, the blend takes it. Of two ways it is the shorter one.
+    """
+    ways = {start: dict(others) for start, others in (given or {}).items()}
+    for clip in played.values():
+        shapes = [shape for _frame, shape in clip["frames"]]
+        for first, start in enumerate(shapes):
+            for last in range(first + 2, len(shapes)):
+                end, stops = shapes[last], [shape for one, shape in zip(shapes[first:last], shapes[first + 1:last]) if one != shape]
+                if start == end or start not in stages or end not in stages or not stops or end in (given or {}).get(start, {}):
+                    continue
+                known = ways.get(start, {}).get(end)
+                if known is None or len(stops) < len(known):
+                    ways.setdefault(start, {})[end] = stops
+    # The viewer takes a way backwards too, so of the two only the shorter one is kept.
+    longer = [(start, end) for start, ends in ways.items() for end, stops in ends.items() if len(stops) > len(ways.get(end, {}).get(start, stops))]
+    for start, end in longer:
+        del ways[start][end]
+    return {start: ends for start, ends in ways.items() if ends}
 
 
 def _same(one: tuple, other: tuple) -> bool:

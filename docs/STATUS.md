@@ -114,6 +114,7 @@ Viewer:
 - [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
 - [x] The self-check of `PLAN.md`: the learner's own picture beside the one of the lesson, with 4 or 5 yes/no questions (`selfCheck`; in 3-05, 3-07, 4-01, 4-02, 4-04 and 5-01)
 - [x] Red for faces that look inwards, as with Face Orientation (`inwards`; used in 2-10)
+- [x] Real rotation between two stages: lamps, the camera, lids and the chest keep their size while they turn, and the sword of level 7 follows its clip. Arms and legs between two poses that no clip has still go straight
 - [x] The mode "Sculpt Mode" (`mode: "sculpt"`), and dense shapes without lines (`clay`)
 - [x] An animation takes far less work for each frame: 60 ms before, 8 ms now, on a mesh with 2000 faces
 
@@ -170,7 +171,6 @@ Viewer:
 
 - [ ] A small node diagram per step (needed by the shader nodes lesson; the owner decides on a "Model | Nodes" switch first)
 - [ ] An object made of several groups of faces
-- [ ] Real rotation between two stages: a turn of 90 degrees or more shrinks the object on the way
 
 Lessons:
 
