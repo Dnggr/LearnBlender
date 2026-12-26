@@ -25712,6 +25712,10 @@
         "fix": "The wire did not light up when you clicked. If you don't see the wire, put the mouse over the Shader Editor and press Home. Drag the node by its title onto the middle of the wire, and let go when the wire lights up. You can also draw the wires yourself: from Color on the Noise Texture to Factor on the Color Ramp, and from Color on the Color Ramp to Base Color."
       },
       {
+        "problem": "You click a brown in the color wheel and the color stays black. The whole wheel is black.",
+        "fix": "The left color of a new Color Ramp is black, and black has no brightness. The bar right of the wheel sets the brightness. Drag the small handle at its lower end up a little. The wheel gets its colors. Then click the one you want."
+      },
+      {
         "problem": "The brazier is completely black, without any light or shadow on it.",
         "fix": "No shader is wired to the Material Output, for example because Principled BSDF was deleted. Put the mouse over the Shader Editor, press Shift + A and choose Shader > Principled BSDF. Click to put it down. Drag from its BSDF dot to Surface on the Material Output. Drag from Color on the Color Ramp to its Base Color. Then set Metallic and Roughness again."
       },
@@ -25778,7 +25782,7 @@
     ],
     "hints": [
       "Wood is two browns in a pattern. You already made two colors in a pattern on the brazier, with a texture, a Color Ramp and Principled BSDF in a row. Here only the pattern, the colors and the shine are different.",
-      "Click the crate and work in the Shading layout. Press New at the top of the Shader Editor and give the material its own name. Set Roughness first. Then add a texture and wire it to Base Color. Drop a Color Ramp on the wire. Wave Texture draws stripes, and its Distortion makes them wavy, as in real wood.",
+      "Click the crate and work in the Shading layout. Press New at the top of the Shader Editor and give the material its own name. Set Roughness first. Then add a texture and wire it to Base Color. Drop a Color Ramp on the wire. Is the color wheel all black? Drag the handle in the bar beside it up first. Wave Texture draws stripes, and its Distortion makes them wavy, as in real wood.",
       "Click the crate. Click Shading at the top of the window and press New at the top of the Shader Editor. Set Roughness to 0.8 and leave Metallic at 0. Put the mouse over the Shader Editor, press Shift + A and add Texture > Wave Texture. In the node, change the menu that says X to Z and set Distortion to 5. Drag from its Color to Base Color. Press Shift + A, choose Color > Color Ramp and click when the wire lights up. Click the left handle, click the color field, type 5A3417 beside Hex and press Enter. Click outside the picker to close it. Click the right handle, where it touches the strip, and type A86F3C in the same way."
     ],
     "cards": [
@@ -30881,7 +30885,7 @@
       },
       {
         "id": "s9",
-        "text": "Put the mouse on the outer ring of the shield, the rim, and press L. The whole rim is selected, because L takes everything that hangs together.",
+        "text": "The rim is a narrow ring at the edge of the shield. You can hardly see it. Put the mouse just inside the edge and press L. The whole rim is selected, because L takes everything that hangs together. Is the wide part inside it selected? That is the wood. Press Alt + A and try closer to the edge.",
         "key": "L",
         "model": "wood",
         "mode": "paint",
@@ -37779,7 +37783,7 @@
       },
       {
         "id": "s3g",
-        "text": "Now lay it flat. Hold the middle mouse button and move the mouse, until the brazier stands upright again and you see it from the side.",
+        "text": "Now lay it flat. Hold the middle mouse button and move the mouse down, until the brazier stands upright again and you see it from the side.",
         "key": "Drag with the middle mouse button",
         "model": "marked",
         "mode": "edit",
@@ -50799,6 +50803,19 @@
           "Flame": "Head"
         },
         "hint": "In Edit Mode, click the upper ball of Head and press E. Press F2 and name the new bone Flame. If it hangs on another bone, click it, hold Shift, click Head and press Ctrl + P."
+      },
+      {
+        "rule": "bone_ends",
+        "label": "Flame reaches up into the flame",
+        "rig": "Rig",
+        "name": "Fighter",
+        "ends": {
+          "Flame": [
+            0.92,
+            1
+          ]
+        },
+        "hint": "Press Numpad 3. In Edit Mode, click the ball at the tip of Flame, press G and move it up to the end of the flame."
       }
     ],
     "hints": [
@@ -51869,7 +51886,7 @@
           0.155
         ],
         "least": 0.9,
-        "hint": "In Weight Paint, hold Alt and click Foot.L. Set Weight and Strength to 1 and turn on Auto Normalize. Paint the boot below the ankle red, also from behind and from below. If Show me opened Edit Mode, press Ctrl + Z first to come back."
+        "hint": "In Weight Paint, hold Alt and click Foot.L. Set Weight and Strength to 1 and turn on Auto Normalize. Paint the boot below the ankle red, also from behind and from below. If Show me opened Edit Mode, press Ctrl + Z twice to come back."
       },
       {
         "rule": "region_follows",
@@ -51888,7 +51905,7 @@
           0.155
         ],
         "least": 0.9,
-        "hint": "Turn on the X beside the butterfly at the top right before you paint. If it is too late for that, hold Alt and click Foot.R, and paint this boot red too. If Show me opened Edit Mode, press Ctrl + Z first to come back."
+        "hint": "Turn on the X beside the butterfly at the top right before you paint. If it is too late for that, hold Alt and click Foot.R, and paint this boot red too. If Show me opened Edit Mode, press Ctrl + Z twice to come back."
       },
       {
         "rule": "region_follows",
@@ -51907,7 +51924,7 @@
           1.7
         ],
         "least": 0.9,
-        "hint": "Hold Alt and click Head. Paint red all around the head, from the mouth to the edge right above the eyes. Auto Normalize must be on, so that Flame gets less. If Show me opened Edit Mode, press Ctrl + Z first to come back."
+        "hint": "Hold Alt and click Head. Paint red all around the head, from the mouth to the edge right above the eyes. Auto Normalize must be on, so that Flame gets less. If Show me opened Edit Mode, press Ctrl + Z twice to come back."
       },
       {
         "rule": "none_above_follow",
@@ -51919,7 +51936,7 @@
           "Foot.R"
         ],
         "above": "Lower Leg.L",
-        "hint": "The brush slipped off the boot and painted the body behind it. In Weight Paint, hold Alt and click Foot.L, then Foot.R. Do you see a color high up, such as between the legs? Hold Alt and click the bone that belongs there, such as Hips. With Weight 1 and Auto Normalize on, paint the place red. Painting with Weight 0 does not help. If Show me opened Edit Mode, press Ctrl + Z first to come back."
+        "hint": "The brush slipped off the boot and painted the body behind it. In Weight Paint, hold Alt and click Foot.L, then Foot.R. Do you see a color high up, such as between the legs? Hold Alt and click the bone that belongs there, such as Hips. With Weight 1 and Auto Normalize on, paint the place red. Painting with Weight 0 does not help. If Show me opened Edit Mode, press Ctrl + Z twice to come back."
       },
       {
         "rule": "bones_per_point",

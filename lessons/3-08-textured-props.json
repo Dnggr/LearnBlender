@@ -193,7 +193,7 @@
     },
     {
       "id": "s3g",
-      "text": "Now lay it flat. Hold the middle mouse button and move the mouse, until the brazier stands upright again and you see it from the side.",
+      "text": "Now lay it flat. Hold the middle mouse button and move the mouse down, until the brazier stands upright again and you see it from the side.",
       "key": "Drag with the middle mouse button",
       "model": "marked",
       "mode": "edit",

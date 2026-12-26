@@ -609,6 +609,16 @@
         "Flame": "Head"
       },
       "hint": "In Edit Mode, click the upper ball of Head and press E. Press F2 and name the new bone Flame. If it hangs on another bone, click it, hold Shift, click Head and press Ctrl + P."
+    },
+    {
+      "rule": "bone_ends",
+      "label": "Flame reaches up into the flame",
+      "rig": "Rig",
+      "name": "Fighter",
+      "ends": {
+        "Flame": [0.92, 1]
+      },
+      "hint": "Press Numpad 3. In Edit Mode, click the ball at the tip of Flame, press G and move it up to the end of the flame."
     }
   ],
   "hints": [

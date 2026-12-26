@@ -90,7 +90,7 @@
     },
     {
       "id": "s9",
-      "text": "Put the mouse on the outer ring of the shield, the rim, and press L. The whole rim is selected, because L takes everything that hangs together.",
+      "text": "The rim is a narrow ring at the edge of the shield. You can hardly see it. Put the mouse just inside the edge and press L. The whole rim is selected, because L takes everything that hangs together. Is the wide part inside it selected? That is the wood. Press Alt + A and try closer to the edge.",
       "key": "L",
       "model": "wood",
       "mode": "paint",
