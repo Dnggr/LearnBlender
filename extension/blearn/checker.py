@@ -1,5 +1,6 @@
 """Runs the checks of one lesson against the current scene."""
 
+from . import ground_rules  # noqa: F401  it only adds its rules to RULES
 from .animation_rules import nothing_to_judge
 from .curve_rules import is_a_curve
 from .fbx_rules import no_fbx_to_judge

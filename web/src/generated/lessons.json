@@ -66353,5 +66353,517 @@
         "a": "Object > Convert > Mesh, as the last thing you do"
       }
     ]
+  },
+  {
+    "id": "9-04-terrain",
+    "level": 9,
+    "order": 4,
+    "title": "Proportional editing: a hill for the arena",
+    "manual": "https://docs.blender.org/manual/en/5.2/editors/3dview/controls/proportional_editing.html",
+    "why": "Ground made of hundreds of points can't be shaped one point at a time. With proportional editing you move one point, and its neighbors follow, the near ones more and the far ones less. So one move makes a whole hill. You also need it for faces, cloth and rocks.",
+    "goal": {
+      "model": "soft",
+      "caption": "A ground of 20 x 20 m with a hill at the edge and a flat middle. Two moves made it."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Start a new file. Click the gray cube and press Delete. The picture here already shows what you add in step 2.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "model": "small",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Hold the mouse over the viewport and press Shift + A. Choose Mesh > Grid. This is a flat sheet that is already cut into squares. It is 2 m wide and has 10 squares on each side. You see them later, in Edit Mode.",
+        "key": "Shift + A",
+        "menu": "Add > Mesh > Grid",
+        "model": "small",
+        "mode": "object"
+      },
+      {
+        "id": "s3",
+        "text": "Find the panel Add Grid at the lower left of the viewport. Click its small arrow if it is closed. Click the middle of a number, type the new one and press Enter:\n- X Subdivisions: 20\n- Y Subdivisions: 20\n- Size: 20\nNow it is 20 x 20 m, and each square is 1 m wide.",
+        "model": "flat",
+        "mode": "object"
+      },
+      {
+        "id": "s4",
+        "text": "Move the mouse over the viewport and press the period key on the numpad, so that you see all of it. No numpad? Choose View > Frame Selected. Then press F2, type Ground and press Enter.",
+        "key": "Numpad ., F2",
+        "menu": "View > Frame Selected",
+        "model": "flat",
+        "mode": "object"
+      },
+      {
+        "id": "s5",
+        "text": "Press Tab for Edit Mode and 1 for vertices. Click an empty place, so that nothing is selected. Then click the point in the corner that is farthest away from you.",
+        "key": "Tab, 1",
+        "model": "flat",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "corner"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "First the wrong way. Press G, then Z, type 4 and press Enter. One point goes up and all others stay. That is a spike, not a hill.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "model": "spike",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "corner"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "Press Ctrl + Z to take it back. Now press O. This turns on proportional editing. In the bar above the viewport, the button with a dot in a ring turns blue.",
+        "key": "Ctrl + Z, O",
+        "model": "flat",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "corner"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Press G, then Z. A thin circle shows how far the move reaches. Roll the mouse wheel toward you: the circle grows. Its size is written above the viewport. Stop at about 3 m. Type 4 and press Enter. The neighbors come along, but the hill is steep.",
+        "key": "G",
+        "model": "bump",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "corner"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "You can still change it. Find the panel Move at the lower left of the viewport and open it. Click the middle of the number beside Proportional Size, type 10 and press Enter. The hill is wider and not so steep, and it is as high as before.",
+        "model": "hill",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "corner"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "In the same panel, click the list beside Proportional Falloff. It says how the move gets weaker toward the circle. Choose Sphere. The hill is round like a ball, but at the bottom it stands up like a wall. Nobody can walk up there.",
+        "model": "ball",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "corner"
+        ]
+      },
+      {
+        "id": "s11",
+        "text": "Choose Random in the same list. Now chance decides how much of the move each point gets. Yours looks different from this picture. Use it with small numbers, for rubble. This is far too rough for a hill.",
+        "model": "rough",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "corner"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "Choose Smooth again. The hill starts softly at the bottom and ends softly at the top. For ground this is nearly always the right one.",
+        "model": "hill",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "corner"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "How steep may a hill be? In Unity, a Character Controller walks up to 45 degrees when you change nothing. Your hill is 4 m high and 10 m wide, and has about 31 degrees at its steepest place. Remember: Proportional Size should be at least one and a half times the height.",
+        "model": "hill",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "corner"
+        ]
+      },
+      {
+        "id": "s14",
+        "text": "Several points can pull at the same time. Click the point in the middle of the far right edge, 10 squares from your hilltop. Then hold Ctrl and click the corner at the right end of this edge. Blender selects all points on the way there.",
+        "key": "Ctrl + Left Click",
+        "model": "hill",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "far_edge"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "Press G, then Z, type 2 and press Enter. In the panel Move, click the middle of the number beside Proportional Size, type 5 and press Enter. This is a ridge. Between the hills and the middle, a wide place stays flat. Your fighter walks there.",
+        "key": "G",
+        "model": "ridge",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "far_edge"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Move the mouse over the viewport and press O again, so that the button is gray. Do this always when you are done. Otherwise the next small move takes half of your ground along, and you may not see it at once.",
+        "key": "O",
+        "model": "ridge",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "far_edge"
+        ]
+      },
+      {
+        "id": "s17",
+        "text": "Press Tab for Object Mode. Now each square has its own shade, so you see the net on the hill. Choose Object > Shade Smooth. The light runs softly over the hill. Not one point has moved: look at the outline.",
+        "key": "Tab",
+        "menu": "Object > Shade Smooth",
+        "model": "soft",
+        "mode": "object"
+      },
+      {
+        "id": "s18",
+        "text": "This ground has 800 triangles. That is little for something so large. With 40 squares on each side it would have 3200, and the hill would hardly look better, because Shade Smooth hides the squares. Save your file. In Your turn you make the arena.",
+        "key": "Ctrl + S",
+        "menu": "File > Save",
+        "model": "soft",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "sheet",
+        "label": "New grid",
+        "at": [
+          0.4,
+          -0.4,
+          0
+        ],
+        "models": [
+          "small"
+        ],
+        "key": "Shift + A",
+        "menu": "Add > Mesh > Grid",
+        "how": "A plane is one square, and one square can't bend. The grid has the points that a hill needs.",
+        "step": "s2"
+      },
+      {
+        "id": "squares",
+        "label": "Squares",
+        "at": [
+          3,
+          -3,
+          0
+        ],
+        "models": [
+          "flat"
+        ],
+        "menu": "Add Grid > X Subdivisions",
+        "how": "Each square is 1 m wide. Smaller squares make a finer hill and more triangles. Choose the number before you shape anything.",
+        "step": "s3"
+      },
+      {
+        "id": "spike",
+        "label": "Spike",
+        "at": [
+          -10,
+          10,
+          4
+        ],
+        "models": [
+          "spike"
+        ],
+        "key": "G",
+        "how": "Without proportional editing only the selected point moves.",
+        "step": "s6"
+      },
+      {
+        "id": "top",
+        "label": "Hilltop",
+        "at": [
+          -10,
+          10,
+          4
+        ],
+        "models": [
+          "bump",
+          "hill",
+          "ball",
+          "rough",
+          "ridge",
+          "soft"
+        ],
+        "key": "O, G",
+        "from": "s4",
+        "make": [
+          {
+            "text": "Press Tab for Edit Mode and click the corner farthest away.",
+            "keys": [
+              "Tab"
+            ],
+            "model": "flat",
+            "select": [
+              "corner"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press O. Press G, Z, type 4 and press Enter.",
+            "keys": [
+              "O",
+              "G",
+              "Z",
+              "4",
+              "Enter"
+            ],
+            "model": "bump"
+          },
+          {
+            "text": "In the panel Move, set Proportional Size to 10.",
+            "model": "hill",
+            "main": true
+          }
+        ],
+        "how": "This is the point that you moved. It goes up by the whole number, and the points at the circle not at all.",
+        "step": "s9"
+      },
+      {
+        "id": "foot",
+        "label": "Foot of the hill",
+        "at": [
+          -4,
+          4,
+          0.2475
+        ],
+        "models": [
+          "hill",
+          "ridge",
+          "soft"
+        ],
+        "menu": "Proportional Falloff > Smooth",
+        "how": "With Smooth the slope begins softly. A foot does not bump against an edge here, and a wheel does not either.",
+        "step": "s12"
+      },
+      {
+        "id": "wall",
+        "label": "Foot of the ball",
+        "at": [
+          -3,
+          4,
+          1.5492
+        ],
+        "models": [
+          "ball"
+        ],
+        "menu": "Proportional Falloff > Sphere",
+        "how": "Sphere is steepest right at the circle. It is good for heads and stones, not for ground.",
+        "step": "s10"
+      },
+      {
+        "id": "ridge",
+        "label": "Ridge",
+        "at": [
+          5,
+          10,
+          2
+        ],
+        "models": [
+          "ridge",
+          "soft"
+        ],
+        "key": "Ctrl + Left Click, G",
+        "from": "s4",
+        "make": [
+          {
+            "text": "Pull up the corner 4 m, with a Proportional Size of 10.",
+            "model": "hill",
+            "select": [
+              "corner"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Click the middle of the far right edge, then Ctrl + click its right corner.",
+            "model": "hill",
+            "select": [
+              "far_edge"
+            ]
+          },
+          {
+            "text": "With O on, press G, Z, 2, Enter. Set Proportional Size to 5.",
+            "keys": [
+              "G",
+              "Z",
+              "2",
+              "Enter"
+            ],
+            "model": "ridge",
+            "main": true
+          }
+        ],
+        "how": "Eleven points went up together. The size counts from the nearest of them, so the ridge is even all along.",
+        "step": "s15"
+      },
+      {
+        "id": "middle",
+        "label": "Flat middle",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "models": [
+          "hill",
+          "ridge",
+          "soft"
+        ],
+        "how": "No circle came here, so it is exactly flat. A fight looks best on even ground, and every other thing stands on it without a gap.",
+        "step": "s15"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "Only one point moves, though O is on.",
+        "fix": "The circle is too small. During the move, roll the wheel toward you. After it, set Proportional Size in the panel Move."
+      },
+      {
+        "problem": "The whole ground goes up.",
+        "fix": "The circle is larger than the ground. During the move, roll the wheel away from you. The number above the viewport says how large it is."
+      },
+      {
+        "problem": "You don't see a circle.",
+        "fix": "It can be larger than the viewport. Look at Proportional Size above the viewport while you move. If nothing is written there, press Esc, then O, and start again."
+      },
+      {
+        "problem": "The panel Move is gone.",
+        "fix": "It only stays until you do something else. Press Ctrl + Z and do the move again. A new move starts with the last size."
+      },
+      {
+        "problem": "The middle is no longer flat.",
+        "fix": "The circle came too close. From the edge to the middle there are 10 m. With a size of 5 or 6 the middle stays flat."
+      }
+    ],
+    "exerciseModel": "arena",
+    "exercise": "Make the ground of your arena in a new file, 20 x 20 m, as one mesh with the name Arena.\n- Hills stand on three sides, 2 m high or higher along most of each side.\n- The fourth side is open. The way in is at least 3 m wide, low and easy to walk.\n- The middle is flat: up to 4 m from the middle it goes up and down by 10 cm at most.\n- The slopes are soft, without spikes, steps or holes.\n- It is shaded smooth and has 2000 triangles or fewer.",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "There is a mesh named Arena",
+        "name": "Arena",
+        "mesh": true,
+        "hint": "In Object Mode, click your ground, press F2, type Arena and press Enter."
+      },
+      {
+        "rule": "scale_applied",
+        "label": "Its scale is 1",
+        "name": "Arena",
+        "hint": "In Object Mode, click the ground, press Ctrl + A and choose Scale."
+      },
+      {
+        "rule": "ground_size",
+        "label": "It is 20 x 20 m",
+        "name": "Arena",
+        "size": [
+          20,
+          20
+        ],
+        "hint": "Set Size to 20 in the panel Add Grid. Later you can press S and type a number, then Ctrl + A > Scale."
+      },
+      {
+        "rule": "one_sheet",
+        "label": "It is one sheet without holes, and faces up",
+        "name": "Arena",
+        "hint": "For a hole, select its edge with Alt + click and press F. For faces that look down, select all with A and choose Mesh > Normals > Flip."
+      },
+      {
+        "rule": "flat_middle",
+        "label": "The middle is flat",
+        "name": "Arena",
+        "radius": 4,
+        "tolerance": 0.1,
+        "hint": "Your hills reach too far. Make Proportional Size smaller, about 5. To make the middle flat again, select its points, turn O off and press S, Z, 0, Enter."
+      },
+      {
+        "rule": "hills_round",
+        "label": "Hills stand on three sides",
+        "name": "Arena",
+        "low": 2,
+        "hint": "In Edit Mode, select the points along three edges, turn on O and pull them up together with G, Z."
+      },
+      {
+        "rule": "way_in",
+        "label": "The fourth side is open",
+        "name": "Arena",
+        "width": 3,
+        "hint": "Leave the points in the middle of one edge out, as far as Proportional Size to both sides. The hills beside the way reach into it."
+      },
+      {
+        "rule": "soft_slopes",
+        "label": "The slopes are soft",
+        "name": "Arena",
+        "hint": "Use Smooth as Proportional Falloff, and a Proportional Size of at least one and a half times the height. A single spike goes away with Vertex > Smooth Vertices."
+      },
+      {
+        "rule": "shaded_smooth",
+        "label": "It is shaded smooth",
+        "name": "Arena",
+        "hint": "In Object Mode, choose Object > Shade Smooth."
+      },
+      {
+        "rule": "triangles_at_most",
+        "label": "It has 2000 triangles or fewer",
+        "name": "Arena",
+        "count": 2000,
+        "hint": "Add a new grid with 20 to 30 subdivisions. One square is two triangles."
+      }
+    ],
+    "hints": [
+      "The hills are one long ridge that goes round three sides. So one move is enough, if you select the right points on the edge first.",
+      "Look from the top with Numpad 7, or View > Viewpoint > Top. Click a point on the lower edge near the left corner. Hold Ctrl and click one corner after the other, round the ground, and end near the right corner of the lower edge.",
+      "Grid with 20, 20 and Size 20. Start 2 squares from the lower left corner and end 2 squares from the lower right corner. O, then G, Z, 3, Enter. Proportional Size 5, Proportional Falloff Smooth. O, Tab, Object > Shade Smooth, F2, Arena."
+    ],
+    "cards": [
+      {
+        "q": "What does proportional editing do?",
+        "a": "The points near the selected ones move along, and less the farther away they are"
+      },
+      {
+        "q": "Which key turns proportional editing on and off?",
+        "a": "O"
+      },
+      {
+        "q": "How do you make its circle larger during a move?",
+        "a": "Roll the mouse wheel toward you"
+      },
+      {
+        "q": "Which falloff is right for a hill that someone walks on?",
+        "a": "Smooth. Sphere is steep at the bottom, and Random is rough"
+      },
+      {
+        "q": "How do you select all points on the way from one point to another?",
+        "a": "Click the first one, then hold Ctrl and click the last one"
+      },
+      {
+        "q": "How steep may ground be for a Character Controller in Unity?",
+        "a": "Up to 45 degrees, unless you change its Slope Limit"
+      },
+      {
+        "q": "What does Shade Smooth change?",
+        "a": "Only the light on the faces. No point moves, and there are no more triangles"
+      }
+    ]
   }
 ]
