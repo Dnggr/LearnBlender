@@ -16,7 +16,9 @@
       "key": "N",
       "menu": "View > Sidebar",
       "model": "parts",
-      "mode": "object"
+      "mode": "object",
+      "select": ["body", "head", "beak", "tail", "wing_l", "wing_r"],
+      "active": "beak"
     },
     {
       "id": "s2",

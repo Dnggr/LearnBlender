@@ -35,7 +35,7 @@
       "text": "Press 3 for face select, Numpad 1 for the front and Alt + Z to see through. Drag a box over the left half. Press X and choose Faces. Then add a Mirror modifier and tick Clipping. From now on you build one half, and nothing can cross the middle. Stuck? Lesson 2-07, Mirror.",
       "key": "Alt + Z, X",
       "menu": "Add Modifier > Generate > Mirror",
-      "model": "half",
+      "model": "mirrored",
       "mode": "edit",
       "selectMode": "face",
       "select": [],
@@ -172,7 +172,7 @@
       "id": "block",
       "label": "Body",
       "at": [0.05, -0.115, 1.25],
-      "models": ["block", "cuts", "half"],
+      "models": ["block", "cuts", "mirrored"],
       "faces": ["shirt"],
       "how": "One block, cut into columns and rows. The columns in the middle become the neck and the legs, and the highest row becomes the shoulders."
     },

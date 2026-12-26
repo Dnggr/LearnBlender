@@ -16,7 +16,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Make a new file, press A and then Delete. Load the starter file. In the World tab, the red globe, set Strength to 0. You get the brazier with glowing embers, a backdrop, a camera and three lamps. The lamps are weak here, so you can see the glow.",
+      "text": "Make a new file, press A and then Delete. Load the starter file. In the World tab, the red globe, set Strength to 0. You get the brazier with glowing embers, a backdrop, a camera and three lamps. The lamps are weak here, so you can see the glow. The 3D model on this page leaves the backdrop out.",
       "key": "N",
       "menu": "World tab > Surface > Strength",
       "model": "start",

@@ -77,7 +77,7 @@ def export(path):
         points = grown.positions(stage)
         return layers.shape(half=points, copy=flipped(points))
 
-    shapes = {"block": both("block"), "cuts": both("cuts"), "half": layers.shape(half=grown.positions("cuts"))}
+    shapes = {"block": both("block"), "cuts": both("cuts"), "half": layers.shape(half=grown.positions("cuts")), "mirrored": both("cuts")}
     shapes.update({stage: both(stage) for stage in MIRRORED})
     shapes["finished"] = both("flame")
     points = own.positions("flame")
@@ -88,7 +88,8 @@ def export(path):
     paints.update({f"own_{name}": paint for name, paint in list(paints.items())})
     common.export_build(
         path, layers.mesh(), shapes, layers.groups,
-        by_modifier={name: copies for name in (*MIRRORED, "finished")}, paints={"finished": paints, "own": paints},
+        by_modifier={name: copies for name in ("mirrored", *MIRRORED, "finished")}, paints={"finished": paints, "own": paints},
+        between={"cuts": {"mirrored": ["half"]}},
     )
 
 

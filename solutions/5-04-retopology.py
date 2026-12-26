@@ -127,6 +127,7 @@ def export(path):
     common.export_build(
         path, layers.mesh(), shapes, layers.groups, paints=paints,
         smooth=list(shapes), clay_groups=["arm_clay", "leg_clay"],
+        objects={"arm_sculpt": ["arm_clay"], "leg_sculpt": ["leg_clay"], "arm_mesh": names, "leg_mesh": ["leg"]},
     )
 
 
@@ -182,12 +183,16 @@ def prove_facts(lesson):
     counts = {obj.name: len(obj.data.polygons) for obj in (arm_clay, leg_clay)}
     light = tube(ARM_RINGS, "Arm", arm_clay)
     off = max((arm_clay.closest_point_on_mesh(point)[1] - Vector(point)).length for point in wrapped(light).tolist())
+    fit = f"faces of the sculpts: {counts}, of the light arm: {len(light.data.polygons)}, which is at most {off:.4f} m off"
+    facts.load_starter(lesson)
+    loaded = common.assert_objects_selected(lesson["steps"][0], {"arm_sculpt": "ArmSculpt", "leg_sculpt": "LegSculpt"}, "step 1, after the button")
     return [
+        loaded,
         facts.expect("the fields", [names[field].name for field in ("target", "wrap_mode", "offset")], ["Target", "Snap Mode", "Offset"]),
         facts.expect("the Snap Mode", [item.name for item in names["wrap_mode"].enum_items][-1], "Above Surface"),
         facts.expect("E in Edit Mode", keys.on("Mesh", "E"), ["view3d.edit_mesh_extrude_move_normal"]),
         facts.expect("H in Object Mode", keys.on("Object Mode", "H"), ["object.hide_view_set"]),
-        f"faces of the sculpts: {counts}, of the light arm: {len(light.data.polygons)}, which is at most {off:.4f} m off",
+        fit,
     ]
 
 

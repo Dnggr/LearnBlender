@@ -166,6 +166,9 @@ def prove_facts(lesson):
     text = panel[start : panel.index("\nclass ", start + 10)]
     proofs.append(facts.expect("the panel", 'bl_label = "Remesh"' in text and '"remesh_voxel_size"' in text and 'text="Remesh"' in text, True))
     proofs.append(facts.expect("the panel is in the header too", 'popover_group(context=".sculpt_mode"' in (facts.SCRIPTS / "startup/bl_ui/space_view3d.py").read_text(), True))
+    facts.load_starter(lesson)
+    names = {name.lower().replace(".", "_"): name for name in DUCK}
+    proofs.append(common.assert_objects_selected(lesson["steps"][0], names, "step 1, after the button"))
     obj = fresh()
     proofs.append(facts.expect("Voxel Size at first", round(obj.data.remesh_voxel_size, 3), 0.1))
     proofs.append(facts.expect("its name", type(obj.data).bl_rna.properties["remesh_voxel_size"].name, "Voxel Size"))

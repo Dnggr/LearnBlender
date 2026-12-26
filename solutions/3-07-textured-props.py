@@ -346,21 +346,9 @@ def export_shapes(path, lesson):
             proofs.append(common.assert_objects_selected(steps[step], names, f"step {step}"))
 
     follow_steps(selected)
-    load_starter()
+    facts.load_starter(lesson)
     proofs.append(common.assert_objects_selected(steps["s1"], names, "step s1, after the button"))
     return build, proofs
-
-
-def load_starter():
-    """What Load starter file does in Blender's own new file, without its cube."""
-    bpy.ops.wm.read_factory_settings()
-    bpy.data.objects.remove(bpy.data.objects["Cube"])
-    with bpy.data.libraries.load(str(ASSETS / "starter.blend")) as (there, here):
-        here.objects = there.objects
-    for obj in here.objects:
-        bpy.context.collection.objects.link(obj)
-        obj.select_set(True)
-        bpy.context.view_layer.objects.active = obj
 
 
 # The exercise.

@@ -24,7 +24,7 @@
     },
     {
       "id": "s2",
-      "text": "Load the starter file with the button in the Blearn tab. You get the brazier, a sheet of grey paper that curves up behind it, and a camera. The camera stands in front of them.",
+      "text": "Load the starter file with the button in the Blearn tab. You get the brazier, a sheet of grey paper that curves up behind it, and a camera. The camera stands in front of them. The 3D model on this page leaves the paper out.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "start",
@@ -83,7 +83,7 @@
     },
     {
       "id": "s8",
-      "text": "Make it brighter. In the Properties editor, click the Data tab, the green lamp. Set Power to 150 W. Look through the camera: the lamp lights the floor under it, and the brazier stays dark.",
+      "text": "Make it brighter. In the Properties editor, click the Data tab, the green lamp. Set Power to 150 W. Look through the camera: most of the light falls on the floor under the lamp, and the paper behind the brazier stays dark.",
       "key": "Numpad 0",
       "menu": "Data tab > Light > Power",
       "model": "key_placed",

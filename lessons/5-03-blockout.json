@@ -16,7 +16,9 @@
       "key": "N",
       "menu": "View > Sidebar",
       "model": "guide",
-      "mode": "object"
+      "mode": "object",
+      "select": ["ladder"],
+      "active": "ladder"
     },
     {
       "id": "s2",
@@ -25,6 +27,7 @@
       "menu": "Add > Mesh > Cube",
       "model": "cube",
       "mode": "edit",
+      "active": "person",
       "selectMode": "face",
       "select": ["head"]
     },
@@ -34,6 +37,7 @@
       "key": "3, S",
       "model": "head",
       "mode": "edit",
+      "active": "person",
       "selectMode": "face",
       "select": ["head"],
       "view": "front"
@@ -45,6 +49,7 @@
       "menu": "Add > Cube",
       "model": "torso_plain",
       "mode": "edit",
+      "active": "person",
       "selectMode": "face",
       "select": ["torso"],
       "view": "front"
@@ -55,6 +60,7 @@
       "key": "S",
       "model": "torso",
       "mode": "edit",
+      "active": "person",
       "selectMode": "face",
       "select": ["torso"],
       "view": "front"
@@ -66,6 +72,7 @@
       "menu": "Add > Cube",
       "model": "middle",
       "mode": "edit",
+      "active": "person",
       "selectMode": "face",
       "select": ["pelvis", "neck"],
       "view": "front"
@@ -77,6 +84,7 @@
       "menu": "Add > Cube",
       "model": "thigh",
       "mode": "edit",
+      "active": "person",
       "selectMode": "face",
       "select": ["thigh"],
       "view": "front"
@@ -88,6 +96,7 @@
       "menu": "Mesh > Duplicate",
       "model": "shin",
       "mode": "edit",
+      "active": "person",
       "selectMode": "face",
       "select": ["shin"],
       "view": "front"
@@ -99,6 +108,7 @@
       "menu": "Add > Cube",
       "model": "leg",
       "mode": "edit",
+      "active": "person",
       "selectMode": "face",
       "select": ["foot"]
     },
@@ -108,6 +118,7 @@
       "menu": "Add Modifier > Generate > Mirror",
       "model": "legs",
       "mode": "edit",
+      "active": "person",
       "selectMode": "face",
       "select": []
     },
@@ -118,6 +129,7 @@
       "menu": "Add > Cube",
       "model": "upper",
       "mode": "edit",
+      "active": "person",
       "selectMode": "face",
       "select": ["upper_arm"],
       "view": "front"
@@ -129,6 +141,7 @@
       "menu": "Mesh > Duplicate",
       "model": "body",
       "mode": "edit",
+      "active": "person",
       "selectMode": "face",
       "select": ["forearm", "hand"],
       "view": "front"
@@ -140,6 +153,7 @@
       "menu": "View > Viewpoint > Right",
       "model": "body",
       "mode": "edit",
+      "active": "person",
       "selectMode": "face",
       "select": [],
       "view": "right"
@@ -150,7 +164,9 @@
       "key": "Tab",
       "menu": "Mode menu > Object Mode",
       "model": "body",
-      "mode": "object"
+      "mode": "object",
+      "select": ["person"],
+      "active": "person"
     }
   ],
   "hotspots": [
@@ -187,6 +203,7 @@
           "keys": ["S"],
           "model": "cube",
           "mode": "edit",
+          "active": "person",
           "selectMode": "face",
           "select": ["head"],
           "view": "front"
@@ -218,6 +235,7 @@
           "keys": ["Shift", "A"],
           "model": "torso_plain",
           "mode": "edit",
+          "active": "person",
           "selectMode": "face",
           "select": ["torso"],
           "view": "front"
@@ -249,6 +267,7 @@
           "keys": ["Shift", "A"],
           "model": "thigh",
           "mode": "edit",
+          "active": "person",
           "selectMode": "face",
           "select": ["thigh"],
           "view": "front"
@@ -295,6 +314,7 @@
           "keys": ["R"],
           "model": "upper",
           "mode": "edit",
+          "active": "person",
           "selectMode": "face",
           "select": ["upper_arm"],
           "view": "front",

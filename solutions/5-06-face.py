@@ -42,7 +42,12 @@ def export(path):
     layers = sculpting.Layers()
     middle = (0, 0, 1.2)
     layers.add("head", head, grown.groups, core=middle)
-    layers.add("eyeballs", heads.eyeballs(heads.HEAD), core=middle)
+    # Two objects in Blender: the first eyeball, and the copy that Shift + D makes.
+    balls = heads.eyeballs(heads.HEAD)
+    sides = {"eye_first": [], "eye_copy": []}
+    for face in balls.data.polygons:
+        sides["eye_first" if face.center.x > 0 else "eye_copy"].append(face.index)
+    layers.add("eyeballs", balls, sides, core=middle)
     layers.add("skin", skin, core=middle)
     layers.add("ogre", ogre, core=middle)
     balls = heads.eyeballs(heads.OGRE, "OgreEyes")
@@ -56,7 +61,8 @@ def export(path):
     grey, black = ({"color": color, "metallic": 0, "roughness": rough} for color, rough in ((GREY, 0.6), (BLACK, 0.2)))
     common.export_build(
         path, layers.mesh(), shapes, layers.groups, smooth=["smooth"], clay=["smooth"],
-        paints={name: {"*": grey, "eyeballs": black, "ogre_eyes": black} for name in shapes},
+        paints={name: {"*": grey, "eye_first": black, "eye_copy": black, "ogre_eyes": black} for name in shapes},
+        objects={"head": [*grown.groups, "skin"], "eye_first": ["eye_first"], "eye_copy": ["eye_copy"], "ogre": ["ogre"], "ogre_eyes": ["ogre_eyes"]},
     )
 
 

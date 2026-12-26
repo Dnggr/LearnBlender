@@ -105,7 +105,8 @@ def export(path):
         "upper": [f"copy_{part}" for part in [*leg, "upper_arm"]],
         "body": [f"copy_{part}" for part in [*leg, *arm]],
     }
-    common.export_build(path, layers.mesh(), shapes, layers.groups, by_modifier=copies)
+    objects = {"ladder": ["guide"], "person": [name for name in layers.groups if name not in ("guide", "dwarf")], "dwarf": ["dwarf"]}
+    common.export_build(path, layers.mesh(), shapes, layers.groups, by_modifier=copies, objects=objects)
 
 
 def facts_mesh(obj):

@@ -129,6 +129,8 @@
       "menu": "Add > Mesh > UV Sphere",
       "model": "head",
       "mode": "object",
+      "select": ["eye_copy"],
+      "active": "eye_copy",
       "view": "front"
     },
     {
@@ -137,7 +139,9 @@
       "key": "Ctrl + 2",
       "menu": "Add Modifier > Generate > Subdivision Surface",
       "model": "smooth",
-      "mode": "object"
+      "mode": "object",
+      "select": ["head"],
+      "active": "head"
     }
   ],
   "hotspots": [
@@ -212,7 +216,7 @@
       "label": "Eyeball",
       "at": [0.345, -1.075, 1.15],
       "models": ["head", "smooth"],
-      "faces": ["eyeballs"],
+      "faces": ["eye_first", "eye_copy"],
       "how": "A real eyeball is a ball that is mostly hidden. Lids and skin lie on it. If you make it a flat disc, the look dies as soon as the head turns.",
       "key": "Shift + A",
       "step": "s12"

@@ -12,11 +12,13 @@
   "steps": [
     {
       "id": "s1",
-      "text": "A sculpt looks good, but a game can't use it. This arm alone has over a thousand faces, and they run in all directions. So you lay a new, light mesh over it. That is called retopology. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab.",
+      "text": "A sculpt looks good, but a game can't use it. This arm alone has over a thousand faces, and they run in all directions. So you lay a new, light mesh over it. That is called retopology. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the arm, and beside it a leg for Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "clay",
-      "mode": "object"
+      "mode": "object",
+      "select": ["arm_sculpt", "leg_sculpt"],
+      "active": "arm_sculpt"
     },
     {
       "id": "s2",
@@ -25,6 +27,8 @@
       "menu": "Add > Mesh > Circle",
       "model": "circle",
       "mode": "object",
+      "select": ["arm_mesh"],
+      "active": "arm_mesh",
       "closeup": ["arm_clay"]
     },
     {
@@ -33,6 +37,8 @@
       "menu": "Add Modifier > Deform > Shrinkwrap",
       "model": "snug",
       "mode": "object",
+      "select": ["arm_mesh"],
+      "active": "arm_mesh",
       "closeup": ["arm_clay"]
     },
     {
@@ -42,6 +48,7 @@
       "menu": "Mesh > Extrude > Extrude Edges",
       "model": "two",
       "mode": "edit",
+      "active": "arm_mesh",
       "selectMode": "face",
       "select": ["top"],
       "closeup": ["arm_clay"]
@@ -53,6 +60,7 @@
       "menu": "Mesh > Extrude > Extrude Edges",
       "model": "three",
       "mode": "edit",
+      "active": "arm_mesh",
       "selectMode": "face",
       "select": ["upper"],
       "closeup": ["arm_clay"]
@@ -64,6 +72,7 @@
       "menu": "Mesh > Extrude > Extrude Edges",
       "model": "elbow",
       "mode": "edit",
+      "active": "arm_mesh",
       "selectMode": "face",
       "select": ["above", "elbow_a", "elbow_b"],
       "closeup": ["arm_clay"]
@@ -75,6 +84,7 @@
       "menu": "Mesh > Extrude > Extrude Edges",
       "model": "arm",
       "mode": "edit",
+      "active": "arm_mesh",
       "selectMode": "face",
       "select": ["lower", "wrist"],
       "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"]
@@ -86,6 +96,7 @@
       "menu": "Mesh > Normals > Recalculate Outside",
       "model": "arm",
       "mode": "edit",
+      "active": "arm_mesh",
       "selectMode": "face",
       "select": [],
       "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"]
@@ -97,6 +108,7 @@
       "menu": "Shrinkwrap panel > Apply",
       "model": "alone",
       "mode": "object",
+      "select": [],
       "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"]
     }
   ],
@@ -121,6 +133,8 @@
           "keys": ["Shift", "A"],
           "model": "circle",
           "mode": "object",
+          "select": ["arm_mesh"],
+          "active": "arm_mesh",
           "closeup": ["arm_clay"]
         },
         {
@@ -134,6 +148,7 @@
           "keys": ["E"],
           "model": "two",
           "mode": "edit",
+          "active": "arm_mesh",
           "selectMode": "face",
           "select": ["top"],
           "closeup": ["arm_clay"],
@@ -156,6 +171,7 @@
           "keys": ["E"],
           "model": "three",
           "mode": "edit",
+          "active": "arm_mesh",
           "selectMode": "face",
           "select": ["upper"],
           "closeup": ["arm_clay"]

@@ -100,6 +100,20 @@ def click(obj):
     bpy.context.view_layer.objects.active = obj
 
 
+def load_starter(lesson: dict) -> list:
+    """What the button Load starter file does, in Blender's own new file without its cube."""
+    bpy.ops.wm.read_factory_settings()
+    bpy.data.objects.remove(bpy.data.objects["Cube"])
+    file = common.repo_root() / "lessons" / "assets" / lesson["id"] / lesson["starter"]
+    with bpy.data.libraries.load(str(file)) as (there, here):
+        here.objects = there.objects
+    for obj in here.objects:
+        bpy.context.collection.objects.link(obj)
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+    return here.objects
+
+
 def passes(lesson: dict, what: str) -> str:
     """The scene must pass every check of the exercise."""
     passed, total = common.summarize(common.assert_checks(lesson, expect_failed=[]))

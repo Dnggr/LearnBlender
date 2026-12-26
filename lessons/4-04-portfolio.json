@@ -16,7 +16,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. In a new file, press A and then Delete. Load the starter file. In the World tab, set Strength to 0. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp. Stuck? Lesson 4-01.",
+      "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. In a new file, press A and then Delete. Load the starter file. In the World tab, set Strength to 0. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp. The 3D model on this page leaves the backdrop out. Stuck? Lesson 4-01.",
       "key": "N",
       "menu": "World tab > Surface > Strength",
       "model": "start",

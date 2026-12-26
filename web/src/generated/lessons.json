@@ -27503,7 +27503,7 @@
       },
       {
         "id": "s2",
-        "text": "Load the starter file with the button in the Blearn tab. You get the brazier, a sheet of grey paper that curves up behind it, and a camera. The camera stands in front of them.",
+        "text": "Load the starter file with the button in the Blearn tab. You get the brazier, a sheet of grey paper that curves up behind it, and a camera. The camera stands in front of them. The 3D model on this page leaves the paper out.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "start",
@@ -27566,7 +27566,7 @@
       },
       {
         "id": "s8",
-        "text": "Make it brighter. In the Properties editor, click the Data tab, the green lamp. Set Power to 150 W. Look through the camera: the lamp lights the floor under it, and the brazier stays dark.",
+        "text": "Make it brighter. In the Properties editor, click the Data tab, the green lamp. Set Power to 150 W. Look through the camera: most of the light falls on the floor under the lamp, and the paper behind the brazier stays dark.",
         "key": "Numpad 0",
         "menu": "Data tab > Light > Power",
         "model": "key_placed",
@@ -28740,7 +28740,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Make a new file, press A and then Delete. Load the starter file. In the World tab, the red globe, set Strength to 0. You get the brazier with glowing embers, a backdrop, a camera and three lamps. The lamps are weak here, so you can see the glow.",
+        "text": "Make a new file, press A and then Delete. Load the starter file. In the World tab, the red globe, set Strength to 0. You get the brazier with glowing embers, a backdrop, a camera and three lamps. The lamps are weak here, so you can see the glow. The 3D model on this page leaves the backdrop out.",
         "key": "N",
         "menu": "World tab > Surface > Strength",
         "model": "start",
@@ -29111,7 +29111,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. In a new file, press A and then Delete. Load the starter file. In the World tab, set Strength to 0. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp. Stuck? Lesson 4-01.",
+        "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. In a new file, press A and then Delete. Load the starter file. In the World tab, set Strength to 0. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp. The 3D model on this page leaves the backdrop out. Stuck? Lesson 4-01.",
         "key": "N",
         "menu": "World tab > Surface > Strength",
         "model": "start",
@@ -30280,7 +30280,16 @@
         "key": "N",
         "menu": "View > Sidebar",
         "model": "parts",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "body",
+          "head",
+          "beak",
+          "tail",
+          "wing_l",
+          "wing_r"
+        ],
+        "active": "beak"
       },
       {
         "id": "s2",
@@ -30628,7 +30637,11 @@
         "key": "N",
         "menu": "View > Sidebar",
         "model": "guide",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "ladder"
+        ],
+        "active": "ladder"
       },
       {
         "id": "s2",
@@ -30637,6 +30650,7 @@
         "menu": "Add > Mesh > Cube",
         "model": "cube",
         "mode": "edit",
+        "active": "person",
         "selectMode": "face",
         "select": [
           "head"
@@ -30648,6 +30662,7 @@
         "key": "3, S",
         "model": "head",
         "mode": "edit",
+        "active": "person",
         "selectMode": "face",
         "select": [
           "head"
@@ -30661,6 +30676,7 @@
         "menu": "Add > Cube",
         "model": "torso_plain",
         "mode": "edit",
+        "active": "person",
         "selectMode": "face",
         "select": [
           "torso"
@@ -30673,6 +30689,7 @@
         "key": "S",
         "model": "torso",
         "mode": "edit",
+        "active": "person",
         "selectMode": "face",
         "select": [
           "torso"
@@ -30686,6 +30703,7 @@
         "menu": "Add > Cube",
         "model": "middle",
         "mode": "edit",
+        "active": "person",
         "selectMode": "face",
         "select": [
           "pelvis",
@@ -30700,6 +30718,7 @@
         "menu": "Add > Cube",
         "model": "thigh",
         "mode": "edit",
+        "active": "person",
         "selectMode": "face",
         "select": [
           "thigh"
@@ -30713,6 +30732,7 @@
         "menu": "Mesh > Duplicate",
         "model": "shin",
         "mode": "edit",
+        "active": "person",
         "selectMode": "face",
         "select": [
           "shin"
@@ -30726,6 +30746,7 @@
         "menu": "Add > Cube",
         "model": "leg",
         "mode": "edit",
+        "active": "person",
         "selectMode": "face",
         "select": [
           "foot"
@@ -30737,6 +30758,7 @@
         "menu": "Add Modifier > Generate > Mirror",
         "model": "legs",
         "mode": "edit",
+        "active": "person",
         "selectMode": "face",
         "select": []
       },
@@ -30747,6 +30769,7 @@
         "menu": "Add > Cube",
         "model": "upper",
         "mode": "edit",
+        "active": "person",
         "selectMode": "face",
         "select": [
           "upper_arm"
@@ -30760,6 +30783,7 @@
         "menu": "Mesh > Duplicate",
         "model": "body",
         "mode": "edit",
+        "active": "person",
         "selectMode": "face",
         "select": [
           "forearm",
@@ -30774,6 +30798,7 @@
         "menu": "View > Viewpoint > Right",
         "model": "body",
         "mode": "edit",
+        "active": "person",
         "selectMode": "face",
         "select": [],
         "view": "right"
@@ -30784,7 +30809,11 @@
         "key": "Tab",
         "menu": "Mode menu > Object Mode",
         "model": "body",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "person"
+        ],
+        "active": "person"
       }
     ],
     "hotspots": [
@@ -30846,6 +30875,7 @@
             ],
             "model": "cube",
             "mode": "edit",
+            "active": "person",
             "selectMode": "face",
             "select": [
               "head"
@@ -30901,6 +30931,7 @@
             ],
             "model": "torso_plain",
             "mode": "edit",
+            "active": "person",
             "selectMode": "face",
             "select": [
               "torso"
@@ -30954,6 +30985,7 @@
             ],
             "model": "thigh",
             "mode": "edit",
+            "active": "person",
             "selectMode": "face",
             "select": [
               "thigh"
@@ -31023,6 +31055,7 @@
             ],
             "model": "upper",
             "mode": "edit",
+            "active": "person",
             "selectMode": "face",
             "select": [
               "upper_arm"
@@ -31227,11 +31260,16 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A sculpt looks good, but a game can't use it. This arm alone has over a thousand faces, and they run in all directions. So you lay a new, light mesh over it. That is called retopology. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab.",
+        "text": "A sculpt looks good, but a game can't use it. This arm alone has over a thousand faces, and they run in all directions. So you lay a new, light mesh over it. That is called retopology. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the arm, and beside it a leg for Your turn.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "clay",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "arm_sculpt",
+          "leg_sculpt"
+        ],
+        "active": "arm_sculpt"
       },
       {
         "id": "s2",
@@ -31240,6 +31278,10 @@
         "menu": "Add > Mesh > Circle",
         "model": "circle",
         "mode": "object",
+        "select": [
+          "arm_mesh"
+        ],
+        "active": "arm_mesh",
         "closeup": [
           "arm_clay"
         ]
@@ -31250,6 +31292,10 @@
         "menu": "Add Modifier > Deform > Shrinkwrap",
         "model": "snug",
         "mode": "object",
+        "select": [
+          "arm_mesh"
+        ],
+        "active": "arm_mesh",
         "closeup": [
           "arm_clay"
         ]
@@ -31261,6 +31307,7 @@
         "menu": "Mesh > Extrude > Extrude Edges",
         "model": "two",
         "mode": "edit",
+        "active": "arm_mesh",
         "selectMode": "face",
         "select": [
           "top"
@@ -31276,6 +31323,7 @@
         "menu": "Mesh > Extrude > Extrude Edges",
         "model": "three",
         "mode": "edit",
+        "active": "arm_mesh",
         "selectMode": "face",
         "select": [
           "upper"
@@ -31291,6 +31339,7 @@
         "menu": "Mesh > Extrude > Extrude Edges",
         "model": "elbow",
         "mode": "edit",
+        "active": "arm_mesh",
         "selectMode": "face",
         "select": [
           "above",
@@ -31308,6 +31357,7 @@
         "menu": "Mesh > Extrude > Extrude Edges",
         "model": "arm",
         "mode": "edit",
+        "active": "arm_mesh",
         "selectMode": "face",
         "select": [
           "lower",
@@ -31330,6 +31380,7 @@
         "menu": "Mesh > Normals > Recalculate Outside",
         "model": "arm",
         "mode": "edit",
+        "active": "arm_mesh",
         "selectMode": "face",
         "select": [],
         "closeup": [
@@ -31349,6 +31400,7 @@
         "menu": "Shrinkwrap panel > Apply",
         "model": "alone",
         "mode": "object",
+        "select": [],
         "closeup": [
           "top",
           "upper",
@@ -31411,6 +31463,10 @@
             ],
             "model": "circle",
             "mode": "object",
+            "select": [
+              "arm_mesh"
+            ],
+            "active": "arm_mesh",
             "closeup": [
               "arm_clay"
             ]
@@ -31430,6 +31486,7 @@
             ],
             "model": "two",
             "mode": "edit",
+            "active": "arm_mesh",
             "selectMode": "face",
             "select": [
               "top"
@@ -31469,6 +31526,7 @@
             ],
             "model": "three",
             "mode": "edit",
+            "active": "arm_mesh",
             "selectMode": "face",
             "select": [
               "upper"
@@ -32257,6 +32315,10 @@
         "menu": "Add > Mesh > UV Sphere",
         "model": "head",
         "mode": "object",
+        "select": [
+          "eye_copy"
+        ],
+        "active": "eye_copy",
         "view": "front"
       },
       {
@@ -32265,7 +32327,11 @@
         "key": "Ctrl + 2",
         "menu": "Add Modifier > Generate > Subdivision Surface",
         "model": "smooth",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "head"
+        ],
+        "active": "head"
       }
     ],
     "hotspots": [
@@ -32402,7 +32468,8 @@
           "smooth"
         ],
         "faces": [
-          "eyeballs"
+          "eye_first",
+          "eye_copy"
         ],
         "how": "A real eyeball is a ball that is mostly hidden. Lids and skin lie on it. If you make it a flat disc, the look dies as soon as the head turns.",
         "key": "Shift + A",
@@ -32731,7 +32798,7 @@
         "text": "Press 3 for face select, Numpad 1 for the front and Alt + Z to see through. Drag a box over the left half. Press X and choose Faces. Then add a Mirror modifier and tick Clipping. From now on you build one half, and nothing can cross the middle. Stuck? Lesson 2-07, Mirror.",
         "key": "Alt + Z, X",
         "menu": "Add Modifier > Generate > Mirror",
-        "model": "half",
+        "model": "mirrored",
         "mode": "edit",
         "selectMode": "face",
         "select": [],
@@ -32899,7 +32966,7 @@
         "models": [
           "block",
           "cuts",
-          "half"
+          "mirrored"
         ],
         "faces": [
           "shirt"
