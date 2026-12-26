@@ -351,7 +351,7 @@
     },
     {
       "id": "s25",
-      "text": "Click the handle at the right end of the strip. The number under the strip changes to 1. Now the right stop is chosen.",
+      "text": "Click the handle at the right end, where it touches the strip. The number under the strip changes to 1. Now the right stop is chosen. A click on the lowest part of a handle does nothing.",
       "key": "Left Click",
       "model": "dark",
       "mode": "object",
@@ -419,7 +419,7 @@
     },
     {
       "id": "s29",
-      "text": "Click the left handle on the strip. The number under the strip is 0 again. Now the left stop is chosen.",
+      "text": "Click the left handle, where it touches the strip. The number under the strip is 0 again. Now the left stop is chosen.",
       "key": "Left Click",
       "model": "rust",
       "mode": "object",
@@ -857,7 +857,7 @@
       "hint": "On the Principled BSDF node, click the middle of the number beside Roughness, type 0.8 and press Enter. If a wire ends at Roughness, drag its end off the dot and let go over empty space. The number comes back. The numbers under Viewport Display in the Material tab don't count. They only change Solid view."
     }
   ],
-  "hints": ["Wood is two browns in a pattern. You already made two colors in a pattern on the brazier, with a texture, a Color Ramp and Principled BSDF in a row. Here only the pattern, the colors and the shine are different.", "Click the crate and work in the Shading layout. Press New at the top of the Shader Editor and give the material its own name. Set Roughness first. Then add a texture and wire it to Base Color. Drop a Color Ramp on the wire. Wave Texture draws stripes, and its Distortion makes them wavy, as in real wood.", "Click the crate. Click Shading at the top of the window and press New at the top of the Shader Editor. Set Roughness to 0.8 and leave Metallic at 0. Put the mouse over the Shader Editor, press Shift + A and add Texture > Wave Texture. In the node, change the menu that says X to Z and set Distortion to 5. Drag from its Color to Base Color. Press Shift + A, choose Color > Color Ramp and click when the wire lights up. Click the left handle, click the color field, type 5A3417 beside Hex and press Enter. Click outside the picker to close it. Click the right handle and type A86F3C in the same way."],
+  "hints": ["Wood is two browns in a pattern. You already made two colors in a pattern on the brazier, with a texture, a Color Ramp and Principled BSDF in a row. Here only the pattern, the colors and the shine are different.", "Click the crate and work in the Shading layout. Press New at the top of the Shader Editor and give the material its own name. Set Roughness first. Then add a texture and wire it to Base Color. Drop a Color Ramp on the wire. Wave Texture draws stripes, and its Distortion makes them wavy, as in real wood.", "Click the crate. Click Shading at the top of the window and press New at the top of the Shader Editor. Set Roughness to 0.8 and leave Metallic at 0. Put the mouse over the Shader Editor, press Shift + A and add Texture > Wave Texture. In the node, change the menu that says X to Z and set Distortion to 5. Drag from its Color to Base Color. Press Shift + A, choose Color > Color Ramp and click when the wire lights up. Click the left handle, click the color field, type 5A3417 beside Hex and press Enter. Click outside the picker to close it. Click the right handle, where it touches the strip, and type A86F3C in the same way."],
   "cards": [
     {
       "q": "What does Material Preview show that Solid view does not?",
