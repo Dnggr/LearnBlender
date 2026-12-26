@@ -4,7 +4,7 @@
   "order": 4,
   "title": "Project: your fighter walks in Unity",
   "manual": "https://docs.blender.org/manual/en/5.2/files/import_export/fbx.html",
-  "why": "You began with one grey cube. Now you have a fighter with a body, colors, bones and clips, and all of it is your work. In this last lesson you press W, and your fighter walks.",
+  "why": "You began with one gray cube. Now you have a fighter with a body, colors, bones and clips, and all of it is your work. In this last lesson you press W, and your fighter walks.",
   "goal": {
     "model": "stride",
     "caption": "Idle, Walk, Attack and Hit. The keys decide which clip plays.",

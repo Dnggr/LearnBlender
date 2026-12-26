@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter has its idle already. Set End to 24.",
+      "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter has its idle already. Set End to 24.",
       "model": "guard",
       "mode": "object",
       "select": ["fighter", "rig", "sword", "shield"],

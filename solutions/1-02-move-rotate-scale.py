@@ -398,7 +398,7 @@ def prove_facts():
     facts = [
         expect("moves follow the world's axes in a new file", scene.transform_orientation_slots[0].type, "GLOBAL"),
         expect("several objects are resized round the middle between them", scene.tool_settings.transform_pivot_point, "MEDIAN_POINT"),
-        expect("the grey cube is selected in a new file", [obj.name for obj in bpy.context.selected_objects], ["Cube"]),
+        expect("the gray cube is selected in a new file", [obj.name for obj in bpy.context.selected_objects], ["Cube"]),
     ]
     one, half = (1.0,) * 3, (0.5,) * 3
     level = (0.0, 0.0, 30.0)

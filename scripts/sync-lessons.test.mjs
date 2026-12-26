@@ -323,7 +323,7 @@ test("validateBuild reports one problem in the paints", () => {
     ["an unknown group", (build) => { build.paints.open = { middle: IRON }; }, /^paints\.open.*"middle".*not a group of faces/],
     ["a group of edges", (build) => { build.edgeGroups = { seam: [[1, 2]] }; build.paints.open = { seam: IRON }; }, /^paints\.open.*"seam".*not a group of faces/],
     ["a paint that is text", (build) => { build.paints.open.right = "red"; }, /^paints\.open\.right is not a paint/],
-    ["a color name", (build) => { build.paints.open["*"].color = "grey"; }, /^paints\.open\.\* needs a color/],
+    ["a color name", (build) => { build.paints.open["*"].color = "gray"; }, /^paints\.open\.\* needs a color/],
     ["a Hex code in small letters", (build) => { build.paints.open["*"].color = "#7a7d82"; }, /^paints\.open\.\* needs a color/],
     ["no Metallic", (build) => { delete build.paints.open.right.metallic; }, /^paints\.open\.right needs metallic/],
     ["a Roughness above 1", (build) => { build.paints.open.right.roughness = 1.2; }, /^paints\.open\.right needs roughness/],

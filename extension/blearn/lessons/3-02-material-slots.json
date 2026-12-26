@@ -12,9 +12,9 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The cube would hide the new models.",
       "key": "Delete",
-      "model": "grey",
+      "model": "gray",
       "mode": "object"
     },
     {
@@ -22,7 +22,7 @@
       "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A crate, a smaller box and a hammer appear. This page shows only the crate and the box. The hammer is for Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
-      "model": "grey",
+      "model": "gray",
       "mode": "object",
       "select": ["crate", "box"],
       "active": "box"
@@ -31,7 +31,7 @@
       "id": "s3",
       "text": "All three models are selected now. Move the mouse back over the models and click the large crate, so that only the crate is selected. The orange line shows what is selected.",
       "key": "Left Click",
-      "model": "grey",
+      "model": "gray",
       "mode": "object",
       "select": [
         "crate"
@@ -40,10 +40,10 @@
     },
     {
       "id": "s4",
-      "text": "Keep the mouse over the viewport and press the full stop key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+      "text": "Keep the mouse over the viewport and press the period key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
-      "model": "grey",
+      "model": "gray",
       "mode": "object",
       "select": [
         "crate"
@@ -140,7 +140,7 @@
     },
     {
       "id": "s10",
-      "text": "The row Iron is chosen, so everything below the list belongs to Iron. Click the wide light grey field beside Base Color. The color picker opens.",
+      "text": "The row Iron is chosen, so everything below the list belongs to Iron. Click the wide light gray field beside Base Color. The color picker opens.",
       "menu": "Material tab > Surface > Base Color",
       "model": "wooden",
       "mode": "object",
@@ -499,7 +499,7 @@
         [0.3, 0.4, 0.4], [-0.4, -0.3, 0.4], [-0.4, 0.3, 0.4], [0.8, -0.145, 0.225], [0.995, 0.05, 0.225], [0.8, 0.245, 0.225], [0.605, 0.05, 0.225],
         [0.8, 0.05, 0.42], [1.0, -0.175, 0.02], [0.6, -0.175, 0.43], [1.025, 0.25, 0.43]
       ],
-      "models": ["grey", "wooden"],
+      "models": ["gray", "wooden"],
       "how": "A face does not hold a material. It only remembers the number of a slot, and the slot holds the material. A new model has every face on the first slot, so with one slot the whole model has one material. More slots let one model be made of several things, such as wood and iron.",
       "step": "s6"
     },
@@ -694,7 +694,7 @@
       "fix": "The selection did not grow. Alt + Click takes only the wide faces of a band. Click one of them, press Ctrl and the plus key on the numpad until the whole band is highlighted but no wood, click the row Iron and press Assign."
     },
     {
-      "problem": "Some faces are plain light grey.",
+      "problem": "Some faces are plain light gray.",
       "fix": "They use a slot that is empty. In the Material tab, click the row without a name. Press New to make a material there, or click the ball icon left of New and pick one that you already have."
     },
     {

@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. Here is the fighter from the last lesson, in its guard. Click the rig and press Ctrl + Tab for Pose Mode. In the header of the Timeline, set End to 48. That is a loop of two seconds.",
+      "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. Here is the fighter from the last lesson, in its guard. Click the rig and press Ctrl + Tab for Pose Mode. In the header of the Timeline, set End to 48. That is a loop of two seconds.",
       "key": "Ctrl + Tab",
       "model": "stance",
       "mode": "pose",

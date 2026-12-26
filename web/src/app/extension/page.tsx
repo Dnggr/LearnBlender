@@ -72,7 +72,7 @@ export default function ExtensionPage() {
 
         <h2 className="mt-12 font-display text-2xl font-semibold">Use it</h2>
         <p className="mt-3 text-muted leading-relaxed">
-          In a new Blender file, first click the grey cube in the middle and press <Menu>Delete</Menu>, because it can hide the starter object. Pick a lesson in the Blearn tab and press <Menu>Load starter file</Menu>. When you finish the exercise, press <Menu>Check my work</Menu>, then <Menu>Send to site</Menu> to tick the lesson off here.
+          In a new Blender file, first click the gray cube in the middle and press <Menu>Delete</Menu>, because it can hide the starter object. Pick a lesson in the Blearn tab and press <Menu>Load starter file</Menu>. When you finish the exercise, press <Menu>Check my work</Menu>, then <Menu>Send to site</Menu> to tick the lesson off here.
         </p>
         <p className="mt-3 text-muted leading-relaxed">
           If Send to site opens the wrong address, open <Menu>Edit &gt; Preferences &gt; Add-ons</Menu>, expand Blearn and type the address of this site into <Menu>Site address</Menu>. Leave it empty to use the address built into the extension.

@@ -24,7 +24,7 @@
     },
     {
       "id": "s2",
-      "text": "Load the starter file with the button in the Blearn tab. You get the brazier, a sheet of grey paper that curves up behind it, and a camera. The camera stands in front of them. The 3D model on this page leaves the paper out.",
+      "text": "Load the starter file with the button in the Blearn tab. You get the brazier, a sheet of gray paper that curves up behind it, and a camera. The camera stands in front of them. The 3D model on this page leaves the paper out.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "start",
@@ -40,14 +40,14 @@
     },
     {
       "id": "s4",
-      "text": "Go into the camera again. Press Z and choose Rendered. Now Blender shows real light. There is no lamp yet, but you still see something: the world around the scene gives a weak grey light from all sides.",
+      "text": "Go into the camera again. Press Z and choose Rendered. Now Blender shows real light. There is no lamp yet, but you still see something: the world around the scene gives a weak gray light from all sides.",
       "key": "Z",
       "menu": "Z > Rendered",
       "model": "start",
       "mode": "object",
       "render": {
         "file": "world.webp",
-        "label": "The brazier in flat, weak grey light without shadows"
+        "label": "The brazier in flat, weak gray light without shadows"
       }
     },
     {
@@ -251,7 +251,7 @@
     },
     {
       "id": "s16",
-      "text": "The rim light stands behind the model and shines towards the camera. Set Location X to 1.5, Y to 2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to 145.",
+      "text": "The rim light stands behind the model and shines toward the camera. Set Location X to 1.5, Y to 2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to 145.",
       "menu": "View > Sidebar > Item",
       "model": "rim_aimed",
       "mode": "object",
@@ -487,7 +487,7 @@
       "fix": "Look at its Power first: a new area light has 10 W, which is too weak from 3 m away. Then look at where it points: a new lamp points straight down. Set the Rotation from the step."
     },
     {
-      "problem": "You see no light at all, only grey models.",
+      "problem": "You see no light at all, only gray models.",
       "fix": "The viewport is in Solid mode, which never shows your lamps. Press Z and choose Rendered."
     },
     {

@@ -19,7 +19,7 @@
     },
     {
       "id": "s2",
-      "text": "A new file has a grey cube in the middle, just where a crate will stand. Click the cube. Keep the mouse over the 3D viewport and press Delete. The cube is gone.",
+      "text": "A new file has a gray cube in the middle, just where a crate will stand. Click the cube. Keep the mouse over the 3D viewport and press Delete. The cube is gone.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "start",
@@ -44,7 +44,7 @@
     },
     {
       "id": "s5",
-      "text": "Now look at the crates from close by. Move the mouse back over them and press the full stop key on the numpad. The crates fill the view. No numpad? Click View at the top of the viewport, then Frame Selected.",
+      "text": "Now look at the crates from close by. Move the mouse back over them and press the period key on the numpad. The crates fill the view. No numpad? Click View at the top of the viewport, then Frame Selected.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "start",
@@ -132,7 +132,7 @@
     },
     {
       "id": "s14",
-      "text": "S scales, which means it changes the size. Press S, type 0.5 and press Enter. The crate is half as big, because the number multiplies. It shrinks towards its origin, the small orange dot under it. So it still stands on the blue crate.",
+      "text": "S scales, which means it changes the size. Press S, type 0.5 and press Enter. The crate is half as big, because the number multiplies. It shrinks toward its origin, the small orange dot under it. So it still stands on the blue crate.",
       "key": "S",
       "menu": "Object > Transform > Scale",
       "model": "small",
@@ -185,7 +185,7 @@
     },
     {
       "id": "s19",
-      "text": "Put the mouse on the green arrow, hold the left mouse button and pull a little towards the blue crate. Let go while there is still a gap between the two. The red crate slides along the green line and nowhere else.",
+      "text": "Put the mouse on the green arrow, hold the left mouse button and pull a little toward the blue crate. Let go while there is still a gap between the two. The red crate slides along the green line and nowhere else.",
       "key": "Drag",
       "model": "dragged",
       "mode": "object",
@@ -428,7 +428,7 @@
       "faces": ["red"],
       "make": [
         { "text": "Click the red crate.", "keys": ["Click"], "select": ["red"], "active": "red", "closeup": ["blue", "red"] },
-        { "text": "Choose Move in the toolbar. Pull the green arrow a little towards the blue crate and let go.", "keys": ["Drag"], "model": "red_dragged", "main": true },
+        { "text": "Choose Move in the toolbar. Pull the green arrow a little toward the blue crate and let go.", "keys": ["Drag"], "model": "red_dragged", "main": true },
         { "text": "In the Item tab, click the middle of the number at Location Y. Type -1.5 and press Enter.", "keys": ["Click", "-1.5", "Enter"], "model": "red_placed" }
       ],
       "how": "The arrow keeps the crate on one line while you judge the distance by eye. The number in the Item tab makes it exact. G, then Y does the same with keys. Use the way you like better.",
@@ -479,7 +479,7 @@
     },
     {
       "problem": "The new crates are called Red Crate.001 and the like, and the check looks at the old ones.",
-      "fix": "You loaded the starter file twice into the same scene. Choose File > New > General, delete the grey cube and load the starter file once."
+      "fix": "You loaded the starter file twice into the same scene. Choose File > New > General, delete the gray cube and load the starter file once."
     },
     {
       "problem": "There is no Blearn tab in the sidebar.",
@@ -495,21 +495,21 @@
       "shown": true,
       "label": "An object named Red Crate exists",
       "name": "Red Crate",
-      "hint": "If the crate is only hidden, press Alt + H and you are done. If it is gone or has another name: choose File > New > General, delete the grey cube, load the starter file again and don't delete or rename any of the crates."
+      "hint": "If the crate is only hidden, press Alt + H and you are done. If it is gone or has another name: choose File > New > General, delete the gray cube, load the starter file again and don't delete or rename any of the crates."
     },
     {
       "rule": "object_exists",
       "shown": true,
       "label": "An object named Blue Crate exists",
       "name": "Blue Crate",
-      "hint": "If the crate is only hidden, press Alt + H and you are done. If it is gone or has another name: choose File > New > General, delete the grey cube, load the starter file again and don't delete or rename any of the crates."
+      "hint": "If the crate is only hidden, press Alt + H and you are done. If it is gone or has another name: choose File > New > General, delete the gray cube, load the starter file again and don't delete or rename any of the crates."
     },
     {
       "rule": "object_exists",
       "shown": true,
       "label": "An object named Yellow Crate exists",
       "name": "Yellow Crate",
-      "hint": "If the crate is only hidden, press Alt + H and you are done. If it is gone or has another name: choose File > New > General, delete the grey cube, load the starter file again and don't delete or rename any of the crates."
+      "hint": "If the crate is only hidden, press Alt + H and you are done. If it is gone or has another name: choose File > New > General, delete the gray cube, load the starter file again and don't delete or rename any of the crates."
     },
     {
       "rule": "box_size",

@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the block. The picture here already shows the block, as it looks after you load it in step 2.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the block. The picture here already shows the block, as it looks after you load it in step 2.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "block",

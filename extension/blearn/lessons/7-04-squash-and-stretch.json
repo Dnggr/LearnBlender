@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. Click the slime and set End to 36. Its origin is at the bottom, on the floor. So when you scale it, its feet stay where they are. At frame 1, press I with the mouse over the viewport.",
+      "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. Click the slime and set End to 36. Its origin is at the bottom, on the floor. So when you scale it, its feet stay where they are. At frame 1, press I with the mouse over the viewport.",
       "key": "I",
       "menu": "Object > Animation > Insert Keyframe",
       "model": "rest",

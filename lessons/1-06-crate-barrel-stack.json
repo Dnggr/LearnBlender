@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "These steps are a plan: what to build and how to measure it, but not every key. To see how a part is made, tap its number on the picture. Start with a new file: File, New, General. Keep the grey cube. It is 2 m wide and becomes your first crate. Stuck? Lesson 1-01 shows the 3D viewport.",
+      "text": "These steps are a plan: what to build and how to measure it, but not every key. To see how a part is made, tap its number on the picture. Start with a new file: File, New, General. Keep the gray cube. It is 2 m wide and becomes your first crate. Stuck? Lesson 1-01 shows the 3D viewport.",
       "menu": "File > New > General",
       "model": "cube",
       "mode": "object",
@@ -23,7 +23,7 @@
     },
     {
       "id": "s2",
-      "text": "Build from the bottom up: the Big Crate first. Make the grey cube 1.5 m wide, deep and high. Half of it is under the grid, so lift it by 0.75 m. Apply the scale and name it. Do this with every object: size, place, scale, name. Stuck? Lesson 1-02 shows how to move and scale.",
+      "text": "Build from the bottom up: the Big Crate first. Make the gray cube 1.5 m wide, deep and high. Half of it is under the grid, so lift it by 0.75 m. Apply the scale and name it. Do this with every object: size, place, scale, name. Stuck? Lesson 1-02 shows how to move and scale.",
       "model": "big",
       "mode": "object",
       "select": [
@@ -133,7 +133,7 @@
   "hotspots": [
     {
       "id": "cube",
-      "label": "Grey cube",
+      "label": "Gray cube",
       "at": [-0.5, -1, 0.3],
       "also": [[1, 0, 0], [1, 0, 0.9], [1, 0, -0.9], [-1, 0, 0], [-1, 0, 0.9], [-1, 0, -0.9], [0, 1, 0], [0, 1, 0.9], [0, 1, -0.9], [0, -1, 0], [0, -1, 0.9], [0, -1, -0.9], [0.9, 0.9, 1], [0.9, -0.9, 1], [-0.9, 0.9, 1], [-0.9, -0.9, 1], [0, 0, 1]],
       "models": [
@@ -163,7 +163,7 @@
       ],
       "make": [
         {
-          "text": "Click the grey cube of the new file. Press S, type 0.75 and press Enter. Now it is 1.5 m wide.",
+          "text": "Click the gray cube of the new file. Press S, type 0.75 and press Enter. Now it is 1.5 m wide.",
           "keys": [
             "S",
             "0.75",

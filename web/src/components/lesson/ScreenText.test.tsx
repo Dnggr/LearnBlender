@@ -13,6 +13,7 @@ import { pictureIn, Question } from "./SelfCheck";
 /** The words on a page, without the tags. */
 const words = (html: string) =>
   html
+    .replace(/\u2011/g, "-")
     .replace(/<[^>]+>/g, " ")
     .replace(/&#x27;/g, "'")
     .replace(/&quot;/g, '"')

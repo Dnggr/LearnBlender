@@ -23,7 +23,7 @@
     },
     {
       "id": "s2",
-      "text": "In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab.",
+      "text": "In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab.",
       "model": "body",
       "mode": "object",
       "select": ["fighter", "sword"],

@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "A sculpt looks good, but a game can't use it. This arm alone has over a thousand faces, and they run in all directions. So you lay a new, light mesh over it. That is called retopology. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the arm, and beside it a leg for Your turn.",
+      "text": "A sculpt looks good, but a game can't use it. This arm alone has over a thousand faces, and they run in all directions. So you lay a new, light mesh over it. That is called retopology. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the arm, and beside it a leg for Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "clay",

@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Each screen is one stage of the plan. Start with the foot. In a new file, delete the grey cube and add a cylinder. In the Add Cylinder panel, set Vertices to 8, Radius to 0.35, Depth to 0.08 and Location Z to 0.04. The foot stands exactly on the grid. Stuck? Lesson 1-03, add objects.",
+      "text": "Each screen is one stage of the plan. Start with the foot. In a new file, delete the gray cube and add a cylinder. In the Add Cylinder panel, set Vertices to 8, Radius to 0.35, Depth to 0.08 and Location Z to 0.04. The foot stands exactly on the grid. Stuck? Lesson 1-03, add objects.",
       "key": "Shift + A",
       "menu": "Add > Mesh > Cylinder",
       "model": "disc",
@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Go close, because you will click small parts. With the mouse over the disc, press the full stop key on the numpad. Then roll the mouse wheel six notches towards you, so that the brazier has room to grow. Stuck? Lesson 1-01, look around.",
+      "text": "Go close, because you will click small parts. With the mouse over the disc, press the period key on the numpad. Then roll the mouse wheel six notches toward you, so that the brazier has room to grow. Stuck? Lesson 1-01, look around.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "disc",
@@ -741,7 +741,7 @@
   "hints": [
     "Work from the ground up and keep one face selected. The top face of the foot becomes the top of the stem, then the top of the bowl, and in the end the floor inside the bowl. Add details such as rings and bevels only when the whole shape is there.",
     "Start with a cylinder with few sides. For the stem, inset its top face and extrude it up. For the bowl, extrude, scale the face out, and extrude again. For the hollow, inset, extrude with a minus sign and scale the floor in. Then clean up: cut the floor and the underside with J, merge By Distance, and turn the faces outwards.",
-    "Add a cylinder with Vertices 8, Radius 0.35, Depth 0.08 and Location Z 0.04. Move the mouse over it. Press the full stop key on the numpad (View > Frame Selected). Roll the wheel six notches towards you. Press Tab, then 3, and click the top face. Now press these one after another, each number followed by Enter: I 0.2, E 0.6, E 0.25, S 3.6, E 0.15, I 0.08, E -0.25, S 0.6. Press 1. On the floor of the bowl, click a corner, hold Shift, click the third corner after it and press J. Do the same with the four corners that are left. Cut the underside of the foot in the same way. Press A, press M and choose By Distance, then press Shift + N. Press Tab, press F2 and name it Brazier."
+    "Add a cylinder with Vertices 8, Radius 0.35, Depth 0.08 and Location Z 0.04. Move the mouse over it. Press the period key on the numpad (View > Frame Selected). Roll the wheel six notches toward you. Press Tab, then 3, and click the top face. Now press these one after another, each number followed by Enter: I 0.2, E 0.6, E 0.25, S 3.6, E 0.15, I 0.08, E -0.25, S 0.6. Press 1. On the floor of the bowl, click a corner, hold Shift, click the third corner after it and press J. Do the same with the four corners that are left. Cut the underside of the foot in the same way. Press A, press M and choose By Distance, then press Shift + N. Press Tab, press F2 and name it Brazier."
   ],
   "cards": [
     {

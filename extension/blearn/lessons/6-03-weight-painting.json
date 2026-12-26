@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones, and each bone shows its name.",
+      "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one. In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones, and each bone shows its name.",
       "model": "rest",
       "mode": "object",
       "select": ["fighter", "rig"],

@@ -252,13 +252,13 @@ describe("createModel", () => {
       expect(corner(model, "patternA")).toEqual([[KIND.color, 0, 0, 1], [KIND.color, 0, 0, 1]]);
       expect(model.faces.geometry.getAttribute("firstA").count).toBe(12);
       model.show(look("bare"));
-      expect(corner(model, "patternA")).toEqual([[KIND.grey, 0, 0, 0], [KIND.grey, 0, 0, 0]]);
+      expect(corner(model, "patternA")).toEqual([[KIND.gray, 0, 0, 0], [KIND.gray, 0, 0, 0]]);
     });
 
-    it("fades from the grey to a paint, and from a color to a pattern", () => {
+    it("fades from the gray to a paint, and from a color to a pattern", () => {
       const model = modelOf(build);
       model.show(look("bare"), look("iron"), 0.25);
-      expect(corner(model, "patternA")).toEqual([[KIND.grey, 0, 0, 0], [KIND.grey, 0, 0, 0]]);
+      expect(corner(model, "patternA")).toEqual([[KIND.gray, 0, 0, 0], [KIND.gray, 0, 0, 0]]);
       expect(corner(model, "firstB")).toEqual([[1, 0, 0, 1], [1, 0, 0, 1]]);
       expect(material(model).uniforms.blend.value).toBe(0.25);
       model.show(look("iron"), look("fine"), 0.5);

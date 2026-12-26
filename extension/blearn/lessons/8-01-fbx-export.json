@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the grey cube and load the starter file. This brazier looks good, but it is not ready for a game. Click it and press N. In the tab Item, Location is not 0 and Scale is 0.5. The orange point in the middle is its origin.",
+      "text": "In a new file, delete the gray cube and load the starter file. This brazier looks good, but it is not ready for a game. Click it and press N. In the tab Item, Location is not 0 and Scale is 0.5. The orange point in the middle is its origin.",
       "key": "N",
       "model": "start",
       "mode": "object",

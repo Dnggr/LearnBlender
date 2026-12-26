@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In this lesson, a fire crystal learns to float. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the crystal and its pedestal. Now look at the strip at the bottom of the window. That is the Timeline. Each number there is one frame, and a frame is one picture. Blender shows 24 of them in a second.",
+      "text": "In this lesson, a fire crystal learns to float. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the crystal and its pedestal. Now look at the strip at the bottom of the window. That is the Timeline. Each number there is one frame, and a frame is one picture. Blender shows 24 of them in a second.",
       "model": "rest",
       "mode": "object",
       "select": ["crystal", "pedestal"],

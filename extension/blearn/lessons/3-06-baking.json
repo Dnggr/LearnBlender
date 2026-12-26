@@ -12,9 +12,9 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The cube would hide the new models.",
       "key": "Delete",
-      "model": "grey",
+      "model": "gray",
       "mode": "object"
     },
     {
@@ -22,19 +22,19 @@
       "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A stool and a milestone appear. A milestone is a stone at the side of a road. This page shows only the stool. The stone is for Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
-      "model": "grey",
+      "model": "gray",
       "mode": "object"
     },
     {
       "id": "s3",
       "text": "Both models are selected now. Move the mouse back over them and click the stool, so that only the stool is selected.",
       "key": "Left Click",
-      "model": "grey",
+      "model": "gray",
       "mode": "object"
     },
     {
       "id": "s4",
-      "text": "Click Shading in the row at the top of the window. The stool is made of wood here. Move the mouse over the large view in the middle and press the full stop key on the numpad to see it up close. No numpad? Choose View > Frame Selected at the top of this view.",
+      "text": "Click Shading in the row at the top of the window. The stool is made of wood here. Move the mouse over the large view in the middle and press the period key on the numpad to see it up close. No numpad? Choose View > Frame Selected at the top of this view.",
       "key": "Numpad .",
       "menu": "Shading, in the row at the top of the window",
       "model": "nodes",
@@ -328,9 +328,9 @@
     },
     {
       "id": "s18",
-      "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked. The right half is in Solid view, so the stool is grey there.",
+      "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked. The right half is in Solid view, so the stool is gray there.",
       "menu": "UV Editing, in the row at the top of the window",
-      "model": "grey",
+      "model": "gray",
       "mode": "edit",
       "uv": { "map": "map", "image": "stool" }
     },
@@ -339,15 +339,15 @@
       "text": "Choose Image > Save As at the top of the left half. A window with your folders appears. Pick a folder, type stool.png as the name at the bottom and press Save As Image. This file is what you give to a game, together with the model.",
       "key": "Shift + Alt + S",
       "menu": "Image > Save As",
-      "model": "grey",
+      "model": "gray",
       "mode": "edit",
       "uv": { "map": "map", "image": "stool" }
     },
     {
       "id": "s20",
-      "text": "Click Layout in the row at the top of the window. The stool is grey here too, because Layout is in Solid view.",
+      "text": "Click Layout in the row at the top of the window. The stool is gray here too, because Layout is in Solid view.",
       "menu": "Layout, in the row at the top of the window",
-      "model": "grey",
+      "model": "gray",
       "mode": "object"
     },
     {
@@ -446,7 +446,7 @@
       "label": "Legs",
       "at": [-0.13, -0.155, 0.22],
       "also": [[0.13, -0.155, 0.22], [-0.155, 0.13, 0.22], [0.155, 0.13, 0.22]],
-      "models": ["grey", "nodes", "baked"],
+      "models": ["gray", "nodes", "baked"],
       "how": "Each leg has its own place on the UV map. Baking needs that. If two legs shared one place, both would get the same wood, and Blender would write one over the other. A model needs a UV map without overlaps before you bake it.",
       "step": "s18"
     }

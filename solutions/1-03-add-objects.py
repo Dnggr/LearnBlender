@@ -613,7 +613,7 @@ def prove_checks(lesson):
     copy(1.5)
     add("cylinder", **BARREL)
     rename("Barrel")
-    passes("the grey cube scaled down and used as the crate, scale not applied")
+    passes("the gray cube scaled down and used as the crate, scale not applied")
     for obj in bpy.context.scene.objects:
         obj.select_set(obj.type == "MESH")
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
@@ -798,15 +798,15 @@ def prove_checks(lesson):
     passes("  then shown again with Alt + H")
     goods(keep_cube=True)
     click("Cube").hide_set(True)
-    fails("the grey cube hidden with H", {NOTHING_ELSE: EXTRA.format('"Cube" (hidden)')})
+    fails("the gray cube hidden with H", {NOTHING_ELSE: EXTRA.format('"Cube" (hidden)')})
     goods(keep_cube=True)
     click("Cube").scale = (1.2, 1.2, 1.2)
     move(-4)
-    fails("the grey cube moved aside and made larger", {NOTHING_ELSE: EXTRA.format('"Cube"')})
+    fails("the gray cube moved aside and made larger", {NOTHING_ELSE: EXTRA.format('"Cube"')})
 
     goods(keep_cube=True)
     fails(
-        "the grey cube still there, round the barrel",
+        "the gray cube still there, round the barrel",
         {BARREL_FREE: '"Barrel" and "Cube" are in the same place or overlap', NOTHING_ELSE: EXTRA.format('"Cube"')},
     )
     delete("Cube")
@@ -814,7 +814,7 @@ def prove_checks(lesson):
     goods(keep_cube=True)
     click("Cube")
     move(-4)
-    fails("the grey cube moved aside", {NOTHING_ELSE: EXTRA.format('"Cube"')})
+    fails("the gray cube moved aside", {NOTHING_ELSE: EXTRA.format('"Cube"')})
 
     for what, settings, detail in (
         ("barrel with 32 sides", {"vertices": 32}, '"Barrel" has 32 sides round it, needs 12'),

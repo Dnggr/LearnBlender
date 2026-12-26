@@ -167,7 +167,7 @@ def press_m(title):
 # The stages. Each starts from the one before it, and so do the numbers on the picture.
 
 
-def grey_cube():
+def gray_cube():
     bpy.ops.wm.read_factory_settings()
 
 
@@ -224,7 +224,7 @@ def finish_top_barrel():
 
 
 STAGES = {
-    "cube": grey_cube,
+    "cube": gray_cube,
     "shrunk": scale_the_cube,
     "big": finish_big_crate,
     "crate": make_crate,
@@ -466,8 +466,8 @@ def prove_facts():
 
     origins = [item.name for item in bpy.ops.object.origin_set.get_rna_type().properties["type"].enum_items]
     facts.append(expect("Set Origin has Origin to Geometry", "Origin to Geometry" in origins, True))
-    grey_cube()
-    facts.append(expect("the grey cube measures", rounded(get("Cube").dimensions), (2, 2, 2)))
+    gray_cube()
+    facts.append(expect("the gray cube measures", rounded(get("Cube").dimensions), (2, 2, 2)))
     facts.append(expect("  and is selected", [obj.name for obj in bpy.context.selected_objects], ["Cube"]))
     build("shrunk")
     facts.append(expect("  after S, 0.75 it measures", rounded(get("Cube").dimensions), (1.5, 1.5, 1.5)))
@@ -649,7 +649,7 @@ def move_all(matrix, names=ALL):
 
 def by_scaling():
     """A learner who makes everything from new shapes of 2 m with S, and applies at the end."""
-    grey_cube()
+    gray_cube()
     delete("Cube")
     for name in reversed(ALL):
         if name in SIZES:
@@ -788,7 +788,7 @@ def prove_checks(lesson):
     fails("no Barrel 2", [missing.format(TWO)] * 9, lambda: delete(TWO))
     fails("no Small Crate", [missing.format(SMALL)] * 10, lambda: delete(SMALL))
     fails("an extra barrel", ['"Barrel 2.001" is in "Barrels" and does not', '"Barrel 2.001" does not belong here'], lambda: (click(TWO), copy(1, "X")))
-    fails("the grey cube left inside", ['"Cube"'] * 2, lambda: add_cube())
+    fails("the gray cube left inside", ['"Cube"'] * 2, lambda: add_cube())
     fails(
         "names in small letters",
         ['There is one named "small crate"', *[missing.format(SMALL)] * 9],
@@ -850,7 +850,7 @@ def prove_checks(lesson):
         bpy.ops.object.parent_set(type="OBJECT", keep_transform=True)
 
     fails("the Crate a child of the Big Crate", ['"Crate" is a child of "Big Crate"'], dropped_on)
-    fails("a grey cube left beside the stack", ['"Cube" does not belong here'], lambda: (add_cube(2, (6, 0, 1)), press_m("Collection")))
+    fails("a gray cube left beside the stack", ['"Cube" does not belong here'], lambda: (add_cube(2, (6, 0, 1)), press_m("Collection")))
     fails("a hidden cube", ['"Cube" (hidden)'], lambda: (
         add_cube(2, (6, 0, 1)), press_m("Collection"), get("Cube").hide_set(True)))
     fails("a stack that was never saved", ["never saved"], lambda: None, saved=False)

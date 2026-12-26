@@ -508,7 +508,7 @@ def export_shapes(path, lesson):
         if key == "s7b":
             views["Layout"] = ("OBJECT", "MATERIAL", "MATERIAL")
         materials = [slot.material for obj in (brazier, crate) for slot in obj.material_slots]
-        # Solid view has the picture in Texture Paint, and elsewhere the plain grey that every new material has there.
+        # Solid view has the picture in Texture Paint, and elsewhere the plain gray that every new material has there.
         colored = bool(materials) and views[place][1:] != ("SOLID", "MATERIAL")
         if colored != (stage in build["paints"]) or any(tuple(round(value, 2) for value in one.diffuse_color[:3]) != (0.8, 0.8, 0.8) for one in materials):
             common.fail(f"{what} shows {stage}, and the view in {place} is {views[place][1:]}")

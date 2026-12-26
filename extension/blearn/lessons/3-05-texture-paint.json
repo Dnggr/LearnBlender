@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The cube would hide the new models.",
       "key": "Delete",
       "model": "bare",
       "mode": "object"
@@ -122,7 +122,7 @@
     },
     {
       "id": "s13",
-      "text": "Click the rim. The rim and the boss turn dark grey, like iron. The wood stays brown, because it is not selected.",
+      "text": "Click the rim. The rim and the boss turn dark gray, like iron. The wood stays brown, because it is not selected.",
       "key": "Left Click",
       "model": "iron",
       "mode": "paint",
@@ -203,7 +203,7 @@
     },
     {
       "id": "s23",
-      "text": "Click Layout in the row at the top of the window. You are back in Object Mode. The shield is grey here, because Layout is in Solid view.",
+      "text": "Click Layout in the row at the top of the window. You are back in Object Mode. The shield is gray here, because Layout is in Solid view.",
       "menu": "Layout, in the row at the top of the window",
       "model": "bare",
       "mode": "object"
@@ -317,7 +317,7 @@
           "keys": ["1", "L", "L"]
         },
         {
-          "text": "Click Fill and pick a dark grey in the left color field.",
+          "text": "Click Fill and pick a dark gray in the left color field.",
           "keys": ["Click"]
         },
         {
@@ -420,7 +420,7 @@
       "label": "Clean boss",
       "at": [0, -0.125, 0.55],
       "models": ["stroke", "cross"],
-      "how": "The stripes run right over the boss, and it has no paint on it. It was not selected, so the mask kept the brush away. Without the mask you would have to paint it grey again.",
+      "how": "The stripes run right over the boss, and it has no paint on it. It was not selected, so the mask kept the brush away. Without the mask you would have to paint it gray again.",
       "step": "s21"
     }
   ],
@@ -454,7 +454,7 @@
       "fix": "The Blender file was saved, but the picture was not. Blender can't bring it back. After every painting, click the name of the picture in the bar at the top of the right half and press Save All Images. Then press Ctrl + S."
     },
     {
-      "problem": "In Layout the shield is grey.",
+      "problem": "In Layout the shield is gray.",
       "fix": "You are in Solid view, which leaves pictures out. Move the mouse over the viewport, press Z and click Material Preview."
     },
     {

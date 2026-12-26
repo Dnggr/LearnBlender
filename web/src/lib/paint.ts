@@ -129,7 +129,7 @@ export function linearOf(code: string): [number, number, number] {
   return [channel(1), channel(3), channel(5)];
 }
 
-/** The paint of every face in a shape. Null is the viewer's plain grey, as for a model without a material. */
+/** The paint of every face in a shape. Null is the viewer's plain gray, as for a model without a material. */
 export function facePaints(build: Build, shape: string): (Paint | null)[] {
   const paints: (Paint | null)[] = build.faces.map(() => null);
   const coats = build.paints && Object.hasOwn(build.paints, shape) ? build.paints[shape] : null;
@@ -142,12 +142,12 @@ export function facePaints(build: Build, shape: string): (Paint | null)[] {
 }
 
 /** What the shader does with a paint. The numbers are the ones it compares with. */
-export const KIND = { grey: 0, color: 1, noise: 2, noiseRamp: 3, waveRamp: 4, image: 5 };
+export const KIND = { gray: 0, color: 1, noise: 2, noiseRamp: 3, waveRamp: 4, image: 5 };
 /** A wave without a Color Ramp shows its values as they are, from black to white. */
 const BLACK_TO_WHITE: Stop[] = [[0, "#000000"], [1, "#FFFFFF"]];
 
 const kindOf = (paint: Paint | null) =>
-  !paint ? KIND.grey : paint.image !== undefined ? KIND.image : paint.pattern === "wave" ? KIND.waveRamp : paint.pattern === "noise" ? (paint.ramp ? KIND.noiseRamp : KIND.noise) : KIND.color;
+  !paint ? KIND.gray : paint.image !== undefined ? KIND.image : paint.pattern === "wave" ? KIND.waveRamp : paint.pattern === "noise" ? (paint.ramp ? KIND.noiseRamp : KIND.noise) : KIND.color;
 
 /** How many numbers `paintNumbers` gives. */
 export const PAINT_SIZE = 14;

@@ -13,7 +13,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Open Blender. A welcome picture covers the middle of the window. Click beside it, and it goes away. Now you see a grey cube, as in the picture on this page. The dashed lines here are a house. You load it in step 11.",
+        "text": "Open Blender. A welcome picture covers the middle of the window. Click beside it, and it goes away. Now you see a gray cube, as in the picture on this page. The dashed lines here are a house. You load it in step 11.",
         "key": "Left Click",
         "model": "cube",
         "mode": "object",
@@ -24,7 +24,7 @@
       },
       {
         "id": "s2",
-        "text": "The large area with the grid is the 3D viewport, your window into the 3D world. A new file has three things in it: a grey cube, and a camera and a light a little away from it. Each of them is called an object.",
+        "text": "The large area with the grid is the 3D viewport, your window into the 3D world. A new file has three things in it: a gray cube, and a camera and a light a little away from it. Each of them is called an object.",
         "model": "cube",
         "mode": "object",
         "select": [
@@ -135,7 +135,7 @@
       },
       {
         "id": "s12",
-        "text": "At the top left of the viewport is a row of words, its menu. Click View there, then Frame Selected. The view goes closer, until the house and the boxes fill it. Your keyboard may have a numpad, the block of number keys on the right. Its full stop key does the same.",
+        "text": "At the top left of the viewport is a row of words, its menu. Click View there, then Frame Selected. The view goes closer, until the house and the boxes fill it. Your keyboard may have a numpad, the block of number keys on the right. Its period key does the same.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "yard",
@@ -319,7 +319,7 @@
       },
       {
         "id": "s23",
-        "text": "Click View, then Frame Selected. With a numpad, press the full stop key. The box fills the view, because only the box is selected.",
+        "text": "Click View, then Frame Selected. With a numpad, press the period key. The box fills the view, because only the box is selected.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "yard",
@@ -372,7 +372,7 @@
     "hotspots": [
       {
         "id": "cube",
-        "label": "Grey cube",
+        "label": "Gray cube",
         "at": [
           -0.7,
           -1,
@@ -920,7 +920,7 @@
       },
       {
         "problem": "Zooming gets slower and slower and then stops, or the view orbits round a point far from your object.",
-        "fix": "The view has reached the point that it turns round, and it can't go past that point. Click the object you want to see and choose View > Frame Selected. With a numpad, press the full stop key. The object is now the middle of the view, and zooming works again."
+        "fix": "The view has reached the point that it turns round, and it can't go past that point. Click the object you want to see and choose View > Frame Selected. With a numpad, press the period key. The object is now the middle of the view, and zooming works again."
       },
       {
         "problem": "A key does nothing.",
@@ -955,7 +955,7 @@
         "fix": "Click the one object you want. A click selects it and lets go of all the others. Click an empty place to select nothing."
       },
       {
-        "problem": "The house stands inside a grey cube.",
+        "problem": "The house stands inside a gray cube.",
         "fix": "The cube of the new file was still there when you loaded the starter file. Click the cube and press Delete with the mouse over the viewport. The house and the boxes stay."
       },
       {
@@ -971,7 +971,7 @@
         "label": "The house of the starter file is in the scene",
         "name": "House",
         "mesh": true,
-        "hint": "Move the mouse over the 3D viewport and press N. Click the Blearn tab, pick this lesson and press Load starter file. In a new file, click the grey cube and press Delete first."
+        "hint": "Move the mouse over the 3D viewport and press N. Click the Blearn tab, pick this lesson and press Load starter file. In a new file, click the gray cube and press Delete first."
       },
       {
         "rule": "objects_in_place",
@@ -1038,7 +1038,7 @@
             ]
           ]
         },
-        "hint": "Looking around never moves an object. If it just happened, move the mouse over the viewport and press Ctrl + Z until the object is back in its place. If that does not help, choose File > New > General, click the grey cube, press Delete and load the starter file again."
+        "hint": "Looking around never moves an object. If it just happened, move the mouse over the viewport and press Ctrl + Z until the object is back in its place. If that does not help, choose File > New > General, click the gray cube, press Delete and load the starter file again."
       },
       {
         "rule": "only_selected",
@@ -1055,7 +1055,7 @@
       {
         "rule": "selection_fills_view",
         "label": "The selected box fills the view",
-        "hint": "Click the box and choose View > Frame Selected. With a numpad, press the full stop key. You may zoom out a little after that, but the box must stay in the middle of the view. If the viewport looks through the camera, choose a side in View > Viewpoint first."
+        "hint": "Click the box and choose View > Frame Selected. With a numpad, press the period key. You may zoom out a little after that, but the box must stay in the middle of the view. If the viewport looks through the camera, choose a side in View > Viewpoint first."
       }
     ],
     "hints": [
@@ -1139,7 +1139,7 @@
       },
       {
         "id": "s2",
-        "text": "A new file has a grey cube in the middle, just where a crate will stand. Click the cube. Keep the mouse over the 3D viewport and press Delete. The cube is gone.",
+        "text": "A new file has a gray cube in the middle, just where a crate will stand. Click the cube. Keep the mouse over the 3D viewport and press Delete. The cube is gone.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "start",
@@ -1168,7 +1168,7 @@
       },
       {
         "id": "s5",
-        "text": "Now look at the crates from close by. Move the mouse back over them and press the full stop key on the numpad. The crates fill the view. No numpad? Click View at the top of the viewport, then Frame Selected.",
+        "text": "Now look at the crates from close by. Move the mouse back over them and press the period key on the numpad. The crates fill the view. No numpad? Click View at the top of the viewport, then Frame Selected.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "start",
@@ -1276,7 +1276,7 @@
       },
       {
         "id": "s14",
-        "text": "S scales, which means it changes the size. Press S, type 0.5 and press Enter. The crate is half as big, because the number multiplies. It shrinks towards its origin, the small orange dot under it. So it still stands on the blue crate.",
+        "text": "S scales, which means it changes the size. Press S, type 0.5 and press Enter. The crate is half as big, because the number multiplies. It shrinks toward its origin, the small orange dot under it. So it still stands on the blue crate.",
         "key": "S",
         "menu": "Object > Transform > Scale",
         "model": "small",
@@ -1356,7 +1356,7 @@
       },
       {
         "id": "s19",
-        "text": "Put the mouse on the green arrow, hold the left mouse button and pull a little towards the blue crate. Let go while there is still a gap between the two. The red crate slides along the green line and nowhere else.",
+        "text": "Put the mouse on the green arrow, hold the left mouse button and pull a little toward the blue crate. Let go while there is still a gap between the two. The red crate slides along the green line and nowhere else.",
         "key": "Drag",
         "model": "dragged",
         "mode": "object",
@@ -2124,7 +2124,7 @@
             ]
           },
           {
-            "text": "Choose Move in the toolbar. Pull the green arrow a little towards the blue crate and let go.",
+            "text": "Choose Move in the toolbar. Pull the green arrow a little toward the blue crate and let go.",
             "keys": [
               "Drag"
             ],
@@ -2189,7 +2189,7 @@
       },
       {
         "problem": "The new crates are called Red Crate.001 and the like, and the check looks at the old ones.",
-        "fix": "You loaded the starter file twice into the same scene. Choose File > New > General, delete the grey cube and load the starter file once."
+        "fix": "You loaded the starter file twice into the same scene. Choose File > New > General, delete the gray cube and load the starter file once."
       },
       {
         "problem": "There is no Blearn tab in the sidebar.",
@@ -2205,21 +2205,21 @@
         "shown": true,
         "label": "An object named Red Crate exists",
         "name": "Red Crate",
-        "hint": "If the crate is only hidden, press Alt + H and you are done. If it is gone or has another name: choose File > New > General, delete the grey cube, load the starter file again and don't delete or rename any of the crates."
+        "hint": "If the crate is only hidden, press Alt + H and you are done. If it is gone or has another name: choose File > New > General, delete the gray cube, load the starter file again and don't delete or rename any of the crates."
       },
       {
         "rule": "object_exists",
         "shown": true,
         "label": "An object named Blue Crate exists",
         "name": "Blue Crate",
-        "hint": "If the crate is only hidden, press Alt + H and you are done. If it is gone or has another name: choose File > New > General, delete the grey cube, load the starter file again and don't delete or rename any of the crates."
+        "hint": "If the crate is only hidden, press Alt + H and you are done. If it is gone or has another name: choose File > New > General, delete the gray cube, load the starter file again and don't delete or rename any of the crates."
       },
       {
         "rule": "object_exists",
         "shown": true,
         "label": "An object named Yellow Crate exists",
         "name": "Yellow Crate",
-        "hint": "If the crate is only hidden, press Alt + H and you are done. If it is gone or has another name: choose File > New > General, delete the grey cube, load the starter file again and don't delete or rename any of the crates."
+        "hint": "If the crate is only hidden, press Alt + H and you are done. If it is gone or has another name: choose File > New > General, delete the gray cube, load the starter file again and don't delete or rename any of the crates."
       },
       {
         "rule": "box_size",
@@ -2361,7 +2361,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. A grey cube stands in the middle. Its orange outline means that it is selected.",
+        "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. A gray cube stands in the middle. Its orange outline means that it is selected.",
         "menu": "File > New > General",
         "model": "cube",
         "mode": "object",
@@ -2592,7 +2592,7 @@
     "hotspots": [
       {
         "id": "cube",
-        "label": "Grey cube",
+        "label": "Gray cube",
         "at": [
           -0.7,
           -1,
@@ -3671,7 +3671,7 @@
         "rule": "stands_free",
         "label": "No crate is inside another object",
         "name": "Crate",
-        "hint": "If one of the two is a copy that you did not move, click its name in the Outliner. Move the mouse over the 3D viewport and press G, then X. Type 5 and press Enter. That moves it past the others. If one of the two is the grey cube of the new file, click its name and press Delete."
+        "hint": "If one of the two is a copy that you did not move, click its name in the Outliner. Move the mouse over the 3D viewport and press G, then X. Type 5 and press Enter. That moves it past the others. If one of the two is the gray cube of the new file, click its name and press Delete."
       },
       {
         "rule": "stands_free",
@@ -3689,13 +3689,13 @@
         "copies": {
           "Crate": 1
         },
-        "hint": "Only the barrel, the crate and one copy of the crate belong here. Click the name of the other object in the Outliner and press Delete, with the mouse still over the Outliner. The grey cube of a new file is such an object. A hidden object is still in the file, so delete it too. The camera and the light can stay."
+        "hint": "Only the barrel, the crate and one copy of the crate belong here. Click the name of the other object in the Outliner and press Delete, with the mouse still over the Outliner. The gray cube of a new file is such an object. A hidden object is still in the file, so delete it too. The camera and the light can stay."
       }
     ],
     "hints": [
       "You need three objects and only two different shapes. Think about which shape in the Add menu looks like a barrel and which looks like a crate. You set the size right after you add an object. A copy already has the right size.",
-      "Delete the grey cube first. Then press Shift + A, go to Mesh and add a cylinder. Set Vertices, Radius and Depth in the panel in the bottom left corner. The cube in the same menu has Size there. The next object also appears in the middle, so give it another Location X. Copy the crate with Shift + D.",
-      "Click the grey cube and press Delete. Press Shift + A, choose Mesh, then Cylinder. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m. Press F2 and name it Barrel. Press Shift + A, choose Mesh, then Cube. Set Size to 1 m and Location X to 1.5 m. Press F2 and name it Crate. Press Shift + D, then X, type 1.5 and press Enter. Keep the mouse over the 3D viewport for every key."
+      "Delete the gray cube first. Then press Shift + A, go to Mesh and add a cylinder. Set Vertices, Radius and Depth in the panel in the bottom left corner. The cube in the same menu has Size there. The next object also appears in the middle, so give it another Location X. Copy the crate with Shift + D.",
+      "Click the gray cube and press Delete. Press Shift + A, choose Mesh, then Cylinder. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m. Press F2 and name it Barrel. Press Shift + A, choose Mesh, then Cube. Set Size to 1 m and Location X to 1.5 m. Press F2 and name it Crate. Press Shift + D, then X, type 1.5 and press Enter. Keep the mouse over the 3D viewport for every key."
     ],
     "cards": [
       {
@@ -3769,7 +3769,7 @@
       },
       {
         "id": "s2",
-        "text": "A new file has a grey cube in the middle of the grid. It would be in the way. Click the cube. Keep the mouse over the 3D viewport and press Delete. The cube is gone.",
+        "text": "A new file has a gray cube in the middle of the grid. It would be in the way. Click the cube. Keep the mouse over the 3D viewport and press Delete. The cube is gone.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "yard",
@@ -5885,7 +5885,7 @@
           "Yellow Crate",
           "Yellow Barrel"
         ],
-        "hint": "The starter file has six objects: Red Crate, Red Barrel, Blue Crate, Blue Barrel, Yellow Crate and Yellow Barrel. Choose File > New > General, delete the grey cube, load the starter file again and don't delete or rename any of them."
+        "hint": "The starter file has six objects: Red Crate, Red Barrel, Blue Crate, Blue Barrel, Yellow Crate and Yellow Barrel. Choose File > New > General, delete the gray cube, load the starter file again and don't delete or rename any of them."
       },
       {
         "rule": "collection_exists",
@@ -6039,7 +6039,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The grey cube in the middle is your first crate. This scene is only in the memory of the computer. If Blender closes, the scene is gone.",
+        "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The gray cube in the middle is your first crate. This scene is only in the memory of the computer. If Blender closes, the scene is gone.",
         "menu": "File > New > General",
         "model": "one",
         "mode": "object",
@@ -7173,7 +7173,7 @@
         "fix": "The folder already has a file with that name. If you save now, the new file takes the place of the old one. If you want to keep the old file, type another name, for example with a number at the end."
       },
       {
-        "problem": "Save Incremental in the File menu is grey.",
+        "problem": "Save Incremental in the File menu is gray.",
         "fix": "The scene was never saved, so there is no name that Blender could count up. Press Ctrl + S first and give the file a name."
       },
       {
@@ -7330,7 +7330,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "These steps are a plan: what to build and how to measure it, but not every key. To see how a part is made, tap its number on the picture. Start with a new file: File, New, General. Keep the grey cube. It is 2 m wide and becomes your first crate. Stuck? Lesson 1-01 shows the 3D viewport.",
+        "text": "These steps are a plan: what to build and how to measure it, but not every key. To see how a part is made, tap its number on the picture. Start with a new file: File, New, General. Keep the gray cube. It is 2 m wide and becomes your first crate. Stuck? Lesson 1-01 shows the 3D viewport.",
         "menu": "File > New > General",
         "model": "cube",
         "mode": "object",
@@ -7341,7 +7341,7 @@
       },
       {
         "id": "s2",
-        "text": "Build from the bottom up: the Big Crate first. Make the grey cube 1.5 m wide, deep and high. Half of it is under the grid, so lift it by 0.75 m. Apply the scale and name it. Do this with every object: size, place, scale, name. Stuck? Lesson 1-02 shows how to move and scale.",
+        "text": "Build from the bottom up: the Big Crate first. Make the gray cube 1.5 m wide, deep and high. Half of it is under the grid, so lift it by 0.75 m. Apply the scale and name it. Do this with every object: size, place, scale, name. Stuck? Lesson 1-02 shows how to move and scale.",
         "model": "big",
         "mode": "object",
         "select": [
@@ -7503,7 +7503,7 @@
     "hotspots": [
       {
         "id": "cube",
-        "label": "Grey cube",
+        "label": "Gray cube",
         "at": [
           -0.5,
           -1,
@@ -7713,7 +7713,7 @@
         ],
         "make": [
           {
-            "text": "Click the grey cube of the new file. Press S, type 0.75 and press Enter. Now it is 1.5 m wide.",
+            "text": "Click the gray cube of the new file. Press S, type 0.75 and press Enter. Now it is 1.5 m wide.",
             "keys": [
               "S",
               "0.75",
@@ -8877,7 +8877,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the block. The picture here already shows the block, as it looks after you load it in step 2.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the block. The picture here already shows the block, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "block",
@@ -10129,7 +10129,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the lower half of the post. The picture here already shows the post, as it looks after you load it in step 2.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the lower half of the post. The picture here already shows the post, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "post",
@@ -10145,7 +10145,7 @@
       },
       {
         "id": "s3",
-        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the post and press the full stop key on the numpad. The post fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the post and press the period key on the numpad. The post fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "post",
@@ -10904,8 +10904,8 @@
         "fix": "Proportional Editing is on, a tool that drags the neighbours along. If S is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and scale the ring again."
       },
       {
-        "problem": "When you scale, the loop slides to one side or sinks towards the floor.",
-        "fix": "The pivot was changed. That is the point from which S makes things larger or smaller. Press Esc or Ctrl + Z first. Then press the full stop key on the main keyboard, not the numpad, and choose Median Point. The same choice is in the Transform Pivot Point menu in the middle of the row of menus at the top of the viewport. S then scales from the middle of what is selected again."
+        "problem": "When you scale, the loop slides to one side or sinks toward the floor.",
+        "fix": "The pivot was changed. That is the point from which S makes things larger or smaller. Press Esc or Ctrl + Z first. Then press the period key on the main keyboard, not the numpad, and choose Median Point. The same choice is in the Transform Pivot Point menu in the middle of the row of menus at the top of the viewport. S then scales from the middle of what is selected again."
       },
       {
         "problem": "You pressed L and the post is highlighted too, or something you selected earlier is still highlighted.",
@@ -10953,7 +10953,7 @@
     "hints": [
       "The middle of the post is one ring of 12 faces, and half of them are at the back. You don't have to click them one by one. One click with Alt held selects the whole ring.",
       "Work in Edit Mode with face select on. Alt + Click selects the ring that runs across the edge nearest the mouse. For a ring round the post, that is an upright line, so click one about halfway up the middle ring. Then S changes its size, and a number below 1 makes it narrower.",
-      "Move the mouse over the post. Press the full stop key on the numpad (View > Frame Selected). Press Tab, then 3. Hold Alt and click an upright line of the middle ring, about halfway up the ring. Press S, then Shift + Z, type 0.5 and press Enter. Press Tab, then press F2 and name it Pillar."
+      "Move the mouse over the post. Press the period key on the numpad (View > Frame Selected). Press Tab, then 3. Hold Alt and click an upright line of the middle ring, about halfway up the ring. Press S, then Shift + Z, type 0.5 and press Enter. Press Tab, then press F2 and name it Pillar."
     ],
     "cards": [
       {
@@ -11008,7 +11008,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the slab. The picture here already shows the slab, as it looks after you load it in step 2.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the slab. The picture here already shows the slab, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "slab",
@@ -11024,7 +11024,7 @@
       },
       {
         "id": "s3",
-        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the slab and press the full stop key on the numpad. The slab fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the slab and press the period key on the numpad. The slab fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "slab",
@@ -11118,7 +11118,7 @@
       },
       {
         "id": "s9",
-        "text": "Hold the middle mouse button and drag, until you see all four legs from the side. If they don't fit in the view, roll the mouse wheel towards you.",
+        "text": "Hold the middle mouse button and drag, until you see all four legs from the side. If they don't fit in the view, roll the mouse wheel toward you.",
         "key": "Middle Mouse",
         "model": "table",
         "mode": "edit",
@@ -11820,7 +11820,7 @@
     "hints": [
       "A bench is a table with a backrest. The backrest is not a new object. It grows up out of the top of the slab, the same way the legs grow down out of the underside.",
       "Work in Edit Mode with face select on. Extrude the four small corner squares under the slab first. Then look at the top. Along each long edge there are three faces in a row: a small square, a long strip and a small square. Select all three along one edge and extrude them together.",
-      "Move the mouse over the slab. Press the full stop key on the numpad (View > Frame Selected). Press Tab, then 3. Press Ctrl + Numpad 7 (View > Viewpoint > Bottom). Click one corner square, then Shift-click the other three. Press E, type 0.7 and press Enter. Press Numpad 7 (View > Viewpoint > Top). Click one face along a long edge and Shift-click the other two in that row. Press E, type 0.6 and press Enter. Press Tab, then press F2 and name it Bench."
+      "Move the mouse over the slab. Press the period key on the numpad (View > Frame Selected). Press Tab, then 3. Press Ctrl + Numpad 7 (View > Viewpoint > Bottom). Click one corner square, then Shift-click the other three. Press E, type 0.7 and press Enter. Press Numpad 7 (View > Viewpoint > Top). Click one face along a long edge and Shift-click the other two in that row. Press E, type 0.6 and press Enter. Press Tab, then press F2 and name it Bench."
     ],
     "cards": [
       {
@@ -11867,7 +11867,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the lower half of the board. The picture here already shows the board, as it looks after you load it in step 2.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the lower half of the board. The picture here already shows the board, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "board",
@@ -11883,7 +11883,7 @@
       },
       {
         "id": "s3",
-        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the board and press the full stop key on the numpad. The board fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the board and press the period key on the numpad. The board fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "board",
@@ -11918,7 +11918,7 @@
       },
       {
         "id": "s7",
-        "text": "Put the mouse near the outer edge of the board and press I. That starts the inset. Move the mouse towards the middle of the two selected faces, until a border appears. Don't click yet.",
+        "text": "Put the mouse near the outer edge of the board and press I. That starts the inset. Move the mouse toward the middle of the two selected faces, until a border appears. Don't click yet.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "inset",
@@ -12107,7 +12107,7 @@
             ]
           },
           {
-            "text": "Put the mouse near the outer edge of the board and press I. Move it towards the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
+            "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
             "keys": [
               "I",
               "I if needed",
@@ -12292,7 +12292,7 @@
             ]
           },
           {
-            "text": "Put the mouse near the outer edge of the board and press I. Move it towards the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
+            "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
             "keys": [
               "I",
               "I if needed",
@@ -12472,7 +12472,7 @@
             ]
           },
           {
-            "text": "Put the mouse near the outer edge of the board and press I. Move it towards the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
+            "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
             "keys": [
               "I",
               "I if needed",
@@ -12582,7 +12582,7 @@
             ]
           },
           {
-            "text": "Put the mouse near the outer edge of the board and press I. Move it towards the middle of the selected faces until a border appears. If nothing separates the two faces, press I once more. Type 0.1 and press Enter.",
+            "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If nothing separates the two faces, press I once more. Type 0.1 and press Enter.",
             "keys": [
               "I",
               "I if needed",
@@ -12984,7 +12984,7 @@
     "hints": [
       "A cupboard door is the practice door with one more panel. You need two moves for all of it: inset makes the borders, and extrude pushes the faces inside them into the board.",
       "Work in Edit Mode with face select on, and select all three faces on the front before you start. They touch each other, so the inset must give each face its own border. Afterwards the three inner faces are still selected, ready to be pushed in together.",
-      "Move the mouse over the board. Press the full stop key on the numpad (View > Frame Selected). Press Tab, then 3. Click one face on the front and Shift-click the other two. Put the mouse near the outer edge of the board, press I and move it towards the middle face. If you see one border round all three, press I again. Type 0.1 and press Enter. Press E, type -0.06 and press Enter. Press Tab, then press F2 and name it Cupboard."
+      "Move the mouse over the board. Press the period key on the numpad (View > Frame Selected). Press Tab, then 3. Click one face on the front and Shift-click the other two. Put the mouse near the outer edge of the board, press I and move it toward the middle face. If you see one border round all three, press I again. Type 0.1 and press Enter. Press E, type -0.06 and press Enter. Press Tab, then press F2 and name it Cupboard."
     ],
     "cards": [
       {
@@ -13027,7 +13027,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the board. The picture here already shows the board, as it looks after you load it in step 2.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the board. The picture here already shows the board, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "board",
@@ -13043,7 +13043,7 @@
       },
       {
         "id": "s3",
-        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the board and press the full stop key on the numpad. The board fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the board and press the period key on the numpad. The board fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "board",
@@ -14034,7 +14034,7 @@
     "hints": [
       "Battlements are strips along the top of the wall that go up, with strips in between that stay down. So the top needs cut lines first, and this time the lines run the other way than on the bookshelf.",
       "Count what you need from left to right: battlement, gap, battlement, gap, battlement, gap, battlement. That is seven equal strips. The number of cuts is always one less than the number of strips. To get upright lines, put the mouse over one of the long edges at the top before you press Ctrl + R.",
-      "Move the mouse over the board. Press the full stop key on the numpad (View > Frame Selected). Press Tab. Put the mouse over a long top edge, press Ctrl + R, type 6, click left, then click right. Press 3. On top of the wall, click the first strip, then Shift-click the third, the fifth and the seventh. Press E, type 0.2 and press Enter. Press Tab, then press F2 and name it Wall."
+      "Move the mouse over the board. Press the period key on the numpad (View > Frame Selected). Press Tab. Put the mouse over a long top edge, press Ctrl + R, type 6, click left, then click right. Press 3. On top of the wall, click the first strip, then Shift-click the third, the fifth and the seventh. Press E, type 0.2 and press Enter. Press Tab, then press F2 and name it Wall."
     ],
     "cards": [
       {
@@ -14085,7 +14085,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the stone. The picture here already shows the stone, as it looks after you load it in step 2.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the stone. The picture here already shows the stone, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "stone",
@@ -14093,7 +14093,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A grey block called Stone lies on the grid. It is already selected, and all its edges are perfectly sharp.",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A gray block called Stone lies on the grid. It is already selected, and all its edges are perfectly sharp.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "stone",
@@ -14101,7 +14101,7 @@
       },
       {
         "id": "s3",
-        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the stone and press the full stop key on the numpad. The stone fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the stone and press the period key on the numpad. The stone fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "stone",
@@ -14864,7 +14864,7 @@
       },
       {
         "problem": "Your bevel comes out round, or flat, when you wanted the other.",
-        "fix": "Until you start a new file, Blender remembers the number of segments from your last bevel. While the bevel is running, turn the mouse wheel towards you for fewer segments and away from you for more. The text at the top of the viewport shows the number. After the bevel, you can change Segments in the Bevel panel at the bottom left."
+        "fix": "Until you start a new file, Blender remembers the number of segments from your last bevel. While the bevel is running, turn the mouse wheel toward you for fewer segments and away from you for more. The text at the top of the viewport shows the number. After the bevel, you can change Segments in the Bevel panel at the bottom left."
       },
       {
         "problem": "You pressed Ctrl + Z while the bevel was still running, and since then your round bevels come out flat.",
@@ -14909,7 +14909,7 @@
         "rule": "no_intersecting_faces",
         "label": "No faces pass through each other",
         "name": "Block",
-        "hint": "The bevel is wider than the stone has room for, or the stone was bevelled twice. Press Ctrl + Z until the stone is plain again, or delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A to select everything and bevel it once. Type 0.1 for the width, with the full stop in it, and press Enter. Name the stone Block when you are done."
+        "hint": "The bevel is wider than the stone has room for, or the stone was bevelled twice. Press Ctrl + Z until the stone is plain again, or delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A to select everything and bevel it once. Type 0.1 for the width, with the decimal point in it, and press Enter. Name the stone Block when you are done."
       },
       {
         "rule": "no_sharp_edges",
@@ -14982,7 +14982,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the block. The picture here already shows the block, as it looks after you load it in step 2.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the block. The picture here already shows the block, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "half",
@@ -15014,7 +15014,7 @@
       },
       {
         "id": "s3",
-        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the block and press the full stop key on the numpad. The block fills the view. Its left side, which you can't see from here, is open. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the block and press the period key on the numpad. The block fills the view. Its left side, which you can't see from here, is open. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "half",
@@ -15412,7 +15412,7 @@
       },
       {
         "id": "s16",
-        "text": "The top of the blade is still selected. Press the full stop key on the numpad, or choose View > Frame Selected, to see it from close by. The selected face is yours. The plain one next to it is the mirrored half.",
+        "text": "The top of the blade is still selected. Press the period key on the numpad, or choose View > Frame Selected, to see it from close by. The selected face is yours. The plain one next to it is the mirrored half.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "blade",
@@ -15474,7 +15474,7 @@
       },
       {
         "id": "s20",
-        "text": "Roll the mouse wheel towards you until you see the selected edge again, as in this picture. The middle of the blade stayed up, and the outer edges went down. Seen from the front, the blade ends in a point.",
+        "text": "Roll the mouse wheel toward you until you see the selected edge again, as in this picture. The middle of the blade stayed up, and the outer edges went down. Seen from the front, the blade ends in a point.",
         "key": "Mouse Wheel",
         "model": "sword",
         "mode": "edit",
@@ -15515,7 +15515,7 @@
       },
       {
         "id": "s23",
-        "text": "Press the full stop key on the numpad, or choose View > Frame Selected. Now you see the whole sword.",
+        "text": "Press the period key on the numpad, or choose View > Frame Selected. Now you see the whole sword.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "sword",
@@ -15999,7 +15999,7 @@
             "main": true
           }
         ],
-        "how": "The face you extrude touches the middle. With Clipping on, Blender builds no wall on that side, so the two halves of the blade stay open towards each other and join into one piece. Without Clipping there would be a wall in the middle, hidden inside the blade.",
+        "how": "The face you extrude touches the middle. With Clipping on, Blender builds no wall on that side, so the two halves of the blade stay open toward each other and join into one piece. Without Clipping there would be a wall in the middle, hidden inside the blade.",
         "key": "E",
         "menu": "Face > Extrude Faces",
         "step": "s15"
@@ -16171,7 +16171,7 @@
         "fix": "The mouse was over the 3D viewport. Press Esc to close the menu. Move the mouse over the Mirror panel in the Properties editor, then press Ctrl + A again."
       },
       {
-        "problem": "Ctrl + A over the Mirror panel does nothing, and Apply in the panel's menu is grey.",
+        "problem": "Ctrl + A over the Mirror panel does nothing, and Apply in the panel's menu is gray.",
         "fix": "You are in Edit Mode, and a modifier can only be applied in Object Mode. Move the mouse over the viewport, press Tab, then try again."
       },
       {
@@ -16235,7 +16235,7 @@
     "hints": [
       "A trident is the same on both sides, so you only build its right half: half of the middle prong and one side prong. The mirror makes the rest, and Clipping keeps the middle prong in one piece.",
       "Add the Mirror modifier and tick Clipping first. Then work in Edit Mode with face select on. Extrude the right end of the band twice, so that the cross bar has two pieces with a line between them. The top of the bar then has two faces. The one next to the handle stays down and is the gap. The one at the far end becomes a prong. Extrude it together with the top of the handle, so that the prongs get the same height.",
-      "Click the wrench in the Properties editor, choose Add Modifier > Generate > Mirror and tick Clipping. Move the mouse over the model and press Tab, then 3. Click the small face on the right end of the band. Press E, type 0.1 and press Enter, then press E, type 0.1 and press Enter once more. Click the top face of your half of the handle, hold Shift and click the top face at the far end of the bar. Press E, type 0.5 and press Enter. The prongs grow out of the view. Press Tab, then the full stop key on the numpad to see the whole trident. Press F2, type Trident and press Enter. Don't apply the modifier."
+      "Click the wrench in the Properties editor, choose Add Modifier > Generate > Mirror and tick Clipping. Move the mouse over the model and press Tab, then 3. Click the small face on the right end of the band. Press E, type 0.1 and press Enter, then press E, type 0.1 and press Enter once more. Click the top face of your half of the handle, hold Shift and click the top face at the far end of the bar. Press E, type 0.5 and press Enter. The prongs grow out of the view. Press Tab, then the period key on the numpad to see the whole trident. Press F2, type Trident and press Enter. Don't apply the modifier."
     ],
     "cards": [
       {
@@ -16290,7 +16290,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the new models. The picture here already shows both of them. You load them in step 2.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the new models. The picture here already shows both of them. You load them in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "start",
@@ -16345,7 +16345,7 @@
       },
       {
         "id": "s5",
-        "text": "Keep the mouse over the section and press the full stop key on the numpad. The section fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Keep the mouse over the section and press the period key on the numpad. The section fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "section",
@@ -16430,7 +16430,7 @@
       },
       {
         "id": "s8",
-        "text": "Move the mouse over the viewport and press the full stop key on the numpad again, or choose View > Frame Selected. Now you see all three sections.",
+        "text": "Move the mouse over the viewport and press the period key on the numpad again, or choose View > Frame Selected. Now you see all three sections.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "three",
@@ -16676,7 +16676,7 @@
       },
       {
         "id": "s13",
-        "text": "Move the mouse over the viewport and press the full stop key on the numpad, or choose View > Frame Selected. You see the whole fence now, as large as it fits.",
+        "text": "Move the mouse over the viewport and press the period key on the numpad, or choose View > Frame Selected. You see the whole fence now, as large as it fits.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "five",
@@ -17427,7 +17427,7 @@
         "fix": "The mouse was over the 3D viewport. Press Esc to close the menu. Move the mouse over the Array panel in the Properties editor, then press Ctrl + A again."
       },
       {
-        "problem": "Ctrl + A over the Array panel does nothing, and Apply in the panel's menu is grey.",
+        "problem": "Ctrl + A over the Array panel does nothing, and Apply in the panel's menu is gray.",
         "fix": "You are in Edit Mode, and a modifier can only be applied in Object Mode. Move the mouse over the viewport, press Tab, then try again."
       },
       {
@@ -17645,7 +17645,7 @@
     "hints": [
       "A column is one drum repeated upwards. The modifier makes the copies, so you only say how many there are and where each one goes. Up is Z.",
       "Add the Array modifier to the drum and set Count to 4. A new array moves each copy along X, so the drums stand side by side at first. Move them along Z instead: X must be 0, and Z must be exactly one drum. Then tick Merge, so the drums become one piece.",
-      "Click the drum. Click the wrench in the Properties editor and choose Add Modifier > Generate > Array. Double-click the number beside Count, type 4 and press Enter. Under Offset, double-click the number of X, type 0 and press Enter. Double-click the number of Z, type 1 and press Enter. Tick the box in front of Merge, near the bottom of the panel. Move the mouse over the viewport and press the full stop key on the numpad (View > Frame Selected) to see the whole column. Press F2, type Column and press Enter. Don't apply the modifier."
+      "Click the drum. Click the wrench in the Properties editor and choose Add Modifier > Generate > Array. Double-click the number beside Count, type 4 and press Enter. Under Offset, double-click the number of X, type 0 and press Enter. Double-click the number of Z, type 1 and press Enter. Tick the box in front of Merge, near the bottom of the panel. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected) to see the whole column. Press F2, type Column and press Enter. Don't apply the modifier."
     ],
     "cards": [
       {
@@ -17704,7 +17704,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the block. The picture here already shows the block, as it looks after you load it in step 2.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the block. The picture here already shows the block, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "block",
@@ -17720,7 +17720,7 @@
       },
       {
         "id": "s3",
-        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the block and press the full stop key on the numpad. The block fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the block and press the period key on the numpad. The block fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "block",
@@ -18056,7 +18056,7 @@
             "main": true
           }
         ],
-        "how": "The modifier cuts each face in four and moves the new points towards a smooth shape. Each level does this once more: level 1 makes 24 faces of your six, and level 2 makes 96. In Blender the surface appears at once. The animation lets it grow only to show that it lies inside your block.",
+        "how": "The modifier cuts each face in four and moves the new points toward a smooth shape. Each level does this once more: level 1 makes 24 faces of your six, and level 2 makes 96. In Blender the surface appears at once. The animation lets it grow only to show that it lies inside your block.",
         "key": "Ctrl + 2",
         "menu": "Add Modifier > Generate > Subdivision Surface",
         "step": "s4"
@@ -18405,7 +18405,7 @@
     "hints": [
       "The modifier rounds every edge that nothing holds. The stone needs tight edges round its top and round its underside, and nothing else. So you need two support loops that lie level, and none that cross the top.",
       "Press Ctrl + 2 in Object Mode and choose Shade Smooth. Then go to Edit Mode. A loop cut runs across the edge under the mouse, so for a level line the mouse has to be over an upright edge, one of the four short ones at the corners. Slide one line close to the top and a second one close to the underside. The strip that is left there must be narrow: at most a sixth of the height of the block.",
-      "Move the mouse over the block. Press the full stop key on the numpad (View > Frame Selected). Press Ctrl + 2. Right-click the block and choose Shade Smooth. Press Tab. Put the mouse over a short upright edge at a corner, press Ctrl + R and click once. Move the mouse up until the line is close to the top, and click. Press Ctrl + R over an upright edge again, click once, move the mouse down until the line is close to the underside, and click. Press Tab, then F2, type Stone and press Enter. Don't apply the modifier."
+      "Move the mouse over the block. Press the period key on the numpad (View > Frame Selected). Press Ctrl + 2. Right-click the block and choose Shade Smooth. Press Tab. Put the mouse over a short upright edge at a corner, press Ctrl + R and click once. Move the mouse up until the line is close to the top, and click. Press Ctrl + R over an upright edge again, click once, move the mouse down until the line is close to the underside, and click. Press Tab, then F2, type Stone and press Enter. Don't apply the modifier."
     ],
     "cards": [
       {
@@ -18468,7 +18468,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the new models. The picture here already shows both of them. You load them in step 2.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the new models. The picture here already shows both of them. You load them in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "broken",
@@ -18500,7 +18500,7 @@
       },
       {
         "id": "s4",
-        "text": "Keep the mouse over the stand and press the full stop key on the numpad. The stand fills the view. Don't turn the view while you follow the steps, so that left and right stay the same. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Keep the mouse over the stand and press the period key on the numpad. The stand fills the view. Don't turn the view while you follow the steps, so that left and right stay the same. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "broken",
@@ -19868,7 +19868,7 @@
             0.27
           ]
         ],
-        "hint": "Repair this one first. A corner of the bowl is gone or was moved, something was added to the bowl, or this is not the bowl from the starter file. If it just happened, press Ctrl + Z until the bowl is as it was. If not, start again: make a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. When you choose By Distance, check in the panel at the bottom left that Merge Distance is 0.0001. Name the object Bowl when you are done."
+        "hint": "Repair this one first. A corner of the bowl is gone or was moved, something was added to the bowl, or this is not the bowl from the starter file. If it just happened, press Ctrl + Z until the bowl is as it was. If not, start again: make a new Blender file, click the gray cube and press Delete, load the starter file from the Blearn tab and click the bowl. When you choose By Distance, check in the panel at the bottom left that Merge Distance is 0.0001. Name the object Bowl when you are done."
       },
       {
         "rule": "no_doubled_vertices",
@@ -19893,7 +19893,7 @@
         "rule": "no_holes",
         "label": "The surface is closed, without holes or hidden faces",
         "name": "Bowl",
-        "hint": "If there are double points too, merge them first and check again. If this still fails, a face is missing, or there is one face too many, inside the bowl or on top of another face. If you just deleted, moved or added something, press Ctrl + Z until the bowl is as it was. If you are not sure, start again: make a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. A red face is not a bad face, so turn it with Shift + N and don't delete it."
+        "hint": "If there are double points too, merge them first and check again. If this still fails, a face is missing, or there is one face too many, inside the bowl or on top of another face. If you just deleted, moved or added something, press Ctrl + Z until the bowl is as it was. If you are not sure, start again: make a new Blender file, click the gray cube and press Delete, load the starter file from the Blearn tab and click the bowl. A red face is not a bad face, so turn it with Shift + N and don't delete it."
       },
       {
         "rule": "no_loose_parts",
@@ -19905,7 +19905,7 @@
     "hints": [
       "The three repairs are the same as on the stand, and the first two work on the whole bowl at once. You don't have to find the double points or the red faces yourself. Only the face with too many corners needs you to pick something.",
       "Join first, then turn, then cut. By Distance and Shift + N both need everything selected. For the last fault, let Faces by Sides show you the face. It is the floor inside the bowl, and it has eight corners, so one cut is not enough. Each cut must cut off a face with four corners. So the two corners you join have two other corners between them.",
-      "Click the bowl, press the full stop key on the numpad (View > Frame Selected) and press Tab. Press A, press M and choose By Distance. Then press Shift + N. To see the floor of the bowl, press 7 on the numpad (View > Viewpoint > Top). Press 1 on the number row. Click a corner of the floor, hold Shift, click the third corner after it and press J. The larger part of the floor still has six corners. Cut it like the top of the stand: click one of its corners, hold Shift, click the corner opposite and press J. Press Tab, then press F2 and name it Bowl."
+      "Click the bowl, press the period key on the numpad (View > Frame Selected) and press Tab. Press A, press M and choose By Distance. Then press Shift + N. To see the floor of the bowl, press 7 on the numpad (View > Viewpoint > Top). Press 1 on the number row. Click a corner of the floor, hold Shift, click the third corner after it and press J. The larger part of the floor still has six corners. Cut it like the top of the stand: click one of its corners, hold Shift, click the corner opposite and press J. Press Tab, then press F2 and name it Bowl."
     ],
     "cards": [
       {
@@ -19968,7 +19968,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Each screen is one stage of the plan. Start with the foot. In a new file, delete the grey cube and add a cylinder. In the Add Cylinder panel, set Vertices to 8, Radius to 0.35, Depth to 0.08 and Location Z to 0.04. The foot stands exactly on the grid. Stuck? Lesson 1-03, add objects.",
+        "text": "Each screen is one stage of the plan. Start with the foot. In a new file, delete the gray cube and add a cylinder. In the Add Cylinder panel, set Vertices to 8, Radius to 0.35, Depth to 0.08 and Location Z to 0.04. The foot stands exactly on the grid. Stuck? Lesson 1-03, add objects.",
         "key": "Shift + A",
         "menu": "Add > Mesh > Cylinder",
         "model": "disc",
@@ -19976,7 +19976,7 @@
       },
       {
         "id": "s2",
-        "text": "Go close, because you will click small parts. With the mouse over the disc, press the full stop key on the numpad. Then roll the mouse wheel six notches towards you, so that the brazier has room to grow. Stuck? Lesson 1-01, look around.",
+        "text": "Go close, because you will click small parts. With the mouse over the disc, press the period key on the numpad. Then roll the mouse wheel six notches toward you, so that the brazier has room to grow. Stuck? Lesson 1-01, look around.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "disc",
@@ -21307,7 +21307,7 @@
     "hints": [
       "Work from the ground up and keep one face selected. The top face of the foot becomes the top of the stem, then the top of the bowl, and in the end the floor inside the bowl. Add details such as rings and bevels only when the whole shape is there.",
       "Start with a cylinder with few sides. For the stem, inset its top face and extrude it up. For the bowl, extrude, scale the face out, and extrude again. For the hollow, inset, extrude with a minus sign and scale the floor in. Then clean up: cut the floor and the underside with J, merge By Distance, and turn the faces outwards.",
-      "Add a cylinder with Vertices 8, Radius 0.35, Depth 0.08 and Location Z 0.04. Move the mouse over it. Press the full stop key on the numpad (View > Frame Selected). Roll the wheel six notches towards you. Press Tab, then 3, and click the top face. Now press these one after another, each number followed by Enter: I 0.2, E 0.6, E 0.25, S 3.6, E 0.15, I 0.08, E -0.25, S 0.6. Press 1. On the floor of the bowl, click a corner, hold Shift, click the third corner after it and press J. Do the same with the four corners that are left. Cut the underside of the foot in the same way. Press A, press M and choose By Distance, then press Shift + N. Press Tab, press F2 and name it Brazier."
+      "Add a cylinder with Vertices 8, Radius 0.35, Depth 0.08 and Location Z 0.04. Move the mouse over it. Press the period key on the numpad (View > Frame Selected). Roll the wheel six notches toward you. Press Tab, then 3, and click the top face. Now press these one after another, each number followed by Enter: I 0.2, E 0.6, E 0.25, S 3.6, E 0.15, I 0.08, E -0.25, S 0.6. Press 1. On the floor of the bowl, click a corner, hold Shift, click the third corner after it and press J. Do the same with the four corners that are left. Cut the underside of the foot in the same way. Press A, press M and choose By Distance, then press Shift + N. Press Tab, press F2 and name it Brazier."
     ],
     "cards": [
       {
@@ -21354,7 +21354,7 @@
     "order": 1,
     "title": "Shader nodes: color and texture",
     "manual": "https://docs.blender.org/manual/en/5.2/render/shader_nodes/introduction.html",
-    "why": "A model without a material is plain grey. Shader nodes decide its color, its shine and its pattern. So one plain shape can be rusty iron, wood or lava in your game, without a single image file.",
+    "why": "A model without a material is plain gray. Shader nodes decide its color, its shine and its pattern. So one plain shape can be rusty iron, wood or lava in your game, without a single image file.",
     "goal": {
       "model": "brazier",
       "caption": "A fire brazier of old iron with patches of rust. The pattern is a texture made of nodes, not an image."
@@ -21362,14 +21362,14 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models. The picture on this page already shows the brazier of this lesson, with the outline it gets when you load it in step 2.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The cube would hide the new models. The picture on this page already shows the brazier of this lesson, with the outline it gets when you load it in step 2.",
         "key": "Delete",
         "model": "bare",
         "mode": "object"
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear, each with an outline. Both are grey, because they have no material yet. The picture on this page shows only the brazier. You need the crate later, in Your turn.",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear, each with an outline. Both are gray, because they have no material yet. The picture on this page shows only the brazier. You need the crate later, in Your turn.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "bare",
@@ -21384,7 +21384,7 @@
       },
       {
         "id": "s4",
-        "text": "Keep the mouse over the viewport and press the full stop key on the numpad. The brazier fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Keep the mouse over the viewport and press the period key on the numpad. The brazier fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "bare",
@@ -21407,7 +21407,7 @@
       },
       {
         "id": "s7",
-        "text": "Press New. The brazier now has a material, with a name like Material.001. The brazier still looks the same, because a new material is a plain light grey.",
+        "text": "Press New. The brazier now has a material, with a name like Material.001. The brazier still looks the same, because a new material is a plain light gray.",
         "menu": "Properties editor > Material tab > New",
         "model": "bare",
         "mode": "object"
@@ -21421,14 +21421,14 @@
       },
       {
         "id": "s9",
-        "text": "Look further down, under Surface, and find Base Color. Click the wide light grey field beside it. A color picker opens. Click the field itself, not the small dot beside it.",
+        "text": "Look further down, under Surface, and find Base Color. Click the wide light gray field beside it. A color picker opens. Click the field itself, not the small dot beside it.",
         "menu": "Material tab > Surface > Base Color",
         "model": "bare",
         "mode": "object"
       },
       {
         "id": "s10",
-        "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The brazier is a darker grey now.",
+        "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The brazier is a darker gray now.",
         "key": "Enter",
         "model": "painted",
         "mode": "object"
@@ -21456,7 +21456,7 @@
       },
       {
         "id": "s14",
-        "text": "This view shows the brazier from far away again. Move the mouse over it and press the full stop key on the numpad. No numpad? Choose View > Frame Selected at the top of this view.",
+        "text": "This view shows the brazier from far away again. Move the mouse over it and press the period key on the numpad. No numpad? Choose View > Frame Selected at the top of this view.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "iron",
@@ -21608,7 +21608,7 @@
       },
       {
         "id": "s17",
-        "text": "You need room on the left for two more nodes. Keep the mouse over the Shader Editor and turn the mouse wheel towards you a few notches. Stop when the two nodes are about half as large.",
+        "text": "You need room on the left for two more nodes. Keep the mouse over the Shader Editor and turn the mouse wheel toward you a few notches. Stop when the two nodes are about half as large.",
         "key": "Mouse Wheel",
         "model": "iron",
         "mode": "object",
@@ -22107,7 +22107,7 @@
       },
       {
         "id": "s22",
-        "text": "Move the node onto the middle of the new wire. The wire lights up. Now click. The node sits in the wire: the clouds go in at Factor, and new colors come out at Color. The brazier turns a cloudy grey, because a new Color Ramp runs from black to white.",
+        "text": "Move the node onto the middle of the new wire. The wire lights up. Now click. The node sits in the wire: the clouds go in at Factor, and new colors come out at Color. The brazier turns a cloudy gray, because a new Color Ramp runs from black to white.",
         "key": "Left Click",
         "model": "ramp",
         "mode": "object",
@@ -24074,7 +24074,7 @@
         "models": [
           "bare"
         ],
-        "how": "A model without a material is always this plain grey, and so is one with a brand new material. The shape and the look are two separate things in Blender. The mesh says where the surface is. The material says what it is made of. That is why the same crate can be wood in one game and steel in another.",
+        "how": "A model without a material is always this plain gray, and so is one with a brand new material. The shape and the look are two separate things in Blender. The mesh says where the surface is. The material says what it is made of. That is why the same crate can be wood in one game and steel in another.",
         "step": "s7"
       },
       {
@@ -24954,7 +24954,7 @@
             "main": true
           }
         ],
-        "how": "A Noise Texture works out a cloudy pattern in space. The model shows the part of the pattern that its surface cuts through. That is why the clouds cover every side at once, with no image file and no other work on the model. The grey you chose is gone from the Principled BSDF node, because Base Color now comes in through the wire. In a node tree, everything runs from left to right, out of one node and into the next.",
+        "how": "A Noise Texture works out a cloudy pattern in space. The model shows the part of the pattern that its surface cuts through. That is why the clouds cover every side at once, with no image file and no other work on the model. The gray you chose is gone from the Principled BSDF node, because Base Color now comes in through the wire. In a node tree, everything runs from left to right, out of one node and into the next.",
         "key": "Drag",
         "step": "s20"
       },
@@ -25089,7 +25089,7 @@
             "main": true
           }
         ],
-        "how": "Most values in the clouds lie near 0.5, so a ramp from 0 to 1 shows little more than grey. With the stops at 0.45 and 0.55, everything below becomes one color and everything above the other. The short way between the stops is the soft edge of a patch.",
+        "how": "Most values in the clouds lie near 0.5, so a ramp from 0 to 1 shows little more than gray. With the stops at 0.45 and 0.55, everything below becomes one color and everything above the other. The short way between the stops is the soft edge of a patch.",
         "step": "s26"
       },
       {
@@ -25464,7 +25464,7 @@
     ],
     "mistakes": [
       {
-        "problem": "You chose a color and the brazier stays grey.",
+        "problem": "You chose a color and the brazier stays gray.",
         "fix": "You are in Solid view. It shows one plain color for each material and leaves out the nodes. Move the mouse over the viewport, press Z and click Material Preview. If you just switched to it, wait a few seconds. Blender gets the material ready first."
       },
       {
@@ -25521,7 +25521,7 @@
         "rule": "object_exists",
         "label": "An object named Crate exists",
         "name": "Crate",
-        "hint": "The crate comes with the starter. If it is gone, start a new Blender file, click the grey cube and press Delete. Then load the starter file from the Blearn tab. If your crate is still there and only has another name, click it in Object Mode, press F2, type Crate with a capital C and press Enter."
+        "hint": "The crate comes with the starter. If it is gone, start a new Blender file, click the gray cube and press Delete. Then load the starter file from the Blearn tab. If your crate is still there and only has another name, click it in Object Mode, press F2, type Crate with a capital C and press Enter."
       },
       {
         "rule": "material_on_faces",
@@ -25634,9 +25634,9 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The cube would hide the new models.",
         "key": "Delete",
-        "model": "grey",
+        "model": "gray",
         "mode": "object"
       },
       {
@@ -25644,7 +25644,7 @@
         "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A crate, a smaller box and a hammer appear. This page shows only the crate and the box. The hammer is for Your turn.",
         "key": "N",
         "menu": "View > Sidebar",
-        "model": "grey",
+        "model": "gray",
         "mode": "object",
         "select": [
           "crate",
@@ -25656,7 +25656,7 @@
         "id": "s3",
         "text": "All three models are selected now. Move the mouse back over the models and click the large crate, so that only the crate is selected. The orange line shows what is selected.",
         "key": "Left Click",
-        "model": "grey",
+        "model": "gray",
         "mode": "object",
         "select": [
           "crate"
@@ -25665,10 +25665,10 @@
       },
       {
         "id": "s4",
-        "text": "Keep the mouse over the viewport and press the full stop key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Keep the mouse over the viewport and press the period key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
-        "model": "grey",
+        "model": "gray",
         "mode": "object",
         "select": [
           "crate"
@@ -25823,7 +25823,7 @@
       },
       {
         "id": "s10",
-        "text": "The row Iron is chosen, so everything below the list belongs to Iron. Click the wide light grey field beside Base Color. The color picker opens.",
+        "text": "The row Iron is chosen, so everything below the list belongs to Iron. Click the wide light gray field beside Base Color. The color picker opens.",
         "menu": "Material tab > Surface > Base Color",
         "model": "wooden",
         "mode": "object",
@@ -26727,7 +26727,7 @@
           ]
         ],
         "models": [
-          "grey",
+          "gray",
           "wooden"
         ],
         "how": "A face does not hold a material. It only remembers the number of a slot, and the slot holds the material. A new model has every face on the first slot, so with one slot the whole model has one material. More slots let one model be made of several things, such as wood and iron.",
@@ -27316,7 +27316,7 @@
         "fix": "The selection did not grow. Alt + Click takes only the wide faces of a band. Click one of them, press Ctrl and the plus key on the numpad until the whole band is highlighted but no wood, click the row Iron and press Assign."
       },
       {
-        "problem": "Some faces are plain light grey.",
+        "problem": "Some faces are plain light gray.",
         "fix": "They use a slot that is empty. In the Material tab, click the row without a name. Press New to make a material there, or click the ball icon left of New and pick one that you already have."
       },
       {
@@ -28132,7 +28132,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The cube would hide the new models.",
         "key": "Delete",
         "model": "crate",
         "mode": "object"
@@ -28182,7 +28182,7 @@
       },
       {
         "id": "s6",
-        "text": "Keep the mouse over the right half and press the full stop key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the right half.",
+        "text": "Keep the mouse over the right half and press the period key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the right half.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "crate",
@@ -28599,7 +28599,7 @@
       },
       {
         "id": "s31",
-        "text": "Click Layout in the row at the top of the window. The crate is grey here, because Layout is in Solid view. Now go on to Your turn and unwrap the barrel.",
+        "text": "Click Layout in the row at the top of the window. The crate is gray here, because Layout is in Solid view. Now go on to Your turn and unwrap the barrel.",
         "menu": "Layout, in the row at the top of the window",
         "model": "apart",
         "mode": "object"
@@ -29143,7 +29143,7 @@
         "fix": "Blender found no way to open the model, because it has no seams or too few. Mark seams first. Then press A, then U, and unwrap again."
       },
       {
-        "problem": "You unwrapped the grey cube of a new file and nothing seemed to change.",
+        "problem": "You unwrapped the gray cube of a new file and nothing seemed to change.",
         "fix": "Models from the Add menu come with a UV map, and the cube has a cross already. Nothing went wrong. The crate of this lesson was made without a map, so you can see the difference."
       },
       {
@@ -29308,7 +29308,7 @@
     "hints": [
       "A tin can comes apart in three pieces: two round ends, and one side. The two ends come off with a cut all the way round. The side is still a closed tube then. It needs one more cut before it can lie flat.",
       "Work in UV Editing, in the right half, with edge select. Alt + Click selects a whole line. The upper rim and the lower rim are one line each. The third seam is one upright line from rim to rim, best at the back where nobody looks. Mark all three with Ctrl + E, and don't forget to select everything before you unwrap.",
-      "Click the barrel and click UV Editing at the top of the window. Move the mouse over the right half. Press A and then the full stop key on the numpad, to see the barrel up close. Press 2. Hold Alt and click an edge of the upper rim. Press Ctrl + E and choose Mark Seam. Hold Alt and click an edge of the lower rim, press Ctrl + E and choose Mark Seam. Hold Alt and click an upright line, about halfway up the barrel. It is selected from rim to rim. Press Ctrl + E and choose Mark Seam. Press A, then U, and choose Unwrap Angle Based."
+      "Click the barrel and click UV Editing at the top of the window. Move the mouse over the right half. Press A and then the period key on the numpad, to see the barrel up close. Press 2. Hold Alt and click an edge of the upper rim. Press Ctrl + E and choose Mark Seam. Hold Alt and click an edge of the lower rim, press Ctrl + E and choose Mark Seam. Hold Alt and click an upright line, about halfway up the barrel. It is selected from rim to rim. Press Ctrl + E and choose Mark Seam. Press A, then U, and choose Unwrap Angle Based."
     ],
     "cards": [
       {
@@ -29397,7 +29397,7 @@
       },
       {
         "id": "s3",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The cube would hide the new models.",
         "key": "Delete",
         "model": "bare",
         "mode": "object"
@@ -29419,7 +29419,7 @@
       },
       {
         "id": "s6",
-        "text": "Look at the Properties editor at the right edge of the window. Click the Material icon, the small ball, and press New. The wall has a material now. It still looks grey.",
+        "text": "Look at the Properties editor at the right edge of the window. Click the Material icon, the small ball, and press New. The wall has a material now. It still looks gray.",
         "menu": "Properties editor > Material tab > New",
         "model": "bare",
         "mode": "object",
@@ -29519,7 +29519,7 @@
       },
       {
         "id": "s9",
-        "text": "Click Downloads in the list on the left side of that window. Click bricks.png, then press Open Image at the bottom right. The window closes. The wall is still grey, because you are in Solid view, and that view leaves pictures out.",
+        "text": "Click Downloads in the list on the left side of that window. Click bricks.png, then press Open Image at the bottom right. The window closes. The wall is still gray, because you are in Solid view, and that view leaves pictures out.",
         "menu": "Open Image, in the file window",
         "model": "bare",
         "mode": "object"
@@ -29635,7 +29635,7 @@
       },
       {
         "id": "s18",
-        "text": "Click UV Editing in the row at the top of the window. The left half shows the UV map of the wall, with the bricks behind it. No bricks? Click the picture icon at the top of the left half and choose bricks.png. The right half is in Solid view, so the wall is grey there.",
+        "text": "Click UV Editing in the row at the top of the window. The left half shows the UV map of the wall, with the bricks behind it. No bricks? Click the picture icon at the top of the left half and choose bricks.png. The right half is in Solid view, so the wall is gray there.",
         "menu": "UV Editing, in the row at the top of the window",
         "model": "bare",
         "mode": "edit",
@@ -29778,7 +29778,7 @@
         "step": "s2"
       },
       {
-        "id": "grey",
+        "id": "gray",
         "label": "Plain box",
         "at": [
           0,
@@ -30319,7 +30319,7 @@
         "fix": "Your browser may have saved it in another folder. In the browser, open the list of downloads and look where the file is. Then go to that folder in Blender's window. You can also save the picture again with the button in step 1."
       },
       {
-        "problem": "The wall stays grey after you opened the picture.",
+        "problem": "The wall stays gray after you opened the picture.",
         "fix": "You are still in Solid view. Move the mouse over the viewport, press Z and click Material Preview. The first time, Blender may need a few seconds."
       },
       {
@@ -30490,7 +30490,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The cube would hide the new models.",
         "key": "Delete",
         "model": "bare",
         "mode": "object"
@@ -30600,7 +30600,7 @@
       },
       {
         "id": "s13",
-        "text": "Click the rim. The rim and the boss turn dark grey, like iron. The wood stays brown, because it is not selected.",
+        "text": "Click the rim. The rim and the boss turn dark gray, like iron. The wood stays brown, because it is not selected.",
         "key": "Left Click",
         "model": "iron",
         "mode": "paint",
@@ -30681,7 +30681,7 @@
       },
       {
         "id": "s23",
-        "text": "Click Layout in the row at the top of the window. You are back in Object Mode. The shield is grey here, because Layout is in Solid view.",
+        "text": "Click Layout in the row at the top of the window. You are back in Object Mode. The shield is gray here, because Layout is in Solid view.",
         "menu": "Layout, in the row at the top of the window",
         "model": "bare",
         "mode": "object"
@@ -30936,7 +30936,7 @@
             ]
           },
           {
-            "text": "Click Fill and pick a dark grey in the left color field.",
+            "text": "Click Fill and pick a dark gray in the left color field.",
             "keys": [
               "Click"
             ]
@@ -31138,7 +31138,7 @@
           "stroke",
           "cross"
         ],
-        "how": "The stripes run right over the boss, and it has no paint on it. It was not selected, so the mask kept the brush away. Without the mask you would have to paint it grey again.",
+        "how": "The stripes run right over the boss, and it has no paint on it. It was not selected, so the mask kept the brush away. Without the mask you would have to paint it gray again.",
         "step": "s21"
       }
     ],
@@ -31172,7 +31172,7 @@
         "fix": "The Blender file was saved, but the picture was not. Blender can't bring it back. After every painting, click the name of the picture in the bar at the top of the right half and press Save All Images. Then press Ctrl + S."
       },
       {
-        "problem": "In Layout the shield is grey.",
+        "problem": "In Layout the shield is gray.",
         "fix": "You are in Solid view, which leaves pictures out. Move the mouse over the viewport, press Z and click Material Preview."
       },
       {
@@ -31349,9 +31349,9 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The cube would hide the new models.",
         "key": "Delete",
-        "model": "grey",
+        "model": "gray",
         "mode": "object"
       },
       {
@@ -31359,19 +31359,19 @@
         "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A stool and a milestone appear. A milestone is a stone at the side of a road. This page shows only the stool. The stone is for Your turn.",
         "key": "N",
         "menu": "View > Sidebar",
-        "model": "grey",
+        "model": "gray",
         "mode": "object"
       },
       {
         "id": "s3",
         "text": "Both models are selected now. Move the mouse back over them and click the stool, so that only the stool is selected.",
         "key": "Left Click",
-        "model": "grey",
+        "model": "gray",
         "mode": "object"
       },
       {
         "id": "s4",
-        "text": "Click Shading in the row at the top of the window. The stool is made of wood here. Move the mouse over the large view in the middle and press the full stop key on the numpad to see it up close. No numpad? Choose View > Frame Selected at the top of this view.",
+        "text": "Click Shading in the row at the top of the window. The stool is made of wood here. Move the mouse over the large view in the middle and press the period key on the numpad to see it up close. No numpad? Choose View > Frame Selected at the top of this view.",
         "key": "Numpad .",
         "menu": "Shading, in the row at the top of the window",
         "model": "nodes",
@@ -33556,9 +33556,9 @@
       },
       {
         "id": "s18",
-        "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked. The right half is in Solid view, so the stool is grey there.",
+        "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked. The right half is in Solid view, so the stool is gray there.",
         "menu": "UV Editing, in the row at the top of the window",
-        "model": "grey",
+        "model": "gray",
         "mode": "edit",
         "uv": {
           "map": "map",
@@ -33570,7 +33570,7 @@
         "text": "Choose Image > Save As at the top of the left half. A window with your folders appears. Pick a folder, type stool.png as the name at the bottom and press Save As Image. This file is what you give to a game, together with the model.",
         "key": "Shift + Alt + S",
         "menu": "Image > Save As",
-        "model": "grey",
+        "model": "gray",
         "mode": "edit",
         "uv": {
           "map": "map",
@@ -33579,9 +33579,9 @@
       },
       {
         "id": "s20",
-        "text": "Click Layout in the row at the top of the window. The stool is grey here too, because Layout is in Solid view.",
+        "text": "Click Layout in the row at the top of the window. The stool is gray here too, because Layout is in Solid view.",
         "menu": "Layout, in the row at the top of the window",
-        "model": "grey",
+        "model": "gray",
         "mode": "object"
       },
       {
@@ -33769,7 +33769,7 @@
           ]
         ],
         "models": [
-          "grey",
+          "gray",
           "nodes",
           "baked"
         ],
@@ -33974,9 +33974,9 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The cube would hide the new models.",
         "key": "Delete",
-        "model": "grey",
+        "model": "gray",
         "mode": "object",
         "select": []
       },
@@ -33985,7 +33985,7 @@
         "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A door and a stone appear. Each of them is there twice, one inside the other: a model with many faces and a plain box. This page shows only the two doors. The stones are for Your turn.",
         "key": "N",
         "menu": "View > Sidebar",
-        "model": "grey",
+        "model": "gray",
         "mode": "object",
         "select": [
           "door_high",
@@ -33997,7 +33997,7 @@
         "id": "s3",
         "text": "Find the Outliner, the list of names at the top right of the window. Click Door high in it. You use the list in this lesson, because in the viewport you can't click a box that is inside another model.",
         "key": "Left Click",
-        "model": "grey",
+        "model": "gray",
         "mode": "object",
         "select": [
           "door_high"
@@ -34062,7 +34062,7 @@
         "id": "s5",
         "text": "Press Tab again to leave Edit Mode.",
         "key": "Tab",
-        "model": "grey",
+        "model": "gray",
         "mode": "object",
         "select": [
           "door_high"
@@ -34074,7 +34074,7 @@
         "text": "Press H. The detailed door is hidden. What is left is Door low, a box with 6 faces. A game draws it without any effort, but it looks dull.",
         "key": "H",
         "menu": "Object > Show/Hide > Hide Selected",
-        "model": "plain_grey",
+        "model": "plain_gray",
         "mode": "object",
         "select": []
       },
@@ -34083,7 +34083,7 @@
         "text": "Press Alt + H. The detailed door is back. You are going to make a picture of it that says for every point which way the surface leans. The box gets this picture, and then the light falls on it as on the detailed door. Such a picture is called a normal map. A normal is the direction that a face looks in.",
         "key": "Alt + H",
         "menu": "Object > Show/Hide > Show Hidden Objects",
-        "model": "grey",
+        "model": "gray",
         "mode": "object",
         "select": [
           "door_high"
@@ -34094,7 +34094,7 @@
         "id": "s8",
         "text": "Click Door low in the Outliner. The picture belongs in the material of the box.",
         "key": "Left Click",
-        "model": "grey",
+        "model": "gray",
         "mode": "object",
         "select": [
           "door_low"
@@ -34148,7 +34148,7 @@
       },
       {
         "id": "s9",
-        "text": "Click Shading in the row at the top of the window. Move the mouse over the large view in the middle and press the full stop key on the numpad to see the door up close. No numpad? Choose View > Frame Selected at the top of this view. The doors are painted green-grey. You still see the detailed door, because it covers the box.",
+        "text": "Click Shading in the row at the top of the window. Move the mouse over the large view in the middle and press the period key on the numpad to see the door up close. No numpad? Choose View > Frame Selected at the top of this view. The doors are painted green-gray. You still see the detailed door, because it covers the box.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "iron",
@@ -36334,7 +36334,7 @@
         "id": "s30",
         "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map of the box over it. Another picture there? Click the picture icon at the top of the left half and choose Door normal. The right half is in Solid view, so the door is plain.",
         "menu": "UV Editing, in the row at the top of the window",
-        "model": "plain_grey",
+        "model": "plain_gray",
         "mode": "edit",
         "select": [],
         "active": "door_low",
@@ -36348,7 +36348,7 @@
         "text": "Choose Image > Save As at the top of the left half. Pick a folder, type door_normal.png as the name at the bottom and press Save As Image. In a game engine you use this file as the normal map of the door.",
         "key": "Shift + Alt + S",
         "menu": "Image > Save As",
-        "model": "plain_grey",
+        "model": "plain_gray",
         "mode": "edit",
         "select": [],
         "active": "door_low",
@@ -36361,7 +36361,7 @@
         "id": "s32",
         "text": "Click Layout in the row at the top of the window. The door is plain here too, because Solid view leaves normal maps out.",
         "menu": "Layout, in the row at the top of the window",
-        "model": "plain_grey",
+        "model": "plain_gray",
         "mode": "object",
         "select": [
           "door_low"
@@ -36419,7 +36419,7 @@
           ]
         ],
         "models": [
-          "grey",
+          "gray",
           "faces",
           "iron"
         ],
@@ -36435,7 +36435,7 @@
           0.45
         ],
         "models": [
-          "plain_grey",
+          "plain_gray",
           "plain"
         ],
         "how": "This box is all that the game has to draw: 6 faces. It is 3 millimeters smaller than the detailed door on every side, so it is hidden inside. The two models must be in the same place, or the details land in the wrong spot.",
@@ -36961,7 +36961,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Each screen of this plan is one small part of the work, and it names the lesson to go back to if you are stuck. In a new file, delete the grey cube and load the starter file. You get a brazier and a crate. Both are grey: they have no material and no UV map. First you finish the brazier, then the crate. Stuck? Lesson 3-01 loads the same two models.",
+        "text": "Each screen of this plan is one small part of the work, and it names the lesson to go back to if you are stuck. In a new file, delete the gray cube and load the starter file. You get a brazier and a crate. Both are gray: they have no material and no UV map. First you finish the brazier, then the crate. Stuck? Lesson 3-01 loads the same two models.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "start",
@@ -36985,7 +36985,7 @@
       },
       {
         "id": "s2b",
-        "text": "Move the mouse over the right half and press A to select the whole brazier. Then press the full stop key on the numpad to see it up close. No numpad? Choose View > Frame Selected at the top of the right half.",
+        "text": "Move the mouse over the right half and press A to select the whole brazier. Then press the period key on the numpad to see it up close. No numpad? Choose View > Frame Selected at the top of the right half.",
         "key": "A, Numpad .",
         "menu": "View > Frame Selected",
         "model": "start",
@@ -37364,7 +37364,7 @@
       },
       {
         "id": "s6",
-        "text": "Next, paint the foot and the rim in another metal. Press 1 on the number row to switch the paint mask on. Then press the full stop key on the numpad to see the brazier up close.",
+        "text": "Next, paint the foot and the rim in another metal. Press 1 on the number row to switch the paint mask on. Then press the period key on the numpad to see the brazier up close.",
         "key": "1, Numpad .",
         "model": "iron",
         "mode": "paint",
@@ -37428,7 +37428,7 @@
       },
       {
         "id": "s7",
-        "text": "Put embers in the bowl. Click Layout. Move the mouse over the viewport and press the full stop key on the numpad. The brazier is grey here, because this view is in Solid view.",
+        "text": "Put embers in the bowl. Click Layout. Move the mouse over the viewport and press the period key on the numpad. The brazier is gray here, because this view is in Solid view.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "marked",
@@ -37586,7 +37586,7 @@
       },
       {
         "id": "s8b",
-        "text": "Move the mouse over the right half. Press A, then the full stop key on the numpad, then 2 for edge select.",
+        "text": "Move the mouse over the right half. Press A, then the period key on the numpad, then 2 for edge select.",
         "key": "A, Numpad ., 2",
         "model": "marked",
         "mode": "edit",
@@ -37675,7 +37675,7 @@
       },
       {
         "id": "s9",
-        "text": "Make the wood from nodes. Click Shading. Move the mouse over the large view and press the full stop key on the numpad to see the crate up close.",
+        "text": "Make the wood from nodes. Click Shading. Move the mouse over the large view and press the period key on the numpad to see the crate up close.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "embers",
@@ -39556,8 +39556,8 @@
         "step": "s11c"
       },
       {
-        "id": "grey",
-        "label": "Grey brazier",
+        "id": "gray",
+        "label": "Gray brazier",
         "at": [
           0,
           -0.1016,
@@ -39776,7 +39776,7 @@
     "selfCheck": [
       {
         "ask": "Can you tell metal, wood and coals apart at a glance?",
-        "fix": "Make them differ more in how light they are. Turn your picture to grey in your head: the three must still be different."
+        "fix": "Make them differ more in how light they are. Turn your picture to gray in your head: the three must still be different."
       },
       {
         "ask": "Is there more wear on the edges than in the middle?",
@@ -39853,7 +39853,7 @@
       },
       {
         "id": "s2",
-        "text": "Load the starter file with the button in the Blearn tab. You get the brazier, a sheet of grey paper that curves up behind it, and a camera. The camera stands in front of them. The 3D model on this page leaves the paper out.",
+        "text": "Load the starter file with the button in the Blearn tab. You get the brazier, a sheet of gray paper that curves up behind it, and a camera. The camera stands in front of them. The 3D model on this page leaves the paper out.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "start",
@@ -39869,14 +39869,14 @@
       },
       {
         "id": "s4",
-        "text": "Go into the camera again. Press Z and choose Rendered. Now Blender shows real light. There is no lamp yet, but you still see something: the world around the scene gives a weak grey light from all sides.",
+        "text": "Go into the camera again. Press Z and choose Rendered. Now Blender shows real light. There is no lamp yet, but you still see something: the world around the scene gives a weak gray light from all sides.",
         "key": "Z",
         "menu": "Z > Rendered",
         "model": "start",
         "mode": "object",
         "render": {
           "file": "world.webp",
-          "label": "The brazier in flat, weak grey light without shadows"
+          "label": "The brazier in flat, weak gray light without shadows"
         }
       },
       {
@@ -40171,7 +40171,7 @@
       },
       {
         "id": "s16",
-        "text": "The rim light stands behind the model and shines towards the camera. Set Location X to 1.5, Y to 2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to 145.",
+        "text": "The rim light stands behind the model and shines toward the camera. Set Location X to 1.5, Y to 2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to 145.",
         "menu": "View > Sidebar > Item",
         "model": "rim_aimed",
         "mode": "object",
@@ -40524,7 +40524,7 @@
         "fix": "Look at its Power first: a new area light has 10 W, which is too weak from 3 m away. Then look at where it points: a new lamp points straight down. Set the Rotation from the step."
       },
       {
-        "problem": "You see no light at all, only grey models.",
+        "problem": "You see no light at all, only gray models.",
         "fix": "The viewport is in Solid mode, which never shows your lamps. Press Z and choose Rendered."
       },
       {
@@ -41793,7 +41793,7 @@
       },
       {
         "id": "s13",
-        "text": "Now the background is black. In the Render tab, open Film and tick Transparent. Press F12. Small grey squares show where the picture is empty. In a shop or a game, you see the page behind it there.",
+        "text": "Now the background is black. In the Render tab, open Film and tick Transparent. Press F12. Small gray squares show where the picture is empty. In a shop or a game, you see the page behind it there.",
         "key": "F12",
         "menu": "Render > Render Image",
         "model": "start",
@@ -41907,7 +41907,7 @@
         "fix": "There are two parts under Sampling. Viewport is for the 3D view, and Render is for F12. For the picture you save, only Render counts."
       },
       {
-        "problem": "Device is grey, so you can't choose GPU Compute.",
+        "problem": "Device is gray, so you can't choose GPU Compute.",
         "fix": "First choose your card in Edit > Preferences > System, under Cycles Render Devices. If it is not in the list, update the driver of the card. Or stay with CPU."
       },
       {
@@ -42981,7 +42981,7 @@
     ],
     "hints": [
       "Say in one sentence what the picture is about. Then go in this order: camera, key, fill, rim, blur. Look at the picture after each one, and don't start the next before you like it.",
-      "The mood comes from the key light most of all. A low, warm and small lamp is an evening sun. A high, cold and large lamp is a grey morning. If you move the camera to the other side, the lamps must move too, because left, right and behind are as the camera sees them.",
+      "The mood comes from the key light most of all. A low, warm and small lamp is an evening sun. A high, cold and large lamp is a gray morning. If you move the camera to the other side, the lamps must move too, because left, right and behind are as the camera sees them.",
       "For an evening sun, start from the plan. Camera: Location -2.6, -3.7 and 1.1, then Rotation 84, 0 and -35. Key: Location 1.8, -2.4 and 1.6, Power 160 W, Size 0.4 m, Temperature 2800. Fill: Location -2.4, -2 and 2, Power 20 W, Temperature 10000. Rim: Location 0.6, 2.4 and 2.6, Power 160 W, Temperature 6500. Turn each lamp to the brazier: click it in the Outliner, press Shift + T with the mouse over the brazier and click the brazier. Then save, render and save the picture."
     ],
     "cards": [
@@ -43033,7 +43033,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "So far you built models from clean faces. A face or an animal is hard to make that way. Sculpting is like working with clay: you push and pull the surface with brushes. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get a ball of clay.",
+        "text": "So far you built models from clean faces. A face or an animal is hard to make that way. Sculpting is like working with clay: you push and pull the surface with brushes. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a ball of clay.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "ball",
@@ -43471,7 +43471,7 @@
       },
       {
         "problem": "The nose got flat after you made the surface smooth.",
-        "fix": "Smooth pulls everything towards the middle. Press Ctrl + Z. Use a smaller brush, and stay away from the parts that must stay sharp."
+        "fix": "Smooth pulls everything toward the middle. Press Ctrl + Z. Use a smaller brush, and stay away from the parts that must stay sharp."
       },
       {
         "problem": "You press Tab to leave, and orange points cover the head.",
@@ -43689,7 +43689,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A ball can only become so many things. Pull a long neck out of it and its faces get long and thin. So sculptors build from parts and melt them into one. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get a duck of six parts.",
+        "text": "A ball can only become so many things. Pull a long neck out of it and its faces get long and thin. So sculptors build from parts and melt them into one. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a duck of six parts.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "parts",
@@ -44151,7 +44151,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Every character starts with boxes. A blockout answers the big questions first: how high, how wide, how long are the legs? In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get a ladder of 1.8 m. From one rung to the next is one head. A grown person is seven and a half heads high.",
+        "text": "Every character starts with boxes. A blockout answers the big questions first: how high, how wide, how long are the legs? In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a ladder of 1.8 m. From one rung to the next is one head. A grown person is seven and a half heads high.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "guide",
@@ -45172,7 +45172,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A sculpt looks good, but a game can't use it. This arm alone has over a thousand faces, and they run in all directions. So you lay a new, light mesh over it. That is called retopology. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the arm, and beside it a leg for Your turn.",
+        "text": "A sculpt looks good, but a game can't use it. This arm alone has over a thousand faces, and they run in all directions. So you lay a new, light mesh over it. That is called retopology. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the arm, and beside it a leg for Your turn.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "clay",
@@ -45868,7 +45868,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Hands scare beginners, so you build one from numbers. It grows out of a single cube. In a new file, click the grey cube. Press F2, type Hand and press Enter.",
+        "text": "Hands scare beginners, so you build one from numbers. It grows out of a single cube. In a new file, click the gray cube. Press F2, type Hand and press Enter.",
         "key": "F2",
         "model": "start",
         "mode": "object"
@@ -46026,7 +46026,7 @@
       },
       {
         "id": "s13",
-        "text": "Click one tip, and the other three with Shift. Press the full stop key on the main keyboard, not the numpad, and choose Individual Origins. Now each face keeps its own middle.",
+        "text": "Click one tip, and the other three with Shift. Press the period key on the main keyboard, not the numpad, and choose Individual Origins. Now each face keeps its own middle.",
         "menu": "Transform Pivot Point > Individual Origins",
         "model": "tips",
         "mode": "edit",
@@ -46055,7 +46055,7 @@
       },
       {
         "id": "s15",
-        "text": "Press the full stop key again and choose Median Point. Then S works again as you know it.",
+        "text": "Press the period key again and choose Median Point. Then S works again as you know it.",
         "menu": "Transform Pivot Point > Median Point",
         "model": "fingers",
         "mode": "edit",
@@ -46402,7 +46402,7 @@
       },
       {
         "problem": "All tips move to the middle when you scale them.",
-        "fix": "The pivot point is still Median Point. Press the full stop key on the main keyboard, not the numpad, and choose Individual Origins. Set it back to Median Point later."
+        "fix": "The pivot point is still Median Point. Press the period key on the main keyboard, not the numpad, and choose Individual Origins. Set it back to Median Point later."
       },
       {
         "problem": "A finger has a dark line round its lower end, or it moves away from nothing.",
@@ -46546,7 +46546,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A face has to blink, speak and shout, so it needs rings of faces round the eyes and the mouth. In a new file, click the grey cube. Press F2, type Head and press Enter.",
+        "text": "A face has to blink, speak and shout, so it needs rings of faces round the eyes and the mouth. In a new file, click the gray cube. Press F2, type Head and press Enter.",
         "key": "F2",
         "model": "start",
         "mode": "object",
@@ -47466,7 +47466,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Now you build a whole character for your game: a fighter of the fire element, 1.8 m high plus the flame on the head. All of it grows out of one cube. In a new file, click the grey cube, press F2, type Fighter and press Enter.",
+        "text": "Now you build a whole character for your game: a fighter of the fire element, 1.8 m high plus the flame on the head. All of it grows out of one cube. In a new file, click the gray cube, press F2, type Fighter and press Enter.",
         "key": "F2",
         "model": "start",
         "mode": "object"
@@ -48788,7 +48788,7 @@
       },
       {
         "problem": "The size of the head jumps when you scale it.",
-        "fix": "The pivot point must be Median Point. Press the full stop key on the main keyboard, not the numpad, and choose it. With Clipping on, the middle stays where it is."
+        "fix": "The pivot point must be Median Point. Press the period key on the main keyboard, not the numpad, and choose it. With Clipping on, the middle stays where it is."
       },
       {
         "problem": "The fighter has black stripes or dark faces.",
@@ -48993,7 +48993,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A mesh can't move by itself. It needs a skeleton, just like you. In Blender the skeleton is called an armature, and it is made of bones. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the fire fighter of lesson 5-07 as one mesh.",
+        "text": "A mesh can't move by itself. It needs a skeleton, just like you. In Blender the skeleton is called an armature, and it is made of bones. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the fire fighter of lesson 5-07 as one mesh.",
         "model": "body",
         "mode": "object",
         "select": [
@@ -49941,7 +49941,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "The skeleton is ready, but the body does not know it yet. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01, and each bone shows its name. A sword and a shield lie on the ground beside it.",
+        "text": "The skeleton is ready, but the body does not know it yet. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01, and each bone shows its name. A sword and a shield lie on the ground beside it.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -50537,7 +50537,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones, and each bone shows its name.",
+        "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one. In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones, and each bone shows its name.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -51067,7 +51067,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A constraint is a rule for a bone. For example: look at this point, or never bend more than this. You set it once, and it works in each pose. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights. Each bone shows its name.",
+        "text": "A constraint is a rule for a bone. For example: look at this point, or never bend more than this. You set it once, and it works in each pose. In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights. Each bone shows its name.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -51904,7 +51904,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights again, without the rules of lesson 6-04. Each bone shows its name.",
+        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights again, without the rules of lesson 6-04. Each bone shows its name.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -52730,7 +52730,7 @@
       },
       {
         "id": "s2",
-        "text": "In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab.",
+        "text": "In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab.",
         "model": "body",
         "mode": "object",
         "select": [
@@ -53653,7 +53653,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Now you make the whole rig from nothing: 20 bones for the body, 5 handles, clean weights and two weapons. The steps are short, because you know each of them. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. You get the fighter as one mesh, a sword and a shield. Nothing is connected.",
+        "text": "Now you make the whole rig from nothing: 20 bones for the body, 5 handles, clean weights and two weapons. The steps are short, because you know each of them. In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get the fighter as one mesh, a sword and a shield. Nothing is connected.",
         "model": "body",
         "mode": "object",
         "select": [
@@ -54800,7 +54800,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In this lesson, a fire crystal learns to float. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the crystal and its pedestal. Now look at the strip at the bottom of the window. That is the Timeline. Each number there is one frame, and a frame is one picture. Blender shows 24 of them in a second.",
+        "text": "In this lesson, a fire crystal learns to float. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the crystal and its pedestal. Now look at the strip at the bottom of the window. That is the Timeline. Each number there is one frame, and a frame is one picture. Blender shows 24 of them in a second.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -55312,7 +55312,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. You get a treasure chest, and its lid moves already. Set End to 96 in the Timeline. Hold the mouse over the viewport and press Space. The lid opens in two whole seconds. It looks like a heavy gate and not like a surprise.",
+        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get a treasure chest, and its lid moves already. Set End to 96 in the Timeline. Hold the mouse over the viewport and press Space. The lid opens in two whole seconds. It looks like a heavy gate and not like a surprise.",
         "key": "Space",
         "model": "closed",
         "mode": "object",
@@ -55894,7 +55894,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. Click the coin and set End to 48. Press Space over the viewport. The coin spins and hops, as in many games. But look at the spin: it starts slowly, gets fast and stops. In each loop it stutters. The Timeline can't tell you why.",
+        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. Click the coin and set End to 48. Press Space over the viewport. The coin spins and hops, as in many games. But look at the spin: it starts slowly, gets fast and stops. In each loop it stutters. The Timeline can't tell you why.",
         "key": "Space",
         "model": "low",
         "mode": "object",
@@ -57165,7 +57165,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. Click the slime and set End to 36. Its origin is at the bottom, on the floor. So when you scale it, its feet stay where they are. At frame 1, press I with the mouse over the viewport.",
+        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. Click the slime and set End to 36. Its origin is at the bottom, on the floor. So when you scale it, its feet stay where they are. At frame 1, press I with the mouse over the viewport.",
         "key": "I",
         "menu": "Object > Animation > Insert Keyframe",
         "model": "rest",
@@ -58102,7 +58102,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. Here is the fighter from the last lesson, in its guard. Click the rig and press Ctrl + Tab for Pose Mode. In the header of the Timeline, set End to 48. That is a loop of two seconds.",
+        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. Here is the fighter from the last lesson, in its guard. Click the rig and press Ctrl + Tab for Pose Mode. In the header of the Timeline, set End to 48. That is a loop of two seconds.",
         "key": "Ctrl + Tab",
         "model": "stance",
         "mode": "pose",
@@ -58831,7 +58831,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter has its idle already. Set End to 24.",
+        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter has its idle already. Set End to 24.",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -59870,7 +59870,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter has two clips, Idle and Walk. Set End to 33 and go to frame 1.",
+        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter has two clips, Idle and Walk. Set End to 33 and go to frame 1.",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -60667,7 +60667,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file. Click the rig. In the Properties editor, open the Object tab, and open the panel Animation with its small arrow. Click the icon on the left of the name Idle. A list opens with all clips in the file: Attack, Idle, RigAction and Walk. The F in front of a name means Fake User.",
+        "text": "In a new file, delete the gray cube and load the starter file. Click the rig. In the Properties editor, open the Object tab, and open the panel Animation with its small arrow. Click the icon on the left of the name Idle. A list opens with all clips in the file: Attack, Idle, RigAction and Walk. The F in front of a name means Fake User.",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -61456,7 +61456,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file. This brazier looks good, but it is not ready for a game. Click it and press N. In the tab Item, Location is not 0 and Scale is 0.5. The orange point in the middle is its origin.",
+        "text": "In a new file, delete the gray cube and load the starter file. This brazier looks good, but it is not ready for a game. Click it and press N. In the tab Item, Location is not 0 and Scale is 0.5. The orange point in the middle is its origin.",
         "key": "N",
         "model": "start",
         "mode": "object",
@@ -61975,7 +61975,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file. Click the chest and press N. In Blender and in Unity, 1 is one meter. The grey box is 1.8 meters high, as tall as your fighter. The chest is 1.8 meters long and over a meter high. Nobody could look into it.",
+        "text": "In a new file, delete the gray cube and load the starter file. Click the chest and press N. In Blender and in Unity, 1 is one meter. The gray box is 1.8 meters high, as tall as your fighter. The chest is 1.8 meters long and over a meter high. Nobody could look into it.",
         "key": "N",
         "model": "start",
         "mode": "object",
@@ -62531,7 +62531,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file. It is the fighter with the clips Idle, Walk, Attack and Hit. Click the rig, open the Object tab in the Properties editor, and open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in this list. So only what the game needs may be there.",
+        "text": "In a new file, delete the gray cube and load the starter file. It is the fighter with the clips Idle, Walk, Attack and Hit. Click the rig, open the Object tab in the Properties editor, and open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in this list. So only what the game needs may be there.",
         "menu": "Object tab > Animation",
         "model": "guard",
         "mode": "object",
@@ -63218,7 +63218,7 @@
     "order": 4,
     "title": "Project: your fighter walks in Unity",
     "manual": "https://docs.blender.org/manual/en/5.2/files/import_export/fbx.html",
-    "why": "You began with one grey cube. Now you have a fighter with a body, colors, bones and clips, and all of it is your work. In this last lesson you press W, and your fighter walks.",
+    "why": "You began with one gray cube. Now you have a fighter with a body, colors, bones and clips, and all of it is your work. In this last lesson you press W, and your fighter walks.",
     "goal": {
       "model": "stride",
       "caption": "Idle, Walk, Attack and Hit. The keys decide which clip plays.",

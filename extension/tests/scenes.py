@@ -200,7 +200,7 @@ def push_in(bm, faces, depth):
 def make_half(
     raised=(), name="Half", axis="X", start=0.0, side=1, clip=True, location=(0, 0, 0), rotation_z=0.0
 ):
-    """Half a wall for a Mirror modifier: three strips from x = `start` to 0.6, open towards the middle.
+    """Half a wall for a Mirror modifier: three strips from x = `start` to 0.6, open toward the middle.
 
     It is 0.2 deep and 0.9 high. The strips in `raised` are pulled up 0.2 m, counted
     from the middle. Without `clip`, raising the first strip leaves a wall in

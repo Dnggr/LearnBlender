@@ -150,9 +150,9 @@ def save():
 
 
 def save_incremental():
-    """File > Save Incremental. It is grey in a scene without a file."""
+    """File > Save Incremental. It is gray in a scene without a file."""
     if not bpy.data.is_saved:
-        common.fail("Save Incremental is grey while the scene has no file")
+        common.fail("Save Incremental is gray while the scene has no file")
     bpy.ops.wm.save_mainfile(incremental=True)
     Window.changed = False
 
@@ -494,7 +494,7 @@ ENTRIES = (
     ("TOPBAR_MT_file", 'operator("wm.save_as_mainfile", text="Save As...")'),
     ("TOPBAR_MT_file", 'save_incremental = sub.operator("wm.save_mainfile", text="Save Incremental")'),
     ("TOPBAR_MT_file", "save_incremental.incremental = True"),
-    # Save Incremental is grey until the scene has a file.
+    # Save Incremental is gray until the scene has a file.
     ("TOPBAR_MT_file", "sub.enabled = context.blend_data.is_saved"),
     ("TOPBAR_MT_file", 'menu("TOPBAR_MT_file_export"'),
     ("TOPBAR_MT_file", 'operator("wm.quit_blender", text="Quit"'),

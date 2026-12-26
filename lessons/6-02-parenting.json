@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "The skeleton is ready, but the body does not know it yet. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01, and each bone shows its name. A sword and a shield lie on the ground beside it.",
+      "text": "The skeleton is ready, but the body does not know it yet. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01, and each bone shows its name. A sword and a shield lie on the ground beside it.",
       "model": "rest",
       "mode": "object",
       "select": ["fighter", "rig", "sword", "shield"],

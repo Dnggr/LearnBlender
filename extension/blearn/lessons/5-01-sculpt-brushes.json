@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "So far you built models from clean faces. A face or an animal is hard to make that way. Sculpting is like working with clay: you push and pull the surface with brushes. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get a ball of clay.",
+      "text": "So far you built models from clean faces. A face or an animal is hard to make that way. Sculpting is like working with clay: you push and pull the surface with brushes. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a ball of clay.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "ball",
@@ -361,7 +361,7 @@
     },
     {
       "problem": "The nose got flat after you made the surface smooth.",
-      "fix": "Smooth pulls everything towards the middle. Press Ctrl + Z. Use a smaller brush, and stay away from the parts that must stay sharp."
+      "fix": "Smooth pulls everything toward the middle. Press Ctrl + Z. Use a smaller brush, and stay away from the parts that must stay sharp."
     },
     {
       "problem": "You press Tab to leave, and orange points cover the head.",

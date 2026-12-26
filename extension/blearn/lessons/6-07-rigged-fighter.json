@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Now you make the whole rig from nothing: 20 bones for the body, 5 handles, clean weights and two weapons. The steps are short, because you know each of them. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. You get the fighter as one mesh, a sword and a shield. Nothing is connected.",
+      "text": "Now you make the whole rig from nothing: 20 bones for the body, 5 handles, clean weights and two weapons. The steps are short, because you know each of them. In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get the fighter as one mesh, a sword and a shield. Nothing is connected.",
       "model": "body",
       "mode": "object",
       "select": ["fighter", "sword", "shield"],

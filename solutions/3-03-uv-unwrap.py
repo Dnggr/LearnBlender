@@ -20,7 +20,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
-from facts import grey_in_solid_view  # noqa: E402
+from facts import gray_in_solid_view  # noqa: E402
 
 LESSON_ID = "3-03-uv-unwrap"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -838,7 +838,7 @@ def prove_facts():
     expect("both halves show the same selection", bpy.context.scene.tool_settings.use_uv_select_sync, True)
     expect("the first select mode", tuple(bpy.context.scene.tool_settings.mesh_select_mode), (True, False, False))
     cube = bpy.data.objects["Cube"]
-    facts.append(expect("the grey cube of a new file has the UV map", [layer.name for layer in cube.data.uv_layers], ["UVMap"]))
+    facts.append(expect("the gray cube of a new file has the UV map", [layer.name for layer in cube.data.uv_layers], ["UVMap"]))
     # Without that, the UV Editor would have only the faces that are selected. Select All in it shows which it has.
     edit(cube, "FACE")
     reached = {}
@@ -904,7 +904,7 @@ def prove_facts():
     mark_seam(clear=True)
     lay_flat(barrel)
     facts.append(expect("pieces when one edge of the upper rim is no seam", pieces_of(barrel), [1, 37]))
-    facts.append(grey_in_solid_view("Layout", follow_steps().active_material))
+    facts.append(gray_in_solid_view("Layout", follow_steps().active_material))
     return facts
 
 

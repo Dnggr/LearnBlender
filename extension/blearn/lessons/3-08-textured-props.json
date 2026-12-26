@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Each screen of this plan is one small part of the work, and it names the lesson to go back to if you are stuck. In a new file, delete the grey cube and load the starter file. You get a brazier and a crate. Both are grey: they have no material and no UV map. First you finish the brazier, then the crate. Stuck? Lesson 3-01 loads the same two models.",
+      "text": "Each screen of this plan is one small part of the work, and it names the lesson to go back to if you are stuck. In a new file, delete the gray cube and load the starter file. You get a brazier and a crate. Both are gray: they have no material and no UV map. First you finish the brazier, then the crate. Stuck? Lesson 3-01 loads the same two models.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "start",
@@ -33,7 +33,7 @@
     },
     {
       "id": "s2b",
-      "text": "Move the mouse over the right half and press A to select the whole brazier. Then press the full stop key on the numpad to see it up close. No numpad? Choose View > Frame Selected at the top of the right half.",
+      "text": "Move the mouse over the right half and press A to select the whole brazier. Then press the period key on the numpad to see it up close. No numpad? Choose View > Frame Selected at the top of the right half.",
       "key": "A, Numpad .",
       "menu": "View > Frame Selected",
       "model": "start",
@@ -239,7 +239,7 @@
     },
     {
       "id": "s6",
-      "text": "Next, paint the foot and the rim in another metal. Press 1 on the number row to switch the paint mask on. Then press the full stop key on the numpad to see the brazier up close.",
+      "text": "Next, paint the foot and the rim in another metal. Press 1 on the number row to switch the paint mask on. Then press the period key on the numpad to see the brazier up close.",
       "key": "1, Numpad .",
       "model": "iron",
       "mode": "paint",
@@ -271,7 +271,7 @@
     },
     {
       "id": "s7",
-      "text": "Put embers in the bowl. Click Layout. Move the mouse over the viewport and press the full stop key on the numpad. The brazier is grey here, because this view is in Solid view.",
+      "text": "Put embers in the bowl. Click Layout. Move the mouse over the viewport and press the period key on the numpad. The brazier is gray here, because this view is in Solid view.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "marked",
@@ -360,7 +360,7 @@
     },
     {
       "id": "s8b",
-      "text": "Move the mouse over the right half. Press A, then the full stop key on the numpad, then 2 for edge select.",
+      "text": "Move the mouse over the right half. Press A, then the period key on the numpad, then 2 for edge select.",
       "key": "A, Numpad ., 2",
       "model": "marked",
       "mode": "edit",
@@ -425,7 +425,7 @@
     },
     {
       "id": "s9",
-      "text": "Make the wood from nodes. Click Shading. Move the mouse over the large view and press the full stop key on the numpad to see the crate up close.",
+      "text": "Make the wood from nodes. Click Shading. Move the mouse over the large view and press the period key on the numpad to see the crate up close.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "embers",
@@ -933,8 +933,8 @@
       "step": "s11c"
     },
     {
-      "id": "grey",
-      "label": "Grey brazier",
+      "id": "gray",
+      "label": "Gray brazier",
       "at": [0.0, -0.1016, 0.4],
       "also": [
         [0.0719, -0.0719, 0.4],
@@ -1114,7 +1114,7 @@
     }
   ],
   "selfCheck": [
-    { "ask": "Can you tell metal, wood and coals apart at a glance?", "fix": "Make them differ more in how light they are. Turn your picture to grey in your head: the three must still be different." },
+    { "ask": "Can you tell metal, wood and coals apart at a glance?", "fix": "Make them differ more in how light they are. Turn your picture to gray in your head: the three must still be different." },
     { "ask": "Is there more wear on the edges than in the middle?", "fix": "Paint light scratches along the edges and dark dirt in the corners. Things wear where hands and floors touch them." },
     { "ask": "Do the brazier and the crate belong to the same world?", "fix": "Give both the same kind of dirt and the same kind of colors. A clean crate beside a rusty brazier looks borrowed." },
     { "ask": "Is the surface free of seams that you can see?", "fix": "Turn the model until you see the cut, and paint across it. Or move the seam to the back." }

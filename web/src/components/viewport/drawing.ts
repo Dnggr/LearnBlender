@@ -126,7 +126,7 @@ const PATTERN_GLSL = /* glsl */ `
  * one to the other: that is how the look changes between two shapes. `paintNumbers` in lib/paint.ts says what the
  * numbers of a paint are.
  *
- * The color is the paint's own in the same light as the grey, so a paint looks as flat as the rest of the model.
+ * The color is the paint's own in the same light as the gray, so a paint looks as flat as the rest of the model.
  * Two things are added, because they are what Metallic and Roughness teach. A metal shows a mirror image and no
  * color of its own, so it gets made-up surroundings to mirror: light above the horizon and dark below it. And
  * Roughness blurs what is mirrored: that horizon, and the spot of the light.
@@ -206,7 +206,7 @@ const paintOf = (side: string) => `painted(${PAINT_PARTS.map(([name]) => `v${cap
 
 /**
  * Flat faces: #9ea0ac facing the light, #62636b facing away from it. The light sits up and to the left of the camera.
- * `painted` is for a build with paints: its faces have the look of their paint, or the same grey without one.
+ * `painted` is for a build with paints: its faces have the look of their paint, or the same gray without one.
  * `pictures` holds the images of those paints, and is freed with the material.
  */
 export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture | null = null) => {
@@ -244,7 +244,7 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
     fragmentShader: /* glsl */ `
       ${pictures ? "precision highp sampler2DArray;" : ""}
       const vec3 LIGHT = vec3(-0.447, 0.745, 0.496);
-      const vec3 GREY = vec3(158.0, 160.0, 172.0) / 255.0;
+      const vec3 GRAY = vec3(158.0, 160.0, 172.0) / 255.0;
       const float MARK_LIGHT = 1.5;
       const float MARK_WHITE = 0.25;
       /* How much light a point gets that faces this way. */
@@ -272,12 +272,12 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
       }
       void main() {
         // Only a part that folds shows the back of a face, see model.ts.
-        vec3 lit = GREY * lightOn(normalize(gl_FrontFacing ? vNormal : -vNormal));
+        vec3 lit = GRAY * lightOn(normalize(gl_FrontFacing ? vNormal : -vNormal));
         #ifdef PAINTED
-          vec3 grey = lit;
+          vec3 gray = lit;
           // A pattern is some work, so the side that does not show is left out.
-          if (blend < 1.0) lit = vPatternA.x > 0.5 ? ${paintOf("A")} : grey;
-          if (blend > 0.0) lit = mix(lit, vPatternB.x > 0.5 ? ${paintOf("B")} : grey, blend);
+          if (blend < 1.0) lit = vPatternA.x > 0.5 ? ${paintOf("A")} : gray;
+          if (blend > 0.0) lit = mix(lit, vPatternB.x > 0.5 ? ${paintOf("B")} : gray, blend);
         #endif
         if (weighted > 0.0 && vWeight >= 0.0) lit = mix(lit, heat(vWeight) * min(1.0, 0.72 + 0.33 * max(0.0, dot(normalize(vNormal), LIGHT))), weighted);
         // Face Orientation lays this red over the backs of faces: face_back in the theme of Blender.

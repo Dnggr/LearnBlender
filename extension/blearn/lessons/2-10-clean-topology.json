@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the new models. The picture here already shows both of them. You load them in step 2.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the new models. The picture here already shows both of them. You load them in step 2.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "broken",
@@ -39,7 +39,7 @@
     },
     {
       "id": "s4",
-      "text": "Keep the mouse over the stand and press the full stop key on the numpad. The stand fills the view. Don't turn the view while you follow the steps, so that left and right stay the same. No numpad? Choose View > Frame Selected at the top of the viewport.",
+      "text": "Keep the mouse over the stand and press the period key on the numpad. The stand fills the view. Don't turn the view while you follow the steps, so that left and right stay the same. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "broken",
@@ -553,7 +553,7 @@
         [0.4619, 0.1913, 0.4], [0.1913, 0.4619, 0.4], [-0.1913, 0.4619, 0.4], [-0.4619, 0.1913, 0.4], [-0.4619, -0.1913, 0.4], [-0.1913, -0.4619, 0.4], [0.1913, -0.4619, 0.4], [0.4619, -0.1913, 0.4],
         [0.3326, 0.1378, 0.27], [0.1378, 0.3326, 0.27], [-0.1378, 0.3326, 0.27], [-0.3326, 0.1378, 0.27], [-0.3326, -0.1378, 0.27], [-0.1378, -0.3326, 0.27], [0.1378, -0.3326, 0.27], [0.3326, -0.1378, 0.27]
       ],
-      "hint": "Repair this one first. A corner of the bowl is gone or was moved, something was added to the bowl, or this is not the bowl from the starter file. If it just happened, press Ctrl + Z until the bowl is as it was. If not, start again: make a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. When you choose By Distance, check in the panel at the bottom left that Merge Distance is 0.0001. Name the object Bowl when you are done."
+      "hint": "Repair this one first. A corner of the bowl is gone or was moved, something was added to the bowl, or this is not the bowl from the starter file. If it just happened, press Ctrl + Z until the bowl is as it was. If not, start again: make a new Blender file, click the gray cube and press Delete, load the starter file from the Blearn tab and click the bowl. When you choose By Distance, check in the panel at the bottom left that Merge Distance is 0.0001. Name the object Bowl when you are done."
     },
     {
       "rule": "no_doubled_vertices",
@@ -578,7 +578,7 @@
       "rule": "no_holes",
       "label": "The surface is closed, without holes or hidden faces",
       "name": "Bowl",
-      "hint": "If there are double points too, merge them first and check again. If this still fails, a face is missing, or there is one face too many, inside the bowl or on top of another face. If you just deleted, moved or added something, press Ctrl + Z until the bowl is as it was. If you are not sure, start again: make a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. A red face is not a bad face, so turn it with Shift + N and don't delete it."
+      "hint": "If there are double points too, merge them first and check again. If this still fails, a face is missing, or there is one face too many, inside the bowl or on top of another face. If you just deleted, moved or added something, press Ctrl + Z until the bowl is as it was. If you are not sure, start again: make a new Blender file, click the gray cube and press Delete, load the starter file from the Blearn tab and click the bowl. A red face is not a bad face, so turn it with Shift + N and don't delete it."
     },
     {
       "rule": "no_loose_parts",
@@ -590,7 +590,7 @@
   "hints": [
     "The three repairs are the same as on the stand, and the first two work on the whole bowl at once. You don't have to find the double points or the red faces yourself. Only the face with too many corners needs you to pick something.",
     "Join first, then turn, then cut. By Distance and Shift + N both need everything selected. For the last fault, let Faces by Sides show you the face. It is the floor inside the bowl, and it has eight corners, so one cut is not enough. Each cut must cut off a face with four corners. So the two corners you join have two other corners between them.",
-    "Click the bowl, press the full stop key on the numpad (View > Frame Selected) and press Tab. Press A, press M and choose By Distance. Then press Shift + N. To see the floor of the bowl, press 7 on the numpad (View > Viewpoint > Top). Press 1 on the number row. Click a corner of the floor, hold Shift, click the third corner after it and press J. The larger part of the floor still has six corners. Cut it like the top of the stand: click one of its corners, hold Shift, click the corner opposite and press J. Press Tab, then press F2 and name it Bowl."
+    "Click the bowl, press the period key on the numpad (View > Frame Selected) and press Tab. Press A, press M and choose By Distance. Then press Shift + N. To see the floor of the bowl, press 7 on the numpad (View > Viewpoint > Top). Press 1 on the number row. Click a corner of the floor, hold Shift, click the third corner after it and press J. The larger part of the floor still has six corners. Cut it like the top of the stand: click one of its corners, hold Shift, click the corner opposite and press J. Press Tab, then press F2 and name it Bowl."
   ],
   "cards": [
     { "q": "What are doubles?", "a": "Two points in the same place. They look like one, but the parts are not joined." },

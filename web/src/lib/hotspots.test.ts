@@ -74,7 +74,7 @@ describe("hotspots", () => {
     const without = LESSONS.flatMap((lesson) =>
       [null, ...lesson.steps.map((s) => s.id)].filter((id) => hotspotsForModel(lesson, modelForStep(lesson, id)).length === 0).map((id) => `${lesson.id} ${id}`),
     );
-    // Delete has just taken the grey cube away, and nothing is loaded yet.
+    // Delete has just taken the gray cube away, and nothing is loaded yet.
     expect(without).toEqual(["1-01-look-around s10"]);
   });
 

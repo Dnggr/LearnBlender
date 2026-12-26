@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the slab. The picture here already shows the slab, as it looks after you load it in step 2.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the slab. The picture here already shows the slab, as it looks after you load it in step 2.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "slab",
@@ -28,7 +28,7 @@
     },
     {
       "id": "s3",
-      "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the slab and press the full stop key on the numpad. The slab fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+      "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the slab and press the period key on the numpad. The slab fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "slab",
@@ -88,7 +88,7 @@
     },
     {
       "id": "s9",
-      "text": "Hold the middle mouse button and drag, until you see all four legs from the side. If they don't fit in the view, roll the mouse wheel towards you.",
+      "text": "Hold the middle mouse button and drag, until you see all four legs from the side. If they don't fit in the view, roll the mouse wheel toward you.",
       "key": "Middle Mouse",
       "model": "table",
       "mode": "edit",
@@ -300,7 +300,7 @@
   "hints": [
     "A bench is a table with a backrest. The backrest is not a new object. It grows up out of the top of the slab, the same way the legs grow down out of the underside.",
     "Work in Edit Mode with face select on. Extrude the four small corner squares under the slab first. Then look at the top. Along each long edge there are three faces in a row: a small square, a long strip and a small square. Select all three along one edge and extrude them together.",
-    "Move the mouse over the slab. Press the full stop key on the numpad (View > Frame Selected). Press Tab, then 3. Press Ctrl + Numpad 7 (View > Viewpoint > Bottom). Click one corner square, then Shift-click the other three. Press E, type 0.7 and press Enter. Press Numpad 7 (View > Viewpoint > Top). Click one face along a long edge and Shift-click the other two in that row. Press E, type 0.6 and press Enter. Press Tab, then press F2 and name it Bench."
+    "Move the mouse over the slab. Press the period key on the numpad (View > Frame Selected). Press Tab, then 3. Press Ctrl + Numpad 7 (View > Viewpoint > Bottom). Click one corner square, then Shift-click the other three. Press E, type 0.7 and press Enter. Press Numpad 7 (View > Viewpoint > Top). Click one face along a long edge and Shift-click the other two in that row. Press E, type 0.6 and press Enter. Press Tab, then press F2 and name it Bench."
   ],
   "cards": [
     { "q": "Extrude hotkey", "a": "E" },

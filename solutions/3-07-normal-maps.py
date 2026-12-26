@@ -36,7 +36,7 @@ OBJECTS = {"door_high": "Door high", "door_low": "Door low", "stone_high": "Ston
 DOORS = {key: OBJECTS[key] for key in ("door_high", "door_low")}
 
 # The shape that the page shows from each of these steps on.
-STAGES = {"s1": "grey", "s4": "faces", "s5": "grey", "s6": "plain_grey", "s7": "grey", "s9": "iron", "s24": "plain", "s28": "done", "s30": "plain_grey", "s33": "done"}
+STAGES = {"s1": "gray", "s4": "faces", "s5": "gray", "s6": "plain_gray", "s7": "gray", "s9": "iron", "s24": "plain", "s28": "done", "s30": "plain_gray", "s33": "done"}
 
 
 # The models.
@@ -158,7 +158,7 @@ def follow_steps(lesson, build):
             lines.append(common.assert_outliner(steps[key], f"step {key}"))
             shown = "done" if low.active_material.node_tree.nodes["Principled BSDF"].inputs["Normal"].is_linked else None
             want = steps[key]["model"]
-            if high.hide_get() != (want in ("plain_grey", "plain", "done")) or (want == "done") > (shown == "done"):
+            if high.hide_get() != (want in ("plain_gray", "plain", "done")) or (want == "done") > (shown == "done"):
                 common.fail(f"step {key} shows {want}, and that is not how Blender looks now")
 
     compared = []
@@ -259,8 +259,8 @@ def build_shapes():
 
     both, plain = shape("door_high", "door_low"), shape("door_low")
     # With lines round 1,200 faces the door is black, so they only show in the step about them.
-    shapes = {"grey": both, "faces": both, "iron": both, "plain_grey": plain, "plain": plain, "done": plain, "stone": shape("stone_low")}
-    return (mesh, shapes, groups), {"objects": list(OBJECTS), "clay": ["grey", "iron"], "paints": paints, "images": images, "uvs": {"map": places}}
+    shapes = {"gray": both, "faces": both, "iron": both, "plain_gray": plain, "plain": plain, "done": plain, "stone": shape("stone_low")}
+    return (mesh, shapes, groups), {"objects": list(OBJECTS), "clay": ["gray", "iron"], "paints": paints, "images": images, "uvs": {"map": places}}
 
 
 def export_shapes(path, lesson):

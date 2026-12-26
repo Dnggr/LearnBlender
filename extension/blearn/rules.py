@@ -962,7 +962,7 @@ def _evened(points: list):
 
 
 def _frame(a, b, c):
-    """The directions from a to b, across that towards c, and out of the plane of the three, or None in a line."""
+    """The directions from a to b, across that toward c, and out of the plane of the three, or None in a line."""
     along = (b - a).normalized()
     out = along.cross(c - a)
     if out.length < 1e-6 * (b - a).length:
@@ -2201,7 +2201,7 @@ def material_texture(context, name: str) -> Result:
 def material_ramp(context, name: str, colors: int = 2, look: str | None = None) -> Result:
     """A Color Ramp between the texture and the surface must give it `colors` different colours.
 
-    Black, white and grey don't count, because that is what a new Color Ramp has. More stops
+    Black, white and gray don't count, because that is what a new Color Ramp has. More stops
     than `colors` may have them, for example a black one for the gaps between planks. With the
     look "wood", that many of them must be brown.
     """
@@ -2544,10 +2544,10 @@ def _ramp_problem(ramp, groups: tuple, colors: int, look: str | None = None) -> 
         if all(_color_distance(stop, other) > 0.1 for other in different):
             different.append(stop)
     if not own:
-        return "The Color Ramp has only black, white or grey in it"
+        return "The Color Ramp has only black, white or gray in it"
     if len(different) < colors:
         if len(own) < len(stops):
-            return "The Color Ramp needs more colors of its own: a stop is still black, white or grey"
+            return "The Color Ramp needs more colors of its own: a stop is still black, white or gray"
         return "The stops of the Color Ramp have almost the same color, so the texture hardly shows"
     if look == "wood" and sum(map(_is_brown, different)) < colors:
         return f"The Color Ramp needs {colors} browns, a dark one and a light one, and it has another color instead"
@@ -2785,7 +2785,7 @@ def _distances(context, obj) -> list[float]:
 def _solid_of(context, obj, margin: float) -> tuple[list[Vector], BVHTree] | None:
     """The points of an object in the world and its faces, or None when it is flat or has no faces.
 
-    Drawn in by `margin` metres towards its middle, or less when it is small, so that objects
+    Drawn in by `margin` metres toward its middle, or less when it is small, so that objects
     that only touch do not overlap.
     """
     with _open_mesh(context, obj.name) as (_obj, bm, failure):
@@ -3705,7 +3705,7 @@ def material_look(context, name: str, part: str, at: list, look: str, places: li
     `part` is what the message calls it. With `places`, the corners of the model as `corners_in_place`
     takes them, turning the mesh changes nothing either, as Apply > Rotation does.
 
-    Iron is a metal with some grey in its colour, so the rusty iron of 3-01 is iron too. Wood
+    Iron is a metal with some gray in its colour, so the rusty iron of 3-01 is iron too. Wood
     is no metal, and at least half of its colours are brown.
     """
     metal = look == "iron"
@@ -3742,8 +3742,8 @@ def material_look(context, name: str, part: str, at: list, look: str, places: li
                 colors = _colors_behind(_colour_input(shader))
                 if colors is None:
                     continue
-                if metal and not any(map(_is_grey, colors)):
-                    return False, f"{uses}, which is not grey"
+                if metal and not any(map(_is_gray, colors)):
+                    return False, f"{uses}, which is not gray"
                 if not metal and sum(map(_is_brown, colors)) < max(1, len(colors) / 2):
                     return False, f"{uses}, which is not brown"
         return OK
@@ -3803,7 +3803,7 @@ def _colors_behind(socket) -> list[tuple] | None:
     return colors
 
 
-def _is_grey(color: tuple) -> bool:
+def _is_gray(color: tuple) -> bool:
     return max(color) - min(color) <= 0.15
 
 
@@ -5571,7 +5571,7 @@ def only_lights(context, lights: list[str], world: float = 0.02) -> Result:
     if found is None:
         return False, "The world has more than a plain color, so its light can't be measured"
     if found > world:
-        return False, "The world gives light of its own, so the shadows are grey and not dark"
+        return False, "The world gives light of its own, so the shadows are gray and not dark"
     return OK
 
 
@@ -5956,7 +5956,7 @@ def relief(context, name: str, kind: str, across: list[float], up: list[float], 
     middle = _middle_across(obj, low, high)
 
     def depth(over, above) -> float | None:
-        """How far towards the eye the surface lies there, or None beside the model."""
+        """How far toward the eye the surface lies there, or None beside the model."""
         start = Vector((middle.x, middle.y, low.z + above * height)) + right * over * height + eye * 10 * (high - low).length
         place, _normal, _index, _distance = tree.ray_cast(start, -eye)
         return None if place is None else (place - middle).dot(eye) / height

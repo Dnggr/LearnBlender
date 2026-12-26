@@ -15,7 +15,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. Click the coin and set End to 48. Press Space over the viewport. The coin spins and hops, as in many games. But look at the spin: it starts slowly, gets fast and stops. In each loop it stutters. The Timeline can't tell you why.",
+      "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. Click the coin and set End to 48. Press Space over the viewport. The coin spins and hops, as in many games. But look at the spin: it starts slowly, gets fast and stops. In each loop it stutters. The Timeline can't tell you why.",
       "key": "Space",
       "model": "low",
       "mode": "object",

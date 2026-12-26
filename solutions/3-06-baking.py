@@ -308,7 +308,7 @@ def build_shapes():
     uvs = {"map": [*common.uvs_of(stool.data), *common.uvs_of(stone.data)]}
     nowhere = Vector((0, 0, 0))
     wooden = [*first, *[nowhere] * len(second)]
-    shapes = {"grey": wooden, "nodes": wooden, "baked": wooden, "milestone": [*[nowhere] * len(first), *second]}
+    shapes = {"gray": wooden, "nodes": wooden, "baked": wooden, "milestone": [*[nowhere] * len(first), *second]}
     return (mesh, shapes, groups), {"paints": paints, "images": images, "uvs": uvs}
 
 
@@ -328,7 +328,7 @@ def export_shapes(path, lesson):
     ids, on_map = [step["id"] for step in lesson["steps"]], 0
     for step in lesson["steps"]:
         at = ids.index(step["id"])
-        wanted = "grey" if step["id"] in SOLID or at < ids.index(PREVIEW) else "baked" if at >= ids.index(WIRED) else "nodes"
+        wanted = "gray" if step["id"] in SOLID or at < ids.index(PREVIEW) else "baked" if at >= ids.index(WIRED) else "nodes"
         if step["model"] != wanted:
             common.fail(f"step {step['id']} shows {step['model']}, and the stool is at {wanted}")
     # The file that the learner has: nothing in its meshes is selected.
@@ -496,7 +496,7 @@ def prove_facts():
     stool.active_material.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1
     node = bake(stool, "Metal")
     proofs.append(expect("the mean color of a bake with Metallic at 1", set(common.colors_of(common.pixels_of(node.image))), {"#000000"}))
-    proofs += [prove_way_back(), *(facts.grey_in_solid_view(workspace, build_starter()[0].active_material) for workspace in ("UV Editing", "Layout"))]
+    proofs += [prove_way_back(), *(facts.gray_in_solid_view(workspace, build_starter()[0].active_material) for workspace in ("UV Editing", "Layout"))]
     return proofs
 
 

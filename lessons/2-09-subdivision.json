@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the block. The picture here already shows the block, as it looks after you load it in step 2.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the block. The picture here already shows the block, as it looks after you load it in step 2.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "block",
@@ -28,7 +28,7 @@
     },
     {
       "id": "s3",
-      "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the block and press the full stop key on the numpad. The block fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+      "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the block and press the period key on the numpad. The block fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "block",
@@ -223,7 +223,7 @@
           "main": true
         }
       ],
-      "how": "The modifier cuts each face in four and moves the new points towards a smooth shape. Each level does this once more: level 1 makes 24 faces of your six, and level 2 makes 96. In Blender the surface appears at once. The animation lets it grow only to show that it lies inside your block.",
+      "how": "The modifier cuts each face in four and moves the new points toward a smooth shape. Each level does this once more: level 1 makes 24 faces of your six, and level 2 makes 96. In Blender the surface appears at once. The animation lets it grow only to show that it lies inside your block.",
       "key": "Ctrl + 2",
       "menu": "Add Modifier > Generate > Subdivision Surface",
       "step": "s4"
@@ -436,7 +436,7 @@
       "hint": "If the check for the modifier fails, fix that first, because a block without it has corners. If it passes, a line runs up one side, across the top and down the other side, and holds the upright edges. In Edit Mode, press 2 on the number row, hold Alt and click that line, then press X and choose Edge Loops. Do the same for every line that crosses the top. Only the level lines close to the top and the underside stay."
     }
   ],
-  "hints": ["The modifier rounds every edge that nothing holds. The stone needs tight edges round its top and round its underside, and nothing else. So you need two support loops that lie level, and none that cross the top.", "Press Ctrl + 2 in Object Mode and choose Shade Smooth. Then go to Edit Mode. A loop cut runs across the edge under the mouse, so for a level line the mouse has to be over an upright edge, one of the four short ones at the corners. Slide one line close to the top and a second one close to the underside. The strip that is left there must be narrow: at most a sixth of the height of the block.", "Move the mouse over the block. Press the full stop key on the numpad (View > Frame Selected). Press Ctrl + 2. Right-click the block and choose Shade Smooth. Press Tab. Put the mouse over a short upright edge at a corner, press Ctrl + R and click once. Move the mouse up until the line is close to the top, and click. Press Ctrl + R over an upright edge again, click once, move the mouse down until the line is close to the underside, and click. Press Tab, then F2, type Stone and press Enter. Don't apply the modifier."],
+  "hints": ["The modifier rounds every edge that nothing holds. The stone needs tight edges round its top and round its underside, and nothing else. So you need two support loops that lie level, and none that cross the top.", "Press Ctrl + 2 in Object Mode and choose Shade Smooth. Then go to Edit Mode. A loop cut runs across the edge under the mouse, so for a level line the mouse has to be over an upright edge, one of the four short ones at the corners. Slide one line close to the top and a second one close to the underside. The strip that is left there must be narrow: at most a sixth of the height of the block.", "Move the mouse over the block. Press the period key on the numpad (View > Frame Selected). Press Ctrl + 2. Right-click the block and choose Shade Smooth. Press Tab. Put the mouse over a short upright edge at a corner, press Ctrl + R and click once. Move the mouse up until the line is close to the top, and click. Press Ctrl + R over an upright edge again, click once, move the mouse down until the line is close to the underside, and click. Press Tab, then F2, type Stone and press Enter. Don't apply the modifier."],
   "cards": [
     {
       "q": "What does a Subdivision Surface modifier do?",

@@ -2479,7 +2479,7 @@ class NarrowRingTests(unittest.TestCase):
         self.assertEqual(self.rings(), (True, ""))
 
     def test_ring_that_also_got_lower_ok(self):
-        # S without Shift + Z: the two lines of the ring also move towards each other.
+        # S without Shift + Z: the two lines of the ring also move toward each other.
         scenes.make_post({2: (0.5, 0.45), 3: (0.5, 0.55)})
         self.assertEqual(self.rings(), (True, ""))
 
@@ -3246,8 +3246,8 @@ class MaterialTests(unittest.TestCase):
             return self.colors()
 
         black, white, dark, light = (0, 0, 0), (1, 1, 1), BROWNS[0][:3], BROWNS[1][:3]
-        self.assertEqual(stops(black, white), (False, "The Color Ramp has only black, white or grey in it"))
-        self.assertIn("a stop is still black, white or grey", stops(dark, white)[1])
+        self.assertEqual(stops(black, white), (False, "The Color Ramp has only black, white or gray in it"))
+        self.assertIn("a stop is still black, white or gray", stops(dark, white)[1])
         self.assertIn("almost the same color", stops(dark, dark)[1])
         self.assertEqual(stops(dark, light), (True, ""))
         self.ramp.color_ramp.elements.new(0.5).color = (0, 0, 0, 1)

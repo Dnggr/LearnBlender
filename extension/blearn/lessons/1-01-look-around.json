@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Open Blender. A welcome picture covers the middle of the window. Click beside it, and it goes away. Now you see a grey cube, as in the picture on this page. The dashed lines here are a house. You load it in step 11.",
+      "text": "Open Blender. A welcome picture covers the middle of the window. Click beside it, and it goes away. Now you see a gray cube, as in the picture on this page. The dashed lines here are a house. You load it in step 11.",
       "key": "Left Click",
       "model": "cube",
       "mode": "object",
@@ -21,7 +21,7 @@
     },
     {
       "id": "s2",
-      "text": "The large area with the grid is the 3D viewport, your window into the 3D world. A new file has three things in it: a grey cube, and a camera and a light a little away from it. Each of them is called an object.",
+      "text": "The large area with the grid is the 3D viewport, your window into the 3D world. A new file has three things in it: a gray cube, and a camera and a light a little away from it. Each of them is called an object.",
       "model": "cube",
       "mode": "object",
       "select": ["cube"],
@@ -110,7 +110,7 @@
     },
     {
       "id": "s12",
-      "text": "At the top left of the viewport is a row of words, its menu. Click View there, then Frame Selected. The view goes closer, until the house and the boxes fill it. Your keyboard may have a numpad, the block of number keys on the right. Its full stop key does the same.",
+      "text": "At the top left of the viewport is a row of words, its menu. Click View there, then Frame Selected. The view goes closer, until the house and the boxes fill it. Your keyboard may have a numpad, the block of number keys on the right. Its period key does the same.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "yard",
@@ -225,7 +225,7 @@
     },
     {
       "id": "s23",
-      "text": "Click View, then Frame Selected. With a numpad, press the full stop key. The box fills the view, because only the box is selected.",
+      "text": "Click View, then Frame Selected. With a numpad, press the period key. The box fills the view, because only the box is selected.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "yard",
@@ -268,7 +268,7 @@
   "hotspots": [
     {
       "id": "cube",
-      "label": "Grey cube",
+      "label": "Gray cube",
       "at": [-0.7, -1, 0],
       "also": [[-0.7, -1, -0.7], [-0.7, -1, 0.7], [0, -1, -0.7], [0, -1, 0], [0, -1, 0.7], [0.7, -1, -0.7], [0.7, -1, 0], [0.7, -1, 0.7], [1, -0.7, -0.7], [1, -0.7, 0], [1, -0.7, 0.7], [1, 0, -0.7], [1, 0, 0], [1, 0, 0.7], [1, 0.7, -0.7], [1, 0.7, 0], [1, 0.7, 0.7], [-1, 0, -0.5], [-1, 0, 0.5], [0, 1, -0.5], [0, 1, 0.5], [0, 0, 1], [0.7, -0.7, 1], [-0.7, 0.7, 1]],
       "models": ["cube"],
@@ -357,7 +357,7 @@
     },
     {
       "problem": "Zooming gets slower and slower and then stops, or the view orbits round a point far from your object.",
-      "fix": "The view has reached the point that it turns round, and it can't go past that point. Click the object you want to see and choose View > Frame Selected. With a numpad, press the full stop key. The object is now the middle of the view, and zooming works again."
+      "fix": "The view has reached the point that it turns round, and it can't go past that point. Click the object you want to see and choose View > Frame Selected. With a numpad, press the period key. The object is now the middle of the view, and zooming works again."
     },
     {
       "problem": "A key does nothing.",
@@ -392,7 +392,7 @@
       "fix": "Click the one object you want. A click selects it and lets go of all the others. Click an empty place to select nothing."
     },
     {
-      "problem": "The house stands inside a grey cube.",
+      "problem": "The house stands inside a gray cube.",
       "fix": "The cube of the new file was still there when you loaded the starter file. Click the cube and press Delete with the mouse over the viewport. The house and the boxes stay."
     },
     {
@@ -408,7 +408,7 @@
       "label": "The house of the starter file is in the scene",
       "name": "House",
       "mesh": true,
-      "hint": "Move the mouse over the 3D viewport and press N. Click the Blearn tab, pick this lesson and press Load starter file. In a new file, click the grey cube and press Delete first."
+      "hint": "Move the mouse over the 3D viewport and press N. Click the Blearn tab, pick this lesson and press Load starter file. In a new file, click the gray cube and press Delete first."
     },
     {
       "rule": "objects_in_place",
@@ -420,7 +420,7 @@
         "Box C": [[-2.5, 0.1, 0], [-1.9, 0.7, 0.6]],
         "Box D": [[0.1, 1.7, 0], [0.7, 2.34, 0.6]]
       },
-      "hint": "Looking around never moves an object. If it just happened, move the mouse over the viewport and press Ctrl + Z until the object is back in its place. If that does not help, choose File > New > General, click the grey cube, press Delete and load the starter file again."
+      "hint": "Looking around never moves an object. If it just happened, move the mouse over the viewport and press Ctrl + Z until the object is back in its place. If that does not help, choose File > New > General, click the gray cube, press Delete and load the starter file again."
     },
     {
       "rule": "only_selected",
@@ -437,7 +437,7 @@
     {
       "rule": "selection_fills_view",
       "label": "The selected box fills the view",
-      "hint": "Click the box and choose View > Frame Selected. With a numpad, press the full stop key. You may zoom out a little after that, but the box must stay in the middle of the view. If the viewport looks through the camera, choose a side in View > Viewpoint first."
+      "hint": "Click the box and choose View > Frame Selected. With a numpad, press the period key. You may zoom out a little after that, but the box must stay in the middle of the view. If the viewport looks through the camera, choose a side in View > Viewpoint first."
     }
   ],
   "hints": [

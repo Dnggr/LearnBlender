@@ -26,7 +26,7 @@
     },
     {
       "id": "s3",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The cube would hide the new models.",
       "key": "Delete",
       "model": "bare",
       "mode": "object"
@@ -48,7 +48,7 @@
     },
     {
       "id": "s6",
-      "text": "Look at the Properties editor at the right edge of the window. Click the Material icon, the small ball, and press New. The wall has a material now. It still looks grey.",
+      "text": "Look at the Properties editor at the right edge of the window. Click the Material icon, the small ball, and press New. The wall has a material now. It still looks gray.",
       "menu": "Properties editor > Material tab > New",
       "model": "bare",
       "mode": "object",
@@ -103,7 +103,7 @@
     },
     {
       "id": "s9",
-      "text": "Click Downloads in the list on the left side of that window. Click bricks.png, then press Open Image at the bottom right. The window closes. The wall is still grey, because you are in Solid view, and that view leaves pictures out.",
+      "text": "Click Downloads in the list on the left side of that window. Click bricks.png, then press Open Image at the bottom right. The window closes. The wall is still gray, because you are in Solid view, and that view leaves pictures out.",
       "menu": "Open Image, in the file window",
       "model": "bare",
       "mode": "object"
@@ -193,7 +193,7 @@
     },
     {
       "id": "s18",
-      "text": "Click UV Editing in the row at the top of the window. The left half shows the UV map of the wall, with the bricks behind it. No bricks? Click the picture icon at the top of the left half and choose bricks.png. The right half is in Solid view, so the wall is grey there.",
+      "text": "Click UV Editing in the row at the top of the window. The left half shows the UV map of the wall, with the bricks behind it. No bricks? Click the picture icon at the top of the left half and choose bricks.png. The right half is in Solid view, so the wall is gray there.",
       "menu": "UV Editing, in the row at the top of the window",
       "model": "bare",
       "mode": "edit",
@@ -255,7 +255,7 @@
       "step": "s2"
     },
     {
-      "id": "grey",
+      "id": "gray",
       "label": "Plain box",
       "at": [0, -0.1, 0.5],
       "also": [
@@ -470,7 +470,7 @@
       "fix": "Your browser may have saved it in another folder. In the browser, open the list of downloads and look where the file is. Then go to that folder in Blender's window. You can also save the picture again with the button in step 1."
     },
     {
-      "problem": "The wall stays grey after you opened the picture.",
+      "problem": "The wall stays gray after you opened the picture.",
       "fix": "You are still in Solid view. Move the mouse over the viewport, press Z and click Material Preview. The first time, Blender may need a few seconds."
     },
     {

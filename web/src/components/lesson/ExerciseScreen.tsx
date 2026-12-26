@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 import type { Lesson } from "@/lib/lessons";
+import { wholeIds } from "@/lib/wholeIds";
 import { ScreenTitle, Section } from "../LessonParts";
 import { Icon } from "../ui";
 import { usePassed } from "../usePassed";
@@ -19,7 +20,7 @@ interface ExerciseScreenProps {
 /** The exercise: each line is a paragraph, and lines that begin with "- " are a list together. */
 function Task({ text }: { text: string }) {
   const parts: (string | string[])[] = [];
-  for (const line of text.split("\n")) {
+  for (const line of wholeIds(text).split("\n")) {
     const last = parts.at(-1);
     if (!line.startsWith("- ")) parts.push(line);
     else if (Array.isArray(last)) last.push(line.slice(2));
@@ -104,7 +105,7 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
             {hints.slice(0, hintsShown).map((hint, i) => (
               <li key={hint} tabIndex={-1} className="mt-3 rounded-md bg-card p-4 leading-relaxed">
                 <span className="block text-sm font-semibold text-muted">Hint {i + 1}</span>
-                {hint}
+                {wholeIds(hint)}
               </li>
             ))}
           </ol>

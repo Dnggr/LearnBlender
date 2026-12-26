@@ -97,7 +97,7 @@ def export_build(
 
     `paints` maps the name of a shape to what its faces look like: a paint from `paint_of`
     for a group of faces, or for `*`, which is every face whose group has none. The site
-    draws a face without a paint in its plain grey.
+    draws a face without a paint in its plain gray.
 
     `cage` maps the name of a shape to the groups of faces that are the mesh itself, where a
     modifier makes a whole new surface of it, as Subdivision Surface does. `by_modifier`

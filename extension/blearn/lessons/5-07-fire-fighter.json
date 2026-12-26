@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Now you build a whole character for your game: a fighter of the fire element, 1.8 m high plus the flame on the head. All of it grows out of one cube. In a new file, click the grey cube, press F2, type Fighter and press Enter.",
+      "text": "Now you build a whole character for your game: a fighter of the fire element, 1.8 m high plus the flame on the head. All of it grows out of one cube. In a new file, click the gray cube, press F2, type Fighter and press Enter.",
       "key": "F2",
       "model": "start",
       "mode": "object"
@@ -779,7 +779,7 @@
     },
     {
       "problem": "The size of the head jumps when you scale it.",
-      "fix": "The pivot point must be Median Point. Press the full stop key on the main keyboard, not the numpad, and choose it. With Clipping on, the middle stays where it is."
+      "fix": "The pivot point must be Median Point. Press the period key on the main keyboard, not the numpad, and choose it. With Clipping on, the middle stays where it is."
     },
     {
       "problem": "The fighter has black stripes or dark faces.",

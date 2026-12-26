@@ -441,7 +441,7 @@ def prove_facts():
     image = bpy.data.images["Shield paint"]
     proofs.append(expect("the picture after Save All Images", (bool(image.packed_file), image.is_dirty, image.filepath), (True, False, "")))
     proofs.append(expect("the shield, which had no material, has", [node.bl_label for node in shield.active_material.node_tree.nodes if node.bl_idname == "ShaderNodeTexImage"], ["Image Texture"]))
-    proofs.append(facts.grey_in_solid_view("Layout", shield.active_material))
+    proofs.append(facts.gray_in_solid_view("Layout", shield.active_material))
     return proofs
 
 

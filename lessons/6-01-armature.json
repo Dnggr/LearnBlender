@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "A mesh can't move by itself. It needs a skeleton, just like you. In Blender the skeleton is called an armature, and it is made of bones. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the fire fighter of lesson 5-07 as one mesh.",
+      "text": "A mesh can't move by itself. It needs a skeleton, just like you. In Blender the skeleton is called an armature, and it is made of bones. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the fire fighter of lesson 5-07 as one mesh.",
       "model": "body",
       "mode": "object",
       "select": ["fighter"],

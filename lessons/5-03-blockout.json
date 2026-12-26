@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Every character starts with boxes. A blockout answers the big questions first: how high, how wide, how long are the legs? In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get a ladder of 1.8 m. From one rung to the next is one head. A grown person is seven and a half heads high.",
+      "text": "Every character starts with boxes. A blockout answers the big questions first: how high, how wide, how long are the legs? In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a ladder of 1.8 m. From one rung to the next is one head. A grown person is seven and a half heads high.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "guide",

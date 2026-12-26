@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the board. The picture here already shows the board, as it looks after you load it in step 2.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the board. The picture here already shows the board, as it looks after you load it in step 2.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "board",
@@ -28,7 +28,7 @@
     },
     {
       "id": "s3",
-      "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the board and press the full stop key on the numpad. The board fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+      "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the board and press the period key on the numpad. The board fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "board",
@@ -347,7 +347,7 @@
   "hints": [
     "Battlements are strips along the top of the wall that go up, with strips in between that stay down. So the top needs cut lines first, and this time the lines run the other way than on the bookshelf.",
     "Count what you need from left to right: battlement, gap, battlement, gap, battlement, gap, battlement. That is seven equal strips. The number of cuts is always one less than the number of strips. To get upright lines, put the mouse over one of the long edges at the top before you press Ctrl + R.",
-    "Move the mouse over the board. Press the full stop key on the numpad (View > Frame Selected). Press Tab. Put the mouse over a long top edge, press Ctrl + R, type 6, click left, then click right. Press 3. On top of the wall, click the first strip, then Shift-click the third, the fifth and the seventh. Press E, type 0.2 and press Enter. Press Tab, then press F2 and name it Wall."
+    "Move the mouse over the board. Press the period key on the numpad (View > Frame Selected). Press Tab. Put the mouse over a long top edge, press Ctrl + R, type 6, click left, then click right. Press 3. On top of the wall, click the first strip, then Shift-click the third, the fifth and the seventh. Press E, type 0.2 and press Enter. Press Tab, then press F2 and name it Wall."
   ],
   "cards": [
     { "q": "Loop cut hotkey", "a": "Ctrl + R in Edit Mode" },

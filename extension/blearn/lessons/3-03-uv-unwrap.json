@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The cube would hide the new models.",
       "key": "Delete",
       "model": "crate",
       "mode": "object"
@@ -56,7 +56,7 @@
     },
     {
       "id": "s6",
-      "text": "Keep the mouse over the right half and press the full stop key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the right half.",
+      "text": "Keep the mouse over the right half and press the period key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the right half.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "crate",
@@ -319,7 +319,7 @@
     },
     {
       "id": "s31",
-      "text": "Click Layout in the row at the top of the window. The crate is grey here, because Layout is in Solid view. Now go on to Your turn and unwrap the barrel.",
+      "text": "Click Layout in the row at the top of the window. The crate is gray here, because Layout is in Solid view. Now go on to Your turn and unwrap the barrel.",
       "menu": "Layout, in the row at the top of the window",
       "model": "apart",
       "mode": "object"
@@ -594,7 +594,7 @@
       "fix": "Blender found no way to open the model, because it has no seams or too few. Mark seams first. Then press A, then U, and unwrap again."
     },
     {
-      "problem": "You unwrapped the grey cube of a new file and nothing seemed to change.",
+      "problem": "You unwrapped the gray cube of a new file and nothing seemed to change.",
       "fix": "Models from the Add menu come with a UV map, and the cube has a cross already. Nothing went wrong. The crate of this lesson was made without a map, so you can see the difference."
     },
     {
@@ -695,7 +695,7 @@
   "hints": [
     "A tin can comes apart in three pieces: two round ends, and one side. The two ends come off with a cut all the way round. The side is still a closed tube then. It needs one more cut before it can lie flat.",
     "Work in UV Editing, in the right half, with edge select. Alt + Click selects a whole line. The upper rim and the lower rim are one line each. The third seam is one upright line from rim to rim, best at the back where nobody looks. Mark all three with Ctrl + E, and don't forget to select everything before you unwrap.",
-    "Click the barrel and click UV Editing at the top of the window. Move the mouse over the right half. Press A and then the full stop key on the numpad, to see the barrel up close. Press 2. Hold Alt and click an edge of the upper rim. Press Ctrl + E and choose Mark Seam. Hold Alt and click an edge of the lower rim, press Ctrl + E and choose Mark Seam. Hold Alt and click an upright line, about halfway up the barrel. It is selected from rim to rim. Press Ctrl + E and choose Mark Seam. Press A, then U, and choose Unwrap Angle Based."
+    "Click the barrel and click UV Editing at the top of the window. Move the mouse over the right half. Press A and then the period key on the numpad, to see the barrel up close. Press 2. Hold Alt and click an edge of the upper rim. Press Ctrl + E and choose Mark Seam. Hold Alt and click an edge of the lower rim, press Ctrl + E and choose Mark Seam. Hold Alt and click an upright line, about halfway up the barrel. It is selected from rim to rim. Press Ctrl + E and choose Mark Seam. Press A, then U, and choose Unwrap Angle Based."
   ],
   "cards": [
     {

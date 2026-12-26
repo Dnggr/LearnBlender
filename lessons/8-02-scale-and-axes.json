@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the grey cube and load the starter file. Click the chest and press N. In Blender and in Unity, 1 is one meter. The grey box is 1.8 meters high, as tall as your fighter. The chest is 1.8 meters long and over a meter high. Nobody could look into it.",
+      "text": "In a new file, delete the gray cube and load the starter file. Click the chest and press N. In Blender and in Unity, 1 is one meter. The gray box is 1.8 meters high, as tall as your fighter. The chest is 1.8 meters long and over a meter high. Nobody could look into it.",
       "key": "N",
       "model": "start",
       "mode": "object",

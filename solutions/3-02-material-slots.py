@@ -58,7 +58,7 @@ HANDLE, RING = (0.03, 0.04, 0.96), (0.05, 0.0, 0.08)
 
 WOOD, IRON, DARK_WOOD, GREEN, OLD_PAINT = "#8A5A2B", "#7A7D82", "#5A3417", "#3F6B4F", "#A33B2E"
 # The moments of the lesson where the picture changes: the step that starts each one, and its shape.
-STAGES = (("s1", "grey"), ("s5", "wooden"), ("s19", "banded"), ("s25", "dark"), ("s29", "finished"))
+STAGES = (("s1", "gray"), ("s5", "wooden"), ("s19", "banded"), ("s25", "dark"), ("s29", "finished"))
 MODELS = tuple(name for _step, name in STAGES)
 CRATE_GROUPS = ("wood", "lower_band", "upper_band", "band_edges")
 BAND_GROUPS = CRATE_GROUPS[1:]
@@ -792,7 +792,7 @@ def prove_wrong(lesson, starter) -> list[str]:
 
     hammer = good_hammer(starter)
     set_look(hammer.material_slots[1].material, metallic=0)
-    bad("grey without Metallic", "head", "ring")
+    bad("gray without Metallic", "head", "ring")
 
     crate, _box, hammer = after_steps(starter)
     crate.active_material_index = 0

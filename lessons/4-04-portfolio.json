@@ -595,7 +595,7 @@
   ],
   "hints": [
     "Say in one sentence what the picture is about. Then go in this order: camera, key, fill, rim, blur. Look at the picture after each one, and don't start the next before you like it.",
-    "The mood comes from the key light most of all. A low, warm and small lamp is an evening sun. A high, cold and large lamp is a grey morning. If you move the camera to the other side, the lamps must move too, because left, right and behind are as the camera sees them.",
+    "The mood comes from the key light most of all. A low, warm and small lamp is an evening sun. A high, cold and large lamp is a gray morning. If you move the camera to the other side, the lamps must move too, because left, right and behind are as the camera sees them.",
     "For an evening sun, start from the plan. Camera: Location -2.6, -3.7 and 1.1, then Rotation 84, 0 and -35. Key: Location 1.8, -2.4 and 1.6, Power 160 W, Size 0.4 m, Temperature 2800. Fill: Location -2.4, -2 and 2, Power 20 W, Temperature 10000. Rim: Location 0.6, 2.4 and 2.6, Power 160 W, Temperature 6500. Turn each lamp to the brazier: click it in the Outliner, press Shift + T with the mouse over the brazier and click the brazier. Then save, render and save the picture."
   ],
   "cards": [

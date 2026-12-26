@@ -244,8 +244,8 @@ Lesson 2-10, clean topology:
 
 Lesson 3-01, shader nodes:
 
-- [ ] The colour picker has a Hex field as the steps describe
-- [ ] The Color Ramp shows the stop number, "Pos", the colour field below it, and a + button
+- [ ] The color picker has a Hex field as the steps describe
+- [ ] The Color Ramp shows the stop number, "Pos", the color field below it, and a + button
 - [ ] The small dot beside Base Color in the Material tab opens a node list
 - [ ] A node dropped on a wire lights it up and lands with Factor in and Color out
 - [ ] Double-clicking the name in the material slot list renames it
@@ -278,12 +278,12 @@ Lesson 1-05, saving. The first point decides whether the exercise can pass at al
 
 Lesson 1-06, the level 1 project:
 
-- [ ] S 0.75 on the grey cube; Shift + D then Enter; typing in the Item tab; the M > New Collection box
+- [ ] S 0.75 on the gray cube; Shift + D then Enter; typing in the Item tab; the M > New Collection box
 - [ ] How the longer hints fit in the narrow panel; the pile built from the third hint gives 20 of 20
 
 Lessons 2-01 to 2-11, going close:
 
-- [ ] Four notches of the wheel away from you in 2-01 leave the finished crystal in the view; six towards you in 2-11 leave the whole brazier in it. A script proves both for a viewport of 1574 x 954 pixels; a touchpad and a smaller window are not tried
+- [ ] Four notches of the wheel away from you in 2-01 leave the finished crystal in the view; six toward you in 2-11 leave the whole brazier in it. A script proves both for a viewport of 1574 x 954 pixels; a touchpad and a smaller window are not tried
 
 Lesson 2-05, loop cut:
 
@@ -293,7 +293,7 @@ Lesson 2-08, array:
 
 - [ ] Add Modifier > Generate > Array adds the modifier in one click, with the panel as described (5.2 has a new Array and "Array (Legacy)")
 - [ ] The Offset Method buttons and the Shape field; the Merge tick box on the closed panel title
-- [ ] Ctrl + A applies with the mouse over the panel; the full stop key on the numpad frames the fence
+- [ ] Ctrl + A applies with the mouse over the panel; the period key on the numpad frames the fence
 - [ ] The Check button on a column built by hand
 
 Lesson 2-09, subdivision:
@@ -417,7 +417,7 @@ Lesson 5-05, a hand from one cube:
 
 - [ ] Ctrl + R over the long upper edge gives upright lines, and the wheel changes how many
 - [ ] I, I, then a number insets each face by itself
-- [ ] The full stop key on the main keyboard opens the pivot menu with Individual Origins and Median Point
+- [ ] The period key on the main keyboard opens the pivot menu with Individual Origins and Median Point
 - [ ] R, then Y, then -45 turns the end of the thumb up to the right
 - [ ] After the turn with R, E moves the thumb along the way its end looks
 - [ ] A glove made by hand passes 10 of 10
@@ -467,7 +467,7 @@ Lesson 6-04, constraints:
 - [ ] R on the left knee stops at 0 with Affect Transform on, also when you type -100
 - [ ] Ctrl + Tab in Edit Mode of an armature opens a ring with Pose Mode in it (6-04 and 6-05)
 - [ ] After E, a click on the middle of the new bone selects all of it, and F2 names it (6-04 and 6-05)
-- [ ] In Edit Mode, a selected bone that is connected colors the ball it shares with its parent. In Pose Mode that ball stays grey (6-01 to 6-07)
+- [ ] In Edit Mode, a selected bone that is connected colors the ball it shares with its parent. In Pose Mode that ball stays gray (6-01 to 6-07)
 - [ ] A rig made by hand passes 7 of 7
 
 Lesson 6-05, Inverse Kinematics:

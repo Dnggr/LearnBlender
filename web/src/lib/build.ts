@@ -47,8 +47,8 @@ export interface Build {
   /** How much each vertex follows the selected bone, from 0 to 1, by the name of each shape that Weight Paint shows. */
   weights?: Record<string, number[]>;
   /**
-   * What the faces look like, by the name of each shape that is not all grey, then by group of faces. `*` is
-   * every face whose group is not named. A face without a paint is the plain grey. See paint.ts.
+   * What the faces look like, by the name of each shape that is not all gray, then by group of faces. `*` is
+   * every face whose group is not named. A face without a paint is the plain gray. See paint.ts.
    */
   paints?: Record<string, Record<string, Paint>>;
   /** The pictures that a paint can name, all of one size. See paint.ts. */

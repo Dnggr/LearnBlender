@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "A face has to blink, speak and shout, so it needs rings of faces round the eyes and the mouth. In a new file, click the grey cube. Press F2, type Head and press Enter.",
+      "text": "A face has to blink, speak and shout, so it needs rings of faces round the eyes and the mouth. In a new file, click the gray cube. Press F2, type Head and press Enter.",
       "key": "F2",
       "model": "start",
       "mode": "object",

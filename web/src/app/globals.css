@@ -4,7 +4,7 @@
 @custom-variant beside (@media (width >= 35rem) and (width < 48rem) and (height < 30rem));
 
 /*
- * Blender's greys. Orange (`select`) means selected and blue (`accent`) means the control you are on.
+ * Blender's grays. Orange (`select`) means selected and blue (`accent`) means the control you are on.
  * Nothing else is orange or blue. lib/ui/colors.ts repeats the few that are needed outside CSS.
  */
 :root {
@@ -24,7 +24,7 @@
   --muted: #a9a9a9;
   --line: rgba(255, 255, 255, 0.1);
   --accent: #4772b3;
-  /* links and small blue text, because `accent` is too dark for text on grey */
+  /* links and small blue text, because `accent` is too dark for text on gray */
   --accent-text: #8fb4ee;
   --select: #ff9a2e;
   --good: #8cc152;

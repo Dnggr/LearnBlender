@@ -614,7 +614,7 @@ def prove_starter(starter):
     facts = [
         expect("the starter object is named", block.name, "Block"),
         expect("the block reaches, along X, Y and Z", reach(block), [(-0.5, 0.5), (-0.5, 0.5), (0, 1)]),
-        expect("the grey cube of a new file reaches", reach(cube), [(-1, 1), (-1, 1), (-1, 1)]),
+        expect("the gray cube of a new file reaches", reach(cube), [(-1, 1), (-1, 1), (-1, 1)]),
     ]
     bpy.data.objects.remove(cube)
     tab(block)

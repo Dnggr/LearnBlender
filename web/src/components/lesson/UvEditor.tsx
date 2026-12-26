@@ -8,7 +8,7 @@ import { COLOR } from "../viewport/drawing";
 import type { Player } from "../viewport/usePlayer";
 
 /** Blender's own colors in the UV Editor, from the theme of 5.2.6. The orange is the one of the 3D view. */
-const UV_COLOR = { back: "#303030", grid: "#424242", fine: "#363636", border: "#6c6c6c", line: "#c0c0c0", dimLine: "#8c8c8c", grey: "#707070", stretch: "#0000bc" };
+const UV_COLOR = { back: "#303030", grid: "#424242", fine: "#363636", border: "#6c6c6c", line: "#c0c0c0", dimLine: "#8c8c8c", gray: "#707070", stretch: "#0000bc" };
 /** How strong the fill of a face is. */
 const FILL = { plain: 0.04, selected: 0.24, stretch: 0.9 };
 /** Around the square, in pixels. Below it is room for the name of the editor. */
@@ -85,7 +85,7 @@ function draw(context: CanvasRenderingContext2D, drawing: UvDrawing, at: (place:
   context.lineCap = "round";
   for (const { ends } of lines) {
     stroke(ends, "#000", 3, editing);
-    stroke(ends, UV_COLOR.grey, 1, 1 - editing);
+    stroke(ends, UV_COLOR.gray, 1, 1 - editing);
   }
   // Selected lines come last, so that they lie over the others.
   const plain = dots > 0 ? UV_COLOR.line : UV_COLOR.dimLine;

@@ -663,7 +663,7 @@ def prove_keys():
             (),
         ),
         (
-            "the full stop key opens the pivot menu",
+            "the period key opens the pivot menu",
             view,
             "wm.call_menu_pie",
             "PERIOD",

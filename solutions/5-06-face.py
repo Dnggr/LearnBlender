@@ -22,7 +22,7 @@ import studio  # noqa: E402
 from replay import Replay, choose, cut  # noqa: E402
 
 LESSON_ID = "5-06-face"
-BLACK, GREY = "#16181D", "#8E929C"
+BLACK, GRAY = "#16181D", "#8E929C"
 
 
 def smooth_of(obj, name):
@@ -75,7 +75,7 @@ def export(path):
     shapes["head"] = layers.shape(head=True, eyeballs=True)
     shapes["rounded"] = shapes["smooth"] = layers.shape(skin=True, eyeballs=True)
     shapes["ogre"] = layers.shape(ogre=True, ogre_eyes=True)
-    grey, black = ({"color": color, "metallic": 0, "roughness": rough} for color, rough in ((GREY, 0.6), (BLACK, 0.2)))
+    gray, black = ({"color": color, "metallic": 0, "roughness": rough} for color, rough in ((GRAY, 0.6), (BLACK, 0.2)))
     mesh = layers.mesh()
 
     def lines(axis, count, first, size):
@@ -88,7 +88,7 @@ def export(path):
     }
     common.export_build(
         path, mesh, shapes, layers.groups, smooth=["smooth"], clay=["smooth"],
-        paints={name: {"*": grey, **({} if name in ("ball", "one_eye") else {"eye_first": black, "eye_copy": black, "ogre_eyes": black})} for name in shapes},
+        paints={name: {"*": gray, **({} if name in ("ball", "one_eye") else {"eye_first": black, "eye_copy": black, "ogre_eyes": black})} for name in shapes},
         objects={"head": [*groups, "skin"], "eye_first": ["eye_first"], "eye_copy": ["eye_copy"], "ogre": ["ogre"], "ogre_eyes": ["ogre_eyes"]},
         edge_groups=loops, vertex_groups={"jaw_points": grown.points["jaw_points"]}, apart=["start"],
     )

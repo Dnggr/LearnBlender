@@ -12,9 +12,9 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The cube would hide the new models.",
       "key": "Delete",
-      "model": "grey",
+      "model": "gray",
       "mode": "object",
       "select": []
     },
@@ -23,7 +23,7 @@
       "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A door and a stone appear. Each of them is there twice, one inside the other: a model with many faces and a plain box. This page shows only the two doors. The stones are for Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
-      "model": "grey",
+      "model": "gray",
       "mode": "object",
       "select": ["door_high", "door_low"],
       "active": "door_high"
@@ -32,7 +32,7 @@
       "id": "s3",
       "text": "Find the Outliner, the list of names at the top right of the window. Click Door high in it. You use the list in this lesson, because in the viewport you can't click a box that is inside another model.",
       "key": "Left Click",
-      "model": "grey",
+      "model": "gray",
       "mode": "object",
       "select": ["door_high"],
       "active": "door_high",
@@ -60,7 +60,7 @@
       "id": "s5",
       "text": "Press Tab again to leave Edit Mode.",
       "key": "Tab",
-      "model": "grey",
+      "model": "gray",
       "mode": "object",
       "select": ["door_high"],
       "active": "door_high"
@@ -70,7 +70,7 @@
       "text": "Press H. The detailed door is hidden. What is left is Door low, a box with 6 faces. A game draws it without any effort, but it looks dull.",
       "key": "H",
       "menu": "Object > Show/Hide > Hide Selected",
-      "model": "plain_grey",
+      "model": "plain_gray",
       "mode": "object",
       "select": []
     },
@@ -79,7 +79,7 @@
       "text": "Press Alt + H. The detailed door is back. You are going to make a picture of it that says for every point which way the surface leans. The box gets this picture, and then the light falls on it as on the detailed door. Such a picture is called a normal map. A normal is the direction that a face looks in.",
       "key": "Alt + H",
       "menu": "Object > Show/Hide > Show Hidden Objects",
-      "model": "grey",
+      "model": "gray",
       "mode": "object",
       "select": ["door_high"],
       "active": "door_high"
@@ -88,7 +88,7 @@
       "id": "s8",
       "text": "Click Door low in the Outliner. The picture belongs in the material of the box.",
       "key": "Left Click",
-      "model": "grey",
+      "model": "gray",
       "mode": "object",
       "select": ["door_low"],
       "active": "door_low",
@@ -105,7 +105,7 @@
     },
     {
       "id": "s9",
-      "text": "Click Shading in the row at the top of the window. Move the mouse over the large view in the middle and press the full stop key on the numpad to see the door up close. No numpad? Choose View > Frame Selected at the top of this view. The doors are painted green-grey. You still see the detailed door, because it covers the box.",
+      "text": "Click Shading in the row at the top of the window. Move the mouse over the large view in the middle and press the period key on the numpad to see the door up close. No numpad? Choose View > Frame Selected at the top of this view. The doors are painted green-gray. You still see the detailed door, because it covers the box.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "iron",
@@ -523,7 +523,7 @@
       "id": "s30",
       "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map of the box over it. Another picture there? Click the picture icon at the top of the left half and choose Door normal. The right half is in Solid view, so the door is plain.",
       "menu": "UV Editing, in the row at the top of the window",
-      "model": "plain_grey",
+      "model": "plain_gray",
       "mode": "edit",
       "select": [],
       "active": "door_low",
@@ -534,7 +534,7 @@
       "text": "Choose Image > Save As at the top of the left half. Pick a folder, type door_normal.png as the name at the bottom and press Save As Image. In a game engine you use this file as the normal map of the door.",
       "key": "Shift + Alt + S",
       "menu": "Image > Save As",
-      "model": "plain_grey",
+      "model": "plain_gray",
       "mode": "edit",
       "select": [],
       "active": "door_low",
@@ -544,7 +544,7 @@
       "id": "s32",
       "text": "Click Layout in the row at the top of the window. The door is plain here too, because Solid view leaves normal maps out.",
       "menu": "Layout, in the row at the top of the window",
-      "model": "plain_grey",
+      "model": "plain_gray",
       "mode": "object",
       "select": ["door_low"],
       "active": "door_low"
@@ -579,7 +579,7 @@
         [-0.385, -0.0902, 1.245],
         [0.385, -0.0902, 1.245]
       ],
-      "models": ["grey", "faces", "iron"],
+      "models": ["gray", "faces", "iron"],
       "how": "Each rivet has 48 faces of its own. There are 18 of them, so the rivets alone cost more faces than a whole chair. You make such a model only once, bake it, and never put it into the game.",
       "step": "s4"
     },
@@ -587,7 +587,7 @@
       "id": "box",
       "label": "Plain box",
       "at": [0, -0.047, 0.45],
-      "models": ["plain_grey", "plain"],
+      "models": ["plain_gray", "plain"],
       "how": "This box is all that the game has to draw: 6 faces. It is 3 millimeters smaller than the detailed door on every side, so it is hidden inside. The two models must be in the same place, or the details land in the wrong spot.",
       "step": "s6"
     },

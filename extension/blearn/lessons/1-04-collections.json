@@ -19,7 +19,7 @@
     },
     {
       "id": "s2",
-      "text": "A new file has a grey cube in the middle of the grid. It would be in the way. Click the cube. Keep the mouse over the 3D viewport and press Delete. The cube is gone.",
+      "text": "A new file has a gray cube in the middle of the grid. It would be in the way. Click the cube. Keep the mouse over the 3D viewport and press Delete. The cube is gone.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "yard",
@@ -568,7 +568,7 @@
       "rule": "objects_named",
       "label": "The six objects of the starter file are there",
       "wanted": ["Red Crate", "Red Barrel", "Blue Crate", "Blue Barrel", "Yellow Crate", "Yellow Barrel"],
-      "hint": "The starter file has six objects: Red Crate, Red Barrel, Blue Crate, Blue Barrel, Yellow Crate and Yellow Barrel. Choose File > New > General, delete the grey cube, load the starter file again and don't delete or rename any of them."
+      "hint": "The starter file has six objects: Red Crate, Red Barrel, Blue Crate, Blue Barrel, Yellow Crate and Yellow Barrel. Choose File > New > General, delete the gray cube, load the starter file again and don't delete or rename any of them."
     },
     {
       "rule": "collection_exists",

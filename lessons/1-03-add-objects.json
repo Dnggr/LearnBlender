@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. A grey cube stands in the middle. Its orange outline means that it is selected.",
+      "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. A gray cube stands in the middle. Its orange outline means that it is selected.",
       "menu": "File > New > General",
       "model": "cube",
       "mode": "object",
@@ -161,7 +161,7 @@
   "hotspots": [
     {
       "id": "cube",
-      "label": "Grey cube",
+      "label": "Gray cube",
       "at": [-0.7, -1, 0],
       "also": [[-0.7, -1, -0.7], [-0.7, -1, 0.7], [0, -1, -0.7], [0, -1, 0], [0, -1, 0.7], [0.7, -1, -0.7], [0.7, -1, 0], [0.7, -1, 0.7], [1, -0.7, -0.7], [1, -0.7, 0], [1, -0.7, 0.7], [1, 0, -0.7], [1, 0, 0], [1, 0, 0.7], [1, 0.7, -0.7], [1, 0.7, 0], [1, 0.7, 0.7], [-1, -0.5, -0.5], [-1, -0.5, 0.5], [-1, 0.5, -0.5], [-1, 0.5, 0.5], [-0.5, 1, -0.5], [-0.5, 1, 0.5], [0.5, 1, -0.5], [0.5, 1, 0.5], [0.85, -0.85, 1], [-0.85, -0.85, 1], [0.85, 0.85, 1], [-0.85, 0.85, 1], [0, 0, -1]],
       "models": ["cube", "inside", "beside", "eight", "post", "doubled", "pair"],
@@ -400,7 +400,7 @@
       "rule": "stands_free",
       "label": "No crate is inside another object",
       "name": "Crate",
-      "hint": "If one of the two is a copy that you did not move, click its name in the Outliner. Move the mouse over the 3D viewport and press G, then X. Type 5 and press Enter. That moves it past the others. If one of the two is the grey cube of the new file, click its name and press Delete."
+      "hint": "If one of the two is a copy that you did not move, click its name in the Outliner. Move the mouse over the 3D viewport and press G, then X. Type 5 and press Enter. That moves it past the others. If one of the two is the gray cube of the new file, click its name and press Delete."
     },
     {
       "rule": "stands_free",
@@ -413,10 +413,10 @@
       "label": "Nothing else is in the scene",
       "names": ["Barrel", "Crate"],
       "copies": {"Crate": 1},
-      "hint": "Only the barrel, the crate and one copy of the crate belong here. Click the name of the other object in the Outliner and press Delete, with the mouse still over the Outliner. The grey cube of a new file is such an object. A hidden object is still in the file, so delete it too. The camera and the light can stay."
+      "hint": "Only the barrel, the crate and one copy of the crate belong here. Click the name of the other object in the Outliner and press Delete, with the mouse still over the Outliner. The gray cube of a new file is such an object. A hidden object is still in the file, so delete it too. The camera and the light can stay."
     }
   ],
-  "hints": ["You need three objects and only two different shapes. Think about which shape in the Add menu looks like a barrel and which looks like a crate. You set the size right after you add an object. A copy already has the right size.", "Delete the grey cube first. Then press Shift + A, go to Mesh and add a cylinder. Set Vertices, Radius and Depth in the panel in the bottom left corner. The cube in the same menu has Size there. The next object also appears in the middle, so give it another Location X. Copy the crate with Shift + D.", "Click the grey cube and press Delete. Press Shift + A, choose Mesh, then Cylinder. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m. Press F2 and name it Barrel. Press Shift + A, choose Mesh, then Cube. Set Size to 1 m and Location X to 1.5 m. Press F2 and name it Crate. Press Shift + D, then X, type 1.5 and press Enter. Keep the mouse over the 3D viewport for every key."],
+  "hints": ["You need three objects and only two different shapes. Think about which shape in the Add menu looks like a barrel and which looks like a crate. You set the size right after you add an object. A copy already has the right size.", "Delete the gray cube first. Then press Shift + A, go to Mesh and add a cylinder. Set Vertices, Radius and Depth in the panel in the bottom left corner. The cube in the same menu has Size there. The next object also appears in the middle, so give it another Location X. Copy the crate with Shift + D.", "Click the gray cube and press Delete. Press Shift + A, choose Mesh, then Cylinder. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m. Press F2 and name it Barrel. Press Shift + A, choose Mesh, then Cube. Set Size to 1 m and Location X to 1.5 m. Press F2 and name it Crate. Press Shift + D, then X, type 1.5 and press Enter. Keep the mouse over the 3D viewport for every key."],
   "cards": [
     {
       "q": "Open the menu that adds an object",

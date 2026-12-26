@@ -12,7 +12,7 @@ from blearn import checker, rules
 OK = (True, "")
 TOOL = "Hammer"
 BROWN = (0.254, 0.102, 0.024, 1)
-GREY = (0.112, 0.125, 0.141, 1)
+GRAY = (0.112, 0.125, 0.141, 1)
 GREEN = (0.05, 0.147, 0.078, 1)
 # Where the middle of each part lies in the box round the tool, from 0 to 1.
 HEAD, HANDLE, RING = [0.5, 0.5, 0.9], [0.5, 0.5, 0.5], [0.5, 0.5, 0.05]
@@ -47,7 +47,7 @@ class MaterialSlotTests(unittest.TestCase):
     def setUp(self):
         scenes.reset()
         self.obj = make_tool()
-        self.iron, self.wood = make_material("Iron", GREY, 1.0), make_material("Wood", BROWN)
+        self.iron, self.wood = make_material("Iron", GRAY, 1.0), make_material("Wood", BROWN)
         self.use([self.wood, self.iron], head=1, handle=0, ring=1)
 
     def use(self, materials, head, handle, ring):
@@ -188,17 +188,17 @@ class MaterialSlotTests(unittest.TestCase):
     def test_colors(self):
         for name, kind, part, message in (
             ("green", "wood", 1, 'The handle uses "Wood", which is not brown'),
-            ("green", "iron", 0, 'The head uses "Iron", which is not grey'),
-            ("grey", "wood", 1, 'The handle uses "Wood", which is not brown'),
-            ("brown", "iron", 0, 'The head uses "Iron", which is not grey'),
+            ("green", "iron", 0, 'The head uses "Iron", which is not gray'),
+            ("gray", "wood", 1, 'The handle uses "Wood", which is not brown'),
+            ("brown", "iron", 0, 'The head uses "Iron", which is not gray'),
         ):
             with self.subTest(name=name, part=part):
                 self.setUp()
                 shader = self.shader(getattr(self, kind))
-                shader.inputs["Base Color"].default_value = {"green": GREEN, "grey": GREY, "brown": BROWN}[name]
+                shader.inputs["Base Color"].default_value = {"green": GREEN, "gray": GRAY, "brown": BROWN}[name]
                 self.assertEqual(self.looks()[part], (False, message))
 
-    def test_browns_and_greys(self):
+    def test_browns_and_grays(self):
         for code in ("5A3417", "A86F3C", "8A5A2B", "8B4513", "D2B48C", "3B2A1E", "5C2E1F", "6B4A32"):
             with self.subTest(brown=code):
                 self.shader(self.wood).inputs["Base Color"].default_value = linear(code)
@@ -208,7 +208,7 @@ class MaterialSlotTests(unittest.TestCase):
                 self.shader(self.wood).inputs["Base Color"].default_value = linear(code)
                 self.assertFalse(self.looks()[1][0])
         for code in ("7A7D82", "5E6369", "E7E7E7", "3C3F45", "6B625A", "1A1A1A"):
-            with self.subTest(grey=code):
+            with self.subTest(gray=code):
                 self.shader(self.iron).inputs["Base Color"].default_value = linear(code)
                 self.assertEqual(self.looks()[0], OK)
 
@@ -239,7 +239,7 @@ class MaterialSlotTests(unittest.TestCase):
 
     def test_other_shaders(self):
         # As in material_setting: a Diffuse BSDF is no metal, a Glossy BSDF is one.
-        for material, kind, name in ((self.wood, "ShaderNodeBsdfDiffuse", BROWN), (self.iron, "ShaderNodeBsdfAnisotropic", GREY)):
+        for material, kind, name in ((self.wood, "ShaderNodeBsdfDiffuse", BROWN), (self.iron, "ShaderNodeBsdfAnisotropic", GRAY)):
             nodes, links = material.node_tree.nodes, material.node_tree.links
             shader = nodes.new(kind)
             shader.inputs["Color"].default_value = name

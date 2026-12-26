@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the new models. The picture here already shows both of them. You load them in step 2.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the new models. The picture here already shows both of them. You load them in step 2.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "start",
@@ -52,7 +52,7 @@
     },
     {
       "id": "s5",
-      "text": "Keep the mouse over the section and press the full stop key on the numpad. The section fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+      "text": "Keep the mouse over the section and press the period key on the numpad. The section fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "section",
@@ -101,7 +101,7 @@
     },
     {
       "id": "s8",
-      "text": "Move the mouse over the viewport and press the full stop key on the numpad again, or choose View > Frame Selected. Now you see all three sections.",
+      "text": "Move the mouse over the viewport and press the period key on the numpad again, or choose View > Frame Selected. Now you see all three sections.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "three",
@@ -204,7 +204,7 @@
     },
     {
       "id": "s13",
-      "text": "Move the mouse over the viewport and press the full stop key on the numpad, or choose View > Frame Selected. You see the whole fence now, as large as it fits.",
+      "text": "Move the mouse over the viewport and press the period key on the numpad, or choose View > Frame Selected. You see the whole fence now, as large as it fits.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "five",
@@ -808,7 +808,7 @@
       "fix": "The mouse was over the 3D viewport. Press Esc to close the menu. Move the mouse over the Array panel in the Properties editor, then press Ctrl + A again."
     },
     {
-      "problem": "Ctrl + A over the Array panel does nothing, and Apply in the panel's menu is grey.",
+      "problem": "Ctrl + A over the Array panel does nothing, and Apply in the panel's menu is gray.",
       "fix": "You are in Edit Mode, and a modifier can only be applied in Object Mode. Move the mouse over the viewport, press Tab, then try again."
     },
     {
@@ -1026,7 +1026,7 @@
   "hints": [
     "A column is one drum repeated upwards. The modifier makes the copies, so you only say how many there are and where each one goes. Up is Z.",
     "Add the Array modifier to the drum and set Count to 4. A new array moves each copy along X, so the drums stand side by side at first. Move them along Z instead: X must be 0, and Z must be exactly one drum. Then tick Merge, so the drums become one piece.",
-    "Click the drum. Click the wrench in the Properties editor and choose Add Modifier > Generate > Array. Double-click the number beside Count, type 4 and press Enter. Under Offset, double-click the number of X, type 0 and press Enter. Double-click the number of Z, type 1 and press Enter. Tick the box in front of Merge, near the bottom of the panel. Move the mouse over the viewport and press the full stop key on the numpad (View > Frame Selected) to see the whole column. Press F2, type Column and press Enter. Don't apply the modifier."
+    "Click the drum. Click the wrench in the Properties editor and choose Add Modifier > Generate > Array. Double-click the number beside Count, type 4 and press Enter. Under Offset, double-click the number of X, type 0 and press Enter. Double-click the number of Z, type 1 and press Enter. Tick the box in front of Merge, near the bottom of the panel. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected) to see the whole column. Press F2, type Column and press Enter. Don't apply the modifier."
   ],
   "cards": [
     {

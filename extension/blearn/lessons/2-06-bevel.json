@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the stone. The picture here already shows the stone, as it looks after you load it in step 2.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would hide the stone. The picture here already shows the stone, as it looks after you load it in step 2.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "stone",
@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A grey block called Stone lies on the grid. It is already selected, and all its edges are perfectly sharp.",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A gray block called Stone lies on the grid. It is already selected, and all its edges are perfectly sharp.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "stone",
@@ -28,7 +28,7 @@
     },
     {
       "id": "s3",
-      "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the stone and press the full stop key on the numpad. The stone fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+      "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the stone and press the period key on the numpad. The stone fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "stone",
@@ -326,7 +326,7 @@
     },
     {
       "problem": "Your bevel comes out round, or flat, when you wanted the other.",
-      "fix": "Until you start a new file, Blender remembers the number of segments from your last bevel. While the bevel is running, turn the mouse wheel towards you for fewer segments and away from you for more. The text at the top of the viewport shows the number. After the bevel, you can change Segments in the Bevel panel at the bottom left."
+      "fix": "Until you start a new file, Blender remembers the number of segments from your last bevel. While the bevel is running, turn the mouse wheel toward you for fewer segments and away from you for more. The text at the top of the viewport shows the number. After the bevel, you can change Segments in the Bevel panel at the bottom left."
     },
     {
       "problem": "You pressed Ctrl + Z while the bevel was still running, and since then your round bevels come out flat.",
@@ -371,7 +371,7 @@
       "rule": "no_intersecting_faces",
       "label": "No faces pass through each other",
       "name": "Block",
-      "hint": "The bevel is wider than the stone has room for, or the stone was bevelled twice. Press Ctrl + Z until the stone is plain again, or delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A to select everything and bevel it once. Type 0.1 for the width, with the full stop in it, and press Enter. Name the stone Block when you are done."
+      "hint": "The bevel is wider than the stone has room for, or the stone was bevelled twice. Press Ctrl + Z until the stone is plain again, or delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A to select everything and bevel it once. Type 0.1 for the width, with the decimal point in it, and press Enter. Name the stone Block when you are done."
     },
     {
       "rule": "no_sharp_edges",

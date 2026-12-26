@@ -4,7 +4,7 @@
   "order": 1,
   "title": "Shader nodes: color and texture",
   "manual": "https://docs.blender.org/manual/en/5.2/render/shader_nodes/introduction.html",
-  "why": "A model without a material is plain grey. Shader nodes decide its color, its shine and its pattern. So one plain shape can be rusty iron, wood or lava in your game, without a single image file.",
+  "why": "A model without a material is plain gray. Shader nodes decide its color, its shine and its pattern. So one plain shape can be rusty iron, wood or lava in your game, without a single image file.",
   "goal": {
     "model": "brazier",
     "caption": "A fire brazier of old iron with patches of rust. The pattern is a texture made of nodes, not an image."
@@ -12,14 +12,14 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models. The picture on this page already shows the brazier of this lesson, with the outline it gets when you load it in step 2.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The cube would hide the new models. The picture on this page already shows the brazier of this lesson, with the outline it gets when you load it in step 2.",
       "key": "Delete",
       "model": "bare",
       "mode": "object"
     },
     {
       "id": "s2",
-      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear, each with an outline. Both are grey, because they have no material yet. The picture on this page shows only the brazier. You need the crate later, in Your turn.",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear, each with an outline. Both are gray, because they have no material yet. The picture on this page shows only the brazier. You need the crate later, in Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "bare",
@@ -34,7 +34,7 @@
     },
     {
       "id": "s4",
-      "text": "Keep the mouse over the viewport and press the full stop key on the numpad. The brazier fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+      "text": "Keep the mouse over the viewport and press the period key on the numpad. The brazier fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "bare",
@@ -57,7 +57,7 @@
     },
     {
       "id": "s7",
-      "text": "Press New. The brazier now has a material, with a name like Material.001. The brazier still looks the same, because a new material is a plain light grey.",
+      "text": "Press New. The brazier now has a material, with a name like Material.001. The brazier still looks the same, because a new material is a plain light gray.",
       "menu": "Properties editor > Material tab > New",
       "model": "bare",
       "mode": "object"
@@ -71,14 +71,14 @@
     },
     {
       "id": "s9",
-      "text": "Look further down, under Surface, and find Base Color. Click the wide light grey field beside it. A color picker opens. Click the field itself, not the small dot beside it.",
+      "text": "Look further down, under Surface, and find Base Color. Click the wide light gray field beside it. A color picker opens. Click the field itself, not the small dot beside it.",
       "menu": "Material tab > Surface > Base Color",
       "model": "bare",
       "mode": "object"
     },
     {
       "id": "s10",
-      "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The brazier is a darker grey now.",
+      "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The brazier is a darker gray now.",
       "key": "Enter",
       "model": "painted",
       "mode": "object"
@@ -106,7 +106,7 @@
     },
     {
       "id": "s14",
-      "text": "This view shows the brazier from far away again. Move the mouse over it and press the full stop key on the numpad. No numpad? Choose View > Frame Selected at the top of this view.",
+      "text": "This view shows the brazier from far away again. Move the mouse over it and press the period key on the numpad. No numpad? Choose View > Frame Selected at the top of this view.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "iron",
@@ -143,7 +143,7 @@
     },
     {
       "id": "s17",
-      "text": "You need room on the left for two more nodes. Keep the mouse over the Shader Editor and turn the mouse wheel towards you a few notches. Stop when the two nodes are about half as large.",
+      "text": "You need room on the left for two more nodes. Keep the mouse over the Shader Editor and turn the mouse wheel toward you a few notches. Stop when the two nodes are about half as large.",
       "key": "Mouse Wheel",
       "model": "iron",
       "mode": "object",
@@ -221,7 +221,7 @@
     },
     {
       "id": "s22",
-      "text": "Move the node onto the middle of the new wire. The wire lights up. Now click. The node sits in the wire: the clouds go in at Factor, and new colors come out at Color. The brazier turns a cloudy grey, because a new Color Ramp runs from black to white.",
+      "text": "Move the node onto the middle of the new wire. The wire lights up. Now click. The node sits in the wire: the clouds go in at Factor, and new colors come out at Color. The brazier turns a cloudy gray, because a new Color Ramp runs from black to white.",
       "key": "Left Click",
       "model": "ramp",
       "mode": "object",
@@ -433,7 +433,7 @@
         [-0.305, 0.0, 0.97], [-0.216, -0.216, 0.97], [0.0, 0.0, 0.84], [0.154, -0.154, 0.13], [0.072, -0.072, 0.4], [0.0, -0.425, 1.1]
       ],
       "models": ["bare"],
-      "how": "A model without a material is always this plain grey, and so is one with a brand new material. The shape and the look are two separate things in Blender. The mesh says where the surface is. The material says what it is made of. That is why the same crate can be wood in one game and steel in another.",
+      "how": "A model without a material is always this plain gray, and so is one with a brand new material. The shape and the look are two separate things in Blender. The mesh says where the surface is. The material says what it is made of. That is why the same crate can be wood in one game and steel in another.",
       "step": "s7"
     },
     {
@@ -569,7 +569,7 @@
           "main": true
         }
       ],
-      "how": "A Noise Texture works out a cloudy pattern in space. The model shows the part of the pattern that its surface cuts through. That is why the clouds cover every side at once, with no image file and no other work on the model. The grey you chose is gone from the Principled BSDF node, because Base Color now comes in through the wire. In a node tree, everything runs from left to right, out of one node and into the next.",
+      "how": "A Noise Texture works out a cloudy pattern in space. The model shows the part of the pattern that its surface cuts through. That is why the clouds cover every side at once, with no image file and no other work on the model. The gray you chose is gone from the Principled BSDF node, because Base Color now comes in through the wire. In a node tree, everything runs from left to right, out of one node and into the next.",
       "key": "Drag",
       "step": "s20"
     },
@@ -609,7 +609,7 @@
           "main": true
         }
       ],
-      "how": "Most values in the clouds lie near 0.5, so a ramp from 0 to 1 shows little more than grey. With the stops at 0.45 and 0.55, everything below becomes one color and everything above the other. The short way between the stops is the soft edge of a patch.",
+      "how": "Most values in the clouds lie near 0.5, so a ramp from 0 to 1 shows little more than gray. With the stops at 0.45 and 0.55, everything below becomes one color and everything above the other. The short way between the stops is the soft edge of a patch.",
       "step": "s26"
     },
     {
@@ -681,7 +681,7 @@
   ],
   "mistakes": [
     {
-      "problem": "You chose a color and the brazier stays grey.",
+      "problem": "You chose a color and the brazier stays gray.",
       "fix": "You are in Solid view. It shows one plain color for each material and leaves out the nodes. Move the mouse over the viewport, press Z and click Material Preview. If you just switched to it, wait a few seconds. Blender gets the material ready first."
     },
     {
@@ -738,7 +738,7 @@
       "rule": "object_exists",
       "label": "An object named Crate exists",
       "name": "Crate",
-      "hint": "The crate comes with the starter. If it is gone, start a new Blender file, click the grey cube and press Delete. Then load the starter file from the Blearn tab. If your crate is still there and only has another name, click it in Object Mode, press F2, type Crate with a capital C and press Enter."
+      "hint": "The crate comes with the starter. If it is gone, start a new Blender file, click the gray cube and press Delete. Then load the starter file from the Blearn tab. If your crate is still there and only has another name, click it in Object Mode, press F2, type Crate with a capital C and press Enter."
     },
     {
       "rule": "material_on_faces",

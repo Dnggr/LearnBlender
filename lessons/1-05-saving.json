@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The grey cube in the middle is your first crate. This scene is only in the memory of the computer. If Blender closes, the scene is gone.",
+      "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The gray cube in the middle is your first crate. This scene is only in the memory of the computer. If Blender closes, the scene is gone.",
       "menu": "File > New > General",
       "model": "one",
       "mode": "object",
@@ -351,7 +351,7 @@
       "fix": "The folder already has a file with that name. If you save now, the new file takes the place of the old one. If you want to keep the old file, type another name, for example with a number at the end."
     },
     {
-      "problem": "Save Incremental in the File menu is grey.",
+      "problem": "Save Incremental in the File menu is gray.",
       "fix": "The scene was never saved, so there is no name that Blender could count up. Press Ctrl + S first and give the file a name."
     },
     {

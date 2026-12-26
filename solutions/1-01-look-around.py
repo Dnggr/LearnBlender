@@ -46,7 +46,7 @@ COLORS = {
     "Cross": (0.95, 0.95, 0.95, 1.0),
 }
 LAST_STEP = 26
-LOAD_STEP = 11  # until then the scene has the grey cube of a new file, and from the step before nothing
+LOAD_STEP = 11  # until then the scene has the gray cube of a new file, and from the step before nothing
 # The steps after which Blender looks straight at a side, and the view the picture has there.
 SIDE_STEPS = {17: "front", 18: "right", 19: "top", 20: "right"}
 
@@ -324,7 +324,7 @@ def merged(name="Yard"):
 
 
 def add_cube():
-    """The grey cube of a new file, for the steps before the house is there."""
+    """The gray cube of a new file, for the steps before the house is there."""
     bpy.ops.mesh.primitive_cube_add(size=2)
     return bpy.context.object
 

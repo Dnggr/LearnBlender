@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Hands scare beginners, so you build one from numbers. It grows out of a single cube. In a new file, click the grey cube. Press F2, type Hand and press Enter.",
+      "text": "Hands scare beginners, so you build one from numbers. It grows out of a single cube. In a new file, click the gray cube. Press F2, type Hand and press Enter.",
       "key": "F2",
       "model": "start",
       "mode": "object"
@@ -125,7 +125,7 @@
     },
     {
       "id": "s13",
-      "text": "Click one tip, and the other three with Shift. Press the full stop key on the main keyboard, not the numpad, and choose Individual Origins. Now each face keeps its own middle.",
+      "text": "Click one tip, and the other three with Shift. Press the period key on the main keyboard, not the numpad, and choose Individual Origins. Now each face keeps its own middle.",
       "menu": "Transform Pivot Point > Individual Origins",
       "model": "tips",
       "mode": "edit",
@@ -144,7 +144,7 @@
     },
     {
       "id": "s15",
-      "text": "Press the full stop key again and choose Median Point. Then S works again as you know it.",
+      "text": "Press the period key again and choose Median Point. Then S works again as you know it.",
       "menu": "Transform Pivot Point > Median Point",
       "model": "fingers",
       "mode": "edit",
@@ -388,7 +388,7 @@
     },
     {
       "problem": "All tips move to the middle when you scale them.",
-      "fix": "The pivot point is still Median Point. Press the full stop key on the main keyboard, not the numpad, and choose Individual Origins. Set it back to Median Point later."
+      "fix": "The pivot point is still Median Point. Press the period key on the main keyboard, not the numpad, and choose Individual Origins. Set it back to Median Point later."
     },
     {
       "problem": "A finger has a dark line round its lower end, or it moves away from nothing.",

@@ -660,3 +660,4 @@ Tested:
 - "Your turn" was one block of up to 250 words. All 55 texts are now short paragraphs with a list of what must be true. How to load the starter and how to check stood in each text and again below it, so it now stands only below it.
 - Level 1 has one action a step, and no step has more than 60 words (before: up to 100). 1-01 now shows the gray cube of a new file first, then the empty scene, then the house.
 - Level 2 has one action a step as well, and no step has more than 56 words. `solutions/replay.py` now also presses the keys that a text names without a number, so ten of the eleven lessons are played from their own texts.
+- All texts for the learner use US spelling now, as Blender does: gray, toward and "period key" on the numpad. A lesson number such as 1-02 is no longer cut in two at the end of a line.

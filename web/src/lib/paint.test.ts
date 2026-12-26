@@ -56,7 +56,7 @@ describe("paintProblem", () => {
     ["text", "#7A7D82", /not a paint/],
     ["a list", [iron], /not a paint/],
     ["no color", { metallic: 1, roughness: 0.2 }, /color/],
-    ["a color name", { ...iron, color: "grey" }, /color/],
+    ["a color name", { ...iron, color: "gray" }, /color/],
     ["a short Hex code", { ...iron, color: "#777" }, /color/],
     ["small letters", { ...iron, color: "#7a7d82" }, /color/],
     ["no Metallic", { color: "#7A7D82", roughness: 0.2 }, /metallic/],
@@ -97,7 +97,7 @@ describe("linearOf", () => {
 });
 
 describe("facePaints", () => {
-  it("is the plain grey everywhere in a build without paints, and in a shape that has none", () => {
+  it("is the plain gray everywhere in a build without paints, and in a shape that has none", () => {
     expect(facePaints(squares(), "one")).toEqual([null, null]);
     expect(facePaints(squares({ one: { "*": iron } }), "bare")).toEqual([null, null]);
     // A shape may have the name of something every object has.
@@ -112,7 +112,7 @@ describe("facePaints", () => {
 });
 
 describe("paintNumbers", () => {
-  it("is nothing but zeros for the plain grey", () => {
+  it("is nothing but zeros for the plain gray", () => {
     expect(paintNumbers(null)).toEqual(Array(14).fill(0));
   });
 

@@ -23,7 +23,7 @@ export type UvLook = Pick<Frame, "model" | "mode" | "selectMode" | "select" | "a
 export interface UvDrawing {
   /** how much of the map shows, 0 to 1 */
   shown: number;
-  /** 1 in Edit Mode, and 0 in Object Mode, where the map is only grey lines */
+  /** 1 in Edit Mode, and 0 in Object Mode, where the map is only gray lines */
   editing: number;
   /** how much of the dots shows, on the corners in vertex mode and in the middle of the faces in face mode */
   dots: number;

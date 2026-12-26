@@ -217,7 +217,7 @@ class ExportBuildTests(unittest.TestCase):
         return json.loads(self.path.read_text())
 
     def right_half(self, mirror=True):
-        """The right half of the box, open towards the middle, as the active object."""
+        """The right half of the box, open toward the middle, as the active object."""
         mesh = make_box()
         bm = bmesh.new()
         bm.from_mesh(mesh)
@@ -1140,7 +1140,7 @@ class PaintTests(unittest.TestCase):
             {"ball": {"*": iron}},
             {"box": {}},
             {"box": {"side": iron}},
-            {"box": {"*": {**iron, "color": "grey"}}},
+            {"box": {"*": {**iron, "color": "gray"}}},
             {"box": {"*": {**iron, "color": "#7a7d82"}}},
             {"box": {"*": {**iron, "metallic": 2}}},
             {"box": {"*": {**iron, "roughness": "0.2"}}},

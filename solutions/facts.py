@@ -86,8 +86,8 @@ def menu_rows(menu: str) -> list[str]:
     return [row.text for row in layout.rows]
 
 
-def grey_in_solid_view(workspace: str, *materials) -> str:
-    """The viewport of a workspace starts in Solid view, and these materials are plain grey there. Opens a new file, so what was made is gone."""
+def gray_in_solid_view(workspace: str, *materials) -> str:
+    """The viewport of a workspace starts in Solid view, and these materials are plain gray there. Opens a new file, so what was made is gone."""
     plain = tuple(bpy.data.materials.new("Plain").diffuse_color)
     for material in materials:
         expect(f"the color of {material.name} under Viewport Display", tuple(material.diffuse_color), plain)
@@ -167,7 +167,7 @@ def on_screen(points) -> tuple[list, list, tuple]:
 
 
 NOTCHES = {4: "four", 6: "six"}
-FRAME = "ress the full stop key on the numpad (View > Frame Selected)"
+FRAME = "ress the period key on the numpad (View > Frame Selected)"
 
 
 def goes_close(lesson: dict, step: dict, small, whole, least: int, notches: int = 0, side: str | None = None, closer: bool = True) -> str:
@@ -176,7 +176,7 @@ def goes_close(lesson: dict, step: dict, small, whole, least: int, notches: int 
     `small` are corners of what the learner clicks or looks at after it. Before the step it must be less than
     `least` pixels one way, and after it at least that much both ways. With `closer` off it may be larger before,
     when the step is there to bring the rest into the view. All of `whole` must be in the view after it.
-    `notches` is how far the wheel is rolled, with a minus for towards the learner. `side` is from where the
+    `notches` is how far the wheel is rolled, with a minus for toward the learner. `side` is from where the
     small part is seen, when a later step turns the view. The scene must be as it is before the step.
     A learner who follows only the last hint needs Frame Selected too, so it must say it.
     """
@@ -207,7 +207,7 @@ def goes_close(lesson: dict, step: dict, small, whole, least: int, notches: int 
     elif step["key"] != "Mouse Wheel":
         common.fail(f"the key {step['key']} does not go close")
     if notches:
-        words = f"{NOTCHES[abs(notches)]} notches {'away from' if notches > 0 else 'towards'} you"
+        words = f"{NOTCHES[abs(notches)]} notches {'away from' if notches > 0 else 'toward'} you"
         if words not in step["text"] or (step["key"] == "Numpad ." and words not in lesson["hints"][2]):
             common.fail(f"the step or the last hint does not say {words}")
         expect("the wheel in the 3D viewport starts", keys.on("3D View", "WHEELINMOUSE" if notches > 0 else "WHEELOUTMOUSE"), ["view3d.zoom"])

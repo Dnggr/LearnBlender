@@ -2,7 +2,7 @@
 
 ## One lesson file feeds both sides
 
-The lesson file is the centre of the project. Four parts connect to it or to each other:
+The lesson file is the center of the project. Four parts connect to it or to each other:
 
 - **Lesson file** (`lessons/<id>.json`) holds the steps, hotspots, exercise, hints, cards and checks.
 - **Solution script** (`solutions/<id>.py`) builds the correct model in Blender, proves the checks can be passed, and exports the 3D model as shapes the site can draw.
@@ -76,7 +76,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 - `hotspots[].from` is optional: the id of a step in Object Mode. The animation of `make` then starts with the shape and the selection of that step. Without it, it starts with those of the first step, with nothing selected. Used in 2-08, where the first step also shows the drum that the second one deletes.
 - `hotspots[].models` is an optional list of the shapes the hotspot is true for. Each one must be the goal model, a step's model, or the shape that a part's `make` ends with. That picture stays until the part is closed, so give it numbers too. Without it, the hotspot belongs to the goal model only.
 - A step shows every hotspot that is true for its model. The ones whose `step` is that step stand out. Give every step's model at least one hotspot, unless it draws nothing (step 10 of 1-01).
-- `hotspots[].at` is a point in Blender world coordinates (Z up, metres). It must lie on every model in `models`. The solution script checks this.
+- `hotspots[].at` is a point in Blender world coordinates (Z up, meters). It must lie on every model in `models`. The solution script checks this.
 - `hotspots[].also` is an optional list of extra pick points in the same coordinates. They get no dot. A click on the model selects the hotspot whose `at` or `also` point is nearest, up to 0.5 m away, so spread enough points that every part of the model answers a click.
 - `hotspots[].make` is an optional list of 1 to 5 short actions that make the part, complete on their own and true on every model in `models`. Tapping the part plays them: its text area shows one action at a time, with its keys. At the end it shows `how` under "Why it works", so that should only give the reason in a sentence or two. Leave it out for a part the learner does not make, such as the starter slab.
 - An action has `text`, and optionally `keys` (the labels of the key caps), `model` (a shape), `mode`, `selectMode`, `select` (groups), `together`, `view` (`"above"`, `"below"`, `"front"`, `"right"` or `"top"`), `seconds` (1.6 without it, 2.4 for the main one) and `main`. Exactly one action has `main: true`: the one that repeats at the end. A step can have `seconds` too, when what it changes needs more than 1.6. `model`, `mode`, `selectMode`, `select` and `view` say how things are when the action ends, and what is left out stays as it was. The first action starts from the first step's shape in Object Mode, seen from above, with no select mode and nothing selected. An empty `select` clears the selection. When only `selectMode` changes, the selection keeps what the new mode can hold, as in Blender: an edge loop is gone in face mode, and stays gone when a later action goes back to edge mode. The parts that `select` adds turn orange one after another, as with Shift + Click. With `together: true` they do so all at once, as an edge loop does with Alt + Click. It needs a `selectMode` and a `select` that is not empty. What a selection kept is worked out on the shape on screen, so in an action that changes `model`, give `select` again if the selection has been through a mode switch. Give the mode key and the click an action each, because together the old and the new selection blend. Five actions then have no room for all three modes after Tab, so split such a part in two. Each starts again with Tab. Shapes may only change to one that has more parts, because the arrows and the ghost show what grows.
@@ -98,7 +98,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 
 ## Table and bench geometry for 2-03
 
-Blender coordinates, in metres:
+Blender coordinates, in meters:
 
 - The starter is a mesh named `Slab`: a box from x -1 to 1, y -0.6 to 0.6 and z 0.7 to 0.8.
 - It is cut into a 3 by 3 grid on top and bottom. The cut lines sit at x = ±0.85 and y = ±0.45 and run all the way round, so every face is a quad.
@@ -115,7 +115,7 @@ Files in `lessons/assets/2-03-extrude/`:
 
 ## Door and cupboard geometry for 2-04
 
-Blender coordinates, in metres:
+Blender coordinates, in meters:
 
 - The starter is a mesh named `Board`: a box from x -0.45 to 0.45, y -0.05 to 0.05 and z 0 to 2, cut all the way round at z = 0.5 and z = 1.2. The front is at y = -0.05.
 - The door insets the two upper front faces by 0.1, each on its own, and pushes them in 0.04. The cupboard door of the exercise does the same with all three, 0.06 deep.
@@ -136,43 +136,43 @@ Blender coordinates, in metres:
 
 ## Crate geometry for 1-02
 
-Blender coordinates, in metres:
+Blender coordinates, in meters:
 
 - The starter has three meshes of 1 m each way: `Blue Crate` at the middle of the grid, `Red Crate` at y = -2 and `Yellow Crate` at y = 2. In Blender's first view the red one is on the left and nearest, and the yellow one on the right.
 - The origin of a crate is in the middle of its underside, so it stays standing when it is resized.
 - Each side has a board that lies 0.04 deep in a frame of 0.1. The top and the underside are flat.
-- Each crate has one material in its colour: Base Color of a Principled BSDF, and the same colour under Viewport Display, which is what Solid view shows in a new file. The solution script proves both. `build.json` has those colours as `paints` for every shape, read from the materials with `paint_of`, so the picture shows a blue, a red and a yellow crate.
+- Each crate has one material in its color: Base Color of a Principled BSDF, and the same color under Viewport Display, which is what Solid view shows in a new file. The solution script proves both. `build.json` has those colors as `paints` for every shape, read from the materials with `paint_of`, so the picture shows a blue, a red and a yellow crate.
 - `build.json` has one group of faces for each crate (`blue`, `red`, `yellow`), and every shape has all three crates. The three groups are its `objects`, so a step outlines only the crates that are selected then. After Load starter file all three are, and the blue one is the active one. `loose` is the yellow crate while it follows the mouse, and `red_dragged` and `red_placed` are the red crate moved alone, for the part that shows it.
 - The steps end with `stack`, and the exercise asks for `pile`.
 
 ## House and boxes for 1-01
 
-Blender coordinates, in metres:
+Blender coordinates, in meters:
 
 - The starter has five meshes: `House` at the middle of the grid, and `Box A` to `Box D`, 0.6 m each way, round it. Box A stands in front of the door and box D behind the house.
 - The sides of the house differ. The door is on the front (-Y) and the window on the right side (+X). The ridge of the roof runs along X, so the roof is a triangle from the right. The chimney is the highest point.
-- Box D has a white cross on its back (+Y). `build.json` has the shape `yard`, without the cross, because finding it in Blender is the exercise. The shape `cube` is the grey cube of a new file, for the steps before Load starter file, and in `empty` it is deleted and nothing is drawn. The five objects and the cube are its `objects`.
+- Box D has a white cross on its back (+Y). `build.json` has the shape `yard`, without the cross, because finding it in Blender is the exercise. The shape `cube` is the gray cube of a new file, for the steps before Load starter file, and in `empty` it is deleted and nothing is drawn. The five objects and the cube are its `objects`.
 - After Load starter file the lesson changes nothing in the scene. Its steps then differ only in `select` and in where the camera is: `view`, `turn`, `pan` and `closeup`. Its front, right and top views are flat, and turning one brings the perspective back, as in Blender.
 - The solution script runs Blender's own view operators in the 3D viewport that Blender has without a window. A drag and the mouse wheel do not run there, and Quad View crashes there.
 ## Crates and barrels for 1-04
 
-- The starter has six meshes on the grid: `Red Crate`, `Blue Crate` and `Yellow Crate`, the crate of 1-02, and `Red Barrel`, `Blue Barrel` and `Yellow Barrel`, the barrel of 1-03. They stand mixed up, so that neither the kinds nor the colours are together. Each has a material with its colour.
+- The starter has six meshes on the grid: `Red Crate`, `Blue Crate` and `Yellow Crate`, the crate of 1-02, and `Red Barrel`, `Blue Barrel` and `Yellow Barrel`, the barrel of 1-03. They stand mixed up, so that neither the kinds nor the colors are together. Each has a material with its color.
 - Load starter file puts them in the active collection. In a new file that is `Collection`.
-- `build.json` has one group of faces for each object, all six as its `objects`, and a paint with its colour for each (see Paints). `yard` is all six. `barrels_only` has the crates folded to the point they stand on, for the steps in which their collection is hidden.
+- `build.json` has one group of faces for each object, all six as its `objects`, and a paint with its color for each (see Paints). `yard` is all six. `barrels_only` has the crates folded to the point they stand on, for the steps in which their collection is hidden.
 - A collection changes the Outliner and not the model, and the viewer does not draw the Outliner. So the steps about its lines are told in words, and the picture shows which objects are selected and which are hidden.
-- The steps sort by kind, into `Crates` and `Barrels`. The exercise sorts by colour, into `Red`, `Blue` and `Yellow`.
+- The steps sort by kind, into `Crates` and `Barrels`. The exercise sorts by color, into `Red`, `Blue` and `Yellow`.
 - Blender has no window when the solution script runs, and most of the Outliner's operators need its drawn lines. New Collection runs there. A drag, the eye, the tick box and Select Objects are done on the data, and the script prints that list.
 ## The project of level 1, 1-06
 
 - A project teaches nothing new. Its steps are the plan of the exercise itself, one screen for each stage, with what to measure and the lesson to go back to, and not every key. The keys are in the parts: a tap on a number plays how that object is made. So the finished steps pass the checks, and the solution script proves that no earlier step does. In 1-06 the step before the last fails only the check that the file is saved.
-- There is no starter file. The grey cube of a new file, 2 m wide, becomes the `Big Crate`.
+- There is no starter file. The gray cube of a new file, 2 m wide, becomes the `Big Crate`.
 - The Big Crate is 1.5 m, with its middle at (0, 0, 0.75). The `Crate` is 1 m, at (1.25, 0, 0.5). The `Small Crate` is 0.5 m, at (1.25, 0, 1.25) and turned 30 degrees. `Barrel 1` and `Barrel 2`, the barrel of 1-03, are at (-0.4, -1.15, 0.5) and (0.4, -1.15, 0.5), and the `Top Barrel` is at (0, 0, 2).
-- `build.json` has one group of faces for each object, all six as its `objects`. An object that is not made yet is folded to a point at the object it is copied from, or where it will stand. The objects are grey, because no lesson before this one gives an object a material.
+- `build.json` has one group of faces for each object, all six as its `objects`. An object that is not made yet is folded to a point at the object it is copied from, or where it will stand. The objects are gray, because no lesson before this one gives an object a material.
 - For each wrong stack the solution script does what the hint of the first failed check says, and checks again, until all pass. A change to a hint needs the same change in `follow_hint`.
 
 ## Board, bookshelf and wall geometry for 2-05
 
-Blender coordinates, in metres:
+Blender coordinates, in meters:
 
 - The starter is a mesh named `Board`: a box from x -0.7 to 0.7, y -0.1 to 0.1 and z 0 to 0.9, with six faces.
 - The bookshelf has 8 cuts, one at every 0.1 of height. Strips 1, 5 and 9 of the front are extruded 0.3 forward.
@@ -201,14 +201,14 @@ Saving changes nothing in the model, so lesson 1-05 changes a small pile between
 ## Crate, box and hammer for 3-02
 
 - The starter has `Crate` at the origin, 0.8 m wide with two raised bands, `Box`, 0.45 m wide, at x 0.8, and `Hammer`, 0.96 m high, at x -1. The crate and the box share the material `Wood`. The box has a second slot, `Old paint`, that no face uses. The hammer has no material.
-- The shape `grey` is the start, before Material Preview: the same models without paints. 3-06 has one too.
+- The shape `gray` is the start, before Material Preview: the same models without paints. 3-06 has one too.
 - The hammer is three parts that no edge joins: the head, the handle and a ring round the foot of the handle. So L selects one part.
 - `build.json` holds one mesh with all three. The shapes `wooden`, `banded`, `dark` and `finished` are the crate and the box, and only differ in their paints, which are given for each group of faces. `hammer` is the hammer alone. The coordinates are those of the world, except that the hammer stands at the origin.
 - `objects` names the crate and the box. The crate is four groups of faces, for its paints and its selections, so `objectGroups` lists them.
 
 ## Stand and bowl geometry for 2-10
 
-Blender coordinates, in metres:
+Blender coordinates, in meters:
 
 - The starter holds two meshes, `Broken stand` at the origin and `Broken bowl` at (1.1, 1.2, 0). Each is rings of corners round the Z axis: the stand has 6 corners in a ring and the bowl 8.
 - Each has the same three faults: one part only lies against the rest (6 double points on the stand, 8 on the bowl), three wall faces look inwards, and one face has more than four corners (the top of the stand, the floor inside the bowl).
@@ -218,7 +218,7 @@ Blender coordinates, in metres:
 
 ## Section, fence, drum and column for 2-08
 
-Blender coordinates, in metres:
+Blender coordinates, in meters:
 
 - The starter holds two meshes. `Section` is one section of a fence: a box from x 0 to 0.5, y -0.1 to 0.1 and z 0 to 0.2, cut across at x = 0.15 and 0.35, without faces on its two ends. `Drum` stands behind where the fence grows, at x = 1.25 and y = 0.8: rings of six corners, 0.5 high, open at the top and the bottom.
 - The steps delete the drum and build the fence from the section. The exercise deletes the section and stacks 4 drums into a column. The first step shows both models, in the shape `start`. The parts begin their animation at a later step, with `from`.
@@ -237,7 +237,7 @@ A project teaches nothing new. Its steps are a plan: each is one stage, with its
 - `not_from_lesson` lists 16 corners of the brazier that lesson 3-01 hands out. The solution script proves that this one fails.
 ## Block, log and stone geometry for 2-09
 
-Blender coordinates, in metres:
+Blender coordinates, in meters:
 
 - The starter holds one mesh, `Block`: 1.2 long (X), 0.4 wide and 0.4 high, standing on the grid, with six faces and no modifier.
 - The steps give it a Subdivision Surface modifier at level 2, shade it smooth and cut two lines round X, 0.06 from each end: first the one at +X, which faces the learner. The exercise asks for a `Stone`: the same block with two level lines, 0.05 under the top and 0.05 above the underside.
@@ -275,7 +275,7 @@ Blender coordinates, in metres:
 - `baked_normals` compares the picture at given points of the model with the bake of the solution script. A mean over a part of the picture would not do, because the two sides of a bump cancel out. `box` moves the points along when the transforms were applied. `normal_places` gives the points with their colors, and the script prints them when the stone changes.
 - `image_own` and `image_kept` look at the normal map with `use: "normal"`.
 - Seen in 5.2.6: a change of Color Space throws away a baked picture that is not saved. So the lesson sets Non-Color before the bake.
-- The detailed models are `clay` in the shapes `grey` and `iron`, so they have no lines there. The shape `faces` is the same door with its lines, for the step in Edit Mode.
+- The detailed models are `clay` in the shapes `gray` and `iron`, so they have no lines there. The shape `faces` is the same door with its lines, for the step in Edit Mode.
 
 ## The brazier and the crate of the level 3 project, 3-08
 
@@ -398,7 +398,7 @@ Blender coordinates, in metres:
 - `smooth` is optional and lists the shapes that are shaded smooth. The viewer then lights each point with the mean of the faces round it. Points in one place share that light, so a folded strip leaves no crease. Between a flat and a smooth shape the shading blends.
 - `clay` is optional and lists the shapes whose mesh is so dense that its lines would hide the form, as in a sculpt. The viewer draws their edges only in Edit Mode, and no dashes or arrows lead to them. A clean mesh that is built on top of clay still has its dashes. `clayGroups` lists groups of faces that are clay in every shape and in Edit Mode too: the sculpt under a light mesh (5-04).
 
-- `seams` is optional and maps the name of a shape to the edge groups that are marked as a seam in it: `{ "marked": ["uprights"] }`. Edit Mode draws them in `#db2512`, Blender's `seam` colour in the theme of 5.2.6, under the orange of a selection. `assert_seams` in `solutions/common.py` proves a shape.
+- `seams` is optional and maps the name of a shape to the edge groups that are marked as a seam in it: `{ "marked": ["uprights"] }`. Edit Mode draws them in `#db2512`, Blender's `seam` color in the theme of 5.2.6, under the orange of a selection. `assert_seams` in `solutions/common.py` proves a shape.
 - `between` is optional and names the shapes that a blend passes through: `{ "marked": { "unwrapped": ["open_1", "flat", "open_1"] } }`. The way back passes through them too. A blend moves each corner straight, so a part that bends or unfolds by 90 degrees would shrink without them. During such a blend the viewer also draws the back of the faces, because a part that folds shows its inside (not with a rig). A stiff part needs none, see the next line. For a rig, `export_rig` fills it in: a blend between two stages that one clip has goes through the frames of that clip.
 - A stiff part of a build without a rig really turns on the way (`web/src/lib/turns.ts`). The viewer finds the parts that hang together and that only turn, move or change size from one shape to the other, by 20 degrees or more. Parts with the same turn go together, round the line that stays in place, as a lid on its hinge, or else round their middle, which goes straight.
 
@@ -414,14 +414,14 @@ Blender coordinates, in metres:
 }
 ```
 
-- The first name is a shape, the second a group of faces, or `*` for every face whose group is not named. A face without a paint is the viewer's grey, and so is every face of a shape that is not named. A build without `paints` is drawn by the shader it always had.
+- The first name is a shape, the second a group of faces, or `*` for every face whose group is not named. A face without a paint is the viewer's gray, and so is every face of a shape that is not named. A build without `paints` is drawn by the shader it always had.
 - A paint is Metallic and Roughness of a Principled BSDF with either `color`, its Base Color as a Hex code, or `pattern`: the texture wired to Base Color. `noise` is the Color of a Noise Texture and `wave` a Wave Texture with bands `along` an axis. `scale` and `distortion` are the node's. Everything else is as on a new node.
-- `ramp` is a Color Ramp between the texture and Base Color: exactly two stops, each its place and its colour, from left to right. Without it, noise has its many colours and a wave goes from black to white.
+- `ramp` is a Color Ramp between the texture and Base Color: exactly two stops, each its place and its color, from left to right. Without it, noise has its many colors and a wave goes from black to white.
 - `box` is where the pattern lies: the lowest corner and the size of the object's bounding box, in the coordinates of the shapes. `export_build` ends the run when a face lies outside the box of its paint. For a shape in an object's own coordinates, as the crate of 3-01, read the paint with `local=True`. Blender lays a texture without a wire into Vector across that box.
 - `paint_of(material, obj)` in `solutions/common.py` reads a paint from the node tree, so nobody types these values. It ends the run on anything the viewer can't draw: another shader or texture, a wire or a setting it does not know, a third stop. `export_build` takes them as `paints`. `extension/tests/test_export_build.py` tests both.
 - `web/src/lib/paint.ts` checks a paint (`paintProblem`, with the same rules in `scripts/sync-lessons.mjs` and in `common.py`) and turns it into the numbers the shader takes. `PAINT_GLSL` in `drawing.ts` draws it. The noise and the wave are Blender's own formulas, so a patch lies where it does in Blender. Checked on 5.2.6: on a flat square they give the values of a render to within 0.001, and through the Color Ramp to within 0.01.
-- The light is the viewer's own, so a colour is not the one of Material Preview. A metal mirrors made-up surroundings, light above the horizon and dark below, and Roughness blurs them. There is no image of surroundings.
-- A step or an action names a shape, so the paint changes with `model`. Between two paints that are alike (two colours, or the same pattern in the same box) the numbers move: a stop slides, a pattern grows. Other paints fade into each other (`alike`).
+- The light is the viewer's own, so a color is not the one of Material Preview. A metal mirrors made-up surroundings, light above the horizon and dark below, and Roughness blurs them. There is no image of surroundings.
+- A step or an action names a shape, so the paint changes with `model`. Between two paints that are alike (two colors, or the same pattern in the same box) the numbers move: a stop slides, a pattern grows. Other paints fade into each other (`alike`).
 
 A paint can also be a picture laid on the model with a UV map:
 
@@ -451,7 +451,7 @@ A paint can also be a picture laid on the model with a UV map:
   - In level 7, `acting.follow` does the clicks in the panel Animation too, and says what a step uses of it. The rings must be the same. With `before: true` the panel is compared right before the click on X.
   - Not proven, because Blender draws no panel without a window: how the rows lie beside each other, which panels of the Properties editor are open, the small icons in the title of a modifier, the pictures on the tabs, the rows that are copied from the C++ source, the little ball of a material (Blender renders it, the page gives it the Base Color), and GPU Compute as Device on a computer that has a graphics card for it.
 - `steps[].nodes` is the Shader Editor when the step is done. `NodeStrip.tsx` draws it under the 3D view, where the Shading workspace has it, and `web/src/lib/nodes.ts` has its sizes. Each node has the rows that the lesson needs, and `more` when Blender has others. `at` is only where the page draws it. `point` puts a blue ring round a row, a title (no second name), or `Pos`, `Stop color` and `Stop 0` of a Color Ramp; with both ends of a wire in it, the wire is blue too. The drawing has one size for the whole lesson. `nodes_of()` in `common.py` reads the names, values and wires from Blender, and `assert_nodes` proves those of a step. Blender does not say which stop of a ramp is chosen, so `chosen` is not proven.
-- `steps[].uv` is the UV Editor when the step is done, for a step in the UV Editing workspace. `UvEditor.tsx` draws it at the left of the 3D view, each with half of the room, as that workspace has them. `goal` and the actions of `make` can have it too. It names a `map` (one of `uvs`) and an `image` (one of `images`) that is open behind the map. An empty object is an empty editor: the model has no UV map yet. `stretch: true` is UV Stretch while no face is stretched, so all are blue. What is selected comes from `select` and `selectMode`: `web/src/lib/uv.ts` works out the faces, edges and points on the map from the same groups as the 3D view. In Object Mode the map is grey lines. The square has one size for the whole lesson, small enough for every map of its steps. A new map fades in over the old one. `assert_uv` in `common.py` compares the place of every corner on the map, the selected corners, edges and faces, and the picture with Blender. `chosen` is the picture that a step picks by hand.
+- `steps[].uv` is the UV Editor when the step is done, for a step in the UV Editing workspace. `UvEditor.tsx` draws it at the left of the 3D view, each with half of the room, as that workspace has them. `goal` and the actions of `make` can have it too. It names a `map` (one of `uvs`) and an `image` (one of `images`) that is open behind the map. An empty object is an empty editor: the model has no UV map yet. `stretch: true` is UV Stretch while no face is stretched, so all are blue. What is selected comes from `select` and `selectMode`: `web/src/lib/uv.ts` works out the faces, edges and points on the map from the same groups as the 3D view. In Object Mode the map is gray lines. The square has one size for the whole lesson, small enough for every map of its steps. A new map fades in over the old one. `assert_uv` in `common.py` compares the place of every corner on the map, the selected corners, edges and faces, and the picture with Blender. `chosen` is the picture that a step picks by hand.
 - Blender shows the faces that are not selected in the UV Editor only while UV Sync Selection is on. It is in a new file, so the page draws all faces. `prove_facts` of 3-03 proves both: with it Select All reaches 6 faces of a cube with only its top selected, and without it 1. Three things in this editor can't be read by a script. That it opens the picture of the active Image Texture node by itself is taken from Blender's source, and `assert_uv` only proves which node that is. The blue of UV Stretch is proven only by the angles of the faces. The colors and widths of the lines come from Blender's theme and source.
 
 ### Several objects
@@ -492,14 +492,14 @@ The solution script proves that each shape draws exactly the faces Blender build
 
 `web/src/components/viewport/` draws `build.json` the way Blender draws a mesh:
 
-- `stage.ts` holds the three.js scene, the camera and the clicks, and no React. `model.ts` is the mesh in one look, or part way between two, and `drawing.ts` its colours, line widths and materials. The model keeps two surfaces: everything that is drawn, and that without what a modifier makes, which is what Edit Mode puts lines, points and a selection on. The scene is in Blender coordinates inside one turned group. It draws only when something changed.
+- `stage.ts` holds the three.js scene, the camera and the clicks, and no React. `model.ts` is the mesh in one look, or part way between two, and `drawing.ts` its colors, line widths and materials. The model keeps two surfaces: everything that is drawn, and that without what a modifier makes, which is what Edit Mode puts lines, points and a selection on. The scene is in Blender coordinates inside one turned group. It draws only when something changed.
 - `Viewport.tsx` downloads the build and places the numbers. On the picture it only has the mode and, once the learner has turned the model, a button to reset the view. The padding of the scene's element is room for those two, which the model stays out of.
 - `web/src/lib/spread.ts` moves numbers apart that are too close. Each has a round tap area of 44 px, in pixels at every text size, and none lies over another. It runs at each drawing, so it moves them only as far as needed. `markLook.ts` is how the round mark inside that area is drawn: small on a phone, where the model is small, and larger from the `md` width on.
 - `web/src/lib/frames.ts` turns a step into what the viewer shows: a shape, a mode, a selection and a view.
 - `lens.ts` is the lens of the camera. A flat view is a very long lens from very far away, not an orthographic camera: that is less than a pixel off, and the way to it from the ordinary lens has no jump. A distance in `stage.ts` is that of the ordinary lens, and `lensAt` says how much further away the camera really stands.
 - `web/src/lib/selection.ts` works out what is selected in a look that has a select mode, as Blender does: which faces, edges and corners turn orange in vertex, edge and face mode, and what a mode switch keeps (`passed`). It uses only the shape on screen and draws nothing. A look without a select mode uses `selectionAt` in `build.ts`, which knows faces only.
 - `web/src/lib/objects.ts` says how much of each object's line shows in a build that names its objects. `objectOutline` in `drawing.ts` draws it, in the outer half of a wide line on the object's rim, as the line round the whole model is. A mask in the stencil buffer keeps the line off the object itself, so it also shows on another object behind it. Where something lies in front, the line is fainter, as in Blender.
-- `pickedEdges.ts` draws the selected edges of a look with a select mode. Each edge has a colour at each end, so in vertex mode it fades from a selected corner to one that is not.
+- `pickedEdges.ts` draws the selected edges of a look with a select mode. Each edge has a color at each end, so in vertex mode it fades from a selected corner to one that is not.
 - `web/src/lib/paint.ts` is what the faces of a shape look like in a build with paints. See Paints.
 - `web/src/lib/canShow.ts` says whether the build has every shape and group the picture names: the frame, the ghost, the highlight and the animation. If not, the viewer says that the model could not be shown. Drawing a missing name throws inside an effect, which takes the whole page down, so check anything new that the viewer draws from a lesson there too.
 - `web/src/lib/timeline.ts` turns a part's `make` into a timeline of actions, each with the frame it starts and ends with. It also says which action a time falls in and how the main action repeats. All of it is pure.
@@ -586,11 +586,11 @@ What a tap does:
 - `stands_free` fails when the named object, or one that is alike, overlaps another visible mesh. Objects that only touch pass. An open mesh has no inside: something in front of two walls passes, and something in a box without a lid fails.
 - `nothing_else` fails for every object in the scene that is not in `names`, not one of the allowed `copies` (`{"Crate": 1}`), and not a camera or light. Hidden objects count. While a name is missing it says only that, so nobody is told to delete an object that just needs its name. With `plain: true` it also fails when a named object has a modifier that changes its shape, because an Array shows more objects than the scene has. A modifier for the shading, such as Smooth by Angle, may stay.
 - The `material_` rules judge the material on the largest part of the object. They follow the wires back from the Material Output that is in use, never the names of nodes, and go through reroutes, node groups and mix nodes. A muted node or wire and the side of a mix that its Factor leaves out don't count.
-- `material_texture` wants a texture behind the colour of the surface shader. `material_ramp` wants a Color Ramp between the two, with `colors` stops that are not black, white or grey, that differ, and that both show in the middle of the range. With `look: "wood"` they must be brown, which is what the exercise of 3-01 asks for. A wire that starts at Alpha on a Color Ramp with solid stops carries one number, so it counts as no texture and no ramp.
-- `material_setting` reads a number such as Metallic on that shader, and fails when a wire replaces it. The colour and numbers under Viewport Display are not looked at.
+- `material_texture` wants a texture behind the color of the surface shader. `material_ramp` wants a Color Ramp between the two, with `colors` stops that are not black, white or gray, that differ, and that both show in the middle of the range. With `look: "wood"` they must be brown, which is what the exercise of 3-01 asks for. A wire that starts at Alpha on a Color Ramp with solid stops carries one number, so it counts as no texture and no ramp.
+- `material_setting` reads a number such as Metallic on that shader, and fails when a wire replaces it. The color and numbers under Viewport Display are not looked at.
 - A Diffuse BSDF passes all of them: it counts as Metallic 0 and Roughness 1. Whether it should is an open question for the owner.
 - `material_slots` wants a number of slots with a material in each, and `material_slots_used` a face on every slot that has one. An empty slot fails only the first.
-- `material_look` judges one part of an object, a piece of the mesh that no edge joins to the rest. `at` is where its middle lies in the box round the mesh, from 0 to 1 along each axis. The part must look like `"iron"` (Metallic 0.9 or more, and some grey) or `"wood"` (Metallic 0.1 or less, and at least half brown). It knows neither the names of materials nor the order of slots. A colour from an image is not judged. With `places`, the corners of the starter file, it also finds the part in a mesh that was turned, resized and applied.
+- `material_look` judges one part of an object, a piece of the mesh that no edge joins to the rest. `at` is where its middle lies in the box round the mesh, from 0 to 1 along each axis. The part must look like `"iron"` (Metallic 0.9 or more, and some gray) or `"wood"` (Metallic 0.1 or less, and at least half brown). It knows neither the names of materials nor the order of slots. A color from an image is not judged. With `places`, the corners of the starter file, it also finds the part in a mesh that was turned, resized and applied.
 - `no_doubled_vertices` fails when two vertices are closer than Merge by Distance's own default, so a mesh that was just merged passes. `no_holes` wants exactly two faces at every edge. Vertices in one place count as one there, so doubles alone leave no hole. More than two faces at an edge means a face inside the model or on top of another.
 - `faces_outward` judges each joined piece by its volume, as Recalculate Outside does. An open piece has no inside, so there only faces that disagree with most of the others fail.
 - `corners_in_place` asks that the mesh still has a corner at each listed place. It is what stops a sphere named Bowl from passing an exercise that repairs a model. The places are fitted to the box round the mesh, so Apply > Location and Apply > Scale are fine and extra corners inside the box are too. A mesh that was turned and then applied is fine too, and also one that was turned and resized along one axis, in either order, when the places hold the outer corners of the model (they do in 2-08, 2-10 and 3-02, and not in 3-03, 3-05 and 3-06). A mesh that was slanted fails, and so does anything added outside the box.

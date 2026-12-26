@@ -434,7 +434,7 @@ def prove_facts():
     other = bpy.data.images.load(str(ASSETS / "crate.png"))
     bpy.ops.file.pack_all()
     proofs.append(expect("a second picture is in the file after Pack Resources again", bool(other.packed_file), True))
-    proofs.append(facts.grey_in_solid_view("UV Editing", wall.active_material))
+    proofs.append(facts.gray_in_solid_view("UV Editing", wall.active_material))
     return proofs
 
 

@@ -61,7 +61,7 @@ STAGES = (
     ("s32", "brazier"),
 )
 MODELS = tuple(name for _step, name in STAGES)
-# The stages that have a material. Before them the brazier is the plain grey of the site.
+# The stages that have a material. Before them the brazier is the plain gray of the site.
 PAINTED = MODELS[1:]
 
 PRINCIPLED, OUTPUT = "ShaderNodeBsdfPrincipled", "ShaderNodeOutputMaterial"
@@ -571,10 +571,10 @@ def prove_wrong(lesson) -> list[str]:
     brazier, crate = build_starter()
     make_iron(brazier)
     crate.name, brazier.name = "Box", "Crate"
-    still_grey = "The Color Ramp needs more colors of its own: a stop is still black, white or grey"
+    still_gray = "The Color Ramp needs more colors of its own: a stop is still black, white or gray"
     bad(
         "brazier renamed Crate",
-        material_ramp=still_grey,
+        material_ramp=still_gray,
         metallic="Metallic is 1, needs 0.1 or less",
         roughness="Roughness is 0.2, needs 0.7 or more",
     )
@@ -583,7 +583,7 @@ def prove_wrong(lesson) -> list[str]:
     crate.active_material = bpy.data.materials["Old iron"]
     bad(
         "Old iron chosen for the crate",
-        material_ramp=still_grey,
+        material_ramp=still_gray,
         metallic="Metallic is 1, needs 0.1 or less",
         roughness="Roughness is 0.2, needs 0.7 or more",
     )
@@ -734,13 +734,13 @@ def prove_wrong(lesson) -> list[str]:
     mended("the hint of the ramp")
 
     crate, material = wooden_crate(dark="#000000", light="#FFFFFF")
-    bad("an untouched ramp", material_ramp="The Color Ramp has only black, white or grey in it")
+    bad("an untouched ramp", material_ramp="The Color Ramp has only black, white or gray in it")
     follow_ramp_hint(material)
     mended("the hint of the ramp")
 
     for dark, light in ((DARK, "#FFFFFF"), ("#000000", LIGHT)):
         crate, material = wooden_crate(dark=dark, light=light)
-        bad(f"a ramp from {dark} to {light}", material_ramp=still_grey)
+        bad(f"a ramp from {dark} to {light}", material_ramp=still_gray)
         follow_ramp_hint(material)
         mended("the hint of the ramp")
     for dark, light in ((DARK, "#3A7A2A"), ("#B01010", "#1030C0"), (DARK, "#FF7A1E")):

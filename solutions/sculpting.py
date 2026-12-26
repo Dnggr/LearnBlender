@@ -81,7 +81,7 @@ class Clay:
         return self
 
     def smooth(self, at=None, radius=1.0, strength=0.5, times=1):
-        """Moves each point towards the mean of its neighbors. Without a place it is the whole model."""
+        """Moves each point toward the mean of its neighbors. Without a place it is the whole model."""
         weights = [1.0] if at is None else [self._weight(side, radius) for side in self._sides(at)]
         for _ in range(times):
             for weight in weights:
