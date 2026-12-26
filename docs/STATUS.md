@@ -86,7 +86,7 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 5-04, retopology: a light mesh over a sculpted arm with Shrinkwrap, 19 steps, 6 checks
 - [x] Lesson 5-05, a hand from one cube, 11 steps, 10 checks
 - [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 13 steps, 11 checks
-- [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 15 steps, 15 checks
+- [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 39 steps, 16 checks
 - [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 11 steps, 7 checks
 - [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 10 steps, 4 checks
 - [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 10 steps, 5 checks
@@ -399,9 +399,11 @@ Lesson 5-07, project fire fighter:
 
 - [ ] With Clipping on, E makes no wall in the middle, and the scaled neck and head stay closed there
 - [ ] Boundary is in the Inset Faces panel, and without it there is no border along the middle
-- [ ] R with Ctrl held shows 40 degrees in the header
+- [ ] Ctrl + Numpad 7 looks from below, and with X-ray off a click there takes only the four lower faces
+- [ ] R, then Y, then 40 turns the end of the shoulder down to the right
+- [ ] A double-click on the name in the list of slots renames the material of the first cube
 - [ ] Statistics in the Overlays menu shows 696 triangles for the fighter of the steps
-- [ ] A fighter made by hand passes 15 of 15
+- [ ] A fighter made by hand passes 16 of 16
 
 Lesson 6-01, armatures:
 

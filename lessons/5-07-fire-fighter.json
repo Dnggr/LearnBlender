@@ -273,7 +273,8 @@
       "model": "jaw",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["top"]
+      "select": ["top"],
+      "closeup": ["shirt", "face", "top", "sleeve", "copy_sleeve"]
     },
     {
       "id": "s26",
@@ -283,7 +284,8 @@
       "model": "cheeks",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["top"]
+      "select": ["top"],
+      "closeup": ["shirt", "face", "top", "sleeve", "copy_sleeve"]
     },
     {
       "id": "s27",
@@ -293,7 +295,8 @@
       "model": "head",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["top"]
+      "select": ["top"],
+      "closeup": ["shirt", "face", "top", "sleeve", "copy_sleeve"]
     },
     {
       "id": "s28",
@@ -304,7 +307,8 @@
       "mode": "edit",
       "selectMode": "face",
       "select": ["eye"],
-      "view": "front"
+      "view": "front",
+      "closeup": ["shirt", "face", "top", "sleeve", "copy_sleeve"]
     },
     {
       "id": "s29",
@@ -315,7 +319,8 @@
       "mode": "edit",
       "selectMode": "face",
       "select": ["top"],
-      "view": "top"
+      "view": "top",
+      "closeup": ["shirt", "face", "top", "sleeve", "copy_sleeve"]
     },
     {
       "id": "s30",
@@ -325,7 +330,8 @@
       "model": "flame_1",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["top"]
+      "select": ["top"],
+      "closeup": ["shirt", "face", "top", "sleeve", "copy_sleeve"]
     },
     {
       "id": "s31",
@@ -335,7 +341,8 @@
       "model": "flame_2",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["top"]
+      "select": ["top"],
+      "closeup": ["shirt", "face", "top", "sleeve", "copy_sleeve"]
     },
     {
       "id": "s32",
@@ -345,7 +352,8 @@
       "model": "flame",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["top"]
+      "select": ["top"],
+      "closeup": ["shirt", "face", "top", "sleeve", "copy_sleeve"]
     },
     {
       "id": "s33",
@@ -359,7 +367,16 @@
     },
     {
       "id": "s34",
-      "text": "Now the colors. Open the Material tab. The cube brought one material with it. Double-click its name in the list, type Shirt and press Enter. Click the field of Base Color. At Hex, type 8C2A1E and press Enter. Set Roughness to 0.8, so that it is dull like cloth. The whole fighter is red now. Stuck? Lesson 3-02, material slots.",
+      "text": "Now the colors. Only Material Preview shows them. Move the mouse over the viewport, press Z and click Material Preview.",
+      "key": "Z",
+      "model": "flame",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["sole", "toes", "fist", "top", "eye", "shirt", "thigh", "shin", "boots", "sleeve", "forearm", "gloves", "neck", "face", "hair", "flame"]
+    },
+    {
+      "id": "s35",
+      "text": "Open the Material tab. The cube brought one material with it. Double-click its name in the list, type Shirt and press Enter. Click the field of Base Color. At Hex, type 8C2A1E and press Enter. Set Roughness to 0.8, so that it is dull like cloth. The whole fighter is red now. Stuck? Lesson 3-02, material slots.",
       "menu": "Material tab > Surface > Base Color",
       "model": "red",
       "mode": "edit",
@@ -367,7 +384,7 @@
       "select": ["sole", "toes", "fist", "top", "eye", "shirt", "thigh", "shin", "boots", "sleeve", "forearm", "gloves", "neck", "face", "hair", "flame"]
     },
     {
-      "id": "s35",
+      "id": "s36",
       "text": "Make five more materials. For each one, press the plus beside the list and then New. Name it, and give it its color at Hex and Roughness 0.8. Trousers: 2F3440. Leather: 4A2A1E. Skin: C98A63. Fire: F0641E. Eyes: FFD24A. You see no change yet.",
       "menu": "Material tab > Add Material Slot",
       "model": "red",
@@ -376,7 +393,7 @@
       "select": ["sole", "toes", "fist", "top", "eye", "shirt", "thigh", "shin", "boots", "sleeve", "forearm", "gloves", "neck", "face", "hair", "flame"]
     },
     {
-      "id": "s36",
+      "id": "s37",
       "text": "Press Alt + A to select nothing. Click the faces of one color, with Shift. Click the slot of its material and press Assign. Then do the next color. Leather is for the boots and the gloves. Fire is for the flame and the row below it. Do the eyes last.",
       "key": "Alt + A",
       "menu": "Material tab > Assign",
@@ -386,7 +403,7 @@
       "select": ["eye"]
     },
     {
-      "id": "s37",
+      "id": "s38",
       "text": "Fire and eyes glow. Click the slot Fire and open Emission. Click the field of Color, type F0641E at Hex and press Enter. A new material glows white, so this color is needed too. Set Strength to 1.2. Do the same for the slot Eyes, with FFD24A.",
       "menu": "Material tab > Emission",
       "model": "dressed",
@@ -395,7 +412,7 @@
       "select": ["eye"]
     },
     {
-      "id": "s38",
+      "id": "s39",
       "text": "Press Tab for Object Mode. Open the Overlays menu and tick Statistics: 696 triangles. That is little, even for a phone.",
       "key": "Tab",
       "menu": "Viewport Overlays > Statistics",

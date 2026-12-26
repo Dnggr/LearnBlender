@@ -230,8 +230,8 @@ def prove_steps(lesson):
     replay.step(28, faces(eye)).step(29, faces(highest))
     for number in range(30, 33):
         replay.step(number)
-    replay.step(33, outward).step(34).step(35)
-    replay.step(36, faces(lambda at, normal: normal.y < -0.999 and 1.6 < at.z < 1.67 and at.y > -0.17)).step(37).step(38, lambda: bpy.ops.object.mode_set(mode="OBJECT"))
+    replay.step(33, outward).step(34).step(35).step(36)
+    replay.step(37, faces(lambda at, normal: normal.y < -0.999 and 1.6 < at.z < 1.67 and at.y > -0.17)).step(38).step(39, lambda: bpy.ops.object.mode_set(mode="OBJECT"))
     return replay.line()
 
 
