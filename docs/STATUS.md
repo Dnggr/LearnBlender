@@ -91,7 +91,7 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 10 steps, 4 checks
 - [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 10 steps, 5 checks
 - [x] Lesson 6-04, constraints: Damped Track, Limit Rotation and Copy Rotation, 22 steps, 7 checks
-- [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 10 steps, 6 checks
+- [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 23 steps, 6 checks
 - [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 11 steps, 7 checks
 - [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 12 steps, 23 checks, 5 questions to yourself
 - [x] Lesson 7-01, keyframes: a crystal that floats in a loop, 9 steps, 4 checks
@@ -428,13 +428,14 @@ Lesson 6-04, constraints:
 
 - [ ] Shift + Ctrl + C in Pose Mode uses the first bone as the target and gives the rule to the last one
 - [ ] R on the left knee stops at 0 with Affect Transform on, also when you type -100
-- [ ] Ctrl + Tab in Edit Mode of an armature opens a ring with Pose Mode in it (6-04)
-- [ ] After E, a click on the middle of the new bone selects all of it, and F2 names it (6-04)
+- [ ] Ctrl + Tab in Edit Mode of an armature opens a ring with Pose Mode in it (6-04 and 6-05)
+- [ ] After E, a click on the middle of the new bone selects all of it, and F2 names it (6-04 and 6-05)
 - [ ] A rig made by hand passes 7 of 7
 
 Lesson 6-05, Inverse Kinematics:
 
 - [ ] Shift + D and then Enter leaves the copy of the foot bone in its place
+- [ ] From the front, a click on the ball at the left knee selects it, and then E grows a bone out of it
 - [ ] The Length field is under Transform in the Bone tab, in Edit Mode
 - [ ] Symmetrize with the five left bones selected gives the right leg its own rules
 - [ ] A stance made by hand passes 6 of 6
