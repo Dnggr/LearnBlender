@@ -75053,7 +75053,7 @@
         "id": "s4",
         "text": "A game with 200 such rocks has to draw all their triangles, also for a rock that is a dot on the horizon. So it gets lighter copies for far away. LOD means level of detail, and 0 is the best one. Press F2, type Rock_LOD0 and press Enter.",
         "key": "F2",
-        "menu": "Edit > Rename Active Object",
+        "menu": "Edit > Rename Active Item",
         "model": "start",
         "mode": "object",
         "select": [
@@ -75067,7 +75067,7 @@
       },
       {
         "id": "s5",
-        "text": "Make a copy beside it.\n- Press Shift + D, then Y. Type 2.5 and press Enter.\n- Press F2, type Rock_LOD1 and press Enter.\nThe exact names matter. Unity reads them later.",
+        "text": "Make a copy beside it.\n- Press Shift + D, then Y. Type 2.5 and press Enter.\n- Press F2, type Rock_LOD1 and press Enter.\nThe exact names matter. Unity reads them later. Turn the mouse wheel toward you until there is room for two more rocks.",
         "key": "Shift + D, Y",
         "menu": "Object > Duplicate Objects",
         "model": "copied",
@@ -75307,7 +75307,7 @@
       },
       {
         "id": "s15",
-        "text": "Move the mouse over the viewport and press Alt + G. All four go to the center of the world, into each other. It looks wrong, and it is right: when Unity changes from one rock to the next, the new one must be in the same place. Otherwise the rock jumps.",
+        "text": "Move the mouse over the viewport and press Alt + G. All four go to the center of the world, into each other. Can't see them? Press Home. It looks wrong, and it is right: when Unity changes from one rock to the next, the new one must be in the same place. Otherwise the rock jumps.",
         "key": "Alt + G",
         "menu": "Object > Clear > Location",
         "model": "together",
