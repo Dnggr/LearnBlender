@@ -22,6 +22,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import facts  # noqa: E402
 
 LESSON_ID = "2-10-clean-topology"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -57,7 +58,7 @@ BOWL = {
     "inward": [(0, 6), (1, 7), (3, 2)],
     "under": [(0, 1, 2, 3), (3, 4, 7, 0), (4, 5, 6, 7)],
 }
-LIFT = 0.2  # how far step 7 lifts the top
+LIFT = 0.2  # how far step 8 lifts the top
 # Corners of the last ring, for the cuts. In Blender's first view 4 is far left and 1 far right.
 LEFT, RIGHT = 4, 1
 BOWL_CUTS = ((0, 3), (4, 7))
@@ -299,67 +300,67 @@ def follow(last, facts=None):
         facts.append(expect(f"step {step}, {what}", found, wanted))
 
     stand, _bowl = new_scene()
-    if last >= 2:
+    if last >= 3:
         click_object(stand)
-    if last >= 4:
-        tab()
-        note(4, "objects in Edit Mode", len(bpy.context.objects_in_mode), 1)
-        note(4, "vertices, edges and faces selected", selected(), (0, 0, 0))
     if last >= 5:
-        press("FACE")
+        tab()
+        note(5, "objects in Edit Mode", len(bpy.context.objects_in_mode), 1)
+        note(5, "vertices, edges and faces selected", selected(), (0, 0, 0))
     if last >= 6:
+        press("FACE")
+    if last >= 7:
         click("FACE", (0, 0, 0.75))
-        note(6, "vertices, edges and faces selected", selected(), (6, 6, 1))
-    if last == 7:
+        note(7, "vertices, edges and faces selected", selected(), (6, 6, 1))
+    if last == 8:
         lift()
         heights = sorted({round(vert.co.z, 3) for vert in edit_mesh().verts})
-        note(7, "heights, with the rim still at 0.75", heights, [0, 0.15, 0.5, 0.62, 0.75, 0.95])
-    if last >= 8:
+        note(8, "heights, with the rim still at 0.75", heights, [0, 0.15, 0.5, 0.62, 0.75, 0.95])
+    if last >= 9:
         undo(lift)
         stand = bpy.context.object  # undo makes a new one
-    if last >= 9:
-        select_all()
-        note(9, "vertices and faces", size(), (36, 27))
-        note(9, "faces selected", selected()[2], 27)
     if last >= 10:
-        by_distance()
-        note(10, "vertices and faces, so 6 vertices were removed", size(), (30, 27))
-        note(10, "vertices and faces still selected", selected()[::2], (30, 27))
-    if last >= 11:
-        select_none()
-    if last >= 13:
-        note(13, "faces that look inwards", inward(STAND), 3)
-    if last >= 14:
         select_all()
-    if last >= 15:
-        outside()
-        note(15, "faces that look inwards", inward(STAND), 0)
-    if last >= 17:
+        note(10, "vertices and faces", size(), (36, 27))
+        note(10, "faces selected", selected()[2], 27)
+    if last >= 11:
+        by_distance()
+        note(11, "vertices and faces, so 6 vertices were removed", size(), (30, 27))
+        note(11, "vertices and faces still selected", selected()[::2], (30, 27))
+    if last >= 12:
         select_none()
-    if last == 18:
+    if last >= 14:
+        note(14, "faces that look inwards", inward(STAND), 3)
+    if last >= 15:
+        select_all()
+    if last >= 16:
+        outside()
+        note(16, "faces that look inwards", inward(STAND), 0)
+    if last >= 18:
+        select_none()
+    if last == 19:
         bpy.ops.mesh.select_face_by_sides()
-        note(18, "faces selected, all but the top", selected()[2], 26)
-    if last >= 19:
-        many_sided()
-        note(19, "vertices, edges and faces selected", selected(), (6, 6, 1))
+        note(19, "faces selected, all but the top", selected()[2], 26)
     if last >= 20:
-        press("VERT")
+        many_sided()
         note(20, "vertices, edges and faces selected", selected(), (6, 6, 1))
-    corners = ring_of(STAND, -1)
     if last >= 21:
-        click("VERT", corners[LEFT])
-        note(21, "vertices, edges and faces selected", selected(), (1, 0, 0))
+        press("VERT")
+        note(21, "vertices, edges and faces selected", selected(), (6, 6, 1))
+    corners = ring_of(STAND, -1)
     if last >= 22:
-        click("VERT", corners[RIGHT], shift=True)
-        note(22, "vertices, edges and faces selected", selected(), (2, 0, 0))
+        click("VERT", corners[LEFT])
+        note(22, "vertices, edges and faces selected", selected(), (1, 0, 0))
     if last >= 23:
-        join()
-        note(23, "vertices, edges and faces selected", selected(), (2, 1, 0))
-        note(23, "vertices and faces", size(), (30, 28))
-        note(23, "corners of the biggest face", max(len(f.verts) for f in edit_mesh().faces), 4)
+        click("VERT", corners[RIGHT], shift=True)
+        note(23, "vertices, edges and faces selected", selected(), (2, 0, 0))
     if last >= 24:
-        tab()
+        join()
+        note(24, "vertices, edges and faces selected", selected(), (2, 1, 0))
+        note(24, "vertices and faces", size(), (30, 28))
+        note(24, "corners of the biggest face", max(len(f.verts) for f in edit_mesh().faces), 4)
     if last >= 25:
+        tab()
+    if last >= 26:
         rename("Stand")
     return stand
 
@@ -403,10 +404,10 @@ def mend_bowl():
 
 # The lesson's shapes, as Blender builds them. The export and the hotspots are checked against these.
 MODELS = {
-    "broken": lambda: follow(1),
-    "lid": lambda: leave(follow(7)),
-    "stand": lambda: follow(25),
-    "repaired": lambda: follow(25),
+    "broken": lambda: follow(2),
+    "lid": lambda: leave(follow(8)),
+    "stand": lambda: follow(26),
+    "repaired": lambda: follow(26),
     "bowl": mend_bowl,
 }
 # The shapes that show one model alone, without the other one of the starter: the goal and the exercise.
@@ -502,7 +503,8 @@ def export_shapes(path):
         for name, build_model in MODELS.items()
     ]
     steps = common.load_lesson(LESSON_ID)["steps"]
-    for number, step in enumerate(steps, 1):
+    # Step 1 shows what is not in Blender yet. facts.opens_with_starter looks at it.
+    for number, step in enumerate(steps[1:], 2):
         if step["mode"] == "edit":
             proofs.append(prove_selection(build, number, step))
         else:
@@ -558,10 +560,10 @@ def prove_selection(build, number, step):
 def prove_facts():
     """What the lesson says about Blender, tried in this Blender. Returns summary lines."""
     facts = []
-    follow(7, facts)
-    follow(18, facts)
+    follow(8, facts)
+    follow(19, facts)
     facts = list(dict.fromkeys(facts))
-    follow(25, facts)
+    follow(26, facts)
     facts = list(dict.fromkeys(facts))
 
     theme = bpy.context.preferences.themes[0].view_3d
@@ -571,42 +573,42 @@ def prove_facts():
     tool = bpy.ops.mesh.remove_doubles.get_rna_type().properties
     facts.append(expect("Merge Distance to start with", round(tool["threshold"].default, 6), 0.0001))
 
-    follow(10)
+    follow(11)
     before = size()
     by_distance()
     facts.append(expect("By Distance a second time removes nothing", size(), before))
 
-    follow(10)
+    follow(11)
     click("FACE", (0, 0, 0.75))
     lift()
     at_rim = sum(abs(vert.co.z - 0.75) < 1e-4 for vert in edit_mesh().verts)
     facts.append(expect("points left behind when the merged top is lifted", at_rim, 0))
 
-    follow(9)
+    follow(10)
     select_none()
     by_distance()
     facts.append(expect("By Distance with nothing selected leaves", size(), (36, 27)))
 
     # The panel at the bottom left puts a merge that reached too far right again.
-    follow(9)
+    follow(10)
     undo(lambda: by_distance(threshold=0.3))
     by_distance()
     facts.append(expect("Merge Distance 0.3, taken back and set to 0.0001, leaves", size(), (30, 27)))
-    follow(9)
+    follow(10)
     undo(lambda: bpy.ops.mesh.merge(type="CENTER"))
     facts.append("At Center, taken back with one Ctrl + Z")
 
-    follow(14)
+    follow(15)
     bpy.ops.mesh.normals_make_consistent(inside=True)
     facts.append(expect("Shift + Ctrl + N turns this many walls inwards", inward(STAND), 24))
     outside()
     facts.append(expect("  and Shift + N leaves", inward(STAND), 0))
 
-    follow(13)
+    follow(14)
     outside()
     facts.append(expect("Shift + N with nothing selected leaves this many faces inwards", inward(STAND), 3))
 
-    follow(13)
+    follow(14)
 
     def delete_red():
         for ring, corner in STAND["inward"]:
@@ -618,14 +620,14 @@ def prove_facts():
     undo(delete_red)
     facts.append("the red faces deleted, taken back with one Ctrl + Z")
 
-    follow(20)
+    follow(21)
     corners = ring_of(STAND, -1)
     for what, one, other, wanted in (
         ("neighbours", 0, 1, [6]),
         ("with one corner between them", 0, 2, [3, 5]),
         ("opposite each other", 0, 3, [4, 4]),
     ):
-        follow(20)
+        follow(21)
         click("VERT", corners[one])
         click("VERT", corners[other], shift=True)
         if wanted != [6]:
@@ -634,7 +636,7 @@ def prove_facts():
         tops = sorted(len(f.verts) for f in edit_mesh().faces if f.calc_center_median().z > 0.74)
         facts.append(expect(f"J on two corners {what} leaves tops with this many corners", tops, wanted))
 
-    # Both objects at once, when step 2 was left out.
+    # Both objects at once, when step 3 was left out.
     new_scene()
     tab()
     facts.append(expect("Tab with both selected opens this many objects", len(bpy.context.objects_in_mode), 2))
@@ -699,7 +701,7 @@ def prove_checks(lesson, starter):
     loaded = load_starter(starter)
     expect("the starter holds", sorted(loaded), ["Broken bowl", "Broken stand"])
     expect("  both selected", len(bpy.context.selected_objects), 2)
-    proofs.append(common.assert_objects_selected(lesson["steps"][0], {"stand": "Broken stand", "bowl": "Broken bowl"}, "step 1, after the button"))
+    proofs.append(common.assert_objects_selected(lesson["steps"][1], {"stand": "Broken stand", "bowl": "Broken bowl"}, "step 2, after the button"))
     click_object(loaded["Broken bowl"])
     tab()
     merge_and_turn()
@@ -889,7 +891,7 @@ def prove_checks(lesson, starter):
     finish(bowl)
     bad("the red faces deleted", {"no_holes": HOLE})
 
-    # The test of step 7 on the bowl, kept instead of taken back. The merge then finds nothing to join.
+    # The test of step 8 on the bowl, kept instead of taken back. The merge then finds nothing to join.
     bowl = start_bowl()
     for item in edit_mesh().faces:
         item.select_set(item.calc_center_median().z > 0.26 and len(item.verts) == 8)
@@ -1030,7 +1032,7 @@ def prove_checks(lesson, starter):
     finish(bowl)
     bad("the loose inside deleted and the hole closed with F", {"corners_in_place": MOVED})
 
-    stand = follow(25)
+    stand = follow(26)
     bowl = next(obj for obj in bpy.data.objects if obj.name == BOWL["name"])
     click_object(bowl)
     tab()
@@ -1063,7 +1065,7 @@ def prove_checks(lesson, starter):
     good("everything cut into triangles")
 
     # Copying the steps must not be enough to pass the exercise.
-    follow(25)
+    follow(26)
     rename("Bowl")
     bad("the repaired stand renamed Bowl", {"corners_in_place": MOVED})
     return proofs
@@ -1117,6 +1119,7 @@ def main():
         *prove_facts(),
         *prove_checks(lesson, starter),
         time_checks(lesson),
+        facts.opens_with_starter(lesson),
     ]
     on_surface = check_hotspots(lesson)
 

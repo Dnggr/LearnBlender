@@ -484,7 +484,7 @@ test("validateLessonBuild refuses to select what a modifier makes, in the shapes
   assert.deepEqual(validateLessonBuild(realLesson(), build()), []);
 
   const cases = [
-    ["a step", (lesson) => { lesson.steps[5].select = ["feet", "leg_sides"]; }, refused('step "s6": select')],
+    ["a step", (lesson) => { lesson.steps[7].select = ["feet", "leg_sides"]; }, refused('step "s8": select')],
     ["an action", (lesson) => { lesson.hotspots[1].make[4].select = ["leg_sides"]; }, refused('hotspot "leg": make\\[4\\]\\.select')],
     // The action before it selects them where they are still mesh, and this one only changes the shape.
     ["an action that keeps a selection", (lesson) => { lesson.hotspots[1].make[3].select = ["feet", "leg_sides"]; }, refused('hotspot "leg": make\\[4\\]\\.select')],
@@ -551,7 +551,7 @@ test("validateLessonBuild reports a selection that the select mode can't hold", 
     ["an action's select mode before Edit Mode", (lesson) => { delete lesson.hotspots[1].make[0].mode; lesson.hotspots[1].make[0].selectMode = "face"; }, /hotspot "leg": make\[0\]\.selectMode has no meaning in Object Mode/],
     ["edges as the faces of a part", (lesson) => { lesson.hotspots[1].faces = ["foot_edge"]; }, /hotspot "leg": faces.*"foot_edge".*not a group of faces/],
     ["a name in none of the three", (lesson) => { Object.assign(lesson.steps[4], { selectMode: "vertex", select: ["hands"] }); }, /step "s5".*"hands", which build\.json does not have/],
-    ["an Edit Mode step without a select mode", (lesson) => { delete lesson.steps[2].selectMode; }, /step "s3": selectMode is missing/],
+    ["an Edit Mode step without a select mode", (lesson) => { delete lesson.steps[3].selectMode; }, /step "s4": selectMode is missing/],
     ["a part that enters Edit Mode without one", (lesson) => { delete lesson.hotspots[1].make[0].selectMode; lesson.hotspots[1].make[1].selectMode = "face"; }, /hotspot "leg": make\[0\]\.selectMode is missing/],
   ];
   for (const [name, spoil, expected] of cases) {
@@ -644,16 +644,16 @@ const lessonOfObjects = () => {
 test("an Object Mode step and action can select the objects of a build that names them", () => {
   const lesson = lessonOfObjects();
   Object.assign(lesson.steps[0], { select: ["top", "feet"], active: "top" });
-  lesson.steps[6].select = ["feet"]; // selected, and none is active
-  lesson.steps[7].select = [];
-  assert.deepEqual([0, 6, 7].map((step) => lesson.steps[step].mode), ["object", "object", "object"]);
+  lesson.steps[8].select = ["feet"]; // selected, and none is active
+  lesson.steps[9].select = [];
+  assert.deepEqual([0, 8, 9].map((step) => lesson.steps[step].mode), ["object", "object", "object"]);
   assert.deepEqual([...validateLesson(lesson), ...validateLessonBuild(lesson, objectsBuild())], []);
   // In Edit Mode `active` is the object that is edited, and nothing of it has to be selected.
-  lesson.steps[4].active = "feet";
+  lesson.steps[6].active = "feet";
   assert.deepEqual(validateLessonBuild(lesson, objectsBuild()), []);
   // Edit Mode still selects groups of faces, whether they are objects or not.
-  assert.equal(lesson.steps[4].mode, "edit");
-  assert.deepEqual(lesson.steps[4].select, ["feet"]);
+  assert.equal(lesson.steps[6].mode, "edit");
+  assert.deepEqual(lesson.steps[6].select, ["feet"]);
 });
 
 test("validateLesson reports an active object that is not a name", () => {
@@ -946,6 +946,9 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
   sync({ tab: "Material", rows: [{ ...slots, point: "Wood" }, { material: "Wood", users: 2, point: "users" }, { label: "Base Color", color: "#8A5A2B", point: "dot" }, { label: "Base Color", node: "Image Texture", point: true }] });
   sync({ tab: "Data", kind: "mesh", point: true, rows: [{ header: "Vertex Groups" }, { more: true }] });
   sync({ tab: "Inspector", of: "Idle -> Walk", rows: [{ typed: "" }, { label: "Position", xyz: ["0", "2", "-4"], point: true }, { header: "Settings", point: true }, { header: "Conditions", list: true }, { menu: "Walking", is: "true" }, { item: "Rig|Idle", chosen: true }, { plus: true, point: true }] });
+  sync({ tab: "Object", point: true, rows: [{ header: "Animation", point: "arrow" }, { action: "Idle", shield: true, point: ["name", "shield"] }, { item: "F Idle" }, { slot: "Rig" }] });
+  sync({ tab: "Object", rows: [{ header: "Animation", point: "arrow" }, { action: "" }] });
+  sync({ tab: "Export FBX", rows: [{ menu: "Operator Presets", plus: true, point: "plus" }, { more: true }, { label: "Object Types", buttons: ["Armature", "Mesh"], on: ["Mesh"], stacked: true, point: ["Mesh", "Armature"] }, { name: "Apply Transform", tick: false, warning: true }] });
   for (const [wrong, message] of [
     [{ tab: "Modifiers" }, /panel needs a tab and a list of rows/],
     [{ ...good, tab: "Wrench" }, /panel\.tab must be one of: Modifiers, Bone Constraints, Bone, Data/],
@@ -957,12 +960,12 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [change(3, { name: "Clipping", tick: "yes" }), /rows\[3\]\.tick must be true or false/],
     [change(1, { label: "Axis", buttons: ["X", "Y"], on: ["Z"] }), /rows\[1\] needs a list of buttons, and a list of those that are on/],
     [change(1, { label: "Axis", buttons: ["X", "Y"], on: [], point: "Z" }), /rows\[1\]\.point must be one of: true, X, Y/],
-    [change(0, { header: "Mirror", point: true }), /rows\[0\]\.point must be one of: menu, cage/],
-    [change(6, { header: "Data", inside: true, point: "menu" }), /rows\[6\]\.point has nothing to point at/],
+    [change(0, { header: "Mirror", point: true }), /rows\[0\]\.point must be one of: menu, cage, arrow/],
+    [change(6, { header: "Data", inside: true, point: "menu" }), /rows\[6\]\.point must be one of: arrow/],
     [{ tab: "Data", rows: [{ header: "Lens", tick: true, point: true }] }, /panel\.kind must be one of: camera, light, armature, mesh/],
     [{ tab: "World", kind: "light", rows: [{ label: "Strength", number: "0.000", point: true }] }, /and only the Data tab has it/],
     [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, mesh, and only the Data tab has it/],
-    [{ tab: "Data", kind: "camera", rows: [{ header: "Lens", point: "menu" }] }, /rows\[0\]\.point has nothing to point at/],
+    [{ tab: "Data", kind: "camera", rows: [{ header: "Lens", point: "menu" }] }, /rows\[0\]\.point must be one of: arrow/],
     [change(3, { more: true }), /rows\[2\] is there twice in a row/],
     [{ tab: "Modifiers", rows: [{ header: "Mirror" }] }, /panel points at nothing/],
     [change(1, { menu: "Walking", is: "true", point: true }), /rows\[1\]\.is is only in the Inspector/],
@@ -978,7 +981,16 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [{ tab: "Material", rows: [{ material: "Wood", users: 1, point: "name" }] }, /rows\[0\]\.users must be a whole number above 1/],
     [{ tab: "Material", rows: [{ label: "Base Color", color: "red", point: true }] }, /rows\[0\]\.color must be a color/],
     [{ tab: "Material", rows: [{ label: "Base Color", node: "", point: true }] }, /rows\[0\]\.node must be non-empty text/],
-    [change(1, slots), /rows\[1\]\.slots is only in the Material tab/],
+    [change(1, slots), /rows\[1\]\.slots is only in the Material/],
+    [{ tab: "Object", rows: [{ action: "Idle", point: "name" }] }, /rows\[0\]\.shield must be true or false/],
+    [{ tab: "Object", rows: [{ action: "", shield: true, point: "list" }] }, /rows\[0\]\.shield must be .* left out when there is no action/],
+    [{ tab: "Object", rows: [{ action: "", point: "X" }] }, /rows\[0\]\.point must be one of: list/],
+    [{ tab: "Object", rows: [{ action: "Idle", shield: true, point: ["name", "eye"] }] }, /rows\[0\]\.point must be one of: list, name, shield, X/],
+    [{ tab: "Object", rows: [{ action: "Idle", shield: true, point: [] }] }, /rows\[0\]\.point must be one of/],
+    [{ tab: "Object", rows: [{ slot: "Rig", point: true }] }, /rows\[0\]\.point has nothing to point at/],
+    [change(1, { action: "Idle", shield: true }), /rows\[1\]\.action is only in the Object/],
+    [change(1, { menu: "Operator Presets", plus: true }), /rows\[1\]\.plus is only in the Inspector or the Export FBX/],
+    [{ tab: "Export FBX", rows: [{ item: "F Idle", point: true }] }, /rows\[0\]\.item is only in the Inspector or the Object/],
   ]) {
     assert.throws(() => sync(wrong), message);
   }

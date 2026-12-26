@@ -12,22 +12,38 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would cover the lower half of the board. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A tall board called Board appears, already selected and standing on the grid.",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the lower half of the board. The picture on this page already shows the board, with the outline it gets when you load it in step 2.",
+      "key": "Delete",
+      "menu": "Object > Delete",
+      "model": "board",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A tall board called Board appears, already selected and standing on the grid.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "board",
       "mode": "object"
     },
     {
-      "id": "s2",
-      "text": "Move the mouse back over the model, because the next keys do nothing over the sidebar. Click the board, so that it is the active object, the one that the next keys work on. Then press Tab to enter Edit Mode. Two lines run round the board. They were cut for you, and they split the front into three faces.",
+      "id": "s3",
+      "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the board, then press the full stop key on the numpad to fill the view with the board. No numpad? Choose View > Frame Selected at the top of the viewport. You are about to make narrow borders, and you can only see them well from close by.",
+      "key": "Numpad .",
+      "menu": "View > Frame Selected",
+      "model": "board",
+      "mode": "object"
+    },
+    {
+      "id": "s4",
+      "text": "Click the board, so that it is the active object, the one that the next keys work on. Then press Tab to enter Edit Mode. Two lines run round the board. They were cut for you, and they split the front into three faces.",
       "key": "Tab",
       "model": "board",
       "mode": "edit",
       "selectMode": "vertex"
     },
     {
-      "id": "s3",
+      "id": "s5",
       "text": "Press 3 on the number row, not the numpad, to switch to face select. Clicking now picks whole faces.",
       "key": "3",
       "model": "board",
@@ -35,7 +51,7 @@
       "selectMode": "face"
     },
     {
-      "id": "s4",
+      "id": "s6",
       "text": "Click the large top face on the front of the board, then hold Shift and click the face below it. The front is the wide side that faces you. Leave the lowest face alone, because the bottom of this door stays plain.",
       "key": "Shift + Left Click",
       "model": "board",
@@ -44,8 +60,8 @@
       "select": ["panels"]
     },
     {
-      "id": "s5",
-      "text": "Put the mouse near the outer edge of the board and press I to start the inset. Move the mouse towards the middle of the two selected faces until a border appears. If one border runs round both faces together, press I once more, so that each face gets its own border. Then type 0.1 and press Enter. Each face now has a border 0.1 m wide, and the two smaller faces inside stay selected.",
+      "id": "s7",
+      "text": "Put the mouse near the outer edge of the board and press I. That starts the inset. Move the mouse towards the middle of the two selected faces, until a border appears. Don't click yet.",
       "key": "I",
       "menu": "Face > Inset Faces",
       "model": "inset",
@@ -54,7 +70,16 @@
       "select": ["panels"]
     },
     {
-      "id": "s6",
+      "id": "s8",
+      "text": "Look at the border. Each face needs its own, as in the picture. If one border runs round both faces together, press I once more. Then type 0.1 and press Enter. Each border is now 0.1 m wide, and the two smaller faces inside stay selected.",
+      "key": "0.1, Enter",
+      "model": "inset",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["panels"]
+    },
+    {
+      "id": "s9",
       "text": "Press E, type -0.04 and press Enter. The minus sign matters: it pushes the faces into the board, and without it they would stick out. Both panels now lie 0.04 m deep, and Blender has built the narrow sides around them.",
       "key": "E",
       "menu": "Face > Extrude Faces",
@@ -64,14 +89,14 @@
       "select": ["panels"]
     },
     {
-      "id": "s7",
+      "id": "s10",
       "text": "Press Tab again to go back to Object Mode. Orbit the view by dragging with the middle mouse button and look at the panels from the side, to see how deep they are.",
       "key": "Tab",
       "model": "door",
       "mode": "object"
     },
     {
-      "id": "s8",
+      "id": "s11",
       "text": "With the mouse over the viewport, press F2, type Door and press Enter. Your practice door is finished. Now go on to Your turn and use the same moves to build something else.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
@@ -98,7 +123,7 @@
       "how": "The inset makes the smaller face, and the extrude pushes it in. A minus number moves a face against the way it points, so these go into the board.",
       "key": "E",
       "menu": "Face > Extrude Faces",
-      "step": "s6"
+      "step": "s9"
     },
     {
       "id": "wall",
@@ -118,7 +143,7 @@
       "how": "The extrude builds these narrow faces. They join the border to the panel, so there is no gap. They are as wide as the number you typed.",
       "key": "E",
       "menu": "Face > Extrude Faces",
-      "step": "s6"
+      "step": "s9"
     },
     {
       "id": "frame",
@@ -138,7 +163,7 @@
       "how": "The number you type is the width of the border. It is the same on every side, whatever the shape of the face.",
       "key": "I",
       "menu": "Face > Inset Faces",
-      "step": "s5"
+      "step": "s8"
     },
     {
       "id": "rail",
@@ -158,7 +183,7 @@
       "how": "The two faces touch, so Blender can inset them together or each on its own. This part is only there when each face gets its own border. Pressing I during the inset switches between the two, and Blender calls the setting Individual.",
       "key": "I",
       "menu": "Face > Inset Faces",
-      "step": "s5"
+      "step": "s8"
     },
     {
       "id": "cell",
@@ -177,7 +202,7 @@
       ],
       "how": "Each selected face becomes one panel. An inset only works on the faces you select, so choose them before you press I.",
       "key": "Shift + Left Click",
-      "step": "s4"
+      "step": "s6"
     },
     {
       "id": "plain",
@@ -189,7 +214,7 @@
       "models": ["board", "inset", "door"],
       "faces": ["low_panel", "low_frame"],
       "how": "You leave this face alone. It is part of the starter board and shows that inset and extrude only change what is selected.",
-      "step": "s4"
+      "step": "s6"
     },
     {
       "id": "edge",
@@ -201,7 +226,7 @@
       "models": ["board", "inset", "door"],
       "faces": ["sides"],
       "how": "The starter board is 0.9 m wide, 0.1 m thick and 2 m tall. The panels go in less than 0.1 m, so they don't come out at the back.",
-      "step": "s1"
+      "step": "s2"
     }
   ],
   "mistakes": [
@@ -285,7 +310,7 @@
   "hints": [
     "A cupboard door is the practice door with one more panel. You need two moves for all of it: inset makes the borders, and extrude pushes the faces inside them into the board.",
     "Work in Edit Mode with face select on, and select all three faces on the front before you start. They touch each other, so the inset must give each face its own border. Afterwards the three inner faces are still selected, ready to be pushed in together.",
-    "With the mouse over the model, press Tab, then 3. Click one face on the front and Shift-click the other two. Put the mouse near the outer edge of the board, press I and move it towards the middle face. If you see one border round all three, press I again. Type 0.1 and press Enter. Press E, type -0.06 and press Enter. Press Tab, then press F2 and name it Cupboard."
+    "Move the mouse over the board. Press the full stop key on the numpad (View > Frame Selected). Press Tab, then 3. Click one face on the front and Shift-click the other two. Put the mouse near the outer edge of the board, press I and move it towards the middle face. If you see one border round all three, press I again. Type 0.1 and press Enter. Press E, type -0.06 and press Enter. Press Tab, then press F2 and name it Cupboard."
   ],
   "cards": [
     { "q": "Inset Faces hotkey in Edit Mode", "a": "I" },

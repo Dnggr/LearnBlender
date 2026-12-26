@@ -12,7 +12,16 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the starter. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. Two small models appear on the grid. The flat one is called Section. It is one section of a fence. The round one is called Drum, and it is for Your turn.",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models. The picture on this page already shows both of them. You load them in step 2.",
+      "key": "Delete",
+      "menu": "Object > Delete",
+      "model": "start",
+      "mode": "object",
+      "closeup": ["body", "drum_body"]
+    },
+    {
+      "id": "s2",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. Two small models appear on the grid. The flat one is called Section. It is one section of a fence. The round one is called Drum, and it is for Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "start",
@@ -22,7 +31,7 @@
       "closeup": ["body", "drum_body"]
     },
     {
-      "id": "s2",
+      "id": "s3",
       "text": "You only need the section now. Move the mouse back over the viewport and click the drum, the round model. Then press Delete. You get a new drum when you load the starter file again in Your turn.",
       "key": "Delete",
       "menu": "Object > Delete",
@@ -32,7 +41,7 @@
       "closeup": ["body"]
     },
     {
-      "id": "s3",
+      "id": "s4",
       "text": "Click the section. It gets an orange outline, so it is selected. Its two short ends are open. There is no face on them, because the next section will join on there.",
       "key": "Left Click",
       "model": "section",
@@ -42,7 +51,7 @@
       "closeup": ["body"]
     },
     {
-      "id": "s4",
+      "id": "s5",
       "text": "Keep the mouse over the section and press the full stop key on the numpad to fill the view with it. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
@@ -53,7 +62,7 @@
       "closeup": ["body"]
     },
     {
-      "id": "s5",
+      "id": "s6",
       "text": "Find the Properties editor, the tall area at the bottom right of the Blender window, below the list of objects. A column of small icons runs down its left side. Click the wrench. When you hold the mouse over it, a note says Modifiers. A modifier is a change that Blender keeps working out for you, on top of the mesh you model. You can switch it off or remove it at any time, and your mesh stays as it was.",
       "key": "Left Click",
       "model": "section",
@@ -70,8 +79,8 @@
       }
     },
     {
-      "id": "s6",
-      "text": "At the top of that tab, click Add Modifier. In the menu, move to Generate and click Array, the first entry. Don't take Array (Legacy) below it, which is the older kind. Three sections now stand in a row. Only the first one is your mesh. The Array modifier makes the two others as copies. If they don't fit in the view, move the mouse over the viewport and press Home.",
+      "id": "s7",
+      "text": "At the top of that tab, click Add Modifier. In the menu, move to Generate and click Array, the first entry. Don't take Array (Legacy) below it, which is the older kind. Three sections now stand in a row. Only the first one is your mesh. The Array modifier makes the two others as copies. If they don't fit in the view, move the mouse over the viewport and press the full stop key on the numpad (View > Frame Selected).",
       "menu": "Add Modifier > Generate > Array",
       "model": "three",
       "mode": "object",
@@ -91,7 +100,7 @@
       }
     },
     {
-      "id": "s7",
+      "id": "s8",
       "text": "The Properties editor now has a panel called Array. Find the word Offset in it, with three numbers: X, Y and Z. X is 1. That means each copy moves along X by 1 time the length of your section, so the sections touch. Double-click the number of X, type 1.5 and press Enter. Now each copy moves one and a half lengths, and gaps open between the sections.",
       "menu": "Array panel > Offset",
       "model": "apart",
@@ -114,7 +123,7 @@
       }
     },
     {
-      "id": "s8",
+      "id": "s9",
       "text": "Just above those numbers is a row of three buttons: Relative, Offset and Endpoint. Relative is highlighted. It counts in lengths of your section. Click the button Offset. The three numbers are now called Translation, and they count in meters. X says 1 m, so each copy starts 1 m after the one before it. Your section is 0.5 m long, so the gaps are now 0.5 m wide.",
       "menu": "Array panel > Offset",
       "model": "metres",
@@ -137,7 +146,7 @@
       }
     },
     {
-      "id": "s9",
+      "id": "s10",
       "text": "Double-click the number of X under Translation, type 0.5 and press Enter. Each copy now starts 0.5 m after the one before it. That is exactly the length of a section, so the sections touch again.",
       "menu": "Array panel > Translation",
       "model": "three",
@@ -160,9 +169,8 @@
       }
     },
     {
-      "id": "s10",
-      "text": "Now make the fence longer. In the same panel, double-click the number beside Count, type 5 and press Enter. Count is the number of sections in the row, with your own. The fence is now 2.5 m long. Move the mouse over the viewport and press Home to see all of it.",
-      "key": "Home",
+      "id": "s11",
+      "text": "Now make the fence longer. In the same panel, double-click the number beside Count, type 5 and press Enter. Count is the number of sections in the row, with your own. The fence is now 2.5 m long.",
       "menu": "Array panel > Count",
       "model": "five",
       "mode": "object",
@@ -184,7 +192,18 @@
       }
     },
     {
-      "id": "s11",
+      "id": "s12",
+      "text": "Move the mouse over the viewport and press the full stop key on the numpad. You see the whole fence now, as large as it fits. No numpad? Choose View > Frame Selected.",
+      "key": "Numpad .",
+      "menu": "View > Frame Selected",
+      "model": "five",
+      "mode": "object",
+      "select": ["section"],
+      "active": "section",
+      "closeup": ["body", "post_sides", "post_top", "copies"]
+    },
+    {
+      "id": "s13",
       "text": "Keep the mouse over the fence and press Tab to enter Edit Mode. Then press 3 on the number row, not the numpad, for face select. Thin black lines appear on the first section only. That one is the mesh you model. The four others stay plain, because they are not real mesh. Blender only shows them.",
       "key": "Tab",
       "model": "five",
@@ -193,7 +212,7 @@
       "selectMode": "face"
     },
     {
-      "id": "s12",
+      "id": "s14",
       "text": "The top of your section has three faces. Click the square one in the middle. If it is too small to hit, roll the mouse wheel to zoom in first. Only that face is highlighted now.",
       "key": "Left Click",
       "model": "five",
@@ -205,7 +224,7 @@
       ]
     },
     {
-      "id": "s13",
+      "id": "s15",
       "text": "Press E, type 0.5, then press Enter. A post grows 0.5 m out of your section. The same post grows on all four copies, because the modifier repeats everything you model.",
       "key": "E",
       "menu": "Face > Extrude Faces",
@@ -218,7 +237,7 @@
       ]
     },
     {
-      "id": "s14",
+      "id": "s16",
       "text": "Press Tab to go back to Object Mode. The fence looks like one model, but it is not joined yet. Where two sections meet, each one has its own points, and they lie in the same place.",
       "key": "Tab",
       "model": "posts",
@@ -228,7 +247,7 @@
       "closeup": ["body", "post_sides", "post_top", "copies"]
     },
     {
-      "id": "s15",
+      "id": "s17",
       "text": "Look near the bottom of the Array panel for the word Merge, with a small box in front of it. Tick the box. Blender now turns points that lie in the same place into one point, so the five sections become one piece. You see no change in the viewport.",
       "menu": "Array panel > Merge",
       "model": "posts",
@@ -252,7 +271,7 @@
       }
     },
     {
-      "id": "s16",
+      "id": "s18",
       "text": "So far only the first section is real mesh. To change one single section, or the two far ends of the fence, you have to make the copies real. Put the mouse over the Array panel and press Ctrl + A. You can also click the small arrow that points down in the panel's top row and choose Apply. The panel disappears. All five sections are mesh now, and the modifier is gone. Applying only works in Object Mode.",
       "key": "Ctrl + A",
       "menu": "Array panel > Apply",
@@ -271,7 +290,7 @@
       }
     },
     {
-      "id": "s17",
+      "id": "s19",
       "text": "Move the mouse back over the fence and press Tab, then A. This time the whole fence turns orange, because all of it is real mesh now.",
       "key": "A",
       "menu": "Select > All",
@@ -287,7 +306,7 @@
       ]
     },
     {
-      "id": "s18",
+      "id": "s20",
       "text": "The two far ends of the fence are still open. Close them now. At the top of the viewport, open the Mesh menu, go to Clean Up and choose Fill Holes. Blender puts a face on each open end. You could not do this before you applied the modifier. A face on the end of your one section would have been copied into every joint, hidden inside the fence.",
       "menu": "Mesh > Clean Up > Fill Holes",
       "model": "fence",
@@ -303,7 +322,7 @@
       ]
     },
     {
-      "id": "s19",
+      "id": "s21",
       "text": "Press Tab to go back to Object Mode. With the mouse still over the viewport, press F2, type Fence and press Enter. Your fence is finished. Now go to Your turn on this page and use an array to build something else.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
@@ -365,7 +384,7 @@
         "post_sides"
       ],
       "how": "This is the one section you model. It is real mesh, with points, edges and faces that you can select and move. Its two short ends are open, so that the sections join into one fence without faces hidden between them. The starter gives it to you like this, because the lesson is about the array.",
-      "step": "s3"
+      "step": "s4"
     },
     {
       "id": "copies",
@@ -407,7 +426,7 @@
       "faces": [
         "copies"
       ],
-      "from": "s3",
+      "from": "s4",
       "make": [
         {
           "text": "Click the wrench in the Properties editor to open the Modifiers tab.",
@@ -421,7 +440,7 @@
       ],
       "how": "The modifier makes these from your section, again and again, every time you change something. They are not real mesh, so in Edit Mode they have no points and you can't select them. In Blender the copies appear at once. The animation lets them grow out of the end only to show where they come from.",
       "menu": "Add Modifier > Generate > Array",
-      "step": "s6"
+      "step": "s7"
     },
     {
       "id": "distance",
@@ -447,7 +466,7 @@
         "apart",
         "metres"
       ],
-      "from": "s3",
+      "from": "s4",
       "make": [
         {
           "text": "In the Modifiers tab, choose Add Modifier > Generate > Array.",
@@ -466,7 +485,7 @@
       ],
       "how": "The three numbers say how far each copy moves from the one before it. With Relative they count in lengths of your piece: 1 makes the copies touch, and more than 1 leaves gaps. If you make the piece longer later, the copies move along and still touch. With Offset the numbers are called Translation and count in meters. Use that for a fixed distance, such as a post every 2 m.",
       "menu": "Array panel > Offset",
-      "step": "s7"
+      "step": "s8"
     },
     {
       "id": "joint",
@@ -505,7 +524,7 @@
       ],
       "how": "Here your section ends and the first copy begins. Both have their own points on this line, in the same place. Without Merge the fence is five loose pieces that only touch. With Merge ticked, Blender turns each pair of points into one, and the fence is one piece. Merge only works when the copies really touch. There is no face on this end of your section. If there were one, every joint would have a face hidden inside the fence.",
       "menu": "Array panel > Merge",
-      "step": "s15"
+      "step": "s17"
     },
     {
       "id": "post",
@@ -561,7 +580,7 @@
         "post_top",
         "post_sides"
       ],
-      "from": "s3",
+      "from": "s4",
       "make": [
         {
           "text": "Add the Array modifier and set Count to 5.",
@@ -601,7 +620,7 @@
       "how": "You extrude one face on your own section, and the modifier builds the same post on every copy. All five posts are equally high and equally far apart, without any measuring.",
       "key": "E",
       "menu": "Face > Extrude Faces",
-      "step": "s13"
+      "step": "s15"
     },
     {
       "id": "real",
@@ -646,7 +665,7 @@
         "body",
         "copies"
       ],
-      "from": "s3",
+      "from": "s4",
       "make": [
         {
           "text": "Add the Array modifier, set Count to 5 and extrude the post.",
@@ -669,7 +688,7 @@
       "how": "Apply builds the copies into the mesh and removes the modifier. After that every section has its own points, and you can change each one alone. But a change to one section is no longer repeated on the others, and Count can't be changed any more. So apply late, and only when you need it. The picture looks the same before and after. What changes is that Edit Mode now shows lines on every section.",
       "key": "Ctrl + A",
       "menu": "Array panel > Apply",
-      "step": "s16"
+      "step": "s18"
     },
     {
       "id": "end",
@@ -702,7 +721,7 @@
       "faces": [
         "ends"
       ],
-      "from": "s16",
+      "from": "s18",
       "make": [
         {
           "text": "Apply the Array modifier: Ctrl + A with the mouse over its panel.",
@@ -743,7 +762,7 @@
       ],
       "how": "Fill Holes puts a face on every open end that it finds in what is selected. After Apply only the two far ends of the fence are open, so only they get a face. This is why you applied first.",
       "menu": "Mesh > Clean Up > Fill Holes",
-      "step": "s18"
+      "step": "s20"
     }
   ],
   "mistakes": [
@@ -990,7 +1009,7 @@
   "hints": [
     "A column is one drum repeated upwards. The modifier makes the copies, so you only say how many there are and where each one goes. Up is Z.",
     "Add the Array modifier to the drum and set Count to 4. A new array moves each copy along X, so the drums stand side by side at first. Move them along Z instead: X must be 0, and Z must be exactly one drum. Then tick Merge, so the drums become one piece.",
-    "Click the drum. Click the wrench in the Properties editor and choose Add Modifier > Generate > Array. Double-click the number beside Count, type 4 and press Enter. Under Offset, double-click the number of X, type 0 and press Enter. Double-click the number of Z, type 1 and press Enter. Tick the box in front of Merge, near the bottom of the panel. Move the mouse over the viewport and press Home to see the whole column. Press F2, type Column and press Enter. Don't apply the modifier."
+    "Click the drum. Click the wrench in the Properties editor and choose Add Modifier > Generate > Array. Double-click the number beside Count, type 4 and press Enter. Under Offset, double-click the number of X, type 0 and press Enter. Double-click the number of Z, type 1 and press Enter. Tick the box in front of Merge, near the bottom of the panel. Move the mouse over the viewport and press the full stop key on the numpad (View > Frame Selected) to see the whole column. Press F2, type Column and press Enter. Don't apply the modifier."
   ],
   "cards": [
     {

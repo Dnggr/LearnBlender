@@ -230,6 +230,42 @@ class UvRuleTests(unittest.TestCase):
         self.unwrapped(lambda a, b: True)
         self.assertEqual(self.failed(), {"uv_seams": "The seams cut the model into 38 pieces, needs 6 or fewer"})
 
+    def test_a_seam_across_a_flat_end(self):
+        # Eight sides, and ends of three faces with a line from corner 1 to 6 and one from 2 to 5. An upright seam
+        # at corner 1 runs on across both ends and comes back at corner 6.
+        for corners, whole in {(0,): True, (0, 4): True, (1, 6): False, (1, 6, 3): False}.items():
+            scenes.reset()
+            self.barrel = make_barrel(sides=8)
+            bm = bmesh.new()
+            bm.from_mesh(self.barrel.data)
+            bm.verts.ensure_lookup_table()
+            for level in (0, len(RINGS) - 1):
+                end = next(face for face in bm.faces if len(face.verts) == 8 and bm.verts[level * 8] in face.verts)
+                low, _loop = bmesh.utils.face_split(end, bm.verts[level * 8 + 1], bm.verts[level * 8 + 6])
+                rest = next(face for face in {end, low} if bm.verts[level * 8 + 3] in face.verts)
+                bmesh.utils.face_split(rest, bm.verts[level * 8 + 2], bm.verts[level * 8 + 5])
+            for edge in bm.edges:
+                (one, level), (other, up) = ((vert.index % 8, vert.index // 8) for vert in edge.verts)
+                if level != up:
+                    edge.seam = one in corners
+                else:
+                    edge.seam = level in (0, len(RINGS) - 1) and (abs(one - other) in (1, 7) or {one, other} <= set(corners))
+            bm.to_mesh(self.barrel.data)
+            bm.free()
+            self.assertEqual(len(self.barrel.data.polygons), 30)
+            unwrap(self.barrel)
+            self.assertEqual(rules.uv_seams(bpy.context, NAME, at_most=20), OK, corners)
+            cut = (False, 'A seam runs across a flat end of "Barrel" and cuts it into pieces')
+            self.assertEqual(rules.uv_seams(bpy.context, NAME, at_most=20, whole_ends=True), OK if whole else cut, corners)
+
+    def test_a_rim_cut_twice_is_no_end(self):
+        # A flat ring with a hole, in two halves, and a side whose flat parts are cut in two: both may be.
+        scenes.reset()
+        self.barrel = make_barrel(rings=(*RINGS[:2], (0.36, 0.5), *RINGS[2:], (0.2, 1.0), (0.2, 0.8)))
+        mark(self.barrel, lambda a, b: abs(a.z - b.z) < 0.01 and abs(a.xy.length - b.xy.length) < 0.01 or abs(a.y) + abs(b.y) < 0.001)
+        unwrap(self.barrel)
+        self.assertEqual(rules.uv_seams(bpy.context, NAME, at_most=20, whole_ends=True), OK)
+
     def test_only_some_faces_unwrapped(self):
         self.barrel = make_barrel_with_seams()
         unwrap(self.barrel, faces=range(20))

@@ -218,34 +218,34 @@ describe("stepChange", () => {
   const change = (id: string) => stepChange(lesson, id);
 
   it("goes in one action from the step before to this one", () => {
-    const legs = change("s6")!;
+    const legs = change("s8")!;
     expect(legs.actions).toHaveLength(1);
     expect(legs.actions[0]).toMatchObject({ start: 0, end: legs.duration, main: true });
-    expect([legs.actions[0].from, legs.actions[0].to]).toEqual([frameForStep(lesson, "s5"), frameForStep(lesson, "s6")]);
+    expect([legs.actions[0].from, legs.actions[0].to]).toEqual([frameForStep(lesson, "s7"), frameForStep(lesson, "s8")]);
   });
 
   it("is there when only the mode, the select mode, the selection or the view changes", () => {
-    for (const id of ["s2", "s3", "s4", "s5", "s7"]) expect(change(id), id).not.toBeNull();
+    for (const id of ["s4", "s5", "s6", "s7", "s9"]) expect(change(id), id).not.toBeNull();
   });
 
   it("is null for the first step, for a step that looks like the one before, and for no step", () => {
-    for (const id of ["s1", "s8", "start"]) expect(change(id), id).toBeNull();
+    for (const id of ["s1", "s2", "s3", "s10", "start"]) expect(change(id), id).toBeNull();
   });
 
   it("is null for a step that only changes the view when the camera is there already, as after Back from the next step", () => {
-    // Step 4 looks at the slab from below, and so does step 5. Playing it would cut to the view from above first.
-    expect(stepChange(lesson, "s4", frameForStep(lesson, "s5"))).toBeNull();
-    expect(stepChange(lesson, "s4", frameForStep(lesson, "s3"))).not.toBeNull();
-    expect(stepChange(lesson, "s4")).not.toBeNull();
+    // Step 6 looks at the slab from below, and so does step 7. Playing it would cut to the view from above first.
+    expect(stepChange(lesson, "s6", frameForStep(lesson, "s7"))).toBeNull();
+    expect(stepChange(lesson, "s6", frameForStep(lesson, "s5"))).not.toBeNull();
+    expect(stepChange(lesson, "s6")).not.toBeNull();
     // A step that changes more than the view plays from wherever the camera is.
-    expect(stepChange(lesson, "s5", frameForStep(lesson, "s6"))).not.toBeNull();
-    expect(stepChange(lesson, "s6", frameForStep(lesson, "s7"))).not.toBeNull();
+    expect(stepChange(lesson, "s7", frameForStep(lesson, "s8"))).not.toBeNull();
+    expect(stepChange(lesson, "s8", frameForStep(lesson, "s9"))).not.toBeNull();
   });
 
   it("is null for a step that only changes the view when the camera is in a third one, which it would leave with a cut", () => {
     const yard = getLesson("1-01-look-around")!;
-    // Back to a step from another view than the one before it. Step 17 is in the view of step 15, so 16 plays from there.
-    for (const [to, from] of [["s14", "s15"], ["s15", "s16"], ["s17", "s18"]]) {
+    // Back to a step from another view than the one before it. Step 18 is in the view of step 16, so 17 plays from there.
+    for (const [to, from] of [["s15", "s16"], ["s16", "s17"], ["s18", "s19"]]) {
       expect(stepChange(yard, to, frameForStep(yard, from)), `${from} to ${to}`).toBeNull();
       const before = yard.steps[yard.steps.findIndex(({ id }) => id === to) - 1].id;
       expect(stepChange(yard, to, frameForStep(yard, before)), `Next to ${to}`).not.toBeNull();
@@ -253,12 +253,12 @@ describe("stepChange", () => {
   });
 
   it("starts from where the camera is when the learner arrives, and from the view of the step before with Watch again", () => {
-    expect(stepChange(lesson, "s6", frameForStep(lesson, "s7"))!.actions[0].fromHere).toBe(true);
-    expect(stepChange(lesson, "s6")!.actions[0].fromHere).toBeUndefined();
+    expect(stepChange(lesson, "s8", frameForStep(lesson, "s9"))!.actions[0].fromHere).toBe(true);
+    expect(stepChange(lesson, "s8")!.actions[0].fromHere).toBeUndefined();
   });
 
   it("is new every time, because a new timeline is what makes the player start again", () => {
-    expect(change("s6")).not.toBe(change("s6"));
+    expect(change("s8")).not.toBe(change("s8"));
   });
 
   it("ends on the frame of its step in every lesson", () => {
@@ -284,7 +284,7 @@ describe("restFrame", () => {
     const step = frameForStep(crates, "s17");
     expect(step).toMatchObject({ model: "dragged", select: ["red"], active: "red" });
     expect(restFrame(small, step)).toMatchObject({ model: "small", mode: "object", select: ["yellow"], active: "yellow" });
-    expect(restFrame(leg, frameForStep(lesson, "s8"))).toBe(leg.actions[4].to);
+    expect(restFrame(leg, frameForStep(lesson, "s10"))).toBe(leg.actions[4].to);
   });
 });
 

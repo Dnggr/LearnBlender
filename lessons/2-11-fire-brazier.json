@@ -20,6 +20,14 @@
     },
     {
       "id": "s2",
+      "text": "Go close now, because you will click small parts. Move the mouse over the disc and press the full stop key on the numpad. The disc fills the view. Then roll the mouse wheel six notches towards you, so that the brazier has room to grow. Stuck? Lesson 1-01, look around.",
+      "key": "Numpad .",
+      "menu": "View > Frame Selected",
+      "model": "disc",
+      "mode": "object"
+    },
+    {
+      "id": "s3",
       "text": "Mark out the stem on top of the foot. Go to Edit Mode, turn on face select and click the top face. Inset it by 0.2. The small face in the middle is where the stem will grow. Stuck? Lesson 2-04, inset.",
       "key": "I",
       "menu": "Face > Inset Faces",
@@ -29,7 +37,7 @@
       "select": ["floor"]
     },
     {
-      "id": "s3",
+      "id": "s4",
       "text": "Raise the stem. The small face is still selected, so extrude it up by 0.6. From here to the end of the bowl, the same face stays selected and does all the work. Stuck? Lesson 2-03, extrude.",
       "key": "E",
       "menu": "Face > Extrude Faces",
@@ -39,7 +47,7 @@
       "select": ["floor"]
     },
     {
-      "id": "s4",
+      "id": "s5",
       "text": "Open the bowl. Extrude the top face up by 0.25, then scale it by 3.6. Only the top gets wider, so the sides slope outwards. Stuck? Lesson 2-03 for the extrude, and lesson 2-02 for S.",
       "key": "S",
       "menu": "Mesh > Transform > Scale",
@@ -49,7 +57,7 @@
       "select": ["floor"]
     },
     {
-      "id": "s5",
+      "id": "s6",
       "text": "Give the bowl an upright wall. Extrude the top face up by 0.15. The bowl has its full height now, 1.08 m, but it is still solid. Stuck? Lesson 2-03, extrude.",
       "key": "E",
       "menu": "Face > Extrude Faces",
@@ -59,7 +67,7 @@
       "select": ["floor"]
     },
     {
-      "id": "s6",
+      "id": "s7",
       "text": "Mark out the rim. Inset the top face by 0.08. The border is the rim, and the face inside it will become the floor of the bowl. Stuck? Lesson 2-04, inset.",
       "key": "I",
       "menu": "Face > Inset Faces",
@@ -69,7 +77,7 @@
       "select": ["floor"]
     },
     {
-      "id": "s7",
+      "id": "s8",
       "text": "Make the bowl hollow. Extrude the inner face by -0.25, so that it goes down, and then scale it by 0.6. Without the scale, the floor would come out through the sloping side of the bowl. Stuck? Lesson 2-04 pushes a face in.",
       "key": "E",
       "menu": "Face > Extrude Faces",
@@ -79,7 +87,7 @@
       "select": ["floor"]
     },
     {
-      "id": "s8",
+      "id": "s9",
       "text": "Cut the stem into three parts. Put the mouse over an upright edge of the stem and make a loop cut with 2 cuts. End it with a right click, so that the cuts stay even. Stuck? Lesson 2-05, loop cut.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
@@ -89,7 +97,7 @@
       "select": ["cut_lines"]
     },
     {
-      "id": "s9",
+      "id": "s10",
       "text": "Give the stem a thicker part to hold it by. Go back to face select and select the middle ring of the stem. Scale it by 1.4, with Shift + Z so that its height stays the same. Stuck? Lesson 2-02, select loops.",
       "key": "S",
       "menu": "Mesh > Transform > Scale",
@@ -99,7 +107,7 @@
       "select": ["stem_mid"]
     },
     {
-      "id": "s10",
+      "id": "s11",
       "text": "Soften the two edges that people see most. In edge select, select the edge loop round the top of the foot and add the one round the outside of the rim. Bevel both by 0.02. Stuck? Lesson 2-02 for the loops and lesson 2-06, bevel.",
       "key": "Ctrl + B",
       "menu": "Edge > Bevel Edges",
@@ -109,8 +117,8 @@
       "select": ["hard_edges"]
     },
     {
-      "id": "s11",
-      "text": "Two faces still have eight corners. The first is the floor of the bowl. In vertex select, press Numpad 7 to look straight down into the bowl. Cut the floor into three faces with J. For each cut, pick two corners that have two other corners between them. Stuck? Lesson 2-10, the same cut as in Your turn there.",
+      "id": "s12",
+      "text": "Two faces still have eight corners. The first is the floor of the bowl. In vertex select, press Numpad 7 to look straight down into the bowl. Click a corner of the floor, hold Shift, click the third corner after it and press J. That cuts off four corners. Four others are left. Click the first of those, hold Shift, click the last of them and press J. The floor now has three faces. Stuck? Lesson 2-10, the same cut as in Your turn there.",
       "key": "J",
       "menu": "Vertex > Connect Vertex Path",
       "model": "floor",
@@ -120,7 +128,7 @@
       "view": "top"
     },
     {
-      "id": "s12",
+      "id": "s13",
       "text": "The second one is the underside of the foot, where you would not look. Turn the view until you see it from below and cut it in the same way. Now every face has four corners. Stuck? Lesson 2-10, clean topology.",
       "key": "J",
       "menu": "Vertex > Connect Vertex Path",
@@ -131,7 +139,7 @@
       "view": "below"
     },
     {
-      "id": "s13",
+      "id": "s14",
       "text": "Check the mesh as you did in the last lesson. Select everything and merge By Distance. It should remove 0 vertices. Then press Shift + N, so that every face looks outwards. Stuck? Lesson 2-10, clean topology.",
       "key": "Shift + N",
       "menu": "Mesh > Normals > Recalculate Outside",
@@ -141,7 +149,7 @@
       "select": ["under", "foot_side", "foot_bevel", "foot_top", "stem_low", "stem_mid", "stem_high", "cone", "wall", "rim_bevel", "rim", "inside", "floor"]
     },
     {
-      "id": "s14",
+      "id": "s15",
       "text": "Go back to Object Mode and name the object Brazier. If you scaled it in Object Mode at any time, apply the scale too. The first version is finished. In level 3 you will give it rusty iron. Now go to Your turn, which says what a brazier must have and what you may change.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
@@ -198,7 +206,7 @@
       "how": "The inset decides how thick the stem will be. A wider border leaves a smaller face, and so a thinner stem.",
       "key": "I",
       "menu": "Face > Inset Faces",
-      "step": "s2"
+      "step": "s3"
     },
     {
       "id": "stem",
@@ -236,7 +244,7 @@
       "how": "The stem lifts the fire up to where people see it. It must be clearly narrower than the foot and the bowl, or the brazier looks like a barrel.",
       "key": "E",
       "menu": "Face > Extrude Faces",
-      "step": "s3"
+      "step": "s4"
     },
     {
       "id": "bowl",
@@ -274,7 +282,7 @@
       "how": "An extrude and a scale together make a slope. The top face gets wider, and the ring at its lower end stays as wide as the stem.",
       "key": "S",
       "menu": "Mesh > Transform > Scale",
-      "step": "s4"
+      "step": "s5"
     },
     {
       "id": "wall",
@@ -307,7 +315,7 @@
       "how": "The upright wall makes the bowl look heavy and gives the rim a clear edge that you can bevel later.",
       "key": "E",
       "menu": "Face > Extrude Faces",
-      "step": "s5"
+      "step": "s6"
     },
     {
       "id": "rim",
@@ -340,7 +348,7 @@
       "how": "The width of the inset is the thickness of the bowl. Real iron is thinner, but a thin rim can hardly be seen from far away in a game.",
       "key": "I",
       "menu": "Face > Inset Faces",
-      "step": "s6"
+      "step": "s7"
     },
     {
       "id": "inside",
@@ -379,7 +387,7 @@
       "how": "The minus sign sends the face down into the bowl. The scale keeps the floor away from the sloping outside, so that the bowl has a wall of about the same thickness everywhere.",
       "key": "E",
       "menu": "Face > Extrude Faces",
-      "step": "s7"
+      "step": "s8"
     },
     {
       "id": "lines",
@@ -419,7 +427,7 @@
       "how": "Two cuts make three parts, and the one in the middle can now change without the others. A loop cut runs across the edge under the mouse, so an upright edge gives lines that go round.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
-      "step": "s8"
+      "step": "s9"
     },
     {
       "id": "knot",
@@ -464,7 +472,7 @@
       "how": "A stem of one width looks like a pipe. This part is only decoration, so shape it as you like. Keep the stem slim: the checker wants a part of it that is at most 0.6 times as wide as the bowl.",
       "key": "S",
       "menu": "Mesh > Transform > Scale",
-      "step": "s9"
+      "step": "s10"
     },
     {
       "id": "soft",
@@ -508,7 +516,7 @@
       "how": "A narrow bevel catches the light, so the edge looks like heavy iron and not like paper. Both loops run all the way round, so the bevel leaves no face with five corners.",
       "key": "Ctrl + B",
       "menu": "Edge > Bevel Edges",
-      "step": "s10"
+      "step": "s11"
     },
     {
       "id": "cut",
@@ -551,7 +559,7 @@
       "how": "Eight corners need two cuts. Each one cuts off a face with four corners, and what is left in the middle has four corners too.",
       "key": "J",
       "menu": "Vertex > Connect Vertex Path",
-      "step": "s11"
+      "step": "s12"
     },
     {
       "id": "under",
@@ -568,7 +576,7 @@
       "how": "Nobody sees the underside in a game, but a face with many corners there still counts. Some game engines cut such a face into triangles in their own way. The two cuts are the same as on the floor of the bowl.",
       "key": "J",
       "menu": "Vertex > Connect Vertex Path",
-      "step": "s12"
+      "step": "s13"
     }
   ],
   "mistakes": [
@@ -685,7 +693,7 @@
       "label": "No faces with more than 4 sides",
       "name": "Brazier",
       "modifiers": true,
-      "hint": "Look at the floor of the bowl and at the underside of the foot first. To find the faces, press Tab for Edit Mode, then 3, then Alt + A. Choose Select > Select All by Trait > Faces by Sides, and set Type to Greater Than in the panel at the bottom left. Then press 1 and click one corner of such a face. Hold Shift, click a corner with two corners between them and press J. Do this again until no face has more than four corners."
+      "hint": "Look at the floor of the bowl and at the underside of the foot first. To find the faces, press Tab for Edit Mode, then 3, then Alt + A. Choose Select > Select All by Trait > Faces by Sides, and set Type to Greater Than in the panel at the bottom left. Then press 1 and click one corner of such a face. Hold Shift, click a corner with two corners between them and press J. Do this again in the larger part that is left, and use only corners of that part, until no face has more than four corners."
     },
     {
       "rule": "no_doubled_vertices",
@@ -733,7 +741,7 @@
   "hints": [
     "Work from the ground up and keep one face selected. The top face of the foot becomes the top of the stem, then the top of the bowl, and in the end the floor inside the bowl. Add details such as rings and bevels only when the whole shape is there.",
     "Start with a cylinder with few sides. For the stem, inset its top face and extrude it up. For the bowl, extrude, scale the face out, and extrude again. For the hollow, inset, extrude with a minus sign and scale the floor in. Then clean up: cut the floor and the underside with J, merge By Distance, and turn the faces outwards.",
-    "Add a cylinder with Vertices 8, Radius 0.35, Depth 0.08 and Location Z 0.04. Press Tab, then 3, and click the top face. Now press these one after another, each number followed by Enter: I 0.2, E 0.6, E 0.25, S 3.6, E 0.15, I 0.08, E -0.25, S 0.6. Press 1. On the floor of the bowl, click a corner, hold Shift, click the third corner after it and press J. Do the same with the four corners that are left. Cut the underside of the foot in the same way. Press A, press M and choose By Distance, then press Shift + N. Press Tab, press F2 and name it Brazier."
+    "Add a cylinder with Vertices 8, Radius 0.35, Depth 0.08 and Location Z 0.04. Move the mouse over it. Press the full stop key on the numpad (View > Frame Selected). Roll the wheel six notches towards you. Press Tab, then 3, and click the top face. Now press these one after another, each number followed by Enter: I 0.2, E 0.6, E 0.25, S 3.6, E 0.15, I 0.08, E -0.25, S 0.6. Press 1. On the floor of the bowl, click a corner, hold Shift, click the third corner after it and press J. Do the same with the four corners that are left. Cut the underside of the foot in the same way. Press A, press M and choose By Distance, then press Shift + N. Press Tab, press F2 and name it Brazier."
   ],
   "cards": [
     {

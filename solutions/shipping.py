@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import re
 import shutil
 import tempfile
 from contextlib import contextmanager
@@ -13,6 +14,7 @@ from mathutils import Vector
 
 import animating
 import common
+import panels
 import studio
 
 # The settings of the export window that lesson 8-02 saves as a preset for props.
@@ -87,6 +89,59 @@ def crate(name="Test Crate", size=0.5, place=(0, 0)):
     obj = animating.made(name, bm, {"color": "#8A5A32"})
     obj.location = (*place, 0)
     return obj
+
+
+def prove_window(lesson, settings: dict) -> str:
+    """Does in the export window what the texts of the steps say, and compares each picture of it with the page.
+
+    From File > Export on, a step has the picture when its text names a setting, and the rings are round those that it
+    names. In the end the window must have `settings`, with which the proofs export.
+    """
+    kinds = bpy.ops.export_scene.fbx.get_rna_type().properties
+    names = {prop.name: name for name, prop in kinds.items() if name not in ("rna_type", "filepath")}
+    choices = {(prop.name, item.name): item.identifier for prop in kinds if prop.type == "ENUM" for item in prop.enum_items}
+    name = f"({'|'.join(map(re.escape, sorted(names, key=len, reverse=True)))})"
+    now, is_open, shown = {}, False, 0
+
+    def has(setting, value):
+        if now.get(names[setting], kinds[names[setting]].default) != value:
+            common.fail(f"{step['id']} says that {setting} is {value}, and in the window it is not")
+
+    for step in lesson["steps"]:
+        text = step["text"]
+        is_open |= "File > Export > FBX (.fbx)" in text
+        used = set()
+        if is_open:
+            for setting in re.findall(rf"\btick {name}", text, re.IGNORECASE):
+                now[names[setting]] = True
+                used.add(setting)
+            for setting in re.findall(rf"\bturn {name} off", text, re.IGNORECASE):
+                now[names[setting]] = False
+                used.add(setting)
+            for setting, choice in re.findall(rf"\b[Ss]et {name} to ([\w ]+)", text):
+                now[names[setting]] = choices[setting, choice]
+                used.add(setting)
+            for setting, choice in re.findall(rf"{name} at (-?[XYZ] \w+)", text):
+                has(setting, choices[setting, choice])
+                used.add(setting)
+            for setting, word in re.findall(rf"{name} (off|must be off|is ticked)", text):
+                has(setting, word == "is ticked")
+                used.add(setting)
+            for one, more in re.findall(r"Click (\w+), hold Shift and click (\w+)", text):
+                now["object_types"] = {choices["Object Types", one], choices["Object Types", more]}
+                used |= {one, more}
+            used |= {f"arrow of {panel}" for panel in re.findall(r"Open the panel (\w+)", text)}
+            used |= {"plus"} if "lick the plus" in text else set()
+        rings = panels.rings_of(step["panel"]) if step.get("panel", {}).get("tab") == panels.EXPORT_WINDOW else set()
+        if used != rings:
+            common.fail(f"{step['id']} uses {sorted(used)} in the export window, and the page has a ring round {sorted(rings)}")
+        if used:
+            shown += 1
+            panels.assert_panel(step, f"step {step['id']}", now)
+        is_open &= "click Export FBX" not in text
+    if now != settings:
+        common.fail(f"after the steps the export window has {now}, and the proofs export with {settings}")
+    return f"{shown} steps show the export window as the add-on draws it, and in the end it has the settings of the proofs: {sorted(now)}"
 
 
 @contextmanager

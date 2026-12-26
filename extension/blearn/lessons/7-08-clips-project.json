@@ -14,12 +14,25 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the grey cube and load the starter file. Click the rig. In the Properties editor, open the Object tab, and open the panel Animation with its small arrow. Click the icon on the left of the name Idle. A list opens with all clips in the file: Attack, Idle, RigAction and Walk.",
+      "text": "In a new file, delete the grey cube and load the starter file. Click the rig. In the Properties editor, open the Object tab, and open the panel Animation with its small arrow. Click the icon on the left of the name Idle. A list opens with all clips in the file: Attack, Idle, RigAction and Walk. The F in front of a name means Fake User.",
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
       "active": "rig",
-      "timeline": { "frame": 1, "start": 1, "end": 250, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49] }
+      "timeline": { "frame": 1, "start": 1, "end": 250, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49] },
+      "panel": {
+        "tab": "Object",
+        "point": true,
+        "rows": [
+          { "header": "Animation", "point": "arrow" },
+          { "action": "Idle", "shield": true, "point": "list" },
+          { "item": "F Attack" },
+          { "item": "F Idle" },
+          { "item": "F RigAction" },
+          { "item": "F Walk" },
+          { "slot": "Rig" }
+        ]
+      }
     },
     {
       "id": "s2",
@@ -29,16 +42,49 @@
       "mode": "object",
       "select": ["rig"],
       "active": "rig",
-      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49], "point": ["end"] }
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49], "point": ["end"] },
+      "panel": {
+        "tab": "Object",
+        "rows": [
+          { "header": "Animation" },
+          { "action": "Idle", "shield": true, "point": "list" },
+          { "slot": "Rig" }
+        ]
+      }
     },
     {
       "id": "s3",
-      "text": "RigAction is a test that somebody forgot. Unity would take it too, and then nobody knows what it is for. Choose RigAction in the list and click the shield, so that it is off. Then choose Idle again. Now nothing uses RigAction.",
+      "text": "RigAction is a test that somebody forgot. Unity would take it too, and then nobody knows what it is for. Choose RigAction in the list and click the shield, so that it is off.",
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
       "active": "rig",
-      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49] }
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 10], "selected": [1, 10] },
+      "panel": {
+        "tab": "Object",
+        "rows": [
+          { "header": "Animation" },
+          { "action": "RigAction", "shield": false, "point": ["list", "shield"] },
+          { "slot": "Rig" }
+        ]
+      }
+    },
+    {
+      "id": "s3b",
+      "text": "Click the icon again and choose Idle. Now nothing uses RigAction, and no shield protects it.",
+      "model": "guard",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig",
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49] },
+      "panel": {
+        "tab": "Object",
+        "rows": [
+          { "header": "Animation" },
+          { "action": "Idle", "shield": true, "point": "list" },
+          { "slot": "Rig" }
+        ]
+      }
     },
     {
       "id": "s4",
@@ -48,7 +94,18 @@
       "mode": "object",
       "select": ["rig"],
       "active": "rig",
-      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49] }
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49] },
+      "panel": {
+        "tab": "Object",
+        "rows": [
+          { "header": "Animation" },
+          { "action": "Idle", "shield": true, "point": "list" },
+          { "item": "F Attack" },
+          { "item": "F Idle" },
+          { "item": "F Walk" },
+          { "slot": "Rig" }
+        ]
+      }
     },
     {
       "id": "s5",
@@ -57,7 +114,16 @@
       "mode": "object",
       "select": ["rig"],
       "active": "rig",
-      "timeline": { "frame": 1, "start": 1, "end": 16, "keys": [], "point": ["end"] }
+      "timeline": { "frame": 1, "start": 1, "end": 16, "keys": [], "point": ["end"] },
+      "panel": {
+        "tab": "Object",
+        "before": true,
+        "rows": [
+          { "header": "Animation" },
+          { "action": "Idle", "shield": true, "point": "X" },
+          { "slot": "Rig" }
+        ]
+      }
     },
     {
       "id": "s6",
@@ -67,7 +133,15 @@
       "model": "guard",
       "mode": "pose",
       "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
-      "timeline": { "frame": 1, "start": 1, "end": 16, "keys": [1], "selected": [1] }
+      "timeline": { "frame": 1, "start": 1, "end": 16, "keys": [1], "selected": [1] },
+      "panel": {
+        "tab": "Object",
+        "rows": [
+          { "header": "Animation" },
+          { "action": "Hit", "shield": true, "point": ["name", "shield"] },
+          { "slot": "Rig" }
+        ]
+      }
     },
     {
       "id": "s7",
@@ -127,7 +201,15 @@
       "model": "guard",
       "mode": "pose",
       "select": [],
-      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49], "point": ["end"] }
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49], "point": ["end"] },
+      "panel": {
+        "tab": "Object",
+        "rows": [
+          { "header": "Animation" },
+          { "action": "Idle", "shield": true, "point": "list" },
+          { "slot": "Rig" }
+        ]
+      }
     }
   ],
   "hotspots": [

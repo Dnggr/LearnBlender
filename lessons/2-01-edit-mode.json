@@ -12,97 +12,123 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because the block would be hidden inside it. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A smaller, blue cube called Block appears, already selected and standing on the grid.",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the block. The picture on this page already shows the block, with the outline it gets when you load it in step 2.",
+      "key": "Delete",
+      "menu": "Object > Delete",
+      "model": "block",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A smaller, blue cube called Block appears, already selected and standing on the grid.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "block",
       "mode": "object"
     },
     {
-      "id": "s2",
-      "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the block and press Tab. You are now in Edit Mode, where you change the parts of a mesh instead of the whole object. The mesh is the net of points, lines and flat sides that gives an object its shape. The box at the top left of the viewport now says Edit Mode, and a dot sits on every corner of the block. If you see no dots, press 1 on the number row.",
+      "id": "s3",
+      "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the block. Roll the mouse wheel four notches away from you. The block looks larger now, so its corners are easier to click. No wheel? Choose View > Navigation > Zoom In four times.",
+      "key": "Mouse Wheel",
+      "menu": "View > Navigation > Zoom In",
+      "model": "block",
+      "mode": "object",
+      "closeup": ["back", "front", "left", "right", "top", "under"]
+    },
+    {
+      "id": "s4",
+      "text": "Keep the mouse over the block and press Tab. You are now in Edit Mode, where you change the parts of a mesh instead of the whole object. The mesh is the net of points, lines and flat sides that gives an object its shape. The box at the top left of the viewport now says Edit Mode, and a dot sits on every corner of the block. If you see no dots, press 1 on the number row.",
       "key": "Tab",
       "model": "block",
       "mode": "edit",
       "selectMode": "vertex",
-      "select": []
+      "select": [],
+      "closeup": ["back", "front", "left", "right", "top", "under"]
     },
     {
-      "id": "s3",
+      "id": "s5",
       "text": "Each dot is a vertex, a single point of the mesh. The lines between the dots are edges, and the flat sides between the edges are faces. A new file starts in vertex select, so a click picks a vertex. Don't turn the view yet. Click the dot on the top corner at the far right. It turns white, which is how Blender shows the part you clicked last. The picture here shows every selected part in orange.",
       "key": "Left Click",
       "model": "block",
       "mode": "edit",
       "selectMode": "vertex",
-      "select": ["tip"]
+      "select": ["tip"],
+      "closeup": ["back", "front", "left", "right", "top", "under"]
     },
     {
-      "id": "s4",
+      "id": "s6",
       "text": "Keep the mouse over the viewport. Press G to move the vertex, then Z so that it can only go straight up or down. Type 0.5 and press Enter. The corner is now 0.5 m higher and is the tip of the crystal. The three faces that touch it stretched along with it. The top is no longer flat: it folds along a line from the tip to the opposite corner. In Blender you see only the front half of it now, because the other half lies behind the fold.",
       "key": "G",
       "menu": "Mesh > Transform > Move",
       "model": "pointed",
       "mode": "edit",
       "selectMode": "vertex",
-      "select": ["tip"]
+      "select": ["tip"],
+      "closeup": ["back", "front", "left", "right", "top", "under"]
     },
     {
-      "id": "s5",
+      "id": "s7",
       "text": "Hold Shift and click the top corner nearest to you, where the two sides you see meet. Shift adds to the selection, so both corners are selected now. The edge between them lights up from end to end, because an edge counts as selected when both of its ends are. Without Shift, a click selects only what you click and drops the rest.",
       "key": "Shift + Left Click",
       "model": "pointed",
       "mode": "edit",
       "selectMode": "vertex",
-      "select": ["tip", "near"]
+      "select": ["tip", "near"],
+      "closeup": ["back", "front", "left", "right", "top", "under"]
     },
     {
-      "id": "s6",
+      "id": "s8",
       "text": "Press 2 on the number row, not the numpad, to switch to edge select. The dots disappear, because a click now picks a whole edge. The edge between your two corners is still highlighted: Blender keeps every part that is complete in the new mode. A single corner would not have stayed selected.",
       "key": "2",
       "model": "pointed",
       "mode": "edit",
       "selectMode": "edge",
-      "select": ["right_edge"]
+      "select": ["right_edge"],
+      "closeup": ["back", "front", "left", "right", "top", "under"]
     },
     {
-      "id": "s7",
+      "id": "s9",
       "text": "The block shows you two of its sides, one on the left and one on the right. Click the top edge of the side on the left. This click has no Shift, so the edge you had before is no longer selected.",
       "key": "Left Click",
       "model": "pointed",
       "mode": "edit",
       "selectMode": "edge",
-      "select": ["front_edge"]
+      "select": ["front_edge"],
+      "closeup": ["back", "front", "left", "right", "top", "under"]
     },
     {
-      "id": "s8",
+      "id": "s10",
       "text": "Press G, then Z, type -0.5 and press Enter. The minus sign means down, so the edge drops 0.5 m and the top becomes a slope. Both ends of the edge moved together, and the faces that touch the edge changed shape with it.",
       "key": "G",
       "menu": "Mesh > Transform > Move",
       "model": "slanted",
       "mode": "edit",
       "selectMode": "edge",
-      "select": ["front_edge"]
+      "select": ["front_edge"],
+      "closeup": ["back", "front", "left", "right", "top", "under"]
     },
     {
-      "id": "s9",
+      "id": "s11",
       "text": "Press 3 on the number row to switch to face select. Nothing is highlighted any more. One edge is not a complete face, so it did not stay selected.",
       "key": "3",
       "model": "slanted",
       "mode": "edit",
       "selectMode": "face",
-      "select": []
+      "select": [],
+      "closeup": ["back", "front", "left", "right", "top", "under"]
     },
     {
-      "id": "s10",
+      "id": "s12",
       "text": "Click the sloping top of the block. The whole top is highlighted. It is one face, and its four edges and four corners are selected with it.",
       "key": "Left Click",
       "model": "slanted",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["top"]
+      "select": ["top"],
+      "closeup": ["back", "front", "left", "right", "top", "under"]
     },
     {
-      "id": "s11",
+      "id": "s13",
       "text": "Press G, then Z, type 1.5 and press Enter. The top rises 1.5 m and takes its four corners with it, so the tip and the slope keep their shape. The four sides grow taller, because they share those corners with the top.",
       "key": "G",
       "menu": "Mesh > Transform > Move",
@@ -112,14 +138,14 @@
       "select": ["top"]
     },
     {
-      "id": "s12",
+      "id": "s14",
       "text": "Press Tab again to go back to Object Mode. The highlight is gone, and the crystal is one object with an outline around it.",
       "key": "Tab",
       "model": "crystal",
       "mode": "object"
     },
     {
-      "id": "s13",
+      "id": "s15",
       "text": "With the mouse over the viewport, press F2, type Crystal and press Enter. Your practice crystal is finished. Now go on to Your turn and move a part on your own.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
@@ -138,12 +164,12 @@
       ],
       "models": ["block"],
       "make": [
-        { "text": "Put the mouse over the block. If you are in Object Mode, press Tab to enter Edit Mode. A new file starts in vertex select, with a dot on every corner.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Put the mouse over the block. If you are in Object Mode, press Tab to enter Edit Mode. A new file starts in vertex select, with a dot on every corner.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex", "closeup": ["back", "front", "left", "right", "top", "under"] },
         { "text": "Click the dot on a corner. That vertex is now selected.", "keys": ["Click"], "select": ["tip"], "main": true }
       ],
       "how": "A vertex is a single point. It has a place and no size. The block has eight of them, one on each corner, and everything else in the mesh hangs between them. Press 1 on the number row to click vertices.",
       "key": "1",
-      "step": "s3"
+      "step": "s5"
     },
     {
       "id": "edge",
@@ -156,13 +182,13 @@
       ],
       "models": ["block"],
       "make": [
-        { "text": "Put the mouse over the block. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Put the mouse over the block. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex", "closeup": ["back", "front", "left", "right", "top", "under"] },
         { "text": "Press 2 on the number row for edge select. The dots disappear.", "keys": ["2"], "selectMode": "edge" },
         { "text": "Click a line between two corners. That edge is now selected, and so are its two ends.", "keys": ["Click"], "select": ["front_edge"], "main": true }
       ],
       "how": "An edge is the straight line between two vertices. The block has twelve. An edge has no place of its own: it lies wherever its two ends are, so moving an edge really moves two vertices at once.",
       "key": "2",
-      "step": "s3"
+      "step": "s5"
     },
     {
       "id": "face",
@@ -174,13 +200,13 @@
       "models": ["block"],
       "faces": ["top"],
       "make": [
-        { "text": "Put the mouse over the block. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Put the mouse over the block. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex", "closeup": ["back", "front", "left", "right", "top", "under"] },
         { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Click the middle of a side. That face is now selected, with its four edges and four corners.", "keys": ["Click"], "select": ["top"], "main": true }
       ],
       "how": "A face is the surface between edges, and it is the only part you see in a game. The block has six, each with four edges and four corners. A face lies wherever its corners are, so moving a face moves four vertices at once.",
       "key": "3",
-      "step": "s3"
+      "step": "s5"
     },
     {
       "id": "tip",
@@ -191,14 +217,14 @@
       ],
       "models": ["pointed", "slanted"],
       "make": [
-        { "text": "Put the mouse over the block. If you are in Object Mode, press Tab to enter Edit Mode. You start in vertex select.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Put the mouse over the block. If you are in Object Mode, press Tab to enter Edit Mode. You start in vertex select.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex", "closeup": ["back", "front", "left", "right", "top", "under"] },
         { "text": "Click the dot on the top corner at the far right.", "keys": ["Click"], "select": ["tip"] },
         { "text": "Press G, then Z, type 0.5 and press Enter.", "keys": ["G", "Z", "0.5", "Enter"], "model": "pointed", "main": true }
       ],
       "how": "G moves what is selected, Z keeps the move straight up and down, and the number says how far in meters. Typing the number is more exact than moving the mouse.",
       "key": "G",
       "menu": "Mesh > Transform > Move",
-      "step": "s4"
+      "step": "s6"
     },
     {
       "id": "around",
@@ -211,7 +237,7 @@
       "models": ["pointed"],
       "faces": ["top", "right", "back"],
       "how": "You moved one vertex, and three faces changed. A face has no shape of its own. It is stretched between its corners, so it follows when one of them moves. The top has four corners that no longer lie flat, so Blender folds it along a line from the tip to the opposite corner. There is no edge on that fold.",
-      "step": "s4"
+      "step": "s6"
     },
     {
       "id": "low_edge",
@@ -223,7 +249,7 @@
       ],
       "models": ["slanted"],
       "make": [
-        { "text": "Put the mouse over the block. In Object Mode, press Tab first. Make the tip: click the top corner at the far right, then press G, Z, 0.5 and Enter.", "keys": ["Tab", "Click", "G", "Z", "0.5", "Enter"], "mode": "edit", "selectMode": "vertex", "select": ["tip"], "model": "pointed" },
+        { "text": "Put the mouse over the block. In Object Mode, press Tab first. Make the tip: click the top corner at the far right, then press G, Z, 0.5 and Enter.", "keys": ["Tab", "Click", "G", "Z", "0.5", "Enter"], "mode": "edit", "selectMode": "vertex", "select": ["tip"], "model": "pointed", "closeup": ["back", "front", "left", "right", "top", "under"] },
         { "text": "Press 2 on the number row for edge select. The tip is no longer highlighted.", "keys": ["2"], "selectMode": "edge" },
         { "text": "Click the top edge of the side on the left.", "keys": ["Click"], "select": ["front_edge"] },
         { "text": "Press G, then Z, type -0.5 with the minus sign and press Enter.", "keys": ["G", "Z", "-0.5", "Enter"], "model": "slanted", "main": true }
@@ -231,7 +257,7 @@
       "how": "An edge is its two ends, so both corners drop by the same amount and the edge stays level. The top slopes down to it. A number with a minus sign goes down, and one without goes up.",
       "key": "G",
       "menu": "Mesh > Transform > Move",
-      "step": "s8"
+      "step": "s10"
     },
     {
       "id": "point",
@@ -248,7 +274,7 @@
       "how": "The tip is one vertex that you moved 0.5 m up before anything else. It stayed 0.5 m above its neighbour through the later steps, because those moved whole edges and faces by the same amount at each corner.",
       "key": "G",
       "menu": "Mesh > Transform > Move",
-      "step": "s4"
+      "step": "s6"
     },
     {
       "id": "slope",
@@ -266,7 +292,7 @@
       "how": "This edge went 0.5 m down while the block was still low. That gave the top its slope. Lifting the top later raised this edge with the rest, so the slope stayed the same.",
       "key": "G",
       "menu": "Mesh > Transform > Move",
-      "step": "s8"
+      "step": "s10"
     },
     {
       "id": "top",
@@ -286,7 +312,7 @@
       "how": "Moving a face moves its four corners by the same amount, so the face keeps its shape and only changes place. That is why the tip and the slope are still there, 1.5 m higher.",
       "key": "G",
       "menu": "Mesh > Transform > Move",
-      "step": "s11"
+      "step": "s13"
     },
     {
       "id": "walls",
@@ -299,7 +325,7 @@
       ],
       "faces": ["front", "right", "back", "left"],
       "how": "You never selected a side, and still all four grew taller. Each top corner belongs to the top face and to two sides at once. When the corner moves, every face that uses it follows, so no gap can open between them.",
-      "step": "s11"
+      "step": "s13"
     },
     {
       "id": "foot",
@@ -312,7 +338,7 @@
       ],
       "models": ["pointed", "slanted", "crystal"],
       "how": "In Edit Mode only the highlighted parts move. You never selected these four corners, so they are where they started and the model still stands on the same square of the grid.",
-      "step": "s4"
+      "step": "s6"
     }
   ],
   "mistakes": [

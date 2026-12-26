@@ -13,6 +13,8 @@ const TABS: Record<Exclude<PanelPicture["tab"], "Data">, React.ReactNode> = {
   World: <path d="M8 2.2a5.8 5.8 0 1 1 0 11.6A5.8 5.8 0 0 1 8 2.2zM2.2 8h11.6M8 2.2c-3.4 3.4-3.4 8.2 0 11.6M8 2.2c3.4 3.4 3.4 8.2 0 11.6" />,
   // a ball of which one quarter is dark
   Material: <><path d="M8 2.2a5.8 5.8 0 1 1 0 11.6A5.8 5.8 0 0 1 8 2.2z" /><path d="M8 8V2.2A5.8 5.8 0 0 1 13.8 8zM8 8v5.8A5.8 5.8 0 0 1 2.2 8z" fill="currentColor" /></>,
+  Object: <path d="M3.5 5v7.5H11V5zM3.5 5L6 2.8h6.5V10L11 12.5M11 5l1.5-2.2" />,
+  "Export FBX": <path d="M3 8.5v5h9v-5M7.5 10.5V2.5M4.5 5.5l3-3 3 3" />,
 };
 /** The Data tab has another picture for each kind of object. */
 const DATA: Record<NonNullable<PanelPicture["kind"]>, React.ReactNode> = {
@@ -26,6 +28,13 @@ const DOWN = <path d="M4.5 6.5L8 10l3.5-3.5" />;
 const RIGHT = <path d="M6 4.5L9.5 8 6 11.5" />;
 const CAGE = <path d="M8 3.5L3.5 12h9zM8 2.2v2.6M2.2 12h2.6M11.2 12h2.6" strokeWidth="1.6" />;
 const CROSS = <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />;
+const PLUS = <path d="M8 3.5v9M3.5 8h9" />;
+const MINUS = <path d="M3.5 8h9" />;
+const COPY = <path d="M2.8 2.8h7v7h-7zM6.2 12.8h6.6V6.2" />;
+const WARNING = <path d="M8 2.8L14 13H2zM8 6.4v3M8 11.2v.2" />;
+/** A diamond of a keyframe on its way. */
+const ACTION = <path d="M2.5 12.5h11M8 2.5L11 6 8 9.5 5 6z" />;
+const SHIELD = <path d="M8 2.2l5 1.7v4c0 3-2 4.8-5 6-3-1.2-5-3-5-6v-4z" />;
 
 function Mark({ children }: { children: React.ReactNode }) {
   return (
@@ -37,6 +46,9 @@ function Mark({ children }: { children: React.ReactNode }) {
 
 /** What the learner uses in this step has a blue ring, as in the Outliner. */
 const ring = (on: boolean) => (on ? "rounded-[3px] ring-2 ring-accent-text" : "");
+const pointsAt = (row: PanelRow, what: true | string) => [row.point].flat().includes(what);
+/** A ring in a row whose parts touch each other must be on top of its neighbors. */
+const ringOnTop = (row: PanelRow, what: string) => (pointsAt(row, what) ? "relative z-1 ring-2 ring-accent-text" : "");
 
 function Box({ on }: { on: boolean }) {
   return (
@@ -53,7 +65,7 @@ function Box({ on }: { on: boolean }) {
 function Header({ row, tools }: { row: PanelRow; tools: boolean }) {
   return (
     <div className={`flex h-6 items-center gap-1.5 px-2 ${row.inside ? "" : "font-semibold"}`}>
-      {!row.list && <Mark>{row.closed ? RIGHT : DOWN}</Mark>}
+      {!row.list && (pointsAt(row, "arrow") ? <span className={ring(true)}><Mark>{row.closed ? RIGHT : DOWN}</Mark></span> : <Mark>{row.closed ? RIGHT : DOWN}</Mark>)}
       {row.tick === undefined ? (
         <span className={`truncate px-0.5 ${ring(row.point === true)}`}>{row.header}</span>
       ) : (
@@ -74,6 +86,7 @@ function Header({ row, tools }: { row: PanelRow; tools: boolean }) {
   );
 }
 
+const ON = "bg-fg font-semibold text-bg";
 const FIELD = "flex h-5 min-w-0 flex-1 items-center gap-1 rounded-[3px] bg-field px-1.5";
 
 /** The right half of a row: what can be clicked or typed in. */
@@ -84,10 +97,11 @@ function Controls({ row }: { row: PanelRow }) {
       {/* The numbers of a row that goes on in the next one stand under each other. */}
       {row.tick === undefined && row.number !== undefined && row.name && <span className="w-4 shrink-0" />}
       {row.name && <span className={row.number === undefined ? "" : "w-7 shrink-0 text-muted"}>{row.name}</span>}
+      {row.warning && <span className="text-muted"><Mark>{WARNING}</Mark><span className="sr-only">Warning</span></span>}
       {row.buttons?.map((name) => {
         const on = row.on?.includes(name);
         return (
-          <span key={name} className={`h-5 min-w-0 flex-auto truncate rounded-[3px] px-1 text-center ${on ? "bg-fg font-semibold text-bg" : "bg-field"} ${row.point === name ? "relative z-1 ring-2 ring-accent-text" : ""}`}>
+          <span key={name} className={`h-5 min-w-0 flex-auto truncate rounded-[3px] px-1 text-center ${row.stacked ? "leading-5" : ""} ${on ? ON : "bg-field"} ${ringOnTop(row, name)}`}>
             {name}
             {on && <span className="sr-only"> is on</span>}
           </span>
@@ -95,6 +109,8 @@ function Controls({ row }: { row: PanelRow }) {
       })}
       {row.number !== undefined && <span className={`${FIELD} justify-center`}>{row.number}</span>}
       {row.menu !== undefined && <span className={`${FIELD} justify-between`}><span className="truncate">{row.menu}</span><Mark>{DOWN}</Mark></span>}
+      {row.plus && <span className={ring(pointsAt(row, "plus"))}><Mark>{PLUS}</Mark><span className="sr-only">Add</span></span>}
+      {row.plus && <span className="text-muted"><Mark>{MINUS}</Mark></span>}
       {row.is !== undefined && <span className={`${FIELD} justify-between`}><span className="truncate">{row.is}</span><Mark>{DOWN}</Mark></span>}
       {row.typed !== undefined && <span className={FIELD}><span className="truncate">{row.typed}</span></span>}
       {row.xyz?.map((number, i) => (
@@ -111,14 +127,7 @@ function Controls({ row }: { row: PanelRow }) {
   );
 }
 
-/** The small signs in the list of slots and in the row of a material. */
-const SIGNS = {
-  plus: <path d="M8 3.5v9M3.5 8h9" />,
-  minus: <path d="M3.5 8h9" />,
-  up: <path d="M4.5 9.5L8 6l3.5 3.5" />,
-  shield: <path d="M8 2.2l5 1.7v4c0 3-2 4.8-5 6-3-1.2-5-3-5-6v-4z" />,
-  copy: <path d="M2.8 2.8h7v7h-7zM6.2 12.8h6.6V6.2" />,
-};
+const UP = <path d="M4.5 9.5L8 6l3.5 3.5" />;
 const partRing = (on: boolean) => (on ? "relative z-1 rounded-[3px] ring-2 ring-accent-text" : "");
 
 /** The material on a ball. An empty slot has only the sign for a material. */
@@ -146,10 +155,10 @@ function Slots({ row }: { row: PanelRow }) {
         ))}
       </div>
       <div className="flex flex-col gap-0.5 text-muted">
-        <span className={row.point === "plus" ? `text-fg ${partRing(true)}` : ""}><Mark>{SIGNS.plus}</Mark><span className="sr-only">Add</span></span>
-        <span className={row.point === "minus" ? `text-fg ${partRing(true)}` : ""}><Mark>{SIGNS.minus}</Mark><span className="sr-only">Remove</span></span>
+        <span className={row.point === "plus" ? `text-fg ${partRing(true)}` : ""}><Mark>{PLUS}</Mark><span className="sr-only">Add</span></span>
+        <span className={row.point === "minus" ? `text-fg ${partRing(true)}` : ""}><Mark>{MINUS}</Mark><span className="sr-only">Remove</span></span>
         <span aria-hidden><Mark>{DOWN}</Mark></span>
-        {slots.length > 1 && <span aria-hidden><Mark>{SIGNS.up}</Mark><Mark>{DOWN}</Mark></span>}
+        {slots.length > 1 && <span aria-hidden><Mark>{UP}</Mark><Mark>{DOWN}</Mark></span>}
       </div>
     </div>
   );
@@ -165,13 +174,43 @@ function Material({ row }: { row: PanelRow }) {
         <>
           <span className={`${part} min-w-0 flex-1 px-1.5 ${partRing(row.point === "name")}`}><span className="truncate">{row.material}</span></span>
           {row.users && <span className={`${part} px-2 ${partRing(row.point === "users")}`}>{row.users}<span className="sr-only"> users</span></span>}
-          <span className={part}><Mark>{SIGNS.shield}</Mark></span>
-          <span className={part}><Mark>{SIGNS.copy}</Mark></span>
+          <span className={part}><Mark>{SHIELD}</Mark></span>
+          <span className={part}><Mark>{COPY}</Mark></span>
           <span className={`${part} rounded-r-[3px]`}><Mark>{CROSS}</Mark></span>
         </>
       ) : (
-        <span className={`${part} flex-1 justify-center gap-1 rounded-r-[3px] ${partRing(row.point === "New")}`}><Mark>{SIGNS.plus}</Mark>New</span>
+        <span className={`${part} flex-1 justify-center gap-1 rounded-r-[3px] ${partRing(row.point === "New")}`}><Mark>{PLUS}</Mark>New</span>
       )}
+    </div>
+  );
+}
+
+/** An action or its slot: a button that opens the list, the name, and small buttons. */
+function ActionRow({ row }: { row: PanelRow }) {
+  const name = row.slot ?? row.action;
+  const part = "flex h-5 shrink-0 items-center px-0.5";
+  return (
+    <div className="flex h-6 items-center gap-px px-3">
+      <span className={`${part} rounded-l-[3px] bg-field ${ringOnTop(row, "list")}`}>
+        <Mark>{ACTION}</Mark>
+        <Mark>{DOWN}</Mark>
+      </span>
+      {name ? (
+        <span className={`flex h-5 min-w-0 flex-1 items-center gap-1 bg-field px-1.5 ${ringOnTop(row, "name")}`}>
+          {row.slot && <Mark>{OBJECT}</Mark>}
+          <span className="truncate">{name}</span>
+        </span>
+      ) : (
+        <span className="flex h-5 flex-1 items-center justify-center gap-1 rounded-r-[3px] bg-field"><Mark>{PLUS}</Mark>New</span>
+      )}
+      {row.shield !== undefined && (
+        <span className={`${part} ${row.shield ? ON : "bg-field"} ${ringOnTop(row, "shield")}`}>
+          <Mark>{SHIELD}{row.shield && <path d="M5.8 7.8l1.7 1.7 3-3.2" />}</Mark>
+          <span className="sr-only">Fake User is {row.shield ? "on" : "off"}</span>
+        </span>
+      )}
+      {name && <span className={`${part} bg-field`}><Mark>{COPY}</Mark></span>}
+      {name && <span className={`${part} rounded-r-[3px] bg-field ${ringOnTop(row, "X")}`}><Mark>{CROSS}</Mark></span>}
     </div>
   );
 }
@@ -196,24 +235,25 @@ function Row({ row, tools, unity, dots }: { row: PanelRow; tools: boolean; unity
       </div>
     );
   }
-  if (row.plus) {
+  if (row.action !== undefined || row.slot) return <ActionRow row={row} />;
+  if (row.plus && row.menu === undefined) {
     return (
       <div className="mr-3 flex h-6 items-center justify-end gap-2">
-        <span className={ring(row.point === true)}><Mark><path d="M8 3.5v9M3.5 8h9" /></Mark><span className="sr-only">Add</span></span>
-        <span className="text-muted"><Mark><path d="M3.5 8h9" /></Mark></span>
+        <span className={ring(row.point === true)}><Mark>{PLUS}</Mark><span className="sr-only">Add</span></span>
+        <span className="text-muted"><Mark>{MINUS}</Mark></span>
       </div>
     );
   }
   // Blender has the labels at the right, beside the controls, and Unity at the left. A condition in Unity has none.
   const wide = dots && row.buttons && !row.label;
-  const label = unity ? (row.xyz ? "w-[24%] pl-1" : row.label ? "w-[44%] pl-1" : "w-0") : "w-[36%] text-right";
+  const label = unity ? (row.xyz ? "w-[24%] pl-1" : row.label ? "w-[44%] pl-1" : "w-0") : row.plus ? "w-0" : "w-[36%] text-right";
   return (
-    <div className={`flex h-6 items-center gap-2 pr-3 ${wide ? "pl-3" : "pl-2"}`}>
+    <div className={`flex gap-2 pr-3 ${wide ? "pl-3" : "pl-2"} ${row.stacked ? "py-0.5" : "h-6 items-center"}`}>
       {/* In the Material tab, buttons without a label take the whole row. */}
       {!wide && <span className={`shrink-0 truncate ${label}`}>{row.label}</span>}
       {dots && row.label && (row.number !== undefined || row.color !== undefined || row.node !== undefined) && <Dot row={row} />}
       <span className={`flex min-w-0 flex-1 items-center gap-0.5 ${row.tick === undefined ? "" : "gap-1.5"}`}>
-        <span className={`flex min-w-0 items-center ${row.buttons ? "gap-px" : "gap-1.5"} ${row.tick !== undefined && row.number === undefined ? "pr-1" : "flex-1"} ${ring(row.point === true)}`}>
+        <span className={`flex min-w-0 ${row.stacked ? "flex-col gap-px" : `items-center ${row.buttons ? "gap-px" : "gap-1.5"}`} ${row.tick !== undefined && row.number === undefined ? "pr-1" : "flex-1"} ${ring(row.point === true)}`}>
           <Controls row={row} />
         </span>
       </span>
@@ -221,14 +261,14 @@ function Row({ row, tools, unity, dots }: { row: PanelRow; tools: boolean; unity
   );
 }
 
-/** One tab of the Properties editor, at the bottom right of the Blender window, or Unity's Inspector, as it is when the step is done. */
+/** One tab of the Properties editor, at the bottom right of the Blender window, the right side of the export window, or Unity's Inspector, as it is when the step is done. */
 export default function PropertiesPanel({ panel }: { panel: PanelPicture }) {
   const unity = panel.tab === "Inspector";
   const tools = panel.tab === "Modifiers" || panel.tab === "Bone Constraints";
   return (
     <figure className="mt-4 overflow-hidden rounded-sm bg-card text-sm">
       <figcaption className="flex items-center gap-2 bg-head px-3 py-1 text-muted">
-        {!unity && "Properties"}
+        {panel.tab === "Export FBX" ? "Right side of the export window" : !unity && "Properties"}
         <span className={`flex items-center gap-1.5 px-1 text-fg ${ring(panel.point === true)}`}>
           <Mark>{panel.tab === "Data" ? DATA[panel.kind!] : TABS[panel.tab]}</Mark>
           {panel.tab}

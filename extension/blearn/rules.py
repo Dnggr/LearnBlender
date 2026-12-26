@@ -4525,12 +4525,16 @@ def uv_map(context, name: str) -> Result:
         return failure or OK
 
 
-def uv_seams(context, name: str, at_most: int) -> Result:
+def uv_seams(context, name: str, at_most: int, whole_ends: bool = False) -> Result:
     """There must be seams, the UV map must be cut along them, and into `at_most` pieces.
 
     The pieces are counted in the UV map, because a seam alone changes nothing there. A cut
     without a seam fails, and so do pieces that the seams part and the UV map does not. A seam
     that ends inside a piece may stay shut: what is flat already has nothing to open.
+
+    With `whole_ends`, no seam may run across a flat end, such as the underside of a brazier. An
+    upright line that crosses both ends comes back on the other side and cuts every band in two,
+    and the number of pieces can still be small enough.
     """
     with _open_uvs(context, name) as (_obj, bm, uvs, failure):
         if failure:
@@ -4546,6 +4550,8 @@ def uv_seams(context, name: str, at_most: int) -> Result:
                 "The UV map does not follow the seams. The seams changed after Unwrap, "
                 "or something else than Unwrap made the UV map"
             )
+        if whole_ends and _cut_ends(bm, pieces):
+            return False, f'A seam runs across a flat end of "{name}" and cuts it into pieces'
         if len(pieces) > at_most:
             return False, f"The seams cut the model into {len(pieces)} pieces, needs {at_most} or fewer"
         return OK
@@ -4685,6 +4691,24 @@ def _uv_pieces(bm, joined: set) -> list[list]:
                             stack.append(other)
         pieces.append(piece)
     return pieces
+
+
+def _cut_ends(bm, pieces: list[list]) -> bool:
+    """Whether a flat end is cut into two or more pieces of its own.
+
+    An end is faces in one plane without a hole. So a rim that two upright seams halve is not one,
+    and neither is a flat part of a side, whose pieces go on round the corner.
+    """
+    flat = {edge for edge in bm.edges if len(edge.link_faces) == 2 and edge.calc_face_angle(math.pi) < 0.01}
+    for end in _uv_pieces(bm, flat):
+        inside = set(end)
+        if sum(inside.issuperset(piece) for piece in pieces) < 2:
+            continue
+        edges = {edge for face in end for edge in face.edges}
+        verts = {vert for face in end for vert in face.verts}
+        if len(verts) - len(edges) + len(end) == 1:
+            return True
+    return False
 
 
 def _without_room(bm, uvs: dict) -> set:

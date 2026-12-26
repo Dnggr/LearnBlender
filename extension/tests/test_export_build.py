@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "solutions"))
 import animating  # noqa: E402
 import common  # noqa: E402
 import panels  # noqa: E402
+import shipping  # noqa: E402
 
 
 def near(a, b):
@@ -436,6 +437,12 @@ class UvTests(unittest.TestCase):
         self.nodes.active = node
         self.assertEqual(self.proves(with_picture), 6)
         self.refuses("has no picture in the UV Editor", self.proves, self.step())
+        # A picture that the learner chooses there takes the place of the node's.
+        green = bpy.data.images.new("Green", 4, 4)
+        self.refuses("has the picture red", common.assert_uv, self.build, with_picture, self.cube, "it", green)
+        node.image = green
+        self.assertEqual(common.assert_uv(self.build, with_picture, self.cube, "it", self.picture), 6)
+        node.image = self.picture
         # Another kind of node that is active changes nothing.
         self.nodes.active = self.nodes["Principled BSDF"]
         self.assertEqual(self.proves(with_picture), 6)
@@ -763,6 +770,79 @@ class ObjectsTests(unittest.TestCase):
         follow.seen("s3")
         self.assertIn("2 steps show a panel", follow.done())
         self.refuses("step s2 shows the row", panels.Follow(lesson).seen, "s1")
+
+    def test_reads_the_action_of_an_object_and_the_list_of_actions(self):
+        add_cubes()
+        obj = bpy.data.objects["Red"]
+        bpy.context.view_layer.objects.active = obj
+        # It starts closed, and without an action it has only the button New.
+        self.assertIn({"header": "Animation", "closed": True}, panels.rows_of("Object"))
+        rows = panels.rows_of("Object", ["Animation"])
+        self.assertEqual(rows[rows.index({"header": "Animation"}) + 1 :][:1], [{"action": ""}])
+        obj.keyframe_insert("location", frame=1)
+        obj.animation_data.action.name = "Idle"
+        bpy.data.actions.new("Test")
+        kept = bpy.data.actions.new("Attack")
+        kept.use_fake_user = True
+        head, idle, slot = {"header": "Animation"}, {"action": "Idle", "shield": False}, {"slot": "Red"}
+        listed = [{"item": "F Attack"}, {"item": "Idle"}, {"item": "0 Test"}]
+        rows = panels.rows_of("Object", ["Animation"])
+        self.assertEqual(rows[rows.index(head) :][:6], [head, idle, *listed, slot])
+
+        def shown(*rows):
+            return {"panel": {"tab": "Object", "rows": list(rows)}}
+
+        self.assertEqual(panels.assert_panel(shown(head, {**idle, "point": "shield"}, slot)), 3)
+        self.assertEqual(panels.assert_panel(shown(head, {**idle, "point": "list"}, *listed, slot)), 6)
+        self.refuses("leaves out rows without a sign", panels.assert_panel, shown(head, idle, *listed[1:], slot))
+        self.refuses("shows the row {'action': 'Idle', 'shield': True}", panels.assert_panel, shown(head, {**idle, "shield": True}, slot))
+        self.refuses("leaves out rows without a sign", panels.assert_panel, shown(head, idle))
+        bpy.data.objects["Blue"].animation_data_create().action = obj.animation_data.action
+        self.refuses("more than one user", panels.rows_of, "Object", ["Animation"])
+
+    def test_reads_the_export_window_with_its_settings(self):
+        def titles(rows):
+            return [(row["header"], row.get("closed", False)) for row in rows if "header" in row]
+
+        rows = panels.rows_of("Export FBX")
+        self.assertEqual(rows[0], {"menu": "Operator Presets", "plus": True})
+        self.assertEqual(titles(rows), [("Include", False), ("Transform", False), ("Geometry", True), ("Armature", True), ("Animation", True)])
+        self.assertIn({"label": "Limit to", "tick": False, "name": "Selected Objects"}, rows)
+        self.assertIn({"label": "Apply Scalings", "menu": "All Local"}, rows)
+        self.assertIn({"tick": False, "name": "Apply Transform", "warning": True}, rows)
+        self.assertNotIn({"tick": True, "name": "Add Leaf Bones"}, rows)
+        settings = {"use_selection": True, "object_types": {"MESH", "ARMATURE"}, "bake_anim": False}
+        rows = panels.rows_of("Export FBX", ["Armature"], settings)
+        self.assertIn({"label": "Limit to", "tick": True, "name": "Selected Objects"}, rows)
+        self.assertIn({"label": "Object Types", "buttons": ["Empty", "Camera", "Lamp", "Armature", "Mesh", "Other"], "on": ["Armature", "Mesh"], "stacked": True}, rows)
+        self.assertIn({"tick": True, "name": "Add Leaf Bones"}, rows)
+        self.assertEqual(rows[-1], {"header": "Animation", "closed": True, "tick": False})
+        # To look at the window writes no file, and the next export writes one again.
+        step = {"panel": {"tab": "Export FBX", "rows": [{"header": "Animation", "tick": True, "point": "arrow"}, {"more": True}, {"tick": True, "name": "All Actions", "point": True}, {"more": True}]}}
+        self.assertEqual(panels.assert_panel(step), 4)
+        self.refuses("shows the row {'header': 'Animation', 'tick': True}", panels.assert_panel, step, "step 1", settings)
+
+    def test_names_what_has_a_ring(self):
+        rows = [{"header": "Animation", "tick": True, "point": "arrow"}, {"action": "Idle", "shield": True, "point": ["name", "shield"]}, {"label": "Limit to", "tick": True, "name": "Selected Objects", "point": True}, {"label": "Up", "menu": "Y Up"}]
+        self.assertEqual(panels.rings_of({"tab": "Object", "point": True, "rows": rows}), {"Object", "arrow of Animation", "name", "shield", "Selected Objects"})
+
+    def test_the_text_of_the_steps_sets_the_export_window(self):
+        def step(name, text, *rows):
+            return {"id": name, "text": text, **({"panel": {"tab": "Export FBX", "rows": list(rows)}} if rows else {})}
+
+        more = {"more": True}
+        include, transform = {"header": "Include"}, {"header": "Transform"}
+        limit = {"label": "Limit to", "tick": True, "name": "Selected Objects", "point": True}
+        steps = [
+            step("s1", "Before the window is open, tick Selected Objects means nothing."),
+            step("s2", "Choose File > Export > FBX (.fbx). Tick Selected Objects.", include, limit, more),
+            step("s3", "Set Apply Scalings to FBX All. Leave Up at Y Up.", transform, more, {"label": "Apply Scalings", "menu": "FBX All", "point": True}, more, {"label": "Up", "menu": "Y Up", "point": True}, more),
+        ]
+        wanted = {"use_selection": True, "apply_scale_options": "FBX_SCALE_ALL"}
+        self.assertIn("2 steps show the export window", shipping.prove_window({"steps": steps}, wanted))
+        self.refuses("the proofs export with", shipping.prove_window, {"steps": steps}, {"use_selection": True})
+        self.refuses("s3 uses", shipping.prove_window, {"steps": [*steps[:2], step("s3", steps[2]["text"])]}, wanted)
+        self.refuses("says that Selected Objects is False", shipping.prove_window, {"steps": [*steps[:2], step("s3", "Selected Objects must be off.")]}, wanted)
 
     def test_proves_what_a_step_selects(self):
         names = add_cubes()

@@ -17,6 +17,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import facts  # noqa: E402
 
 LESSON_ID = "2-04-inset"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -423,6 +424,14 @@ def prove_checks(lesson):
     return proofs
 
 
+def prove_close(lesson):
+    """Frame Selected in step 3 makes the borders of step 8 wide enough to see round which faces they run."""
+    facts.load_starter(lesson)
+    border = [(x, -0.05, z) for x in (-0.45, -0.45 + BORDER) for z in (0.5, 1.2)]
+    board = [(x, y, z) for x in (-0.45, 0.45) for y in (-0.05, 0.05) for z in (0, 2)]
+    return facts.goes_close(lesson, lesson["steps"][2], border, board, 15)
+
+
 def check_hotspots(lesson):
     """Returns how many hotspots each shape in the steps and the goal has."""
     shown = common.lesson_models(lesson)
@@ -446,7 +455,7 @@ def main():
     common.save_starter(starter, [build_board()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    proofs = [*export_shapes(build_file), common.assert_select_modes(lesson), *prove_inset(), *prove_checks(lesson)]
+    proofs = [*export_shapes(build_file), common.assert_select_modes(lesson), *prove_inset(), *prove_checks(lesson), facts.opens_with_starter(lesson), prove_close(lesson)]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")

@@ -21,6 +21,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import facts  # noqa: E402
 
 LESSON_ID = "2-01-edit-mode"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -198,36 +199,36 @@ def follow(last):
         expect(f"vertices, edges and faces selected after step {step}", selected(block), counts)
 
     block = build_block()
-    if last >= 2:
-        tab(block)
-        check(2, "VERT", (0, 0, 0))
-    if last >= 3:
-        click(block, "VERT", TIP)
-        check(3, "VERT", (1, 0, 0))
     if last >= 4:
-        move(TIP_UP)
-    if last >= 5:
-        click(block, "VERT", NEAR, shift=True)
-        check(5, "VERT", (2, 1, 0))
-    if last >= 6:
-        press("EDGE")
-        check(6, "EDGE", (2, 1, 0))
-    if last >= 7:
-        click(block, "EDGE", FRONT_EDGE)
-        check(7, "EDGE", (2, 1, 0))
-    if last >= 8:
-        move(EDGE_DOWN)
-    if last >= 9:
-        press("FACE")
-        check(9, "FACE", (0, 0, 0))
-    if last >= 10:
-        click(block, "FACE", TOP)
-        check(10, "FACE", (4, 4, 1))
-    if last >= 11:
-        move(TOP_UP)
-    if last >= 12:
         tab(block)
+        check(4, "VERT", (0, 0, 0))
+    if last >= 5:
+        click(block, "VERT", TIP)
+        check(5, "VERT", (1, 0, 0))
+    if last >= 6:
+        move(TIP_UP)
+    if last >= 7:
+        click(block, "VERT", NEAR, shift=True)
+        check(7, "VERT", (2, 1, 0))
+    if last >= 8:
+        press("EDGE")
+        check(8, "EDGE", (2, 1, 0))
+    if last >= 9:
+        click(block, "EDGE", FRONT_EDGE)
+        check(9, "EDGE", (2, 1, 0))
+    if last >= 10:
+        move(EDGE_DOWN)
+    if last >= 11:
+        press("FACE")
+        check(11, "FACE", (0, 0, 0))
+    if last >= 12:
+        click(block, "FACE", TOP)
+        check(12, "FACE", (4, 4, 1))
     if last >= 13:
+        move(TOP_UP)
+    if last >= 14:
+        tab(block)
+    if last >= 15:
         rename(block, "Crystal")
     return block
 
@@ -262,10 +263,10 @@ def build_ramp(*moves, name="Ramp", block=None):
 
 # The lesson's shapes, as Blender builds them. The export and the hotspots are checked against these.
 MODELS = {
-    "block": lambda: follow(1),
-    "pointed": lambda: leave(follow(4)),
-    "slanted": lambda: leave(follow(8)),
-    "crystal": lambda: follow(13),
+    "block": lambda: follow(2),
+    "pointed": lambda: leave(follow(6)),
+    "slanted": lambda: leave(follow(10)),
+    "crystal": lambda: follow(15),
     "ramp": build_ramp,
 }
 
@@ -420,7 +421,7 @@ def export_shapes(path):
         )
     )
 
-    # The top of the practice model folds from the tip to the opposite corner, as step 4 says.
+    # The top of the practice model folds from the tip to the opposite corner, as step 6 says.
     pointed = MODELS["pointed"]().data
     pointed.calc_loop_triangles()
     fold = [
@@ -452,7 +453,7 @@ def prove_groups(build):
         return f"group {name} is what is selected on {shape}: {count}"
 
     def clicked_alone():
-        """The corner that is Shift-clicked in step 5, clicked on its own."""
+        """The corner that is Shift-clicked in step 7, clicked on its own."""
         block = build_block()
         tab(block)
         click(block, "VERT", NEAR)
@@ -465,22 +466,22 @@ def prove_groups(build):
             for name in ("tip", "near")
             for vertex in build["vertexGroups"][name]
         )
-        mesh = leave(follow(5)).data
+        mesh = leave(follow(7)).data
         found = sorted(tuple(round(value, 4) + 0.0 for value in vert.co) for vert in mesh.vertices if vert.select)
         if wanted != found:
-            common.fail(f"tip and near are {wanted}, but step 5 selects {found}")
-        return "groups tip and near together are what is selected after step 5"
+            common.fail(f"tip and near are {wanted}, but step 7 selects {found}")
+        return "groups tip and near together are what is selected after step 7"
 
     return [
-        proof("tip", "block", follow(3)),
-        proof("tip", "pointed", follow(4)),
+        proof("tip", "block", follow(5)),
+        proof("tip", "pointed", follow(6)),
         proof("near", "block", clicked_alone()),
         both_corners(),
-        proof("right_edge", "pointed", follow(6)),
-        proof("front_edge", "pointed", follow(7)),
-        proof("front_edge", "slanted", follow(8)),
-        proof("top", "slanted", follow(10)),
-        proof("top", "crystal", follow(11)),
+        proof("right_edge", "pointed", follow(8)),
+        proof("front_edge", "pointed", follow(9)),
+        proof("front_edge", "slanted", follow(10)),
+        proof("top", "slanted", follow(12)),
+        proof("top", "crystal", follow(13)),
     ]
 
 
@@ -525,15 +526,15 @@ def prove_facts():
     def heights(obj, axis=Z):
         return sorted({round(vert.co[axis], 3) + 0.0 for vert in leave(obj).data.vertices})
 
-    block = follow(3)
+    block = follow(5)
     facts.append(expect("G, Z, 0.5 on one vertex ends", move(TIP_UP), {"FINISHED"}))
     facts.append(expect("  and the heights are", heights(block), [0, 1, 1.5]))
 
-    block = follow(3)
+    block = follow(5)
     move(0.5, None)
     facts.append(expect("G, 0.5 without an axis key moves along X, to", heights(block, X), [-0.5, 0.5, 1]))
 
-    block = follow(2)
+    block = follow(4)
     before = [tuple(vert.co) for vert in bmesh.from_edit_mesh(block.data).verts]
     facts.append(expect("G, Z, 0.5 with nothing selected ends", move(TIP_UP), {"CANCELLED"}))
     after = [tuple(vert.co) for vert in bmesh.from_edit_mesh(block.data).verts]
@@ -544,7 +545,7 @@ def prove_facts():
     facts.append(expect("G, Z, -0.8 in Object Mode moves the object to", round(block.location.z, 3), -0.8))
     facts.append(expect("  and leaves the mesh at the heights", heights(block), [0, 1]))
 
-    block = follow(11)
+    block = follow(13)
     facts.append(expect("the scale after moving parts in Edit Mode", tuple(block.scale), (1, 1, 1)))
     return facts
 
@@ -843,9 +844,18 @@ def prove_checks(lesson, starter):
     proofs.append(passes(lesson, "ramp stretched in Object Mode, then Object > Apply > Scale"))
 
     # Copying the steps must not be enough to pass the exercise.
-    rename(follow(13), "Ramp")
+    rename(follow(15), "Ramp")
     proofs.append(only_failures(lesson, "crystal renamed Ramp", {"top_slope": BENT}))
     return proofs
+
+
+def prove_close(lesson):
+    """The wheel in step 3 makes the block larger, and the finished crystal still fits in the view."""
+    facts.load_starter(lesson)
+    block = [(x, y, z) for x in (-0.5, 0.5) for y in (-0.5, 0.5) for z in (0, 1)]
+    crystal = [vert.co.copy() for vert in follow(15).data.vertices]
+    facts.load_starter(lesson)
+    return facts.goes_close(lesson, lesson["steps"][2], block, crystal, 160, notches=4)
 
 
 def time_checks(lesson):
@@ -897,6 +907,8 @@ def main():
         *prove_starter(starter),
         *prove_checks(lesson, starter),
         time_checks(lesson),
+        facts.opens_with_starter(lesson),
+        prove_close(lesson),
     ]
     on_surface = check_hotspots(lesson)
 

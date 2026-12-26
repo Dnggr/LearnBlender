@@ -19,7 +19,20 @@
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
+      "active": "rig",
+      "panel": {
+        "tab": "Object",
+        "point": true,
+        "rows": [
+          { "header": "Animation", "point": "arrow" },
+          { "action": "Idle", "shield": true, "point": "list" },
+          { "item": "F Attack" },
+          { "item": "F Hit" },
+          { "item": "F Idle" },
+          { "item": "F Walk" },
+          { "slot": "Rig" }
+        ]
+      }
     },
     {
       "id": "s2",
@@ -28,16 +41,35 @@
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
+      "active": "rig",
+      "panel": {
+        "tab": "Export FBX",
+        "rows": [
+          { "header": "Include" },
+          { "label": "Limit to", "tick": false, "name": "Selected Objects", "point": true },
+          { "tick": false, "name": "Visible Objects" },
+          { "tick": false, "name": "Active Collection" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s3",
-      "text": "In the same panel, find Object Types. Click Armature, hold Shift and click Mesh. Now only these two are blue. The rig, the body, the sword and the shield go into the file, but no camera and no light.",
+      "text": "In the same panel, find Object Types. Click Armature, hold Shift and click Mesh. Now only these two are on. The rig, the body, the sword and the shield go into the file, but no camera and no light.",
       "menu": "Include > Object Types",
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
+      "active": "rig",
+      "panel": {
+        "tab": "Export FBX",
+        "rows": [
+          { "header": "Include" },
+          { "more": true },
+          { "label": "Object Types", "buttons": ["Empty", "Camera", "Lamp", "Armature", "Mesh", "Other"], "on": ["Armature", "Mesh"], "stacked": true, "point": ["Armature", "Mesh"] },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s4",
@@ -46,7 +78,19 @@
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
+      "active": "rig",
+      "panel": {
+        "tab": "Export FBX",
+        "rows": [
+          { "header": "Transform" },
+          { "more": true },
+          { "label": "Apply Scalings", "menu": "FBX All", "point": true },
+          { "label": "Forward", "menu": "-Z Forward" },
+          { "label": "Up", "menu": "Y Up" },
+          { "more": true },
+          { "tick": false, "name": "Apply Transform", "warning": true, "point": true }
+        ]
+      }
     },
     {
       "id": "s5",
@@ -55,7 +99,16 @@
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
+      "active": "rig",
+      "panel": {
+        "tab": "Export FBX",
+        "rows": [
+          { "header": "Armature", "point": "arrow" },
+          { "more": true },
+          { "tick": true, "name": "Only Deform Bones", "point": true },
+          { "tick": true, "name": "Add Leaf Bones" }
+        ]
+      }
     },
     {
       "id": "s6",
@@ -64,16 +117,50 @@
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
+      "active": "rig",
+      "panel": {
+        "tab": "Export FBX",
+        "rows": [
+          { "header": "Armature" },
+          { "more": true },
+          { "tick": true, "name": "Only Deform Bones" },
+          { "tick": false, "name": "Add Leaf Bones", "point": true }
+        ]
+      }
     },
     {
       "id": "s7",
-      "text": "Open the panel Animation. All Actions is ticked, and it must stay so: it puts every clip into the same file. Save these settings in Operator Presets with the name Unity Fighter. Type fighter.fbx as the name and click Export FBX.",
+      "text": "Open the panel Animation. All Actions is ticked, and it must stay so: it puts every clip into the same file.",
       "menu": "Animation > All Actions",
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
+      "active": "rig",
+      "panel": {
+        "tab": "Export FBX",
+        "rows": [
+          { "header": "Animation", "tick": true, "point": "arrow" },
+          { "more": true },
+          { "tick": true, "name": "All Actions", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s7b",
+      "text": "Save these settings for the next fighter. Click the plus beside Operator Presets, at the top of the settings. Give the name Unity Fighter and click OK. Then type fighter.fbx as the name of the file and click Export FBX.",
+      "menu": "Operator Presets",
+      "model": "guard",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig",
+      "panel": {
+        "tab": "Export FBX",
+        "rows": [
+          { "menu": "Operator Presets", "plus": true, "point": "plus" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s8",

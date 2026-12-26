@@ -155,7 +155,7 @@
     },
     {
       "id": "s17",
-      "text": "The title bar now shows crates1.blend1. Don't press Ctrl + S here: it would save under that odd name. Press Shift + Ctrl + S. That is Save As, and it opens the Blender File View window again. Click the name field, press Ctrl + A, type crates2.blend and press Enter. Then click the blue button Save As. You now work in crates2.blend.",
+      "text": "The title bar now shows crates1.blend1. Don't press Ctrl + S here: it would save under that odd name. Press Shift + Ctrl + S. That is Save As, and it opens the Blender File View window again.",
       "key": "Shift + Ctrl + S",
       "menu": "File > Save As",
       "model": "three",
@@ -165,6 +165,14 @@
     },
     {
       "id": "s18",
+      "text": "Click the name field and press Ctrl + A. Type crates2.blend and press Enter. Then click the blue button Save As. You now work in crates2.blend.",
+      "model": "three",
+      "mode": "object",
+      "select": ["barrel"],
+      "active": "barrel"
+    },
+    {
+      "id": "s19",
       "text": "One more rescue is for work that you did not save at all. Click the upper crate. With the mouse over the 3D viewport, press Shift + D, then Z, type 2 and press Enter. A third crate stands on top, and the star is in the title bar. Don't save now.",
       "key": "Shift + D",
       "model": "tall",
@@ -173,7 +181,7 @@
       "active": "third"
     },
     {
-      "id": "s19",
+      "id": "s20",
       "text": "Close Blender: click File, then Quit. Blender sees the changes and asks: Save changes before closing? Save would keep them. Cancel would take you back to your scene. This time click Don't Save, on purpose. Blender closes. The picture here shows what is in crates2.blend: there is no third crate in it.",
       "key": "Ctrl + Q",
       "menu": "File > Quit",
@@ -183,7 +191,7 @@
       "active": "barrel"
     },
     {
-      "id": "s20",
+      "id": "s21",
       "text": "Start Blender again. Click File, then Recover, then Last Session. The third crate is back. Every time Blender closes, it writes the scene of that moment into a file of its own, also when you click Don't Save. Last Session opens that file. There is only one such file, and Blender replaces it the next time it closes. So use this rescue before you do anything else.",
       "menu": "File > Recover > Last Session",
       "model": "tall",
@@ -192,7 +200,7 @@
       "active": "third"
     },
     {
-      "id": "s21",
+      "id": "s22",
       "text": "Press Ctrl + S, so that the third crate is in a file of yours. The star in the title bar goes away. If the Blender File View window opens instead, type crates2.blend as the name and save there.",
       "key": "Ctrl + S",
       "menu": "File > Save",
@@ -202,7 +210,7 @@
       "active": "third"
     },
     {
-      "id": "s22",
+      "id": "s23",
       "text": "The last rescue is for a crash: Blender or the computer stops without a warning. Then there is no Last Session. But while you work, Blender saves a copy of your scene every 2 minutes, in a folder for temporary files. After a crash, click File, then Recover, then Auto Save. A list of these copies opens. Open the newest one. You can still lose up to 2 minutes of work, so Ctrl + S stays your real protection. Now go to Your turn.",
       "menu": "File > Recover > Auto Save",
       "model": "tall",
@@ -308,7 +316,7 @@
       ],
       "how": "You did not save this crate before Blender closed. No file of yours had it. Only File > Recover > Last Session could bring it back.",
       "menu": "File > Recover > Last Session",
-      "step": "s18"
+      "step": "s19"
     }
   ],
   "mistakes": [

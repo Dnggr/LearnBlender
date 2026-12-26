@@ -99,11 +99,11 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
       shows(html, [step.text, step.menu]);
       showsKeys(html, step.key?.split(/ \+ |, /));
       shows(html, step.outliner?.map(({ name }) => name) ?? []);
-      shows(html, (step.panel?.rows ?? []).flatMap((row) => [row.header, row.label, row.name, row.number, row.menu, row.object, row.bone, row.button, row.is, row.typed, row.item, ...(row.buttons ?? []), row.material, row.node, ...(row.slots ?? []).map(({ name }) => name)]));
+      shows(html, (step.panel?.rows ?? []).flatMap((row) => [row.header, row.label, row.name, row.number, row.menu, row.object, row.bone, row.button, row.is, row.typed, row.item, row.action, row.slot, ...(row.buttons ?? []), row.material, row.node, ...(row.slots ?? []).map(({ name }) => name)]));
       shows(html, [step.panel?.tab, step.panel?.of]);
       expect(html.split("<figure").length - 1).toBe(Number(step.outliner !== undefined) + Number(step.panel !== undefined));
       // As many blue rings in the panel as the lesson asks for.
-      const pointed = [step.panel, ...(step.panel?.rows ?? [])].filter((part) => part?.point).length;
+      const pointed = [step.panel, ...(step.panel?.rows ?? [])].flatMap((part) => part?.point ?? []).length;
       if (step.panel) expect(html.slice(html.lastIndexOf("<figure")).split("ring-accent-text").length - 1).toBe(pointed);
       if (step.download) expect(html).toContain(`href="/lessons/${lesson.id}/${step.download}" download="${step.download}"`);
       else expect(html).not.toContain("<a ");
