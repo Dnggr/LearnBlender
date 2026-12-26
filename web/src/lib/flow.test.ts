@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isHeldKey, isSecondTap, labelOf, placeOf, screenAt, screensOf } from "./flow";
+import { isHeldKey, isSecondTap, labelOf, placeInHistory, placeOf, screenAt, screensOf } from "./flow";
 import { LESSONS } from "./allLessons";
 import type { Lesson } from "./lessons";
 import { loadStep, STEP_STORE } from "./lessonStep";
@@ -58,6 +58,22 @@ describe("labelOf", () => {
     const screens = screensOf(extrude);
     expect(labelOf(screens[5], screens)).toBe("Step 5 of 11");
     expect([0, 12, 13, 14].map((i) => labelOf(screens[i], screens))).toEqual(["Start", "Common mistakes", "Your turn", "Review"]);
+  });
+});
+
+describe("placeInHistory", () => {
+  const entry = { blearn: { lesson: "2-03-extrude", place: "s4" } };
+
+  it("is the place in the entry, also when the address still has the step where the learner came in", () => {
+    expect(placeInHistory("2-03-extrude", entry, "")).toBe("s4");
+    expect(placeInHistory("2-03-extrude", entry, "#s2")).toBe("s4");
+  });
+
+  it("is the step after # in an address that was opened, and else nothing", () => {
+    expect(placeInHistory("2-03-extrude", null, "#s2")).toBe("s2");
+    expect(placeInHistory("2-03-extrude", {}, "")).toBeNull();
+    // the browser went to another lesson
+    expect(placeInHistory("2-04-inset", entry, "")).toBeNull();
   });
 });
 

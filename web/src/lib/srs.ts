@@ -39,7 +39,13 @@ export function review(card: Card | undefined, grade: Grade, now = Date.now()): 
   return { due: now + interval * DAY, interval, ease, reps: c.reps + 1, lapses: c.lapses };
 }
 
-export const isDue = (c: Card | undefined, now = Date.now()) => !!c && c.due <= now;
+/** Who learns a little earlier today than yesterday still finds the cards of today. */
+const EARLY = 8 * 60 * MIN;
+
+/** When a card can be asked again. */
+export const dueAt = (c: Card) => (c.interval ? c.due - EARLY : c.due);
+
+export const isDue = (c: Card | undefined, now = Date.now()) => !!c && dueAt(c) <= now;
 
 /** The key of a lesson's card in the deck. */
 export const cardId = (lessonId: string, index: number) => `${lessonId}:${index}`;
@@ -47,6 +53,16 @@ export const cardId = (lessonId: string, index: number) => `${lessonId}:${index}
 /** The cards of these lessons that are due, in the order of the course. A card that a lesson no longer has does not count. */
 export const dueCards = (deck: Deck, lessons: { id: string; cards: number }[], now = Date.now()): string[] =>
   lessons.flatMap(({ id, cards }) => Array.from({ length: cards }, (_, i) => cardId(id, i))).filter((id) => isDue(deck[id], now));
+
+/**
+ * The cards still to ask, after the deck was read again. A card that was answered somewhere else since, such as in
+ * another tab, leaves: asked twice in a row it would count as known for longer than it is. One that was not known stays
+ * until it is. Cards that became due join at the end.
+ */
+export function refreshQueue(queue: string[], deck: Deck, due: string[], now = Date.now()): string[] {
+  const open = queue.filter((id) => isDue(deck[id], now) || deck[id]?.reps === 0);
+  return [...open, ...due.filter((id) => !open.includes(id))];
+}
 
 /** Saves one answer and returns the deck with it. It reads the deck again, because another tab may have added cards. */
 export function gradeCard(id: string, grade: Grade, now = Date.now(), storage?: Storage): Deck {

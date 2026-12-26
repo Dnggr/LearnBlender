@@ -11,8 +11,11 @@ export default function TickList({ lessonId, entries }: { lessonId: string; entr
   const [ticked, setTicked] = useState<string[]>([]);
   // After the first paint, because the server knows no ticks.
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the browser's storage is only there now
-    setTicked(loadTicks(lessonId));
+    const read = () => setTicked(loadTicks(lessonId));
+    read();
+    // The next tick here would take away what was ticked in another tab.
+    window.addEventListener("storage", read);
+    return () => window.removeEventListener("storage", read);
   }, [lessonId]);
   const toggle = (see: string) => {
     const next = ticked.includes(see) ? ticked.filter((other) => other !== see) : [...ticked, see];

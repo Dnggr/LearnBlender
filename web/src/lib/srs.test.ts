@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardId, dueCards, formatGap, gradeCard, isDue, loadDeck, newCard, review, saveDeck } from "./srs";
+import { cardId, dueCards, formatGap, gradeCard, isDue, loadDeck, newCard, refreshQueue, review, saveDeck } from "./srs";
 import { fakeStorage, throwingStorage } from "./testStorage";
 
 const DAY = 86_400_000;
@@ -25,8 +25,10 @@ describe("spaced repetition", () => {
   });
   it("knows when a card is due", () => {
     const c = review(undefined, "good", 0);
-    expect(isDue(c, DAY - 1)).toBe(false);
-    expect(isDue(c, DAY)).toBe(true);
+    // a few hours early is the same day for the learner, but not ten minutes after a card was forgotten
+    expect(isDue(c, DAY / 2)).toBe(false);
+    expect(isDue(c, (DAY * 2) / 3)).toBe(true);
+    expect(isDue(review(c, "again", DAY), DAY + 9 * 60_000)).toBe(false);
     expect(isDue(undefined)).toBe(false);
   });
   it("formats gaps", () => {
@@ -40,6 +42,12 @@ describe("spaced repetition", () => {
     const lessons = [{ id: "a", cards: 2 }, { id: "b", cards: 1 }];
     expect(dueCards(deck, lessons, 0)).toEqual(["a:1", "b:0"]);
     expect(dueCards(deck, lessons, DAY)).toEqual(["a:0", "a:1", "b:0"]);
+  });
+  it("asks no card again that was answered in another tab, and keeps the ones that were not known", () => {
+    const deck = { a: review(undefined, "good", 0), b: review(undefined, "again", 0), c: newCard(0), d: newCard(0) };
+    expect(refreshQueue(["a", "b", "c"], deck, ["c", "d"], 0)).toEqual(["b", "c", "d"]);
+    // a card that was known is due again a day later
+    expect(refreshQueue([], deck, ["a"], DAY)).toEqual(["a"]);
   });
   it("saves an answer without losing what another tab added", () => {
     const storage = fakeStorage();

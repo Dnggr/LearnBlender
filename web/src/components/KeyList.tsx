@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { KEY_GROUPS } from "@/lib/keyList";
-import { matches } from "@/lib/search";
+import { findKeys } from "@/lib/keyList";
 import SearchField from "./SearchField";
 
 /** The keys as keycaps, in one line. */
@@ -26,10 +25,8 @@ const Caps = ({ keys }: { keys: string }) => (
 /** Every key of `KEY_GROUPS` with what it does and the lesson that teaches it. `lessons` maps "2-05" to its id and title. */
 export default function KeyList({ lessons }: { lessons: Record<string, { id: string; title: string }> }) {
   const [typed, setTyped] = useState("");
-  const groups = KEY_GROUPS.map((group) => ({
-    ...group,
-    rows: group.rows.filter((row) => matches(typed, `${group.name} ${row.keys} ${row.does} ${row.lesson} ${lessons[row.lesson]?.title ?? ""}`)),
-  })).filter((group) => group.rows.length > 0);
+  const titles = Object.fromEntries(Object.entries(lessons).map(([number, { title }]) => [number, title]));
+  const groups = findKeys(typed, titles);
   const count = groups.reduce((sum, group) => sum + group.rows.length, 0);
 
   return (

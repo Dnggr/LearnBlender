@@ -1,12 +1,16 @@
+import { useId } from "react";
+
 /** A field that makes the list under it shorter while the learner types. `found` is read out by a screen reader. */
 export default function SearchField({ label, value, onChange, found }: { label: string; value: string; onChange: (typed: string) => void; found: string }) {
+  // Not one fixed id: Next keeps the page before this one in the document, and that can have a field like this too.
+  const id = useId();
   return (
     <div className="mt-6">
-      <label className="text-sm text-muted" htmlFor="search">
+      <label className="text-sm text-muted" htmlFor={id}>
         {label}
       </label>
       <input
-        id="search"
+        id={id}
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
