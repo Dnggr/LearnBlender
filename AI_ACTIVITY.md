@@ -637,3 +637,5 @@ Tested:
 - Lessons 3-01, 3-06 and 3-07 told you to draw wires between nodes, and the page never showed a node. Now 52 steps show the Shader Editor under the 3D view, as in Blender, with a blue ring round what to use.
 - The names, values, colors and wires are compared with Blender's own node trees by the solution scripts.
 - Lesson 1-01 now shows orbiting, zooming and panning: the camera of a step can turn and slide.
+- The modifier and constraint steps of 2-07, 2-08, 2-09, 5-04, 6-04 and 6-05 now show the panel of the Properties editor.
+- 6-04 and 6-05 were read again as a beginner. The old text bent the knee to 15 degrees and not 75, and left the knee pole on its parent. Both have one action a step now, and Blender runs those actions in the solution scripts.

@@ -39,7 +39,20 @@
       "mode": "object",
       "select": ["arm_mesh"],
       "active": "arm_mesh",
-      "closeup": ["arm_clay"]
+      "closeup": ["arm_clay"],
+      "panel": {
+        "tab": "Modifiers",
+        "point": true,
+        "rows": [
+          { "button": "Add Modifier", "point": true },
+          { "header": "Shrinkwrap" },
+          { "more": true },
+          { "label": "Snap Mode", "menu": "Above Surface", "point": true },
+          { "label": "Target", "object": "ArmSculpt", "point": true },
+          { "label": "Offset", "number": "0.012 m", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s4",
@@ -51,7 +64,18 @@
       "active": "arm_mesh",
       "selectMode": "face",
       "select": ["top"],
-      "closeup": ["arm_clay"]
+      "closeup": ["arm_clay"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "header": "Shrinkwrap", "point": "cage" },
+          { "more": true },
+          { "label": "Snap Mode", "menu": "Above Surface" },
+          { "label": "Target", "object": "ArmSculpt" },
+          { "label": "Offset", "number": "0.012 m" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s5",
@@ -109,7 +133,15 @@
       "model": "alone",
       "mode": "object",
       "select": [],
-      "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"]
+      "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"],
+      "panel": {
+        "tab": "Modifiers",
+        "before": true,
+        "rows": [
+          { "header": "Shrinkwrap", "point": "menu" },
+          { "more": true }
+        ]
+      }
     }
   ],
   "hotspots": [

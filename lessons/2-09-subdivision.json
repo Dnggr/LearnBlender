@@ -39,14 +39,35 @@
       "text": "Find the Properties editor, the tall area at the bottom right of the Blender window. A column of small icons runs down its left side. Click the wrench. When you hold the mouse over it, a note says Modifiers. The tab now shows a panel called Subdivision. In it, Levels Viewport is 1, because you pressed Ctrl + 1. Each level cuts every face in four once more. You only have to look here, not change anything.",
       "key": "Left Click",
       "model": "sub1",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Modifiers",
+        "point": true,
+        "rows": [
+          { "header": "Subdivision" },
+          { "buttons": ["Catmull-Clark", "Simple"], "on": ["Catmull-Clark"] },
+          { "label": "Levels Viewport", "number": "1", "point": true },
+          { "label": "Render", "number": "2" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s5",
       "text": "Move the mouse back over the block. Hold Ctrl and press 2 on the number row. In the panel, Levels Viewport is now 2. The six faces of your block have become 96 small ones, and the shape is rounder again. You can still see each small face, because each one is flat.",
       "key": "Ctrl + 2",
       "model": "sub2",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "header": "Subdivision" },
+          { "buttons": ["Catmull-Clark", "Simple"], "on": ["Catmull-Clark"] },
+          { "label": "Levels Viewport", "number": "2", "point": true },
+          { "label": "Render", "number": "2" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s6",
@@ -131,7 +152,17 @@
       "text": "Look at the Subdivision panel once more. Under Levels Viewport there is a second number, Render. Levels Viewport is what you see while you work. Render is used when Blender makes a finished picture. Both are 2, and that is enough for most models. Keep the two the same, so the picture shows what you saw. You only have to look here.",
       "menu": "Subdivision panel > Render",
       "model": "log",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "header": "Subdivision" },
+          { "buttons": ["Catmull-Clark", "Simple"], "on": ["Catmull-Clark"] },
+          { "label": "Levels Viewport", "number": "2" },
+          { "label": "Render", "number": "2", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s16",
