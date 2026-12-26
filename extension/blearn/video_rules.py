@@ -109,11 +109,20 @@ def _root(obj):
     return obj
 
 
+def _renders(context, obj) -> bool:
+    """Whether a render shows the object. The eye in the Outliner does not count for that, and the camera icon does."""
+
+    def shown_in(collection) -> bool:
+        return not collection.hide_render and (obj.name in collection.objects or any(map(shown_in, collection.children)))
+
+    return not obj.hide_render and obj.name in context.view_layer.objects and shown_in(context.scene.collection)
+
+
 def _family(context, name: str) -> list:
     """The model and all that hangs on the same rig: its weapon and its shield."""
     obj = context.scene.objects[name]
     top = obj.parent if obj.parent and obj.parent.type == "ARMATURE" else obj
-    children = [other for other in top.children_recursive if other.type == "MESH" and other.name in context.scene.objects and other != obj and other.visible_get()]
+    children = [other for other in top.children_recursive if other.type == "MESH" and other.name in context.scene.objects and other != obj and (other.visible_get() or _renders(context, other))]
     return [obj, *children]
 
 
@@ -272,17 +281,25 @@ class _Hands:
         return world @ self._bone(bone, frame) @ bone.matrix.inverted_safe() @ world.inverted_safe()
 
 
-def turntable_sees(context, name: str, least: float, most: float = 1.0) -> Result:
+def turntable_sees(context, name: str, least: float, most: float = 1.0, without: list[str] = ()) -> Result:
     """In each frame of the video the whole model must be on the picture, large enough, and nothing may stand in front of it.
 
     The body counts in the pose that it has now. What hangs on its bones, such as a sword, is looked at where it is in
-    each frame, because that goes further than the body.
+    each frame, because that goes further than the body. `without` are objects that must not be in the video.
     """
     table, problem = _turntable(context, name)
     if problem:
         return problem
     scene = context.scene
+    extra = next((obj for obj in map(scene.objects.get, without) if obj and _renders(context, obj)), None)
+    if extra:
+        hidden = "" if extra.visible_get() else ", also when you hide it with H"
+        return Fault(f'"{extra.name}" is still in the video{hidden}. In Object Mode, click it in the Outliner, move the mouse over the viewport and press Delete', objects_at(extra))
     body, *things = _family(context, name)
+    missing = next((part for part in (body, *things) if not _renders(context, part)), None)
+    if missing:
+        beside = f'"{missing.name}"' if missing.hide_render else "its collection"
+        return Fault(f'"{missing.name}" is not in the render, so the video does not show it. In the Outliner, click the camera icon beside {beside}, and render again', objects_at(missing))
     parts = {body: _points(context, body), **{thing: _points(context, thing) for thing in things}}
     rig = body.parent if body.parent and body.parent.type == "ARMATURE" else None
     hands = _Hands(rig) if rig else None

@@ -84977,6 +84977,9 @@
         "label": "It is whole and large in every picture",
         "name": "Fighter",
         "least": 0.4,
+        "without": [
+          "Brazier"
+        ],
         "hint": "Look through the camera with Numpad 0 and drag the playhead over all frames. The sword reaches far in the strike. Click the camera, which is under the empty in the Outliner, and change its Location, or aim it higher or lower with Rotation X."
       },
       {
