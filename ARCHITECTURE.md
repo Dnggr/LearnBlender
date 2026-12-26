@@ -457,6 +457,19 @@ The site draws meshes only. `solutions/9-03-curves.py` shows a curve with what i
 
 Faces without room are left to `uv_area`, so the state after the steps fails one check and not three. `uv_stretch` allows 2.4 here: each Unwrap method stays below that with good seams, and a forgotten line on a glove or boot goes to 2.8 or more.
 
+## The painted fighter: 10-04
+
+`solutions/painted_fighter.py` has the colors and every stroke, in the order of the steps, as points in a view with a radius in meters. `solutions/brushing.py` puts them on the picture. Blender's own `paint.image_paint` crashes without a window, so it works out what Paint Hard, Paint Soft and Fill leave behind: the falloff, the Strength, the paint mask, the mirrored side and what the view hides. The same strokes with a mouse in 5.2.6 gave a picture that differs by 1 of 255 on average.
+
+The pictures on the site have 512 pixels a side. For that, an image in build.json may have `runs` in place of `pixels`, two bytes for each row of pixels with one color, and `over`, an earlier image that shows through where nothing was painted. A shape whose paints are all such pictures shows no edges outside Edit Mode, because they would hide the strokes (`linelessFaces`). `runs_of` in brushing.py writes them.
+
+`extension/blearn/paint_rules.py` has the rules:
+
+- `one_painted_material`: all faces have one material, and its Base Color comes from a picture.
+- `painted_parts`: parts of the model, each a box round the middles of its faces, show so many tones. Two tones differ by 0.1 in red, green or blue, and each covers 0.4% of the part. No color is asked for.
+- `no_bare_paint`: nothing is plain black, if the picture began in black.
+- `picture_beside_file`: the picture is a file in the folder of the .blend or below, without unsaved paint.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

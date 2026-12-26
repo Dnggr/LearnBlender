@@ -437,6 +437,26 @@ describe("createModel", () => {
     }
   });
 
+  it("has no lines over a large picture, except in Edit Mode", () => {
+    const paint = { metallic: 0, roughness: 1 };
+    const build = parseBuild({
+      v: 1,
+      faces: [[0, 1, 2, 3]],
+      groups: { cloth: [0] },
+      shapes: { plain: [0, 0, 0, 4, 0, 0, 4, 4, 0, 0, 4, 0], small: [0, 0, 0, 4, 0, 0, 4, 4, 0, 0, 4, 0], large: [0, 0, 0, 4, 0, 0, 4, 4, 0, 0, 4, 0] },
+      images: { dot: { size: 1, colors: ["#FF0000"], pixels: "AA==" }, strokes: { size: 1, colors: ["#FF0000"], runs: "AAA=" } },
+      uvs: { map: [[0, 0, 1, 0, 1, 1, 0, 1]] },
+      paints: { plain: { cloth: { color: "#FF0000", ...paint } }, small: { cloth: { image: "dot", uv: "map", ...paint } }, large: { cloth: { image: "strokes", uv: "map", ...paint } } },
+    });
+    const lines = (model: string, mode: Frame["mode"]) => {
+      const shown = modelOf(build);
+      shown.show(lookOf({ model, mode, select: [], view: "above" }));
+      return drawn(shown)[2]?.[0] ?? 0;
+    };
+    expect(["plain", "small", "large"].map((model) => lines(model, "paint"))).toEqual([4, 4, 0]);
+    expect(lines("large", "edit")).toBe(4);
+  });
+
   it("draws only the lines of an object that shows as wire", () => {
     const build = parseBuild({
       v: 1,

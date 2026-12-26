@@ -37,6 +37,10 @@ export interface Paint {
 /**
  * A picture for the faces of a model, small enough to be in the build itself. Square, with a list of at most 256 colors
  * and one byte for each pixel: the number of its color. The rows go from the bottom up, as in Blender and as V does.
+ *
+ * A larger picture has `runs` instead of `pixels`: two bytes for each row of pixels with one color, how many more than
+ * one there are and the number of the color. With `over`, it is painted over an earlier picture of the build, and the
+ * number after the last color says that the other one shows through.
  */
 export interface Picture {
   /** pixels along each side */
@@ -44,7 +48,9 @@ export interface Picture {
   /** as Hex codes */
   colors: string[];
   /** the bytes in base64 */
-  pixels: string;
+  pixels?: string;
+  runs?: string;
+  over?: string;
 }
 
 /** The name in a shape's paints for every face whose group has no paint of its own. */
@@ -75,11 +81,21 @@ function bytesOf(text: unknown): Uint8Array | null {
 /** Why a value is no picture the viewer can draw, or null. `imageProblem` in scripts/sync-lessons.mjs has the same rules. */
 export function imageProblem(value: unknown): string | null {
   if (!isObject(value)) return "is not a picture";
-  const unknown = Object.keys(value).filter((key) => !["size", "colors", "pixels"].includes(key));
+  const unknown = Object.keys(value).filter((key) => !["size", "colors", ...("runs" in value ? ["runs", "over"] : ["pixels"])].includes(key));
   if (unknown.length > 0) return `has ${unknown.join(", ")}, which the viewer can't draw`;
-  const { size, colors } = value;
+  const { size, colors, over } = value;
   if (!Number.isInteger(size) || (size as number) < 1) return "needs a size in pixels";
   if (!Array.isArray(colors) || colors.length < 1 || colors.length > 256 || !colors.every(isHex)) return "needs 1 to 256 colors such as #7A7D82";
+  if ("runs" in value) {
+    const bytes = bytesOf(value.runs);
+    const known = colors.length + (over === undefined ? 0 : 1);
+    let count = 0;
+    for (let at = 0; bytes && at < bytes.length; at += 2) count += bytes[at] + 1;
+    if (!bytes || count !== (size as number) ** 2 || bytes.some((color, at) => at % 2 === 1 && color >= known)) {
+      return "needs runs: two bytes in base64 for each, how many more pixels than one and the number of their color";
+    }
+    return over === undefined || typeof over === "string" ? null : "needs over: the name of an earlier image";
+  }
   const bytes = bytesOf(value.pixels);
   if (!bytes || bytes.length !== (size as number) ** 2 || bytes.some((color) => color >= colors.length)) {
     return "needs pixels: a byte in base64 for each one, with the number of its color";
@@ -202,14 +218,19 @@ export function imageLayers(images: Build["images"]): { size: number; count: num
   const pictures = Object.values(images ?? {});
   if (pictures.length === 0) return null;
   const { size } = pictures[0];
-  const data = new Uint8Array(pictures.length * size * size * 4);
-  let at = 0;
-  for (const { colors, pixels } of pictures) {
+  const layer = size * size * 4;
+  const data = new Uint8Array(pictures.length * layer);
+  const names = Object.keys(images!);
+  pictures.forEach(({ colors, pixels, runs, over }, index) => {
     const channels = colors.map((code) => [1, 3, 5].map((start) => parseInt(code.slice(start, start + 2), 16)));
-    for (const color of bytesOf(pixels)!) {
-      data.set([...channels[color], 255], at);
-      at += 4;
-    }
-  }
+    let at = index * layer;
+    if (over !== undefined) data.copyWithin(at, names.indexOf(over) * layer, (names.indexOf(over) + 1) * layer);
+    const paint = (color: number, count: number) => {
+      for (const end = at + count * 4; at < end; at += 4) if (color < channels.length) data.set([...channels[color], 255], at);
+    };
+    const bytes = bytesOf(runs ?? pixels)!;
+    if (runs === undefined) bytes.forEach((color) => paint(color, 1));
+    else for (let i = 0; i < bytes.length; i += 2) paint(bytes[i + 1], bytes[i] + 1);
+  });
   return { size, count: pictures.length, data };
 }

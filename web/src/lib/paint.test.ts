@@ -159,6 +159,25 @@ describe("imageLayers", () => {
     expect([...data.slice(16, 20)]).toEqual([0, 255, 0, 255]);
   });
 
+  const bytes = (...values: number[]) => btoa(String.fromCharCode(...values));
+  const large: Picture = { size: 2, colors: ["#FF0000", "#00FF00"], runs: bytes(2, 0, 0, 1) };
+
+  it("takes a picture as rows of pixels with one color, and one that lies over another", () => {
+    const over: Picture = { size: 2, colors: ["#0000FF"], runs: bytes(0, 0, 2, 1), over: "large" };
+    expect([imageProblem(large), imageProblem(over)]).toEqual([null, null]);
+    const { data } = imageLayers({ large, over })!;
+    const colors = Array.from({ length: 8 }, (_, i) => "RGB"[[...data.slice(i * 4, i * 4 + 3)].indexOf(255)]);
+    expect(colors.join("")).toBe("RRRGBRRG");
+  });
+
+  it.each<[string, unknown]>([
+    ["a pixel too few", { ...large, runs: bytes(1, 0, 0, 1) }],
+    ["a color it does not have", { ...large, runs: bytes(3, 2) }],
+    ["the number for the picture below without one", { ...large, runs: bytes(2, 0, 0, 2) }],
+  ])("says what is wrong with rows that have %s", (_name, value) => {
+    expect(imageProblem(value)).toMatch(/^needs runs/);
+  });
+
   it("is nothing for a build without pictures", () => {
     expect(imageLayers(undefined)).toBeNull();
   });
