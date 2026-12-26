@@ -60152,7 +60152,7 @@
       },
       {
         "id": "s15",
-        "text": "Close the loop. Press A over the viewport. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 24 and press Enter. The copy is at frame 25, one frame after the end.",
+        "text": "Close the loop. Drag the line above the Timeline up, until you see the diamonds. Press A over the viewport. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 24 and press Enter. The copy is at frame 25, one frame after the end.",
         "key": "Shift + D",
         "model": "other_passing",
         "mode": "pose",
@@ -60918,7 +60918,7 @@
       },
       {
         "id": "s3",
-        "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, click the name RigAction, type Attack and press Enter. Click the shield beside it.",
+        "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, click the name RigAction, type Attack and press Enter. Click the shield beside it. Drag the line above the Timeline up, until you see the diamond.",
         "key": "Ctrl + Tab, A, I",
         "menu": "Pose > Animation > Insert Keyframe",
         "model": "guard",
@@ -61652,7 +61652,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file. Click the rig. In the Object tab, open the panel Animation with its small arrow. Click the icon on the left of the name Idle. You see all clips in the file: Attack, Idle, RigAction and Walk. The F in front of a name means Fake User.",
+        "text": "In a new file, delete the gray cube and load the starter file. Press the period key on the numpad (View > Frame Selected). Click the rig. In the Object tab, open the panel Animation. Click the icon on the left of the name Idle. You see all clips: Attack, Idle, RigAction and Walk. The F means Fake User.",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -61987,7 +61987,7 @@
       },
       {
         "id": "s7",
-        "text": "Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 15 and press Enter. The copy is at frame 16.",
+        "text": "Drag the line above the Timeline up, until you see the diamond. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 15 and press Enter. The copy is at frame 16.",
         "key": "Shift + D",
         "model": "guard",
         "mode": "pose",

@@ -177,7 +177,7 @@
     },
     {
       "id": "s15",
-      "text": "Close the loop. Press A over the viewport. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 24 and press Enter. The copy is at frame 25, one frame after the end.",
+      "text": "Close the loop. Drag the line above the Timeline up, until you see the diamonds. Press A over the viewport. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 24 and press Enter. The copy is at frame 25, one frame after the end.",
       "key": "Shift + D",
       "model": "other_passing",
       "mode": "pose",
