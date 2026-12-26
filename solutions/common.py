@@ -225,7 +225,7 @@ def export_build(
         lost = sorted(
             f"{key} {paint[key]}"
             for paint in coats.values()
-            for key, known in (("image", images), ("uv", uvs))
+            for key, known in (("image", images), ("normals", images), ("uv", uvs))
             if isinstance(paint, dict) and key in paint and paint[key] not in (known or {})
         )
         if lost:
@@ -282,10 +282,10 @@ def hex_of(color) -> str:
 
 PAINT_NUMBERS = ("metallic", "roughness")
 PAINT_KEYS = {
-    None: {"color", *PAINT_NUMBERS},
+    None: {"color", "normals", "uv", *PAINT_NUMBERS},
     "noise": {"pattern", "scale", "box", "ramp", *PAINT_NUMBERS},
     "wave": {"pattern", "scale", "box", "ramp", "distortion", "along", *PAINT_NUMBERS},
-    "image": {"image", "uv", *PAINT_NUMBERS},
+    "image": {"image", "uv", "normals", *PAINT_NUMBERS},
 }
 
 
@@ -378,6 +378,10 @@ def _paint_problem(paint) -> str | None:
     for name in PAINT_NUMBERS:
         if not is_number(paint.get(name), 0, 1):
             return f"{name} is {paint.get(name)!r}, expected a number from 0 to 1"
+    if "normals" in paint and not (isinstance(paint["normals"], str) and paint["normals"]):
+        return "it needs the name of the picture of its normals"
+    if pattern is None and ("normals" in paint) != ("uv" in paint):
+        return "it needs normals and uv together"
     if pattern == "image":
         return None if all(isinstance(paint.get(key), str) and paint[key] for key in ("image", "uv")) else "it needs the names of its image and of its uv"
     if pattern is None:
@@ -478,7 +482,7 @@ def _texture_box(obj, what: str, local: bool) -> list:
     return [round(value, 4) + 0.0 for value in (*low, *size)]
 
 
-def paint_of(material, obj=None, local: bool = False, image: str | None = None, uv: str | None = None) -> dict:
+def paint_of(material, obj=None, local: bool = False, image: str | None = None, uv: str | None = None, normals: str | None = None) -> dict:
     """What a material looks like, in the form the site can draw.
 
     That is Metallic and Roughness of its Principled BSDF with either Base Color, or the
@@ -489,6 +493,9 @@ def paint_of(material, obj=None, local: bool = False, image: str | None = None, 
 
     An Image Texture lies on the UV map of `obj`. `image` and `uv` are what the build calls its
     picture and that map: see `images` and `uvs` of export_build.
+
+    A Normal Map with an Image Texture may be wired to Normal, if the color is one color or a picture.
+    `normals` is what the build calls that picture. It lies on `uv` too.
 
     Read from the node tree, so the picture on the site is the material that the steps make. It
     ends the run when the material has anything the site would not show: another node, a wire
@@ -510,12 +517,27 @@ def paint_of(material, obj=None, local: bool = False, image: str | None = None, 
         if changed:
             fail(f"{what} changes {', '.join(changed)} on {node.bl_label}, which the site can't draw")
 
-    unchanged(shader, ("Base Color", "Metallic", "Roughness"))
+    tilt = shader.inputs["Normal"].is_linked
+    unchanged(shader, ("Base Color", "Metallic", "Roughness", *(("Normal",) if tilt else ())))
     wired = [name for name in ("Metallic", "Roughness") if shader.inputs[name].is_linked]
     if wired:
         fail(f"{what} has a wire into {', '.join(wired)}, which the site can't draw")
     finish = {name: round(shader.inputs[name.capitalize()].default_value, 4) + 0.0 for name in PAINT_NUMBERS}
     base = shader.inputs["Base Color"]
+    if tilt:
+        if obj is None or not obj.data.uv_layers or not normals or not uv:
+            fail(f"{what} has a normal map, so paint_of needs an object with a UV map, and names for the picture and the map")
+        node, _output = _wire_into(shader.inputs["Normal"], what)
+        if node.bl_idname != "ShaderNodeNormalMap":
+            fail(f"{what} gets its Normal from {node.bl_label}, and the site can only draw a Normal Map")
+        unchanged(node, ("Color",))
+        picture, output = _wire_into(node.inputs["Color"], what)
+        if picture.bl_idname != "ShaderNodeTexImage" or output != "Color":
+            fail(f"{what} has a Normal Map that gets {output} from {picture.bl_label}, and the site needs the Color of an Image Texture")
+        unchanged(picture, ())
+        if picture.image is None or picture.image.colorspace_settings.name != "Non-Color":
+            fail(f"{what} has no image in the Image Texture of its Normal Map, or one that is not set to Non-Color")
+        finish = {"normals": normals, "uv": uv, **finish}
     if not base.is_linked:
         return {"color": hex_of(base.default_value), **finish}
 
@@ -541,7 +563,9 @@ def paint_of(material, obj=None, local: bool = False, image: str | None = None, 
             fail(f"{what} has no image in its Image Texture, or one that is not a picture of colors")
         if obj is None or not obj.data.uv_layers or not image or not uv:
             fail(f"{what} has an image, so paint_of needs an object with a UV map, and names for the image and the map")
-        return {"image": image, "uv": uv, **finish}
+        return {**finish, "image": image, "uv": uv}
+    if tilt:
+        fail(f"{what} has a normal map and {node.bl_label}, and the site draws a normal map only with one color or a picture")
     if node.bl_idname == "ShaderNodeTexNoise":
         # Color and Factor differ: Factor is the first of the three clouds that Color is made of.
         if output != "Color":

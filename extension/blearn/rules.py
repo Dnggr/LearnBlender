@@ -16,7 +16,7 @@ import bmesh
 import bpy
 import numpy
 from mathutils import Matrix, Vector
-from mathutils.geometry import box_fit_2d, convex_hull_2d, intersect_line_line, intersect_ray_tri
+from mathutils.geometry import barycentric_transform, box_fit_2d, closest_point_on_tri, convex_hull_2d, intersect_line_line, intersect_ray_tri
 from mathutils.kdtree import KDTree
 from mathutils.bvhtree import BVHTree
 
@@ -4822,15 +4822,18 @@ def _is_whole_square(corners: list, tolerance: float) -> bool:
     ) and len(set(places)) == 4
 
 
-# A picture that the learner painted or baked, for lessons 3-05 to 3-07.
+# A picture that the learner painted or baked, for lessons 3-05 to 3-08.
 
 
-def image_own(context, name: str) -> Result:
-    """The picture on the object must not be on another object of the scene too."""
+def image_own(context, name: str, use: str = "color") -> Result:
+    """The picture on the object must not be on another object of the scene too.
+
+    `use` is "color" for the picture of its color, or "normal" for its normal map.
+    """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        image, problem = _picture_on(obj, bm)
+        image, problem = _PICTURES[use](obj, bm)
         if problem:
             return False, problem
         for other in context.scene.objects:
@@ -4842,12 +4845,15 @@ def image_own(context, name: str) -> Result:
         return OK
 
 
-def image_kept(context, name: str) -> Result:
-    """The picture on the object must be stored: packed into the Blender file, or in a file of its own, as it is now."""
+def image_kept(context, name: str, use: str = "color") -> Result:
+    """The picture on the object must be stored: packed into the Blender file, or in a file of its own, as it is now.
+
+    `use` is as for `image_own`.
+    """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        image, problem = _picture_on(obj, bm)
+        image, problem = _PICTURES[use](obj, bm)
         if problem:
             return False, problem
         if image.is_dirty:
@@ -4934,6 +4940,130 @@ def _picture_on(obj, bm) -> tuple:
         return None, problem
     problem = _image_problem(obj, nodes[0])
     return (None, problem) if problem else (nodes[0].image, "")
+
+
+def _normals_on(obj, bm) -> tuple:
+    """The image that gives the object its normal map, or why there is none: (image, problem)."""
+    tree, shaders, problem = _surface(obj, bm)
+    if problem:
+        return None, problem
+    problems = []
+    for shader in shaders:
+        image, problem = _normal_map_of(obj, tree, shader)
+        if image:
+            return image, ""
+        problems.append(problem)
+    return None, problems[0]
+
+
+def _normal_map_of(obj, tree, shader) -> tuple:
+    """The image that a shader gets its normals from through a Normal Map node, or why it gets none."""
+    behind = list(_nodes_behind(shader.inputs["Normal"])) if "Normal" in shader.inputs else []
+    node = next((node for node in behind if node.bl_idname == "ShaderNodeNormalMap"), None)
+    if node is None:
+        return None, _why_no_normal_map(tree, shader, behind)
+    if node.space != "TANGENT":
+        return None, "The Normal Map node is not set to Tangent Space"
+    strength = node.inputs["Strength"]
+    if not strength.is_linked and not 0.5 <= strength.default_value <= 2:
+        return None, f"Strength on the Normal Map node is {_number(strength.default_value)}. Set it to 1"
+    picture = next((found for found in _nodes_behind(node.inputs["Color"]) if found.bl_idname == "ShaderNodeTexImage"), None)
+    if picture is None:
+        return None, "No Image Texture is wired to Color on the Normal Map node"
+    problem = _image_problem(obj, picture)
+    if problem:
+        return None, problem
+    if not picture.image.colorspace_settings.is_data:
+        return None, f'Color Space of "{picture.image.name}" is {picture.image.colorspace_settings.name}. A normal map needs Non-Color'
+    return picture.image, ""
+
+
+def _why_no_normal_map(tree, shader, behind: list) -> str:
+    title = _title(shader)
+    ignored = next((node for node in tree.nodes if node.bl_idname == "ShaderNodeNormalMap"), None)
+    if ignored and ignored.mute:
+        return "The Normal Map node is switched off (muted)"
+    if behind and behind[0].bl_idname == "ShaderNodeTexImage":
+        return f"The picture is wired straight to Normal on {title}. It needs a Normal Map node in between"
+    if behind:
+        return f"Normal on {title} gets its value from {_title(behind[0])}, not from a Normal Map node"
+    if ignored:
+        return f"The Normal Map node is in the material, but no wire leads from it to Normal on {title}"
+    return "There is no Normal Map node in the material yet"
+
+
+def normal_map(context, name: str) -> Result:
+    """An Image Texture must reach Normal of the shader through a Normal Map node, as numbers and not as colors."""
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        _image, problem = _normals_on(obj, bm)
+        return (False, problem) if problem else OK
+
+
+def baked_normals(context, name: str, places: list, source: str, tolerance: float = 0.12) -> Result:
+    """The normal map must hold the details of the model `source`, as a bake with Selected to Active makes it.
+
+    `places` are points on the object, each as [x, y, z, "#RRGGBB"] in its own coordinates: the picture must have
+    this color there. A mean over a part of the surface would not do, because the two sides of a bump cancel out.
+    `normal_places(context, name, points)` gives them.
+    """
+    with _open_uvs(context, name) as (obj, bm, uvs, failure):
+        if failure:
+            return failure
+        image, problem = _normals_on(obj, bm)
+        if problem:
+            return False, problem
+        found = _bytes_at(image, bm, uvs, [place[:3] for place in places])
+        wanted = numpy.array([[int(place[3][start : start + 2], 16) / 255 for start in (1, 3, 5)] for place in places])
+        wrong = numpy.abs(found - wanted).max(axis=1) > tolerance
+        if not wrong.any():
+            return OK
+        if found.max() < 0.02:
+            return False, f'"{image.name}" is all black'
+        if (numpy.abs(found - (0.5, 0.5, 1)).max(axis=1) < 0.03).all():
+            return False, f'"{image.name}" is blue everywhere, so nothing of "{source}" is in it'
+        if (numpy.abs(found - (0.5, 0.5, 0)).max(axis=1) < 0.05).mean() > 0.5:
+            return False, f'"{image.name}" does not reach "{source}". Extrusion is too small'
+        return False, f'"{image.name}" does not show the details of "{source}" at {wrong.sum()} of {len(places)} places'
+
+
+def normal_places(context, name: str, points: list) -> list:
+    """What `baked_normals` needs as `places`, read at these points from the normal map that is on the object now."""
+    with _open_uvs(context, name) as (obj, bm, uvs, failure):
+        image, problem = (None, failure[1]) if failure else _normals_on(obj, bm)
+        if problem:
+            raise ValueError(problem)
+        found = _bytes_at(image, bm, uvs, points)
+        return [[*point, "#" + "".join(f"{round(value * 255):02X}" for value in color)] for point, color in zip(points, found.tolist())]
+
+
+def _bytes_at(image, bm, uvs: dict, points: list):
+    """The numbers in the image at each of these points of the surface, as they are stored: the mean of 3 by 3 pixels."""
+    width, height = image.size
+    values = numpy.empty(width * height * image.channels, dtype=numpy.float32)
+    image.pixels.foreach_get(values)
+    values = values.reshape(height, width, image.channels)
+    triangles = [
+        ([loop.vert.co.copy() for loop in loops], [dict(zip(loops[0].face.loops, uvs[loops[0].face]))[loop].to_3d() for loop in loops])
+        for loops in bm.calc_loop_triangles()
+    ]
+    found = []
+    for point in map(Vector, points):
+        solid, flat = min(triangles, key=lambda one: (closest_point_on_tri(point, *one[0]) - point).length_squared)
+        place = barycentric_transform(closest_point_on_tri(point, *solid), *solid, *flat)
+        column, row = int((place.x % 1) * width), int((place.y % 1) * height)
+        near = numpy.ix_([(row + step) % height for step in (-1, 0, 1)], [(column + step) % width for step in (-1, 0, 1)])
+        found.append(values[near][:, :, :3].mean(axis=(0, 1)))
+    return numpy.array(found)
+
+
+_PICTURES = {"color": _picture_on, "normal": _normals_on}
+
+RULES |= {
+    "baked_normals": baked_normals,
+    "normal_map": normal_map,
+}
 
 
 def _uses_image(tree, image) -> bool:

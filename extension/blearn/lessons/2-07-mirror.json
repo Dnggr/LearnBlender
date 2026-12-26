@@ -7,7 +7,7 @@
   "why": "A Mirror modifier builds one half of a model for you, so you model only the other half and both sides always match. In a game, swords, shields, vehicles and nearly every character are made this way.",
   "goal": {
     "model": "sword",
-    "caption": "A sword modelled on its right half only. A Mirror modifier made the left half."
+    "caption": "A sword modeled on its right half only. A Mirror modifier made the left half."
   },
   "steps": [
     {
@@ -428,7 +428,7 @@
     },
     {
       "rule": "mirror_one_side",
-      "label": "Only one half is modelled",
+      "label": "Only one half is modeled",
       "name": "Trident",
       "hint": "Everything you model has to stay on one side of the middle line. If you applied the modifier, both halves are real mesh, and a new Mirror modifier does not change that. Press Ctrl + Z until the first Mirror panel is back. If some points went past the middle, press Ctrl + Z until they are back on your side, then make sure that Clipping is ticked. If that is too far back, load a fresh starter half and start again."
     },

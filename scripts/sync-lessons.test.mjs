@@ -355,6 +355,9 @@ const picturedBuild = () => ({
 
 test("validateBuild accepts a picture on a UV map", () => {
   assert.deepEqual(validateBuild(picturedBuild()), []);
+  const tilted = picturedBuild();
+  tilted.paints.open = { left: { ...DOTTED, normals: "dot" }, "*": { color: "#000000", normals: "dot", uv: "flat", metallic: 1, roughness: 0.5 } };
+  assert.deepEqual(validateBuild(tilted), []);
 });
 
 test("validateBuild reports one problem in a picture or a UV map", () => {
@@ -373,6 +376,8 @@ test("validateBuild reports one problem in a picture or a UV map", () => {
     ["a paint with an unknown image", (build) => { build.paints.open["*"].image = "line"; }, /^paints\.open\.\* names the image "line"/],
     ["a paint with an unknown UV map", (build) => { build.paints.open["*"].uv = "round"; }, /^paints\.open\.\* names the uv "round"/],
     ["a paint with an image and no UV map", (build) => { delete build.paints.open["*"].uv; }, /^paints\.open\.\* needs uv/],
+    ["a paint with an unknown normal map", (build) => { build.paints.open["*"].normals = "line"; }, /^paints\.open\.\* names the normals "line"/],
+    ["a color with a normal map and no UV map", (build) => { build.paints.open["*"] = { color: "#000000", normals: "dot", metallic: 0, roughness: 0.5 }; }, /^paints\.open\.\* needs normals and uv together/],
     ["a paint with an image and a color", (build) => { build.paints.open["*"].color = "#000000"; }, /^paints\.open\.\* has color.*for image/],
   ];
   for (const [name, spoil, expected] of cases) {

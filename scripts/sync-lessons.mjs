@@ -227,10 +227,10 @@ export function validateLesson(lesson) {
 const PAINT_FINISH = ["metallic", "roughness"];
 /** What a paint can say: one with a color, and one with each pattern the viewer knows. */
 const PAINT_KEYS = {
-  color: ["color", ...PAINT_FINISH],
+  color: ["color", "normals", "uv", ...PAINT_FINISH],
   noise: ["pattern", "scale", "box", "ramp", ...PAINT_FINISH],
   wave: ["pattern", "scale", "box", "ramp", "distortion", "along", ...PAINT_FINISH],
-  image: ["image", "uv", ...PAINT_FINISH],
+  image: ["image", "uv", "normals", ...PAINT_FINISH],
 };
 const isHex = (value) => typeof value === "string" && /^#[0-9A-F]{6}$/.test(value);
 
@@ -284,6 +284,8 @@ function paintProblem(paint) {
   const unknown = Object.keys(paint).filter((key) => !PAINT_KEYS[kind].includes(key));
   if (unknown.length > 0) return `has ${unknown.join(", ")}, which the viewer can't draw${kind === "color" ? "" : ` for ${kind}`}`;
   for (const key of PAINT_FINISH) if (!isShare(paint[key])) return `needs ${key} from 0 to 1`;
+  if ("normals" in paint && !isText(paint.normals)) return "needs normals: the name of one of the images";
+  if (kind === "color" && "normals" in paint !== "uv" in paint) return "needs normals and uv together: a picture and the UV map it lies on";
   if (kind === "image") {
     const missing = ["image", "uv"].find((key) => !isText(paint[key]));
     return missing ? `needs ${missing}: the name of ${missing === "image" ? "one of the images" : "the UV map it lies on"}` : null;
@@ -533,7 +535,7 @@ export function validateBuild(build) {
         const problem = paintProblem(paint);
         if (problem) problems.push(`${where}.${name} ${problem}`);
         else {
-          for (const [key, known] of [["image", build.images], ["uv", build.uvs]]) {
+          for (const [key, known] of [["image", build.images], ["normals", build.images], ["uv", build.uvs]]) {
             if (paint[key] !== undefined && !(isObject(known) && Object.hasOwn(known, paint[key]))) {
               problems.push(`${where}.${name} names the ${key} ${JSON.stringify(paint[key])}, which build.json does not have`);
             }

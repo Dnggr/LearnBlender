@@ -13248,7 +13248,7 @@
     "why": "A Mirror modifier builds one half of a model for you, so you model only the other half and both sides always match. In a game, swords, shields, vehicles and nearly every character are made this way.",
     "goal": {
       "model": "sword",
-      "caption": "A sword modelled on its right half only. A Mirror modifier made the left half."
+      "caption": "A sword modeled on its right half only. A Mirror modifier made the left half."
     },
     "steps": [
       {
@@ -14219,7 +14219,7 @@
       },
       {
         "rule": "mirror_one_side",
-        "label": "Only one half is modelled",
+        "label": "Only one half is modeled",
         "name": "Trident",
         "hint": "Everything you model has to stay on one side of the middle line. If you applied the modifier, both halves are real mesh, and a new Mirror modifier does not change that. Press Ctrl + Z until the first Mirror panel is back. If some points went past the middle, press Ctrl + Z until they are back on your side, then make sure that Clipping is ticked. If that is too far back, load a fresh starter half and start again."
       },
@@ -18786,7 +18786,7 @@
         "label": "The surface is closed, without holes or hidden faces",
         "name": "Brazier",
         "modifiers": true,
-        "hint": "If there are double points too, merge them first and check again. To see the place, press 2 in Edit Mode, then Alt + A, and choose Select > Select All by Trait > Non Manifold. If a face is missing there, hold Alt and click the edge of the hole, press F, and cut the new face with J if it has more than four corners. If there is a face inside the model or on top of another, click it, press X and choose Faces. If you modelled only one half, add a Mirror modifier, and press Check my work in Object Mode."
+        "hint": "If there are double points too, merge them first and check again. To see the place, press 2 in Edit Mode, then Alt + A, and choose Select > Select All by Trait > Non Manifold. If a face is missing there, hold Alt and click the edge of the hole, press F, and cut the new face with J if it has more than four corners. If there is a face inside the model or on top of another, click it, press X and choose Faces. If you modeled only one half, add a Mirror modifier, and press Check my work in Object Mode."
       },
       {
         "rule": "no_loose_parts",
@@ -24141,7 +24141,7 @@
     "order": 4,
     "title": "Image textures: bricks on a wall",
     "manual": "https://docs.blender.org/manual/en/5.2/render/shader_nodes/textures/image.html",
-    "why": "A wall with a thousand modelled bricks would slow a game down. A flat box with a picture of bricks looks nearly the same and costs almost nothing. Most walls, floors and crates in games are made this way. The picture must only be laid on the model in the right size.",
+    "why": "A wall with a thousand modeled bricks would slow a game down. A flat box with a picture of bricks looks nearly the same and costs almost nothing. Most walls, floors and crates in games are made this way. The picture must only be laid on the model in the right size.",
     "goal": {
       "model": "done",
       "caption": "A plain box with a picture of bricks. The bricks have the same size on every side."
@@ -26081,7 +26081,7 @@
         "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked.",
         "menu": "UV Editing, in the row at the top of the window",
         "model": "baked",
-        "mode": "object"
+        "mode": "edit"
       },
       {
         "id": "s19",
@@ -26089,7 +26089,7 @@
         "key": "Shift + Alt + S",
         "menu": "Image > Save As",
         "model": "baked",
-        "mode": "object"
+        "mode": "edit"
       },
       {
         "id": "s20",
@@ -26460,12 +26460,916 @@
     ]
   },
   {
-    "id": "3-07-textured-props",
+    "id": "3-07-normal-maps",
     "level": 3,
     "order": 7,
+    "title": "Normal maps: details without faces",
+    "manual": "https://docs.blender.org/manual/en/5.2/render/shader_nodes/displacement/normal_map.html",
+    "why": "A game has to draw every face again for every picture on the screen, 60 times a second. So artists make a model twice: once with every rivet, and once as plain as possible. A picture carries the details from the first to the second. Nearly every wall, weapon and suit of armor in a modern game is made this way.",
+    "goal": {
+      "model": "done",
+      "caption": "This door has 6 faces. The rivets, the plates and the lock are only light."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+        "key": "Delete",
+        "model": "grey",
+        "mode": "object",
+        "select": []
+      },
+      {
+        "id": "s2",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A door and a stone appear. Each of them is there twice, one inside the other: a model with many faces and a plain box. This page shows only the two doors. The stones are for Your turn.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "grey",
+        "mode": "object",
+        "select": [
+          "door_high",
+          "door_low"
+        ],
+        "active": "door_high"
+      },
+      {
+        "id": "s3",
+        "text": "Find the Outliner, the list of names at the top right of the window. Click Door high in it. You use the list in this lesson, because in the viewport you can't click a box that is inside another model.",
+        "key": "Left Click",
+        "model": "grey",
+        "mode": "object",
+        "select": [
+          "door_high"
+        ],
+        "active": "door_high"
+      },
+      {
+        "id": "s4",
+        "text": "Move the mouse over the viewport and press Tab. Now you see all lines of this door. It has about 1,200 faces, because every rivet is modeled. That looks good, but a game with a hundred such doors gets slow.",
+        "key": "Tab",
+        "model": "faces",
+        "mode": "edit",
+        "select": [],
+        "active": "door_high"
+      },
+      {
+        "id": "s5",
+        "text": "Press Tab again to leave Edit Mode.",
+        "key": "Tab",
+        "model": "grey",
+        "mode": "object",
+        "select": [
+          "door_high"
+        ],
+        "active": "door_high"
+      },
+      {
+        "id": "s6",
+        "text": "Press H. The detailed door is hidden. What is left is Door low, a box with 6 faces. A game draws it without any effort, but it looks dull.",
+        "key": "H",
+        "menu": "Object > Show/Hide > Hide Selected",
+        "model": "plain_grey",
+        "mode": "object",
+        "select": []
+      },
+      {
+        "id": "s7",
+        "text": "Press Alt + H. The detailed door is back. You are going to make a picture of it that says for every point which way the surface leans. The box gets this picture, and then the light falls on it as on the detailed door. Such a picture is called a normal map. A normal is the direction that a face looks in.",
+        "key": "Alt + H",
+        "menu": "Object > Show/Hide > Show Hidden Objects",
+        "model": "grey",
+        "mode": "object",
+        "select": [
+          "door_high"
+        ],
+        "active": "door_high"
+      },
+      {
+        "id": "s8",
+        "text": "Click Door low in the Outliner. The picture belongs in the material of the box.",
+        "key": "Left Click",
+        "model": "grey",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s9",
+        "text": "Click Shading in the row at the top of the window. The doors are painted green-grey. In the large view you still see the detailed door, because it covers the box. The Shader Editor below shows the material of the box. Move the mouse over it and press Home.",
+        "key": "Home",
+        "menu": "Shading, in the row at the top of the window",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s10",
+        "text": "Keep the mouse over the Shader Editor. Press Shift + A and choose Texture > Image Texture. Move the new node to empty space on the left and click. Do not connect it to anything yet.",
+        "key": "Shift + A",
+        "menu": "Add > Texture > Image Texture",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s11",
+        "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Door normal and press Enter. Leave Width and Height at 1024 and press OK.",
+        "menu": "Image Texture > New",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s12",
+        "text": "On the same node, click the field beside Color Space and choose Non-Color. This picture will hold directions and not colors, so Blender must take its numbers as they are. Do this before you bake. If you change it later, Blender throws the unsaved picture away.",
+        "menu": "Image Texture > Color Space > Non-Color",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s13",
+        "text": "Click the title of the Image Texture node. It gets a white outline. As in the last lesson, Blender bakes into the picture of the node you clicked last.",
+        "key": "Left Click",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s14",
+        "text": "Look at the Properties editor at the right edge of the window. Click the Render icon, which looks like the back of a camera. Click the field beside Render Engine and choose Cycles. Only Cycles can bake.",
+        "menu": "Properties editor > Render tab > Render Engine > Cycles",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s15",
+        "text": "Below it, open Sampling, then Render, if they are closed. Double-click the number beside Max Samples, type 16 and press Enter. That is enough for a clean normal map.",
+        "menu": "Render tab > Sampling > Render > Max Samples",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s16",
+        "text": "Scroll down in the Render tab and click Bake to open that part. Click the field beside Bake Type and choose Normal.",
+        "menu": "Render tab > Bake > Bake Type > Normal",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s17",
+        "text": "Just below, find Selected to Active. Click the small box beside it, so that it has a tick. Now Blender looks at one model and writes what it sees into the picture of another one. Without the tick it would only look at the box itself.",
+        "menu": "Render tab > Bake > Selected to Active",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s18",
+        "text": "Click the name Selected to Active to open that part. Double-click the number beside Extrusion, type 0.05 and press Enter. Blender starts 5 centimeters outside the box and looks inward until it meets the detailed door. The rivets and the lock stand out by about 4 centimeters, so 5 is enough.",
+        "menu": "Render tab > Bake > Selected to Active > Extrusion",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s19",
+        "text": "Click Door high in the Outliner.",
+        "key": "Left Click",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_high"
+        ],
+        "active": "door_high"
+      },
+      {
+        "id": "s20",
+        "text": "Hold Ctrl and click Door low in the Outliner. Now both are selected, and Door low is the active one, because you clicked it last. The order matters: Blender looks at the first one and writes into the picture of the last one.",
+        "key": "Ctrl + Click",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_high",
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s21",
+        "text": "Press the Bake button at the top of the Bake part. A bar at the bottom of the window shows the progress. It takes a few seconds.",
+        "menu": "Render tab > Bake > Bake",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_high",
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s22",
+        "text": "Look at the Image Editor at the bottom left. Move the mouse over it and press Home. You see the door in strange colors. Light blue means that the surface looks straight out. Pink leans to the right, and green leans up. Another picture there, or none? Click the picture icon at the top of the Image Editor and choose Door normal.",
+        "key": "Home",
+        "menu": "View > Frame All",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_high",
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s23",
+        "text": "The detailed door has done its work. Click Door high in the Outliner.",
+        "key": "Left Click",
+        "model": "iron",
+        "mode": "object",
+        "select": [
+          "door_high"
+        ],
+        "active": "door_high"
+      },
+      {
+        "id": "s24",
+        "text": "Move the mouse over the large view in the middle and press H. The plain box is left. It is as dull as before, because nothing uses the picture yet.",
+        "key": "H",
+        "menu": "Object > Show/Hide > Hide Selected",
+        "model": "plain",
+        "mode": "object",
+        "select": []
+      },
+      {
+        "id": "s25",
+        "text": "Click Door low in the Outliner. The Shader Editor shows its material again.",
+        "key": "Left Click",
+        "model": "plain",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s26",
+        "text": "Move the mouse over the Shader Editor. Press Shift + A and choose Displacement > Normal Map. Click to put the new node between the picture and Principled BSDF. This node turns the colors of the picture into directions.",
+        "key": "Shift + A",
+        "menu": "Add > Displacement > Normal Map",
+        "model": "plain",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s27",
+        "text": "Put the mouse on the yellow dot beside Color on the Image Texture node. Hold the left mouse button, drag to the yellow dot beside Color on the Normal Map node and let go.",
+        "key": "Drag",
+        "model": "plain",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s28",
+        "text": "Now drag from the purple dot beside Normal on the Normal Map node to the purple dot beside Normal on Principled BSDF. All rivets and plates are there, on a box with 6 faces.",
+        "key": "Drag",
+        "model": "done",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      },
+      {
+        "id": "s29",
+        "text": "Move the mouse over the large view. Hold the middle mouse button and move the mouse, until you look along the front of the door. Here you see the trick: nothing stands out. A normal map changes only the light, never the shape. So use it for small things such as rivets, scratches and grooves, and model everything that you see from the side.",
+        "key": "Middle Mouse",
+        "model": "done",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low",
+        "view": "right"
+      },
+      {
+        "id": "s30",
+        "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map of the box over it. Another picture there? Click the picture icon at the top of the left half and choose Door normal.",
+        "menu": "UV Editing, in the row at the top of the window",
+        "model": "done",
+        "mode": "edit",
+        "select": [],
+        "active": "door_low"
+      },
+      {
+        "id": "s31",
+        "text": "Choose Image > Save As at the top of the left half. Pick a folder, type door_normal.png as the name at the bottom and press Save As Image. In a game engine you use this file as the normal map of the door.",
+        "key": "Shift + Alt + S",
+        "menu": "Image > Save As",
+        "model": "done",
+        "mode": "edit",
+        "select": [],
+        "active": "door_low"
+      },
+      {
+        "id": "s32",
+        "text": "Click Layout in the row at the top of the window. The door is plain again, because Solid view leaves normal maps out. Material Preview shows them: press Z and click Material Preview. Press Ctrl + S to save the Blender file. Now go on to Your turn and do the same with the stone.",
+        "key": "Ctrl + S",
+        "menu": "File > Save",
+        "model": "plain_grey",
+        "mode": "object",
+        "select": [
+          "door_low"
+        ],
+        "active": "door_low"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "rivet",
+        "label": "Modeled rivet",
+        "at": [
+          -0.385,
+          -0.0902,
+          0.655
+        ],
+        "also": [
+          [
+            0.385,
+            -0.0902,
+            0.655
+          ],
+          [
+            -0.385,
+            -0.0902,
+            1.245
+          ],
+          [
+            0.385,
+            -0.0902,
+            1.245
+          ]
+        ],
+        "models": [
+          "grey",
+          "faces",
+          "iron"
+        ],
+        "how": "Each rivet has 48 faces of its own. There are 18 of them, so the rivets alone cost more faces than a whole chair. You make such a model only once, bake it, and never put it into the game.",
+        "step": "s4"
+      },
+      {
+        "id": "box",
+        "label": "Plain box",
+        "at": [
+          0,
+          -0.047,
+          0.45
+        ],
+        "models": [
+          "plain_grey",
+          "plain"
+        ],
+        "how": "This box is all that the game has to draw: 6 faces. It is 3 millimeters smaller than the detailed door on every side, so it is hidden inside. The two models must be in the same place, or the details land in the wrong spot.",
+        "step": "s6"
+      },
+      {
+        "id": "baked",
+        "label": "Baked rivet",
+        "at": [
+          -0.385,
+          -0.047,
+          0.655
+        ],
+        "also": [
+          [
+            0.385,
+            -0.047,
+            0.655
+          ],
+          [
+            -0.385,
+            -0.047,
+            1.245
+          ],
+          [
+            0.385,
+            -0.047,
+            1.245
+          ]
+        ],
+        "models": [
+          "done"
+        ],
+        "make": [
+          {
+            "text": "In the Shader Editor of the box, add an Image Texture and press New. Set Color Space to Non-Color and click the title of the node.",
+            "keys": [
+              "Shift + A",
+              "Click"
+            ],
+            "model": "iron",
+            "mode": "object",
+            "select": [
+              "door_low"
+            ],
+            "active": "door_low"
+          },
+          {
+            "text": "In the Render tab, choose Cycles. Open Bake and choose Normal. Tick Selected to Active and set Extrusion to 0.05.",
+            "keys": [
+              "Click",
+              "0.05",
+              "Enter"
+            ]
+          },
+          {
+            "text": "In the Outliner, click Door high. Hold Ctrl and click Door low. Then press Bake.",
+            "keys": [
+              "Click",
+              "Ctrl + Click"
+            ],
+            "select": [
+              "door_high",
+              "door_low"
+            ],
+            "active": "door_low",
+            "main": true
+          },
+          {
+            "text": "Click Door high in the Outliner and press H over the viewport.",
+            "keys": [
+              "Click",
+              "H"
+            ],
+            "model": "plain",
+            "select": []
+          },
+          {
+            "text": "Add a Normal Map node. Connect the picture to its Color, and its Normal to Normal on Principled BSDF.",
+            "keys": [
+              "Shift + A",
+              "Drag"
+            ],
+            "model": "done"
+          }
+        ],
+        "how": "There is no rivet here. The picture says that the surface leans to all sides around this point, so the light gets bright on one side and dark on the other. Your eye makes a rivet out of that.",
+        "step": "s28"
+      },
+      {
+        "id": "edge",
+        "label": "Straight edge",
+        "at": [
+          0.447,
+          0,
+          1.1
+        ],
+        "also": [
+          [
+            -0.447,
+            0,
+            1.1
+          ]
+        ],
+        "models": [
+          "done"
+        ],
+        "how": "Look along the front from here. The edge is a straight line and nothing stands out. That is the limit of every normal map. If a part changes the outline of a model, such as a handle or a spike, it needs real faces.",
+        "step": "s29"
+      },
+      {
+        "id": "slope",
+        "label": "Edge that leans",
+        "at": [
+          0.444,
+          -0.047,
+          1.4
+        ],
+        "also": [
+          [
+            -0.444,
+            -0.047,
+            1.4
+          ]
+        ],
+        "models": [
+          "done"
+        ],
+        "how": "On the detailed door, a narrow slope runs round the frame. In the normal map it is pink on the right side, blue-green on the left side, green at the top and purple at the bottom. Each color is one direction.",
+        "step": "s22"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "Blender says: No active UV layer found in the object Door high.",
+        "fix": "Blender tried to bake the detailed door itself. In the Render tab, open Bake and look for the tick at Selected to Active. Then click Door high in the Outliner first, hold Ctrl and click Door low. Press Bake again."
+      },
+      {
+        "problem": "The whole picture is light blue, and you see no details in it.",
+        "fix": "Blender looked at the box itself, because only the box was selected or Selected to Active has no tick. Set the tick. In the Outliner, click Door high, then hold Ctrl and click Door low. Press Bake again."
+      },
+      {
+        "problem": "The picture is olive green.",
+        "fix": "Extrusion is 0, so Blender started inside the detailed model and saw only its back. Open Bake, then Selected to Active, and set Extrusion to 0.05. Bake again."
+      },
+      {
+        "problem": "The rivets have flat tops.",
+        "fix": "Extrusion is too small, so Blender started below the tops. Set it to 0.05 and bake again. It must be larger than the distance that the details stand out."
+      },
+      {
+        "problem": "The picture turned black after you chose Non-Color.",
+        "fix": "Blender threw away the picture, because it was not saved yet. Leave Color Space at Non-Color, click the title of the Image Texture node and bake again."
+      },
+      {
+        "problem": "The light on the door is wrong: it looks tilted as a whole, or far too strong.",
+        "fix": "Color Space on the Image Texture is still sRGB. Save the picture first with Image > Save As in the left half of UV Editing. Then choose Non-Color on the node."
+      },
+      {
+        "problem": "Blender says: No active and selected image texture node found in material.",
+        "fix": "Blender does not know which picture to use. Click Door low in the Outliner and click the title of the Image Texture node, so that it has a white outline. If there is no such node, add one with Shift + A and press New on it. Then select both doors again and press Bake."
+      },
+      {
+        "problem": "The picture has all colors of the rainbow and hardly any light blue.",
+        "fix": "Open Bake, then Influence, and look at Space. It must be Tangent. Object is for another kind of normal map, which breaks as soon as a model bends."
+      },
+      {
+        "problem": "The door looks plain, although all wires are right.",
+        "fix": "You are in Solid view, which leaves normal maps out. Move the mouse over the viewport, press Z and click Material Preview."
+      },
+      {
+        "problem": "You pressed H, and the wrong model is gone.",
+        "fix": "Press Alt + H with the mouse over the viewport. Everything that was hidden is back. Click the right name in the Outliner and press H again."
+      },
+      {
+        "problem": "You loaded the starter file twice, and the check looks at the wrong stone.",
+        "fix": "The new stone is called Stone low.001, and the check looks for Stone low. Click Stone low in the Outliner and press Delete with the mouse over the viewport. Do the same with Stone high. Then double-click Stone low.001, type Stone low and press Enter."
+      }
+    ],
+    "exercise": "Now carve the stone, without step-by-step help. Stone high has a frame, a star and four round knobs. Stone low is a plain box with 6 faces, inside the other one. Give Stone low a normal map with all these details. If one of the stones is gone, start a new Blender file, delete the grey cube and load the starter file again. In Layout, find both stones in the Outliner. The picture needs a name of its own, and it goes into the material of Stone low. A picture of 1024 by 1024 pixels is right. Do not change the shape of the box, and leave its color as it is. Save the picture at the end. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+    "exerciseModel": "stone",
+    "starter": "starter.blend",
+    "exerciseContinues": true,
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Stone low exists",
+        "name": "Stone low",
+        "mesh": true,
+        "hint": "Look for the plain box of the stone in the Outliner. Double-click its name, type Stone low with a capital S and press Enter. If the box is gone, load the starter file again."
+      },
+      {
+        "rule": "corners_in_place",
+        "label": "It is still the plain box from the starter file",
+        "name": "Stone low",
+        "places": [
+          [
+            -0.397,
+            -0.097,
+            0.003
+          ],
+          [
+            -0.397,
+            0.097,
+            0.003
+          ],
+          [
+            0.397,
+            -0.097,
+            0.003
+          ],
+          [
+            0.397,
+            0.097,
+            0.003
+          ],
+          [
+            -0.397,
+            -0.097,
+            0.797
+          ],
+          [
+            -0.397,
+            0.097,
+            0.797
+          ],
+          [
+            0.397,
+            -0.097,
+            0.797
+          ],
+          [
+            0.397,
+            0.097,
+            0.797
+          ]
+        ],
+        "hint": "Baking never moves a corner of the model. Name this object Old stone. Then load the starter file again and bake into the new Stone low."
+      },
+      {
+        "rule": "face_count",
+        "label": "The box has six faces and no more",
+        "name": "Stone low",
+        "count": 6,
+        "hint": "The details belong in the picture and not in the model. Press Ctrl + Z until the new faces are gone. If that does not help, name this object Old stone and load the starter file again."
+      },
+      {
+        "rule": "normal_map",
+        "label": "A normal map tells the light how to fall",
+        "name": "Stone low",
+        "hint": "Click Stone low and go to Shading. The wires go from Color on the Image Texture to Color on the Normal Map node, and from Normal there to Normal on Principled BSDF. Color Space on the Image Texture must be Non-Color. If the picture is not saved yet, choose Non-Color first and bake after that."
+      },
+      {
+        "rule": "baked_normals",
+        "label": "The picture shows the frame, the star and the knobs",
+        "name": "Stone low",
+        "source": "Stone high",
+        "places": [
+          [
+            -0.391,
+            -0.097,
+            0.4,
+            "#1C80CF"
+          ],
+          [
+            0.391,
+            -0.097,
+            0.4,
+            "#E380CF"
+          ],
+          [
+            0,
+            -0.097,
+            0.009,
+            "#801CCF"
+          ],
+          [
+            0,
+            -0.097,
+            0.791,
+            "#80E3CF"
+          ],
+          [
+            -0.318,
+            -0.097,
+            0.4,
+            "#E380CF"
+          ],
+          [
+            0.318,
+            -0.097,
+            0.4,
+            "#1C80CF"
+          ],
+          [
+            0,
+            -0.097,
+            0.082,
+            "#80E3CF"
+          ],
+          [
+            0,
+            -0.097,
+            0.718,
+            "#801CCF"
+          ],
+          [
+            -0.02,
+            -0.097,
+            0.55,
+            "#548CF7"
+          ],
+          [
+            0.02,
+            -0.097,
+            0.55,
+            "#AB8CF7"
+          ],
+          [
+            -0.02,
+            -0.097,
+            0.25,
+            "#5473F7"
+          ],
+          [
+            0.02,
+            -0.097,
+            0.25,
+            "#AB73F7"
+          ],
+          [
+            -0.15,
+            -0.097,
+            0.42,
+            "#73ABF7"
+          ],
+          [
+            -0.15,
+            -0.097,
+            0.38,
+            "#7354F7"
+          ],
+          [
+            0.15,
+            -0.097,
+            0.42,
+            "#8CABF7"
+          ],
+          [
+            0.15,
+            -0.097,
+            0.38,
+            "#8C54F7"
+          ],
+          [
+            -0.235,
+            -0.097,
+            0.2,
+            "#3E7CEC"
+          ],
+          [
+            -0.165,
+            -0.097,
+            0.2,
+            "#C17CEC"
+          ],
+          [
+            -0.235,
+            -0.097,
+            0.6,
+            "#3E7CEC"
+          ],
+          [
+            -0.165,
+            -0.097,
+            0.6,
+            "#C17CEC"
+          ],
+          [
+            0.165,
+            -0.097,
+            0.2,
+            "#3E7CEC"
+          ],
+          [
+            0.235,
+            -0.097,
+            0.2,
+            "#C17CEC"
+          ],
+          [
+            0.165,
+            -0.097,
+            0.6,
+            "#3E7CEC"
+          ],
+          [
+            0.235,
+            -0.097,
+            0.6,
+            "#C17CEC"
+          ],
+          [
+            -0.36,
+            -0.097,
+            0.3,
+            "#8080FF"
+          ],
+          [
+            0.36,
+            -0.097,
+            0.5,
+            "#8080FF"
+          ],
+          [
+            0.28,
+            -0.097,
+            0.3,
+            "#8080FF"
+          ],
+          [
+            0,
+            -0.097,
+            0.1,
+            "#8080FF"
+          ]
+        ],
+        "hint": "In the Render tab, open Bake. Bake Type must be Normal, and under Influence, Space must be Tangent. Tick Selected to Active and set Extrusion to 0.05. Click the title of the Image Texture node of Stone low. In the Outliner, click Stone high, then hold Ctrl and click Stone low. Press Bake. If you moved a stone or changed the UV map, load the starter file again."
+      },
+      {
+        "rule": "image_own",
+        "label": "Stone low has a normal map of its own",
+        "name": "Stone low",
+        "use": "normal",
+        "hint": "The stone needs its own picture, not the one of the door. Click Stone low and go to Shading. On its Image Texture node, press the X beside the name of the picture. Then press New, choose Non-Color and bake again."
+      },
+      {
+        "rule": "image_kept",
+        "label": "The normal map is saved",
+        "name": "Stone low",
+        "use": "normal",
+        "hint": "Click UV Editing at the top of the window. Click the picture icon at the top of the left half and choose the picture of the stone. Then choose Image > Save As, pick a folder and press Save As Image. Do this again after every new bake."
+      }
+    ],
+    "hints": [
+      "The order is the same as for the door: an empty picture on the plain box, Non-Color, bake from the detailed model, connect, save. The settings under Bake are still right if you go on in the same file.",
+      "Click Stone low in the Outliner and go to Shading. Add an Image Texture and press New. Set Color Space to Non-Color and click the title of the node. In the Outliner, click Stone high, then hold Ctrl and click Stone low. Press Bake. Only after that, add a Normal Map node and connect it. Then save the picture.",
+      "Click Layout, click Stone low in the Outliner and click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone normal and press OK. Set Color Space to Non-Color. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake and choose Normal. Tick Selected to Active, open it and set Extrusion to 0.05. In the Outliner, click Stone high, then hold Ctrl and click Stone low. Press Bake. Click Stone high in the Outliner and press H over the large view. Click Stone low. In the Shader Editor, press Shift + A and choose Displacement > Normal Map. Drag from Color on the Image Texture to Color on the Normal Map, and from Normal there to Normal on Principled BSDF. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone normal. Choose Image > Save As, pick a folder and press Save As Image."
+    ],
+    "cards": [
+      {
+        "q": "What is a normal?",
+        "a": "The direction that a face looks in"
+      },
+      {
+        "q": "What does a normal map do?",
+        "a": "It tells the light which way the surface leans at every point, so a flat face looks as if it had details"
+      },
+      {
+        "q": "Does a normal map change the shape of a model?",
+        "a": "No, only the light. From the side, the model is as flat as before"
+      },
+      {
+        "q": "What does light blue mean in a normal map?",
+        "a": "The surface looks straight out there. It does not lean"
+      },
+      {
+        "q": "Which two models do you need to bake a normal map?",
+        "a": "A detailed one with many faces and a plain one with few faces, in the same place"
+      },
+      {
+        "q": "Which one do you click last before you bake?",
+        "a": "The plain one. Its picture gets the details"
+      },
+      {
+        "q": "What does Selected to Active do?",
+        "a": "Blender looks at one model and writes what it sees into the picture of the active one"
+      },
+      {
+        "q": "What is Extrusion for?",
+        "a": "It says how far outside the plain model Blender starts to look. It must be more than the details stand out"
+      },
+      {
+        "q": "Which Color Space does a normal map need?",
+        "a": "Non-Color, because its numbers are directions and not colors. Choose it before you bake"
+      },
+      {
+        "q": "Which node goes between the picture and Normal on Principled BSDF?",
+        "a": "The Normal Map node, under Displacement in the Add menu"
+      },
+      {
+        "q": "When do you need real faces in place of a normal map?",
+        "a": "When the part changes the outline of the model, or when you see it from the side"
+      }
+    ]
+  },
+  {
+    "id": "3-08-textured-props",
+    "level": 3,
+    "order": 8,
     "title": "Project: a textured brazier and crate",
     "manual": "https://docs.blender.org/manual/en/5.2/editors/uv/introduction.html",
-    "why": "This project ends level 3. You use all of its lessons on two props, and you learn no new tools. A model with one clean UV map and one picture is what a game engine wants, so both can go into your game as they are.",
+    "why": "This project ends level 3. You use nearly all of its lessons on two props, and you learn no new tools. A model with one clean UV map and one picture is what a game engine wants, so both can go into your game as they are.",
     "goal": {
       "model": "baked",
       "caption": "The brazier is painted by hand and has embers in its bowl. The wood of the crate is baked."
@@ -29460,7 +30364,7 @@
         "fix": "The percentage under Resolution is still at 50 from the test. Set it to 100, press F12 and save again."
       }
     ],
-    "exercise": "Now make a picture of your own. You can change the one you made with the plan. Choose another mood first: an evening sun, a cold morning, a blacksmith's shop. These things must be true. The brazier is the subject: all of it is on the picture, it is sharp, and nothing stands in front of it. The lens is 50 to 135 mm. Three lamps named Key, Fill and Rim light it, and no other lamp does. The picture is 1080 x 1350, made with Cycles and Denoise, and saved as a .png beside the Blender file. The rest is up to you: the angle, the colors, how dark it is, and what else stands there. Do you want to show the brazier you painted in lesson 3-07? Open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and keep yours. Delete one of the two crates, too.",
+    "exercise": "Now make a picture of your own. You can change the one you made with the plan. Choose another mood first: an evening sun, a cold morning, a blacksmith's shop. These things must be true. The brazier is the subject: all of it is on the picture, it is sharp, and nothing stands in front of it. The lens is 50 to 135 mm. Three lamps named Key, Fill and Rim light it, and no other lamp does. The picture is 1080 x 1350, made with Cycles and Denoise, and saved as a .png beside the Blender file. The rest is up to you: the angle, the colors, how dark it is, and what else stands there. Do you want to show the brazier you painted in lesson 3-08? Open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and keep yours. Delete one of the two crates, too.",
     "exerciseModel": "own",
     "exerciseRender": {
       "file": "own.webp",
@@ -41080,7 +41984,7 @@
     ],
     "exerciseModel": "own",
     "exerciseFromNothing": true,
-    "exercise": "Bring your own brazier into Unity. Open your file from lesson 2-11 or 3-07. If you have none, load the starter file again in a new file. The object has the name Brazier. Its scale is applied, its origin is in the middle of the underside, and it stands at 0, 0, 0. Save the .blend. Export only the brazier as brazier.fbx into the same folder. Press Check my work: the extension opens your .fbx and looks inside. Then bring the file into Unity and go through the list below.",
+    "exercise": "Bring your own brazier into Unity. Open your file from lesson 2-11 or 3-08. If you have none, load the starter file again in a new file. The object has the name Brazier. Its scale is applied, its origin is in the middle of the underside, and it stands at 0, 0, 0. Save the .blend. Export only the brazier as brazier.fbx into the same folder. Press Check my work: the extension opens your .fbx and looks inside. Then bring the file into Unity and go through the list below.",
     "mistakes": [
       {
         "problem": "The window of the export does not show Selected Objects.",

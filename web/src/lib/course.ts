@@ -11,7 +11,7 @@ export interface Level {
 export const LEVELS: Level[] = [
   { number: 1, name: "First steps", learn: "Look around the viewport, add, move, rotate and scale objects, use collections and save." },
   { number: 2, name: "Modeling", learn: "Edit Mode, extrude, inset, loop cut, bevel, mirror, array, subdivision and clean topology." },
-  { number: 3, name: "Materials and textures", learn: "Principled BSDF, seams, UV unwrap, image textures, texture painting and baking." },
+  { number: 3, name: "Materials and textures", learn: "Principled BSDF, seams, UV unwrap, image textures, texture painting, baking and normal maps." },
   { number: 4, name: "Light and render", learn: "Three-point lighting, the camera, EEVEE and Cycles." },
   { number: 5, name: "Sculpt and character", learn: "Sculpt brushes, remesh, blockout, retopology, and the basics of hands and faces." },
   { number: 6, name: "Rigging", learn: "Armatures, parenting, weight painting, constraints, IK and Rigify." },

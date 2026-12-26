@@ -263,7 +263,17 @@ Blender coordinates, in metres:
 - The starter has `Stool` and `Milestone`, each with a UV map without overlaps and a material of nodes. The solution script bakes both with Cycles, with the settings of the lesson.
 - `baked_colors` compares the picture with the bake of the solution script, only where the faces lie. So the size of the picture and its empty parts make no difference. When the stone changes, the script prints the new colors for the lesson.
 
-## The brazier and the crate of the level 3 project, 3-07
+## Doors and stones for 3-07
+
+- The starter has `Door high`, `Door low`, `Stone high` and `Stone low`. `solutions/relief.py` builds them: a detailed model without a UV map, and a plain box with 6 faces and a UV map. The box is 3 mm smaller on every side, so it lies hidden inside the other one. The details stand out by 4 cm, and the lesson sets Extrusion to 5 cm.
+- The bakes are real. The solution script does every step in Blender's own new file and compares what is selected after each one.
+- `normal_map` follows the wires from Normal back to the picture: Normal Map node, Tangent Space, Strength, and Non-Color on the picture.
+- `baked_normals` compares the picture at given points of the model with the bake of the solution script. A mean over a part of the picture would not do, because the two sides of a bump cancel out. `normal_places` gives the points with their colors, and the script prints them when the stone changes.
+- `image_own` and `image_kept` look at the normal map with `use: "normal"`.
+- Seen in 5.2.6: a change of Color Space throws away a baked picture that is not saved. So the lesson sets Non-Color before the bake.
+- The detailed models are `clay` in the shapes `grey` and `iron`, so they have no lines there. The shape `faces` is the same door with its lines, for the step in Edit Mode.
+
+## The brazier and the crate of the level 3 project, 3-08
 
 - Both are the models of lesson 3-01, read from its starter file. As in the other projects the finished plan passes, and the solution script proves that no stage before the last one does.
 - `build.json` has both models in every shape, as its `objects`. The shapes lie in the same place and differ in their seams and paints. A stage of the crate keeps the finished brazier beside it.
@@ -280,7 +290,7 @@ Blender coordinates, in metres:
 - `light_tone` counts Temperature and Color together. `only_lights` also wants a dark world.
 - `camera_frames` projects the corners of the evaluated mesh into the picture. `camera_clear` sends a line from the camera to each face that is turned to it, and lets a quarter of them be hidden.
 - `picture_saved` looks for a `.png` of the right size in the folder of the open file and reads only its first 26 bytes. It can't tell what is on the picture.
-- The props of 4-04 are those that `3-07-textured-props.py` finishes. The script imports that file, and packs both pictures into the starter.
+- The props of 4-04 are those that `3-08-textured-props.py` finishes. The script imports that file, and packs both pictures into the starter.
 
 ## Sculpting: level 5
 
@@ -403,6 +413,7 @@ A paint can also be a picture laid on the model with a UV map:
 - `images` holds small copies of the pictures, all of one size and square. `colors` has at most 256 Hex codes. `pixels` is base64 with one byte for each pixel, the place of its color in that list, with rows from the bottom up as Blender has them. `picture_of(pixels, size)` in `common.py` makes one. 64 pixels each way are about 7 kB, 128 about 24 kB.
 - `uvs` holds UV maps by name: for each face, U and V of its corners, in the order of `faces`. `uvs_of(mesh)` reads the map of a mesh. `export_build` turns them in the same way as it turns the faces, so the mesh of the map must be the one that is exported.
 - `paint_of(material, obj, image="bricks", uv="cube")` reads the paint of an Image Texture that is wired to Base Color. A picture goes on outside the square, as with Extension Repeat.
+- `normals` in a paint names a picture that is a normal map. It lies on the paint's `uv`, and works with a `color` or an `image`, not with a pattern. `paint_of(..., uv=, normals=)` reads it from a Normal Map node on Normal. `tilted` in `drawing.ts` turns the light with it. It finds out where U and V run on the model from how the place changes from pixel to pixel, so the build needs nothing more.
 - Between two paints with the same picture and different maps the picture glides over the model. Another picture fades in.
 - The pictures that lessons use are drawn by `solutions/pictures.py`, so they are the project's own. `write_png` writes a file for the learner, and leaves the file alone when it has the same pixels.
 - `steps[].download` is the name of a `.png`, or of a `.cs` script for Unity, in `lessons/assets/<id>/`. The step then has a button that saves the file, and the sync copies it to the site.

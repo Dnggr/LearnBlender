@@ -39,12 +39,20 @@ describe("paintProblem", () => {
     expect(paintProblem(bricks)).toBeNull();
   });
 
+  it("accepts a normal map on a color and on an image", () => {
+    expect(paintProblem({ ...iron, normals: "bricks", uv: "whole" })).toBeNull();
+    expect(paintProblem({ ...bricks, normals: "bricks" })).toBeNull();
+  });
+
   it.each<[string, unknown, RegExp]>([
     ["an image without a UV map", { image: "bricks", metallic: 0, roughness: 1 }, /uv/],
     ["an image without a name", { ...bricks, image: "" }, /image/],
     ["an image and a color", { ...bricks, color: "#7A7D82" }, /color/],
     ["an image and a pattern", { ...clouds, image: "bricks", uv: "whole" }, /image/],
     ["a color with a UV map", { ...iron, uv: "whole" }, /uv/],
+    ["a normal map without a UV map", { ...iron, normals: "bricks" }, /normals and uv together/],
+    ["a normal map without a name", { ...bricks, normals: "" }, /normals/],
+    ["a pattern with a normal map", { ...clouds, normals: "bricks" }, /normals/],
     ["text", "#7A7D82", /not a paint/],
     ["a list", [iron], /not a paint/],
     ["no color", { metallic: 1, roughness: 0.2 }, /color/],

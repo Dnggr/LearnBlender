@@ -69,12 +69,13 @@ Text and checkers:
 
 Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 777 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 35 lessons.
 
-Lessons (54 in all now; all 8 levels of PLAN.md are complete):
+Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
 - [x] Lesson 3-06, baking: a stool, 20 steps
-- [x] Lesson 3-07, the level 3 project: a textured brazier and crate, 11 steps, 18 checks
+- [x] Lesson 3-07, normal maps: an iron door and a carved stone, 32 steps, 7 checks
+- [x] Lesson 3-08, the level 3 project: a textured brazier and crate, 11 steps, 18 checks
 - [x] Lesson 4-01, three-point lighting, 20 steps, 17 checks
 - [x] Lesson 4-02, the camera, 14 steps, 8 checks
 - [x] Lesson 4-03, EEVEE and Cycles, 14 steps, 10 checks
@@ -112,7 +113,7 @@ Viewer:
 - [x] A step can offer a picture to download (`download`)
 - [x] The mode "Texture Paint" (`mode: "paint"`)
 - [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
-- [x] The self-check of `PLAN.md`: the learner's own picture beside the one of the lesson, with 4 or 5 yes/no questions (`selfCheck`; in 3-05, 3-07, 4-01, 4-02, 4-04 and 5-01)
+- [x] The self-check of `PLAN.md`: the learner's own picture beside the one of the lesson, with 4 or 5 yes/no questions (`selfCheck`; in 3-05, 3-08, 4-01, 4-02, 4-04 and 5-01)
 - [x] Red for faces that look inwards, as with Face Orientation (`inwards`; used in 2-10)
 - [x] An object made of several groups of faces: the crate of 3-02, the brazier of 8-01 and the chest of 8-02 have the orange line when they are selected
 - [x] Real rotation between two stages: lamps, the camera, lids and the chest keep their size while they turn, and the sword of level 7 follows its clip. Arms and legs between two poses that no clip has still go straight
@@ -166,7 +167,7 @@ Viewer:
 
 Lessons:
 
-- [ ] Nothing of the plan is left. New lessons are the owner's choice
+- [ ] Nothing of the plan is left: level 3 has its 8 lessons since 3-07, normal maps. New lessons are the owner's choice
 - [x] The brazier project (2-11) points its face limit to the Subdivision lesson. It offers no bars made with an Array: they would be pieces of their own, and its checks ask for one piece
 
 
@@ -315,7 +316,13 @@ Lesson 3-06, baking:
 - [ ] New on the Image Texture node; the white outline; the progress bar; how long the bake takes on a PC
 - [ ] Image > Save As in the UV Editing workspace
 
-Lesson 3-07, the level 3 project:
+Lesson 3-07, normal maps. The bakes, the messages and the selections are Blender's own, the clicks are not:
+
+- [ ] Click and Ctrl + Click in the Outliner make Door low the active one; the Shader Editor then shows its material
+- [ ] Color Space is on the Image Texture node after New; Extrusion is inside Selected to Active
+- [ ] The rivets show in Material Preview after the last wire, and Solid view has none
+
+Lesson 3-08, the level 3 project:
 
 - [ ] The whole plan done by hand gives 18 of 18; the same with the brazier of lesson 2-11
 
@@ -341,7 +348,7 @@ Lesson 4-03, EEVEE and Cycles:
 Lesson 4-04, the level 4 project:
 
 - [ ] The whole plan done by hand gives 22 of 22
-- [ ] The same with the brazier of lesson 3-07 in place of the starter's
+- [ ] The same with the brazier of lesson 3-08 in place of the starter's
 
 Lesson 5-01, sculpt brushes. No stroke could be tried, because Blender needs a window for that:
 

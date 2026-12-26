@@ -130,6 +130,8 @@ const PATTERN_GLSL = /* glsl */ `
  * Two things are added, because they are what Metallic and Roughness teach. A metal shows a mirror image and no
  * color of its own, so it gets made-up surroundings to mirror: light above the horizon and dark below it. And
  * Roughness blurs what is mirrored: that horizon, and the spot of the light.
+ *
+ * A normal map turns the direction that a point faces, and with it everything above. The shape stays as it is.
  */
 const PAINT_GLSL = /* glsl */ `
   ${PATTERN_GLSL}
@@ -156,7 +158,30 @@ const PAINT_GLSL = /* glsl */ `
     return mix(first.rgb, second.rgb, clamp((value - pattern.z) / max(pattern.w - pattern.z, 0.00001), 0.0, 1.0));
   }
 
-  vec3 painted(vec4 first, vec4 second, vec4 pattern, vec2 bands, vec3 place, vec3 normal, vec3 toEye, float lit) {
+  #ifdef PICTURES
+    /*
+     * The direction that a normal map gives a point: red leans along U, green along V and blue points straight out.
+     * How the place on the picture and the place in space change from pixel to pixel says where U and V run on the model.
+     */
+    vec3 tilted(float layer, vec2 uv, vec3 normal, vec3 at) {
+      vec3 dx = dFdx(at), dy = dFdy(at);
+      vec2 across = dFdx(uv), up = dFdy(uv);
+      vec3 one = cross(dy, normal), two = cross(normal, dx);
+      vec3 alongU = one * across.x + two * up.x;
+      vec3 alongV = one * across.y + two * up.y;
+      float most = max(dot(alongU, alongU), dot(alongV, alongV));
+      // The picture is stored as light. The numbers of a direction are the bytes as they are.
+      vec3 lean = onScreen(texture(pictures, vec3(uv, layer)).rgb) * 2.0 - 1.0;
+      if (most == 0.0) return normal;
+      return normalize((alongU * lean.x + alongV * lean.y) / sqrt(most) + normal * lean.z);
+    }
+  #endif
+
+  vec3 painted(vec4 first, vec4 second, vec4 pattern, vec2 bands, vec3 place, vec3 normal, vec3 toEye, vec3 at) {
+    #ifdef PICTURES
+      if ((pattern.x < 1.5 || pattern.x > 4.5) && bands.y > 0.5) normal = tilted(floor(bands.y - 0.5), place.xy, normal, at);
+    #endif
+    float lit = lightOn(normal);
     vec3 color = onScreen(baseColor(first, second, pattern, bands, place));
     float metallic = first.a;
     float roughness = second.a;
@@ -177,7 +202,7 @@ export const PAINT_PARTS = [["first", 4], ["second", 4], ["pattern", 4], ["bands
 const eachPart = (write: (name: string, type: string) => string) =>
   ["A", "B"].flatMap((side) => PAINT_PARTS.map(([name, size]) => write(name + side, `vec${size}`))).join("\n        ");
 const capital = (name: string) => name[0].toUpperCase() + name.slice(1);
-const paintOf = (side: string) => `painted(${PAINT_PARTS.map(([name]) => `v${capital(name)}${side}`).join(", ")}, normalize(vNormal), normalize(vToEye), light)`;
+const paintOf = (side: string) => `painted(${PAINT_PARTS.map(([name]) => `v${capital(name)}${side}`).join(", ")}, normalize(vNormal), normalize(vToEye), -vToEye)`;
 
 /**
  * Flat faces: #9ea0ac facing the light, #62636b facing away from it. The light sits up and to the left of the camera.
@@ -222,6 +247,10 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
       const vec3 GREY = vec3(158.0, 160.0, 172.0) / 255.0;
       const float MARK_LIGHT = 1.5;
       const float MARK_WHITE = 0.25;
+      /* How much light a point gets that faces this way. */
+      float lightOn(vec3 normal) {
+        return min(1.0, 0.62 + 0.43 * max(0.0, dot(normal, LIGHT)));
+      }
       uniform float opacity;
       uniform float mark;
       uniform vec3 pick;
@@ -242,9 +271,8 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
         return strong * clamp(vec3(4.0 * w - 2.0, w < 0.5 ? 4.0 * w : 4.0 - 4.0 * w, 2.0 - 4.0 * w), 0.0, 1.0);
       }
       void main() {
-        vec3 lit = GREY * min(1.0, 0.62 + 0.43 * max(0.0, dot(normalize(vNormal), LIGHT)));
+        vec3 lit = GREY * lightOn(normalize(vNormal));
         #ifdef PAINTED
-          float light = min(1.0, 0.62 + 0.43 * max(0.0, dot(normalize(vNormal), LIGHT)));
           vec3 grey = lit;
           // A pattern is some work, so the side that does not show is left out.
           if (blend < 1.0) lit = vPatternA.x > 0.5 ? ${paintOf("A")} : grey;

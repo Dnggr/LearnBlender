@@ -1,9 +1,9 @@
-"""Builds the brazier and the crate of lesson 3-07, follows the plan, proves the checks and exports the shapes.
+"""Builds the brazier and the crate of lesson 3-08, follows the plan, proves the checks and exports the shapes.
 
 Both models are those of lesson 3-01, read from its starter file. The unwrap and the bake are Blender's own.
 solutions/painting.py paints, because a script has no mouse.
 
-Run it with `node scripts/run-blender.mjs solutions/3-07-textured-props.py`, then `npm run sync`.
+Run it with `node scripts/run-blender.mjs solutions/3-08-textured-props.py`, then `npm run sync`.
 """
 
 import json
@@ -23,7 +23,7 @@ import facts  # noqa: E402
 from blearn import rules  # noqa: E402
 from painting import Canvas, new_slot, save_all_images  # noqa: E402
 
-LESSON_ID = "3-07-textured-props"
+LESSON_ID = "3-08-textured-props"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
 MODELS_OF = common.repo_root() / "lessons" / "assets" / "3-01-material-nodes" / "starter.blend"
 MAX_BUILD_BYTES = 180_000

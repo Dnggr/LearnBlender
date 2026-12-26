@@ -72,10 +72,10 @@ function paintAttributes(build: Build, faces: number[], vertices: number[], from
   // Most faces share a paint, and a sculpt has thousands of faces.
   const known = new Map<Paint | null, number[]>();
   const numbersOf = (paint: Paint | null) =>
-    known.get(paint) ?? known.set(paint, paintNumbers(paint, pictures.indexOf(paint?.image ?? ""))).get(paint)!;
+    known.get(paint) ?? known.set(paint, paintNumbers(paint, pictures.indexOf(paint?.image ?? ""), pictures.indexOf(paint?.normals ?? ""))).get(paint)!;
   const placeOn = ({ paints, positions }: Coat, face: number, vertex: number) => {
     const paint = paints[face];
-    if (paint?.image !== undefined) return uvAt(build, paint, face, vertex);
+    if (paint?.uv !== undefined) return uvAt(build, paint, face, vertex);
     return placeIn(paint, positions[vertex * 3], positions[vertex * 3 + 1], positions[vertex * 3 + 2]);
   };
   const attributes: Record<string, { values: Float32Array; size: number }> = {};

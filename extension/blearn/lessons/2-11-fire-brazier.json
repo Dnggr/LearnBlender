@@ -713,7 +713,7 @@
       "label": "The surface is closed, without holes or hidden faces",
       "name": "Brazier",
       "modifiers": true,
-      "hint": "If there are double points too, merge them first and check again. To see the place, press 2 in Edit Mode, then Alt + A, and choose Select > Select All by Trait > Non Manifold. If a face is missing there, hold Alt and click the edge of the hole, press F, and cut the new face with J if it has more than four corners. If there is a face inside the model or on top of another, click it, press X and choose Faces. If you modelled only one half, add a Mirror modifier, and press Check my work in Object Mode."
+      "hint": "If there are double points too, merge them first and check again. To see the place, press 2 in Edit Mode, then Alt + A, and choose Select > Select All by Trait > Non Manifold. If a face is missing there, hold Alt and click the edge of the hole, press F, and cut the new face with J if it has more than four corners. If there is a face inside the model or on top of another, click it, press X and choose Faces. If you modeled only one half, add a Mirror modifier, and press Check my work in Object Mode."
     },
     {
       "rule": "no_loose_parts",

@@ -551,6 +551,39 @@ class PaintTests(unittest.TestCase):
         material, box, pattern = self.textured("ShaderNodeTexWave", output="Factor")
         self.assertEqual(common.paint_of(material, box)["along"], "x")
 
+    def test_reads_a_normal_map_and_refuses_what_the_site_cannot_draw(self):
+        material, shader = new_material()
+        box = bpy.data.objects.new("Box", make_box_mesh())
+        bpy.context.scene.collection.objects.link(box)
+        box.data.uv_layers.new(name="UVMap")
+        nodes, links = material.node_tree.nodes, material.node_tree.links
+        picture, node = nodes.new("ShaderNodeTexImage"), nodes.new("ShaderNodeNormalMap")
+        picture.image = bpy.data.images.new("Relief", 4, 4)
+        links.new(picture.outputs["Color"], node.inputs["Color"])
+        links.new(node.outputs["Normal"], shader.inputs["Normal"])
+
+        def read():
+            return common.paint_of(material, box, image="wood", uv="map", normals="relief")
+
+        self.refuses("not set to Non-Color", read)
+        picture.image.colorspace_settings.name = "Non-Color"
+        plain = common.hex_of(shader.inputs["Base Color"].default_value)
+        finish = {name: round(shader.inputs[name.capitalize()].default_value, 4) for name in ("metallic", "roughness")}
+        self.assertEqual(read(), {"color": plain, "normals": "relief", "uv": "map", **finish})
+        self.refuses("needs an object with a UV map", common.paint_of, material, box)
+
+        color = nodes.new("ShaderNodeTexImage")
+        color.image = bpy.data.images.new("Wood", 4, 4)
+        links.new(color.outputs["Color"], shader.inputs["Base Color"])
+        self.assertEqual(read(), {"image": "wood", "normals": "relief", "uv": "map", **finish})
+        node.inputs["Strength"].default_value = 0.5
+        self.refuses("Strength on Normal Map", read)
+        node.inputs["Strength"].default_value = 1
+        links.new(nodes.new("ShaderNodeTexNoise").outputs["Color"], shader.inputs["Base Color"])
+        self.refuses("only with one color or a picture", read)
+        links.new(nodes.new("ShaderNodeBump").outputs["Normal"], shader.inputs["Normal"])
+        self.refuses("can only draw a Normal Map", read)
+
     def test_refuses_a_texture_the_site_cannot_draw(self):
         material, box, _pattern = self.textured()
         self.refuses("needs the object", common.paint_of, material)

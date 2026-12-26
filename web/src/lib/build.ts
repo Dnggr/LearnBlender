@@ -236,7 +236,7 @@ export function parseBuild(value: unknown): Build {
         if (name !== EVERY_FACE && !Object.hasOwn(groups, name)) return fail(`paints of "${shape}" names "${name}", which is not a group of faces`);
         const problem = paintProblem(paint);
         if (problem) return fail(`the paint of "${name}" in "${shape}" ${problem}`);
-        for (const [key, known] of [["image", images], ["uv", uvs]] as const) {
+        for (const [key, known] of [["image", images], ["normals", images], ["uv", uvs]] as const) {
           const named = (paint as Paint)[key];
           if (named !== undefined && !(isObject(known) && Object.hasOwn(known, named))) return fail(`the paint of "${name}" in "${shape}" names the ${key} "${named}", which it does not have`);
         }

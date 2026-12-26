@@ -18,6 +18,8 @@ export interface Paint {
   /** an Image Texture: the name of one of the build's `images`, and of the one of its `uvs` that it lies on */
   image?: string;
   uv?: string;
+  /** a Normal Map: the name of the picture in `images` that tilts the light, on the same `uv`. Only with a color or an image */
+  normals?: string;
   /** Scale on the texture node */
   scale?: number;
   /** where the pattern lies: the lowest corner of the object's bounding box and its size, in Blender coordinates */
@@ -54,10 +56,10 @@ const isHex = (value: unknown): value is string => typeof value === "string" && 
 const AXES = ["x", "y", "z"];
 const FINISH = ["metallic", "roughness"];
 const KEYS: Record<string, string[]> = {
-  color: ["color", ...FINISH],
+  color: ["color", "normals", "uv", ...FINISH],
   noise: ["pattern", "scale", "box", "ramp", ...FINISH],
   wave: ["pattern", "scale", "box", "ramp", "distortion", "along", ...FINISH],
-  image: ["image", "uv", ...FINISH],
+  image: ["image", "uv", "normals", ...FINISH],
 };
 
 /** The bytes of base64 text, or null when it is not that. */
@@ -94,6 +96,8 @@ export function paintProblem(value: unknown): string | null {
   const unknown = Object.keys(value).filter((key) => !KEYS[kind].includes(key));
   if (unknown.length > 0) return `has ${unknown.join(", ")}, which the viewer can't draw${kind === "color" ? "" : ` for ${kind}`}`;
   for (const key of FINISH) if (!isShare(value[key])) return `needs ${key} from 0 to 1`;
+  if ("normals" in value && (typeof value.normals !== "string" || value.normals === "")) return "needs normals: the name of one of the images";
+  if (kind === "color" && "normals" in value !== "uv" in value) return "needs normals and uv together: a picture and the UV map it lies on";
   if (kind === "image") {
     const missing = ["image", "uv"].find((key) => typeof value[key] !== "string" || value[key] === "");
     return missing ? `needs ${missing}: the name of ${missing === "image" ? "one of the images" : "the UV map it lies on"}` : null;
@@ -152,17 +156,18 @@ export const PAINT_SIZE = 14;
  * A paint as the numbers the shader takes for each corner of a face:
  * the first color as amounts of light and Metallic, the second color and Roughness,
  * then the kind, Scale and the places of the two stops, then Distortion and the axis of a wave.
+ * A paint with a normal map has the place of that picture in `imageLayers`, plus 1, instead of the axis.
  * A paint with one color has it twice. One with an image has no color of its own, and `layer` in place of Scale: the
  * place of its picture in `imageLayers`.
  */
-export function paintNumbers(paint: Paint | null, layer = 0): number[] {
+export function paintNumbers(paint: Paint | null, layer = 0, normals = -1): number[] {
   if (!paint) return Array(PAINT_SIZE).fill(0);
   const [first, second] = paint.color ? [[0, paint.color], [1, paint.color]] as Stop[] : (paint.ramp ?? BLACK_TO_WHITE);
   return [
     ...linearOf(first[1]), paint.metallic,
     ...linearOf(second[1]), paint.roughness,
     kindOf(paint), paint.image !== undefined ? layer : (paint.scale ?? 0), first[0], second[0],
-    paint.distortion ?? 0, AXES.indexOf(paint.along ?? "x"),
+    paint.distortion ?? 0, paint.normals !== undefined ? normals + 1 : AXES.indexOf(paint.along ?? "x"),
   ];
 }
 
@@ -173,7 +178,7 @@ export function paintNumbers(paint: Paint | null, layer = 0): number[] {
  */
 export function alike(a: Paint | null, b: Paint | null): boolean {
   if (!a || !b) return a === b;
-  return kindOf(a) === kindOf(b) && a.along === b.along && a.image === b.image && (a.box ?? []).join() === (b.box ?? []).join();
+  return kindOf(a) === kindOf(b) && a.along === b.along && a.image === b.image && a.normals === b.normals && (a.box ?? []).join() === (b.box ?? []).join();
 }
 
 /** The numbers part way from one list to another of the same length. */

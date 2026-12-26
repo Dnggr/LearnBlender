@@ -1,10 +1,10 @@
 {
-  "id": "3-07-textured-props",
+  "id": "3-08-textured-props",
   "level": 3,
-  "order": 7,
+  "order": 8,
   "title": "Project: a textured brazier and crate",
   "manual": "https://docs.blender.org/manual/en/5.2/editors/uv/introduction.html",
-  "why": "This project ends level 3. You use all of its lessons on two props, and you learn no new tools. A model with one clean UV map and one picture is what a game engine wants, so both can go into your game as they are.",
+  "why": "This project ends level 3. You use nearly all of its lessons on two props, and you learn no new tools. A model with one clean UV map and one picture is what a game engine wants, so both can go into your game as they are.",
   "goal": {
     "model": "baked",
     "caption": "The brazier is painted by hand and has embers in its bowl. The wood of the crate is baked."

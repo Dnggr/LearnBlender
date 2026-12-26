@@ -176,7 +176,7 @@
   ],
   "exerciseModel": "own",
   "exerciseFromNothing": true,
-  "exercise": "Bring your own brazier into Unity. Open your file from lesson 2-11 or 3-07. If you have none, load the starter file again in a new file. The object has the name Brazier. Its scale is applied, its origin is in the middle of the underside, and it stands at 0, 0, 0. Save the .blend. Export only the brazier as brazier.fbx into the same folder. Press Check my work: the extension opens your .fbx and looks inside. Then bring the file into Unity and go through the list below.",
+  "exercise": "Bring your own brazier into Unity. Open your file from lesson 2-11 or 3-08. If you have none, load the starter file again in a new file. The object has the name Brazier. Its scale is applied, its origin is in the middle of the underside, and it stands at 0, 0, 0. Save the .blend. Export only the brazier as brazier.fbx into the same folder. Press Check my work: the extension opens your .fbx and looks inside. Then bring the file into Unity and go through the list below.",
   "mistakes": [
     {
       "problem": "The window of the export does not show Selected Objects.",

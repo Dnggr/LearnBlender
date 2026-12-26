@@ -137,7 +137,7 @@
       "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked.",
       "menu": "UV Editing, in the row at the top of the window",
       "model": "baked",
-      "mode": "object"
+      "mode": "edit"
     },
     {
       "id": "s19",
@@ -145,7 +145,7 @@
       "key": "Shift + Alt + S",
       "menu": "Image > Save As",
       "model": "baked",
-      "mode": "object"
+      "mode": "edit"
     },
     {
       "id": "s20",

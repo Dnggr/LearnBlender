@@ -4,7 +4,7 @@
   "order": 4,
   "title": "Image textures: bricks on a wall",
   "manual": "https://docs.blender.org/manual/en/5.2/render/shader_nodes/textures/image.html",
-  "why": "A wall with a thousand modelled bricks would slow a game down. A flat box with a picture of bricks looks nearly the same and costs almost nothing. Most walls, floors and crates in games are made this way. The picture must only be laid on the model in the right size.",
+  "why": "A wall with a thousand modeled bricks would slow a game down. A flat box with a picture of bricks looks nearly the same and costs almost nothing. Most walls, floors and crates in games are made this way. The picture must only be laid on the model in the right size.",
   "goal": {
     "model": "done",
     "caption": "A plain box with a picture of bricks. The bricks have the same size on every side."

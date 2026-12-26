@@ -331,6 +331,33 @@ describe("createModel", () => {
       expect(freed).toBe(true);
     });
 
+    it("lays a normal map by the UV map, on a face that has only a color", () => {
+      const plain = { color: "#808080", metallic: 1, roughness: 0.4 };
+      const model = modelOf(
+        parseBuild({
+          v: 1,
+          faces: [[0, 1, 2, 3]],
+          groups: { all: [0] },
+          shapes: { flat: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0], carved: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0] },
+          images: { other: { size: 1, colors: ["#000000"], pixels: "AA==" }, relief: { size: 1, colors: ["#8080FF"], pixels: "AA==" } },
+          uvs: { map: [[0, 0, 0.5, 0, 0.5, 1, 0, 1]] },
+          paints: { flat: { "*": plain }, carved: { "*": { ...plain, normals: "relief", uv: "map" } } },
+        }),
+      );
+      const [faces] = model.group.children as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>[];
+      const of = (name: string, corner: number, size: number) => Array.from(faces.geometry.getAttribute(name).array).slice(corner * size, (corner + 1) * size);
+      const look = (name: string) => lookOf({ model: name, mode: "object", select: [], view: "above" });
+      model.show(look("flat"));
+      expect(of("bandsA", 0, 2)).toEqual([0, 0]);
+      model.show(look("carved"));
+      // The second picture, and 1 more because 0 is no normal map.
+      expect([of("bandsA", 0, 2), of("placeA", 1, 3)]).toEqual([[0, 2], [0.5, 0, 0]]);
+      // The details fade in. The number of a picture can't go through the ones between.
+      model.show(look("flat"), look("carved"), 0.5);
+      expect(faces.material.uniforms.blend.value).toBe(0.5);
+      expect([of("bandsA", 0, 2), of("bandsB", 0, 2)]).toEqual([[0, 0], [0, 2]]);
+    });
+
     it("keeps the selection in orange over a paint", () => {
       const model = modelOf(build);
       model.show({ ...look("both"), highlight: ["right"] });

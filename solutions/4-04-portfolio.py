@@ -1,7 +1,7 @@
 """Lights and renders the brazier of lesson 4-04 as the plan does, proves the checks and exports the shapes.
 
 Run it with `node scripts/run-blender.mjs solutions/4-04-portfolio.py`, then `npm run sync`. The props are those that
-`3-07-textured-props.py` finishes, with coals on top.
+`3-08-textured-props.py` finishes, with coals on top.
 """
 
 import importlib.util
@@ -38,8 +38,8 @@ LOOK = "AgX - Medium High Contrast"
 
 
 def finished_props():
-    """The brazier and the crate as lesson 3-07 leaves them, with small pictures."""
-    spec = importlib.util.spec_from_file_location("textured_props", HERE / "3-07-textured-props.py")
+    """The brazier and the crate as lesson 3-08 leaves them, with small pictures."""
+    spec = importlib.util.spec_from_file_location("textured_props", HERE / "3-08-textured-props.py")
     props = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(props)
     props.SIZE = PICTURE

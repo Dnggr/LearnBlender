@@ -610,3 +610,12 @@ Tested:
 - A tapped part gets lighter in its own color. A red crate looked pink before.
 - The exercise of 3-01 asks for two browns, but any two colors passed. Now the Color Ramp must have two browns. A bright orange no longer counts as wood, in 3-01 and in 3-02.
 - The scripts of the fighter and the heads now give the same file each time they run. Before, points and faces had another order each time. Because of that, some poses in level 6 moved by up to 2 cm.
+
+## 2026-12-26: Lesson 3-07, normal maps
+
+- Level 3 had 7 lessons, and the plan says 8. The new one is 3-07, normal maps. The project of level 3 is 3-08 now.
+- A door with 1,189 faces and a plain box with 6 faces. You bake the rivets and plates of the first into a picture for the second. The exercise is a carved stone.
+- The page can draw a normal map now, so you see the details on the plain box.
+- Two new checks: is the normal map wired in the right way, and does the picture really hold the details of the stone. Eight wrong ways to bake were tried in Blender, and each one fails.
+- Found on the way: if you choose Non-Color after the bake, Blender throws the picture away. The lesson says so.
+- Lesson 3-06 showed Object Mode in UV Editing. Blender is in Edit Mode there, and now the page is too.
