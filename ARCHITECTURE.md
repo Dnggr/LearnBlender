@@ -150,8 +150,8 @@ Blender coordinates, in metres:
 
 - The starter has five meshes: `House` at the middle of the grid, and `Box A` to `Box D`, 0.6 m each way, round it. Box A stands in front of the door and box D behind the house.
 - The sides of the house differ. The door is on the front (-Y) and the window on the right side (+X). The ridge of the roof runs along X, so the roof is a triangle from the right. The chimney is the highest point.
-- Box D has a white cross on its back (+Y). `build.json` has one shape, `yard`, without the cross, because finding it in Blender is the exercise. The five objects are its `objects`.
-- The lesson changes nothing in the scene. Its steps differ only in `select` and in where the camera is: `view`, `turn`, `pan` and `closeup`. Its front, right and top views are flat, and turning one brings the perspective back, as in Blender.
+- Box D has a white cross on its back (+Y). `build.json` has the shape `yard`, without the cross, because finding it in Blender is the exercise. The shape `cube` is the grey cube of a new file, for the steps before Load starter file. The five objects and the cube are its `objects`.
+- After Load starter file the lesson changes nothing in the scene. Its steps then differ only in `select` and in where the camera is: `view`, `turn`, `pan` and `closeup`. Its front, right and top views are flat, and turning one brings the perspective back, as in Blender.
 - The solution script runs Blender's own view operators in the 3D viewport that Blender has without a window. A drag and the mouse wheel do not run there, and Quad View crashes there.
 ## Crates and barrels for 1-04
 

@@ -244,8 +244,8 @@ describe("stepChange", () => {
 
   it("is null for a step that only changes the view when the camera is in a third one, which it would leave with a cut", () => {
     const yard = getLesson("1-01-look-around")!;
-    // Back to a step from another view than the one before it. Step 18 is in the view of step 16, so 17 plays from there.
-    for (const [to, from] of [["s15", "s16"], ["s16", "s17"], ["s18", "s19"]]) {
+    // Back to a step from another view than the one before it. Step 20 is in the view of step 18, so 19 plays from there.
+    for (const [to, from] of [["s17", "s18"], ["s18", "s19"], ["s20", "s21"]]) {
       expect(stepChange(yard, to, frameForStep(yard, from)), `${from} to ${to}`).toBeNull();
       const before = yard.steps[yard.steps.findIndex(({ id }) => id === to) - 1].id;
       expect(stepChange(yard, to, frameForStep(yard, before)), `Next to ${to}`).not.toBeNull();

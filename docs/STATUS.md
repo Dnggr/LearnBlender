@@ -27,7 +27,7 @@ Merged and tested together on 2026-12-25: 62 root tests, 710 web tests and 656 e
 
 Lessons (20 in all at that time; levels 1 and 2 are complete):
 
-- [x] Lesson 1-01, look around the 3D viewport, 23 steps
+- [x] Lesson 1-01, look around the 3D viewport, 26 steps
 - [x] Lesson 1-04, collections and the Outliner, 24 steps
 - [x] Lesson 1-05, saving and versions, 23 steps
 - [x] Lesson 1-06, the level 1 project: a stack of crates and barrels, 20 checks
@@ -252,7 +252,7 @@ Lesson 1-01, look around:
 - [ ] The splash closes on a click beside it; the Blearn tab is visible and 1-01 is preselected
 - [ ] Dragging the gizmo orbits; clicking the red X ball gives the Right view; "Front Orthographic" shows at the top left
 - [ ] A drag orbit returns from orthographic to perspective; wheel directions; touchpad gestures
-- [ ] The Install from Disk window: folders in the list on the left, a click only marks the file, the button is at the bottom right; the white cross is visible in Solid shading; Quad View makes the check say so
+- [ ] The Install from Disk window (steps 5 to 7): folders in the list on the left, a click only marks the file, the button is at the bottom right; the white cross is visible in Solid shading; Quad View makes the check say so
 
 Lesson 1-04, collections:
 

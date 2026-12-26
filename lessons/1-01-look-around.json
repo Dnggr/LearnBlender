@@ -12,63 +12,96 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Open Blender. A welcome picture covers the middle of the window. Click beside it, and it goes away. The picture on this page shows a small house with four boxes. You load it into Blender in step 9. Until then, Blender shows a grey cube.",
+      "text": "Open Blender. A welcome picture covers the middle of the window. Click beside it, and it goes away. Now you see a grey cube, as in the picture on this page. The dashed lines here are a house. You load it in step 11.",
       "key": "Left Click",
-      "model": "yard",
-      "mode": "object"
+      "model": "cube",
+      "mode": "object",
+      "select": ["cube"],
+      "active": "cube"
     },
     {
       "id": "s2",
-      "text": "The large area with the grid is the 3D viewport. It is your window into the 3D world. A new file has three things in it: a grey cube in the middle, and a camera and a light a little away from it. Each of them is called an object. Move the mouse over the 3D viewport. Blender sends every key to the area under the mouse. So keep the mouse there whenever a step names a key.",
-      "model": "yard",
-      "mode": "object"
+      "text": "The large area with the grid is the 3D viewport, your window into the 3D world. A new file has three things in it: a grey cube, and a camera and a light a little away from it. Each of them is called an object.",
+      "model": "cube",
+      "mode": "object",
+      "select": ["cube"],
+      "active": "cube"
     },
     {
       "id": "s3",
-      "text": "Every lesson ends with an exercise, and Blender checks it for you. For that, Blender needs the Blearn extension. If it is in your Blender already, go on to step 7. If not, open this site on the PC that runs Blender. The first screen of this lesson has the link Install the extension. On that page, press Download for Blender. Don't unpack the file.",
-      "model": "yard",
-      "mode": "object"
+      "text": "Blender checks your exercises with the Blearn extension. Do you have it already? Then go on to step 8. If not, go back to the first screen of this lesson and click Install the extension. Press Download for Blender there. Don't unpack the file.",
+      "key": "Left Click",
+      "model": "cube",
+      "mode": "object",
+      "select": ["cube"],
+      "active": "cube"
     },
     {
       "id": "s4",
       "text": "In Blender, click Edit at the top of the window, then Preferences. A new window opens. Click Get Extensions in the list on its left side.",
       "menu": "Edit > Preferences",
-      "model": "yard",
-      "mode": "object"
+      "model": "cube",
+      "mode": "object",
+      "select": ["cube"],
+      "active": "cube"
     },
     {
       "id": "s5",
-      "text": "At the top right of the Preferences window is the word Repositories. Right of it is a small arrow that points down. Click the arrow and choose Install from Disk. A window with your folders opens.",
+      "text": "At the top right of the Preferences window is the word Repositories. Click the small arrow right of it, and choose Install from Disk. A window with your folders opens.",
       "menu": "Install from Disk",
-      "model": "yard",
-      "mode": "object"
+      "model": "cube",
+      "mode": "object",
+      "select": ["cube"],
+      "active": "cube"
     },
     {
       "id": "s6",
-      "text": "In the list on the left of that window, click the folder with your downloads. Click the file you downloaded. Its name starts with blearn. Then click the button Install from Disk at the bottom right. Close the Preferences window.",
+      "text": "In the list on the left of that window, click the folder with your downloads. Then click the file you downloaded. Its name starts with blearn.",
       "key": "Left Click",
-      "model": "yard",
-      "mode": "object"
+      "model": "cube",
+      "mode": "object",
+      "select": ["cube"],
+      "active": "cube"
     },
     {
       "id": "s7",
-      "text": "Move the mouse over the 3D viewport and press N. A sidebar opens on the right side of the viewport. It has a few tabs on its edge, and one of them is Blearn. N also closes the sidebar, so press it only once.",
-      "key": "N",
-      "menu": "View > Sidebar",
-      "model": "yard",
-      "mode": "object"
+      "text": "Click the button Install from Disk at the bottom right of the same window. Blender now has the extension, and you do this only once. Close the Preferences window.",
+      "key": "Left Click",
+      "model": "cube",
+      "mode": "object",
+      "select": ["cube"],
+      "active": "cube"
     },
     {
       "id": "s8",
-      "text": "The grey cube has an orange line round it. The line means that the cube is selected: what you do next happens to the cube. The cube would stand in the way of the house. Keep the mouse over the 3D viewport and press Delete. The cube is gone. If the cube has no orange line, click it first.",
+      "text": "Move the mouse over the 3D viewport and press N. A sidebar opens on its right side. N also closes it, so press it only once. Blender sends every key to the area under the mouse. So keep the mouse over the viewport whenever a step names a key.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "cube",
+      "mode": "object",
+      "select": ["cube"],
+      "active": "cube"
+    },
+    {
+      "id": "s9",
+      "text": "The sidebar has a few tabs on its edge. Click the tab Blearn. The list at its top names a lesson. If it is not this one, 1-01, click the list and pick it.",
+      "key": "Left Click",
+      "model": "cube",
+      "mode": "object",
+      "select": ["cube"],
+      "active": "cube"
+    },
+    {
+      "id": "s10",
+      "text": "The orange line round the cube means that it is selected: what you do next happens to it. Move the mouse over the viewport and press Delete. The cube is gone, and the house has room. The picture here already shows the house. No orange line? Click the cube first.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "yard",
       "mode": "object"
     },
     {
-      "id": "s9",
-      "text": "Click the Blearn tab on the edge of the sidebar. The list at its top names a lesson. If it is not this one, 1-01, click the list and pick it. Then press Load starter file. A house and four boxes appear in the middle of the grid, small and far away. You see only three of the boxes now, because one is hidden behind the house. Each object has an orange line, because all of them are selected. One line is lighter than the others. That makes no difference here.",
+      "id": "s11",
+      "text": "Press Load starter file in the Blearn tab. A house and four boxes appear in the middle of the grid, small and far away. One box is hidden behind the house. All of them are selected, so each has an orange line.",
       "key": "Left Click",
       "model": "yard",
       "mode": "object",
@@ -76,8 +109,8 @@
       "active": "box_a"
     },
     {
-      "id": "s10",
-      "text": "The row of words at the top left of the 3D viewport is its menu. Click View there, then Frame Selected. The view goes closer, until the house and the boxes fill it. The numpad is the block of number keys on the right side of a large keyboard. If you have one, move the mouse over the house and press its full stop key. It does the same.",
+      "id": "s12",
+      "text": "At the top left of the viewport is a row of words, its menu. Click View there, then Frame Selected. The view goes closer, until the house and the boxes fill it. Your keyboard may have a numpad, the block of number keys on the right. Its full stop key does the same.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "yard",
@@ -86,8 +119,8 @@
       "active": "box_a"
     },
     {
-      "id": "s11",
-      "text": "Look at the top right corner of the 3D viewport. A small circle with colored balls sits there. It is called the navigation gizmo. Put the mouse on it, hold the left mouse button and move the mouse. The view turns round the house. This is called orbiting. Only your eye moves. The house and the boxes stay where they are. The picture on this page does the same: now you see the house from behind.",
+      "id": "s13",
+      "text": "At the top right of the viewport is a circle with colored balls, the navigation gizmo. Put the mouse on it, hold the left mouse button and move the mouse. The view turns round the house, and the house stays where it is. This is called orbiting. Go on until you see the back.",
       "key": "Drag",
       "model": "yard",
       "mode": "object",
@@ -96,8 +129,8 @@
       "turn": 150
     },
     {
-      "id": "s12",
-      "text": "There is a faster way, if your mouse has a wheel. Put the mouse over the house. Press the wheel down like a button and hold it. This is the middle mouse button. Now move the mouse. The view orbits as before. Look at the house once from behind and once from the left. No wheel? Go on with the gizmo.",
+      "id": "s14",
+      "text": "The wheel of your mouse is also a button, the middle mouse button. Put the mouse over the house, press the wheel down and hold it. Now move the mouse. The view orbits as before. No wheel? Go on with the gizmo.",
       "key": "Middle Mouse",
       "model": "yard",
       "mode": "object",
@@ -106,20 +139,20 @@
       "turn": -60
     },
     {
-      "id": "s13",
-      "text": "Roll the mouse wheel one way, then the other way. The view goes closer to the house and back again. This is called zooming. No wheel? Under the gizmo are four small round buttons. Put the mouse on the first one, the magnifying glass. Hold the left mouse button and move the mouse up and down.",
+      "id": "s15",
+      "text": "Roll the mouse wheel one way, then the other way. The view goes closer and back again. This is called zooming. No wheel? Put the mouse on the magnifying glass under the gizmo, hold the left mouse button and move the mouse up and down.",
       "key": "Mouse Wheel",
       "menu": "View > Navigation > Zoom In",
       "model": "yard",
       "mode": "object",
       "select": ["box_a", "box_b", "box_c", "box_d", "house"],
       "active": "box_a",
-      "closeup": ["house"],
-      "turn": -60
+      "turn": -60,
+      "closeup": ["house"]
     },
     {
-      "id": "s14",
-      "text": "Hold Shift, press the wheel down and move the mouse. The view slides to the side, or up and down, and does not turn. This is called panning. No wheel? Use the second button under the gizmo, the hand. Hold the left mouse button on it and move the mouse.",
+      "id": "s16",
+      "text": "Hold Shift, press the wheel down and move the mouse. The view slides and does not turn. This is called panning. No wheel? Put the mouse on the hand under the gizmo, hold the left mouse button and move the mouse.",
       "key": "Shift + Middle Mouse",
       "model": "yard",
       "mode": "object",
@@ -130,8 +163,8 @@
       "closeup": ["house"]
     },
     {
-      "id": "s15",
-      "text": "Now look straight at one side. Click View, then Viewpoint, then Front. You see the front of the house with its door, flat like a drawing. A line of text at the top left of the viewport says Front Orthographic. With a numpad, 1 does the same.",
+      "id": "s17",
+      "text": "Now look straight at one side. Click View, then Viewpoint, then Front. You see the front of the house with its door, flat like a drawing. The text at the top left of the viewport says Front Orthographic. With a numpad, 1 does the same.",
       "key": "Numpad 1",
       "menu": "View > Viewpoint > Front",
       "model": "yard",
@@ -141,7 +174,7 @@
       "view": "front"
     },
     {
-      "id": "s16",
+      "id": "s18",
       "text": "Click View, then Viewpoint, then Right. With a numpad, press 3. Now you see the right side of the house, the side with the window. From here the roof is a triangle.",
       "key": "Numpad 3",
       "menu": "View > Viewpoint > Right",
@@ -152,8 +185,8 @@
       "view": "right"
     },
     {
-      "id": "s17",
-      "text": "Click View, then Viewpoint, then Top. With a numpad, press 7. You look straight down on the roof and the chimney. The four boxes are squares now. This view shows where things stand on the ground, like a map.",
+      "id": "s19",
+      "text": "Click View, then Viewpoint, then Top. With a numpad, press 7. You look straight down on the roof and the chimney, as on a map. The four boxes are squares now.",
       "key": "Numpad 7",
       "menu": "View > Viewpoint > Top",
       "model": "yard",
@@ -163,8 +196,8 @@
       "view": "top"
     },
     {
-      "id": "s18",
-      "text": "The 3D world has three directions. They are called axes, and each has a letter and a color: X is red, Y is green and Z is blue. Z points up. The gizmo shows them as balls. Click the red ball with the letter X. The view jumps to the right side again, as with Numpad 3. Each ball takes you to one side.",
+      "id": "s20",
+      "text": "The 3D world has three directions, its axes: X is red, Y is green, and Z is blue and points up. The balls of the gizmo show them. Click the red ball with the letter X. The view jumps to the right side again. Each ball takes you to one side.",
       "key": "Left Click",
       "model": "yard",
       "mode": "object",
@@ -173,8 +206,8 @@
       "view": "right"
     },
     {
-      "id": "s19",
-      "text": "These flat views are called orthographic. In them, things that are far away are not drawn smaller. Now orbit a little, with the gizmo or with the middle mouse button. The view leaves the side and goes back to perspective. There, far things are smaller, as your eye sees them.",
+      "id": "s21",
+      "text": "These flat views are called orthographic: far things are not drawn smaller. Now orbit a little, with the gizmo or the middle mouse button. The view goes back to perspective. There, far things are smaller, as your eye sees them.",
       "key": "Middle Mouse",
       "model": "yard",
       "mode": "object",
@@ -182,7 +215,7 @@
       "active": "box_a"
     },
     {
-      "id": "s20",
+      "id": "s22",
       "text": "Click the box that stands in front of the door. From here it is the one on the left. Now only this box has the orange line. A click selects one object and lets go of all the others.",
       "key": "Left Click",
       "model": "yard",
@@ -191,8 +224,8 @@
       "active": "box_a"
     },
     {
-      "id": "s21",
-      "text": "Click View, then Frame Selected. With a numpad, press the full stop key. The box fills the view. Orbit now, and the view turns round the box and no longer round the house. Frame Selected does two things: it goes close to what is selected, and it makes that the middle of your orbit. The picture on this page goes there too.",
+      "id": "s23",
+      "text": "Click View, then Frame Selected. With a numpad, press the full stop key. The box fills the view, because only the box is selected.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "yard",
@@ -202,24 +235,48 @@
       "closeup": ["box_a"]
     },
     {
-      "id": "s22",
+      "id": "s24",
+      "text": "Now orbit. The view turns round the box, and no longer round the house. So Frame Selected does two things: it goes close to what is selected, and it makes that the middle of your orbit.",
+      "key": "Middle Mouse",
+      "model": "yard",
+      "mode": "object",
+      "select": ["box_a"],
+      "active": "box_a",
+      "turn": -60,
+      "closeup": ["box_a"]
+    },
+    {
+      "id": "s25",
       "text": "Click View, then Frame All. The Home key does the same. Now you see everything in the scene: the house, the boxes, and also the camera and the light. This is your way back when you are lost.",
       "key": "Home",
       "menu": "View > Frame All",
       "model": "yard",
       "mode": "object",
       "select": ["box_a"],
-      "active": "box_a"
+      "active": "box_a",
+      "turn": -60
     },
     {
-      "id": "s23",
-      "text": "Click an empty place in the viewport, where there is only the grid. The orange line is gone, and nothing is selected. You can now orbit, zoom and pan, look from each side, and select. Go on to Your turn and find something on your own.",
+      "id": "s26",
+      "text": "Click an empty place in the viewport, where there is only the grid. The orange line is gone, and nothing is selected. Now go on to Your turn and find something on your own.",
       "key": "Left Click",
       "model": "yard",
-      "mode": "object"
+      "mode": "object",
+      "turn": -60
     }
   ],
   "hotspots": [
+    {
+      "id": "cube",
+      "label": "Grey cube",
+      "at": [-0.7, -1, 0],
+      "also": [[-0.7, -1, -0.7], [-0.7, -1, 0.7], [0, -1, -0.7], [0, -1, 0], [0, -1, 0.7], [0.7, -1, -0.7], [0.7, -1, 0], [0.7, -1, 0.7], [1, -0.7, -0.7], [1, -0.7, 0], [1, -0.7, 0.7], [1, 0, -0.7], [1, 0, 0], [1, 0, 0.7], [1, 0.7, -0.7], [1, 0.7, 0], [1, 0.7, 0.7], [-1, 0, -0.5], [-1, 0, 0.5], [0, 1, -0.5], [0, 1, 0.5], [0, 0, 1], [0.7, -0.7, 1], [-0.7, 0.7, 1]],
+      "models": ["cube"],
+      "how": "Every new Blender file starts with this cube, a camera and a light. The cube is 2 m wide, and half of it is below the grid. When you don't need it, click it and press Delete.",
+      "key": "Delete",
+      "menu": "Object > Delete",
+      "step": "s1"
+    },
     {
       "id": "door",
       "label": "Front: the door",
@@ -231,7 +288,7 @@
       "how": "Blender has a fixed front. A model is built so that its own front looks that way, as this house does with its door. Then Front, Right and Top always show you the same sides of it.",
       "key": "Numpad 1",
       "menu": "View > Viewpoint > Front",
-      "step": "s15"
+      "step": "s17"
     },
     {
       "id": "window",
@@ -244,7 +301,7 @@
       "how": "The right side is the one on your right hand when you look from the front. The red ball with the X on the gizmo takes you there too.",
       "key": "Numpad 3",
       "menu": "View > Viewpoint > Right",
-      "step": "s16"
+      "step": "s18"
     },
     {
       "id": "roof",
@@ -257,7 +314,7 @@
       "how": "The top view looks straight down, along the blue Z axis. Heights disappear in it, so it is the view for placing things on the ground.",
       "key": "Numpad 7",
       "menu": "View > Viewpoint > Top",
-      "step": "s17"
+      "step": "s19"
     },
     {
       "id": "house",
@@ -269,7 +326,7 @@
       ],
       "how": "Orbiting moves your eye round one point and keeps looking at it. The house does not move. That point is the middle of what you framed last.",
       "key": "Middle Mouse",
-      "step": "s12"
+      "step": "s14"
     },
     {
       "id": "box_a",
@@ -277,11 +334,12 @@
       "at": [-0.45, -2, 0.6],
       "also": [[-0.45, -2.3, 0.3], [-0.15, -2, 0.3], [-0.75, -2, 0.3], [-0.45, -1.7, 0.3]],
       "make": [
-        { "text": "Click the box. Only this box has the orange line now.", "keys": ["Click"], "select": ["box_a"], "active": "box_a", "main": true }
+        { "text": "Click the box. Only this box has the orange line now.", "keys": ["Click"], "select": ["box_a"], "active": "box_a", "main": true },
+        { "text": "Click View, then Frame Selected. The box fills the view.", "keys": ["Numpad ."], "closeup": ["box_a"] }
       ],
       "how": "The orange line marks what is selected. Almost every key in Blender works on the selected object. So look where the line is before you press one.",
       "key": "Left Click",
-      "step": "s20"
+      "step": "s22"
     },
     {
       "id": "boxes",
@@ -289,7 +347,7 @@
       "at": [2.2, 0, 0.6],
       "also": [[2.5, 0, 0.3], [2.2, -0.3, 0.3], [1.9, 0, 0.3], [2.2, 0.3, 0.3], [-2.2, 0.4, 0.6], [-2.5, 0.4, 0.3], [-2.2, 0.1, 0.3], [-1.9, 0.4, 0.3], [-2.2, 0.7, 0.3], [0.4, 2, 0.6], [0.4, 1.7, 0.3], [0.7, 2, 0.3], [0.1, 2, 0.3], [0.4, 2.3, 0.3]],
       "how": "Each box is an object of its own, and so is the house. An object is one thing that you can select alone. One box stands behind the house. From the front you don't see it at all, so you have to orbit to find it.",
-      "step": "s9"
+      "step": "s11"
     }
   ],
   "mistakes": [
@@ -339,7 +397,7 @@
     },
     {
       "problem": "There is no Blearn tab in the sidebar.",
-      "fix": "The Blearn extension is not in Blender yet. Do steps 3 to 6 of this lesson again."
+      "fix": "The Blearn extension is not in Blender yet. Do steps 3 to 7 of this lesson again."
     }
   ],
   "exercise": "Now find something on your own. Go on in the same Blender file. One of the four boxes has a white cross on one of its sides. From where the view starts, you can't see the cross. The picture on this page does not show it either. Look around in Blender until you find it. Click the box with the cross, so that only this box is selected. Then look straight at the cross, from the side that it faces, and bring the box close with Frame Selected. Don't move anything. When the cross is in front of you and fills the view, press Check my work in the Blearn tab. Press Send to site when every check passes.",

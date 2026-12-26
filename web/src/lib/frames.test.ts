@@ -24,7 +24,7 @@ describe("frames", () => {
 
   it("frameForStep gives a view straight at a side, as lesson 1-01 has for Front, Right and Top", () => {
     const looking = getLesson("1-01-look-around")!;
-    expect(["s14", "s15", "s16", "s17", "s18", "s19"].map((id) => frameForStep(looking, id).view)).toEqual(["above", "front", "right", "top", "right", "above"]);
+    expect(["s16", "s17", "s18", "s19", "s20", "s21"].map((id) => frameForStep(looking, id).view)).toEqual(["above", "front", "right", "top", "right", "above"]);
   });
 
   it("frameForStep gives the finished model for null and for a step that does not exist", () => {
