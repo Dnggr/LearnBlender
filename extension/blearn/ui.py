@@ -282,7 +282,7 @@ class BLEARN_PT_lesson(bpy.types.Panel):
         results = current_results(context)
         if results:
             passed, total = summarize(results)
-            layout.label(text=f"{passed} of {total} checks pass")
+            layout.label(text=f"{passed} of {total} checks pass", translate=False)
             _draw_results(layout.box(), results, _room(context))
 
 
@@ -291,39 +291,43 @@ _IN_EDIT_MODE = "You are in Edit Mode already, so leave out the first Tab"
 
 
 def _draw_results(layout, results: list[dict], room: float):
-    """One entry for each check, first those that fail: a long list goes on under the edge of the window. Blender cuts a label that is too long, so the text is broken into lines of `room` pixels."""
+    """One entry for each check, first those that fail: a long list goes on under the edge of the window. Blender cuts a label that is too long, so the text is broken into lines of `room` pixels.
+
+    Each line says that it is not for translation. Blender in another language would else change a line that is by chance one of its own
+    words: "Head", the name of a bone, became "Kopf" in German.
+    """
     said = set()
     for number, result in sorted(enumerate(results), key=lambda entry: entry[1]["ok"]):
         column = layout.column(align=True)
         first, *rest = _wrap(result["label"], room)
         row = column.row(align=True)
-        row.label(text=first, icon="CHECKMARK" if result["ok"] else "ERROR")
+        row.label(text=first, icon="CHECKMARK" if result["ok"] else "ERROR", translate=False)
         for line in rest:
-            column.label(text=line, icon="BLANK1")
+            column.label(text=line, icon="BLANK1", translate=False)
         if result["ok"]:
             continue
         # While an object is missing, every check of it says the same. Once is enough.
         detail, hint = ("" if text in said else text for text in (result["detail"], result["hint"]))
         said.update((detail, hint))
         for line in _wrap(detail, room):
-            column.label(text=line, icon="BLANK1")
+            column.label(text=line, icon="BLANK1", translate=False)
         if result["has_place"]:
             button = column.row()
             button.label(text="", icon="BLANK1")
             button.operator(BLEARN_OT_show_me.bl_idname, icon="VIEWZOOM").number = number
             if show_me.last_shown and show_me.last_shown[0] == number:
                 first, *rest = _wrap(show_me.last_shown[1], room)
-                column.label(text=first, icon="RESTRICT_SELECT_OFF")
+                column.label(text=first, icon="RESTRICT_SELECT_OFF", translate=False)
                 for line in rest:
-                    column.label(text=line, icon="BLANK1")
+                    column.label(text=line, icon="BLANK1", translate=False)
         # In Edit Mode, Tab would leave it, and the number keys after it would hide things.
         if bpy.context.mode.startswith("EDIT") and _TAB_TO_EDIT.search(hint):
             first, *rest = _wrap(_IN_EDIT_MODE, room)
-            column.label(text=first, icon="EDITMODE_HLT")
+            column.label(text=first, icon="EDITMODE_HLT", translate=False)
             for line in rest:
-                column.label(text=line, icon="BLANK1")
+                column.label(text=line, icon="BLANK1", translate=False)
         for line in _wrap(hint, room):
-            column.label(text=line, icon="BLANK1")
+            column.label(text=line, icon="BLANK1", translate=False)
 
 
 def _room(context) -> float:
