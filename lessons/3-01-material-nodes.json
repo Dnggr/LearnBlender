@@ -137,7 +137,7 @@
     },
     {
       "id": "s11",
-      "text": "Double-click the number beside Metallic, type 1 and press Enter. The brazier gets darker, and it mirrors what is around it: light from above and dark from below. That is how metal looks. Use 1 for bare metal and 0 for everything else, such as wood, stone or skin.",
+      "text": "Double-click the number beside Metallic, type 1 and press Enter. The brazier gets darker, and it mirrors what is around it, as metal does. Use 1 for bare metal and 0 for everything else, such as wood, stone or skin.",
       "menu": "Material tab > Surface > Metallic",
       "model": "metal",
       "mode": "object",
