@@ -719,6 +719,14 @@ def prove_wrong(lesson) -> list[str]:
         bad(f"a ramp from {dark} to {light}", material_ramp=still_grey)
         follow_ramp_hint(material)
         mended("the hint of the ramp")
+    for dark, light in ((DARK, "#3A7A2A"), ("#B01010", "#1030C0"), (DARK, "#FF7A1E")):
+        crate, material = wooden_crate(dark=dark, light=light)
+        bad(
+            f"a ramp from {dark} to {light}",
+            material_ramp="The Color Ramp needs 2 browns, a dark one and a light one, and it has another color instead",
+        )
+        follow_ramp_hint(material)
+        mended("the hint of the ramp")
     crate, material = wooden_crate(dark=DARK, light="#5F3819")
     bad(
         "two browns that look the same",

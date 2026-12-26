@@ -25,7 +25,7 @@
     "lessons/2-09-subdivision.json": "1c30289aeba914adb12f2fb712825ec18728e30109fd0b558ba636e2f02943eb",
     "lessons/2-10-clean-topology.json": "0050fe58c452986be3a6b3acedfe3dadf36b6da06256494a10cf5f34b35994cc",
     "lessons/2-11-fire-brazier.json": "e42d7cf349eea46a8636ecdb7e6dbcd698aa96c2d03fdbd2a0d2e06b31943030",
-    "lessons/3-01-material-nodes.json": "4ce04dd67e94c96db157773deb2cd0b1248f7a30241ce27a31bd980abb6a60b5",
+    "lessons/3-01-material-nodes.json": "69395c66236098f7a1de379ea2fb75dfc0b3eb226670e698ee6e6fcc6a9631ec",
     "lessons/3-02-material-slots.json": "964130fd9042a24397682e2466c173d822ab9a0fbec99b09cac5ab2405dd46d2",
     "lessons/3-03-uv-unwrap.json": "56259c76df239c85b49d3921aecc25f13099621cab3382a49525f21f41e17eae",
     "lessons/3-04-image-textures.json": "07e90cd96c9f62b7796f5907a0f6325ae51e085a8104b982d8bbb976fdd00122",
@@ -111,7 +111,7 @@
     "lessons/assets/8-04-fighter-in-unity/starter.blend": "4eb67aebae3aec37ee631f030633fa1df6630be63a93a09ec7bf3e1eee2368c0",
     "result_link.py": "a5e468079c5a0ec06b83ab6f5419b9972bff3b5e977e757c20e70149176ff3dc",
     "rig_rules.py": "279e57ef628830cd25032b926bbe18a5dbf6932d23ceac56ad8e11b47e28c313",
-    "rules.py": "81889550e0e5c218ad4baf3765667f3c7895626cb5789d87850216bb7fe77a08",
+    "rules.py": "183ccd48615128478cc845912ac39c931f6bd27d05e878614b20f6dbef5519cd",
     "ui.py": "e3ceb9544c2481c8bf29c11e12021a216e82c1cfcab99158d37e113cdb31fcb0"
   }
 }

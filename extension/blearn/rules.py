@@ -2021,11 +2021,12 @@ def material_texture(context, name: str) -> Result:
         return False, _where_the_texture_goes(tree, shaders)
 
 
-def material_ramp(context, name: str, colors: int = 2) -> Result:
+def material_ramp(context, name: str, colors: int = 2, look: str | None = None) -> Result:
     """A Color Ramp between the texture and the surface must give it `colors` different colours.
 
     Black, white and grey don't count, because that is what a new Color Ramp has. More stops
-    than `colors` may have them, for example a black one for the gaps between planks.
+    than `colors` may have them, for example a black one for the gaps between planks. With the
+    look "wood", that many of them must be brown.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
@@ -2049,7 +2050,7 @@ def material_ramp(context, name: str, colors: int = 2) -> Result:
             if any(node.bl_idname == _RAMP for node in tree.nodes):
                 return False, f"There is a Color Ramp in the material, but it is not {place}"
             return False, f"There is no Color Ramp {place}"
-        problems = [_ramp_problem(ramp, groups, colors) for ramp, groups in ramps]
+        problems = [_ramp_problem(ramp, groups, colors, look) for ramp, groups in ramps]
         return OK if "" in problems else (False, problems[0])
 
 
@@ -2347,7 +2348,7 @@ def _where_the_texture_goes(tree, shaders: list) -> str:
     return "There is no texture node in the material yet"
 
 
-def _ramp_problem(ramp, groups: tuple, colors: int) -> str:
+def _ramp_problem(ramp, groups: tuple, colors: int, look: str | None = None) -> str:
     """Why a Color Ramp doesn't show enough colours of its own, or ""."""
     factor = ramp.inputs[0]
     if not any(_is_texture(node) for node in _nodes_behind(factor, groups=groups)):
@@ -2371,6 +2372,8 @@ def _ramp_problem(ramp, groups: tuple, colors: int) -> str:
         if len(own) < len(stops):
             return "The Color Ramp needs more colors of its own: a stop is still black, white or grey"
         return "The stops of the Color Ramp have almost the same color, so the texture hardly shows"
+    if look == "wood" and sum(map(_is_brown, different)) < colors:
+        return f"The Color Ramp needs {colors} browns, a dark one and a light one, and it has another color instead"
     # Textures give values round the middle, and few of them reach far to the ends.
     shown = [_seen_color(ramp.color_ramp.evaluate(0.2 + 0.03 * step)) for step in range(21)]
     if all(_color_distance(shown[0], color) < 0.05 for color in shown):
@@ -3178,6 +3181,7 @@ def objects_in_place(context, places: dict, tolerance: float = 0.01) -> Result:
 
 
 def _listed(names: list[str]) -> str:
+    """Names in quotes, as "A", "B" and "C"."""
     quoted = [f'"{name}"' for name in names]
     return quoted[0] if len(quoted) == 1 else f"{', '.join(quoted[:-1])} and {quoted[-1]}"
 
@@ -3623,9 +3627,9 @@ def _is_grey(color: tuple) -> bool:
 
 
 def _is_brown(color: tuple) -> bool:
-    """Red, less green and even less blue: from a reddish brown to the colour of light wood."""
+    """Red, less green and even less blue: from a reddish brown to the colour of light wood. A bright orange is none."""
     red, green, blue = color
-    return red - blue >= 0.06 and 0.12 <= (green - blue) / (red - blue) <= 0.85 and red > green
+    return 0.06 <= red - blue <= 0.68 and 0.12 <= (green - blue) / (red - blue) <= 0.85 and red > green
 # Collections, for lesson 1-04. These look at the collections of the scene, which are the
 # ones the Outliner lists, and never at the shape of an object.
 
@@ -3815,12 +3819,6 @@ def _hidden_line(line, with_tick: bool) -> str:
     if line.collection.hide_viewport:
         return f'"{name}" is switched off in all viewports'
     return ""
-
-
-def _listed(names: list[str]) -> str:
-    """Names in quotes, as "A", "B" and "C"."""
-    quoted = [f'"{name}"' for name in names]
-    return quoted[0] if len(quoted) == 1 else ", ".join(quoted[:-1]) + f" and {quoted[-1]}"
 
 
 # A pile of several named objects, for the project of level 1. `each` runs a rule above on every

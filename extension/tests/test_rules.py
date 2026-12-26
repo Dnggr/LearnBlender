@@ -2914,8 +2914,23 @@ class MaterialTests(unittest.TestCase):
     def texture(self):
         return rules.material_texture(bpy.context, BLOCK)
 
-    def colors(self, colors=2):
-        return rules.material_ramp(bpy.context, BLOCK, colors=colors)
+    def colors(self, colors=2, look=None):
+        return rules.material_ramp(bpy.context, BLOCK, colors=colors, look=look)
+
+    def test_wood_needs_two_browns(self):
+        self.assertEqual(self.colors(look="wood"), (True, ""))
+        stops = self.ramp.color_ramp.elements
+        message = "The Color Ramp needs 2 browns, a dark one and a light one, and it has another color instead"
+        # Green, blue, a bright orange and a bright yellow.
+        for color in ((0.04, 0.19, 0.02, 1), (0.01, 0.03, 0.5, 1), (1, 0.2, 0.01, 1), (1, 0.8, 0.05, 1)):
+            with self.subTest(color=color):
+                stops[1].color = color
+                self.assertEqual(self.colors(), (True, ""))
+                self.assertEqual(self.colors(look="wood"), (False, message))
+        # A third stop may have any color, such as the dark line between two planks.
+        stops[1].color = BROWNS[1]
+        stops.new(0.5).color = (0, 0, 0, 1)
+        self.assertEqual(self.colors(look="wood"), (True, ""))
 
     def setting(self, name="Roughness", **limits):
         return rules.material_setting(bpy.context, BLOCK, setting=name, **limits)

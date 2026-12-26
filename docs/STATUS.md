@@ -138,12 +138,10 @@ Lesson screen and viewer:
 Checkers, wrong results that still pass:
 
 - [ ] Select loops: the lines above and below widened instead; a ring twisted 60 or 90 degrees; a thin oval; a narrow ring moved less than a fifth of its neighbors' width
-- [ ] Shader nodes: two colors that are not wood colors
 - [ ] Move, rotate, scale: a tilt under half a degree; a gap up to 2 cm
 - [ ] Level 1 project: faces turned inward; a parented crate; nothing checks that the file was saved
 - [ ] Saving: a cylinder saved into `stack.blend` before it was named; any file name that starts with "stack"
 - [ ] Collections: an object also linked into a collection outside the scene
-- [ ] Material slots: orange "wood"
 - [ ] Look around: a lucky guess of the box (1 in 4)
 
 Checkers, right results that fail:
@@ -154,7 +152,7 @@ Checkers, right results that fail:
 
 Code:
 
-- [ ] Lesson 1-04 and the level 1 project each have their own rules for the same three jobs (`objects_exist` and `objects_named`, `collection_holds` and `sorted_into`, `collections_shown` and `all_shown`); `_listed` is defined twice in `rules.py`
+- [ ] Lesson 1-04 and the level 1 project each have their own rules for the same three jobs (`objects_exist` and `objects_named`, `collection_holds` and `sorted_into`, `collections_shown` and `all_shown`)
 - [ ] `useDeck.ts`, and `isDue` and `formatGap` in `srs.ts`, are used by no page
 
 Other:

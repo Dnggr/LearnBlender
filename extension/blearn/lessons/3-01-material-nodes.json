@@ -589,9 +589,10 @@
     },
     {
       "rule": "material_ramp",
-      "label": "A Color Ramp gives the texture two colors of its own",
+      "label": "A Color Ramp gives the texture two browns",
       "name": "Crate",
       "colors": 2,
+      "look": "wood",
       "hint": "In the Shader Editor, the Color Ramp belongs between the texture and Principled BSDF. Color on the texture goes to its Factor. Its own Color, not Alpha, goes to Base Color and nowhere else. To take a wrong wire away, drag its end off the dot and let go over empty space. If the node is switched off, click it and press M. Then click the left handle on its strip, click the color field below Pos and pick a dark brown. Click the right handle and pick a light brown. Keep one handle near each end of the strip."
     },
     {
