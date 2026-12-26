@@ -113,6 +113,11 @@ def prove_checks(lesson):
     proofs = studio.Proofs(lesson)
     good, bad = proofs.good, proofs.bad
     inside = ("The file holds", "The file is up to date")
+    steps = {step["id"]: step for step in lesson["steps"]}
+    for number, make in (("s2", scale_applied), ("s4", origin_below), ("s5", ready)):
+        common.reset_scene()
+        make()
+        print(" ", common.assert_objects_selected(steps[number], {"brazier": "Brazier", "crate": "Test Crate"}, f"step {number}"))
     with shipping.folder() as ship:
         common.reset_scene()
         ready()

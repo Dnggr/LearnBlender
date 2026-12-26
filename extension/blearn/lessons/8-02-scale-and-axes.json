@@ -16,7 +16,9 @@
       "text": "In a new file, delete the grey cube and load the starter file. Click the chest and press N. In Blender and in Unity, 1 is one meter. The grey box is 1.8 meters high, as tall as your fighter. The chest is 1.8 meters long and over a meter high. Nobody could look into it.",
       "key": "N",
       "model": "start",
-      "mode": "object"
+      "mode": "object",
+      "select": ["chest"],
+      "active": "chest"
     },
     {
       "id": "s2",
@@ -24,7 +26,9 @@
       "key": "S",
       "menu": "Object > Transform > Scale",
       "model": "small",
-      "mode": "object"
+      "mode": "object",
+      "select": ["chest"],
+      "active": "chest"
     },
     {
       "id": "s3",
@@ -33,6 +37,8 @@
       "menu": "Object > Transform > Rotate",
       "model": "front",
       "mode": "object",
+      "select": ["chest"],
+      "active": "chest",
       "view": "front"
     },
     {
@@ -41,28 +47,36 @@
       "key": "Ctrl + A",
       "menu": "Object > Apply > Rotation & Scale",
       "model": "front",
-      "mode": "object"
+      "mode": "object",
+      "select": ["chest"],
+      "active": "chest"
     },
     {
       "id": "s5",
       "text": "Click the chest and choose File > Export > FBX (.fbx). Tick Selected Objects, as before. Then look at the panel Transform. Set Apply Scalings to FBX All. An FBX file counts in centimeters. By default, Blender makes up for that with a scale of 100 on each object, and you see it in Unity. With FBX All it writes the unit into the file only once.",
       "menu": "Transform > Apply Scalings > FBX All",
       "model": "front",
-      "mode": "object"
+      "mode": "object",
+      "select": ["chest"],
+      "active": "chest"
     },
     {
       "id": "s6",
       "text": "In Blender, Z is up. In Unity, Y is up. By default, Blender lays the model down and turns the object by -90 degrees to make up for it. Tick Apply Transform, and Blender turns the model itself. Leave Forward at -Z Forward and Up at Y Up. The warning sign beside it is about bones and animations. For a prop without bones it works well. For your fighter you will leave it off.",
       "menu": "Transform > Apply Transform",
       "model": "front",
-      "mode": "object"
+      "mode": "object",
+      "select": ["chest"],
+      "active": "chest"
     },
     {
       "id": "s7",
       "text": "You need these settings for every prop. At the top of the settings are the Operator Presets, a menu or a small button with a list. Save your settings there: click the plus and use the name Unity Prop. From now on you only choose Unity Prop there. Type chest.fbx as the name and click Export FBX.",
       "menu": "Operator Presets",
       "model": "front",
-      "mode": "object"
+      "mode": "object",
+      "select": ["chest"],
+      "active": "chest"
     },
     {
       "id": "s8",
@@ -93,7 +107,9 @@
           "text": "Half as big.",
           "keys": ["S", "0.5", "Enter"],
           "model": "small",
-          "mode": "object"
+          "mode": "object",
+          "select": ["chest"],
+          "active": "chest"
         },
         {
           "text": "Turn the lock to the front.",

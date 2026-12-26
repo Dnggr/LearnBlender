@@ -68,6 +68,8 @@ describe("parseBuild", () => {
     expect(parseBuild(smallGrouped())).toEqual(smallGrouped());
     expect(parseBuild(smallMirrored())).toEqual(smallMirrored());
     expect(parseBuild({ ...small(), objects: ["right", "left"] }).objects).toEqual(["right", "left"]);
+    const whole = { objects: ["table"], objectGroups: { table: ["left", "right"] } };
+    expect(parseBuild({ ...small(), ...whole })).toMatchObject(whole);
     expect(parseBuild({ ...small(), paints: { open: { "*": iron, right: iron } } }).paints).toEqual({ open: { "*": iron, right: iron } });
     const pictured = { ...small(), images: { dots }, uvs: { flat: flat() }, paints: { open: { "*": dotted } } };
     expect(parseBuild(pictured)).toEqual(pictured);
@@ -143,6 +145,13 @@ describe("parseBuild", () => {
     ["no objects in the list", { ...small(), objects: [] }, /objects/],
     ["an object twice", { ...small(), objects: ["left", "left"] }, /objects/],
     ["an object that is no group of faces", { ...smallGrouped(), objects: ["left", "seam"] }, /"seam"/],
+    ["object groups that are a list", { ...small(), objects: ["left"], objectGroups: ["left"] }, /object groups/],
+    ["object groups with a rig", { ...small(), objects: ["table"], objectGroups: { table: ["left"] }, rig: { object: "rig", body: "body", bones: ["right"] } }, /object groups and a rig/],
+    ["groups of no object", { ...small(), objects: ["left"], objectGroups: { table: ["right"] } }, /"table"/],
+    ["an object of groups with the name of a group", { ...small(), objects: ["left"], objectGroups: { left: ["left", "right"] } }, /"left"/],
+    ["an object of an unknown group", { ...small(), objects: ["table"], objectGroups: { table: ["left", "middle"] } }, /"middle"/],
+    ["an object of no groups", { ...small(), objects: ["table"], objectGroups: { table: [] } }, /"table"/],
+    ["a group in two objects", { ...small(), objects: ["table", "right"], objectGroups: { table: ["left", "right"] } }, /"right"/],
     ["an object that is not a name", { ...small(), objects: [0] }, /object 0/],
     ["images that are a list", { ...small(), images: [] }, /images/],
     ["an image that is an address", { ...small(), images: { dots: "dots.png" } }, /image "dots"/],

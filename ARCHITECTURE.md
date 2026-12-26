@@ -198,7 +198,7 @@ Saving changes nothing in the model, so lesson 1-05 changes a small pile between
 - The starter has `Crate` at the origin, 0.8 m wide with two raised bands, `Box`, 0.45 m wide, at x 0.8, and `Hammer`, 0.96 m high, at x -1. The crate and the box share the material `Wood`. The box has a second slot, `Old paint`, that no face uses. The hammer has no material.
 - The hammer is three parts that no edge joins: the head, the handle and a ring round the foot of the handle. So L selects one part.
 - `build.json` holds one mesh with all three. The shapes `wooden`, `banded`, `dark` and `finished` are the crate and the box, and only differ in their paints, which are given for each group of faces. `hammer` is the hammer alone. The coordinates are those of the world, except that the hammer stands at the origin.
-- `objects` names only the box. An object must be one group of faces, and the crate needs four, for its paints and its selections. So the crate has no outline in Object Mode, and step 3 says so. The box has one whenever it is selected.
+- `objects` names the crate and the box. The crate is four groups of faces, for its paints and its selections, so `objectGroups` lists them.
 
 ## Stand and bowl geometry for 2-10
 
@@ -412,7 +412,7 @@ A lesson about several objects joins them into the one mesh of `build.json`, eac
 { "v": 1, "faces": [], "groups": { "red": [0, 1], "blue": [2, 3], "floor": [4] }, "objects": ["red", "blue"], "shapes": {} }
 ```
 
-- `objects` is optional: a list of different names of groups of faces. A build without it is one object, and its Object Mode steps have the line round the whole model, as before.
+- `objects` is optional: a list of different names. Each is a group of faces, or a name in `objectGroups`, which maps it to the groups it is made of: `{ "crate": ["wood", "iron"] }`. Such a name is no group itself, a group is in one object only, and a build with a rig can't have it. For `export_build`, give `objects` as a dict. `objectFaces` in `web/src/lib/objects.ts` gives the faces of an object. A build without it is one object, and its Object Mode steps have the line round the whole model, as before.
 - With `objects`, an Object Mode step or action says which objects are selected with `select`, and which of those is the active one with `active`: `{ "mode": "object", "select": ["red", "blue"], "active": "blue" }`. The viewer draws a line round each selected object and none round the others. Without `select` nothing is selected.
 - The line of the active object is the orange of the site, `#ff9a2e`. The other selected objects have Blender's darker `object_selected`, `#ed5700`. Blender's own `object_active` is `#ffa028`. Both were read from the theme of 5.2.6.
 - `active` is optional and must be in `select`. Without it no object is active, as after a box select. After a click, name the clicked object in both.

@@ -443,7 +443,7 @@ def learner_scene(starter):
 def export_shapes(path, starter) -> list[str]:
     def export(target):
         paints = stage_paints(starter, build_shapes()[2])
-        common.export_build(target, *build_shapes(), objects=["box"], paints=paints)
+        common.export_build(target, *build_shapes(), objects={"crate": CRATE_GROUPS, "box": ["box"]}, paints=paints)
         return paints
 
     paints = export(path)
@@ -496,7 +496,7 @@ def prove_steps(lesson, starter, build) -> list[str]:
         editing = crate.mode == "EDIT"
         expect(f"the mode at step {name}", step["mode"], "edit" if editing else "object")
         if not editing:
-            proofs.append(common.assert_objects_selected(step, {"box": "Box"}, f"step {name}"))
+            proofs.append(common.assert_objects_selected(step, {"crate": "Crate", "box": "Box"}, f"step {name}"))
             return
         in_faces = tuple(bpy.context.tool_settings.mesh_select_mode) == (False, False, True)
         expect(f"the select mode at step {name}", step["selectMode"], "face" if in_faces else "vertex")

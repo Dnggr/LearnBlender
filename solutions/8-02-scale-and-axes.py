@@ -130,6 +130,11 @@ def starter():
 def prove_checks(lesson):
     proofs = studio.Proofs(lesson)
     good, bad = proofs.good, proofs.bad
+    steps = {step["id"]: step for step in lesson["steps"]}
+    for number, make in (("s2", small), ("s3", lambda: turned(apply=False)), ("s4", turned)):
+        common.reset_scene()
+        make()
+        print(" ", common.assert_objects_selected(steps[number], {"chest": "Chest", "person": "Person"}, f"step {number}"))
 
     def scene(**options):
         common.reset_scene()

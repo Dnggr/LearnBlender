@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { blendShapes, cageFaces, clayFaces, drawnFaces, edgeLines, edgeSides, faceNormal, groupFaces, modifierFaces, movedEdges, placeOf, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
-import { marksParts, objectOutlines, objectSides, picksObjects } from "../../lib/objects";
+import { marksParts, objectFaces, objectOutlines, objectSides, picksObjects } from "../../lib/objects";
 import { alike, facePaints, mixNumbers, paintNumbers, placeIn, uvAt, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
 import { BONE_MODES, isBlue } from "../../lib/rig";
@@ -370,7 +370,7 @@ export function createModel(pixelRatio: number, bones = false) {
       ring.amount = amount;
       ring.key = "";
       ring.mask.visible = amount > 0;
-      const own = new Set(build!.groups[ring.name]);
+      const own = new Set(objectFaces(build!, ring.name));
       const corners = split.index.filter((_, corner) => own.has(perCorner[corner]));
       setAttributes(ring.mask, { position: { values: corners.flatMap((vertex) => pointAt(positions, vertex)), size: 3 } });
       for (const line of [ring.line, ring.behind]) {

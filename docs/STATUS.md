@@ -114,6 +114,7 @@ Viewer:
 - [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
 - [x] The self-check of `PLAN.md`: the learner's own picture beside the one of the lesson, with 4 or 5 yes/no questions (`selfCheck`; in 3-05, 3-07, 4-01, 4-02, 4-04 and 5-01)
 - [x] Red for faces that look inwards, as with Face Orientation (`inwards`; used in 2-10)
+- [x] An object made of several groups of faces: the crate of 3-02, the brazier of 8-01 and the chest of 8-02 have the orange line when they are selected
 - [x] Real rotation between two stages: lamps, the camera, lids and the chest keep their size while they turn, and the sword of level 7 follows its clip. Arms and legs between two poses that no clip has still go straight
 - [x] The mode "Sculpt Mode" (`mode: "sculpt"`), and dense shapes without lines (`clay`)
 - [x] An animation takes far less work for each frame: 60 ms before, 8 ms now, on a mesh with 2000 faces
@@ -130,7 +131,7 @@ Lesson screen and viewer:
 - [ ] A tapped red crate looks pink while its part is open
 - [ ] Lesson 3-01 is very slow without a graphics card (about 20 s to arrive on step 12, over 40 s for the "Metallic" part in software rendering). Never measured on a PC with a graphics card; needs WebGL2
 - [ ] In a model of several objects, Edit Mode draws points and lines on every object; Blender draws them only on the edited one
-- [ ] An object can be only one group of faces, so the crate of 3-02 (four groups) has no outline in Object Mode, and 2-08 leaves the drum out of its pictures
+- [ ] 2-08 leaves the drum out of its pictures. An object can have several groups of faces now (`objectGroups`), so it could be shown
 - [ ] The viewer cannot zoom or pan for a step, so 1-01 teaches those in text only; it has no picture of the Outliner (1-04) or of the test image on a UV map (3-03)
 - [ ] 2-08: ticking Merge and applying the modifier show no change in the picture; 2-11 step 11: the rim hides the bowl floor (a top view would fix it, and the viewer has one now)
 - [ ] 3-03: while the crate folds, a side facing away shows only its outline, and at step 25 the small island slides over the large one
@@ -170,7 +171,6 @@ Other:
 Viewer:
 
 - [ ] A small node diagram per step (needed by the shader nodes lesson; the owner decides on a "Model | Nodes" switch first)
-- [ ] An object made of several groups of faces
 
 Lessons:
 

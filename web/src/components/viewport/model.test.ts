@@ -81,8 +81,8 @@ describe("createModel", () => {
     const build = parseBuild(threeBoxes());
     const look = (more: Partial<Frame> = {}) => lookOf({ model: "row", mode: "object", select: [], view: "above", ...more });
     /** For each object: how wide its line is and its colour, or null when it has none. Seen from in front and above. */
-    const rings = (from: Look, to?: Look, mix?: number) => {
-      const model = modelOf(build);
+    const rings = (from: Look, to?: Look, mix?: number, of: Build = build) => {
+      const model = modelOf(of);
       model.show(from, to, mix);
       const camera = new THREE.PerspectiveCamera();
       camera.position.set(2, -20, 20);
@@ -90,7 +90,7 @@ describe("createModel", () => {
       const [faces, , , , , whole, , , , , ...rest] = model.group.children as THREE.Mesh[];
       expect(whole.visible, "the line round the whole model").toBe(false);
       expect(Array.from(faces.geometry.getAttribute("selected").array).every((amount) => amount === 0), "no face is orange").toBe(true);
-      return build.objects!.map((_, i) => {
+      return of.objects!.map((_, i) => {
         const [mask, line, behind] = rest.slice(i * 3, i * 3 + 3);
         const { linewidth, color } = line.material as unknown as { linewidth: number; color: THREE.Color };
         expect(behind.visible, "the fainter line").toBe(line.visible);
@@ -106,6 +106,12 @@ describe("createModel", () => {
       // From a corner the rim of a box has six edges.
       expect(rings(look({ select: ["red", "yellow"], active: "yellow" }))).toEqual([[5, "#ed5700", 6], null, [5, "#ff9a2e", 6]]);
       expect(rings(look({ select: ["blue"] }))).toEqual([null, [5, "#ed5700", 6], null]);
+    });
+
+    it("covers all of an object of several groups, so that only its rim gets a line", () => {
+      const { red, ...others } = build.groups;
+      const parts: Build = { ...build, groups: { ...others, lid: red.slice(0, 2), rest: red.slice(2) }, objects: ["crate", "blue"], objectGroups: { crate: ["lid", "rest"] } };
+      expect(rings(look({ select: ["crate"], active: "crate" }), undefined, undefined, parts)).toEqual([[5, "#ff9a2e", 6], null]);
     });
 
     it("draws no line with nothing selected, without the outline, and in Edit Mode", () => {

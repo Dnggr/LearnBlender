@@ -599,6 +599,22 @@ test("validateBuild accepts the groups of faces that are objects, and reports on
   }
 });
 
+test("validateBuild accepts an object of several groups, and reports one problem in it", () => {
+  assert.deepEqual(validateBuild({ ...groupedBuild(), objects: ["table"], objectGroups: { table: ["left", "right"] } }), []);
+  for (const [name, objects, objectGroups, expected] of [
+    ["a list", ["left"], ["left"], /^objectGroups must map/],
+    ["no object", ["left"], { table: ["right"] }, /^objectGroups names "table", which objects does not name/],
+    ["the name of a group", ["left"], { left: ["left", "right"] }, /^objectGroups names "left", which is a group itself/],
+    ["an unknown group", ["table"], { table: ["left", "middle"] }, /^objectGroups\.table names "middle", which is not a group of faces/],
+    ["no groups", ["table"], { table: [] }, /^objectGroups\.table must be a non-empty list/],
+    ["a group in two objects", ["table", "right"], { table: ["left", "right"] }, /^the group "right" is in more than one object/],
+  ]) {
+    const problems = validateBuild({ ...groupedBuild(), objects, objectGroups });
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" | ")}`);
+    assert.match(problems[0], expected, name);
+  }
+});
+
 /** The real build, with its top and its feet as two objects. */
 const objectsBuild = () => ({ ...realBuild(), objects: ["top", "feet"] });
 /** The real lesson with a part whose actions stay in Object Mode. */

@@ -74,9 +74,11 @@ def export(path: Path, stages: dict, parts: dict, paints: dict, slots: dict | No
     common.reset_scene()
     mesh = bpy.data.meshes.new("Props")
     mesh.from_pydata(placed[next(iter(placed))], [], faces)
-    whole = [group for group, (owner, _test) in named.items() if sum(owner == other for other, _ in named.values()) == 1]
+    # An object of one group has the name of that group, and one of several its own.
+    made = {name: [group for group, (owner, _test) in named.items() if owner == name] for name in order}
+    whole = {own[0] if len(own) == 1 else name.lower(): own for name, own in made.items()}
     looks = {group: {"color": paint["color"], "metallic": paint.get("metallic", 0), "roughness": paint.get("roughness", 0.7)} for group, paint in paints.items()}
-    common.export_build(path, mesh, placed, groups, objects=whole or None, paints={shape: looks for shape in placed}, apart=apart)
+    common.export_build(path, mesh, placed, groups, objects=whole, paints={shape: looks for shape in placed}, apart=apart)
 
 
 def crate(name="Test Crate", size=0.5, place=(0, 0)):

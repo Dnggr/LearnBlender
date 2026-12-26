@@ -58,7 +58,7 @@ def export_build(
     edge_groups: dict | None = None,
     vertex_groups: dict | None = None,
     by_modifier: dict | None = None,
-    objects: list | None = None,
+    objects: list | dict | None = None,
     paints: dict | None = None,
     cage: dict | None = None,
     smooth: list | None = None,
@@ -89,7 +89,7 @@ def export_build(
     Apply. Prove each shape with assert_modifier_faces.
 
     `objects` is for a model of several objects, joined into `mesh`: the names of the groups
-    that are one object each. In Object Mode the site then draws the outline round the
+    that are one object each, or a dict from the name of an object to its groups. In Object Mode the site then draws the outline round the
     objects a step selects, and not round the whole model. An object shares no vertex with
     faces outside it. Prove what a step selects with `assert_objects_selected`.
 
@@ -164,18 +164,24 @@ def export_build(
             )
         build.setdefault("byModifier", {})[shape] = sorted(made)
     if objects:
-        wrong = [name for name in objects if name not in groups]
-        if wrong or len(set(objects)) != len(objects):
-            fail(f"objects is {objects}, expected different names of groups of faces")
+        made = dict(objects) if isinstance(objects, dict) else {name: [name] for name in objects}
+        parts = [group for names in made.values() for group in names]
+        wrong = [group for group in parts if group not in groups]
+        wrong += [name for name, names in made.items() if not names or (name in groups and list(names) != [name])]
+        if wrong or len(made) != len(objects) or len(set(parts)) != len(parts):
+            fail(f"objects is {objects}, expected different names, and different groups of faces for each")
+        owner = {group: name for name, names in made.items() for group in names}
         users = {}
         for name, faces in groups.items():
             for face in faces:
                 for vertex in mesh.polygons[face].vertices:
-                    users.setdefault(vertex, set()).add(name)
-        joined = sorted({name for names in users.values() if len(names) > 1 for name in names if name in objects})
+                    users.setdefault(vertex, set()).add(owner.get(name))
+        joined = sorted({name for names in users.values() if len(names) > 1 for name in names if name})
         if joined:
             fail(f"objects {joined} share vertices with faces of another group")
-        build["objects"] = list(objects)
+        build["objects"] = list(made)
+        if several := {name: list(names) for name, names in made.items() if list(names) != [name]}:
+            build["objectGroups"] = several
     for shape, names in (cage or {}).items():
         made = build.get("byModifier", {}).get(shape, [])
         unknown = sorted(set(names) - set(groups))

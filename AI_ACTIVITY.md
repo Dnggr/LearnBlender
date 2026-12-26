@@ -590,3 +590,4 @@ Tested:
 - Lesson 2-10 now shows the faces that look inwards in red, as Blender does with Face Orientation. Shift + N takes the red away in the picture too.
 - The names of Unity's windows and buttons in level 8 were compared with Unity's manual for 2022.3, and they fit.
 - Things that turn between two steps now really turn. Before, each point went straight to its new place, so a lamp or a chest shrank on the way. The sword in lessons 7-07 and 7-08 follows the real swing.
+- An object with more than one color can now have the orange line that shows it is selected. The crate in 3-02, the brazier in 8-01 and the chest in 8-02 use it.

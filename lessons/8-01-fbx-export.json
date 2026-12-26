@@ -16,7 +16,9 @@
       "text": "In a new file, delete the grey cube and load the starter file. This brazier looks good, but it is not ready for a game. Click it and press N. In the tab Item, Location is not 0 and Scale is 0.5. The orange point in the middle is its origin.",
       "key": "N",
       "model": "start",
-      "mode": "object"
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier"
     },
     {
       "id": "s2",
@@ -24,7 +26,9 @@
       "key": "Ctrl + A",
       "menu": "Object > Apply > Scale",
       "model": "start",
-      "mode": "object"
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier"
     },
     {
       "id": "s3",
@@ -42,7 +46,9 @@
       "text": "Press Tab for Object Mode. Choose Object > Set Origin > Origin to 3D Cursor. The orange point is at the foot now.",
       "menu": "Object > Set Origin > Origin to 3D Cursor",
       "model": "foot",
-      "mode": "object"
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier"
     },
     {
       "id": "s5",
@@ -50,7 +56,9 @@
       "key": "Alt + G",
       "menu": "Object > Clear > Location",
       "model": "ready",
-      "mode": "object"
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier"
     },
     {
       "id": "s6",
@@ -58,14 +66,18 @@
       "key": "Ctrl + S",
       "menu": "File > Save",
       "model": "ready",
-      "mode": "object"
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier"
     },
     {
       "id": "s7",
       "text": "Click the brazier, so that only it is selected. Choose File > Export > FBX (.fbx). A window opens. On its right side, in the panel Include, tick Selected Objects. Without that tick the crate goes to Unity too, and every camera and light. Go to the folder of your .blend, type brazier.fbx as the name and click Export FBX.",
       "menu": "File > Export > FBX (.fbx)",
       "model": "ready",
-      "mode": "object"
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier"
     },
     {
       "id": "s8",
@@ -104,7 +116,8 @@
           "text": "Put the origin to the cursor.",
           "model": "foot",
           "mode": "object",
-          "select": [],
+          "select": ["brazier"],
+          "active": "brazier",
           "view": "above",
           "main": true
         },
@@ -113,7 +126,8 @@
           "keys": ["Alt", "G"],
           "model": "ready",
           "mode": "object",
-          "select": []
+          "select": ["brazier"],
+          "active": "brazier"
         }
       ]
     },

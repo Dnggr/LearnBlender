@@ -20737,14 +20737,22 @@
         "key": "N",
         "menu": "View > Sidebar",
         "model": "wooden",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "crate",
+          "box"
+        ]
       },
       {
         "id": "s3",
-        "text": "All three models are selected now. Move the mouse back over the models and click the large crate, so that only the crate is selected. In Blender, an orange line shows that. The picture on this page has no line round the crate.",
+        "text": "All three models are selected now. Move the mouse back over the models and click the large crate, so that only the crate is selected. The orange line shows what is selected.",
         "key": "Left Click",
         "model": "wooden",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
       },
       {
         "id": "s4",
@@ -20752,7 +20760,11 @@
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "wooden",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
       },
       {
         "id": "s5",
@@ -20760,49 +20772,77 @@
         "key": "Z",
         "menu": "The third of the four round buttons at the top right of the viewport",
         "model": "wooden",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
       },
       {
         "id": "s6",
         "text": "In the Properties editor on the right, click the Material icon. The list at the top has one row, called Wood. A row in this list is a material slot. The crate has two raised bands round it, but they are brown too, because every face uses this one slot.",
         "menu": "Properties editor > Material tab",
         "model": "wooden",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
       },
       {
         "id": "s7",
         "text": "Press the plus button beside the list. The list gets a second row. The new row is empty and it is already chosen. The crate looks the same, because no face uses the new slot yet.",
         "menu": "Material tab > the plus button beside the list",
         "model": "wooden",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
       },
       {
         "id": "s8",
         "text": "Press New, just below the list. The second row now has a material, with a name like Material.001.",
         "menu": "Material tab > New",
         "model": "wooden",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
       },
       {
         "id": "s9",
         "text": "Double-click that name in the list, type Iron and press Enter.",
         "key": "Double Click",
         "model": "wooden",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
       },
       {
         "id": "s10",
         "text": "The row Iron is chosen, so everything below the list belongs to Iron. Click the wide light grey field beside Base Color. The color picker opens.",
         "menu": "Material tab > Surface > Base Color",
         "model": "wooden",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
       },
       {
         "id": "s11",
         "text": "Click the field beside Hex, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The crate is still all brown. You made the iron, but no face uses it.",
         "key": "Enter",
         "model": "wooden",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
       },
       {
         "id": "s12",
@@ -20810,7 +20850,11 @@
         "key": "Double Click",
         "menu": "Material tab > Surface > Metallic",
         "model": "wooden",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
       },
       {
         "id": "s13",
@@ -20917,7 +20961,11 @@
         "text": "Move the mouse over the viewport and press Tab. You are back in Object Mode.",
         "key": "Tab",
         "model": "banded",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
       },
       {
         "id": "s23",
@@ -39939,7 +39987,11 @@
         "text": "In a new file, delete the grey cube and load the starter file. This brazier looks good, but it is not ready for a game. Click it and press N. In the tab Item, Location is not 0 and Scale is 0.5. The orange point in the middle is its origin.",
         "key": "N",
         "model": "start",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier"
       },
       {
         "id": "s2",
@@ -39947,7 +39999,11 @@
         "key": "Ctrl + A",
         "menu": "Object > Apply > Scale",
         "model": "start",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier"
       },
       {
         "id": "s3",
@@ -39967,7 +40023,11 @@
         "text": "Press Tab for Object Mode. Choose Object > Set Origin > Origin to 3D Cursor. The orange point is at the foot now.",
         "menu": "Object > Set Origin > Origin to 3D Cursor",
         "model": "foot",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier"
       },
       {
         "id": "s5",
@@ -39975,7 +40035,11 @@
         "key": "Alt + G",
         "menu": "Object > Clear > Location",
         "model": "ready",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier"
       },
       {
         "id": "s6",
@@ -39983,14 +40047,22 @@
         "key": "Ctrl + S",
         "menu": "File > Save",
         "model": "ready",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier"
       },
       {
         "id": "s7",
         "text": "Click the brazier, so that only it is selected. Choose File > Export > FBX (.fbx). A window opens. On its right side, in the panel Include, tick Selected Objects. Without that tick the crate goes to Unity too, and every camera and light. Go to the folder of your .blend, type brazier.fbx as the name and click Export FBX.",
         "menu": "File > Export > FBX (.fbx)",
         "model": "ready",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier"
       },
       {
         "id": "s8",
@@ -40042,7 +40114,10 @@
             "text": "Put the origin to the cursor.",
             "model": "foot",
             "mode": "object",
-            "select": [],
+            "select": [
+              "brazier"
+            ],
+            "active": "brazier",
             "view": "above",
             "main": true
           },
@@ -40054,7 +40129,10 @@
             ],
             "model": "ready",
             "mode": "object",
-            "select": []
+            "select": [
+              "brazier"
+            ],
+            "active": "brazier"
           }
         ]
       },
@@ -40264,7 +40342,11 @@
         "text": "In a new file, delete the grey cube and load the starter file. Click the chest and press N. In Blender and in Unity, 1 is one meter. The grey box is 1.8 meters high, as tall as your fighter. The chest is 1.8 meters long and over a meter high. Nobody could look into it.",
         "key": "N",
         "model": "start",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "chest"
+        ],
+        "active": "chest"
       },
       {
         "id": "s2",
@@ -40272,7 +40354,11 @@
         "key": "S",
         "menu": "Object > Transform > Scale",
         "model": "small",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "chest"
+        ],
+        "active": "chest"
       },
       {
         "id": "s3",
@@ -40281,6 +40367,10 @@
         "menu": "Object > Transform > Rotate",
         "model": "front",
         "mode": "object",
+        "select": [
+          "chest"
+        ],
+        "active": "chest",
         "view": "front"
       },
       {
@@ -40289,28 +40379,44 @@
         "key": "Ctrl + A",
         "menu": "Object > Apply > Rotation & Scale",
         "model": "front",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "chest"
+        ],
+        "active": "chest"
       },
       {
         "id": "s5",
         "text": "Click the chest and choose File > Export > FBX (.fbx). Tick Selected Objects, as before. Then look at the panel Transform. Set Apply Scalings to FBX All. An FBX file counts in centimeters. By default, Blender makes up for that with a scale of 100 on each object, and you see it in Unity. With FBX All it writes the unit into the file only once.",
         "menu": "Transform > Apply Scalings > FBX All",
         "model": "front",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "chest"
+        ],
+        "active": "chest"
       },
       {
         "id": "s6",
         "text": "In Blender, Z is up. In Unity, Y is up. By default, Blender lays the model down and turns the object by -90 degrees to make up for it. Tick Apply Transform, and Blender turns the model itself. Leave Forward at -Z Forward and Up at Y Up. The warning sign beside it is about bones and animations. For a prop without bones it works well. For your fighter you will leave it off.",
         "menu": "Transform > Apply Transform",
         "model": "front",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "chest"
+        ],
+        "active": "chest"
       },
       {
         "id": "s7",
         "text": "You need these settings for every prop. At the top of the settings are the Operator Presets, a menu or a small button with a list. Save your settings there: click the plus and use the name Unity Prop. From now on you only choose Unity Prop there. Type chest.fbx as the name and click Export FBX.",
         "menu": "Operator Presets",
         "model": "front",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "chest"
+        ],
+        "active": "chest"
       },
       {
         "id": "s8",
@@ -40353,7 +40459,11 @@
               "Enter"
             ],
             "model": "small",
-            "mode": "object"
+            "mode": "object",
+            "select": [
+              "chest"
+            ],
+            "active": "chest"
           },
           {
             "text": "Turn the lock to the front.",

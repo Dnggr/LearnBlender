@@ -2,8 +2,8 @@ import type { Build, EdgeSides } from "./build";
 import type { Mode } from "./frames";
 
 /**
- * The objects of a build that has several: `objects` in build.json names the groups of faces that are one object
- * each. In Object Mode a frame's `select` then names the selected objects, and `active` the active one.
+ * The objects of a build that has several: `objects` in build.json names them. Each is
+ * a group of faces, or several groups that `objectGroups` lists. In Object Mode a frame's `select` then names the selected objects, and `active` the active one.
  */
 
 /** The part of a frame that says which objects are selected. */
@@ -49,9 +49,13 @@ export function objectOutlines(build: Build, from: Picking, to: Picking, mix: nu
   });
 }
 
+/** The faces of an object. */
+export const objectFaces = (build: Build, name: string): number[] =>
+  build.objectGroups && Object.hasOwn(build.objectGroups, name) ? build.objectGroups[name].flatMap((group) => build.groups[group]) : build.groups[name];
+
 /** The drawn edges of one object, each with only the faces of that object. Another object may lie against it. */
 export function objectSides(build: Build, sides: EdgeSides[], name: string): EdgeSides[] {
-  const own = new Set(build.groups[name]);
+  const own = new Set(objectFaces(build, name));
   return sides.flatMap(({ edge, faces }) => {
     const kept = faces.filter((face) => own.has(face));
     return kept.length > 0 ? [{ edge, faces: kept }] : [];

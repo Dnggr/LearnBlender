@@ -50,6 +50,13 @@ describe("canShow", () => {
     expect(asks({ timeline: made(tab, { text: "Click", selectMode: "edge", select: ["wheels"] }, extrude) })).toBe(false);
   });
 
+  it("asks for the objects in Object Mode of a build that names them, also after a select mode", () => {
+    const whole = { ...build, objects: ["table"], objectGroups: { table: ["feet"] } };
+    const can = (more: Partial<Frame>) => canShow(whole, { frame: { ...frame, ...more }, ghost: null });
+    expect([can({ select: ["table"] }), can({ select: ["table"], selectMode: "face" }), can({ select: ["feet"] })]).toEqual([true, true, false]);
+    expect([can({ mode: "edit", select: ["table"] }), can({ mode: "edit", select: ["feet"] })]).toEqual([false, true]);
+  });
+
   it("is false for the shape an animation starts from, which no action names", () => {
     expect(canShow({ ...build, shapes: { table: build.shapes.table } }, { frame: { ...frame, model: "table" }, ghost: null, timeline: made(tab, extrude) })).toBe(false);
   });

@@ -14,8 +14,11 @@ export interface Selecting {
 }
 
 /** Whether the build has the groups, and the look can draw them: without a select mode it knows faces only. */
-export const canSelect = (build: Build, { selectMode, select }: Pick<Selecting, "selectMode" | "select">): boolean =>
-  select.every((name) => (selectMode ? hasGroup(build, name) : Object.hasOwn(build.groups, name) || name === build.rig?.object || name === build.rig?.body));
+export function canSelect(build: Build, { mode, selectMode, select }: Pick<Selecting, "mode" | "selectMode" | "select">): boolean {
+  const { rig, objects = [] } = build;
+  if (mode === "object" && (rig || objects.length > 0)) return select.every((name) => objects.includes(name) || name === rig?.object || name === rig?.body);
+  return select.every((name) => (selectMode ? hasGroup(build, name) : Object.hasOwn(build.groups, name)));
+}
 
 /** How the drawn parts of a shape hang together. Corners and sides are numbered as in its `Surface`. */
 export interface Joints {

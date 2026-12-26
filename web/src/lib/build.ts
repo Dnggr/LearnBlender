@@ -19,8 +19,10 @@ export interface Build {
   edgeGroups?: Record<string, Edge[]>;
   /** Vertex numbers by group name. */
   vertexGroups?: Record<string, number[]>;
-  /** The groups of faces that are an object each, when the model is several objects. See objects.ts. */
+  /** The objects, when the model is several: each is a group of faces, or a name of `objectGroups`. See objects.ts. */
   objects?: string[];
+  /** The groups of faces of each object that is more than one group, by the name of the object. */
+  objectGroups?: Record<string, string[]>;
   /** x, y, z of every vertex in one flat list, by shape name. */
   shapes: Record<string, number[]>;
   /**
@@ -179,10 +181,22 @@ export function parseBuild(value: unknown): Build {
     if (!Array.isArray(named) || named.length === 0 || new Set(named).size !== named.length) return fail(`its ${list} is not a list of different shapes`);
     for (const shape of named) if (typeof shape !== "string" || !Object.hasOwn(shapes, shape)) return fail(`${list} names the shape ${JSON.stringify(shape)}, which it does not have`);
   }
-  const { objects } = value;
+  const { objects, objectGroups = {} } = value;
+  if (!isObject(objectGroups)) return fail("its object groups are not an object");
   if (objects !== undefined) {
     if (!Array.isArray(objects) || objects.length === 0 || new Set(objects).size !== objects.length) return fail("its objects are not a list of different names");
-    for (const name of objects) if (typeof name !== "string" || !Object.hasOwn(groups, name)) return fail(`object ${JSON.stringify(name)} is not a group of faces`);
+    for (const name of objects) if (typeof name !== "string" || !(Object.hasOwn(groups, name) || Object.hasOwn(objectGroups, name))) return fail(`object ${JSON.stringify(name)} is not a group of faces`);
+  }
+  if (value.objectGroups !== undefined && value.rig !== undefined) return fail("it has object groups and a rig");
+  const taken = new Set((Array.isArray(objects) ? objects : []).filter((name) => Object.hasOwn(groups, name)));
+  for (const [name, made] of Object.entries(objectGroups)) {
+    if (!Array.isArray(objects) || !objects.includes(name) || Object.hasOwn(groups, name)) return fail(`its object groups name "${name}", which is a group itself or no object`);
+    if (!Array.isArray(made) || made.length === 0) return fail(`object "${name}" has no list of groups`);
+    for (const group of made) {
+      if (typeof group !== "string" || !Object.hasOwn(groups, group)) return fail(`object "${name}" has the group ${JSON.stringify(group)}, which it does not have`);
+      if (taken.has(group)) return fail(`the group "${group}" is in more than one object`);
+      taken.add(group);
+    }
   }
   const { rig, weights } = value;
   if (rig !== undefined) {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { edgeSides, parseBuild, shapePositions, silhouette } from "./build";
-import { marksParts, objectOutlines, objectSides, picksObjects, type Picking } from "./objects";
+import { marksParts, objectFaces, objectOutlines, objectSides, picksObjects, type Picking } from "./objects";
 import { threeBoxes } from "./objects.fixture";
 
 const pick = (active: string | undefined, ...select: string[]): Picking => ({ mode: "object", select, active });
@@ -58,6 +58,19 @@ describe("objectOutlines", () => {
 });
 
 describe("objectSides", () => {
+  it("draws one outline round an object of several groups, and none between them", () => {
+    const { red, ...others } = threeBoxes().groups;
+    const build = parseBuild({ ...threeBoxes(), groups: { ...others, lid: [red[1]], rest: red.filter((face) => face !== red[1]) }, objects: ["crate", "blue"], objectGroups: { crate: ["lid", "rest"] } });
+    expect(objectFaces(build, "crate").toSorted((a, b) => a - b)).toEqual(red);
+    expect(objectFaces(build, "blue")).toEqual(others.blue);
+    const positions = shapePositions(build, "row");
+    const sides = objectSides(build, edgeSides(build, positions), "crate");
+    expect(sides).toHaveLength(12);
+    expect(sides.every(({ faces }) => faces.length === 2)).toBe(true);
+    // From the front only the front is seen, so its upper edge is in the outline. The one behind it is not.
+    expect(silhouette(build, positions, sides, [0.5, -50, 0.5])).toHaveLength(4);
+  });
+
   it("keeps the edges of one object, with only its own faces, also where another object touches it", () => {
     const build = parseBuild(threeBoxes());
     for (const shape of ["row", "stacked"]) {

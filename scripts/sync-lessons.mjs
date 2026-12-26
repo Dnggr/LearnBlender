@@ -391,14 +391,35 @@ export function validateBuild(build) {
       problems.push(`vertexGroups.${name} uses vertex ${wrong.join(", ")}, which does not exist${among}`);
     }
   }
-  // The groups of faces that are an object each. A lesson selects them in Object Mode.
+  // The objects: a group of faces each, or a name of objectGroups. A lesson selects them in Object Mode.
+  // `parseBuild` in web/src/lib/build.ts has the same rules.
+  const hasGroup = (name) => isObject(build.groups) && Object.hasOwn(build.groups, name);
+  const objectGroups = isObject(build.objectGroups) ? build.objectGroups : {};
   if (build.objects !== undefined) {
     const { objects } = build;
     if (!Array.isArray(objects) || objects.length === 0 || !objects.every(isText) || new Set(objects).size !== objects.length) {
       problems.push("objects must be a non-empty list of different group names");
     } else {
-      for (const name of objects.filter((name) => !Object.hasOwn(isObject(build.groups) ? build.groups : {}, name))) {
+      for (const name of objects.filter((name) => !hasGroup(name) && !Object.hasOwn(objectGroups, name))) {
         problems.push(`objects names ${JSON.stringify(name)}, which is not a group of faces`);
+      }
+    }
+  }
+  if (build.objectGroups !== undefined) {
+    const objects = Array.isArray(build.objects) ? build.objects : [];
+    if (!isObject(build.objectGroups)) problems.push("objectGroups must map the name of an object to its groups of faces");
+    if (build.rig !== undefined) problems.push("objectGroups can't be used with a rig: the viewer takes such a build apart");
+    const taken = new Set(objects.filter(hasGroup));
+    for (const [name, made] of Object.entries(objectGroups)) {
+      if (hasGroup(name)) problems.push(`objectGroups names ${JSON.stringify(name)}, which is a group itself`);
+      else if (!objects.includes(name)) problems.push(`objectGroups names ${JSON.stringify(name)}, which objects does not name`);
+      else if (!Array.isArray(made) || made.length === 0) problems.push(`objectGroups.${name} must be a non-empty list of groups`);
+      else {
+        for (const group of made) {
+          if (!isText(group) || !hasGroup(group)) problems.push(`objectGroups.${name} names ${JSON.stringify(group)}, which is not a group of faces`);
+          else if (taken.has(group)) problems.push(`the group ${JSON.stringify(group)} is in more than one object`);
+          taken.add(group);
+        }
       }
     }
   }
