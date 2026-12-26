@@ -62985,7 +62985,7 @@
       },
       {
         "id": "s2",
-        "text": "Make it half as big: press S, type 0.5 and press Enter. Now it is 0.9 meters long. Always repair the size in Blender and not in Unity. Then every chest in your game is right, not only the one in this scene.",
+        "text": "Make it half as big: press S, type 0.5 and press Enter. Now it is 0.9 meters long. Press the period key on the numpad (View > Frame Selected) to see it larger. Always repair the size in Blender and not in Unity. Then every chest in your game is right, not only the one in this scene.",
         "key": "S",
         "menu": "Object > Transform > Scale",
         "model": "small",
@@ -63010,7 +63010,7 @@
       },
       {
         "id": "s4",
-        "text": "Press Ctrl + A and choose Rotation & Scale. In the sidebar, Rotation is 0 and Scale is 1. Save your file.",
+        "text": "Press Ctrl + A and choose Rotation & Scale. In the sidebar, Rotation is 0 and Scale is 1. Save your file as chest.blend.",
         "key": "Ctrl + A",
         "menu": "Object > Apply > Rotation & Scale",
         "model": "front",
