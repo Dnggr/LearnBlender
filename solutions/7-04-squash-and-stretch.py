@@ -28,7 +28,7 @@ COLORS = {
 }
 PARTS = {"slime": "Slime", "eyes": "Eyes", "pumpkin": "Pumpkin", "stem": "Stem", "face": "Face"}
 # Scale X and Y, Scale Z, and the height over the floor.
-REST, CROUCH, STRETCH, HIGH, SPLAT, OVER = (1, 1, 0), (1.2, 0.7, 0), (0.9, 1.25, 0), (1, 1, TOP), (1.3, 0.6, 0), (0.95, 1.1, 0)
+REST, LOW, CROUCH, STRETCH, HIGH, SPLAT, OVER = (1, 1, 0), (1, 0.7, 0), (1.2, 0.7, 0), (0.9, 1.25, 0), (1, 1, TOP), (1.3, 0.6, 0), (0.95, 1.1, 0)
 HOP = ((1, REST), (7, CROUCH), (10, STRETCH), (17, HIGH), (24, STRETCH), (26, SPLAT), (31, OVER), (37, REST))
 
 
@@ -116,10 +116,12 @@ def pumpkin(keys=HOP, sharp=True, last=END, floor=(10, 24)):
 
 def export(path):
     show = animating.Show(PARTS, COLORS)
-    for name, state in (("rest", REST), ("low", (1, 0.7, 0)), ("crouch", CROUCH), ("stretch", STRETCH), ("high", HIGH), ("splat", SPLAT), ("over", OVER)):
+    for name, state in (("rest", REST), ("low", LOW), ("crouch", CROUCH), ("stretch", STRETCH), ("high", HIGH), ("splat", SPLAT), ("over", OVER)):
         show.shape(name, lambda state=state: standing(state))
+    # Before Shift + H, the Graph Editor draws them all.
+    every = [(channel, axis) for channel in ("location", "rotation_euler", "scale") for axis in "XYZ"]
     for name, sharp in (("hop", False), ("sharp", True)):
-        show.clip(name, "rest", lambda sharp=sharp: slime(HOP, sharp), 1, 37, end=END, obj="Slime", graph=[("location", "Z")])
+        show.clip(name, "rest", lambda sharp=sharp: slime(HOP, sharp), 1, 37, end=END, obj="Slime", graph=every if name == "hop" else [("location", "Z")])
     with show.second_scene():
         show.clip("pumpkin", "pumpkin", pumpkin, 1, 37, end=END, obj="Pumpkin")
     show.write(path)
@@ -193,27 +195,35 @@ def prove_timeline(lesson):
         pose(obj, state)
         animating.insert_key()
 
-    for name, frame, state in (("s1", 1, REST), ("s2", 7, CROUCH), ("s3", 10, STRETCH), ("s4", 17, HIGH)):
+    for name, frame, state in (("s1", 1, REST), ("s3", 7, CROUCH), ("s4", 10, STRETCH), ("s5", 17, HIGH)):
+        if name == "s3":
+            scene.frame_set(frame)
+            pose(obj, LOW)
+            step.at("s2")
         key(frame, state)
         step.at(name)
     animating.copy_diamond(10, 14)
     scene.frame_set(24)
-    step.at("s5")
-    key(26, SPLAT)
     step.at("s6")
-    key(31, OVER)
-    animating.copy_diamond(1, 36)
+    key(26, SPLAT)
     step.at("s7")
+    key(31, OVER)
+    step.at("s8")
+    animating.copy_diamond(1, 36)
+    scene.frame_set(37)
+    step.at("s9")
+    step.at("s10")
     with animating.graph_editor():
         height = animating.curve_of(obj, "location", "Z")
         height.group.show_expanded_graph = True
         for curve in animating.curves_of(obj):
             curve.select = curve == height
+        step.at("s11")
         bpy.ops.graph.hide(unselected=True)
-        step.at("s8")
+        step.at("s12")
         animating.select_keys(obj, ("location", "Z"), frames=(10, 24))
         bpy.ops.graph.handle_type(type="VECTOR")
-        step.at("s9")
+        step.at("s13")
     return step.done()
 
 

@@ -25,17 +25,28 @@
     },
     {
       "id": "s2",
-      "text": "Before a jump comes a crouch. It tells the player what will happen. Go to frame 7. Press S, then Z, 0.7 and Enter. Now the slime is smaller, and that looks wrong: a soft body keeps its size, so it gets wider when it gets flat. Press S, then Shift + Z, 1.2 and Enter. Shift + Z means all directions but Z. Press I.",
-      "key": "S, Shift + Z",
+      "text": "Before a jump comes a crouch. It tells the player what will happen. Go to frame 7. Hold the mouse over the viewport. Press S, then Z, 0.7 and Enter. The slime is lower, but it looks smaller, and that is wrong.",
+      "key": "S, Z",
+      "menu": "Object > Transform > Scale",
+      "model": "low",
+      "mode": "object",
+      "select": ["slime"],
+      "active": "slime",
+      "timeline": { "frame": 7, "start": 1, "end": 36, "keys": [1], "selected": [1], "point": ["playhead"] }
+    },
+    {
+      "id": "s3",
+      "text": "A soft body keeps its size, so it gets wider when it gets flat. Press S, then Shift + Z, 1.2 and Enter. Shift + Z means all directions but Z. Press I.",
+      "key": "S, Shift + Z, I",
       "menu": "Object > Transform > Scale",
       "model": "crouch",
       "mode": "object",
       "select": ["slime"],
       "active": "slime",
-      "timeline": { "frame": 7, "start": 1, "end": 36, "keys": [1, 7], "selected": [7], "point": ["playhead"] }
+      "timeline": { "frame": 7, "start": 1, "end": 36, "keys": [1, 7], "selected": [7] }
     },
     {
-      "id": "s3",
+      "id": "s4",
       "text": "At frame 10 it leaves the floor. It is long now, because it is fast. Go to frame 10. Press Alt + S, and it has its real size again. Press S, Z, 1.25 and Enter. Then press S, Shift + Z, 0.9 and Enter. Press I. This is called stretch, and the crouch was squash.",
       "key": "Alt + S, S",
       "menu": "Object > Clear > Scale",
@@ -46,7 +57,7 @@
       "timeline": { "frame": 10, "start": 1, "end": 36, "keys": [1, 7, 10], "selected": [10], "point": ["playhead"] }
     },
     {
-      "id": "s4",
+      "id": "s5",
       "text": "At the top it is slow, so it has its normal form. Go to frame 17. Press Alt + S. Press G, Z, 1.5 and Enter. Press I. Now drag the playhead from frame 1 to 17. You see the whole jump.",
       "key": "G, Z",
       "menu": "Object > Transform > Move",
@@ -57,7 +68,7 @@
       "timeline": { "frame": 17, "start": 1, "end": 36, "keys": [1, 7, 10, 17], "selected": [17], "point": ["playhead"] }
     },
     {
-      "id": "s5",
+      "id": "s6",
       "text": "On the way down it gets long again. You have this pose already. In the Timeline, click the diamond at frame 10, so that only this one is selected. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. This is the moment when the slime touches the floor.",
       "key": "Shift + D",
       "model": "stretch",
@@ -67,7 +78,7 @@
       "timeline": { "frame": 24, "start": 1, "end": 36, "keys": [1, 7, 10, 17, 24], "selected": [24], "point": [10, "playhead"] }
     },
     {
-      "id": "s6",
+      "id": "s7",
       "text": "Two frames later the floor has stopped it, and it gets really flat. Go to frame 26. Press Alt + S. Press S, Z, 0.6 and Enter. Then press S, Shift + Z, 1.3 and Enter. Press I. The harder the landing, the flatter the pose.",
       "key": "S, Shift + Z",
       "menu": "Object > Transform > Scale",
@@ -78,20 +89,41 @@
       "timeline": { "frame": 26, "start": 1, "end": 36, "keys": [1, 7, 10, 17, 24, 26], "selected": [26], "point": ["playhead"] }
     },
     {
-      "id": "s7",
-      "text": "Jelly swings back. Go to frame 31. Press Alt + S. Press S, Z, 1.1 and Enter. Then press S, Shift + Z, 0.95 and Enter. Press I. For the end, copy the diamond at frame 1 with Shift + D, 36 and Enter. It lands at frame 37, and the loop is closed.",
+      "id": "s8",
+      "text": "Jelly swings back. Go to frame 31. Press Alt + S. Press S, Z, 1.1 and Enter. Then press S, Shift + Z, 0.95 and Enter. Press I.",
       "key": "Alt + S, S",
       "menu": "Object > Clear > Scale",
       "model": "over",
       "mode": "object",
       "select": ["slime"],
       "active": "slime",
-      "timeline": { "frame": 31, "start": 1, "end": 36, "keys": [1, 7, 10, 17, 24, 26, 31, 37], "selected": [37], "point": ["playhead", 1] }
+      "timeline": { "frame": 31, "start": 1, "end": 36, "keys": [1, 7, 10, 17, 24, 26, 31], "selected": [31], "point": ["playhead"] }
     },
     {
-      "id": "s8",
-      "text": "Play it. The slime hops, but it is slow at the floor, as if it were in water. You know why from the last lesson. Hold the mouse over the Timeline and press Ctrl + Tab. Open Object Transforms in the list with its small arrow, and click Z Location. Press Shift + H with the mouse over the curves, then Home. The curve is flat at frame 10 and at frame 24.",
-      "key": "Ctrl + Tab, Shift + H",
+      "id": "s9",
+      "text": "Close the loop. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 36 and press Enter. The copy is at frame 37. Drag the playhead there: the slime is as it was in frame 1.",
+      "key": "Shift + D",
+      "model": "rest",
+      "mode": "object",
+      "select": ["slime"],
+      "active": "slime",
+      "timeline": { "frame": 37, "start": 1, "end": 36, "keys": [1, 7, 10, 17, 24, 26, 31, 37], "selected": [37], "point": [1] }
+    },
+    {
+      "id": "s10",
+      "text": "Hold the mouse over the viewport and press Space. The slime hops, but it is slow at the floor, as if it were in water. You know why from the last lesson. Press Space to stop.",
+      "key": "Space",
+      "model": "rest",
+      "mode": "object",
+      "select": ["slime"],
+      "active": "slime",
+      "clip": "hop",
+      "timeline": { "start": 1, "end": 36, "keys": [1, 7, 10, 17, 24, 26, 31, 37], "selected": [37] }
+    },
+    {
+      "id": "s11",
+      "text": "Drag the top edge of the Timeline up, so that it has half of the window. Hold the mouse over it and press Ctrl + Tab. Open Object Transforms in the list with its small arrow, and click Z Location.",
+      "key": "Ctrl + Tab",
       "model": "rest",
       "mode": "object",
       "select": ["slime"],
@@ -105,9 +137,39 @@
           { "name": "Slime", "depth": 0, "open": true },
           { "name": "SlimeAction", "depth": 1, "open": true },
           { "name": "Object Transforms", "depth": 2, "open": true, "point": "arrow" },
+          { "name": "X Location", "depth": 3, "axis": "x" },
+          { "name": "Y Location", "depth": 3, "axis": "y" },
+          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true, "point": "name" },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x" },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y" },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z" },
+          { "name": "X Scale", "depth": 3, "axis": "x" },
+          { "name": "Y Scale", "depth": 3, "axis": "y" },
+          { "name": "Z Scale", "depth": 3, "axis": "z" }
+        ]
+      }
+    },
+    {
+      "id": "s12",
+      "text": "Hold the mouse over the curves. Press Shift + H, then Home. The curve is flat at frame 10 and at frame 24. That is why the slime is slow there.",
+      "key": "Shift + H, Home",
+      "menu": "Channel > Hide Unselected Curves",
+      "model": "rest",
+      "mode": "object",
+      "select": ["slime"],
+      "active": "slime",
+      "clip": "hop",
+      "graph": true,
+      "timeline": {
+        "keys": [1, 7, 10, 17, 24, 26, 31, 37],
+        "selected": [37],
+        "rows": [
+          { "name": "Slime", "depth": 0, "open": true },
+          { "name": "SlimeAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
           { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
           { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
-          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true, "point": "name" },
+          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true },
           { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
           { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
           { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "hidden": true },
@@ -118,7 +180,7 @@
       }
     },
     {
-      "id": "s9",
+      "id": "s13",
       "text": "Click the keyframe at frame 10. Hold Shift and click the one at frame 24. Press V and choose Vector. Now the curve has two sharp corners. The slime leaves the floor at once, hangs at the top for a moment, and comes down faster and faster.",
       "key": "V",
       "menu": "Key > Handle Type > Vector",
@@ -131,7 +193,6 @@
       "timeline": {
         "keys": [1, 7, 10, 17, 24, 26, 31, 37],
         "selected": [10, 24],
-        "point": [10, 24],
         "rows": [
           { "name": "Slime", "depth": 0, "open": true },
           { "name": "SlimeAction", "depth": 1, "open": true },
@@ -157,7 +218,7 @@
       "models": ["rest"],
       "how": "One object, and only Location Z and Scale have a reason to change. Flat means wide, and long means thin. The body never gets larger or smaller.",
       "faces": ["slime"],
-      "step": "s2",
+      "step": "s3",
       "make": [
         {
           "text": "At frame 7, make it lower. Now it looks smaller.",
@@ -196,7 +257,7 @@
       "key": "S, Shift + Z",
       "menu": "Object > Transform > Scale",
       "faces": ["slime"],
-      "step": "s6"
+      "step": "s7"
     },
     {
       "id": "crouched",
@@ -207,7 +268,7 @@
       "key": "S, Shift + Z",
       "menu": "Object > Transform > Scale",
       "faces": ["slime"],
-      "step": "s2"
+      "step": "s3"
     },
     {
       "id": "long",
@@ -218,7 +279,7 @@
       "key": "S, Shift + Z",
       "menu": "Object > Transform > Scale",
       "faces": ["slime"],
-      "step": "s3"
+      "step": "s4"
     },
     {
       "id": "top",
@@ -229,7 +290,7 @@
       "key": "G, Z",
       "menu": "Object > Transform > Move",
       "faces": ["slime"],
-      "step": "s4"
+      "step": "s5"
     },
     {
       "id": "swing",
@@ -240,13 +301,13 @@
       "key": "S, Shift + Z",
       "menu": "Object > Transform > Scale",
       "faces": ["slime"],
-      "step": "s7"
+      "step": "s8"
     }
   ],
   "exerciseModel": "pumpkin",
   "exerciseClip": "pumpkin",
   "exerciseFromNothing": true,
-  "exercise": "Make a pumpkin that hops. Start with a new file. Any round shape is enough, but its origin must be at the bottom. Give it the name Pumpkin. Use the frames of the slime: it crouches at 7, leaves the floor at 10, is at least 0.5 m high at 17, touches the floor at 24 and is flat at 26. At 37 it is as in frame 1. Between 26 and 37 you decide. It must leave the floor fast and land fast. Set End so that the loop has no double picture. When you are done, press Check my work.",
+  "exercise": "Make a pumpkin that hops. Start with a new file. Any round shape is enough, but its origin must be at the bottom, on the floor. Move the shape up in Edit Mode, and the origin stays where it is. Give it the name Pumpkin. Use the frames of the slime: it crouches at 7, leaves the floor at 10, is at least 0.5 m high at 17, touches the floor at 24 and is flat at 26. At 37 it is as in frame 1. Between 26 and 37 you decide. It must leave the floor fast and land fast. Set End so that the loop has no double picture. When you are done, press Check my work.",
   "mistakes": [
     {
       "problem": "It gets flat from both sides, and its feet leave the floor.",
@@ -335,7 +396,7 @@
   ],
   "hints": [
     "Do it in the order of the lesson: first all poses with I, then the copies in the Timeline, and at last the two sharp corners in the Graph Editor.",
-    "For the pumpkin, add a UV sphere and press S, Z, 0.8. Put its lowest point on the floor. Set the origin there with the 3D cursor, and press Ctrl + A > Scale. Now its scale is 1.",
+    "For the pumpkin, add a UV sphere. Press S, Z, 0.8 and Enter. Press Ctrl + A and choose Scale. Press Tab for Edit Mode, press A, then G, Z, 0.8 and Enter. Press Tab again. The body moved up, but its origin stayed on the floor. Now the origin is at its bottom.",
     "Press N and open the Item tab. There you can type all numbers. For each pose: Scale X and Y, Scale Z, and at frame 17 Location Z. Hold the mouse over the viewport and press I."
   ],
   "selfCheck": [
