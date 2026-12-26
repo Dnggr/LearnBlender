@@ -291,6 +291,40 @@ class AddonTests(unittest.TestCase):
         self.assertEqual(bpy.context.mode, "OBJECT")
         self.assertEqual(bpy.context.selected_objects, [bpy.data.objects["Slab"]])
 
+    def test_load_starter_while_a_linked_collection_is_active(self):
+        # Nothing can be put into a collection of another file, so the starter goes into the scene.
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "library.blend"
+            bpy.data.libraries.write(str(path), {bpy.data.collections.new("Linked")})
+            bpy.data.collections.remove(bpy.data.collections["Linked"])
+            with bpy.data.libraries.load(str(path), link=True) as (_source, target):
+                target.collections = ["Linked"]
+            bpy.context.scene.collection.children.link(target.collections[0])
+            layer = bpy.context.view_layer
+            layer.active_layer_collection = layer.layer_collection.children["Linked"]
+            self.assertIsNotNone(bpy.context.collection.library)
+            self.assertEqual(bpy.ops.blearn.load_starter(), {"FINISHED"})
+        self.assertEqual(bpy.context.selected_objects, [bpy.data.objects["Slab"]])
+        self.assertIn("Slab", bpy.context.scene.collection.objects)
+
+    def test_a_starter_that_cannot_be_read_is_told_and_leaves_the_scene(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "starter.blend"
+            path.write_bytes(b"half a download")
+            fake = mock.Mock()
+            with mock.patch.object(ui.lessons, "starter_path", return_value=path):
+                self.assertEqual(ui.BLEARN_OT_load_starter.execute(fake, bpy.context), {"CANCELLED"})
+        self.assertEqual(fake.report.call_args.args, ({"ERROR"}, "The starter file can't be read. Install the Blearn extension again"))
+        self.assertEqual(len(bpy.context.scene.objects), 0)
+
+    def test_a_lesson_without_a_starter_says_so(self):
+        for lesson, message in (("1-03-add-objects", "This lesson has no starter file"), (LESSON_ID, "The starter file is missing. Install the Blearn extension again")):
+            bpy.context.window_manager.blearn_lesson = lesson
+            said = mock.Mock()
+            with mock.patch.object(lessons, "LESSONS", ROOT / "nowhere"):
+                self.assertFalse(ui.BLEARN_OT_load_starter.poll.__func__(said, bpy.context))
+            said.poll_message_set.assert_called_once_with(message)
+
     def test_a_starter_brings_all_its_clips_and_they_stay_in_the_file(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "starter.blend"

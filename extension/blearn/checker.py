@@ -1,5 +1,7 @@
 """Runs the checks of one lesson against the current scene."""
 
+import traceback
+
 from . import arena_rules, ground_rules, kit_rules, lod_rules, node_rules, palette_rules  # noqa: F401  they only add their rules to RULES
 from .animation_rules import nothing_to_judge
 from .curve_rules import is_a_curve
@@ -36,7 +38,11 @@ def run_checks(context, lesson: dict) -> list[dict]:
 def check_now(context, check: dict) -> tuple[bool, str, Place | None]:
     """What one check says about the scene as it is now, and where the problem is when it knows."""
     ok, detail = result = _run_check(context, check)
-    return ok, detail, None if ok else place_of(context, check, result)
+    try:
+        return ok, detail, None if ok else place_of(context, check, result)
+    except Exception:  # what the check says counts, also without the button Show me
+        traceback.print_exc()
+        return ok, detail, None
 
 
 def summarize(results: list[dict]) -> tuple[int, int]:
@@ -45,6 +51,14 @@ def summarize(results: list[dict]) -> tuple[int, int]:
 
 
 def _hint(context, check: dict, checks: list[dict]) -> str:
+    try:
+        return _advice(context, check, checks)
+    except Exception:  # too much advice is better than no result at all
+        traceback.print_exc()
+        return check.get("hint", "")
+
+
+def _advice(context, check: dict, checks: list[dict]) -> str:
     """The lesson's advice for a failed check.
 
     A rule that never got a mesh or a collection to look at has nothing to advise on,
@@ -87,4 +101,5 @@ def _run_check(context, check: dict) -> Result:
     try:
         return rule(context, **arguments)
     except Exception as error:  # one broken check must not hide the others
+        traceback.print_exc()
         return False, f"This check could not run: {error}"

@@ -90,22 +90,33 @@ class BLEARN_OT_load_starter(bpy.types.Operator):
     @classmethod
     def poll(cls, context):
         lesson = _selected_lesson(context)
-        return lesson is not None and lessons.starter_path(lesson) is not None
+        if lesson is None:
+            return False
+        if lessons.starter_path(lesson):
+            return True
+        cls.poll_message_set("The starter file is missing. Install the Blearn extension again" if lesson.get("starter") else "This lesson has no starter file")
+        return False
 
     def execute(self, context):
         path = lessons.starter_path(_selected_lesson(context))
         if context.mode != "OBJECT":
             bpy.ops.object.mode_set(mode="OBJECT")
-        with bpy.data.libraries.load(str(path), link=False) as (source, target):
-            target.objects = source.objects
-            # Clips that no object plays right now. The others come with their object.
-            target.actions = source.actions
-            names = list(source.objects)
+        try:
+            with bpy.data.libraries.load(str(path), link=False) as (source, target):
+                target.objects = source.objects
+                # Clips that no object plays right now. The others come with their object.
+                target.actions = source.actions
+                names = list(source.objects)
+        except OSError:
+            self.report({"ERROR"}, "The starter file can't be read. Install the Blearn extension again")
+            return {"CANCELLED"}
 
         for obj in context.selected_objects:
             obj.select_set(False)
+        # Nothing can be put into a collection that is linked from another file.
+        collection = context.collection if context.collection.is_editable else context.scene.collection
         for obj in target.objects:
-            context.collection.objects.link(obj)
+            collection.objects.link(obj)
             obj.select_set(True)
             context.view_layer.objects.active = obj
         for action in target.actions:
