@@ -414,6 +414,19 @@ def prove_checks(lesson):
         only_failures(lesson, "wall with two strips joined", {"no_ngons": "1 face has more than 4 sides"})
     )
 
+    # The whole top pulled up, and the gaps deleted from it: nothing closes the wall below them.
+    wall = build_wall(raised=range(7))
+    mesh = bmesh.new()
+    mesh.from_mesh(wall.data)
+    top = max(vert.co.z for vert in mesh.verts)
+    left, right = (end(vert.co.x for vert in mesh.verts) for end in (min, max))
+    # A gap has a top, a front and a back above the old top of the wall.
+    above = [(face, (face.calc_center_median().x - left) / (right - left) * 7) for face in mesh.faces if face.calc_center_median().z > top - BATTLEMENT_HEIGHT + 1e-4]
+    bmesh.ops.delete(mesh, geom=[face for face, strip in above if 0 < strip < 7 and int(strip) % 2], context="FACES")
+    mesh.to_mesh(wall.data)
+    mesh.free()
+    proofs.append(only_failures(lesson, "wall with the gaps deleted from a raised top", {"no_holes": "The surface has a hole or a gap in it"}))
+
     # Copying the steps must not be enough to pass the exercise.
     build_bookshelf().name = "Wall"
     proofs.append(

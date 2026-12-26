@@ -581,7 +581,7 @@ def slot_of_parts(hammer, slots):
 KEYS = {
     "An object named Hammer exists": "exists",
     "It is the hammer from the starter file": "shape",
-    "Two slots, with a material in each": "slots",
+    "Two slots, each with a material of its own": "slots",
     "Every slot is used by some faces": "used",
     "The head is iron": "head",
     "The ring at the lower end is iron": "ring",

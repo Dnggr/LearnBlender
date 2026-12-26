@@ -11794,16 +11794,17 @@
         "label": "Rests on 4 feet of equal length",
         "name": "Bench",
         "count": 4,
-        "hint": "Is only one leg missing? In Edit Mode, press 3, click its corner square under the slab and extrude it 0.7 m. Is one leg longer or shorter than the others? Press Ctrl + Z until the legs are gone, select all four corner squares under the slab and extrude them in one go. If that also undid your backrest, make it again afterward."
+        "min_length": 0.56,
+        "hint": "Is only one leg missing? In Edit Mode, press 3, click its corner square under the slab and extrude it 0.7 m. Is one leg longer or shorter than the others, or are all four too short? Press Ctrl + Z until the legs are gone, select all four corner squares under the slab and extrude them 0.7 m in one go. If that also undid your backrest, make it again afterward."
       },
       {
         "rule": "top_coverage",
         "label": "A backrest along a long edge",
         "name": "Bench",
         "at_most": 0.2,
-        "min_height": 0.3,
+        "min_height": 0.48,
         "along_long_side": true,
-        "hint": "A bench needs a backrest along one long edge only. If it is along a short edge or too low, or if you pulled up both long edges or the whole top, press Ctrl + Z until the top is flat again. Then, in Edit Mode with face select on, select only the three faces along one long edge of the top, press E, type 0.6 and press Enter."
+        "hint": "A bench needs a backrest along one long edge only. If it is along a short edge, too short or too low, or if you pulled up both long edges or the whole top, press Ctrl + Z until the top is flat again. Then, in Edit Mode with face select on, select only the three faces along one long edge of the top, press E, type 0.6 and press Enter."
       },
       {
         "rule": "no_doubled_vertices",
@@ -13988,7 +13989,7 @@
         "fix": "In Object Mode, click the old wall and press Delete. Then click the new one, press F2 and name it Wall."
       }
     ],
-    "exercise": "Now build a piece of castle wall, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the board. The new file has closed the sidebar, so press N again. Load a fresh starter board. The board is the wall.\n- Give it four battlements, the blocks along the top that archers hide behind.\n- They are 0.2 m high and all equally wide.\n- Between them are three equal gaps, and the wall starts and ends with a battlement.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Wall.",
+    "exercise": "Now build a piece of castle wall, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the board. The new file has closed the sidebar, so press N again. Load a fresh starter board. The board is the wall.\n- Give it four battlements, the blocks along the top that archers hide behind.\n- They are 0.2 m high and all equally wide.\n- Between them are three equal gaps, and the wall starts and ends with a battlement.\n- The wall has no holes.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Wall.",
     "exerciseModel": "wall",
     "starter": "starter.blend",
     "checks": [
@@ -14024,6 +14025,12 @@
         "name": "Wall",
         "both_ends": true,
         "hint": "If the wall ends flat, you made too many cuts or left out the last strip. Four battlements and three gaps are seven strips, and that takes six cuts. If the first or last battlement has a different width, the cuts slid along with your mouse. Press Ctrl + Z until the cuts are gone. Cut again, click left once and then click right. If one gap is wider than the others, a battlement is missing there. Leave exactly one strip between two battlements."
+      },
+      {
+        "rule": "no_holes",
+        "label": "The surface is closed, without holes or hidden faces",
+        "name": "Wall",
+        "hint": "If you deleted faces, press Ctrl + Z until they are back. Do not delete the gaps: pull up only the first, third, fifth and seventh strip. If no face is missing, E and then Esc or right-click left extra faces. In Edit Mode, press A, then M, and choose By Distance. If that does not help, delete the wall and load a fresh starter board."
       }
     ],
     "hints": [
@@ -27736,10 +27743,10 @@
       },
       {
         "rule": "material_slots",
-        "label": "Two slots, with a material in each",
+        "label": "Two slots, each with a material of its own",
         "name": "Hammer",
         "count": 2,
-        "hint": "Press Tab until you are in Object Mode, and click the hammer. The list at the top of the Material tab must have two rows, each with a name. Too few rows? Press the plus button. A row without a name is empty: click it and press New, or press the minus button if you don't need it. Too many rows? Click one you don't need and press the minus button. Its faces move to another row, so look at the other checks again after that."
+        "hint": "Press Tab until you are in Object Mode, and click the hammer. The list at the top of the Material tab must have two rows, each with a name. Too few rows? Press the plus button. A row without a name is empty: click it and press New, or press the minus button if you don't need it. The same name in both rows? Click one of them, press the X beside the name and press New. Too many rows? Click one you don't need and press the minus button. Its faces move to another row, so look at the other checks again after that."
       },
       {
         "rule": "material_slots_used",
@@ -30670,7 +30677,7 @@
         "fix": "The second crate is called Crate.001, and the check looks for Crate. Look at the list of names at the top right of the window. Double-click Crate there, type Old crate and press Enter. Then double-click Crate.001, type Crate and press Enter."
       }
     ],
-    "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. Click it first, so that your work goes on the crate.\n- Give it a new material of its own and put the picture crate.png on it.\n- Every side of the crate shows the whole picture, once and from edge to edge.\n- Wood is dull, so set Roughness to 0.7 or more.\n- Choose File > External Data > Pack Resources again, so that this picture is in the file too.\nThis picture is not like the bricks: it shows one whole side of a crate, with its frame. You know two rows of the U menu now. Which one always does that?",
+    "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. Click it first, so that your work goes on the crate.\n- Give it a new material of its own and put the picture crate.png on it.\n- Every side of the crate shows the whole picture, once and from edge to edge.\n- Wood is dull, so set Roughness to 0.7 or more. It is not a metal, so Metallic stays at 0.\n- Choose File > External Data > Pack Resources again, so that this picture is in the file too.\nThis picture is not like the bricks: it shows one whole side of a crate, with its frame. You know two rows of the U menu now. Which one always does that?",
     "exerciseModel": "crate",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -30722,7 +30729,7 @@
           "#835932",
           "#926439"
         ],
-        "hint": "Click the crate and open the Material tab. No material yet? Press New. Click the dot beside Base Color and choose Image Texture. Press Open and choose crate.png. Step 2 of this lesson has a button to save it again. If another picture is there, click the folder icon in the row with its name and choose crate.png. Then the crate needs a UV map: press Tab, A and U."
+        "hint": "Click the crate and open the Material tab. No material yet? Press New. Click the dot beside Base Color and choose Image Texture. Press Open and choose crate.png. Step 2 of this lesson has a button to save it again. If another picture is there, click the folder icon in the row with its name and choose crate.png. Color Space, below the name, must be sRGB. Then the crate needs a UV map: press Tab, A and U."
       },
       {
         "rule": "uv_whole_picture",
@@ -30737,12 +30744,27 @@
         "setting": "Roughness",
         "at_least": 0.7,
         "hint": "Click the crate and open the Material tab. Click the middle of the number beside Roughness, type 0.8 and press Enter. No material yet? Then press New first."
+      },
+      {
+        "rule": "material_setting",
+        "label": "The wood is not a metal",
+        "name": "Crate",
+        "setting": "Metallic",
+        "at_most": 0.1,
+        "hint": "Click the crate and open the Material tab. Click the middle of the number beside Metallic, type 0 and press Enter. No material yet? Then press New first."
+      },
+      {
+        "rule": "image_kept",
+        "label": "The picture is packed into the Blender file",
+        "name": "Crate",
+        "packed": true,
+        "hint": "Put crate.png on the crate first. Then choose File > External Data > Pack Resources. Do this again when you have opened another picture after that."
       }
     ],
     "hints": [
       "The wall needed bricks of the right size, no matter where the picture starts and ends. The crate needs the opposite. The frame in the picture must end exactly where the side ends. All six sides are squares, and so is the picture.",
       "Make the material as you did for the wall: New, the dot beside Base Color, Image Texture, Open. This time choose crate.png. Then go into Edit Mode, select everything and open the U menu. One row there gives every face the whole picture. On the wall that was wrong, because the wall has no square sides.",
-      "Click the crate. In the Material tab, press New. Click the dot beside Base Color and choose Image Texture. Press Open, click Downloads on the left, click crate.png and press Open Image. Click the middle of the number beside Roughness, type 0.8 and press Enter. Move the mouse over the viewport and press Tab. Press A, then U, and choose Reset. Press Tab again."
+      "Click the crate. In the Material tab, press New. Click the dot beside Base Color and choose Image Texture. Press Open, click Downloads on the left, click crate.png and press Open Image. Click the middle of the number beside Roughness, type 0.8 and press Enter. Move the mouse over the viewport and press Tab. Press A, then U, and choose Reset. Press Tab again. Choose File > External Data > Pack Resources."
     ],
     "cards": [
       {
@@ -34216,9 +34238,10 @@
       },
       {
         "rule": "image_own",
-        "label": "The milestone has a picture of its own",
+        "label": "The milestone has a picture of its own, 1024 by 1024 pixels",
         "name": "Milestone",
-        "hint": "The stone needs its own picture, not the one of another model. Click the stone and go to Shading. On its Image Texture node, press the X beside the name of the picture. Then press New and bake again."
+        "size": 1024,
+        "hint": "The stone needs its own picture, not the one of another model. Click the stone and go to Shading. On its Image Texture node, press the X beside the name of the picture. Then press New, set Width and Height to 1024 and bake again."
       },
       {
         "rule": "image_kept",
@@ -37381,10 +37404,11 @@
       },
       {
         "rule": "image_own",
-        "label": "Stone low has a normal map of its own",
+        "label": "Stone low has a normal map of its own, 1024 by 1024 pixels",
         "name": "Stone low",
         "use": "normal",
-        "hint": "The stone needs its own picture, not the one of the door. Click Stone low and go to Shading. On its Image Texture node, press the X beside the name of the picture. Then press New, choose Non-Color and bake again."
+        "size": 1024,
+        "hint": "The stone needs its own picture, not the one of the door. Click Stone low and go to Shading. On its Image Texture node, press the X beside the name of the picture. Then press New, set Width and Height to 1024, choose Non-Color and bake again."
       },
       {
         "rule": "image_kept",

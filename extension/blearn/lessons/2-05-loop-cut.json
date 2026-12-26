@@ -306,7 +306,7 @@
       "fix": "In Object Mode, click the old wall and press Delete. Then click the new one, press F2 and name it Wall."
     }
   ],
-  "exercise": "Now build a piece of castle wall, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the board. The new file has closed the sidebar, so press N again. Load a fresh starter board. The board is the wall.\n- Give it four battlements, the blocks along the top that archers hide behind.\n- They are 0.2 m high and all equally wide.\n- Between them are three equal gaps, and the wall starts and ends with a battlement.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Wall.",
+  "exercise": "Now build a piece of castle wall, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the board. The new file has closed the sidebar, so press N again. Load a fresh starter board. The board is the wall.\n- Give it four battlements, the blocks along the top that archers hide behind.\n- They are 0.2 m high and all equally wide.\n- Between them are three equal gaps, and the wall starts and ends with a battlement.\n- The wall has no holes.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Wall.",
   "exerciseModel": "wall",
   "starter": "starter.blend",
   "checks": [
@@ -342,6 +342,12 @@
       "name": "Wall",
       "both_ends": true,
       "hint": "If the wall ends flat, you made too many cuts or left out the last strip. Four battlements and three gaps are seven strips, and that takes six cuts. If the first or last battlement has a different width, the cuts slid along with your mouse. Press Ctrl + Z until the cuts are gone. Cut again, click left once and then click right. If one gap is wider than the others, a battlement is missing there. Leave exactly one strip between two battlements."
+    },
+    {
+      "rule": "no_holes",
+      "label": "The surface is closed, without holes or hidden faces",
+      "name": "Wall",
+      "hint": "If you deleted faces, press Ctrl + Z until they are back. Do not delete the gaps: pull up only the first, third, fifth and seventh strip. If no face is missing, E and then Esc or right-click left extra faces. In Edit Mode, press A, then M, and choose By Distance. If that does not help, delete the wall and load a fresh starter board."
     }
   ],
   "hints": [
