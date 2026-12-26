@@ -28,6 +28,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import panels  # noqa: E402
 
 LESSON_ID = "2-08-array"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -1161,6 +1162,12 @@ def check_hotspots(lesson):
     }
 
 
+def prove_panels(lesson):
+    """The Properties editor in the steps is what Blender has after them, and before Apply. Returns a summary line."""
+    scenes = {"s5": build_section, "s6": build_three, "s7": build_apart, "s8": build_metres, "s9": build_touching, "s10": build_five, "s15": build_merged, "s16": build_merged}
+    return panels.assert_panels(lesson, scenes)
+
+
 def time_checks(lesson):
     """How long the checks take on a column with many faces. Returns a summary line."""
     column = build_column()
@@ -1194,6 +1201,7 @@ def main():
         *prove_fixes(lesson),
         *prove_keys(),
         *prove_facts(),
+        prove_panels(lesson),
         time_checks(lesson),
     ]
     on_surface = check_hotspots(lesson)

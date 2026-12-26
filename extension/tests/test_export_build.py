@@ -7,6 +7,7 @@ import random
 import sys
 import tempfile
 import unittest
+from math import radians
 from pathlib import Path
 
 import bmesh
@@ -16,6 +17,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "solutions"))
 
 import common  # noqa: E402
+import panels  # noqa: E402
 
 
 def near(a, b):
@@ -473,6 +475,50 @@ class ObjectsTests(unittest.TestCase):
         bpy.data.objects["Red"].hide_set(True)
         found = {row["name"]: row for row in common.outliner_rows()}
         self.assertEqual((found["Yellow"]["depth"], found["Red"]["hidden"]), (3, "eye"))
+
+    def test_reads_and_proves_a_panel(self):
+        add_cubes()
+        obj = bpy.data.objects["Red"]
+        bpy.context.view_layer.objects.active = obj
+        mirror = obj.modifiers.new("Mirror", "MIRROR")
+        mirror.use_clip = True
+        axis = {"label": "Axis", "buttons": ["X", "Y", "Z"], "on": ["X"]}
+        clip, merge = {"name": "Clipping", "tick": True}, {"label": "Merge", "tick": True, "number": "0.001 m"}
+        head, more = {"header": "Mirror"}, {"more": True}
+        found = panels.rows_of("Modifiers")
+        self.assertEqual(found[:3], [{"button": "Add Modifier"}, head, axis])
+
+        def shown(*rows, tab="Modifiers"):
+            return {"panel": {"tab": tab, "rows": list(rows)}}
+
+        self.assertEqual(panels.assert_panel({"id": "s1"}), 0)
+        self.assertEqual(panels.assert_panel(shown(head, {**axis, "point": True}, more, clip, merge, more)), 6)
+        self.refuses("leaves out rows without a sign before", panels.assert_panel, shown(head, axis, clip, more), "step 1")
+        self.refuses("leaves out rows without a sign at its end", panels.assert_panel, shown(head, axis))
+        self.refuses("has a sign for more rows before", panels.assert_panel, shown(head, more, axis, more))
+        self.refuses("shows the row", panels.assert_panel, shown(head, more, merge, clip, more))
+        self.refuses("shows the row", panels.assert_panel, shown(head, axis, more, {**clip, "name": "Clip"}, more))
+        self.refuses("shows the tab Wrench", panels.assert_panel, shown(head, tab="Wrench"))
+        mirror.use_clip = False
+        self.refuses("shows the row {'name': 'Clipping', 'tick': True}", panels.assert_panel, shown(head, axis, more, clip, more))
+        mirror.show_on_cage = False
+        self.refuses("On Cage, and it is off", panels.assert_panel, shown({**head, "point": "cage"}, more))
+        # A lesson and its scenes must name the same steps.
+        self.refuses("there is a scene for", panels.assert_panels, {"steps": [{"id": "s1", **shown(head, more)}]}, {})
+
+    def test_reads_the_rows_of_a_constraint_from_its_script(self):
+        bpy.ops.object.armature_add()
+        rig = bpy.context.object
+        rig.data.bones.active = rig.data.bones[0]
+        limit = rig.pose.bones[0].constraints.new("LIMIT_ROTATION")
+        limit.use_limit_x, limit.max_x = True, radians(150)
+        rows = panels.rows_of("Bone Constraints")
+        self.assertEqual(rows[:4], [{"button": "Add Bone Constraint"}, {"header": "Limit Rotation"}, {"label": "Limit X", "tick": True, "name": "Min", "number": "0°"}, {"name": "Max", "number": "150°"}])
+        self.assertIn({"label": "Owner", "menu": "World Space"}, rows)
+        # The panels that start closed show their title, and the box in it.
+        rows = panels.rows_of("Bone")
+        self.assertIn({"header": "Deform", "closed": True, "tick": True}, rows)
+        self.assertIn({"label": "Envelope Distance", "number": "0.25 m"}, panels.rows_of("Bone", ["Deform"]))
 
     def test_proves_what_a_step_selects(self):
         names = add_cubes()

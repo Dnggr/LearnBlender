@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "A constraint is a rule for a bone. For example: look at this point, or never bend more than this. You set it once, and it works in each pose. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights.",
+      "text": "A constraint is a rule for a bone. For example: look at this point, or never bend more than this. You set it once, and it works in each pose. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights. Each bone shows its name.",
       "model": "rest",
       "mode": "object",
       "select": ["fighter", "rig"],
@@ -21,27 +21,84 @@
     },
     {
       "id": "s2",
-      "text": "First you need something to look at. Click a bone, press Tab for Edit Mode and Numpad 3. Click the ball at the tip of Head, between Head and Flame. Press E, then Y, -0.1 and Enter. Click the new bone, press F2 and name it Look.",
+      "text": "First you need something to look at. Click a bone and press Tab for Edit Mode. Then press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.",
+      "key": "Tab, Numpad 3",
+      "model": "rest",
+      "mode": "edit",
+      "select": [],
+      "view": "right"
+    },
+    {
+      "id": "s3",
+      "text": "Click the ball at the tip of Head, between Head and Flame. Press E, then Y, type -0.1 and press Enter. A small bone grows out of it.",
       "key": "E, Y",
       "menu": "Armature > Extrude",
+      "model": "made",
+      "mode": "edit",
+      "select": ["look_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s4",
+      "text": "Only the tip of the new bone is selected. Click the middle of the bone to select all of it. Press F2, type the name Look and press Enter.",
+      "key": "F2",
+      "menu": "Edit > Rename Active Item",
       "model": "made",
       "mode": "edit",
       "select": ["look", "look_tip"],
       "view": "right"
     },
     {
-      "id": "s3",
-      "text": "Look must not move with the head. Press Alt + P and choose Clear Parent. Press G, then Y, -0.6 and Enter. Press G, then Z, -0.1 and Enter. Now it is in front of the eyes. In the Properties editor, open the Bone tab and turn off Deform: this bone is only a handle for you.",
+      "id": "s5",
+      "text": "Look must not move with the head. Press Alt + P and choose Clear Parent. You see no change, but Look is free now.",
       "key": "Alt + P",
-      "menu": "Armature > Parent > Clear Parent",
+      "menu": "Armature > Parent > Clear",
+      "model": "made",
+      "mode": "edit",
+      "select": ["look", "look_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s6",
+      "text": "Press G, then Y, type -0.6 and press Enter. Press G, then Z, type -0.1 and press Enter. Now it is in front of the eyes.",
+      "key": "G, Y",
+      "menu": "Armature > Transform > Move",
       "model": "look",
       "mode": "edit",
       "select": ["look", "look_tip"],
       "view": "right"
     },
     {
-      "id": "s4",
-      "text": "Press Ctrl + Tab for Pose Mode. Click Look, then hold Shift and click Head. The bone that gets the rule comes last. Press Shift + Ctrl + C and choose Damped Track. Oh no: the head falls over. The rule works, but it turns the top of the head to Look.",
+      "id": "s7",
+      "text": "In the Properties editor, open the Bone tab. Hold the mouse still over a tab to read its name. Turn off Deform. This bone is only a handle for you, and it must not bend the body.",
+      "model": "look",
+      "mode": "edit",
+      "select": ["look", "look_tip"],
+      "view": "right",
+      "panel": {
+        "tab": "Bone",
+        "point": true,
+        "rows": [
+          { "header": "Transform" },
+          { "more": true },
+          { "header": "Bendy Bones", "closed": true },
+          { "header": "Relations", "closed": true },
+          { "header": "Deform", "closed": true, "tick": false, "point": true }
+        ]
+      }
+    },
+    {
+      "id": "s8",
+      "text": "Press Ctrl + Tab. In Edit Mode, this opens a ring of modes. Choose Pose Mode.",
+      "key": "Ctrl + Tab",
+      "model": "look",
+      "mode": "pose",
+      "select": ["look", "look_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s9",
+      "text": "Click Look, then hold Shift and click Head. The bone that gets the rule comes last. Press Shift + Ctrl + C and choose Damped Track. Oh no: the head falls over. The rule works, but it turns the top of the head to Look.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "fallen",
@@ -50,16 +107,28 @@
       "view": "right"
     },
     {
-      "id": "s5",
-      "text": "In the Properties editor, open the Bone Constraints tab. Hold the mouse still over a tab to read its name. There is your Damped Track. Each bone has six sides, and at Track Axis you say which one looks at the target. The face of this fighter is on the side -Z. Click -Z.",
+      "id": "s10",
+      "text": "In the Properties editor, open the Bone Constraints tab. There is your Damped Track. Each bone has six sides, and at Track Axis you say which one looks at the target. The face of this fighter is on the side -Z. Click -Z.",
       "model": "tracked",
       "mode": "pose",
       "select": ["head", "head_tip"],
-      "view": "right"
+      "view": "right",
+      "panel": {
+        "tab": "Bone Constraints",
+        "point": true,
+        "rows": [
+          { "header": "Damped Track" },
+          { "label": "Target", "object": "Rig" },
+          { "label": "Bone", "bone": "Look" },
+          { "more": true },
+          { "label": "Track Axis", "buttons": ["X", "Y", "Z", "-X", "-Y", "-Z"], "on": ["-Z"], "point": "-Z" },
+          { "more": true }
+        ]
+      }
     },
     {
-      "id": "s6",
-      "text": "Click only Look. Press G, then X, -0.4 and Enter. The head turns to it. From now on you say with one small bone where the fighter looks: at an enemy, at a door, at you. Head has a rule, so R on Head does nothing useful any more.",
+      "id": "s11",
+      "text": "Click only Look. Press G, then X, type -0.4 and press Enter. The head turns to it. From now on you say with one small bone where the fighter looks: at an enemy, at a door, at you. Head has a rule, so R on Head does nothing useful any more.",
       "key": "G, X",
       "menu": "Pose > Transform > Move",
       "model": "aside",
@@ -67,8 +136,18 @@
       "select": ["look", "look_tip"]
     },
     {
-      "id": "s7",
-      "text": "The next problem: click Lower Leg.L. Press R, then X, -60 and Enter. The knee bends to the front like the knee of a bird. Nothing stops you, and in a fast animation such a mistake happens to everybody.",
+      "id": "s12",
+      "text": "The next problem is the knee. Press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front. Click Lower Leg.L, on the right side of the picture.",
+      "key": "Numpad 1",
+      "menu": "View > Viewpoint > Front",
+      "model": "aside",
+      "mode": "pose",
+      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s13",
+      "text": "Press Numpad 3 for the side. Press R, then X, type -60 and press Enter. The knee bends to the front like the knee of a bird. Nothing stops you, and in a fast animation such a mistake happens to everybody.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
       "model": "broken",
@@ -77,18 +156,62 @@
       "view": "right"
     },
     {
-      "id": "s8",
-      "text": "Press Shift + Ctrl + C and choose Limit Rotation. In its panel, turn on Limit X, with Min 0 and Max 150. Set Owner to Local Space: then the angle counts from the upper leg and not from the floor. Turn on Affect Transform too. The knee is straight again.",
-      "key": "Shift + Ctrl + C",
-      "menu": "Pose > Constraints > Add (with Targets)...",
+      "id": "s14",
+      "text": "Press Alt + R to turn the leg back. Do this before you add a limit. If not, the old turn stays in the bone, hidden behind the limit.",
+      "key": "Alt + R",
+      "menu": "Pose > Clear Transform > Rotation",
       "model": "aside",
       "mode": "pose",
       "select": ["lower_leg_l", "lower_leg_l_tip"],
       "view": "right"
     },
     {
-      "id": "s9",
-      "text": "Test both directions. Press R, then X, 75 and Enter: the knee bends to the back, as it should. Now try R, X, -200. It stops at 0 and is straight. Turn it back to 75, so that you see the next step well.",
+      "id": "s15",
+      "text": "Press Shift + Ctrl + C and choose Limit Rotation. In its panel, set Owner to Local Space. Then the angle counts from the upper leg and not from the floor.",
+      "key": "Shift + Ctrl + C",
+      "menu": "Pose > Constraints > Add (with Targets)...",
+      "model": "aside",
+      "mode": "pose",
+      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "view": "right",
+      "panel": {
+        "tab": "Bone Constraints",
+        "rows": [
+          { "header": "Limit Rotation" },
+          { "label": "Limit X", "tick": false, "name": "Min", "number": "0°" },
+          { "name": "Max", "number": "0°" },
+          { "more": true },
+          { "name": "Affect Transform", "tick": false },
+          { "more": true },
+          { "label": "Owner", "menu": "Local Space", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s16",
+      "text": "Turn on Limit X, with Min 0 and Max 150. Turn on Affect Transform too: then the key R itself stops at the limit. You see no change yet, because the knee is straight.",
+      "model": "aside",
+      "mode": "pose",
+      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "view": "right",
+      "panel": {
+        "tab": "Bone Constraints",
+        "rows": [
+          { "header": "Limit Rotation" },
+          { "label": "Limit X", "tick": true, "name": "Min", "number": "0°", "point": true },
+          { "name": "Max", "number": "150°", "point": true },
+          { "more": true },
+          { "name": "Affect Transform", "tick": true, "point": true },
+          { "more": true },
+          { "label": "Owner", "menu": "Local Space" },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s17",
+      "text": "Test it. Press R, then X, type 75 and press Enter. The knee bends to the back, as it should.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
       "model": "knee",
@@ -97,8 +220,28 @@
       "view": "right"
     },
     {
-      "id": "s10",
-      "text": "A back has many bones, but you want to bend it with one. Click Spine, hold Shift and click Chest. Press Shift + Ctrl + C and choose Copy Rotation. In its panel, set Target and also Owner to Local Space. Now Chest makes each turn of Spine once more.",
+      "id": "s18",
+      "text": "Now try to break it. Press R, then X, type -100 and press Enter. It stops at 0, and the leg is straight.",
+      "key": "R, X",
+      "menu": "Pose > Transform > Rotate",
+      "model": "aside",
+      "mode": "pose",
+      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s19",
+      "text": "Press R, then X, type 75 and press Enter again, so that you see the next steps well.",
+      "key": "R, X",
+      "menu": "Pose > Transform > Rotate",
+      "model": "knee",
+      "mode": "pose",
+      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s20",
+      "text": "A back has many bones, but you want to bend it with one. Click Spine, hold Shift and click Chest. Press Shift + Ctrl + C and choose Copy Rotation.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "knee",
@@ -107,8 +250,28 @@
       "view": "right"
     },
     {
-      "id": "s11",
-      "text": "Click only Spine. Press R, then X, 18 and Enter. The fighter leans forward in a round curve. And see what the head does: it still looks at Look. Three simple rules already work together.",
+      "id": "s21",
+      "text": "In the panel of Copy Rotation, set the lower Target and also Owner to Local Space. Now Chest makes each turn of Spine once more.",
+      "model": "knee",
+      "mode": "pose",
+      "select": ["spine", "spine_tip", "chest", "chest_tip"],
+      "view": "right",
+      "panel": {
+        "tab": "Bone Constraints",
+        "rows": [
+          { "header": "Copy Rotation" },
+          { "label": "Target", "object": "Rig" },
+          { "label": "Bone", "bone": "Spine" },
+          { "more": true },
+          { "label": "Target", "menu": "Local Space", "point": true },
+          { "label": "Owner", "menu": "Local Space", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s22",
+      "text": "Click only Spine. Press R, then X, type 18 and press Enter. The fighter leans forward in a round curve. And see what the head does: it still looks at Look. Three simple rules already work together.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
       "model": "bow",
@@ -160,7 +323,7 @@
       ],
       "how": "Which side of a bone is the front depends on its roll. If -Z is wrong for your own character, try the other buttons. One of them is right.",
       "key": "Shift + Ctrl + C",
-      "step": "s5"
+      "step": "s10"
     },
     {
       "id": "look",
@@ -169,7 +332,7 @@
       "models": ["look", "tracked", "fallen"],
       "faces": ["look"],
       "how": "Riggers call such a bone a control. It has no parent, no Deform and no weights. A finished rig is a handful of controls that move all the rest. You make more of them in the next lesson.",
-      "step": "s3"
+      "step": "s7"
     },
     {
       "id": "knee",
@@ -206,7 +369,7 @@
       ],
       "how": "Affect Transform makes the key R stop at the limit too. Without it, the number of the bone goes on in the background, and later you have to turn back a long way before anything moves.",
       "key": "Shift + Ctrl + C",
-      "step": "s8"
+      "step": "s15"
     },
     {
       "id": "right",
@@ -215,7 +378,7 @@
       "models": ["rest", "made", "look", "fallen", "tracked", "aside", "broken", "knee", "bow"],
       "faces": ["upper_leg_r", "lower_leg_r"],
       "how": "This leg has no rule yet, so its knee can still break. In the exercise it gets the same limit as the left one. Rules never go to the other side by themselves.",
-      "step": "s7"
+      "step": "s13"
     },
     {
       "id": "back",
@@ -244,7 +407,7 @@
       ],
       "how": "In World Space, Chest would stand in the same direction as Spine, and the back would stay straight above the hips. In Local Space, it adds the same turn once more. That makes the curve.",
       "key": "Shift + Ctrl + C",
-      "step": "s10"
+      "step": "s20"
     }
   ],
   "mistakes": [
@@ -263,6 +426,10 @@
     {
       "problem": "The leg turns away when you switch on the limit.",
       "fix": "Owner is still World Space, so 0 is not a straight knee. Set Owner to Local Space."
+    },
+    {
+      "problem": "After R, X, 75, the knee bends only a little.",
+      "fix": "An old turn is still in the bone, hidden behind the limit. Press Alt + R, then R, X, 75."
     },
     {
       "problem": "The chest turns away when Copy Rotation comes.",
@@ -299,7 +466,7 @@
       "rig": "Rig",
       "bone": "Chest",
       "source": "Spine",
-      "hint": "Click Spine, hold Shift and click Chest. Press Shift + Ctrl + C and choose Copy Rotation. In its panel, set Target and Owner to Local Space."
+      "hint": "Click Spine, hold Shift and click Chest. Press Shift + Ctrl + C and choose Copy Rotation. In its panel, set the lower Target and Owner to Local Space."
     },
     {
       "rule": "bone_limited",

@@ -14331,7 +14331,16 @@
           "top",
           "copy_grip",
           "copy_top"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "button": "Add Modifier"
+            }
+          ]
+        }
       },
       {
         "id": "s4",
@@ -14346,7 +14355,63 @@
           "top",
           "copy_grip",
           "copy_top"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "Mirror"
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "X"
+              ]
+            },
+            {
+              "label": "Bisect",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": []
+            },
+            {
+              "label": "Flip",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": []
+            },
+            {
+              "more": true
+            },
+            {
+              "name": "Clipping",
+              "tick": false
+            },
+            {
+              "label": "Merge",
+              "tick": true,
+              "number": "0.001 m"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s5",
@@ -14361,7 +14426,60 @@
           "top",
           "copy_grip",
           "copy_top"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "header": "Mirror"
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "X"
+              ],
+              "point": true
+            },
+            {
+              "label": "Bisect",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": []
+            },
+            {
+              "label": "Flip",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": []
+            },
+            {
+              "more": true
+            },
+            {
+              "name": "Clipping",
+              "tick": false
+            },
+            {
+              "label": "Merge",
+              "tick": true,
+              "number": "0.001 m"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s6",
@@ -14376,7 +14494,60 @@
           "top",
           "copy_grip",
           "copy_top"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "header": "Mirror"
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "X"
+              ]
+            },
+            {
+              "label": "Bisect",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": []
+            },
+            {
+              "label": "Flip",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": []
+            },
+            {
+              "more": true
+            },
+            {
+              "name": "Clipping",
+              "tick": true,
+              "point": true
+            },
+            {
+              "label": "Merge",
+              "tick": true,
+              "number": "0.001 m"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s7",
@@ -14595,7 +14766,20 @@
         "key": "Ctrl + A",
         "menu": "Mirror panel > Apply",
         "model": "sword",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Modifiers",
+          "before": true,
+          "rows": [
+            {
+              "header": "Mirror",
+              "point": "menu"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s22",
@@ -15406,7 +15590,16 @@
         "active": "section",
         "closeup": [
           "body"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "button": "Add Modifier"
+            }
+          ]
+        }
       },
       {
         "id": "s6",
@@ -15421,7 +15614,40 @@
         "closeup": [
           "body",
           "copies"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "Array"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Count",
+              "number": "3"
+            },
+            {
+              "label": "Offset Method",
+              "buttons": [
+                "Relative",
+                "Offset",
+                "Endpoint"
+              ],
+              "on": [
+                "Relative"
+              ]
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s7",
@@ -15436,7 +15662,49 @@
         "closeup": [
           "body",
           "copies"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "header": "Array"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Count",
+              "number": "3"
+            },
+            {
+              "label": "Offset Method",
+              "buttons": [
+                "Relative",
+                "Offset",
+                "Endpoint"
+              ],
+              "on": [
+                "Relative"
+              ]
+            },
+            {
+              "label": "Offset X",
+              "number": "1.500",
+              "point": true
+            },
+            {
+              "label": "Y",
+              "number": "0.000"
+            },
+            {
+              "label": "Z",
+              "number": "0.000"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s8",
@@ -15451,7 +15719,49 @@
         "closeup": [
           "body",
           "copies"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "header": "Array"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Count",
+              "number": "3"
+            },
+            {
+              "label": "Offset Method",
+              "buttons": [
+                "Relative",
+                "Offset",
+                "Endpoint"
+              ],
+              "on": [
+                "Offset"
+              ],
+              "point": "Offset"
+            },
+            {
+              "label": "Translation X",
+              "number": "1 m"
+            },
+            {
+              "label": "Y",
+              "number": "0 m"
+            },
+            {
+              "label": "Z",
+              "number": "0 m"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s9",
@@ -15466,7 +15776,49 @@
         "closeup": [
           "body",
           "copies"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "header": "Array"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Count",
+              "number": "3"
+            },
+            {
+              "label": "Offset Method",
+              "buttons": [
+                "Relative",
+                "Offset",
+                "Endpoint"
+              ],
+              "on": [
+                "Offset"
+              ]
+            },
+            {
+              "label": "Translation X",
+              "number": "0.5 m",
+              "point": true
+            },
+            {
+              "label": "Y",
+              "number": "0 m"
+            },
+            {
+              "label": "Z",
+              "number": "0 m"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s10",
@@ -15484,7 +15836,49 @@
           "post_sides",
           "post_top",
           "copies"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "header": "Array"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Count",
+              "number": "5",
+              "point": true
+            },
+            {
+              "label": "Offset Method",
+              "buttons": [
+                "Relative",
+                "Offset",
+                "Endpoint"
+              ],
+              "on": [
+                "Offset"
+              ]
+            },
+            {
+              "label": "Translation X",
+              "number": "0.5 m"
+            },
+            {
+              "label": "Y",
+              "number": "0 m"
+            },
+            {
+              "label": "Z",
+              "number": "0 m"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s11",
@@ -15567,7 +15961,55 @@
           "post_sides",
           "post_top",
           "copies"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "header": "Array"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Count",
+              "number": "5"
+            },
+            {
+              "label": "Offset Method",
+              "buttons": [
+                "Relative",
+                "Offset",
+                "Endpoint"
+              ],
+              "on": [
+                "Offset"
+              ]
+            },
+            {
+              "label": "Translation X",
+              "number": "0.5 m"
+            },
+            {
+              "label": "Y",
+              "number": "0 m"
+            },
+            {
+              "label": "Z",
+              "number": "0 m"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Merge",
+              "inside": true,
+              "closed": true,
+              "tick": true,
+              "point": true
+            }
+          ]
+        }
       },
       {
         "id": "s16",
@@ -15585,7 +16027,20 @@
           "post_sides",
           "post_top",
           "copies"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "before": true,
+          "rows": [
+            {
+              "header": "Array",
+              "point": "menu"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s17",
@@ -16431,14 +16886,73 @@
         "text": "Find the Properties editor, the tall area at the bottom right of the Blender window. A column of small icons runs down its left side. Click the wrench. When you hold the mouse over it, a note says Modifiers. The tab now shows a panel called Subdivision. In it, Levels Viewport is 1, because you pressed Ctrl + 1. Each level cuts every face in four once more. You only have to look here, not change anything.",
         "key": "Left Click",
         "model": "sub1",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "header": "Subdivision"
+            },
+            {
+              "buttons": [
+                "Catmull-Clark",
+                "Simple"
+              ],
+              "on": [
+                "Catmull-Clark"
+              ]
+            },
+            {
+              "label": "Levels Viewport",
+              "number": "1",
+              "point": true
+            },
+            {
+              "label": "Render",
+              "number": "2"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s5",
         "text": "Move the mouse back over the block. Hold Ctrl and press 2 on the number row. In the panel, Levels Viewport is now 2. The six faces of your block have become 96 small ones, and the shape is rounder again. You can still see each small face, because each one is flat.",
         "key": "Ctrl + 2",
         "model": "sub2",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "header": "Subdivision"
+            },
+            {
+              "buttons": [
+                "Catmull-Clark",
+                "Simple"
+              ],
+              "on": [
+                "Catmull-Clark"
+              ]
+            },
+            {
+              "label": "Levels Viewport",
+              "number": "2",
+              "point": true
+            },
+            {
+              "label": "Render",
+              "number": "2"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s6",
@@ -16533,7 +17047,36 @@
         "text": "Look at the Subdivision panel once more. Under Levels Viewport there is a second number, Render. Levels Viewport is what you see while you work. Render is used when Blender makes a finished picture. Both are 2, and that is enough for most models. Keep the two the same, so the picture shows what you saw. You only have to look here.",
         "menu": "Subdivision panel > Render",
         "model": "log",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "header": "Subdivision"
+            },
+            {
+              "buttons": [
+                "Catmull-Clark",
+                "Simple"
+              ],
+              "on": [
+                "Catmull-Clark"
+              ]
+            },
+            {
+              "label": "Levels Viewport",
+              "number": "2"
+            },
+            {
+              "label": "Render",
+              "number": "2",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s16",
@@ -39287,7 +39830,41 @@
         "active": "arm_mesh",
         "closeup": [
           "arm_clay"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "Shrinkwrap"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Snap Mode",
+              "menu": "Above Surface",
+              "point": true
+            },
+            {
+              "label": "Target",
+              "object": "ArmSculpt",
+              "point": true
+            },
+            {
+              "label": "Offset",
+              "number": "0.012 m",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s4",
@@ -39303,7 +39880,34 @@
         ],
         "closeup": [
           "arm_clay"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "header": "Shrinkwrap",
+              "point": "cage"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Snap Mode",
+              "menu": "Above Surface"
+            },
+            {
+              "label": "Target",
+              "object": "ArmSculpt"
+            },
+            {
+              "label": "Offset",
+              "number": "0.012 m"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s5",
@@ -39398,7 +40002,20 @@
           "elbow_b",
           "lower",
           "wrist"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "before": true,
+          "rows": [
+            {
+              "header": "Shrinkwrap",
+              "point": "menu"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       }
     ],
     "hotspots": [
@@ -43071,7 +43688,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A constraint is a rule for a bone. For example: look at this point, or never bend more than this. You set it once, and it works in each pose. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights.",
+        "text": "A constraint is a rule for a bone. For example: look at this point, or never bend more than this. You set it once, and it works in each pose. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights. Each bone shows its name.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -43082,9 +43699,30 @@
       },
       {
         "id": "s2",
-        "text": "First you need something to look at. Click a bone, press Tab for Edit Mode and Numpad 3. Click the ball at the tip of Head, between Head and Flame. Press E, then Y, -0.1 and Enter. Click the new bone, press F2 and name it Look.",
+        "text": "First you need something to look at. Click a bone and press Tab for Edit Mode. Then press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.",
+        "key": "Tab, Numpad 3",
+        "model": "rest",
+        "mode": "edit",
+        "select": [],
+        "view": "right"
+      },
+      {
+        "id": "s3",
+        "text": "Click the ball at the tip of Head, between Head and Flame. Press E, then Y, type -0.1 and press Enter. A small bone grows out of it.",
         "key": "E, Y",
         "menu": "Armature > Extrude",
+        "model": "made",
+        "mode": "edit",
+        "select": [
+          "look_tip"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s4",
+        "text": "Only the tip of the new bone is selected. Click the middle of the bone to select all of it. Press F2, type the name Look and press Enter.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
         "model": "made",
         "mode": "edit",
         "select": [
@@ -43094,10 +43732,23 @@
         "view": "right"
       },
       {
-        "id": "s3",
-        "text": "Look must not move with the head. Press Alt + P and choose Clear Parent. Press G, then Y, -0.6 and Enter. Press G, then Z, -0.1 and Enter. Now it is in front of the eyes. In the Properties editor, open the Bone tab and turn off Deform: this bone is only a handle for you.",
+        "id": "s5",
+        "text": "Look must not move with the head. Press Alt + P and choose Clear Parent. You see no change, but Look is free now.",
         "key": "Alt + P",
-        "menu": "Armature > Parent > Clear Parent",
+        "menu": "Armature > Parent > Clear",
+        "model": "made",
+        "mode": "edit",
+        "select": [
+          "look",
+          "look_tip"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s6",
+        "text": "Press G, then Y, type -0.6 and press Enter. Press G, then Z, type -0.1 and press Enter. Now it is in front of the eyes.",
+        "key": "G, Y",
+        "menu": "Armature > Transform > Move",
         "model": "look",
         "mode": "edit",
         "select": [
@@ -43107,8 +43758,57 @@
         "view": "right"
       },
       {
-        "id": "s4",
-        "text": "Press Ctrl + Tab for Pose Mode. Click Look, then hold Shift and click Head. The bone that gets the rule comes last. Press Shift + Ctrl + C and choose Damped Track. Oh no: the head falls over. The rule works, but it turns the top of the head to Look.",
+        "id": "s7",
+        "text": "In the Properties editor, open the Bone tab. Hold the mouse still over a tab to read its name. Turn off Deform. This bone is only a handle for you, and it must not bend the body.",
+        "model": "look",
+        "mode": "edit",
+        "select": [
+          "look",
+          "look_tip"
+        ],
+        "view": "right",
+        "panel": {
+          "tab": "Bone",
+          "point": true,
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Bendy Bones",
+              "closed": true
+            },
+            {
+              "header": "Relations",
+              "closed": true
+            },
+            {
+              "header": "Deform",
+              "closed": true,
+              "tick": false,
+              "point": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s8",
+        "text": "Press Ctrl + Tab. In Edit Mode, this opens a ring of modes. Choose Pose Mode.",
+        "key": "Ctrl + Tab",
+        "model": "look",
+        "mode": "pose",
+        "select": [
+          "look",
+          "look_tip"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s9",
+        "text": "Click Look, then hold Shift and click Head. The bone that gets the rule comes last. Press Shift + Ctrl + C and choose Damped Track. Oh no: the head falls over. The rule works, but it turns the top of the head to Look.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "fallen",
@@ -43122,19 +43822,57 @@
         "view": "right"
       },
       {
-        "id": "s5",
-        "text": "In the Properties editor, open the Bone Constraints tab. Hold the mouse still over a tab to read its name. There is your Damped Track. Each bone has six sides, and at Track Axis you say which one looks at the target. The face of this fighter is on the side -Z. Click -Z.",
+        "id": "s10",
+        "text": "In the Properties editor, open the Bone Constraints tab. There is your Damped Track. Each bone has six sides, and at Track Axis you say which one looks at the target. The face of this fighter is on the side -Z. Click -Z.",
         "model": "tracked",
         "mode": "pose",
         "select": [
           "head",
           "head_tip"
         ],
-        "view": "right"
+        "view": "right",
+        "panel": {
+          "tab": "Bone Constraints",
+          "point": true,
+          "rows": [
+            {
+              "header": "Damped Track"
+            },
+            {
+              "label": "Target",
+              "object": "Rig"
+            },
+            {
+              "label": "Bone",
+              "bone": "Look"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Track Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z",
+                "-X",
+                "-Y",
+                "-Z"
+              ],
+              "on": [
+                "-Z"
+              ],
+              "point": "-Z"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
-        "id": "s6",
-        "text": "Click only Look. Press G, then X, -0.4 and Enter. The head turns to it. From now on you say with one small bone where the fighter looks: at an enemy, at a door, at you. Head has a rule, so R on Head does nothing useful any more.",
+        "id": "s11",
+        "text": "Click only Look. Press G, then X, type -0.4 and press Enter. The head turns to it. From now on you say with one small bone where the fighter looks: at an enemy, at a door, at you. Head has a rule, so R on Head does nothing useful any more.",
         "key": "G, X",
         "menu": "Pose > Transform > Move",
         "model": "aside",
@@ -43145,8 +43883,21 @@
         ]
       },
       {
-        "id": "s7",
-        "text": "The next problem: click Lower Leg.L. Press R, then X, -60 and Enter. The knee bends to the front like the knee of a bird. Nothing stops you, and in a fast animation such a mistake happens to everybody.",
+        "id": "s12",
+        "text": "The next problem is the knee. Press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front. Click Lower Leg.L, on the right side of the picture.",
+        "key": "Numpad 1",
+        "menu": "View > Viewpoint > Front",
+        "model": "aside",
+        "mode": "pose",
+        "select": [
+          "lower_leg_l",
+          "lower_leg_l_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s13",
+        "text": "Press Numpad 3 for the side. Press R, then X, type -60 and press Enter. The knee bends to the front like the knee of a bird. Nothing stops you, and in a fast animation such a mistake happens to everybody.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "broken",
@@ -43158,10 +43909,10 @@
         "view": "right"
       },
       {
-        "id": "s8",
-        "text": "Press Shift + Ctrl + C and choose Limit Rotation. In its panel, turn on Limit X, with Min 0 and Max 150. Set Owner to Local Space: then the angle counts from the upper leg and not from the floor. Turn on Affect Transform too. The knee is straight again.",
-        "key": "Shift + Ctrl + C",
-        "menu": "Pose > Constraints > Add (with Targets)...",
+        "id": "s14",
+        "text": "Press Alt + R to turn the leg back. Do this before you add a limit. If not, the old turn stays in the bone, hidden behind the limit.",
+        "key": "Alt + R",
+        "menu": "Pose > Clear Transform > Rotation",
         "model": "aside",
         "mode": "pose",
         "select": [
@@ -43171,8 +43922,106 @@
         "view": "right"
       },
       {
-        "id": "s9",
-        "text": "Test both directions. Press R, then X, 75 and Enter: the knee bends to the back, as it should. Now try R, X, -200. It stops at 0 and is straight. Turn it back to 75, so that you see the next step well.",
+        "id": "s15",
+        "text": "Press Shift + Ctrl + C and choose Limit Rotation. In its panel, set Owner to Local Space. Then the angle counts from the upper leg and not from the floor.",
+        "key": "Shift + Ctrl + C",
+        "menu": "Pose > Constraints > Add (with Targets)...",
+        "model": "aside",
+        "mode": "pose",
+        "select": [
+          "lower_leg_l",
+          "lower_leg_l_tip"
+        ],
+        "view": "right",
+        "panel": {
+          "tab": "Bone Constraints",
+          "rows": [
+            {
+              "header": "Limit Rotation"
+            },
+            {
+              "label": "Limit X",
+              "tick": false,
+              "name": "Min",
+              "number": "0°"
+            },
+            {
+              "name": "Max",
+              "number": "0°"
+            },
+            {
+              "more": true
+            },
+            {
+              "name": "Affect Transform",
+              "tick": false
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Owner",
+              "menu": "Local Space",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s16",
+        "text": "Turn on Limit X, with Min 0 and Max 150. Turn on Affect Transform too: then the key R itself stops at the limit. You see no change yet, because the knee is straight.",
+        "model": "aside",
+        "mode": "pose",
+        "select": [
+          "lower_leg_l",
+          "lower_leg_l_tip"
+        ],
+        "view": "right",
+        "panel": {
+          "tab": "Bone Constraints",
+          "rows": [
+            {
+              "header": "Limit Rotation"
+            },
+            {
+              "label": "Limit X",
+              "tick": true,
+              "name": "Min",
+              "number": "0°",
+              "point": true
+            },
+            {
+              "name": "Max",
+              "number": "150°",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "name": "Affect Transform",
+              "tick": true,
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Owner",
+              "menu": "Local Space"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s17",
+        "text": "Test it. Press R, then X, type 75 and press Enter. The knee bends to the back, as it should.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "knee",
@@ -43184,8 +44033,34 @@
         "view": "right"
       },
       {
-        "id": "s10",
-        "text": "A back has many bones, but you want to bend it with one. Click Spine, hold Shift and click Chest. Press Shift + Ctrl + C and choose Copy Rotation. In its panel, set Target and also Owner to Local Space. Now Chest makes each turn of Spine once more.",
+        "id": "s18",
+        "text": "Now try to break it. Press R, then X, type -100 and press Enter. It stops at 0, and the leg is straight.",
+        "key": "R, X",
+        "menu": "Pose > Transform > Rotate",
+        "model": "aside",
+        "mode": "pose",
+        "select": [
+          "lower_leg_l",
+          "lower_leg_l_tip"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s19",
+        "text": "Press R, then X, type 75 and press Enter again, so that you see the next steps well.",
+        "key": "R, X",
+        "menu": "Pose > Transform > Rotate",
+        "model": "knee",
+        "mode": "pose",
+        "select": [
+          "lower_leg_l",
+          "lower_leg_l_tip"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s20",
+        "text": "A back has many bones, but you want to bend it with one. Click Spine, hold Shift and click Chest. Press Shift + Ctrl + C and choose Copy Rotation.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "knee",
@@ -43199,8 +44074,53 @@
         "view": "right"
       },
       {
-        "id": "s11",
-        "text": "Click only Spine. Press R, then X, 18 and Enter. The fighter leans forward in a round curve. And see what the head does: it still looks at Look. Three simple rules already work together.",
+        "id": "s21",
+        "text": "In the panel of Copy Rotation, set the lower Target and also Owner to Local Space. Now Chest makes each turn of Spine once more.",
+        "model": "knee",
+        "mode": "pose",
+        "select": [
+          "spine",
+          "spine_tip",
+          "chest",
+          "chest_tip"
+        ],
+        "view": "right",
+        "panel": {
+          "tab": "Bone Constraints",
+          "rows": [
+            {
+              "header": "Copy Rotation"
+            },
+            {
+              "label": "Target",
+              "object": "Rig"
+            },
+            {
+              "label": "Bone",
+              "bone": "Spine"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Target",
+              "menu": "Local Space",
+              "point": true
+            },
+            {
+              "label": "Owner",
+              "menu": "Local Space",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s22",
+        "text": "Click only Spine. Press R, then X, type 18 and press Enter. The fighter leans forward in a round curve. And see what the head does: it still looks at Look. Three simple rules already work together.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "bow",
@@ -43289,7 +44209,7 @@
         ],
         "how": "Which side of a bone is the front depends on its roll. If -Z is wrong for your own character, try the other buttons. One of them is right.",
         "key": "Shift + Ctrl + C",
-        "step": "s5"
+        "step": "s10"
       },
       {
         "id": "look",
@@ -43308,7 +44228,7 @@
           "look"
         ],
         "how": "Riggers call such a bone a control. It has no parent, no Deform and no weights. A finished rig is a handful of controls that move all the rest. You make more of them in the next lesson.",
-        "step": "s3"
+        "step": "s7"
       },
       {
         "id": "knee",
@@ -43375,7 +44295,7 @@
         ],
         "how": "Affect Transform makes the key R stop at the limit too. Without it, the number of the bone goes on in the background, and later you have to turn back a long way before anything moves.",
         "key": "Shift + Ctrl + C",
-        "step": "s8"
+        "step": "s15"
       },
       {
         "id": "right",
@@ -43401,7 +44321,7 @@
           "lower_leg_r"
         ],
         "how": "This leg has no rule yet, so its knee can still break. In the exercise it gets the same limit as the left one. Rules never go to the other side by themselves.",
-        "step": "s7"
+        "step": "s13"
       },
       {
         "id": "back",
@@ -43456,7 +44376,7 @@
         ],
         "how": "In World Space, Chest would stand in the same direction as Spine, and the back would stay straight above the hips. In Local Space, it adds the same turn once more. That makes the curve.",
         "key": "Shift + Ctrl + C",
-        "step": "s10"
+        "step": "s20"
       }
     ],
     "mistakes": [
@@ -43475,6 +44395,10 @@
       {
         "problem": "The leg turns away when you switch on the limit.",
         "fix": "Owner is still World Space, so 0 is not a straight knee. Set Owner to Local Space."
+      },
+      {
+        "problem": "After R, X, 75, the knee bends only a little.",
+        "fix": "An old turn is still in the bone, hidden behind the limit. Press Alt + R, then R, X, 75."
       },
       {
         "problem": "The chest turns away when Copy Rotation comes.",
@@ -43517,7 +44441,7 @@
         "rig": "Rig",
         "bone": "Chest",
         "source": "Spine",
-        "hint": "Click Spine, hold Shift and click Chest. Press Shift + Ctrl + C and choose Copy Rotation. In its panel, set Target and Owner to Local Space."
+        "hint": "Click Spine, hold Shift and click Chest. Press Shift + Ctrl + C and choose Copy Rotation. In its panel, set the lower Target and Owner to Local Space."
       },
       {
         "rule": "bone_limited",
@@ -43631,7 +44555,27 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. Click a bone, press Ctrl + Tab for Pose Mode and Numpad 3 for the side. Let the fighter crouch: click Hips, press G, then Z, -0.15 and Enter. Both feet go through the floor. To repair that, you would have to turn six bones by hand.",
+        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights again, without the rules of lesson 6-04. Each bone shows its name.",
+        "model": "rest",
+        "mode": "object",
+        "select": [
+          "fighter",
+          "rig"
+        ],
+        "active": "fighter"
+      },
+      {
+        "id": "s2",
+        "text": "Click a bone and press Ctrl + Tab for Pose Mode. Then press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.",
+        "key": "Ctrl + Tab",
+        "model": "rest",
+        "mode": "pose",
+        "select": [],
+        "view": "right"
+      },
+      {
+        "id": "s3",
+        "text": "Let the fighter crouch. Click Hips. Press G, then Z, type -0.15 and press Enter. Both feet go through the floor. To repair that, you would have to turn six bones by hand.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "sunk",
@@ -43643,23 +44587,49 @@
         "view": "right"
       },
       {
-        "id": "s2",
-        "text": "There is a better way: you place the foot, and Blender works out the leg. That is Inverse Kinematics, in short IK. Press Alt + G. You need a handle for the foot. Press Tab for Edit Mode and click Foot.L. Press Shift + D, then Enter. The copy lies in the same place. Press F2 and name it Foot IK.L.",
+        "id": "s4",
+        "text": "Press Alt + G to put the hips back. There is a better way: you place the foot, and Blender works out the leg. That is Inverse Kinematics, in short IK.",
+        "key": "Alt + G",
+        "menu": "Pose > Clear Transform > Location",
+        "model": "rest",
+        "mode": "pose",
+        "select": [
+          "hips",
+          "hips_tip"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s5",
+        "text": "You need a handle for the foot. Press Tab for Edit Mode and Numpad 1 for the front. No numpad? Choose View > Viewpoint > Front. Click Foot.L, on the right side of the picture.",
+        "key": "Tab, Numpad 1",
+        "model": "rest",
+        "mode": "edit",
+        "select": [
+          "foot_l",
+          "foot_l_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s6",
+        "text": "Press Shift + D, then Enter. The copy lies in the same place as the foot bone. Press F2, type the name Foot IK.L and press Enter.",
         "key": "Shift + D",
         "menu": "Armature > Duplicate",
-        "model": "control",
+        "model": "copied",
         "mode": "edit",
         "select": [
           "foot_ik_l",
           "foot_ik_l_tip"
-        ]
+        ],
+        "view": "front"
       },
       {
-        "id": "s3",
-        "text": "Press Alt + P and choose Clear Parent, so that the handle does not hang on the leg. In the Properties editor, open the Bone tab. Under Transform, set Length to 0.35: now it is longer than the boot and easy to click. Turn off Deform, as with Look in lesson 6-04.",
+        "id": "s7",
+        "text": "Press Alt + P and choose Clear Parent, so that the handle does not hang on the leg. Then drag with the middle mouse button to see the foot from the side.",
         "key": "Alt + P",
-        "menu": "Armature > Parent > Clear Parent",
-        "model": "control",
+        "menu": "Armature > Parent > Clear",
+        "model": "copied",
         "mode": "edit",
         "select": [
           "foot_ik_l",
@@ -43667,10 +44637,91 @@
         ]
       },
       {
-        "id": "s4",
-        "text": "The knee needs a handle too. Click the ball at the left knee. Press E, then Y, -0.1 and Enter. Press F2 and name the new bone Knee Pole.L. Press Alt + P and choose Clear Parent. Press G, then Y, -0.4 and Enter. Turn off Deform. It floats in front of the knee now.",
+        "id": "s8",
+        "text": "In the Properties editor, open the Bone tab. Under Transform, set Length to 0.35. Now the handle is longer than the boot and easy to click. Turn off Deform, as with Look in lesson 6-04.",
+        "model": "control",
+        "mode": "edit",
+        "select": [
+          "foot_ik_l",
+          "foot_ik_l_tip"
+        ],
+        "panel": {
+          "tab": "Bone",
+          "point": true,
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Length",
+              "number": "0.35 m",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Bendy Bones",
+              "closed": true
+            },
+            {
+              "header": "Relations",
+              "closed": true
+            },
+            {
+              "header": "Deform",
+              "closed": true,
+              "tick": false,
+              "point": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s9",
+        "text": "The knee needs a handle too. Press Numpad 1 again. Click the ball at the left knee, on the right side of the picture.",
+        "key": "Numpad 1",
+        "menu": "View > Viewpoint > Front",
+        "model": "control",
+        "mode": "edit",
+        "select": [
+          "upper_leg_l_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s10",
+        "text": "Press Numpad 3 for the side. Press E, then Y, type -0.1 and press Enter. A small bone grows out of the knee.",
         "key": "E, Y",
         "menu": "Armature > Extrude",
+        "model": "grown",
+        "mode": "edit",
+        "select": [
+          "knee_pole_l_tip"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s11",
+        "text": "Only the tip of the new bone is selected. Click the middle of the bone to select all of it. Press F2, type the name Knee Pole.L and press Enter.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "grown",
+        "mode": "edit",
+        "select": [
+          "knee_pole_l",
+          "knee_pole_l_tip"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s12",
+        "text": "Press Alt + P and choose Clear Parent. Press G, then Y, type -0.4 and press Enter. The whole bone floats in front of the knee now.",
+        "key": "Alt + P",
+        "menu": "Armature > Parent > Clear",
         "model": "pole",
         "mode": "edit",
         "select": [
@@ -43680,10 +44731,79 @@
         "view": "right"
       },
       {
-        "id": "s5",
-        "text": "Press Ctrl + Tab for Pose Mode. Click the tip of Foot IK.L, then hold Shift and click Lower Leg.L. Press Shift + Ctrl + C and choose Inverse Kinematics. Click only Foot IK.L. Press G, then Z, 0.3 and Enter. Press G, then Y, -0.25 and Enter. The whole body leans over to help the foot!",
+        "id": "s13",
+        "text": "In the Bone tab, turn off Deform. Length still says 0.1 m, because you moved the whole bone and not only its tip.",
+        "model": "pole",
+        "mode": "edit",
+        "select": [
+          "knee_pole_l",
+          "knee_pole_l_tip"
+        ],
+        "view": "right",
+        "panel": {
+          "tab": "Bone",
+          "point": true,
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Length",
+              "number": "0.1 m"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Bendy Bones",
+              "closed": true
+            },
+            {
+              "header": "Relations",
+              "closed": true
+            },
+            {
+              "header": "Deform",
+              "closed": true,
+              "tick": false,
+              "point": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s14",
+        "text": "Press Ctrl + Tab and choose Pose Mode. Drag with the middle mouse button to see the leg a little from the front.",
+        "key": "Ctrl + Tab",
+        "model": "pole",
+        "mode": "pose",
+        "select": [
+          "knee_pole_l",
+          "knee_pole_l_tip"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "Click the tip of Foot IK.L, then hold Shift and click Lower Leg.L. Press Shift + Ctrl + C and choose Inverse Kinematics. You see no change yet, because the handle is still at the foot.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
+        "model": "pole",
+        "mode": "pose",
+        "select": [
+          "foot_ik_l",
+          "foot_ik_l_tip",
+          "lower_leg_l",
+          "lower_leg_l_tip"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Press Numpad 3 and click only Foot IK.L. Press G, then Z, type 0.3 and press Enter. Press G, then Y, type -0.25 and press Enter. The whole body leans over to help the foot!",
+        "key": "G, Z",
+        "menu": "Pose > Transform > Move",
         "model": "bent",
         "mode": "pose",
         "select": [
@@ -43693,7 +44813,7 @@
         "view": "right"
       },
       {
-        "id": "s6",
+        "id": "s17",
         "text": "Click Lower Leg.L and open the Bone Constraints tab. Chain Length is 0, and 0 means: every bone up to the hips takes part. Set it to 2, for the lower and the upper leg. The body stands again. But now the knee bends to the back. A leg has two ways to reach a point, and Blender took the wrong one.",
         "model": "lifted",
         "mode": "pose",
@@ -43701,46 +44821,216 @@
           "lower_leg_l",
           "lower_leg_l_tip"
         ],
-        "view": "right"
+        "view": "right",
+        "panel": {
+          "tab": "Bone Constraints",
+          "rows": [
+            {
+              "header": "IK"
+            },
+            {
+              "label": "Target",
+              "object": "Rig"
+            },
+            {
+              "label": "Bone",
+              "bone": "Foot IK.L"
+            },
+            {
+              "label": "Pole Target",
+              "object": ""
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Chain Length",
+              "number": "2",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
-        "id": "s7",
-        "text": "So you tell it where the knee is. In the same panel, set Pole Target to Rig, and Bone below it to Knee Pole.L. The knee jumps to the side. It points to the pole, but with the wrong side of the bone.",
+        "id": "s18",
+        "text": "So you tell it where the knee is. In the same panel, set Pole Target to Rig, and Bone below it to Knee Pole.L. Press Numpad 1: the knee has jumped to the side. It points to the pole, but with the wrong side of the bone.",
         "model": "side",
         "mode": "pose",
         "select": [
           "lower_leg_l",
           "lower_leg_l_tip"
         ],
-        "view": "front"
+        "view": "front",
+        "panel": {
+          "tab": "Bone Constraints",
+          "rows": [
+            {
+              "header": "IK"
+            },
+            {
+              "label": "Target",
+              "object": "Rig"
+            },
+            {
+              "label": "Bone",
+              "bone": "Foot IK.L"
+            },
+            {
+              "label": "Pole Target",
+              "object": "Rig",
+              "point": true
+            },
+            {
+              "label": "Bone",
+              "bone": "Knee Pole.L",
+              "point": true
+            },
+            {
+              "label": "Pole Angle",
+              "number": "0°"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Chain Length",
+              "number": "2"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
-        "id": "s8",
-        "text": "Set Pole Angle to -90. Now the knee looks to the pole and bends to the front. For other rigs, try 0, 90, -90 and 180: one of them is right. Click Knee Pole.L and move it with G, and the knee follows. Press Alt + G to put it back.",
+        "id": "s19",
+        "text": "Press Numpad 3 and set Pole Angle to -90. Now the knee looks to the pole and bends to the front. For other rigs, try 0, 90, -90 and 180: one of them is right.",
         "model": "poled",
         "mode": "pose",
         "select": [
           "lower_leg_l",
           "lower_leg_l_tip"
         ],
+        "view": "right",
+        "panel": {
+          "tab": "Bone Constraints",
+          "rows": [
+            {
+              "header": "IK"
+            },
+            {
+              "label": "Target",
+              "object": "Rig"
+            },
+            {
+              "label": "Bone",
+              "bone": "Foot IK.L"
+            },
+            {
+              "label": "Pole Target",
+              "object": "Rig"
+            },
+            {
+              "label": "Bone",
+              "bone": "Knee Pole.L"
+            },
+            {
+              "label": "Pole Angle",
+              "number": "-90°",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Chain Length",
+              "number": "2"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s20",
+        "text": "Click Knee Pole.L, press G, move the mouse and click. The knee follows. Then press Alt + G to put the pole back.",
+        "key": "Alt + G",
+        "menu": "Pose > Clear Transform > Location",
+        "model": "poled",
+        "mode": "pose",
+        "select": [
+          "knee_pole_l",
+          "knee_pole_l_tip"
+        ],
         "view": "right"
       },
       {
-        "id": "s9",
+        "id": "s21",
         "text": "The foot still tips with the shin. It should do what the handle does. Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. Target and Owner stay in World Space here, because both bones lie in the same direction. The sole is level now.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "flat",
         "mode": "pose",
         "select": [
+          "foot_ik_l",
+          "foot_ik_l_tip",
           "foot_l",
           "foot_l_tip"
+        ],
+        "view": "right",
+        "panel": {
+          "tab": "Bone Constraints",
+          "rows": [
+            {
+              "header": "Copy Rotation"
+            },
+            {
+              "label": "Target",
+              "object": "Rig"
+            },
+            {
+              "label": "Bone",
+              "bone": "Foot IK.L"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Target",
+              "menu": "World Space",
+              "point": true
+            },
+            {
+              "label": "Owner",
+              "menu": "World Space",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s22",
+        "text": "Click only Foot IK.L and press Alt + G. The foot is back on the floor.",
+        "key": "Alt + G",
+        "menu": "Pose > Clear Transform > Location",
+        "model": "pole",
+        "mode": "pose",
+        "select": [
+          "foot_ik_l",
+          "foot_ik_l_tip"
         ],
         "view": "right"
       },
       {
-        "id": "s10",
-        "text": "Click Foot IK.L and press Alt + G: the foot is back on the floor. Click Hips. Press G, then Z, -0.15 and Enter. The left foot stays where it is, and the knee bends by itself. The right foot goes through the floor as before. That is the whole difference.",
+        "id": "s23",
+        "text": "Click Hips. Press G, then Z, type -0.15 and press Enter. The left foot stays where it is, and the knee bends by itself. The right foot goes through the floor as before. That is the whole difference.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "crouch",
@@ -43829,7 +45119,7 @@
         ],
         "how": "For walking and standing, legs need IK, because the floor decides where a foot is. Arms that swing free are often better without it: you turn them from the shoulder, as in lesson 6-02.",
         "key": "Shift + Ctrl + C",
-        "step": "s10"
+        "step": "s23"
       },
       {
         "id": "pole",
@@ -43851,7 +45141,7 @@
           "knee_pole_l"
         ],
         "how": "Keep a pole well in front of the knee. When a pole comes too near or goes behind the leg, the knee turns around in one moment.",
-        "step": "s8"
+        "step": "s20"
       },
       {
         "id": "right",
@@ -43862,7 +45152,10 @@
           0.3587
         ],
         "models": [
+          "rest",
+          "copied",
           "control",
+          "grown",
           "pole",
           "lifted",
           "side",
@@ -43873,7 +45166,7 @@
           "lower_leg_r"
         ],
         "how": "You need not do all this again. In Edit Mode, select the three bones of the left leg and the two handles. Choose Armature > Symmetrize. The right side gets the handles and the rules too.",
-        "step": "s7"
+        "step": "s18"
       },
       {
         "id": "hips",
@@ -43892,7 +45185,7 @@
         ],
         "how": "With IK in both legs, Hips is the most important bone of the body. You move it down for a crouch, up for a jump and to the side for a step. The feet hold on to the floor.",
         "key": "G, Z",
-        "step": "s1"
+        "step": "s3"
       },
       {
         "id": "body",
@@ -43909,13 +45202,17 @@
           "shirt"
         ],
         "how": "With Chain Length 0, IK turns every bone it finds on the way up. That is good for a rope or a tail, but not for a leg.",
-        "step": "s5"
+        "step": "s16"
       }
     ],
     "mistakes": [
       {
         "problem": "You click Foot.L and not the handle, or the other way round.",
         "fix": "They lie in the same place. Click the part of the handle that sticks out in front of the boot. Or click its name in the Outliner."
+      },
+      {
+        "problem": "After G, Y, -0.4, the pole still hangs on the knee and is 0.5 m long.",
+        "fix": "Only its tip was selected. Press Ctrl + Z until the bone is short again. Click the middle of the bone, and then press Alt + P and G."
       },
       {
         "problem": "The leg moves away as soon as IK is there.",

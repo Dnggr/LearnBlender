@@ -90,8 +90,8 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 11 steps, 7 checks
 - [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 10 steps, 4 checks
 - [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 10 steps, 5 checks
-- [x] Lesson 6-04, constraints: Damped Track, Limit Rotation and Copy Rotation, 11 steps, 7 checks
-- [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 10 steps, 6 checks
+- [x] Lesson 6-04, constraints: Damped Track, Limit Rotation and Copy Rotation, 22 steps, 7 checks
+- [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 23 steps, 6 checks
 - [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 11 steps, 7 checks
 - [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 12 steps, 23 checks, 5 questions to yourself
 - [x] Lesson 7-01, keyframes: a crystal that floats in a loop, 9 steps, 4 checks
@@ -113,6 +113,7 @@ Viewer:
 - [x] The camera of a step can turn and slide (`turn`, `pan`): 1-01 shows orbiting and panning and does not only describe them
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
+- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 5-04, 6-04 and 6-05. Not yet where 4-01 and 4-02 set a light or the camera
 - [x] The mode "Texture Paint" (`mode: "paint"`)
 - [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
 - [x] The self-check of `PLAN.md`: the learner's own picture beside the one of the lesson, with 4 or 5 yes/no questions (`selfCheck`; in 3-05, 3-08, 4-01, 4-02, 4-04 and 5-01)
@@ -321,6 +322,8 @@ Lesson 3-07, normal maps. The bakes, the messages and the selections are Blender
 - [ ] Click and Ctrl + Click in the Outliner make Door low the active one; the Shader Editor then shows its material
 - [ ] The Outliner on the page looks like the one in Blender, also after the tick of a collection is gone (1-04, step 20)
 - [ ] The nodes under the picture look like those in Blender, and the title of an Image Texture node is the name of its picture (3-06, 3-07)
+- [ ] The panels of the Properties editor on the page look like those in Blender: Mirror (2-07), Array with the box of Merge in a folded panel (2-08), Subdivision (2-09), Deform in the Bone tab (6-04), Limit Rotation with Min and Max beside the box (6-04), IK (6-05)
+- [ ] The arrow with Apply is beside the X in the top row of a modifier (2-07, 2-08, 5-04)
 - [ ] Color Space is on the Image Texture node after New; Extrusion is inside Selected to Active
 - [ ] The rivets show in Material Preview after the last wire, and Solid view has none
 
@@ -423,12 +426,15 @@ Lesson 6-03, weight painting:
 Lesson 6-04, constraints:
 
 - [ ] Shift + Ctrl + C in Pose Mode uses the first bone as the target and gives the rule to the last one
-- [ ] R on the left knee stops at 0 with Affect Transform on
+- [ ] R on the left knee stops at 0 with Affect Transform on, also when you type -100
+- [ ] Ctrl + Tab in Edit Mode of an armature opens a ring with Pose Mode in it (6-04 and 6-05)
+- [ ] After E, a click on the middle of the new bone selects all of it, and F2 names it (6-04 and 6-05)
 - [ ] A rig made by hand passes 7 of 7
 
 Lesson 6-05, Inverse Kinematics:
 
 - [ ] Shift + D and then Enter leaves the copy of the foot bone in its place
+- [ ] From the front, a click on the ball at the left knee selects it, and then E grows a bone out of it
 - [ ] The Length field is under Transform in the Bone tab, in Edit Mode
 - [ ] Symmetrize with the five left bones selected gives the right leg its own rules
 - [ ] A stance made by hand passes 6 of 6
