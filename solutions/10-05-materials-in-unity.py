@@ -379,8 +379,6 @@ def follow(lesson):
     done("s4")
     set_bake()
     done("s5")
-    add_node(brazier, "ShaderNodeTexImage")
-    done("s6")
     new_image(brazier, "brazier_color")
     done("s7")
     show(brazier, "Color")
@@ -399,14 +397,12 @@ def follow(lesson):
     show_metal(brazier)
     done("s14")
     metal = new_image(brazier, "brazier_metal", deep=True)
-    done("s15")
     metal.colorspace_settings.name = "Non-Color"
     press_bake(brazier)
     done("s16")
     done("s17")
     show_model(brazier)
     new_image(brazier, "brazier_normal", data=True)
-    done("s18")
     press_bake(brazier, "NORMAL")
     done("s19")
     if shown != sum("nodes" in step for step in lesson["steps"]):
