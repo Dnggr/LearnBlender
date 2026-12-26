@@ -25,7 +25,7 @@
     },
     {
       "id": "s2",
-      "text": "Press Space again to stop. Give the Timeline more room: drag the line between it and the viewport up. In its menu, choose View > Frame Scene Range, so that the 96 frames fill it. Click the lid. Its two diamonds show in the Timeline.",
+      "text": "Press Space again to stop. Give the Timeline more room: drag the line between it and the viewport up. In its menu, choose View > Frame Scene Range, so that the 96 frames fill it. Turn the mouse wheel back over the viewport, so that the open lid has room. Click the lid. Its two diamonds show in the Timeline.",
       "model": "closed",
       "mode": "object",
       "select": ["lid"],
@@ -69,7 +69,7 @@
     },
     {
       "id": "s6",
-      "text": "The player needs time to look into the chest. For that, the lid must stand still. Click the diamond at frame 19. Hold the mouse over the Timeline and press Shift + D. Type 42 and press Enter. There is a copy at frame 61. Between two equal keyframes nothing moves. That is a hold.",
+      "text": "The player needs time to look into the chest. For that, the lid must stand still. Click the diamond at frame 19. Hold the mouse over the Timeline and press Shift + D. Type 42 and press Enter. There is a copy at frame 61. Between two equal keyframes nothing moves. That is a hold. The Timeline draws a bar there.",
       "key": "Shift + D",
       "model": "closed",
       "mode": "object",

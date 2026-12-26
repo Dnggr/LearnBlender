@@ -76,7 +76,7 @@
     },
     {
       "id": "s6",
-      "text": "The breast and pelvis bones have no use here. Turn the mouse wheel by four clicks to come closer. If not, you hit a thigh by mistake. From the front, breast.L is only a dot:\n- Drag a small box around breast.L.\n- Hold Shift and drag a small box around breast.R.\n- Hold Shift and click pelvis.L and pelvis.R, each in its lower half.",
+      "text": "The breast and pelvis bones have no use here. Turn the mouse wheel by four clicks to come closer, or you hit a thigh by mistake. From the front, breast.L is only a dot:\n- Drag a small box around breast.L.\n- Hold Shift and drag a small box around breast.R.\n- Hold Shift and click pelvis.L and pelvis.R, each in its lower half.",
       "key": "Shift + Left Click",
       "model": "meta",
       "mode": "edit",

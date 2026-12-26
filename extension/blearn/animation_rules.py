@@ -263,11 +263,15 @@ def soft_ends(context, object: str, frames: list[int], action: str | None = None
     return OK
 
 
-def squash(context, object: str, frame: int, at_most: float | None = None, at_least: float | None = None, action: str | None = None) -> Result:
-    """How high the object is at a frame, in parts of its real height. What it loses in height it must gain in width, and the other way round."""
+def squash(context, object: str, frame: int, at_most: float | None = None, at_least: float | None = None, floor: int | None = None, action: str | None = None) -> Result:
+    """How high the object is at a frame, in parts of its real height. What it loses in height it must gain in width, and the other way round. `floor` is a frame where it stands on the floor: then it must stand there at this frame too."""
     animation, problem = _animation(context, object, action)
     if problem:
         return problem
+    lift = animation.curve("location", "Z") if floor else None
+    height = lift.evaluate(frame) - lift.evaluate(floor) if lift else 0
+    if height > 0.05:
+        return False, f"It is {height:.2f} m above the floor at frame {frame}"
     curves = [animation.curve("scale", axis) for axis in AXES]
     if not any(curves):
         return False, f'"{object}" has no Scale keyframes'
