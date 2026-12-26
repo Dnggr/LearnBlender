@@ -184,8 +184,8 @@ test("validateLesson reports one problem in make, naming the hotspot", () => {
   }
 });
 
-test("validateLesson accepts a view straight at the front, the right side and the top", () => {
-  for (const view of ["front", "right", "top"]) {
+test("validateLesson accepts a view straight at the front, the right side, the top and the bottom", () => {
+  for (const view of ["front", "right", "top", "bottom"]) {
     const lesson = realLesson();
     lesson.steps[1].view = view;
     lesson.hotspots[1].make[2].view = view;

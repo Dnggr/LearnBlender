@@ -78528,5 +78528,706 @@
         "a": "The front sets width and height, the side sets depth"
       }
     ]
+  },
+  {
+    "id": "10-02-join-parts",
+    "level": 10,
+    "order": 2,
+    "title": "Join parts: head, body and hand",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/edge/bridge_edge_loops.html",
+    "why": "Nobody builds a figure in one go. You make a head in one file and a hand in another, and you use them again for the next figure. A game needs one closed mesh from all of them, or the joints tear open when he moves.",
+    "goal": {
+      "model": "bridged",
+      "caption": "The head sits on the neck, and both are one mesh. The right hand comes in Your turn."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new file, click the gray cube and press Delete. The picture here already shows what you load in step 2: the fighter of lesson 5-07 without a head, and the head of lesson 5-06, with his flame on it.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "model": "parts",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Keep the mouse over the 3D viewport and press N. Click the Blearn tab, pick this lesson and press Load starter file. You also get a glove, for Your turn. This page leaves it out.\nParts in a file of your own? Choose File > Append, open the file, then the folder Object, and pick the part.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "parts",
+        "mode": "object",
+        "select": [
+          "fighter",
+          "head"
+        ],
+        "active": "fighter"
+      },
+      {
+        "id": "s3",
+        "text": "Many models are built in parts, because a large head is easier to work on. This one is ten times too large. First it gets a hole for the neck.\nClick the head. Press Numpad . to come close. No numpad? Choose View > Frame Selected. Then press Tab for Edit Mode.",
+        "key": "Numpad ., Tab",
+        "menu": "View > Frame Selected",
+        "model": "parts",
+        "mode": "edit",
+        "active": "head",
+        "selectMode": "vertex",
+        "closeup": [
+          "face",
+          "chin",
+          "eyes",
+          "flame"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "The neck of the body has a line down its middle. The head only has a column of faces there. Cut that column in two.\nPress Numpad 1, or choose View > Viewpoint > Front. Put the mouse on the forehead, over a level line in the middle column. Press Ctrl + R, click and right-click. Stuck? Lesson 2-05.",
+        "key": "Numpad 1, Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "model": "cut",
+        "mode": "edit",
+        "active": "head",
+        "selectMode": "vertex",
+        "select": [
+          "middle_line"
+        ],
+        "view": "front",
+        "closeup": [
+          "face",
+          "chin",
+          "eyes",
+          "flame"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "Look at the head from below: press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom. Zoom in.\nPress 3 for face select. The orange dot is the middle of the head. Click the four narrow faces in the row with that dot, two on each side of the new line. Hold Shift from the second one on.",
+        "key": "Ctrl + Numpad 7, 3",
+        "menu": "View > Viewpoint > Bottom",
+        "model": "cut",
+        "mode": "edit",
+        "active": "head",
+        "selectMode": "face",
+        "select": [
+          "underside"
+        ],
+        "view": "bottom",
+        "closeup": [
+          "chin"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "Press X and choose Faces. Now you look into the head. A neck needs this hole: faces that stay behind inside a model cost time in a game, and they spoil the light on it.",
+        "key": "X",
+        "menu": "Mesh > Delete > Faces",
+        "model": "open",
+        "mode": "edit",
+        "active": "head",
+        "selectMode": "face",
+        "view": "bottom",
+        "closeup": [
+          "chin"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "How many edges does the hole have? At the top right, click the small arrow beside the two circles that overlap. In the panel Viewport Overlays, tick Statistics. Press Esc.\nPress 2 for edge select. Hold Alt and click the border of the hole. At the top left you read 10 selected edges. The neck has 8.",
+        "key": "2, Alt + Click",
+        "menu": "Viewport Overlays > Statistics",
+        "model": "open",
+        "mode": "edit",
+        "active": "head",
+        "selectMode": "edge",
+        "select": [
+          "hole_ring"
+        ],
+        "view": "bottom",
+        "closeup": [
+          "chin"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "With the same number on both sides, each point gets a partner. So take two away:\n- Click the short edge at the right end of the hole. Press M and choose At Center.\n- Do the same with the short edge at the left end.\nEach edge shrinks to one point.",
+        "key": "M",
+        "menu": "Mesh > Merge > At Center",
+        "model": "merged",
+        "mode": "edit",
+        "active": "head",
+        "selectMode": "edge",
+        "view": "bottom",
+        "closeup": [
+          "chin"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "Hold Alt and click the border of the hole again. Now the numbers say 8 edges, as many as the neck has.\nThe hole is a little small for him. Press S, type 1.3 and press Enter.",
+        "key": "Alt + Click, S",
+        "menu": "Mesh > Transform > Scale",
+        "model": "wide",
+        "mode": "edit",
+        "active": "head",
+        "selectMode": "edge",
+        "select": [
+          "hole_ring"
+        ],
+        "view": "bottom",
+        "closeup": [
+          "chin"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "Press Tab for Object Mode, then Numpad 1. The head is 4.35 m high, and the whole body only 1.5 m.\nPress S, type 0.1 and press Enter. Now it has the size of the fighter.",
+        "key": "Tab, Numpad 1, S",
+        "menu": "Object > Transform > Scale",
+        "model": "small",
+        "mode": "object",
+        "select": [
+          "head"
+        ],
+        "active": "head",
+        "closeup": [
+          "shirt",
+          "trousers",
+          "leather",
+          "arms",
+          "face",
+          "chin",
+          "eyes",
+          "flame"
+        ]
+      },
+      {
+        "id": "s11",
+        "text": "Press Ctrl + A and choose Scale. The size stays, but Blender counts it as 1 from now on. Without this, every bevel and every rig behaves strangely later.\nDo it before you join, for each part.",
+        "key": "Ctrl + A",
+        "menu": "Object > Apply > Scale",
+        "model": "small",
+        "mode": "object",
+        "select": [
+          "head"
+        ],
+        "active": "head",
+        "closeup": [
+          "shirt",
+          "trousers",
+          "leather",
+          "arms",
+          "face",
+          "chin",
+          "eyes",
+          "flame"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "Press Alt + G. The head jumps to the middle of the grid, between his feet. Press G, then Z, type 1.53 and press Enter. Press Numpad . to come close.\nIt floats 2 cm above the neck. Leave that gap: the new faces go there.",
+        "key": "Alt + G, G, Z",
+        "menu": "Object > Clear > Location",
+        "model": "placed",
+        "mode": "object",
+        "select": [
+          "head"
+        ],
+        "active": "head",
+        "view": "front",
+        "closeup": [
+          "face",
+          "chin",
+          "eyes",
+          "flame"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "Click the head. Hold Shift and click the body. Press Ctrl + J. The two are one object now. The last one you click gives it its name and its middle, so the body comes last.\nIt is one object, but still two loose pieces.",
+        "key": "Ctrl + J",
+        "menu": "Object > Join",
+        "model": "placed",
+        "mode": "object",
+        "select": [
+          "fighter",
+          "head"
+        ],
+        "active": "fighter",
+        "closeup": [
+          "face",
+          "chin",
+          "eyes",
+          "flame"
+        ]
+      },
+      {
+        "id": "s14",
+        "text": "The neck is a little wide. Press Tab, then Numpad 1, and zoom in on the neck. Press 2. Hold Alt and click the upper edge of the neck: 8 edges.\nPress S, type 0.8 and press Enter.",
+        "key": "Tab, 2, S",
+        "menu": "Mesh > Transform > Scale",
+        "model": "slim",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "neck_ring"
+        ],
+        "view": "front",
+        "closeup": [
+          "face",
+          "chin",
+          "eyes",
+          "flame"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "Keep the neck selected. Hold Shift and Alt together, and click the lowest edge of the head, just above the gap. Now both borders are yellow, and the numbers say 16 edges.\nMore than 16? Then you hit another row, so press Ctrl + Z and click again.",
+        "key": "Shift + Alt + Click",
+        "menu": "Select > Select Loops > Edge Loops",
+        "model": "slim",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "neck_ring",
+          "hole_ring"
+        ],
+        "view": "front",
+        "closeup": [
+          "face",
+          "chin",
+          "eyes",
+          "flame"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "In the menu Edge at the top, choose Bridge Edge Loops. Eight faces close the gap, one for each pair of edges.\nTurn the view and look all round. Are the faces twisted like a rope? Click Bridge Edge Loops at the bottom left to open its panel, and change Twist by 1 until they stand straight.",
+        "menu": "Edge > Bridge Edge Loops",
+        "model": "bridged",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "bridge"
+        ],
+        "view": "front",
+        "closeup": [
+          "face",
+          "chin",
+          "eyes",
+          "flame"
+        ]
+      },
+      {
+        "id": "s17",
+        "text": "Now two habits after every join. Move the mouse over the viewport:\n- Press A. Press M and choose By Distance. The bar at the bottom says Removed 0 vertices: no point lies on another one.\n- Press Shift + N, so that all faces look outward.",
+        "key": "A, M, Shift + N",
+        "menu": "Mesh > Merge > By Distance",
+        "model": "bridged",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "shirt",
+          "trousers",
+          "leather",
+          "arms",
+          "bridge",
+          "face",
+          "chin",
+          "eyes",
+          "flame"
+        ],
+        "closeup": [
+          "face",
+          "chin",
+          "eyes",
+          "flame"
+        ]
+      },
+      {
+        "id": "s18",
+        "text": "Now look for holes that are left. Press Alt + A. Choose Select > Select All by Trait > Non Manifold. Blender selects every open border. The numbers say 6 edges.\nZoom out. They lie at his right wrist, where a hand is missing. Around the neck nothing lights up.",
+        "key": "Alt + A",
+        "menu": "Select > Select All by Trait > Non Manifold",
+        "model": "bridged",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "wrist_ring"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s19",
+        "text": "Press Tab and turn the view. Head and body are one mesh, without a border between them. The fighter is 1.97 m high, flame included.\nSave the file. In Your turn he gets his hand.",
+        "key": "Tab",
+        "model": "bridged",
+        "mode": "object",
+        "select": [
+          "fighter",
+          "head"
+        ],
+        "active": "fighter"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "neck",
+        "label": "Neck",
+        "at": [
+          0.02,
+          -0.095,
+          1.48
+        ],
+        "models": [
+          "parts",
+          "cut",
+          "open",
+          "merged",
+          "wide",
+          "small",
+          "placed",
+          "slim"
+        ],
+        "faces": [
+          "arms"
+        ],
+        "how": "Its open border has 8 points, with one in front and one behind on the middle line. The hole in the head needs the same."
+      },
+      {
+        "id": "big_head",
+        "label": "Head",
+        "at": [
+          -2.2,
+          -0.7875,
+          2.55
+        ],
+        "models": [
+          "parts",
+          "cut",
+          "open",
+          "merged",
+          "wide"
+        ],
+        "faces": [
+          "face"
+        ],
+        "how": "It is ten times as large as on the fighter. At that size you don't have to zoom in for each point."
+      },
+      {
+        "id": "head",
+        "label": "Head",
+        "at": [
+          0.03,
+          -0.0809,
+          1.76
+        ],
+        "models": [
+          "placed",
+          "slim",
+          "bridged"
+        ],
+        "faces": [
+          "face"
+        ],
+        "make": [
+          {
+            "text": "Cut the middle column in two. Then take four faces away under the head.",
+            "keys": [
+              "Ctrl + R",
+              "3",
+              "X"
+            ],
+            "model": "open",
+            "mode": "edit",
+            "active": "head",
+            "selectMode": "face",
+            "select": [],
+            "view": "bottom",
+            "closeup": [
+              "chin"
+            ]
+          },
+          {
+            "text": "Shrink the two short edges to points. 8 edges are left.",
+            "keys": [
+              "2",
+              "M"
+            ],
+            "model": "merged",
+            "selectMode": "edge",
+            "select": [],
+            "main": true
+          },
+          {
+            "text": "Make the hole wider.",
+            "keys": [
+              "Alt + Click",
+              "S"
+            ],
+            "model": "wide",
+            "select": [
+              "hole_ring"
+            ]
+          },
+          {
+            "text": "Make the head ten times smaller and apply the scale.",
+            "keys": [
+              "Tab",
+              "S",
+              "0.1",
+              "Ctrl + A"
+            ],
+            "model": "small",
+            "mode": "object",
+            "select": [
+              "head"
+            ],
+            "view": "above",
+            "closeup": []
+          },
+          {
+            "text": "Put it 2 cm above the neck.",
+            "keys": [
+              "Alt + G",
+              "G",
+              "Z"
+            ],
+            "model": "placed",
+            "select": [
+              "head"
+            ],
+            "view": "front",
+            "closeup": [
+              "face",
+              "chin",
+              "eyes",
+              "flame"
+            ]
+          }
+        ],
+        "how": "Hole, size, place: a part gets all three before you join it. After the join you can't scale it as an object any more."
+      },
+      {
+        "id": "bridge",
+        "label": "New faces",
+        "at": [
+          0.02,
+          -0.0664,
+          1.52
+        ],
+        "models": [
+          "bridged"
+        ],
+        "faces": [
+          "bridge"
+        ],
+        "make": [
+          {
+            "text": "Select the border of the neck and the border of the hole.",
+            "keys": [
+              "2",
+              "Alt + Click",
+              "Shift + Alt + Click"
+            ],
+            "model": "slim",
+            "mode": "edit",
+            "selectMode": "edge",
+            "select": [
+              "neck_ring",
+              "hole_ring"
+            ],
+            "view": "front",
+            "closeup": [
+              "face",
+              "chin",
+              "eyes",
+              "flame"
+            ]
+          },
+          {
+            "text": "Choose Edge > Bridge Edge Loops.",
+            "keys": [
+              "Edge menu"
+            ],
+            "model": "bridged",
+            "select": [
+              "bridge"
+            ],
+            "main": true
+          }
+        ],
+        "how": "Eight faces with four corners each. They took the material of the skin, because both sides have it.",
+        "from": "s13"
+      },
+      {
+        "id": "wrist",
+        "label": "Open wrist",
+        "at": [
+          -0.5975,
+          -0.055,
+          1.11
+        ],
+        "models": [
+          "parts",
+          "bridged"
+        ],
+        "how": "Six points, three on the side of the palm and three on the back. The glove has eight. In Your turn you make both the same."
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "Bridge Edge Loops does nothing and says Select at least two edge loops.",
+        "fix": "Only one border is selected, or a part is missing. Press 2. Hold Alt and click the first border, then hold Shift and Alt and click the other one."
+      },
+      {
+        "problem": "Ctrl + J does nothing, or joins the wrong things.",
+        "fix": "You are in Edit Mode, or only one object is selected. Press Tab. Click the head, then hold Shift and click the body. The body must be the last one."
+      },
+      {
+        "problem": "After Ctrl + J everything is called Head.",
+        "fix": "You clicked the head last. Press Ctrl + Z, click the head first and the body with Shift, and join again. Or press F2 and give it its name."
+      },
+      {
+        "problem": "The new faces cross each other in the gap.",
+        "fix": "The two borders start at different points. Right after the bridge, open its panel at the bottom left and change Twist. If they are still crossed, the borders don't have the same number of points."
+      },
+      {
+        "problem": "The numbers say 9 or 10 edges at the hole after the merge.",
+        "fix": "One short edge is still there. Click it alone, press M and choose At Center. Then hold Alt and click the border again."
+      },
+      {
+        "problem": "Merge by Distance removes hundreds of points.",
+        "fix": "The distance is too large for a model of this size. Set Merge Distance back to 0.0001 m in the panel at the bottom left."
+      }
+    ],
+    "exercise": "Now the glove, without step-by-step help. It belongs on his right wrist. His left hand shows you how it has to look.\n- The glove is closed at the wrist and has 8 points there. The arm has 6.\n- It is about ten times too large, and it points up.\n- The thumb points to the front, where he looks.\n- In the end, everything is one mesh called Fighter: no hole, no face inside, no two points in one place.\n- He has 1,500 triangles or fewer.",
+    "exerciseModel": "finished",
+    "starter": "starter.blend",
+    "exerciseContinues": true,
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "The fighter is there",
+        "name": "Fighter",
+        "mesh": true,
+        "shown": true,
+        "hint": "When you join, the last one you click gives the name. Click the fighter in Object Mode, press F2, type Fighter and press Enter."
+      },
+      {
+        "rule": "scale_applied",
+        "label": "Its scale is 1",
+        "name": "Fighter",
+        "hint": "Click the fighter, press Ctrl + A with the mouse over the viewport and choose Scale."
+      },
+      {
+        "rule": "one_piece",
+        "label": "Head, body and hands hang together",
+        "name": "Fighter",
+        "hint": "Ctrl + J makes one object, but the pieces stay loose. Select the two borders in Edit Mode and choose Edge > Bridge Edge Loops."
+      },
+      {
+        "rule": "hand_like_other",
+        "label": "The right hand is like the left one",
+        "name": "Fighter",
+        "wrist": [
+          0.5975,
+          0,
+          1.11
+        ],
+        "side": "right",
+        "hint": "Compare it with the left hand. Before you join: make it smaller with S, turn it with R, Z and R, Y, and put it at the end of the arm. If it is joined already, go back with Ctrl + Z."
+      },
+      {
+        "rule": "height_and_width",
+        "label": "He is between 1.8 and 2.1 m high",
+        "name": "Fighter",
+        "height": [
+          1.8,
+          2.1
+        ],
+        "width": [
+          0.3,
+          3
+        ],
+        "hint": "With the head on his neck he is 1.97 m high. Do steps 3 to 16 first."
+      },
+      {
+        "rule": "no_holes",
+        "label": "The fighter is closed, with no face inside",
+        "name": "Fighter",
+        "modifiers": true,
+        "hint": "In Edit Mode, press Alt + A and choose Select > Select All by Trait > Non Manifold. An open border needs a bridge. A face inside the wrist has to go: X > Faces."
+      },
+      {
+        "rule": "no_doubled_vertices",
+        "label": "No two points lie in one place",
+        "name": "Fighter",
+        "modifiers": true,
+        "hint": "In Edit Mode, press A, then M, and choose By Distance."
+      },
+      {
+        "rule": "no_intersecting_faces",
+        "label": "No faces pass through each other",
+        "name": "Fighter",
+        "modifiers": true,
+        "hint": "The hand sits too deep in the arm, or it is turned too far. Leave a gap of about 2 cm between the two borders before you bridge."
+      },
+      {
+        "rule": "faces_outward",
+        "label": "All faces look outward",
+        "name": "Fighter",
+        "modifiers": true,
+        "hint": "In Edit Mode, press A, then Shift + N."
+      },
+      {
+        "rule": "triangles_at_most",
+        "label": "He has 1,500 triangles or fewer",
+        "name": "Fighter",
+        "count": 1500,
+        "hint": "Head, body and hands together have about 1,400. Take back a Subdivide or delete a modifier."
+      }
+    ],
+    "hints": [
+      "The order is the same as for the head: open the glove at its wrist, make the number of points equal, size, turn, apply, place, join, bridge.",
+      "The wrist is the flat underside of the glove: three faces in a row, with the orange dot on the middle one. Delete them. The palm side and the back of the hand have 4 points each at the border, and the arm has 3. So click the middle edge of each side and press M > At Center. In Object Mode, turn the glove first round Z, so that the thumb points to the front, and then round Y, so that the fingers follow the arm.",
+      "Click the glove. In Edit Mode, press Ctrl + Numpad 7 and 3, click the 3 faces and press X > Faces. Press 2 and merge the two middle edges with M > At Center. Press Tab, then S, 0.12 and Enter, R, Z, -90 and Enter, R, Y, -130 and Enter. Press Ctrl + A > Rotation & Scale, then Alt + G. Press G, X, -0.61 and Enter, G, Z, 1.1 and Enter. Click the fighter with Shift and press Ctrl + J. Select both borders in Edit Mode, 6 edges each, and choose Edge > Bridge Edge Loops."
+    ],
+    "cards": [
+      {
+        "q": "Make two objects one",
+        "a": "Ctrl + J in Object Mode. The last one you click gives the name"
+      },
+      {
+        "q": "Close the gap between two open borders",
+        "a": "Select both, then Edge > Bridge Edge Loops"
+      },
+      {
+        "q": "What must two borders have in common before a bridge?",
+        "a": "The same number of points"
+      },
+      {
+        "q": "Take one point away from a border",
+        "a": "Click an edge in it, then M > At Center"
+      },
+      {
+        "q": "Select a whole open border",
+        "a": "Edge select, Alt + Click. Shift + Alt + Click adds another one"
+      },
+      {
+        "q": "Find every hole in a mesh",
+        "a": "Select > Select All by Trait > Non Manifold"
+      },
+      {
+        "q": "What do you apply before you join two parts?",
+        "a": "The scale: Ctrl + A > Scale"
+      },
+      {
+        "q": "Bring a part from another .blend file",
+        "a": "File > Append, then the folder Object"
+      },
+      {
+        "q": "The faces of a bridge are twisted. What helps?",
+        "a": "Twist in the panel of Bridge Edge Loops"
+      }
+    ]
   }
 ]
