@@ -143,7 +143,7 @@ def by_hand(lesson):
     walk = bones.Walk(lesson, STAGES, {"fighter": "Fighter", "sword": "Sword", "shield": "Shield"})
     facts.load_starter(lesson)
     body, rig, sword, shield = (bpy.data.objects[name] for name in ("Fighter", "Rig", "Sword", "Shield"))
-    walk.step("20 bones", "shows its name")
+    walk.step("20 bones")
     bones.click(body)
     bones.click(rig, shift=True)
     walk.step()

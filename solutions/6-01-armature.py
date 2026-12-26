@@ -150,7 +150,7 @@ def by_hand(lesson):
     bones.extrude(rig, (0.2, 0, -0.01), "Shoulder.L")
     walk.step("Shoulder.L", near=0.05)
     bones.type_ends(rig, tail=bones.TIPS["Shoulder.L"])
-    walk.step("Type 0.22 at X, 0 at Y and 1.42 at Z")
+    walk.step("beside X, type 0.22", "type 0 at Y and 1.42 at Z")
     for name, by in (("Upper Arm.L", (0.2, 0, -0.2)), ("Lower Arm.L", (0.2, 0, -0.1)), ("Hand.L", (0.1, 0, -0.1))):
         bones.extrude(rig, by, name)
         bones.type_ends(rig, tail=bones.TIPS[name])

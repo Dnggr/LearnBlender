@@ -187,7 +187,8 @@ def said_clicks(text: str, names: list, places: dict) -> list[dict]:
         while said["bone"] and (follow := more.match(text, at)):
             found.append({"name": follow[1], "part": "bone", "shift": shift})
             at = follow.end()
-    known = len(re.findall(r"\bclick (?:it\b|[^.,]*\b(?:ball|middle|bone|handle|tip)\b)", text, re.IGNORECASE))
+    # "The middle of the number beside X" is a field of a panel.
+    known = len(re.findall(r"\bclick (?!the middle of the number)(?:it\b|[^.,]*\b(?:ball|middle|bone|handle|tip)\b)", text, re.IGNORECASE))
     if known > len(found):
         common.fail(f"the script can't read each click in: {text}")
     return found

@@ -139,7 +139,7 @@ def by_hand(lesson):
     walk.step("Auto Normalize")
     body.use_mesh_mirror_x = True
     walk.step()
-    walk.step("Weight to 1", "Strength to 1")
+    walk.step("Weight and Strength must be 1")
     for name, box in BOOTS.items():
         rigging.paint(body, name, *box)
     walk.step()
@@ -151,8 +151,8 @@ def by_hand(lesson):
     walk.step("click Lower Leg.L")
     bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=4)
     walk.step("Limit Total", "Limit is 4", "All Groups")
-    bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
-    walk.step("Normalize All", "All Groups", "Turn off Lock Active")
+    bpy.ops.object.vertex_group_normalize_all(group_select_mode="BONE_DEFORM", lock_active=False)
+    walk.step("Normalize All", "turn off Lock Active", "Deform Pose Bones")
     walk.step()
     return walk.end()
 
