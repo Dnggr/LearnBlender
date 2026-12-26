@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { getLesson, LESSONS } from "../../lib/lessons";
+import { getLesson, LESSONS } from "../../lib/allLessons";
 import { buildTimeline, isAtEnd } from "../../lib/timeline";
 import { createPlayer, startPlayer } from "./usePlayer";
 

@@ -1,4 +1,5 @@
-import { LESSONS, type Check, type Lesson } from "./lessons";
+import { LESSONS } from "./allLessons";
+import type { Check, Lesson } from "./lessons";
 
 /** What the Blender extension puts in a result link. See contract/result-link.vector.json. */
 export interface ResultPayload {

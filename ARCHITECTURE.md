@@ -501,7 +501,9 @@ The solution script proves that each shape draws exactly the faces Blender build
 
 `/learn` lists the whole course: `web/src/components/LessonList.tsx` shows the levels, each with its lessons under it.
 
-- `web/src/lib/course.ts` holds the eight levels (`LEVELS`) and is pure: `groupByLevel` puts the lessons under them, `nextLesson` is the first one that is not passed, and `countPassed` counts. The Continue button on the home page uses `nextLesson` too.
+- `web/src/lib/allLessons.ts` has the text of all lessons, over a megabyte. The pages read it on the server and give a component only what it shows. A component for the browser must not import it, not even through another file: before, every page sent all lessons along. `allLessons.test.ts` follows the imports. Only the result page needs them all in the browser. Types and small helpers are in `lessons.ts`.
+- `HomeModel.tsx` is the brazier of 2-11 on the home page, with the same `Viewport` as a lesson. A click on a number plays how the part is made. The model does not turn, so its numbers stay under the mouse. Below 1024 pixels it is not there and nothing of it is downloaded.
+- `web/src/lib/course.ts` holds the eight levels (`LEVELS`) and is pure: `groupByLevel` puts the lessons under them, `nextLesson` is the first one that is not passed, and `countPassed` counts. The Start or Continue button on the home page uses `nextLesson` too.
 - A level without lessons is listed and says so. A lesson whose `level` is not in `LEVELS` would not be listed, so a test checks the real lessons.
 - Nothing is locked. The next lesson is the blue row.
 - `usePassed.ts` reads the passed lessons in the browser. Until then no row says whether it is passed.

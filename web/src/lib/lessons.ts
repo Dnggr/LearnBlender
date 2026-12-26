@@ -1,4 +1,3 @@
-import generated from "../generated/lessons.json";
 import type { Mode, SelectMode, View } from "./frames";
 
 /** A picture that Blender rendered, for what the viewer can't draw, such as light. */
@@ -348,11 +347,6 @@ export interface Lesson {
   cards: { q: string; a: string }[];
 }
 
-/** All lessons in course order. The sync script validates and sorts them. */
-export const LESSONS = generated as unknown as Lesson[];
-
-export const getLesson = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id);
-
 /** Where the file is that a step lets the learner download. */
 export const downloadUrl = (lesson: Lesson, step: Step): string | undefined => step.download && `/lessons/${lesson.id}/${step.download}`;
 
@@ -373,8 +367,6 @@ export interface LessonRow {
   number: string;
   title: string;
 }
-
-export const LESSON_ROWS: LessonRow[] = LESSONS.map((l) => ({ id: l.id, level: l.level, order: l.order, number: lessonNumber(l), title: l.title }));
 
 /** The start of a text, to recognise it by. */
 export function firstWords(text: string, count = 7): string {

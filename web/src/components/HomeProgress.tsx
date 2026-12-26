@@ -6,7 +6,7 @@ import type { LessonRow } from "@/lib/lessons";
 import { Icon } from "./ui";
 import { usePassed } from "./usePassed";
 
-/** The Continue button and progress count. Until progress is read it points at the first lesson. */
+/** The button to the next lesson, and the progress count. Until progress is read it points at the first lesson. */
 export default function HomeProgress({ lessons }: { lessons: LessonRow[] }) {
   const passed = usePassed();
   const next = nextLesson(lessons, passed ?? new Set());
@@ -15,7 +15,7 @@ export default function HomeProgress({ lessons }: { lessons: LessonRow[] }) {
   return (
     <div className="mt-8">
       <Link href={`/learn/${target.id}`} className="btn btn-primary px-7 py-3.5 text-base">
-        Continue
+        {passed?.size ? "Continue" : "Start"}
       </Link>
       <p className="mt-4 flex items-center gap-1.5 text-sm">
         {target.number} {target.title}

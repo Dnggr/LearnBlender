@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getLesson } from "./lessons";
+import { getLesson } from "./allLessons";
 import { loadProgress } from "./progress";
 import { recordPass } from "./recordPass";
 import { loadDeck, newCard, review, saveDeck, SRS_STORE } from "./srs";

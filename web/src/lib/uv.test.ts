@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parseBuild, type Build } from "./build";
 import { frameForStep, looksSame } from "./frames";
-import { getLesson, LESSONS } from "./lessons";
+import { getLesson, LESSONS } from "./allLessons";
 import { buildTimeline, stepChange } from "./timeline";
 import { uvBounds, uvDrawing, uvInWords, type UvLook } from "./uv";
 

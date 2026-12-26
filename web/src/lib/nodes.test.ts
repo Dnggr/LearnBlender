@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { LESSONS, type NodePicture } from "./lessons";
+import { LESSONS } from "./allLessons";
+import type { NodePicture } from "./lessons";
 import { boundsOf, dotAt, HEADER, NODE_WIDTH, nodeHeight, nodesInWords, ringAt } from "./nodes";
 
 const picture: NodePicture = {

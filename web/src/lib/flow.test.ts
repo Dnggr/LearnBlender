@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isHeldKey, isSecondTap, labelOf, placeOf, screenAt, screensOf } from "./flow";
-import { LESSONS, type Lesson } from "./lessons";
+import { LESSONS } from "./allLessons";
+import type { Lesson } from "./lessons";
 import { loadStep, STEP_STORE } from "./lessonStep";
 import { fakeStorage } from "./testStorage";
 

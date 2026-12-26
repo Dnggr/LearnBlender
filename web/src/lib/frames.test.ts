@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import { boxRound, parseBuild } from "./build";
 import { buildUrl, exerciseFrame, frameForStep, ghostForStep, looksSame, sameShot, type SelectMode } from "./frames";
 import { hotspotsForModel } from "./hotspots";
-import { getLesson, LESSONS, type Lesson } from "./lessons";
+import { getLesson, LESSONS } from "./allLessons";
+import type { Lesson } from "./lessons";
 
 const lesson = getLesson("2-03-extrude")!;
 /** The lesson without its select modes, as one that does not use them. */

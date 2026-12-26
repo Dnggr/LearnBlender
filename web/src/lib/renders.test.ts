@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { LESSONS, type Lesson } from "./lessons";
+import { LESSONS } from "./allLessons";
+import type { Lesson } from "./lessons";
 import { renderOf, renderUrl } from "./renders";
 
 const render = (file: string) => ({ file: `${file}.webp`, label: file });

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { animatorBounds, animatorInWords, boxOf, FIXED, HEAD, lineOf, LIST_WIDTH } from "./animator";
-import { LESSONS, type AnimatorPicture } from "./lessons";
+import { LESSONS } from "./allLessons";
+import type { AnimatorPicture } from "./lessons";
 import type { Box } from "./nodes";
 
 const picture: AnimatorPicture = {
