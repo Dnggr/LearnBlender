@@ -5849,7 +5849,7 @@
         "fix": "Another collection already has that name. Give the other one a new name first: double-click its name in the Outliner and type another one. Then double-click the name with .001 and type the name you want."
       }
     ],
-    "exercise": "Now sort the same objects another way, without step-by-step help: by color.\nChoose File > New > General. If Blender asks about saving, choose Don't Save. Click the gray cube and press Delete. Then load a fresh starter.\nMake three collections:\n- Red holds the red crate and the red barrel.\n- Blue holds the blue crate and the blue barrel.\n- Yellow holds the yellow crate and the yellow barrel.\nEach object is in one collection only, and none of the three is inside another. Hide nothing: every tick box has its tick and every eye is open. The camera and the light stay where they are.",
+    "exercise": "Now sort the same objects another way, without step-by-step help: by color.\nChoose File > New > General. If Blender asks about saving, choose Don't Save. Click the gray cube and press Delete. The new file has closed the sidebar, so press N again. Then load a fresh starter.\nMake three collections:\n- Red holds the red crate and the red barrel.\n- Blue holds the blue crate and the blue barrel.\n- Yellow holds the yellow crate and the yellow barrel.\nEach object is in one collection only, and none of the three is inside another. Hide nothing: every tick box has its tick and every eye is open. The camera and the light stay where they are.",
     "exerciseModel": "yard",
     "starter": "starter.blend",
     "checks": [
@@ -8168,7 +8168,7 @@
             "active": "small"
           },
           {
-            "text": "Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner. In its panel, set Vertices to 12, Radius to 0.4 m and Depth to 1 m. The barrel is inside the Big Crate, so you don't see it yet.",
+            "text": "Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner. In its panel, set Vertices to 12, Radius to 0.4 m and Depth to 1 m. The barrel is inside the Big Crate, so you see only its orange outline.",
             "keys": [
               "Shift + A",
               "Mesh",
@@ -10004,7 +10004,7 @@
         "fix": "In Object Mode, click the old ramp and press Delete. Then click the new one, press F2 and name it Ramp."
       }
     ],
-    "exercise": "Now make a ramp, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because the block would be hidden inside it. Load a fresh starter block, then move the mouse back over the model.\nTurn the block into a ramp by moving one edge of its top.\n- The top becomes one flat slope.\n- Its high side stays where it is, 1 m above the grid.\n- Its low side ends 0.2 m above the grid.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Ramp.",
+    "exercise": "Now make a ramp, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because the block would be hidden inside it. The new file has closed the sidebar, so press N again. Load a fresh starter block in the Blearn tab, then move the mouse back over the model.\nTurn the block into a ramp by moving one edge of its top.\n- The top becomes one flat slope.\n- Its high side stays where it is, 1 m above the grid.\n- Its low side ends 0.2 m above the grid.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Ramp.",
     "exerciseModel": "ramp",
     "starter": "starter.blend",
     "checks": [
@@ -10039,7 +10039,7 @@
         "name": "Ramp",
         "drop": 0.8,
         "low": 0.2,
-        "hint": "A level top means no edge of the top went down: the whole block or the whole top moved, the edge went sideways because Z was not pressed, an edge of the bottom moved instead, or nothing was selected. A bent top usually means that a single corner or an upright edge moved instead of one edge of the top. A low side that is too high above the lowest point means that the edge went up, because the minus sign was missing, or that a whole side moved and took the bottom with it. The safe way is to start again: in Object Mode, click this ramp and press Delete, then load a fresh starter block. With the mouse over the block, press Tab, then 2 on the number row. Click one edge of the top, for example the top edge of the side on the left, press G, then Z, type -0.8 and press Enter. Press Tab and name the object Ramp."
+        "hint": "The safe way is to start again. In Object Mode, click this ramp and press Delete, then load a fresh starter block. With the mouse over the block, press Tab, then 2 on the number row. Click one edge of the top, for example the top edge of the side on the left. Press G, then Z, type -0.8 and press Enter. Press Tab, press F2 and name the object Ramp. What went wrong? If the top is level, the whole block or the whole top moved, or you did not press Z. If the top is bent, a single corner moved. If the low side is too high, you typed another number, or the minus sign was missing."
       }
     ],
     "hints": [
@@ -10883,6 +10883,10 @@
         "fix": "Proportional Editing is on, a tool that drags the neighbours along. If S is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and scale the ring again."
       },
       {
+        "problem": "After S and Shift + Z you see only thin lines, and you can look through the post.",
+        "fix": "Nothing was selected, so S did not start. Then Shift + Z switches to a view that shows only the lines. Press Shift + Z once more to switch back. The period in the number may have changed the pivot too. Press the period key on the main keyboard, not the numpad, and choose Median Point. Then select the ring or the cap, and scale it again."
+      },
+      {
         "problem": "When you scale, the loop slides to one side or sinks toward the floor.",
         "fix": "The pivot was changed. That is the point from which S makes things larger or smaller. Press Esc or Ctrl + Z first. Then press the period key on the main keyboard, not the numpad, and choose Median Point. The same choice is in the Transform Pivot Point menu in the middle of the row of menus at the top of the viewport. S then scales from the middle of what is selected again."
       },
@@ -10903,7 +10907,7 @@
         "fix": "In Object Mode, click the old pillar and press Delete. Then click the new one, press F2 and name it Pillar."
       }
     ],
-    "exercise": "Now shape a pillar, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the lower half of the post. Load a fresh starter post.\n- Select the middle ring of faces, all the way round, and scale it in until it is about half as wide as the rest of the post. The rings above and below it slope in to meet it.\n- Leave the top and the bottom of the post as wide as they are.\n- If you resize the post in Object Mode, apply the scale.\n- Name the object Pillar.\nAnother ring than the middle one is fine too, but not the top or the bottom ring: the narrow part needs a wider part above it and below it.",
+    "exercise": "Now shape a pillar, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the lower half of the post. The new file has closed the sidebar, so press N again. Load a fresh starter post.\n- Select the middle ring of faces, all the way round, and scale it in until it is about half as wide as the rest of the post. The rings above and below it slope in to meet it.\n- Leave the top and the bottom of the post as wide as they are.\n- If you resize the post in Object Mode, apply the scale.\n- Name the object Pillar.\nAnother ring than the middle one is fine too, but not the top or the bottom ring: the narrow part needs a wider part above it and below it.",
     "exerciseModel": "pillar",
     "starter": "starter.blend",
     "checks": [
@@ -11097,7 +11101,7 @@
       },
       {
         "id": "s9",
-        "text": "Hold the middle mouse button and drag, until you see all four legs from the side. If they don't fit in the view, roll the mouse wheel toward you.",
+        "text": "Hold the middle mouse button and drag down, until you see all four legs from the side. Does the table stand on its head? Then you dragged up: drag down again. If the legs don't fit in the view, roll the mouse wheel toward you.",
         "key": "Middle Mouse",
         "model": "table",
         "mode": "edit",
@@ -11759,7 +11763,7 @@
         "fix": "In Object Mode, click the old bench and press Delete. Then click the new one, press F2 and name it Bench."
       }
     ],
-    "exercise": "Now build a bench, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the slab. Load a fresh starter slab. The slab is the seat.\n- Give it four legs, 0.7 m long.\n- Give it a backrest along one long edge, 0.6 m tall.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Bench.",
+    "exercise": "Now build a bench, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the slab. The new file has closed the sidebar, so press N again. Load a fresh starter slab. The slab is the seat.\n- Give it four legs, 0.7 m long.\n- Give it a backrest along one long edge, 0.6 m tall.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Bench.",
     "exerciseModel": "bench",
     "starter": "starter.blend",
     "checks": [
@@ -11939,7 +11943,7 @@
       },
       {
         "id": "s11",
-        "text": "Hold the middle mouse button and drag to look at the door from the side. Now you see how deep the panels are.",
+        "text": "Hold the middle mouse button and drag a little to each side. Keep the front of the door in view. Now you see how deep the panels are.",
         "key": "Middle Mouse",
         "model": "door",
         "mode": "object",
@@ -12885,7 +12889,7 @@
     "mistakes": [
       {
         "problem": "One border runs round both faces together, so your door has one tall panel instead of two.",
-        "fix": "If the inset is still running, press I once more. If you have just pressed Enter, open the Inset Faces panel at the bottom left of the viewport and tick Individual. If you noticed later, press Ctrl + Z until the border is gone and inset the faces again."
+        "fix": "If the inset is still running, press I once more. If you have just pressed Enter, click the name Inset Faces at the bottom left of the viewport and tick Individual. If you noticed later, press Ctrl + Z until the border is gone and inset the faces again."
       },
       {
         "problem": "The number was too large, so the new edges cross each other and the faces look folded.",
@@ -12916,7 +12920,7 @@
         "fix": "In Object Mode, click the old one and press Delete. Then click the new one, press F2 and name it Cupboard."
       }
     ],
-    "exercise": "Now build a tall cupboard door, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would cover part of the board. Load a fresh starter board, then move the mouse back over the model.\n- The door has three panels, one in each face on the front.\n- Every panel has its own border, 0.1 m wide.\n- Every panel is pushed in 0.06 m.\n- If you resize the door in Object Mode, apply the scale.\n- Name the object Cupboard.\nThe checker measures the depth, but it only looks whether each panel has a border, not how wide it is.",
+    "exercise": "Now build a tall cupboard door, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would cover part of the board. The new file has closed the sidebar, so press N again. Load a fresh starter board, then move the mouse back over the model.\n- The door has three panels, one in each face on the front.\n- Every panel has its own border, 0.1 m wide.\n- Every panel is pushed in 0.06 m.\n- If you resize the door in Object Mode, apply the scale.\n- Name the object Cupboard.\nThe checker measures the depth, but it only looks whether each panel has a border, not how wide it is.",
     "exerciseModel": "cupboard",
     "starter": "starter.blend",
     "checks": [
@@ -13948,7 +13952,7 @@
         "fix": "Press Ctrl + Z and make the cuts again. Click left once to cut, then click right. The right-click keeps the cuts and puts them back in the middle."
       },
       {
-        "problem": "You typed the number after the left click. There is only one cut, and it jumped to the end of the board.",
+        "problem": "You typed the number after the left click. There is only one cut, and it jumped far away and pulled the board along.",
         "fix": "After the click, a number means how far to slide. Press Enter first to end the slide, because Ctrl + Z does nothing before that. Then press Ctrl + Z, press Ctrl + R again and type the number while the line is still yellow."
       },
       {
@@ -13972,7 +13976,7 @@
         "fix": "In Object Mode, click the old wall and press Delete. Then click the new one, press F2 and name it Wall."
       }
     ],
-    "exercise": "Now build a piece of castle wall, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the board. Load a fresh starter board. The board is the wall.\n- Give it four battlements, the blocks along the top that archers hide behind.\n- They are 0.2 m high and all equally wide.\n- Between them are three equal gaps, and the wall starts and ends with a battlement.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Wall.",
+    "exercise": "Now build a piece of castle wall, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the board. The new file has closed the sidebar, so press N again. Load a fresh starter board. The board is the wall.\n- Give it four battlements, the blocks along the top that archers hide behind.\n- They are 0.2 m high and all equally wide.\n- Between them are three equal gaps, and the wall starts and ends with a battlement.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Wall.",
     "exerciseModel": "wall",
     "starter": "starter.blend",
     "checks": [

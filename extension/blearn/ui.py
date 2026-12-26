@@ -133,8 +133,8 @@ def _added_message(names: list[str], objects) -> str:
 def _covered_message(covering: list[str], many: bool) -> str:
     names = " or ".join(f'"{name}"' for name in covering)
     return (
-        f"but {'one' if many else 'it'} may be hidden inside {names}. To delete an object you don't need, "
-        "click it in the viewport and press Delete"
+        f"but {'one' if many else 'it'} may be hidden inside {names}. "
+        "Click what you don't need and press Delete"
     )
 
 

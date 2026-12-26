@@ -282,7 +282,7 @@
       "fix": "Press Ctrl + Z and make the cuts again. Click left once to cut, then click right. The right-click keeps the cuts and puts them back in the middle."
     },
     {
-      "problem": "You typed the number after the left click. There is only one cut, and it jumped to the end of the board.",
+      "problem": "You typed the number after the left click. There is only one cut, and it jumped far away and pulled the board along.",
       "fix": "After the click, a number means how far to slide. Press Enter first to end the slide, because Ctrl + Z does nothing before that. Then press Ctrl + Z, press Ctrl + R again and type the number while the line is still yellow."
     },
     {

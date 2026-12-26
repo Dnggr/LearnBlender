@@ -282,7 +282,7 @@
       "fix": "Press Ctrl + Z and make the cuts again. Click left once to cut, then click right. The right-click keeps the cuts and puts them back in the middle."
     },
     {
-      "problem": "You typed the number after the left click. There is only one cut, and it jumped to the end of the board.",
+      "problem": "You typed the number after the left click. There is only one cut, and it jumped far away and pulled the board along.",
       "fix": "After the click, a number means how far to slide. Press Enter first to end the slide, because Ctrl + Z does nothing before that. Then press Ctrl + Z, press Ctrl + R again and type the number while the line is still yellow."
     },
     {
@@ -306,7 +306,7 @@
       "fix": "In Object Mode, click the old wall and press Delete. Then click the new one, press F2 and name it Wall."
     }
   ],
-  "exercise": "Now build a piece of castle wall, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the board. Load a fresh starter board. The board is the wall.\n- Give it four battlements, the blocks along the top that archers hide behind.\n- They are 0.2 m high and all equally wide.\n- Between them are three equal gaps, and the wall starts and ends with a battlement.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Wall.",
+  "exercise": "Now build a piece of castle wall, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the board. The new file has closed the sidebar, so press N again. Load a fresh starter board. The board is the wall.\n- Give it four battlements, the blocks along the top that archers hide behind.\n- They are 0.2 m high and all equally wide.\n- Between them are three equal gaps, and the wall starts and ends with a battlement.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Wall.",
   "exerciseModel": "wall",
   "starter": "starter.blend",
   "checks": [
