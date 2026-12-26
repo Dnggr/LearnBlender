@@ -633,6 +633,12 @@ export function validateLessonBuild(lesson, build) {
       problems.push(`${where}${dot}active is ${JSON.stringify(active)}, which select does not name`);
     }
   };
+  /** In Edit Mode `active` is the object that is edited. With a rig that is the armature. */
+  const requireEdited = ({ active }, where, dot) => {
+    if (active === undefined) return;
+    if (build.rig) problems.push(`${where}${dot}active has no meaning in Edit Mode with a rig`);
+    else if (!objects.includes(active)) problems.push(`${where}${dot}active names ${JSON.stringify(active)}, which is not one of the objects (${objects.join(", ")})`);
+  };
   /** With a rig, Edit Mode is that of the bones. The other modes of a rig need one, and Weight Paint needs weights to show. */
   const requireRig = (mode, model, select, where) => {
     if (RIG_MODES.includes(mode) && !build.rig) problems.push(`${where}mode is ${MODE_NAMES[mode]}, and build.json has no rig`);
@@ -679,7 +685,8 @@ export function validateLessonBuild(lesson, build) {
     requireInwards(step.inwards, where, false);
     if (step.selectMode !== undefined && ["object", ...BARE_MODES, ...RIG_MODES].includes(step.mode)) problems.push(`${where}selectMode has no meaning in ${MODE_NAMES[step.mode]}`);
     if (usesSelectModes && step.selectMode === undefined && step.mode === "edit") problems.push(`${where}${missing}`);
-    if (["edit", ...BARE_MODES, ...RIG_MODES].includes(step.mode) && step.active !== undefined) problems.push(`${where}active has no meaning in ${MODE_NAMES[step.mode]}`);
+    if (step.mode === "edit") requireEdited(step, where, "");
+    if ([...BARE_MODES, ...RIG_MODES].includes(step.mode) && step.active !== undefined) problems.push(`${where}active has no meaning in ${MODE_NAMES[step.mode]}`);
     if (step.mode === "object") requireObjects(step, where, "");
     requireRig(step.mode, step.model, step.select, where);
     if (step.select === undefined) continue;
@@ -728,7 +735,8 @@ export function validateLessonBuild(lesson, build) {
       if (action.model !== undefined) requireShape(action.model, `${where}make[${index}].model`);
       requireCloseup(action.closeup, `${where}make[${index}].`, true);
       requireInwards(action.inwards, `${where}make[${index}].`, true);
-      if (mode !== "object" && action.active !== undefined) problems.push(`${where}make[${index}].active has no meaning in ${MODE_NAMES[mode]}`);
+      if (mode === "edit") requireEdited(action, `${where}make[${index}]`, ".");
+      if (!["object", "edit"].includes(mode) && action.active !== undefined) problems.push(`${where}make[${index}].active has no meaning in ${MODE_NAMES[mode]}`);
       if (mode === "object") requireObjects(action, `${where}make[${index}]`, ".");
       requireRig(mode, model, select, `${where}make[${index}].`);
       if (action.select !== undefined && !(mode === "object" && objects.length > 0)) requireSelection(action.select, `${where}make[${index}].select`, selectMode);

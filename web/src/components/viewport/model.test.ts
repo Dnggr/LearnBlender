@@ -125,6 +125,18 @@ describe("createModel", () => {
       expect(Array.from(faces.geometry.getAttribute("selected").array).filter((amount) => amount === 1)).toHaveLength(36);
     });
 
+    it("draws lines and points in Edit Mode only on the object that is edited", () => {
+      const model = modelOf(build);
+      const [, points, edges] = model.group.children as THREE.Mesh[];
+      const linesOf = (more: Partial<Frame>) => {
+        model.show(look({ mode: "edit", selectMode: "vertex", ...more }));
+        return [(edges.geometry as THREE.InstancedBufferGeometry).instanceCount, points.geometry.getAttribute("position").count];
+      };
+      expect(linesOf({})).toEqual([36, 24]);
+      expect(linesOf({ active: "blue" })).toEqual([12, 8]);
+      expect(linesOf({ mode: "object", select: ["blue"], active: "blue" })[0]).toBe(36);
+    });
+
     it("fades the line from one object to another while the objects move", () => {
       const [red, blue, yellow] = rings(look({ select: ["red"], active: "red" }), look({ model: "stacked", select: ["blue"], active: "blue" }), 0.25);
       expect(red).toEqual([3.75, "#ff9a2e", 6]);

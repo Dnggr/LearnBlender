@@ -20862,6 +20862,7 @@
         "key": "Tab",
         "model": "wooden",
         "mode": "edit",
+        "active": "crate",
         "selectMode": "vertex"
       },
       {
@@ -20870,6 +20871,7 @@
         "key": "3",
         "model": "wooden",
         "mode": "edit",
+        "active": "crate",
         "selectMode": "face"
       },
       {
@@ -20878,6 +20880,7 @@
         "key": "Alt + Click",
         "model": "wooden",
         "mode": "edit",
+        "active": "crate",
         "select": [
           "lower_band"
         ],
@@ -20889,6 +20892,7 @@
         "key": "Shift + Alt + Click",
         "model": "wooden",
         "mode": "edit",
+        "active": "crate",
         "select": [
           "lower_band",
           "upper_band"
@@ -20902,6 +20906,7 @@
         "menu": "Select > More/Less > More",
         "model": "wooden",
         "mode": "edit",
+        "active": "crate",
         "select": [
           "lower_band",
           "upper_band",
@@ -20915,6 +20920,7 @@
         "key": "Left Click",
         "model": "wooden",
         "mode": "edit",
+        "active": "crate",
         "select": [
           "lower_band",
           "upper_band",
@@ -20928,6 +20934,7 @@
         "menu": "Material tab > Assign",
         "model": "banded",
         "mode": "edit",
+        "active": "crate",
         "select": [
           "lower_band",
           "upper_band",
@@ -20941,6 +20948,7 @@
         "key": "Alt + A",
         "model": "banded",
         "mode": "edit",
+        "active": "crate",
         "selectMode": "face"
       },
       {
@@ -20949,6 +20957,7 @@
         "menu": "Material tab > Select",
         "model": "banded",
         "mode": "edit",
+        "active": "crate",
         "select": [
           "lower_band",
           "upper_band",
@@ -21362,6 +21371,7 @@
             ],
             "model": "wooden",
             "mode": "edit",
+            "active": "crate",
             "selectMode": "vertex"
           },
           {
@@ -21494,6 +21504,7 @@
             ],
             "model": "banded",
             "mode": "edit",
+            "active": "crate",
             "selectMode": "vertex"
           },
           {
@@ -40012,6 +40023,7 @@
         "menu": "Mesh > Snap > Cursor to Selected",
         "model": "start",
         "mode": "edit",
+        "active": "brazier",
         "selectMode": "face",
         "select": [
           "under"
@@ -40104,6 +40116,7 @@
             ],
             "model": "start",
             "mode": "edit",
+            "active": "brazier",
             "selectMode": "face",
             "select": [
               "under"

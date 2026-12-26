@@ -41,7 +41,7 @@ export function buildTimeline(lesson: Lesson, hotspot: Hotspot): Timeline | null
     // In a new mode the selection keeps only what that mode can hold, and does not get the rest back later.
     const isSwitch = from.selectMode !== undefined && selectMode !== undefined && selectMode !== from.selectMode;
     const passed = select ? undefined : isSwitch ? [...(from.passed ?? []), from.selectMode!] : from.passed;
-    const to: Frame = { model: model ?? from.model, mode: mode ?? from.mode, selectMode: selectMode ?? from.selectMode, select: select ?? from.select, active: select ? active : from.active, passed, together, view: view ?? from.view, closeup: closeup ?? from.closeup, ...((inwards ?? from.inwards) && { inwards: inwards ?? from.inwards }) };
+    const to: Frame = { model: model ?? from.model, mode: mode ?? from.mode, selectMode: selectMode ?? from.selectMode, select: select ?? from.select, active: active ?? (select && (mode ?? from.mode) !== "edit" ? undefined : from.active), passed, together, view: view ?? from.view, closeup: closeup ?? from.closeup, ...((inwards ?? from.inwards) && { inwards: inwards ?? from.inwards }) };
     const end = start + (seconds ?? (main ? MAIN_SECONDS : ACTION_SECONDS));
     const action = { text, keys, from, to, start, end, main };
     from = to;

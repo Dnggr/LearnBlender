@@ -17,7 +17,7 @@ export interface Frame {
   selectMode?: SelectMode;
   /** groups that are selected: of faces, or of anything `selectMode` can hold. In Object Mode: the selected objects */
   select: string[];
-  /** the selected object that is the active one, in a build that names its objects */
+  /** in a build that names its objects: the selected object that is the active one, and in Edit Mode the edited one */
   active?: string;
   /** the select modes the selection has been through since it was clicked: each one dropped what it can't hold */
   passed?: SelectMode[];

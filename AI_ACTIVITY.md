@@ -591,3 +591,4 @@ Tested:
 - The names of Unity's windows and buttons in level 8 were compared with Unity's manual for 2022.3, and they fit.
 - Things that turn between two steps now really turn. Before, each point went straight to its new place, so a lamp or a chest shrank on the way. The sword in lessons 7-07 and 7-08 follows the real swing.
 - An object with more than one color can now have the orange line that shows it is selected. The crate in 3-02, the brazier in 8-01 and the chest in 8-02 use it.
+- In Edit Mode, the lines and points show only on the object that is edited, as in Blender. Lessons 3-02 and 8-01 use it.

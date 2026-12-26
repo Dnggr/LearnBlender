@@ -267,7 +267,12 @@ export function createModel(pixelRatio: number, bones = false) {
     // The other modes have no lines on a cage, nor on the surface a modifier makes of it, nor on clay.
     const [plainFrom, plainTo] = ends.map((style, end) => {
       if (style.mode === "edit" && !bones) {
-        const made = modifierFaces(build!, style.model);
+        const made = new Set(modifierFaces(build!, style.model));
+        // Blender draws lines and points only on the object that is edited.
+        if (style.active && build!.objects?.includes(style.active)) {
+          const own = new Set(objectFaces(build!, style.active));
+          build!.faces.forEach((_, face) => own.has(face) || made.add(face));
+        }
         return build!.clayGroups ? new Set([...made, ...groupFaces(build!, build!.clayGroups)]) : made;
       }
       return cages[end].size > 0 ? new Set([...cages[end], ...modifierFaces(build!, style.model)]) : clayFaces(build!, style.model);

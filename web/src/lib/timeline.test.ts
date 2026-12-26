@@ -35,6 +35,17 @@ describe("buildTimeline", () => {
     for (let i = 1; i < 5; i++) expect(leg.actions[i].from).toEqual(leg.actions[i - 1].to);
   });
 
+  it("keeps the edited object while its faces are selected", () => {
+    const text = "x";
+    const make: Hotspot["make"] = [
+      { text, select: ["feet"], active: "feet" },
+      { text, mode: "edit", select: ["top"], main: true },
+      { text, select: ["under"] },
+      { text, mode: "object", select: ["top"] },
+    ];
+    expect(buildTimeline(lesson, { ...part("leg"), make })!.actions.map((action) => action.to.active)).toEqual(["feet", "feet", "feet", undefined]);
+  });
+
   it("carries the active object over until something else is selected", () => {
     const text = "x";
     const make: Hotspot["make"] = [

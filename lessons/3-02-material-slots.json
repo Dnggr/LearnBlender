@@ -148,6 +148,7 @@
       "key": "Tab",
       "model": "wooden",
       "mode": "edit",
+      "active": "crate",
       "selectMode": "vertex"
     },
     {
@@ -156,6 +157,7 @@
       "key": "3",
       "model": "wooden",
       "mode": "edit",
+      "active": "crate",
       "selectMode": "face"
     },
     {
@@ -164,6 +166,7 @@
       "key": "Alt + Click",
       "model": "wooden",
       "mode": "edit",
+      "active": "crate",
       "select": ["lower_band"],
       "selectMode": "face"
     },
@@ -173,6 +176,7 @@
       "key": "Shift + Alt + Click",
       "model": "wooden",
       "mode": "edit",
+      "active": "crate",
       "select": ["lower_band", "upper_band"],
       "selectMode": "face"
     },
@@ -183,6 +187,7 @@
       "menu": "Select > More/Less > More",
       "model": "wooden",
       "mode": "edit",
+      "active": "crate",
       "select": ["lower_band", "upper_band", "band_edges"],
       "selectMode": "face"
     },
@@ -192,6 +197,7 @@
       "key": "Left Click",
       "model": "wooden",
       "mode": "edit",
+      "active": "crate",
       "select": ["lower_band", "upper_band", "band_edges"],
       "selectMode": "face"
     },
@@ -201,6 +207,7 @@
       "menu": "Material tab > Assign",
       "model": "banded",
       "mode": "edit",
+      "active": "crate",
       "select": ["lower_band", "upper_band", "band_edges"],
       "selectMode": "face"
     },
@@ -210,6 +217,7 @@
       "key": "Alt + A",
       "model": "banded",
       "mode": "edit",
+      "active": "crate",
       "selectMode": "face"
     },
     {
@@ -218,6 +226,7 @@
       "menu": "Material tab > Select",
       "model": "banded",
       "mode": "edit",
+      "active": "crate",
       "select": ["lower_band", "upper_band", "band_edges"],
       "selectMode": "face"
     },
@@ -346,6 +355,7 @@
           "keys": ["Tab"],
           "model": "wooden",
           "mode": "edit",
+          "active": "crate",
           "selectMode": "vertex"
         },
         {
@@ -390,6 +400,7 @@
           "keys": ["Tab"],
           "model": "banded",
           "mode": "edit",
+          "active": "crate",
           "selectMode": "vertex"
         },
         {

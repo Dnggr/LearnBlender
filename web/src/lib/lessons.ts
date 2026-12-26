@@ -22,7 +22,7 @@ export interface Step {
   selectMode?: SelectMode;
   /** groups that are selected, in Edit Mode. In Object Mode of a build that names its objects: the selected objects */
   select?: string[];
-  /** the object in `select` that is the active one, only in Object Mode */
+  /** the object in `select` that is the active one. In Edit Mode: the object that is edited, and the others are plain */
   active?: string;
   /** where the camera starts; left out means from above */
   view?: Exclude<View, "above">;
@@ -51,7 +51,7 @@ export interface MakeAction {
   selectMode?: SelectMode;
   /** the groups that are selected at the end of the action; an empty list clears the selection */
   select?: string[];
-  /** with `select` in Object Mode: the object in it that is the active one; `select` without it leaves none active */
+  /** with `select` in Object Mode: the object in it that is the active one; `select` without it leaves none active. In Edit Mode: the edited object, which stays */
   active?: string;
   /** what `select` adds is selected all at once, as Alt + Click does with a loop, not one after another */
   together?: true;

@@ -631,6 +631,9 @@ test("an Object Mode step and action can select the objects of a build that name
   lesson.steps[7].select = [];
   assert.deepEqual([0, 6, 7].map((step) => lesson.steps[step].mode), ["object", "object", "object"]);
   assert.deepEqual([...validateLesson(lesson), ...validateLessonBuild(lesson, objectsBuild())], []);
+  // In Edit Mode `active` is the object that is edited, and nothing of it has to be selected.
+  lesson.steps[4].active = "feet";
+  assert.deepEqual(validateLessonBuild(lesson, objectsBuild()), []);
   // Edit Mode still selects groups of faces, whether they are objects or not.
   assert.equal(lesson.steps[4].mode, "edit");
   assert.deepEqual(lesson.steps[4].select, ["feet"]);
@@ -655,12 +658,12 @@ test("validateLessonBuild reports one problem in the objects a lesson selects", 
     ["a select that is not a list", (lesson) => { lesson.steps[0].select = "top"; }, /step "s1": select must be a list of objects/],
     ["an active object that is not selected", (lesson) => { Object.assign(lesson.steps[0], { select: ["top"], active: "feet" }); }, /step "s1": active is "feet", which select does not name/],
     ["an active object with nothing selected", (lesson) => { lesson.steps[0].active = "top"; }, /step "s1": active is "top", which select does not name/],
-    ["an active object in Edit Mode", (lesson) => { lesson.steps[4].active = "feet"; }, /step "s5": active has no meaning in Edit Mode/],
+    ["an active object in Edit Mode that is none", (lesson) => { lesson.steps[4].active = "under"; }, /step "s5": active names "under", which is not one of the objects \(top, feet\)/],
     ["an action with a group that is no object", (lesson) => { lesson.hotspots[1].make[0] = { text: "x", select: ["under"] }; }, /hotspot "leg": make\[0\]\.select names the group "under", which is not one of the objects/],
     ["an action with an active object that is not selected", (lesson) => { lesson.hotspots[1].make[0].active = "under"; }, /hotspot "leg": make\[0\]\.active is "under", which select does not name/],
     ["an action with an active object and no select", (lesson) => { lesson.hotspots[1].make[1].active = "feet"; }, /hotspot "leg": make\[1\]\.active is "feet", which select does not name/],
     ["an action that changes the mode with objects selected", (lesson) => { lesson.hotspots[1].make[1].mode = "edit"; }, /hotspot "leg": make\[1\] changes the mode, so it must give select/],
-    ["an action with an active object in Edit Mode", (lesson) => { lesson.hotspots[1].make[2] = { text: "x", mode: "edit", select: ["feet"], active: "feet" }; }, /hotspot "leg": make\[2\]\.active has no meaning in Edit Mode/],
+    ["an action with an active object in Edit Mode that is none", (lesson) => { lesson.hotspots[1].make[2] = { text: "x", mode: "edit", select: ["feet"], active: "under" }; }, /hotspot "leg": make\[2\]\.active names "under", which is not one of the objects/],
   ];
   for (const [name, spoil, expected] of cases) {
     const lesson = lessonOfObjects();
