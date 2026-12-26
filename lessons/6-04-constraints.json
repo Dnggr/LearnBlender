@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "A constraint is a rule for a bone. For example: look at this point, or never bend more than this. You set it once, and it works in each pose. In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights. Each bone shows its name.",
+      "text": "A constraint is a rule for a bone, such as: look at this point, or never bend more than this. It works in each pose.\nIn a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get the fighter with clean weights. Each bone shows its name.",
       "model": "rest",
       "mode": "object",
       "select": ["fighter", "rig"],
@@ -60,7 +60,7 @@
     },
     {
       "id": "s6",
-      "text": "Press G, then Y, type -0.6 and press Enter. Press G, then Z, type -0.1 and press Enter. Now it is in front of the eyes.",
+      "text": "Put it in front of the eyes:\n- Press G, Y, -0.6 and Enter.\n- Press G, Z, -0.1 and Enter.",
       "key": "G, Y",
       "menu": "Armature > Transform > Move",
       "model": "look",
@@ -98,7 +98,7 @@
     },
     {
       "id": "s9",
-      "text": "Click Look, then hold Shift and click Head. The bone that gets the rule comes last. Press Shift + Ctrl + C and choose Damped Track. Oh no: the head falls over. The rule works, but it turns the top of the head to Look.",
+      "text": "Click Look, then hold Shift and click Head. The bone that gets the rule comes last.\nPress Shift + Ctrl + C and choose Damped Track. Oh no: the head falls over. The rule works, but it turns the top of the head to Look.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "fallen",
@@ -108,7 +108,7 @@
     },
     {
       "id": "s10",
-      "text": "In the Properties editor, open the Bone Constraints tab. There is your Damped Track. Each bone has six sides, and at Track Axis you say which one looks at the target. The face of this fighter is on the side -Z. Click -Z.",
+      "text": "In the Properties editor, open the Bone Constraints tab. There is your Damped Track. At Track Axis you say which side of the bone looks at the target. The face of this fighter is on the side -Z. Click -Z.",
       "model": "tracked",
       "mode": "pose",
       "select": ["look", "head"],
@@ -128,7 +128,7 @@
     },
     {
       "id": "s11",
-      "text": "Click only Look. Press G, then X, type -0.4 and press Enter. The head turns to it. From now on you say with one small bone where the fighter looks: at an enemy, at a door, at you. Head has a rule, so R on Head does nothing useful any more.",
+      "text": "Click only Look. Press G, then X, type -0.4 and press Enter. The head turns to it.\nFrom now on, one small bone says where the fighter looks. Head has a rule, so R on Head does nothing useful any more.",
       "key": "G, X",
       "menu": "Pose > Transform > Move",
       "model": "aside",
@@ -147,7 +147,7 @@
     },
     {
       "id": "s13",
-      "text": "Press Numpad 3 for the side. Press R, then X, type -60 and press Enter. The knee bends to the front like the knee of a bird. Nothing stops you, and in a fast animation such a mistake happens to everybody.",
+      "text": "Press Numpad 3 for the side. Press R, then X, type -60 and press Enter. The knee bends to the front like the knee of a bird. In a fast animation such a mistake happens to everybody.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
       "model": "broken",
@@ -190,7 +190,7 @@
     },
     {
       "id": "s16",
-      "text": "Turn on Limit X, with Min 0 and Max 150. Turn on Affect Transform too: then the key R itself stops at the limit. You see no change yet, because the knee is straight.",
+      "text": "Set the limit:\n- Turn on Limit X, with Min 0 and Max 150.\n- Turn on Affect Transform, so that the key R itself stops at the limit.\nYou see no change yet, because the knee is straight.",
       "model": "aside",
       "mode": "pose",
       "select": ["lower_leg_l"],
@@ -241,7 +241,7 @@
     },
     {
       "id": "s20",
-      "text": "A back has many bones, but you want to bend it with one. Click Spine, hold Shift and click Chest. Press Shift + Ctrl + C and choose Copy Rotation.",
+      "text": "A back has many bones, but you want to bend it with one. Click Spine, hold Shift and click Chest.\nPress Shift + Ctrl + C and choose Copy Rotation.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "knee",
@@ -271,7 +271,7 @@
     },
     {
       "id": "s22",
-      "text": "Click only Spine. Press R, then X, type 18 and press Enter. The fighter leans forward in a round curve. And see what the head does: it still looks at Look. Three simple rules already work together.",
+      "text": "Click only Spine. Press R, then X, type 18 and press Enter. The fighter leans forward in a round curve, and the head still looks at Look. Three simple rules already work together.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
       "model": "bow",

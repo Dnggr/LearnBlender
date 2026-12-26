@@ -147,7 +147,7 @@ def by_hand(lesson):
     walk.step("Alt + P", "Clear Parent")
     bones.grab("Y", -0.6)
     bones.grab("Z", -0.1)
-    walk.step("then Y, type -0.6 ", "then Z, type -0.1 ")
+    walk.step("G, Y, -0.6 and Enter", "G, Z, -0.1 and Enter")
     rig.data.edit_bones.active.use_deform = False
     walk.step("Turn off Deform")
     bones.tab("POSE")
