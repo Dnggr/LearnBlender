@@ -878,12 +878,14 @@ WITH_A_PLACE = {
     "material_on_faces", "material_look", "mirror_one_side", "mirror_no_inner_faces", "stands_free", "objects_in_place", "each",
     "follows_rig", "region_follows", "below_follows", "none_above_follow", "bones_per_point", "weights_add_up", "bone_parents", "bones_inside",
     "bone_ends", "bones_mirrored", "free_controls", "joints_at", "keys_at", "loops", "holds_still", "same_pose", "mirrored", "stride",
+    "scatter_on_ground", "scatter_keeps_off", "scatter_upright",
 }  # fmt: skip
 # What such a rule says when the thing that it is about is not there, so that there is nothing to select.
 NOTHING_THERE = (
     "No object named", "No light named", "There is no bone named", "There is no action named", "No point of", "The scene has no active camera",
     "are not in this scene any more", "has no UV map yet", "has no surface there", "is not where it was", "it has 0 parts", "There are 0 closed rings",
     "has no points where", "is a mesh, not a light", "All faces lie on one point",
+    "There is no copy", "so no copy stands on it",
 )  # fmt: skip
 
 

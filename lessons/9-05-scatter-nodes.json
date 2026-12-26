@@ -61,7 +61,7 @@
     },
     {
       "id": "s6",
-      "text": "Click the name Geometry Nodes beside the button you just pressed, type Scatter stones and press Enter. Then drag Group Output by its title far to the right, because more nodes go between the two. If a node is ever out of sight, press Home with the mouse over this editor.",
+      "text": "Where New was, there is now the name Geometry Nodes. Click it, type Scatter stones and press Enter. Then drag Group Output by its title far to the right, because more nodes go between the two. If a node is ever out of sight, press Home with the mouse over this editor.",
       "key": "Home",
       "menu": "View > Frame All",
       "model": "start",
@@ -97,7 +97,7 @@
     },
     {
       "id": "s9",
-      "text": "Go to the Outliner, the list at the top right of the window. Press the left mouse button on the name Stone, drag it down into the node editor and let go in a free place. A node called Object Info appears, with Stone in it. It brings the model in.",
+      "text": "Move the mouse over the Outliner, the list at the top right, and turn the wheel until you see all of Stone. Press the left mouse button on this name, drag it down into the node editor and let go in a free place. A node called Object Info appears. It brings the stone in.",
       "key": "Left Drag",
       "menu": "Add > Input > Scene > Object Info",
       "model": "empty",
@@ -139,7 +139,7 @@
     },
     {
       "id": "s13",
-      "text": "Some stones touch and other places are empty. On Distribute Points on Faces, set:\n- the menu that says Random: Poisson Disk\n- Distance Min: 0.8\n- Seed: 5\nThe stones now keep 0.8 m apart. Seed is a new throw of the dice: every number gives another pattern. Here you see 5.",
+      "text": "Some stones touch and other places are empty. On Distribute Points on Faces, set:\n- the menu that says Random: Poisson Disk\n- Distance Min: 0.8\n- Seed: 5\nAt first there are far too many. With the distance they keep 0.8 m apart. Each Seed is a new throw of the dice and gives another pattern.",
       "model": "even",
       "mode": "object",
       "select": ["stone"],
@@ -169,7 +169,7 @@
     },
     {
       "id": "s16",
-      "text": "Next, the sizes. Press Shift + A, type random and click Random Value. Drop it below Instance on Points. Click the middle of the number beside Min, type 0.6 and press Enter. Set Max to 1.4 in the same way.",
+      "text": "Next, the sizes. Press Shift + A, type random and click Random Value. Drop it below Instance on Points and press Home, so that you see all of it. Click the middle of the number beside Min, type 0.6 and press Enter. Set Max to 1.4 in the same way.",
       "key": "Shift + A",
       "menu": "Add > Utilities > Random Value",
       "model": "ring",
@@ -220,7 +220,7 @@
     },
     {
       "id": "s21",
-      "text": "Unity needs real mesh. An FBX export (lesson 8-01) of this ground would leave all the stones out. Press Shift + A, type realize and click Realize Instances. Drop it on the last wire, in front of Group Output. Now the stones are part of the mesh, and they are in the file too.",
+      "text": "An FBX export for Unity (lesson 8-01) would leave all the stones out, because it needs real mesh. First drag Group Output to the right, so that the last wire is long enough. Then press Shift + A, type realize, click Realize Instances and drop it on that wire. Now the stones are part of the mesh.",
       "key": "Shift + A",
       "menu": "Add > Instances > Realize Instances",
       "model": "rubble",
@@ -372,7 +372,7 @@
       "fix": "A face counts as soon as one of its corners is in the group. Select the corners along the edge of the free part and take them out of the group with Remove, in the tab Data of the Properties editor."
     }
   ],
-  "exercise": "Now let grass grow in a yard, without step-by-step help. Go on in the same file. The green ground with a path is called Yard, and the small tuft beside it Tuft. Click the yard first, so that your nodes go on it.\n- Yard has a Geometry Nodes modifier with a node group of its own, and you still see the yard.\n- 12 to 60 copies of Tuft stand on the grass, and none on the path. The yard came with a vertex group called Grass.\n- Every tuft grows upward from the ground. None floats, and none is sunk in.\n- The tufts are turned different ways and have different sizes.\n- The yard and its tufts have at most 700 triangles together.\n- Leave the modifier on and don't apply it, because the checker looks at it.",
+  "exercise": "Now let grass grow in a yard, without step-by-step help. Go on in the same file. The green ground with a path is called Yard, and the small tuft beside it Tuft. Click the yard first, so that your nodes go on it.\n- Yard has a Geometry Nodes modifier with a node group of its own, and you still see the yard.\n- 12 to 60 copies of Tuft stand on the grass, and none on the path. The yard came with a vertex group called Grass.\n- Every tuft grows upward from the ground. None floats, and none is sunk in.\n- The tufts are turned different ways and have different sizes.\n- The yard and its tufts have at most 700 triangles together.\n- Leave the modifier on and don't apply it, because the checker looks at it. The panel with Check my work has more room in the workspace Layout.",
   "exerciseModel": "grass",
   "exerciseContinues": true,
   "starter": "starter.blend",
@@ -431,7 +431,7 @@
       "name": "Yard",
       "other": "Tuft",
       "what": "turns",
-      "hint": "Add Random Value and set its menu to Vector. Set the third number under Max to 6.28, one full turn, and leave the first two at 0. Then drag from Value to Rotation on Instance on Points."
+      "hint": "Add Random Value and set its menu to Vector. Set the three numbers under Max to 0, 0 and 6.28, which is one full turn round Z. Then drag from Value to Rotation on Instance on Points."
     },
     {
       "rule": "scatter_varied",
