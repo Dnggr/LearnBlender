@@ -132,6 +132,14 @@ def scene(lamps=(), blur=False, look=False, camera=True, engine="CYCLES"):
     bpy.context.view_layer.update()
 
 
+def lamp_placed(lamps, name):
+    """A new lamp at its place, still with the power and the size that Blender gives it."""
+    scene(lamps)
+    location, rotation, *_later = LAMPS[name]
+    studio.add_light(name, location, rotation, 10, 1)
+    bpy.context.view_layer.update()
+
+
 def camera_added(lens=NEW_LENS):
     """The camera at its place, still with the size of picture that a new file has, and at first with its lens."""
     scene(camera=False)
@@ -168,7 +176,9 @@ STAGES = {
     "lens": lambda: camera_added(LENS),
     "camera": scene,
     "key": lambda: scene(["Key"]),
+    "fill_aimed": lambda: lamp_placed(["Key"], "Fill"),
     "fill": lambda: scene(["Key", "Fill"]),
+    "rim_aimed": lambda: lamp_placed(["Key", "Fill"], "Rim"),
     "lit": lambda: scene(LAMPS),
     "own": own,
 }
@@ -195,11 +205,15 @@ RENDERS = {name: picture(make) for name, make in {
 
 def assert_text(lesson) -> str:
     text = " ".join(step["text"] for step in lesson["steps"])
-    said, axes = studio.said, studio.axes
-    said(text, axes("Location", PLACE), axes("Rotation", TURN), f"Focal Length to {LENS} mm", f"F-Stop to {F_STOP}")
-    said(text, f"Resolution X to {SIZE[0]} and Y to {SIZE[1]}", f"Max Samples to {SAMPLES}", LOOK.removeprefix("AgX - "))
-    for location, rotation, power, size, temperature in LAMPS.values():
-        said(text, axes("Location", location), axes("Rotation", rotation), f"Power to {power} W", f"Size to {size:g} m", f"Temperature to {temperature}")
+    said, in_list = studio.said, studio.in_list
+    said(text, f"Focal Length to {LENS} mm", LOOK.removeprefix("AgX - "), *(f"Add an area light and name it {name}." for name in LAMPS))
+    studio.listed(lesson, "s3", in_list("Location", PLACE), in_list("Rotation", TURN))
+    studio.listed(lesson, "s4b", in_list("Resolution", SIZE))
+    studio.listed(lesson, "s5", "Render Engine: Cycles", f"Sampling > Render > Max Samples: {SAMPLES}")
+    studio.listed(lesson, "s9", "Focus on Object: Brazier", f"Aperture > F-Stop: {F_STOP}")
+    for key, (location, rotation, power, size, temperature) in zip(("s6", "s7", "s8"), LAMPS.values(), strict=True):
+        studio.listed(lesson, key, in_list("Location", location), in_list("Rotation", rotation))
+        studio.listed(lesson, f"{key}b", f"Power: {power} W", f"Size: {size:g} m", f"Temperature: tick it, then {temperature}")
     last, three = lesson["hints"][2], "{:g}, {:g} and {:g}".format
     said(last, f"Camera: Location {three(*OWN['camera'][0])}, then Rotation {three(*studio.aim(OWN['camera'][0]))}")
     for name in LAMPS:
@@ -281,13 +295,13 @@ def prove_panels(lesson) -> str:
     return panels.assert_panels(
         lesson,
         {
-            "s1": STAGES["start"],
+            "s1b": STAGES["start"],
             "s4": clicked("Camera", STAGES["lens"]),
             "s4b": clicked("Camera", STAGES["camera"]),
             "s5": scene,
-            "s6": clicked("Key", STAGES["key"]),
-            "s7": clicked("Fill", STAGES["fill"]),
-            "s8": clicked("Rim", STAGES["lit"]),
+            "s6b": clicked("Key", STAGES["key"]),
+            "s7b": clicked("Fill", STAGES["fill"]),
+            "s8b": clicked("Rim", STAGES["lit"]),
             "s9": clicked("Camera", lambda: scene(LAMPS, blur=True)),
             "s10": finished,
             "s11": quick_test,
