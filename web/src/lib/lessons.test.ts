@@ -13,6 +13,7 @@ describe("firstWords", () => {
   it("cuts a long text after a word, without the punctuation there", () => {
     expect(firstWords("In a new Blender file, first click", 5)).toBe("In a new Blender file…");
     expect(firstWords("Press Tab again.", 5)).toBe("Press Tab again.");
+    expect(firstWords("Set the lamp:\n- Power: 50 W", 5)).toBe("Set the lamp…");
   });
 });
 

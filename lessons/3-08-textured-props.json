@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Each screen of this plan is one small part of the work, and it names the lesson to go back to if you are stuck. In a new file, delete the gray cube and load the starter file. You get a brazier and a crate. Both are gray: they have no material and no UV map. First you finish the brazier, then the crate. Stuck? Lesson 3-01 loads the same two models.",
+      "text": "Each screen of this plan is one part of the work, and it names the lesson to go back to.\nIn a new file, delete the gray cube and load the starter file. You get a brazier and a crate, both without a material and a UV map. The brazier comes first. Stuck? Lesson 3-01 loads the same two models.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "start",
@@ -192,8 +192,20 @@
       "uv": {}
     },
     {
+      "id": "s3g",
+      "text": "Now lay it flat. Hold the middle mouse button and move the mouse, until you see the brazier from the side again.",
+      "key": "Drag with the middle mouse button",
+      "model": "marked",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "edge",
+      "select": ["under_ring"],
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "uv": {}
+    },
+    {
       "id": "s4",
-      "text": "Now lay it flat. Hold the middle mouse button and move the mouse to see the brazier from the side again. Press A, then U, and choose Unwrap Angle Based. You get seven pieces: the underside, the foot, the stem, the bowl, the rim, the wall inside the bowl and its floor. Do you get many more? Then the upright line was a wrong one. The screen Common mistakes says what to do.",
+      "text": "Press A, then U, and choose Unwrap Angle Based. You get seven pieces: the underside, the foot, the stem, the bowl, the rim, the wall inside the bowl and its floor. Do you get many more? Then the upright line was a wrong one. The screen Common mistakes says what to do.",
       "key": "A, U",
       "menu": "UV > Unwrap Angle Based",
       "model": "marked",
@@ -225,14 +237,14 @@
     },
     {
       "id": "s5b",
-      "text": "Type the name Brazier paint and the color 70757D, and press Add. Stuck? Lesson 3-05, texture painting.",
+      "text": "Set the new picture in that window:\n- Name: Brazier paint\n- Color: 70757D\nPress Add. Stuck? Lesson 3-05, texture painting.",
       "menu": "Texture Slots > + > Base Color",
       "model": "iron",
       "mode": "paint"
     },
     {
       "id": "s5c",
-      "text": "Open the Material tab. Name the material Iron and set Metallic to 1. The brazier looks the same, because this view shows only the picture.",
+      "text": "Open the Material tab and set the material:\n- Name: Iron\n- Metallic: 1\nThe brazier looks the same, because this view shows only the picture.",
       "menu": "Material tab > Surface > Metallic",
       "model": "iron",
       "mode": "paint"
@@ -292,7 +304,7 @@
     },
     {
       "id": "s7c",
-      "text": "In the Material tab, press the plus button beside the list, then New. Name the new material Embers and give it the color D9481C.",
+      "text": "In the Material tab, press the plus button beside the list, then New. Set the new material:\n- Name: Embers\n- Base Color: D9481C",
       "menu": "Material tab > the plus button beside the list",
       "model": "metal",
       "mode": "object",
@@ -436,7 +448,7 @@
     },
     {
       "id": "s9b",
-      "text": "Press New at the top of the Shader Editor and name the material Wood. Set Roughness to 0.8.",
+      "text": "Press New at the top of the Shader Editor. Set the new material:\n- Name: Wood\n- Roughness: 0.8",
       "menu": "Shader Editor > New",
       "model": "embers",
       "mode": "object",
@@ -454,7 +466,7 @@
     },
     {
       "id": "s9c",
-      "text": "Press Shift + A and add Texture > Wave Texture. Choose Z on it and set Distortion to 5. Drag from its Color to Base Color.",
+      "text": "Press Shift + A and add Texture > Wave Texture. On the node:\n- Change the menu that says X to Z.\n- Set Distortion to 5.\nThen drag from its Color to Base Color.",
       "key": "Shift + A",
       "menu": "Add > Texture > Wave Texture",
       "model": "waves",
@@ -474,7 +486,7 @@
     },
     {
       "id": "s9d",
-      "text": "Press Shift + A, choose Color > Color Ramp and drop it on the wire. Give the left stop the color 5A3417 and the right one A86F3C. Stuck? Lesson 3-01, shader nodes.",
+      "text": "Press Shift + A, choose Color > Color Ramp and drop it on the wire. Give its two stops these colors:\n- Left: 5A3417\n- Right: A86F3C\nStuck? Lesson 3-01, shader nodes.",
       "key": "Shift + A",
       "menu": "Add > Color > Color Ramp",
       "model": "wood",
@@ -517,7 +529,7 @@
     },
     {
       "id": "s10b",
-      "text": "In the Render tab, choose Cycles and set Max Samples to 16.",
+      "text": "In the Render tab, set what you know from lesson 3-06:\n- Render Engine: Cycles\n- Max Samples, under Render: 16",
       "menu": "Render tab > Render Engine > Cycles",
       "model": "wood",
       "mode": "object",
@@ -533,11 +545,27 @@
           {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
         ],
         "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      },
+      "panel": {
+        "tab": "Render",
+        "point": true,
+        "rows": [
+          { "label": "Render Engine", "menu": "Cycles", "point": true },
+          { "label": "Device", "menu": "CPU" },
+          { "more": true },
+          { "header": "Sampling" },
+          { "header": "Viewport", "inside": true },
+          { "more": true },
+          { "header": "Render", "inside": true },
+          { "more": true },
+          { "label": "Max Samples", "number": "16", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
       "id": "s10c",
-      "text": "Open Bake and choose Diffuse. Under Influence, take the ticks away from Direct and Indirect, and leave Color.",
+      "text": "Further down in the Render tab, open Bake.\n- Bake Type: Diffuse\n- Direct and Indirect: no tick\n- Color: leave the tick",
       "menu": "Render tab > Bake > Influence",
       "model": "wood",
       "mode": "object",
@@ -553,6 +581,21 @@
           {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
         ],
         "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Bake" },
+          { "button": "Bake" },
+          { "more": true },
+          { "label": "Bake Type", "menu": "Diffuse", "point": true },
+          { "more": true },
+          { "header": "Influence", "inside": true },
+          { "label": "Contributions", "tick": false, "name": "Direct", "point": true },
+          { "tick": false, "name": "Indirect", "point": true },
+          { "tick": true, "name": "Color" },
+          { "more": true }
+        ]
       }
     },
     {
@@ -573,6 +616,21 @@
           {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
         ],
         "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Bake" },
+          { "button": "Bake", "point": true },
+          { "more": true },
+          { "label": "Bake Type", "menu": "Diffuse" },
+          { "more": true },
+          { "header": "Influence", "inside": true },
+          { "label": "Contributions", "tick": false, "name": "Direct" },
+          { "tick": false, "name": "Indirect" },
+          { "tick": true, "name": "Color" },
+          { "more": true }
+        ]
       }
     },
     {

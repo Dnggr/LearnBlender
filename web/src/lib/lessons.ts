@@ -393,6 +393,7 @@ export interface LessonRow {
 
 /** The start of a text, to recognise it by. */
 export function firstWords(text: string, count = 7): string {
-  const words = text.split(" ");
-  return words.length <= count ? text : `${words.slice(0, count).join(" ").replace(/[.,:;]$/, "")}…`;
+  const [line] = text.split("\n");
+  const words = line.split(" ");
+  return words.length <= count && line === text ? text : `${words.slice(0, count).join(" ").replace(/[.,:;]$/, "")}…`;
 }
