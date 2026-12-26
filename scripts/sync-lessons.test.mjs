@@ -939,7 +939,7 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
   sync({ tab: "Bone", point: true, rows: [{ header: "Deform", closed: true, tick: false }] });
   for (const [wrong, message] of [
     [{ tab: "Modifiers" }, /panel needs a tab and a list of rows/],
-    [{ ...good, tab: "Wrench" }, /panel\.tab must be one of: Modifiers, Bone Constraints, Bone/],
+    [{ ...good, tab: "Wrench" }, /panel\.tab must be one of: Modifiers, Data, Bone, Bone Constraints/],
     [{ ...good, before: false }, /panel\.before must be true or left out/],
     [{ ...good, title: "Mirror" }, /panel has a title, which no panel has/],
     [change(0, { label: "Axis" }), /rows\[0\] must have one of: header, button/],

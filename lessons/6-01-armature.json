@@ -55,7 +55,20 @@
       "model": "one",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
+      "active": "rig",
+      "panel": {
+        "tab": "Data",
+        "point": true,
+        "rows": [
+          { "header": "Viewport Display" },
+          { "more": true },
+          { "label": "Show", "tick": true, "name": "Names", "point": true },
+          { "tick": true, "name": "Shapes" },
+          { "tick": true, "name": "Bone Colors" },
+          { "tick": true, "name": "In Front", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s6",
@@ -185,8 +198,7 @@
       "model": "arm",
       "mode": "edit",
       "select": ["hand_l_tip"],
-      "view": "front",
-      "closeup": ["shirt", "skin"]
+      "view": "front"
     },
     {
       "id": "s18",

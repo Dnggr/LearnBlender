@@ -108,7 +108,7 @@ function nodeProblems(picture, where) {
   return problems;
 }
 
-const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone"];
+const PANEL_TABS = ["Modifiers", "Data", "Bone", "Bone Constraints"];
 /** What a row of a panel can hold, and what may stand beside it. */
 const PANEL_ROWS = {
   header: ["inside", "closed", "tick"],

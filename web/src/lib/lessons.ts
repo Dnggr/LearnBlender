@@ -99,7 +99,7 @@ export interface PanelRow {
 /** One tab of the Properties editor. */
 export interface PanelPicture {
   /** as Blender calls it when the mouse is over it */
-  tab: "Modifiers" | "Bone Constraints" | "Bone";
+  tab: "Modifiers" | "Data" | "Bone" | "Bone Constraints";
   /** the learner clicks the tab itself in the step */
   point?: true;
   /** the step takes the panel away, so it is shown as it was before */

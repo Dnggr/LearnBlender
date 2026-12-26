@@ -86,7 +86,7 @@ def export(path):
 
 def starter():
     common.reset_scene()
-    bones.ready(scene(bound=False))
+    rigging.with_names(scene(bound=False))
     return [bpy.data.objects[name] for name in ("Fighter", "Rig", "Sword", "Shield")]
 
 

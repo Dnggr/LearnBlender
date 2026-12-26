@@ -87,8 +87,8 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 5-05, a hand from one cube, 11 steps, 10 checks
 - [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 13 steps, 11 checks
 - [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 15 steps, 15 checks
-- [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 11 steps, 7 checks
-- [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 10 steps, 4 checks
+- [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 29 steps, 7 checks
+- [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 18 steps, 4 checks
 - [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 10 steps, 5 checks
 - [x] Lesson 6-04, constraints: Damped Track, Limit Rotation and Copy Rotation, 22 steps, 7 checks
 - [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 23 steps, 6 checks
@@ -113,7 +113,7 @@ Viewer:
 - [x] The camera of a step can turn and slide (`turn`, `pan`): 1-01 shows orbiting and panning and does not only describe them
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
-- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 5-04, 6-04 and 6-05. Not yet where 4-01 and 4-02 set a light or the camera
+- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 5-04 and level 6. Not yet where 4-01 and 4-02 set a light or the camera
 - [x] The mode "Texture Paint" (`mode: "paint"`)
 - [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
 - [x] The self-check of `PLAN.md`: the learner's own picture beside the one of the lesson, with 4 or 5 yes/no questions (`selfCheck`; in 3-05, 3-08, 4-01, 4-02, 4-04 and 5-01)
@@ -406,7 +406,7 @@ Lesson 5-07, project fire fighter:
 Lesson 6-01, armatures:
 
 - [ ] F2 renames the active bone in Edit Mode, and not the armature
-- [ ] In Front and Names are in the green Data tab, under Viewport Display
+- [ ] A click on the ball between two bones selects the ball, and F2 then names the bone that was made or clicked last
 - [ ] Ctrl + Tab goes from Object Mode to Pose Mode at once
 - [ ] A skeleton made by hand passes 7 of 7
 

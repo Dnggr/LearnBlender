@@ -2,7 +2,7 @@
 
 The shapes of a rig lesson are built with `rigging.py`, each from nothing. A `Walk` does what the steps say, one after
 another on one scene, with Blender's own tools, and proves that every step leaves the picture that the page shows:
-the same mode, the same selection, and the body, the bones and the weapons in the same places.
+the same mode, the same selection, the same panel, and the body, the bones and the weapons in the same places.
 """
 
 import math
@@ -12,6 +12,7 @@ from mathutils import Vector
 
 import common
 import facts
+import panels
 import rigging
 
 WHOLE = ("select", "select_head", "select_tail")
@@ -142,15 +143,6 @@ def turn(axis: str, degrees: float):
     bpy.ops.transform.rotate(value=math.radians(degrees), orient_axis=axis, orient_type="GLOBAL", constraint_axis=AXES[axis])
 
 
-def ready(rig):
-    """A rig as a starter file gives it: every bone shows its name, and none is selected."""
-    rig.data.show_names = True
-    for bone in rig.pose.bones:
-        bone.select = False
-    rig.data.bones.active = None
-    return rig
-
-
 # The walk.
 
 
@@ -223,6 +215,7 @@ class Walk:
             self._compare(step, "active", names.get(active.name) if active and active.select_get() else None, step.get("active"))
         else:
             self._compare(step, "select", self._bones(armature), sorted(step.get("select", [])))
+        panels.assert_panel(step, f"step {step['id']}")
         editing = mode == "edit"
         if editing:
             # Blender hands the bones over when it leaves Edit Mode.

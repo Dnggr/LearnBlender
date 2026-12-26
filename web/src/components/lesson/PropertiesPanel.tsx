@@ -3,6 +3,8 @@ import type { PanelPicture, PanelRow } from "@/lib/lessons";
 /** The picture on a tab, on a square of 16. */
 const TABS: Record<PanelPicture["tab"], React.ReactNode> = {
   Modifiers: <path d="M13.6 4.6l-2.3 2.3-2.2-2.2 2.3-2.3a3.6 3.6 0 0 0-4.7 4.6L2.4 11.3a1.6 1.6 0 0 0 2.3 2.3L9 9.3a3.6 3.6 0 0 0 4.6-4.7z" />,
+  // The Data tab of an armature: Blender's green figure.
+  Data: <path d="M8 4.6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM3 6h10M8 6v4M8 10l-2.6 4.4M8 10l2.6 4.4" />,
   Bone: <path d="M4.7 9.4l4.7-4.7a2 2 0 1 1 3.2-1.3 2 2 0 1 1-1.3 3.2l-4.7 4.7a2 2 0 1 1-3.2 1.3 2 2 0 1 1 1.3-3.2z" />,
   "Bone Constraints": <path d="M4.7 9.4l4.7-4.7a2 2 0 1 1 3.2-1.3 2 2 0 1 1-1.3 3.2l-4.7 4.7a2 2 0 1 1-3.2 1.3 2 2 0 1 1 1.3-3.2zM4.4 4.4l7.2 7.2M3.2 5.6l7.2 7.2M4.4 4.4L3.2 5.6M11.6 11.6l-1.2 1.2" />,
 };
@@ -104,7 +106,7 @@ function Row({ row, tools }: { row: PanelRow; tools: boolean }) {
 
 /** One tab of the Properties editor, at the bottom right of the Blender window, as it is when the step is done. */
 export default function PropertiesPanel({ panel }: { panel: PanelPicture }) {
-  const tools = panel.tab !== "Bone";
+  const tools = panel.tab === "Modifiers" || panel.tab === "Bone Constraints";
   return (
     <figure className="mt-4 overflow-hidden rounded-sm bg-card text-sm">
       <figcaption className="flex items-center gap-2 bg-head px-3 py-1 text-muted">
