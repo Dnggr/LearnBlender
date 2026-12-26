@@ -28400,7 +28400,7 @@
       },
       {
         "id": "s6",
-        "text": "Keep the mouse over the right half and press the period key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the right half.",
+        "text": "Keep the mouse over the right half and press the period key on the numpad. The crate is too large now. Turn the mouse wheel toward you a few notches, until you see all of it. No numpad? Choose View > Frame Selected at the top of the right half.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "crate",
@@ -28502,7 +28502,7 @@
       },
       {
         "id": "s13",
-        "text": "Hold the middle mouse button and move the mouse until you see the crate from above again.",
+        "text": "Hold the middle mouse button and move the mouse down, until you see the front and the top of the crate.",
         "key": "Drag with the middle mouse button",
         "model": "marked",
         "mode": "edit",
@@ -28689,7 +28689,7 @@
       },
       {
         "id": "s24",
-        "text": "Is the map any good? At the right end of the header of the left half is an icon with two circles. Click the small arrow beside it and tick UV Stretch. All faces turn blue: they have the same shape on the map as on the model. Green, yellow or red would mean that a picture gets stretched there.",
+        "text": "Is the map any good? Put the mouse on the bar at the top of the left half. Turn the wheel toward you, until you see an icon with two circles. Click the small arrow beside it. Under UV Stretch, tick the box beside Angle. Blue, or purple under the highlight, is good. Green, yellow or red means stretched.",
         "menu": "UV Editor > Overlays > UV Stretch",
         "model": "apart",
         "mode": "edit",
@@ -28709,7 +28709,7 @@
       },
       {
         "id": "s25",
-        "text": "Click the box of UV Stretch again to switch the colors off.",
+        "text": "Click the same box again to switch the colors off. Then press Esc to close the panel.",
         "menu": "UV Editor > Overlays > UV Stretch",
         "model": "apart",
         "mode": "edit",
@@ -28864,7 +28864,7 @@
       },
       {
         "id": "s28",
-        "text": "Click Blank beside Generated Type and choose Color Grid. Then press New Image. Blender makes a picture of colored squares with letters and numbers. The left half shows it behind the map, so you see which part goes on which side. No picture there? Click the picture icon at the top of the left half and choose Untitled.",
+        "text": "Click Blank beside Generated Type. If no list opens, click it once more. Choose Color Grid and press New Image. The left half now shows a picture of colored squares behind the map. Put the mouse there and press Home to see all of it. No picture? Click the picture icon at its top and choose Untitled.",
         "menu": "Generated Type > Color Grid",
         "model": "apart",
         "mode": "edit",
