@@ -693,7 +693,7 @@
       "rule": "no_parents",
       "label": "No object is a child of another object",
       "names": ["Big Crate", "Crate", "Small Crate", "Barrel 1", "Barrel 2", "Top Barrel"],
-      "hint": "This happens when you drop a name on another object in the Outliner. Click the object that the line above names first. Move the mouse over the 3D viewport, press Alt + P and click Clear and Keep Transformation. Do this for each object that is named, and check again."
+      "hint": "This happens when you hold Shift and drop a name on another object in the Outliner. Click the object that the line above names first. Move the mouse over the 3D viewport, press Alt + P and click Clear and Keep Transformation. Do this for each object that is named, and check again."
     },
     {
       "rule": "all_shown",
