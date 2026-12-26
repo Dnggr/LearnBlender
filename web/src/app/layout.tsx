@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Semi_Condensed, Inter } from "next/font/google";
 import { COLORS } from "@/lib/ui/colors";
+import { siteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 // Inter is the font of Blender's own interface. globals.css makes these `font-sans` and `font-display`.
@@ -11,6 +12,9 @@ export const metadata: Metadata = {
   title: { default: "Blearn: learn Blender by building", template: "%s | Blearn" },
   description: "Short Blender lessons with a 3D model you can click, and an extension that checks your work inside Blender.",
   applicationName: "Blearn",
+  metadataBase: new URL(siteUrl()),
+  // Next fills in the title and the description of each page.
+  openGraph: { siteName: "Blearn", type: "website" },
 };
 
 export const viewport: Viewport = {

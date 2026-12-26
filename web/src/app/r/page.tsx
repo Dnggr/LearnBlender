@@ -6,6 +6,7 @@ import { RESULT_LESSONS } from "@/lib/allLessons";
 export const metadata: Metadata = {
   title: "Your result",
   description: "The result of an exercise checked by the Blearn extension.",
+  robots: { index: false }, // empty without a result
 };
 
 export default function ResultPage() {
