@@ -2,6 +2,7 @@
 
 from .animation_rules import nothing_to_judge
 from .fbx_rules import no_fbx_to_judge
+from .places import Place, place_of
 from .rig_rules import no_armature
 from .rules import RULES, Result, no_collection, no_file_to_judge, no_light, not_a_mesh
 
@@ -15,7 +16,7 @@ def run_checks(context, lesson: dict) -> list[dict]:
     """Return one result per check, in lesson order."""
     results = []
     for check in lesson["checks"]:
-        ok, detail = _run_check(context, check)
+        ok, detail, place = check_now(context, check)
         results.append(
             {
                 "rule": check["rule"],
@@ -23,9 +24,17 @@ def run_checks(context, lesson: dict) -> list[dict]:
                 "ok": ok,
                 "detail": detail,
                 "hint": "" if ok else _hint(context, check, lesson["checks"]),
+                # Only whether there is one. Show me looks for it again, because the scene can change.
+                "has_place": place is not None,
             }
         )
     return results
+
+
+def check_now(context, check: dict) -> tuple[bool, str, Place | None]:
+    """What one check says about the scene as it is now, and where the problem is when it knows."""
+    ok, detail = result = _run_check(context, check)
+    return ok, detail, None if ok else place_of(context, check, result)
 
 
 def summarize(results: list[dict]) -> tuple[int, int]:
