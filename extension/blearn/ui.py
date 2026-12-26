@@ -1,10 +1,10 @@
 """The Blearn tab in the 3D viewport sidebar, its operators and preferences."""
 
-import textwrap
 import time
 import tomllib
 from pathlib import Path
 
+import blf
 import bpy
 from bpy.app.handlers import persistent
 from mathutils import Vector
@@ -199,55 +199,62 @@ class BLEARN_PT_lesson(bpy.types.Panel):
         lesson = _selected_lesson(context)
         if lesson is None:
             return
-        results = current_results(context)
-
-        header = layout.row()
-        header.label(text=f"Lesson {_heading(lesson)}")
-        if results:
-            passed, total = summarize(results)
-            score = header.row()
-            score.alignment = "RIGHT"
-            score.label(text=f"{passed} / {total}")
-            _draw_results(layout.box(), results, _line_length(context))
-
+        # Above the results, so that a long list never pushes them out of view.
         buttons = layout.column()
         buttons.operator(BLEARN_OT_load_starter.bl_idname, icon="IMPORT")
         buttons.operator(BLEARN_OT_check.bl_idname, icon="VIEWZOOM")
         buttons.operator(BLEARN_OT_send_to_site.bl_idname, icon="URL")
 
+        results = current_results(context)
+        if results:
+            passed, total = summarize(results)
+            layout.label(text=f"{passed} of {total} checks pass")
+            _draw_results(layout.box(), results, _room(context))
 
-# How many characters the button Show me is wide, with its margins.
-_BUTTON_LENGTH = 12
 
-
-def _draw_results(layout, results: list[dict], line_length: int):
-    column = layout.column(align=True)
+def _draw_results(layout, results: list[dict], room: float):
+    """One entry for each check. Blender cuts a label that is too long, so the text is broken into lines of `room` pixels."""
+    said = set()
     for number, result in enumerate(results):
-        icon = "CHECKMARK" if result["ok"] else "ERROR"
+        column = layout.column(align=True)
+        first, *rest = _wrap(result["label"], room)
         row = column.row(align=True)
-        row.label(text=result["label"], icon=icon)
+        row.label(text=first, icon="CHECKMARK" if result["ok"] else "ERROR")
+        for line in rest:
+            column.label(text=line, icon="BLANK1")
         if result["ok"]:
             continue
+        # While an object is missing, every check of it says the same. Once is enough.
+        detail, hint = ("" if text in said else text for text in (result["detail"], result["hint"]))
+        said.update((detail, hint))
+        for line in _wrap(detail, room):
+            column.label(text=line, icon="BLANK1")
         if result["has_place"]:
-            # Beside a long label in a narrow panel it would leave no room to read the label.
-            if len(result["label"]) + _BUTTON_LENGTH > line_length:
-                row = column.row(align=True)
-            button = row.row()
-            button.alignment = "RIGHT"
-            button.operator(BLEARN_OT_show_me.bl_idname).number = number
-        for text in (result["detail"], result["hint"]):
-            for line in textwrap.wrap(text, line_length):
-                column.label(text=line, icon="BLANK1")
+            button = column.row()
+            button.label(text="", icon="BLANK1")
+            button.operator(BLEARN_OT_show_me.bl_idname, icon="VIEWZOOM").number = number
+        for line in _wrap(hint, room):
+            column.label(text=line, icon="BLANK1")
 
 
-def _line_length(context) -> int:
-    """Characters that fit on one line. Blender labels do not wrap by themselves."""
-    region = context.region
-    if region is None:
-        return 40
-    width = region.width / context.preferences.system.ui_scale
-    # About 80 px go to margins, the icon and the tab strip, 6.5 px to a character.
-    return max(16, int((width - 80) / 6.5))
+def _room(context) -> float:
+    """How many pixels a line of the results has for its text, at a UI scale of 1."""
+    if context.region is None:
+        return 260
+    # The rest goes to the margins, the icon and the strip with the tabs.
+    return max(80, context.region.width / context.preferences.system.ui_scale - 90)
+
+
+def _wrap(text: str, room: float) -> list[str]:
+    """Break a text into lines that fit, at the spaces."""
+    blf.size(0, 11)  # the size of Blender's own labels
+    lines = []
+    for word in text.split():
+        if lines and blf.dimensions(0, f"{lines[-1]} {word}")[0] <= room:
+            lines[-1] += f" {word}"
+        else:
+            lines.append(word)
+    return lines
 
 
 class BlearnPreferences(bpy.types.AddonPreferences):

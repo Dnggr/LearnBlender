@@ -9,7 +9,7 @@ from unittest import mock
 
 import bmesh
 import bpy
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 import blearn
 import scenes
@@ -783,6 +783,32 @@ class ViewportTests(ShowMeCase):
             self.press(NGONS)
         self.assertLess((view().view_location - bpy.data.objects[NAME].location).length, 0.1)
         self.assertLess(view().view_distance, 10)
+
+    def test_a_face_underneath_is_seen_from_its_side(self):
+        obj = bpy.data.objects[NAME]
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bmesh.ops.triangulate(bm, faces=[max(bm.faces, key=lambda face: face.calc_center_median().z)])
+        bm.to_mesh(obj.data)
+        bm.free()
+        with in_viewport("UI"):
+            view().view_rotation = (1, 0, 0, 0)  # from the top
+            self.press(NGONS)
+        self.assertEqual(self.message, '1 face of "Thing" is selected in Edit Mode')
+        self.assertLess((view().view_rotation @ Vector((0, 0, 1))).z, -0.3)
+        # Not so close that the rest of the model is out of the picture.
+        self.assertGreater(view().view_distance, 1.5)
+
+    def test_says_when_the_model_covers_the_place(self):
+        obj = bpy.data.objects[NAME]
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bmesh.ops.create_cube(bm, size=5)
+        bm.to_mesh(obj.data)
+        bm.free()
+        with in_viewport("UI"):
+            self.press(NGONS)
+        self.assertIn("press Alt + Z", self.message)
 
     def test_a_camera_that_is_locked_to_the_view_stays(self):
         eye = scenes.add_object("Eye", bpy.data.cameras.new("Eye"))

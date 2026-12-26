@@ -84,11 +84,9 @@ Background mode cannot show these. Each takes a few minutes.
 
 The button Show me, in any lesson with a mistake in it:
 
-- [ ] In a wide sidebar it stands at the right end of the row of its check, and the label can still be read
-- [ ] In a narrow sidebar it stands in a row of its own under the label, at the right, and is not cut off
+- [ ] The whole panel looks as it did in a window of Blender 4.0, where it was tried on 2026-12-26: no line is cut, the three buttons stay above the results, and Show me stands between the problem and the advice
 - [ ] Its tooltip says "Select the problem in your scene and bring it into view"
-- [ ] A press moves the view to the place, also for one small face, for a bone in Pose Mode and for a light
-- [ ] The selected faces, edges or points can be seen well, also when they are at the back of the model
+- [ ] A press moves the view to a bone in Pose Mode and to a light. For faces at the back of a model the view turns, and most of the model stays in the picture (tried in 4.0)
 - [ ] The report in the bar at the bottom can be read. A hidden object gives a yellow one
 - [ ] From the camera view it leaves the camera view, and with Lock Camera to View on the camera stays where it is
 - [ ] One Ctrl + Z leaves Edit Mode again

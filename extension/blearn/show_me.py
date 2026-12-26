@@ -5,6 +5,8 @@ Besides Load starter file, this is all that changes something in the scene: the 
 
 import bmesh
 import bpy
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 from . import lessons, rules
 from .checker import check_now
@@ -61,8 +63,9 @@ def show(context, check: dict) -> tuple[str, str, bool]:
         _select_parts(context, shown[0], place)
     else:
         hidden = len(place.objects) - len(shown)
-    _bring_into_view(context)
+    covered = _bring_into_view(context, shown[0], place)
     more = f". {hidden} more {'is' if hidden == 1 else 'are'} hidden" if hidden else ""
+    more += ". The model covers what is selected: press Alt + Z to see through it" if covered else ""
     return "INFO", f"{_what(place, shown, hidden)} selected in {_MODES.get(place.kind, 'Edit Mode')}{more}", True
 
 
@@ -166,12 +169,70 @@ def _viewport(context) -> tuple:
     return area.spaces.active, area, next((region for region in area.regions if region.type == "WINDOW"), None)
 
 
-def _bring_into_view(context):
-    """View > Frame Selected."""
+def _bring_into_view(context, obj, place: Place) -> bool:
+    """Move the view to what is selected. Returns whether the model covers all of it."""
     space, area, region = _viewport(context)
     # With Lock Camera to View it would move the camera of the learner.
     if region is None or (space.region_3d.view_perspective == "CAMERA" and space.lock_camera):
-        return
+        return False
+    if place.kind in _PARTS:
+        return _look_at_parts(space, obj, place)
     with context.temp_override(area=area, region=region):
         if bpy.ops.view3d.view_selected.poll():
             bpy.ops.view3d.view_selected()
+    return False
+
+
+def _look_at_parts(space, obj, place: Place) -> bool:
+    """Look at the selected parts of the mesh in Edit Mode, from the side that they face.
+
+    View > Frame Selected would go so close to a small face that the learner no longer knows where it is.
+    """
+    bm = bmesh.from_edit_mesh(obj.data)
+    parts = [part for part in {"VERT": bm.verts, "EDGE": bm.edges, "FACE": bm.faces}[place.kind] if part.select]
+    corners = [obj.matrix_world @ vert.co for part in parts for vert in _corners(part)]
+    everything = [obj.matrix_world @ vert.co for vert in bm.verts]
+    middle, reach = _ball_round(corners)
+    size = max(reach, _ROOM_ROUND * _ball_round(everything)[1])
+
+    view = space.region_3d
+    turn = obj.matrix_world.to_3x3().inverted_safe().transposed()
+    faces = sum((turn @ part.normal for part in parts), Vector()) if place.kind == "FACE" else Vector()
+    toward_eye = view.view_rotation @ Vector((0, 0, 1))
+    if view.view_perspective == "CAMERA":
+        view.view_perspective = "PERSP"
+    if faces.length > 1e-6 and not view.lock_rotation and faces.normalized().dot(toward_eye) < _SLANT:
+        # Half from the front and half from where the learner looked before, so that the turn is as small as it can be.
+        toward_eye = (faces.normalized() + 0.7 * toward_eye).normalized()
+        if toward_eye.dot(faces) <= 0:
+            toward_eye = faces.normalized()
+        view.view_rotation = toward_eye.to_track_quat("Z", "Y")
+    view.view_location = middle
+    view.view_distance = max(size * 3.4 * space.lens / 50, 0.01)
+    return _covered(bm, obj, parts, toward_eye, size)
+
+
+_ROOM_ROUND = 0.7  # how much of the model shows around a small part
+_SLANT = 0.35  # a face that looks further away than this is hard to see
+
+
+def _corners(part) -> list:
+    return [part] if isinstance(part, bmesh.types.BMVert) else list(part.verts)
+
+
+def _ball_round(points: list) -> tuple[Vector, float]:
+    """The middle of the box round these points, and how far the farthest one is from it."""
+    low, high = (Vector(map(pick, zip(*points))) for pick in (min, max))
+    middle = (low + high) / 2
+    return middle, max((point - middle).length for point in points)
+
+
+def _covered(bm, obj, parts: list, toward_eye: Vector, size: float) -> bool:
+    """Whether another face of the model is in front of each of these parts."""
+    tree = BVHTree.FromPolygons([obj.matrix_world @ vert.co for vert in bm.verts], [[vert.index for vert in face.verts] for face in bm.faces if not face.hide])
+    for part in parts:
+        verts = _corners(part)
+        middle = obj.matrix_world @ (sum((vert.co for vert in verts), Vector()) / len(verts))
+        if tree.ray_cast(middle + toward_eye * size * 0.002, toward_eye)[0] is None:
+            return False
+    return True

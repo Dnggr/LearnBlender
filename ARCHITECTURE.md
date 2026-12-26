@@ -620,7 +620,7 @@ What a tap does:
 
 ## Show me
 
-A failed check that knows where its problem is gets the button Show me in the panel. It selects that place and frames it. The rules still only read. This button is in `show_me.py`.
+A failed check that knows where its problem is gets the button Show me in the panel. It selects that place and brings it into view. The rules still only read. This button is in `show_me.py`.
 
 - **A place comes from the rule itself.** A rule fails with `Fault(detail, place)` from `places.py` instead of `(False, detail)`. It still unpacks as two values, so no caller has to know. `mesh_at`, `points_at`, `bones_at` and `objects_at` make a place from the parts that the rule counted for its message, so the two can't disagree. A rule about one object or bone as a whole, such as `scale_applied`, needs no code: its name in `places.WHOLE` says which key of the check to select.
 - **No place, no button.** That is right for what is missing (an object, a hollow in a bowl, a corner that was deleted) and for what is not in the 3D viewport (files, render settings, nodes). A result says only `has_place`. No numbers of faces are kept, and none go into the result link.
@@ -628,6 +628,7 @@ A failed check that knows where its problem is gets the button Show me in the pa
 - With `modifiers`, a rule reads a mesh that can't be selected. Its parts are found again in the learner's mesh, by their order when the modifiers only move points and else by their place. When only a modifier made them, there is no button.
 - Some places are where something is missing and not what is wrong: `relief`, `parts_at`, `rings_between` and `rings_round` show the part they looked at, and `ground_contacts` what the object rests on. `one_piece` takes the largest piece for the model and shows the others.
 - Hidden objects, faces and bones stay hidden, and so does what is outside Local View. The report says what to press. Linked objects and unselectable ones get a report too.
+- **The view.** For whole objects and bones it is View > Frame Selected. For parts of a mesh, that would go so close to a small face that the learner no longer knows where it is. So most of the model stays in the picture, and the view turns to the side that the faces look to. When the model itself covers every selected part, as with a face inside it, the report says to press Alt + Z.
 - It is one step for Ctrl + Z. Blender's own undo keeps which object is selected when a step leaves Edit Mode of a mesh. So after one Ctrl + Z, the shown object can still be the selected one.
 - With Lock Camera to View on, Frame Selected would move the learner's camera, so the view then stays.
 - `extension/tests/test_show_me.py` presses the button for each kind of place, in odd scenes, and for every failed check of every lesson. A new rule that has a place belongs in `WITH_A_PLACE` there or in `places.WHOLE`.

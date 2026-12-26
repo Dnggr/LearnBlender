@@ -5,6 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
+import blf
 import bpy
 
 import blearn
@@ -136,17 +137,42 @@ class AddonTests(unittest.TestCase):
         self.assertEqual(bpy.context.selected_objects, [bench])
 
     def test_a_failed_check_with_a_place_has_a_button(self):
-        """In the row of its label when both fit, and else in a row of its own. The button knows only which check it is for."""
+        """It stands between what is wrong and the advice, and knows only which check it is for."""
         scenes.make_bench(legs=3)
         bpy.ops.blearn.check()
-        label = ui.current_results(bpy.context)[3]["label"]
-        for width, rows in ((200, 1), (20, 2)):
-            layout = LayoutRecorder()
-            ui._draw_results(layout, ui.current_results(bpy.context), width)
-            self.assertEqual(layout.operators, ["blearn.show_me"])
-            self.assertEqual([vars(button) for button in layout.buttons], [{"number": 3}])
-            between = layout.drawn[layout.drawn.index((label, "ERROR")) + 1 : layout.drawn.index("blearn.show_me")]
-            self.assertEqual(between, ["row"] * rows)
+        layout = LayoutRecorder()
+        ui._draw_results(layout, ui.current_results(bpy.context), 9999)
+        self.assertEqual(layout.operators, ["blearn.show_me"])
+        self.assertEqual([vars(button) for button in layout.buttons], [{"number": 3}])
+        result = ui.current_results(bpy.context)[3]
+        told = [entry for entry in layout.drawn if entry not in ("row", ("", "BLANK1"))]
+        self.assertEqual(
+            told[told.index((result["label"], "ERROR")) :][:4],
+            [(result["label"], "ERROR"), (result["detail"], "BLANK1"), "blearn.show_me", (result["hint"], "BLANK1")],
+        )
+
+    def test_no_text_is_cut_in_a_narrow_sidebar(self):
+        scenes.make_bench(legs=3)
+        bpy.ops.blearn.check()
+        layout = LayoutRecorder()
+        ui._draw_results(layout, ui.current_results(bpy.context), 130)
+        for text, _icon in layout.labels:
+            self.assertLessEqual(blf.dimensions(0, text)[0], 130, text)
+        result = ui.current_results(bpy.context)[3]
+        self.assertIn(" ".join((result["label"], result["detail"], result["hint"])), " ".join(" ".join(text for text, _icon in layout.labels).split()))
+
+    def test_the_same_problem_is_told_once(self):
+        bpy.ops.blearn.check()
+        results = ui.current_results(bpy.context)
+        self.assertGreater(sum(result["detail"] == results[0]["detail"] for result in results), 1)
+        layout = LayoutRecorder()
+        ui._draw_results(layout, results, 9999)
+        self.assertEqual(sum(text == results[0]["detail"] for text, _icon in layout.labels), 1)
+
+    def test_the_buttons_stay_above_the_results(self):
+        scenes.make_bench(legs=3)
+        bpy.ops.blearn.check()
+        self.assertEqual(self.draw_panel().operators[:3], ["blearn.load_starter", "blearn.check", "blearn.send_to_site"])
 
     def test_no_button_without_a_place(self):
         scenes.make_bench(name="Seat")
@@ -303,7 +329,7 @@ class AddonTests(unittest.TestCase):
         self.assertFalse(bpy.ops.blearn.send_to_site.poll())
         texts = [text for text, _icon in self.draw_panel().labels]
         self.assertNotIn("Old check", texts)
-        self.assertNotIn("1 / 1", texts)
+        self.assertNotIn("1 of 1 checks pass", texts)
 
     def test_opening_a_file_clears_results(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -352,7 +378,7 @@ class AddonTests(unittest.TestCase):
 
     def test_panel_before_check(self):
         layout = self.draw_panel()
-        self.assertIn(("Lesson 2-03  Extrude: build a table", "NONE"), layout.labels)
+        self.assertEqual(layout.labels, [])
         self.assertEqual(
             layout.operators,
             ["blearn.load_starter", "blearn.check", "blearn.send_to_site"],
@@ -363,7 +389,7 @@ class AddonTests(unittest.TestCase):
         bpy.ops.blearn.check()
         labels = self.draw_panel().labels
         texts = [text for text, _icon in labels]
-        self.assertIn("4 / 5", texts)
+        self.assertIn("4 of 5 checks pass", texts)
         checks = lessons.get_lesson(LESSON_ID)["checks"]
         self.assertEqual(
             [icon for text, icon in labels if text in {c["label"] for c in checks}],
@@ -371,7 +397,7 @@ class AddonTests(unittest.TestCase):
         )
         failed = texts.index("Rests on 4 feet of equal length")
         self.assertEqual(
-            " ".join(texts[failed + 1 : texts.index(checks[4]["label"])]),
+            " ".join(text for text in texts[failed + 1 : texts.index(checks[4]["label"])] if text),
             f"Rests on 3 places, needs 4 {checks[3]['hint']}",
         )
 
