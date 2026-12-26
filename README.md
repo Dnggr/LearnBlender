@@ -1,12 +1,12 @@
 # Blearn
 
-Blearn is a free site that teaches Blender 5.2, from the first cube to an animated fighter in Unity. A Blender extension checks each exercise and says what to fix. There are no accounts, no backend and no database. Progress stays in your browser.
+Blearn is a free site that teaches Blender 5.2, from the first cube to an animated fighter in Unity. A Blender extension checks each exercise and says what to fix. There are no accounts, no backend and no database. Progress stays in your browser, and you can save it to a file.
 
 "Blearn" is a working name. Rename it before buying a domain or publishing the extension.
 
 ## The course
 
-All 55 lessons are written. Each one has steps with a 3D model that shows how every part is made, an exercise that the extension checks, three hints, common mistakes and review cards.
+All 55 lessons are written. Each one has steps with a 3D model that shows how every part is made, an exercise that the extension checks, three hints, common mistakes and review cards. The page Review asks the cards of passed lessons again, each just before you would forget it.
 
 | Level | Subject | Lessons |
 | --- | --- | --- |

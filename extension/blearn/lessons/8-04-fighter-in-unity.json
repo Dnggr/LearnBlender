@@ -93,7 +93,7 @@
     },
     {
       "id": "s8",
-      "text": "In the Inspector, turn Has Exit Time off, so that the fighter walks at once. Open Settings and set Transition Duration to 0.1. Under Conditions, click the plus and choose Walking and true.",
+      "text": "In the Inspector, set three things:\n- Turn Has Exit Time off, so that the fighter walks at once.\n- Open Settings and set Transition Duration to 0.1.\n- Under Conditions, click the plus and choose Walking and true.",
       "model": "stride",
       "mode": "unity",
       "view": "right",
@@ -122,7 +122,7 @@
     },
     {
       "id": "s9",
-      "text": "Make the arrow back, from Walk to Idle: Has Exit Time off, Transition Duration 0.1, and the condition Walking is false. Without this arrow, your fighter would never stop.",
+      "text": "Without an arrow back, your fighter would never stop. Make the arrow back, from Walk to Idle, and click it:\n- Turn Has Exit Time off.\n- Set Transition Duration to 0.1.\n- Under Conditions, click the plus and choose Walking and false.",
       "model": "stride",
       "mode": "unity",
       "view": "right",
@@ -152,7 +152,7 @@
     },
     {
       "id": "s10",
-      "text": "Now the attack. It must be possible at any time. Right-click the box Any State, choose Make Transition and click Attack. Click the arrow. Under Conditions, click the plus and choose Attack. Open Settings and set Transition Duration to 0.1.",
+      "text": "Now the attack. It must be possible at any time. Right-click the box Any State, choose Make Transition and click Attack. Click the arrow.\n- Under Conditions, click the plus and choose Attack.\n- Open Settings and set Transition Duration to 0.1.",
       "model": "guard",
       "mode": "unity",
       "clip": "fight",
@@ -215,7 +215,7 @@
     },
     {
       "id": "s12",
-      "text": "Make an arrow from Attack to Idle and one from Hit to Idle. These two get no condition, and here Has Exit Time stays on. So Unity waits until the clip is almost over and then goes back. Open Settings and set Transition Duration to 0.1 for both. There is no jump, because your clips end in the first pose of the Idle.",
+      "text": "Make an arrow from Attack to Idle and one from Hit to Idle. For both, open Settings and set Transition Duration to 0.1. They get no condition, and here Has Exit Time stays on. So Unity waits until the clip is almost over and then goes back.",
       "model": "guard",
       "mode": "unity",
       "clip": "fight",
@@ -248,7 +248,7 @@
     },
     {
       "id": "s13",
-      "text": "Drag fighter.fbx into the Hierarchy window, if it is not there yet, and click it there. In the Inspector, find the component Animator. Drag your Animator Controller Fighter into the field Controller. Turn Apply Root Motion off, because your clips walk on the spot.",
+      "text": "Drag fighter.fbx into the Hierarchy window, if it is not there yet, and click it there. In the Inspector, find the component Animator.\n- Drag your Animator Controller Fighter into the field Controller.\n- Turn Apply Root Motion off, because your clips walk on the spot.",
       "model": "guard",
       "mode": "unity",
       "panel": {
@@ -311,7 +311,7 @@
     },
     {
       "id": "s15",
-      "text": "Click Main Camera in the Hierarchy window. What this camera sees is what the player sees. Set its Position to 0, 2, -4 and its Rotation to 15, 0, 0. Now it looks at the back of your fighter from close by.",
+      "text": "Click Main Camera in the Hierarchy window. What this camera sees is what the player sees.\n- Set its Position to 0, 2, -4.\n- Set its Rotation to 15, 0, 0.\nNow it looks at the back of your fighter from close by.",
       "model": "guard",
       "mode": "unity",
       "panel": {
@@ -352,7 +352,7 @@
     },
     {
       "id": "s18",
-      "text": "Press the play button at the top of Unity and click into the picture of the game. Walk with W, A, S and D. Attack with Space, and test the hit with H. What you change while the game runs is lost when you stop it. So stop first, then change.",
+      "text": "Press the play button at the top of Unity and click into the picture of the game.\n- Walk with W, A, S and D.\n- Attack with Space.\n- Test the hit with H.\nWhat you change while the game runs is lost when you stop it. So stop first, then change.",
       "model": "stride",
       "mode": "unity",
       "clip": "walk"

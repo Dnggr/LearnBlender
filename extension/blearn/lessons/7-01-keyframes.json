@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In this lesson, a fire crystal learns to float. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the crystal and its pedestal. Now look at the strip at the bottom of the window. That is the Timeline. Each number there is one frame, and a frame is one picture. Blender shows 24 of them in a second.",
+      "text": "In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a fire crystal and its pedestal. The strip at the bottom of the window is the Timeline. Each number there is one frame, and a frame is one picture. Blender shows 24 of them in a second.",
       "model": "rest",
       "mode": "object",
       "select": ["crystal", "pedestal"],
@@ -126,7 +126,7 @@
     },
     {
       "id": "s12",
-      "text": "Press N and open the Item tab. The fields have a color now. Yellow means: there is a keyframe on this frame. Green means: this moves, but the keyframes are on other frames. Orange means: you changed it and did not save it with I. Press Space and watch your work.",
+      "text": "Press N and open the Item tab. The fields have a color now:\n- Yellow means: there is a keyframe on this frame.\n- Green means: this moves, but the keyframes are on other frames.\n- Orange means: you changed it and did not save it with I.\nPress Space and watch your work.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "rest",

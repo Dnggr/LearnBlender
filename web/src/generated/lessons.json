@@ -54800,7 +54800,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In this lesson, a fire crystal learns to float. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the crystal and its pedestal. Now look at the strip at the bottom of the window. That is the Timeline. Each number there is one frame, and a frame is one picture. Blender shows 24 of them in a second.",
+        "text": "In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a fire crystal and its pedestal. The strip at the bottom of the window is the Timeline. Each number there is one frame, and a frame is one picture. Blender shows 24 of them in a second.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -55057,7 +55057,7 @@
       },
       {
         "id": "s12",
-        "text": "Press N and open the Item tab. The fields have a color now. Yellow means: there is a keyframe on this frame. Green means: this moves, but the keyframes are on other frames. Orange means: you changed it and did not save it with I. Press Space and watch your work.",
+        "text": "Press N and open the Item tab. The fields have a color now:\n- Yellow means: there is a keyframe on this frame.\n- Green means: this moves, but the keyframes are on other frames.\n- Orange means: you changed it and did not save it with I.\nPress Space and watch your work.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "rest",
@@ -55312,7 +55312,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get a treasure chest, and its lid moves already. Set End to 96 in the Timeline. Hold the mouse over the viewport and press Space. The lid opens in two whole seconds. It looks like a heavy gate and not like a surprise.",
+        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get a treasure chest, and its lid moves already. Set End to 96 in the Timeline. Hold the mouse over the viewport and press Space. The lid opens in two whole seconds, like a heavy gate.",
         "key": "Space",
         "model": "closed",
         "mode": "object",
@@ -55587,7 +55587,7 @@
       },
       {
         "id": "s10",
-        "text": "That is too fast to enjoy. Press Ctrl + Z until the diamonds are at 1, 13, 19, 61 and 69 again. Remember some numbers for your game. A hit takes 2 to 4 frames. A quick move takes 6 to 12. A calm one takes 24 or more. And after a quick move, let it rest.",
+        "text": "That is too fast to enjoy. Press Ctrl + Z until the diamonds are at 1, 13, 19, 61 and 69 again. Remember some numbers for your game:\n- A hit takes 2 to 4 frames.\n- A quick move takes 6 to 12.\n- A calm one takes 24 or more.\nAnd after a quick move, let it rest.",
         "key": "Ctrl + Z",
         "menu": "Edit > Undo",
         "model": "closed",
@@ -55894,7 +55894,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. Click the coin and set End to 48. Press Space over the viewport. The coin spins and hops, as in many games. But look at the spin: it starts slowly, gets fast and stops. In each loop it stutters. The Timeline can't tell you why.",
+        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. Click the coin and set End to 48. Press Space over the viewport. The coin spins and hops, but the spin starts slowly, gets fast and stops. In each loop it stutters. The Timeline can't tell you why.",
         "key": "Space",
         "model": "low",
         "mode": "object",
@@ -57241,7 +57241,7 @@
       },
       {
         "id": "s4",
-        "text": "At frame 10 it leaves the floor. It is long now, because it is fast. Go to frame 10. Press Alt + S, and it has its real size again. Press S, Z, 1.25 and Enter. Then press S, Shift + Z, 0.9 and Enter. Press I. This is called stretch, and the crouch was squash.",
+        "text": "At frame 10 it leaves the floor. It is long now, because it is fast. This is called stretch, and the crouch was squash. Go to frame 10.\n- Press Alt + S. It has its real size again.\n- Press S, Z, 1.25 and Enter.\n- Press S, Shift + Z, 0.9 and Enter.\nPress I.",
         "key": "Alt + S, S",
         "menu": "Object > Clear > Scale",
         "model": "stretch",
@@ -57269,7 +57269,7 @@
       },
       {
         "id": "s5",
-        "text": "At the top it is slow, so it has its normal form. Go to frame 17. Press Alt + S. Press G, Z, 1.5 and Enter. Press I. Now drag the playhead from frame 1 to 17. You see the whole jump.",
+        "text": "At the top it is slow, so it has its normal form. Go to frame 17.\n- Press Alt + S.\n- Press G, Z, 1.5 and Enter.\nPress I. Now drag the playhead from frame 1 to 17. You see the whole jump.",
         "key": "G, Z",
         "menu": "Object > Transform > Move",
         "model": "high",
@@ -57298,7 +57298,7 @@
       },
       {
         "id": "s6",
-        "text": "On the way down it gets long again. You have this pose already. In the Timeline, click the diamond at frame 10, so that only this one is selected. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. This is the moment when the slime touches the floor.",
+        "text": "On the way down it gets long again. You have this pose already. In the Timeline, click the diamond at frame 10. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. The slime touches the floor now.",
         "key": "Shift + D",
         "model": "stretch",
         "mode": "object",
@@ -57328,7 +57328,7 @@
       },
       {
         "id": "s7",
-        "text": "Two frames later the floor has stopped it, and it gets really flat. Go to frame 26. Press Alt + S. Press S, Z, 0.6 and Enter. Then press S, Shift + Z, 1.3 and Enter. Press I. The harder the landing, the flatter the pose.",
+        "text": "Two frames later the floor has stopped it, and it gets really flat. The harder the landing, the flatter the pose. Go to frame 26.\n- Press Alt + S.\n- Press S, Z, 0.6 and Enter.\n- Press S, Shift + Z, 1.3 and Enter.\nPress I.",
         "key": "S, Shift + Z",
         "menu": "Object > Transform > Scale",
         "model": "splat",
@@ -57359,7 +57359,7 @@
       },
       {
         "id": "s8",
-        "text": "Jelly swings back. Go to frame 31. Press Alt + S. Press S, Z, 1.1 and Enter. Then press S, Shift + Z, 0.95 and Enter. Press I.",
+        "text": "Jelly swings back. Go to frame 31.\n- Press Alt + S.\n- Press S, Z, 1.1 and Enter.\n- Press S, Shift + Z, 0.95 and Enter.\nPress I.",
         "key": "Alt + S, S",
         "menu": "Object > Clear > Scale",
         "model": "over",
@@ -58219,7 +58219,7 @@
       },
       {
         "id": "s5",
-        "text": "Go to frame 25, in the middle. The fighter breathes out. Click Hips. Press G, Z, -0.04 and Enter. The feet stay, because their handles hold them. Click Chest. Press R, X, 5 and Enter.",
+        "text": "Go to frame 25, in the middle. The fighter breathes out. The feet stay, because their handles hold them.\n- Click Hips. Press G, Z, -0.04 and Enter.\n- Click Chest. Press R, X, 5 and Enter.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "breath_body",
@@ -58244,7 +58244,7 @@
       },
       {
         "id": "s6",
-        "text": "The arms sink a little. Click Upper Arm.L. Press R, Y, 4 and Enter. Click Upper Arm.R. Press R, Y, -4 and Enter. Press A to select all bones, and then I.",
+        "text": "The arms sink a little.\n- Click Upper Arm.L. Press R, Y, 4 and Enter.\n- Click Upper Arm.R. Press R, Y, -4 and Enter.\nPress A to select all bones, and then I.",
         "key": "R, Y",
         "menu": "Pose > Transform > Rotate",
         "model": "low",
@@ -58316,7 +58316,7 @@
       },
       {
         "id": "s9",
-        "text": "Small parts need their own time. Go to frame 13 and click Flame. Press R, Y, 14 and Enter, then I. Go to frame 37 and press R, Y, -14 and Enter, then I. Only Flame gets these keyframes, because only Flame is selected. The body needs two seconds, and the fire goes left and right in between.",
+        "text": "Small parts need their own time. The fire goes left and right while the body breathes. Click Flame.\n- Go to frame 13. Press R, Y, 14 and Enter, then I.\n- Go to frame 37. Press R, Y, -14 and Enter, then I.\nOnly Flame gets these keyframes, because only Flame is selected.",
         "key": "R, Y",
         "menu": "Pose > Transform > Rotate",
         "model": "stance",
@@ -58920,7 +58920,7 @@
       },
       {
         "id": "s4",
-        "text": "A walk begins with the longest step. This pose is called contact: the heel touches the floor. Go to frame 1. Press Numpad 3 to look from the side. Click Foot IK.L. Press G, Y, -0.28 and Enter. Press R, X, -20 and Enter, then G, Z, 0.02 and Enter. The toes point up, and the heel is not in the floor.",
+        "text": "A walk begins with the longest step. This pose is called contact: the heel touches the floor. Go to frame 1. Press Numpad 3 to look from the side. Click Foot IK.L.\n- Press G, Y, -0.28 and Enter.\n- Press R, X, -20 and Enter. The toes point up.\n- Press G, Z, 0.02 and Enter.",
         "key": "G, Y",
         "menu": "Pose > Transform > Move",
         "model": "front_foot",
@@ -58938,7 +58938,7 @@
       },
       {
         "id": "s5",
-        "text": "Now the back foot. Click Foot IK.R. Press G, Y, 0.28 and Enter. Press G, Z, 0.06 and Enter. Press R, X, 35 and Enter. Click Hips. Press G, Z, -0.07 and Enter. Without that, the legs are too short.",
+        "text": "Now the back foot. The hips go down, or the legs are too short.\n- Click Foot IK.R. Press G, Y, 0.28 and Enter, then G, Z, 0.06 and Enter, then R, X, 35 and Enter.\n- Click Hips. Press G, Z, -0.07 and Enter.",
         "key": "G, Y",
         "menu": "Pose > Transform > Move",
         "model": "feet",
@@ -58956,7 +58956,7 @@
       },
       {
         "id": "s6",
-        "text": "Bring both arms down. Click Upper Arm.L. Press R, Y, 30 and Enter. Click Upper Arm.R. Press R, Y, -30 and Enter.",
+        "text": "Bring both arms down.\n- Click Upper Arm.L. Press R, Y, 30 and Enter.\n- Click Upper Arm.R. Press R, Y, -30 and Enter.",
         "key": "R, Y",
         "menu": "Pose > Transform > Rotate",
         "model": "arms_down",
@@ -58973,7 +58973,7 @@
       },
       {
         "id": "s7",
-        "text": "The arms go against the legs. The left foot is in front, so the right arm is in front too. With Upper Arm.R selected, press R, X, -28 and Enter. Click Upper Arm.L. Press R, X, 28 and Enter. Click Lower Arm.R. Press R, X, -24 and Enter.",
+        "text": "The arms go against the legs. The left foot is in front, so the right arm is in front too.\n- Click Upper Arm.R. Press R, X, -28 and Enter.\n- Click Upper Arm.L. Press R, X, 28 and Enter.\n- Click Lower Arm.R. Press R, X, -24 and Enter.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "arms",
@@ -58990,7 +58990,7 @@
       },
       {
         "id": "s8",
-        "text": "Turn the body with the arms. Click Spine. Press R, Z, 5 and Enter. Click Chest. Press R, Z, 7 and Enter. Press A, then I.",
+        "text": "Turn the body with the arms.\n- Click Spine. Press R, Z, 5 and Enter.\n- Click Chest. Press R, Z, 7 and Enter.\nPress A, then I.",
         "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
         "model": "contact",
@@ -59051,7 +59051,7 @@
       },
       {
         "id": "s10",
-        "text": "Go to frame 7. This pose is called passing: one leg carries the body, and the other one swings past it. Click Foot IK.L. Press Alt + G and Alt + R. Click Foot IK.R. Press Alt + G and Alt + R. Press G, Z, 0.15 and Enter. Press R, X, 20 and Enter. Its toes point down. Click Hips. Press G, Z, 0.04 and Enter.",
+        "text": "Go to frame 7. This pose is called passing: one leg carries the body, and the other one swings past it.\n- Click Foot IK.L. Press Alt + G and Alt + R.\n- Click Foot IK.R. Press Alt + G and Alt + R. Press G, Z, 0.15 and Enter, then R, X, 20 and Enter.\n- Click Hips. Press G, Z, 0.04 and Enter.",
         "key": "Alt + G, Alt + R",
         "menu": "Pose > Clear Transform > All",
         "model": "passing_feet",
@@ -59077,7 +59077,7 @@
       },
       {
         "id": "s11",
-        "text": "Bring the arms beside the body. Click Upper Arm.R. Press R, X, 30 and Enter. Click Upper Arm.L. Press R, X, -30 and Enter. Click Lower Arm.R. Press R, X, 12 and Enter. Click Lower Arm.L. Press R, X, -12 and Enter.",
+        "text": "Bring the arms beside the body.\n- Click Upper Arm.R. Press R, X, 30 and Enter.\n- Click Upper Arm.L. Press R, X, -30 and Enter.\n- Click Lower Arm.R. Press R, X, 12 and Enter.\n- Click Lower Arm.L. Press R, X, -12 and Enter.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "passing_arms",
@@ -59100,7 +59100,7 @@
       },
       {
         "id": "s12",
-        "text": "Turn the body back to the front. Click Spine. Press R, Z, -5 and Enter. Click Chest. Press R, Z, -7 and Enter. Press A, then I.",
+        "text": "Turn the body back to the front.\n- Click Spine. Press R, Z, -5 and Enter.\n- Click Chest. Press R, Z, -7 and Enter.\nPress A, then I.",
         "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
         "model": "passing",
@@ -59124,7 +59124,7 @@
       },
       {
         "id": "s13",
-        "text": "You have one step. The other one is the same, with left and right changed. Go to frame 1, press A and then Ctrl + C. Go to frame 13, press Shift + Ctrl + V and then I. The right foot is in front now. This works only because the names of the bones end with .L and .R.",
+        "text": "You have one step. The other one is the same, with left and right changed.\n- Go to frame 1. Press A, then Ctrl + C.\n- Go to frame 13. Press Shift + Ctrl + V, then I.\nThe right foot is in front now. This works only because the names of the bones end with .L and .R.",
         "key": "Ctrl + C, Shift + Ctrl + V",
         "menu": "Pose > Paste Pose Flipped",
         "model": "other",
@@ -59151,7 +59151,7 @@
       },
       {
         "id": "s14",
-        "text": "Do the same with the other pose. Go to frame 7, press A and then Ctrl + C. Go to frame 19, press Shift + Ctrl + V and then I. Now the right leg carries the body, and the left one swings past it.",
+        "text": "Do the same with the other pose.\n- Go to frame 7. Press A, then Ctrl + C.\n- Go to frame 19. Press Shift + Ctrl + V, then I.\nNow the right leg carries the body, and the left one swings past it.",
         "key": "Ctrl + C, Shift + Ctrl + V",
         "menu": "Pose > Paste Pose Flipped",
         "model": "other_passing",
@@ -59233,7 +59233,7 @@
       },
       {
         "id": "s17",
-        "text": "Weight comes from the hips. Go to frame 4. Here the whole weight falls on the front leg. Click Hips. Press G, Z, -0.06 and Enter. The knee bends. Click Foot IK.L and press Alt + R. The front foot lies flat.",
+        "text": "Weight comes from the hips. Go to frame 4. Here the whole weight falls on the front leg.\n- Click Hips. Press G, Z, -0.06 and Enter. The knee bends.\n- Click Foot IK.L. Press Alt + R. The foot lies flat.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "down_front",
@@ -59263,7 +59263,7 @@
       },
       {
         "id": "s18",
-        "text": "Now the back foot. It stays behind, and its heel goes up. Click Foot IK.R. Press G, Y, 0.1 and Enter. Press R, X, 20 and Enter. Press A, then I. This pose is called down.",
+        "text": "Now the back foot. It stays behind, and its heel goes up. This pose is called down. Click Foot IK.R.\n- Press G, Y, 0.1 and Enter.\n- Press R, X, 20 and Enter.\nPress A, then I.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "down",
@@ -59291,7 +59291,7 @@
       },
       {
         "id": "s19",
-        "text": "Go to frame 10. Now the back leg pushes the body up. Click Hips. Press G, Z, 0.03 and Enter. Click Foot IK.R. Press G, Y, -0.06 and Enter. Press G, Z, 0.04 and Enter. Press A, then I. This pose is called up.",
+        "text": "Go to frame 10. Now the back leg pushes the body up. This pose is called up.\n- Click Hips. Press G, Z, 0.03 and Enter.\n- Click Foot IK.R. Press G, Y, -0.06 and Enter, then G, Z, 0.04 and Enter.\nPress A, then I.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "up",
@@ -59323,7 +59323,7 @@
       },
       {
         "id": "s20",
-        "text": "The other step needs both poses too. Go to frame 4, press A and then Ctrl + C. Go to frame 16, press Shift + Ctrl + V and then I.",
+        "text": "The other step needs both poses too. First the pose down.\n- Go to frame 4. Press A, then Ctrl + C.\n- Go to frame 16. Press Shift + Ctrl + V, then I.",
         "key": "Ctrl + C, Shift + Ctrl + V",
         "menu": "Pose > Paste Pose Flipped",
         "model": "other_down",
@@ -59356,7 +59356,7 @@
       },
       {
         "id": "s21",
-        "text": "Go to frame 10, press A and then Ctrl + C. Go to frame 22, press Shift + Ctrl + V and then I. Now both steps have all four poses.",
+        "text": "Now the pose up.\n- Go to frame 10. Press A, then Ctrl + C.\n- Go to frame 22. Press Shift + Ctrl + V, then I.\nBoth steps have all four poses.",
         "key": "Ctrl + C, Shift + Ctrl + V",
         "menu": "Pose > Paste Pose Flipped",
         "model": "other_up",
@@ -60014,7 +60014,7 @@
       },
       {
         "id": "s5",
-        "text": "First the fighter goes in the wrong direction. That is anticipation: it tells the player that something is coming. Go to frame 9. Click Hips. Press G, Y, 0.06 and Enter. Click Spine. Press R, Z, -10 and Enter. Click Chest. Press R, Z, -15 and Enter. Then press R, X, -10 and Enter.",
+        "text": "First the fighter goes in the wrong direction. That is anticipation: it tells the player that something is coming. Go to frame 9.\n- Click Hips. Press G, Y, 0.06 and Enter.\n- Click Spine. Press R, Z, -10 and Enter.\n- Click Chest. Press R, Z, -15 and Enter, then R, X, -10 and Enter.",
         "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
         "model": "wind_body",
@@ -60046,7 +60046,7 @@
       },
       {
         "id": "s6",
-        "text": "Now the arm with the sword goes back. Click Upper Arm.R. Press R, X, -15 and Enter, then R, Y, 15 and Enter. Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, 15 and Enter. Click Hand.R. Press R, Y, -40 and Enter, then R, X, -40 and Enter. The sword points to the back. Press A, then I.",
+        "text": "Now the arm goes back, until the sword points to the back.\n- Click Upper Arm.R. Press R, X, -15 and Enter, then R, Y, 15 and Enter.\n- Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, 15 and Enter.\n- Click Hand.R. Press R, Y, -40 and Enter, then R, X, -40 and Enter.\nPress A, then I.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "wind",
@@ -60070,7 +60070,7 @@
       },
       {
         "id": "s7",
-        "text": "Only three frames later, the sword has hit. Go to frame 12. Press Numpad 3 to look from the side. Click Foot IK.L. Press G, Y, -0.2 and Enter. Click Hips. Press G, Y, -0.28 and Enter. Click Foot IK.R. Press R, X, 20 and Enter. Its heel goes up. Click Knee Pole.L. Press G, Y, -0.15 and Enter. Click Look. Press G, Y, -0.2 and Enter.",
+        "text": "Three frames later, the sword hits. Go to frame 12. Press Numpad 3 to look from the side.\n- Click Foot IK.L. Press G, Y, -0.2 and Enter.\n- Click Hips. Press G, Y, -0.28 and Enter.\n- Click Foot IK.R. Press R, X, 20 and Enter.\n- Click Knee Pole.L. Press G, Y, -0.15 and Enter.\n- Click Look. Press G, Y, -0.2 and Enter.",
         "key": "G, Y",
         "menu": "Pose > Transform > Move",
         "model": "strike_legs",
@@ -60108,7 +60108,7 @@
       },
       {
         "id": "s8",
-        "text": "The body turns into the blow. Click Spine. Press R, Z, 35 and Enter. Click Chest. Press R, Z, 35 and Enter, then R, X, 15 and Enter.",
+        "text": "The body turns into the blow.\n- Click Spine. Press R, Z, 35 and Enter.\n- Click Chest. Press R, Z, 35 and Enter, then R, X, 15 and Enter.",
         "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
         "model": "strike_body",
@@ -60133,7 +60133,7 @@
       },
       {
         "id": "s9",
-        "text": "Now the arm with the sword. Click Upper Arm.R. Press R, Z, 60 and Enter, then R, Y, 55 and Enter. Click Lower Arm.R. Press R, Y, 45 and Enter, then R, Z, -45 and Enter. Click Hand.R. Press R, X, 45 and Enter, then R, Z, 45 and Enter. The sword points at the enemy. Look from above with Numpad 7 too.",
+        "text": "Now the arm, until the sword points at the enemy.\n- Click Upper Arm.R. Press R, Z, 60 and Enter, then R, Y, 55 and Enter.\n- Click Lower Arm.R. Press R, Y, 45 and Enter, then R, Z, -45 and Enter.\n- Click Hand.R. Press R, X, 45 and Enter, then R, Z, 45 and Enter.",
         "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
         "model": "strike_arm",
@@ -60158,7 +60158,7 @@
       },
       {
         "id": "s10",
-        "text": "The shield goes to the back. Click Upper Arm.L. Press R, Z, 50 and Enter, then R, Y, 15 and Enter. Click Lower Arm.L. Press R, Y, -20 and Enter. Press A, then I.",
+        "text": "The shield goes to the back.\n- Click Upper Arm.L. Press R, Z, 50 and Enter, then R, Y, 15 and Enter.\n- Click Lower Arm.L. Press R, Y, -20 and Enter.\nPress A, then I.",
         "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
         "model": "strike",
@@ -60208,7 +60208,7 @@
       },
       {
         "id": "s12",
-        "text": "A heavy sword goes on. Go to frame 15. Click Hips. Press G, Z, -0.03 and Enter. Click Spine. Press R, Z, 10 and Enter. Click Chest. Press R, Z, 10 and Enter.",
+        "text": "A heavy sword goes on. Go to frame 15.\n- Click Hips. Press G, Z, -0.03 and Enter.\n- Click Spine. Press R, Z, 10 and Enter.\n- Click Chest. Press R, Z, 10 and Enter.",
         "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
         "model": "follow_body",
@@ -60236,7 +60236,7 @@
       },
       {
         "id": "s13",
-        "text": "The arm swings further to the left and down. Click Upper Arm.R. Press R, X, 30 and Enter, then R, Z, 20 and Enter. Click Lower Arm.R. Press R, Z, 20 and Enter. Click Hand.R. Press R, X, 45 and Enter, then R, Z, -55 and Enter. The sword points past the enemy. Press A, then I. This is called follow-through.",
+        "text": "The arm swings further to the left and down, past the enemy. This is called follow-through.\n- Click Upper Arm.R. Press R, X, 30 and Enter, then R, Z, 20 and Enter.\n- Click Lower Arm.R. Press R, Z, 20 and Enter.\n- Click Hand.R. Press R, X, 45 and Enter, then R, Z, -55 and Enter.\nPress A, then I.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "follow",
@@ -60667,7 +60667,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file. Click the rig. In the Properties editor, open the Object tab, and open the panel Animation with its small arrow. Click the icon on the left of the name Idle. A list opens with all clips in the file: Attack, Idle, RigAction and Walk. The F in front of a name means Fake User.",
+        "text": "In a new file, delete the gray cube and load the starter file. Click the rig. In the Object tab, open the panel Animation with its small arrow. Click the icon on the left of the name Idle. You see all clips in the file: Attack, Idle, RigAction and Walk. The F in front of a name means Fake User.",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -60728,7 +60728,7 @@
       },
       {
         "id": "s2",
-        "text": "Play each clip. Choose Walk, set End to 24 and press Space over the viewport. Then choose Attack and set End to 33. At last choose Idle and set End to 48. Blender does not know how long a clip is, so you say it each time. Unity reads the length later from the first and the last keyframe.",
+        "text": "Set up each clip, then press Space over the viewport to play it.\n- Choose Walk and set End to 24.\n- Choose Attack and set End to 33.\n- Choose Idle and set End to 48.\nBlender does not know how long a clip is, so you say it each time. Unity reads it later from the first and the last keyframe.",
         "key": "Space",
         "model": "guard",
         "mode": "object",
@@ -61033,7 +61033,7 @@
       },
       {
         "id": "s8",
-        "text": "A hit gives no warning, so there is no wind-up. Go to frame 4. Press Numpad 3 to look from the side. Click Hips. Press G, Y, 0.14 and Enter. Click Spine. Press R, X, -12 and Enter. Click Chest. Press R, X, -20 and Enter, then R, Z, -10 and Enter. If your fighter has a flame, it comes later than the head. Click Flame. Press R, X, -45 and Enter.",
+        "text": "A hit gives no warning. Go to frame 4. Press Numpad 3 to look from the side.\n- Click Hips. Press G, Y, 0.14 and Enter.\n- Click Spine. Press R, X, -12 and Enter.\n- Click Chest. Press R, X, -20 and Enter, then R, Z, -10 and Enter.\n- Click Flame, if your fighter has one. Press R, X, -45 and Enter.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "hit_body",
@@ -61066,7 +61066,7 @@
       },
       {
         "id": "s9",
-        "text": "The arms fly to the outside. Click Upper Arm.R. Press R, Y, -15 and Enter. Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, -25 and Enter. Click Hand.R. Press R, X, 35 and Enter, then R, Z, -30 and Enter. Click Lower Arm.L. Press R, Y, 25 and Enter, then R, X, 35 and Enter. Press A, then I.",
+        "text": "The arms fly to the outside.\n- Click Upper Arm.R. Press R, Y, -15 and Enter.\n- Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, -25 and Enter.\n- Click Hand.R. Press R, X, 35 and Enter, then R, Z, -30 and Enter.\n- Click Lower Arm.L. Press R, Y, 25 and Enter, then R, X, 35 and Enter.\nPress A, then I.",
         "key": "R, Y",
         "menu": "Pose > Transform > Rotate",
         "model": "hit",
@@ -61628,7 +61628,17 @@
       },
       {
         "id": "s14",
-        "text": "Unity opens with a scene that has almost nothing in it. The Project window at the bottom shows the files of your game. Open the folder Assets there. Drag brazier.fbx from the folder on your computer into it. Then drag it from there into the Hierarchy window on the left. That is the list of all things in the scene, like the Outliner in Blender.",
+        "text": "Unity opens with a scene that has almost nothing in it. The Project window at the bottom shows the files of your game. Open the folder Assets there, and drag brazier.fbx from the folder on your computer into it.",
+        "model": "ready",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier"
+      },
+      {
+        "id": "s14b",
+        "text": "Drag brazier.fbx from the folder Assets into the Hierarchy window on the left. That is the list of all things in the scene, like the Outliner in Blender.",
         "model": "unity",
         "mode": "unity"
       },
@@ -62264,8 +62274,14 @@
       },
       {
         "id": "s12",
-        "text": "Hold the mouse over the Scene window. Press F to see the chest, and W for the Move tool. The blue arrow is Z, and in Unity Z is forward. It comes out of the lock. When a script says forward, the chest now looks in the right direction. Now export your brazier again with Unity Prop, and it is clean too.",
+        "text": "Hold the mouse over the Scene window. Press F to see the chest, and W for the Move tool. The blue arrow is Z, and in Unity Z is forward. It comes out of the lock. When a script says forward, the chest now looks in the right direction.",
         "key": "F, W",
+        "model": "unity",
+        "mode": "unity"
+      },
+      {
+        "id": "s13",
+        "text": "Your brazier from the last lesson still has the old numbers. Make it clean too:\n- Open its file in Blender and export it again with Unity Prop, under the same name.\n- Copy the new file over the old one in the folder Assets.\n- In Unity, delete the brazier in the Hierarchy window and drag the new one in.",
         "model": "unity",
         "mode": "unity"
       }
@@ -62531,7 +62547,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file. It is the fighter with the clips Idle, Walk, Attack and Hit. Click the rig, open the Object tab in the Properties editor, and open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in this list. So only what the game needs may be there.",
+        "text": "In a new file, delete the gray cube and load the starter file. Click the rig. In the Object tab, open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in it: Idle, Walk, Attack and Hit. Keep only what the game needs.",
         "menu": "Object tab > Animation",
         "model": "guard",
         "mode": "object",
@@ -62822,7 +62838,7 @@
       },
       {
         "id": "s9",
-        "text": "Open the tab Rig. Set Animation Type to Generic and Avatar Definition to Create From This Model. Leave Root node at None, because your clips walk on the spot. Click Apply.",
+        "text": "Open the tab Rig.\n- Set Animation Type to Generic.\n- Set Avatar Definition to Create From This Model.\n- Leave Root node at None, because your clips walk on the spot.\nClick Apply.",
         "model": "guard",
         "mode": "unity",
         "panel": {
@@ -62922,7 +62938,7 @@
       },
       {
         "id": "s11",
-        "text": "Click Rig|Idle and tick Loop Time. Click Rig|Walk and tick Loop Time there too. Without that tick, a walk stops after one second. Leave it off for Attack and Hit. Scroll down and click Apply.",
+        "text": "Without Loop Time, a walk stops after one second.\n- Click Rig|Idle and tick Loop Time.\n- Click Rig|Walk and tick Loop Time.\n- Leave it off for Attack and Hit.\nScroll down and click Apply.",
         "model": "stride",
         "mode": "unity",
         "view": "right",
@@ -63435,7 +63451,7 @@
       },
       {
         "id": "s8",
-        "text": "In the Inspector, turn Has Exit Time off, so that the fighter walks at once. Open Settings and set Transition Duration to 0.1. Under Conditions, click the plus and choose Walking and true.",
+        "text": "In the Inspector, set three things:\n- Turn Has Exit Time off, so that the fighter walks at once.\n- Open Settings and set Transition Duration to 0.1.\n- Under Conditions, click the plus and choose Walking and true.",
         "model": "stride",
         "mode": "unity",
         "view": "right",
@@ -63521,7 +63537,7 @@
       },
       {
         "id": "s9",
-        "text": "Make the arrow back, from Walk to Idle: Has Exit Time off, Transition Duration 0.1, and the condition Walking is false. Without this arrow, your fighter would never stop.",
+        "text": "Without an arrow back, your fighter would never stop. Make the arrow back, from Walk to Idle, and click it:\n- Turn Has Exit Time off.\n- Set Transition Duration to 0.1.\n- Under Conditions, click the plus and choose Walking and false.",
         "model": "stride",
         "mode": "unity",
         "view": "right",
@@ -63613,7 +63629,7 @@
       },
       {
         "id": "s10",
-        "text": "Now the attack. It must be possible at any time. Right-click the box Any State, choose Make Transition and click Attack. Click the arrow. Under Conditions, click the plus and choose Attack. Open Settings and set Transition Duration to 0.1.",
+        "text": "Now the attack. It must be possible at any time. Right-click the box Any State, choose Make Transition and click Attack. Click the arrow.\n- Under Conditions, click the plus and choose Attack.\n- Open Settings and set Transition Duration to 0.1.",
         "model": "guard",
         "mode": "unity",
         "clip": "fight",
@@ -63812,7 +63828,7 @@
       },
       {
         "id": "s12",
-        "text": "Make an arrow from Attack to Idle and one from Hit to Idle. These two get no condition, and here Has Exit Time stays on. So Unity waits until the clip is almost over and then goes back. Open Settings and set Transition Duration to 0.1 for both. There is no jump, because your clips end in the first pose of the Idle.",
+        "text": "Make an arrow from Attack to Idle and one from Hit to Idle. For both, open Settings and set Transition Duration to 0.1. They get no condition, and here Has Exit Time stays on. So Unity waits until the clip is almost over and then goes back.",
         "model": "guard",
         "mode": "unity",
         "clip": "fight",
@@ -63920,7 +63936,7 @@
       },
       {
         "id": "s13",
-        "text": "Drag fighter.fbx into the Hierarchy window, if it is not there yet, and click it there. In the Inspector, find the component Animator. Drag your Animator Controller Fighter into the field Controller. Turn Apply Root Motion off, because your clips walk on the spot.",
+        "text": "Drag fighter.fbx into the Hierarchy window, if it is not there yet, and click it there. In the Inspector, find the component Animator.\n- Drag your Animator Controller Fighter into the field Controller.\n- Turn Apply Root Motion off, because your clips walk on the spot.",
         "model": "guard",
         "mode": "unity",
         "panel": {
@@ -64034,7 +64050,7 @@
       },
       {
         "id": "s15",
-        "text": "Click Main Camera in the Hierarchy window. What this camera sees is what the player sees. Set its Position to 0, 2, -4 and its Rotation to 15, 0, 0. Now it looks at the back of your fighter from close by.",
+        "text": "Click Main Camera in the Hierarchy window. What this camera sees is what the player sees.\n- Set its Position to 0, 2, -4.\n- Set its Rotation to 15, 0, 0.\nNow it looks at the back of your fighter from close by.",
         "model": "guard",
         "mode": "unity",
         "panel": {
@@ -64118,7 +64134,7 @@
       },
       {
         "id": "s18",
-        "text": "Press the play button at the top of Unity and click into the picture of the game. Walk with W, A, S and D. Attack with Space, and test the hit with H. What you change while the game runs is lost when you stop it. So stop first, then change.",
+        "text": "Press the play button at the top of Unity and click into the picture of the game.\n- Walk with W, A, S and D.\n- Attack with Space.\n- Test the hit with H.\nWhat you change while the game runs is lost when you stop it. So stop first, then change.",
         "model": "stride",
         "mode": "unity",
         "clip": "walk"

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import type { Hotspot } from "@/lib/lessons";
+import { unbroken } from "@/lib/unbroken";
 import type { Timeline } from "@/lib/timeline";
 import { Keys, Shortcut } from "../LessonParts";
 import { Icon } from "../ui";
@@ -76,7 +77,7 @@ export default function PartScreen({ hotspot, number, timeline, player, calm, st
       </div>
       {action && (
         <div className={ended ? "mt-3" : "mt-1"}>
-          <p className="text-lg leading-snug">{action.text}</p>
+          <p className="text-lg leading-snug">{unbroken(action.text)}</p>
           <Keys keys={action.keys} />
         </div>
       )}

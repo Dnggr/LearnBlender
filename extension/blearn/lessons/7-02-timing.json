@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get a treasure chest, and its lid moves already. Set End to 96 in the Timeline. Hold the mouse over the viewport and press Space. The lid opens in two whole seconds. It looks like a heavy gate and not like a surprise.",
+      "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get a treasure chest, and its lid moves already. Set End to 96 in the Timeline. Hold the mouse over the viewport and press Space. The lid opens in two whole seconds, like a heavy gate.",
       "key": "Space",
       "model": "closed",
       "mode": "object",
@@ -112,7 +112,7 @@
     },
     {
       "id": "s10",
-      "text": "That is too fast to enjoy. Press Ctrl + Z until the diamonds are at 1, 13, 19, 61 and 69 again. Remember some numbers for your game. A hit takes 2 to 4 frames. A quick move takes 6 to 12. A calm one takes 24 or more. And after a quick move, let it rest.",
+      "text": "That is too fast to enjoy. Press Ctrl + Z until the diamonds are at 1, 13, 19, 61 and 69 again. Remember some numbers for your game:\n- A hit takes 2 to 4 frames.\n- A quick move takes 6 to 12.\n- A calm one takes 24 or more.\nAnd after a quick move, let it rest.",
       "key": "Ctrl + Z",
       "menu": "Edit > Undo",
       "model": "closed",

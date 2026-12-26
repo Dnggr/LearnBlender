@@ -175,8 +175,14 @@
     },
     {
       "id": "s12",
-      "text": "Hold the mouse over the Scene window. Press F to see the chest, and W for the Move tool. The blue arrow is Z, and in Unity Z is forward. It comes out of the lock. When a script says forward, the chest now looks in the right direction. Now export your brazier again with Unity Prop, and it is clean too.",
+      "text": "Hold the mouse over the Scene window. Press F to see the chest, and W for the Move tool. The blue arrow is Z, and in Unity Z is forward. It comes out of the lock. When a script says forward, the chest now looks in the right direction.",
       "key": "F, W",
+      "model": "unity",
+      "mode": "unity"
+    },
+    {
+      "id": "s13",
+      "text": "Your brazier from the last lesson still has the old numbers. Make it clean too:\n- Open its file in Blender and export it again with Unity Prop, under the same name.\n- Copy the new file over the old one in the folder Assets.\n- In Unity, delete the brazier in the Hierarchy window and drag the new one in.",
       "model": "unity",
       "mode": "unity"
     }

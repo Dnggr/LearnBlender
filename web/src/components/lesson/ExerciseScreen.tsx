@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 import type { Lesson } from "@/lib/lessons";
-import { wholeIds } from "@/lib/wholeIds";
+import { unbroken } from "@/lib/unbroken";
 import { ScreenTitle, Section } from "../LessonParts";
 import { Icon } from "../ui";
 import { usePassed } from "../usePassed";
@@ -82,7 +82,7 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
             {hints.slice(0, hintsShown).map((hint, i) => (
               <li key={hint} tabIndex={-1} className="mt-3 rounded-md bg-card p-4 leading-relaxed">
                 <span className="block text-sm font-semibold text-muted">Hint {i + 1}</span>
-                {wholeIds(hint)}
+                {unbroken(hint)}
               </li>
             ))}
           </ol>

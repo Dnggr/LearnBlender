@@ -69,7 +69,7 @@
     },
     {
       "id": "s5",
-      "text": "First the fighter goes in the wrong direction. That is anticipation: it tells the player that something is coming. Go to frame 9. Click Hips. Press G, Y, 0.06 and Enter. Click Spine. Press R, Z, -10 and Enter. Click Chest. Press R, Z, -15 and Enter. Then press R, X, -10 and Enter.",
+      "text": "First the fighter goes in the wrong direction. That is anticipation: it tells the player that something is coming. Go to frame 9.\n- Click Hips. Press G, Y, 0.06 and Enter.\n- Click Spine. Press R, Z, -10 and Enter.\n- Click Chest. Press R, Z, -15 and Enter, then R, X, -10 and Enter.",
       "key": "R, Z",
       "menu": "Pose > Transform > Rotate",
       "model": "wind_body",
@@ -79,7 +79,7 @@
     },
     {
       "id": "s6",
-      "text": "Now the arm with the sword goes back. Click Upper Arm.R. Press R, X, -15 and Enter, then R, Y, 15 and Enter. Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, 15 and Enter. Click Hand.R. Press R, Y, -40 and Enter, then R, X, -40 and Enter. The sword points to the back. Press A, then I.",
+      "text": "Now the arm goes back, until the sword points to the back.\n- Click Upper Arm.R. Press R, X, -15 and Enter, then R, Y, 15 and Enter.\n- Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, 15 and Enter.\n- Click Hand.R. Press R, Y, -40 and Enter, then R, X, -40 and Enter.\nPress A, then I.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
       "model": "wind",
@@ -89,7 +89,7 @@
     },
     {
       "id": "s7",
-      "text": "Only three frames later, the sword has hit. Go to frame 12. Press Numpad 3 to look from the side. Click Foot IK.L. Press G, Y, -0.2 and Enter. Click Hips. Press G, Y, -0.28 and Enter. Click Foot IK.R. Press R, X, 20 and Enter. Its heel goes up. Click Knee Pole.L. Press G, Y, -0.15 and Enter. Click Look. Press G, Y, -0.2 and Enter.",
+      "text": "Three frames later, the sword hits. Go to frame 12. Press Numpad 3 to look from the side.\n- Click Foot IK.L. Press G, Y, -0.2 and Enter.\n- Click Hips. Press G, Y, -0.28 and Enter.\n- Click Foot IK.R. Press R, X, 20 and Enter.\n- Click Knee Pole.L. Press G, Y, -0.15 and Enter.\n- Click Look. Press G, Y, -0.2 and Enter.",
       "key": "G, Y",
       "menu": "Pose > Transform > Move",
       "model": "strike_legs",
@@ -100,7 +100,7 @@
     },
     {
       "id": "s8",
-      "text": "The body turns into the blow. Click Spine. Press R, Z, 35 and Enter. Click Chest. Press R, Z, 35 and Enter, then R, X, 15 and Enter.",
+      "text": "The body turns into the blow.\n- Click Spine. Press R, Z, 35 and Enter.\n- Click Chest. Press R, Z, 35 and Enter, then R, X, 15 and Enter.",
       "key": "R, Z",
       "menu": "Pose > Transform > Rotate",
       "model": "strike_body",
@@ -111,7 +111,7 @@
     },
     {
       "id": "s9",
-      "text": "Now the arm with the sword. Click Upper Arm.R. Press R, Z, 60 and Enter, then R, Y, 55 and Enter. Click Lower Arm.R. Press R, Y, 45 and Enter, then R, Z, -45 and Enter. Click Hand.R. Press R, X, 45 and Enter, then R, Z, 45 and Enter. The sword points at the enemy. Look from above with Numpad 7 too.",
+      "text": "Now the arm, until the sword points at the enemy.\n- Click Upper Arm.R. Press R, Z, 60 and Enter, then R, Y, 55 and Enter.\n- Click Lower Arm.R. Press R, Y, 45 and Enter, then R, Z, -45 and Enter.\n- Click Hand.R. Press R, X, 45 and Enter, then R, Z, 45 and Enter.",
       "key": "R, Z",
       "menu": "Pose > Transform > Rotate",
       "model": "strike_arm",
@@ -122,7 +122,7 @@
     },
     {
       "id": "s10",
-      "text": "The shield goes to the back. Click Upper Arm.L. Press R, Z, 50 and Enter, then R, Y, 15 and Enter. Click Lower Arm.L. Press R, Y, -20 and Enter. Press A, then I.",
+      "text": "The shield goes to the back.\n- Click Upper Arm.L. Press R, Z, 50 and Enter, then R, Y, 15 and Enter.\n- Click Lower Arm.L. Press R, Y, -20 and Enter.\nPress A, then I.",
       "key": "R, Z",
       "menu": "Pose > Transform > Rotate",
       "model": "strike",
@@ -143,7 +143,7 @@
     },
     {
       "id": "s12",
-      "text": "A heavy sword goes on. Go to frame 15. Click Hips. Press G, Z, -0.03 and Enter. Click Spine. Press R, Z, 10 and Enter. Click Chest. Press R, Z, 10 and Enter.",
+      "text": "A heavy sword goes on. Go to frame 15.\n- Click Hips. Press G, Z, -0.03 and Enter.\n- Click Spine. Press R, Z, 10 and Enter.\n- Click Chest. Press R, Z, 10 and Enter.",
       "key": "R, Z",
       "menu": "Pose > Transform > Rotate",
       "model": "follow_body",
@@ -153,7 +153,7 @@
     },
     {
       "id": "s13",
-      "text": "The arm swings further to the left and down. Click Upper Arm.R. Press R, X, 30 and Enter, then R, Z, 20 and Enter. Click Lower Arm.R. Press R, Z, 20 and Enter. Click Hand.R. Press R, X, 45 and Enter, then R, Z, -55 and Enter. The sword points past the enemy. Press A, then I. This is called follow-through.",
+      "text": "The arm swings further to the left and down, past the enemy. This is called follow-through.\n- Click Upper Arm.R. Press R, X, 30 and Enter, then R, Z, 20 and Enter.\n- Click Lower Arm.R. Press R, Z, 20 and Enter.\n- Click Hand.R. Press R, X, 45 and Enter, then R, Z, -55 and Enter.\nPress A, then I.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
       "model": "follow",

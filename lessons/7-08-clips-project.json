@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube and load the starter file. Click the rig. In the Properties editor, open the Object tab, and open the panel Animation with its small arrow. Click the icon on the left of the name Idle. A list opens with all clips in the file: Attack, Idle, RigAction and Walk. The F in front of a name means Fake User.",
+      "text": "In a new file, delete the gray cube and load the starter file. Click the rig. In the Object tab, open the panel Animation with its small arrow. Click the icon on the left of the name Idle. You see all clips in the file: Attack, Idle, RigAction and Walk. The F in front of a name means Fake User.",
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
@@ -36,7 +36,7 @@
     },
     {
       "id": "s2",
-      "text": "Play each clip. Choose Walk, set End to 24 and press Space over the viewport. Then choose Attack and set End to 33. At last choose Idle and set End to 48. Blender does not know how long a clip is, so you say it each time. Unity reads the length later from the first and the last keyframe.",
+      "text": "Set up each clip, then press Space over the viewport to play it.\n- Choose Walk and set End to 24.\n- Choose Attack and set End to 33.\n- Choose Idle and set End to 48.\nBlender does not know how long a clip is, so you say it each time. Unity reads it later from the first and the last keyframe.",
       "key": "Space",
       "model": "guard",
       "mode": "object",
@@ -154,7 +154,7 @@
     },
     {
       "id": "s8",
-      "text": "A hit gives no warning, so there is no wind-up. Go to frame 4. Press Numpad 3 to look from the side. Click Hips. Press G, Y, 0.14 and Enter. Click Spine. Press R, X, -12 and Enter. Click Chest. Press R, X, -20 and Enter, then R, Z, -10 and Enter. If your fighter has a flame, it comes later than the head. Click Flame. Press R, X, -45 and Enter.",
+      "text": "A hit gives no warning. Go to frame 4. Press Numpad 3 to look from the side.\n- Click Hips. Press G, Y, 0.14 and Enter.\n- Click Spine. Press R, X, -12 and Enter.\n- Click Chest. Press R, X, -20 and Enter, then R, Z, -10 and Enter.\n- Click Flame, if your fighter has one. Press R, X, -45 and Enter.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
       "model": "hit_body",
@@ -165,7 +165,7 @@
     },
     {
       "id": "s9",
-      "text": "The arms fly to the outside. Click Upper Arm.R. Press R, Y, -15 and Enter. Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, -25 and Enter. Click Hand.R. Press R, X, 35 and Enter, then R, Z, -30 and Enter. Click Lower Arm.L. Press R, Y, 25 and Enter, then R, X, 35 and Enter. Press A, then I.",
+      "text": "The arms fly to the outside.\n- Click Upper Arm.R. Press R, Y, -15 and Enter.\n- Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, -25 and Enter.\n- Click Hand.R. Press R, X, 35 and Enter, then R, Z, -30 and Enter.\n- Click Lower Arm.L. Press R, Y, 25 and Enter, then R, X, 35 and Enter.\nPress A, then I.",
       "key": "R, Y",
       "menu": "Pose > Transform > Rotate",
       "model": "hit",

@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube and load the starter file. It is the fighter with the clips Idle, Walk, Attack and Hit. Click the rig, open the Object tab in the Properties editor, and open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in this list. So only what the game needs may be there.",
+      "text": "In a new file, delete the gray cube and load the starter file. Click the rig. In the Object tab, open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in it: Idle, Walk, Attack and Hit. Keep only what the game needs.",
       "menu": "Object tab > Animation",
       "model": "guard",
       "mode": "object",
@@ -170,7 +170,7 @@
     },
     {
       "id": "s9",
-      "text": "Open the tab Rig. Set Animation Type to Generic and Avatar Definition to Create From This Model. Leave Root node at None, because your clips walk on the spot. Click Apply.",
+      "text": "Open the tab Rig.\n- Set Animation Type to Generic.\n- Set Avatar Definition to Create From This Model.\n- Leave Root node at None, because your clips walk on the spot.\nClick Apply.",
       "model": "guard",
       "mode": "unity",
       "panel": {
@@ -211,7 +211,7 @@
     },
     {
       "id": "s11",
-      "text": "Click Rig|Idle and tick Loop Time. Click Rig|Walk and tick Loop Time there too. Without that tick, a walk stops after one second. Leave it off for Attack and Hit. Scroll down and click Apply.",
+      "text": "Without Loop Time, a walk stops after one second.\n- Click Rig|Idle and tick Loop Time.\n- Click Rig|Walk and tick Loop Time.\n- Leave it off for Attack and Hit.\nScroll down and click Apply.",
       "model": "stride",
       "mode": "unity",
       "view": "right",

@@ -1,9 +1,9 @@
-import { wholeIds } from "@/lib/wholeIds";
+import { unbroken } from "@/lib/unbroken";
 
 /** A text of a lesson: each line is a paragraph, and lines that begin with "- " are a list together. */
 export default function Prose({ text }: { text: string }) {
   const parts: (string | string[])[] = [];
-  for (const line of wholeIds(text).split("\n")) {
+  for (const line of unbroken(text).split("\n")) {
     const last = parts.at(-1);
     if (!line.startsWith("- ")) parts.push(line);
     else if (Array.isArray(last)) last.push(line.slice(2));

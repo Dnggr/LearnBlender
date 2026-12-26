@@ -47,7 +47,7 @@
     },
     {
       "id": "s4",
-      "text": "At frame 10 it leaves the floor. It is long now, because it is fast. Go to frame 10. Press Alt + S, and it has its real size again. Press S, Z, 1.25 and Enter. Then press S, Shift + Z, 0.9 and Enter. Press I. This is called stretch, and the crouch was squash.",
+      "text": "At frame 10 it leaves the floor. It is long now, because it is fast. This is called stretch, and the crouch was squash. Go to frame 10.\n- Press Alt + S. It has its real size again.\n- Press S, Z, 1.25 and Enter.\n- Press S, Shift + Z, 0.9 and Enter.\nPress I.",
       "key": "Alt + S, S",
       "menu": "Object > Clear > Scale",
       "model": "stretch",
@@ -58,7 +58,7 @@
     },
     {
       "id": "s5",
-      "text": "At the top it is slow, so it has its normal form. Go to frame 17. Press Alt + S. Press G, Z, 1.5 and Enter. Press I. Now drag the playhead from frame 1 to 17. You see the whole jump.",
+      "text": "At the top it is slow, so it has its normal form. Go to frame 17.\n- Press Alt + S.\n- Press G, Z, 1.5 and Enter.\nPress I. Now drag the playhead from frame 1 to 17. You see the whole jump.",
       "key": "G, Z",
       "menu": "Object > Transform > Move",
       "model": "high",
@@ -69,7 +69,7 @@
     },
     {
       "id": "s6",
-      "text": "On the way down it gets long again. You have this pose already. In the Timeline, click the diamond at frame 10, so that only this one is selected. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. This is the moment when the slime touches the floor.",
+      "text": "On the way down it gets long again. You have this pose already. In the Timeline, click the diamond at frame 10. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. The slime touches the floor now.",
       "key": "Shift + D",
       "model": "stretch",
       "mode": "object",
@@ -79,7 +79,7 @@
     },
     {
       "id": "s7",
-      "text": "Two frames later the floor has stopped it, and it gets really flat. Go to frame 26. Press Alt + S. Press S, Z, 0.6 and Enter. Then press S, Shift + Z, 1.3 and Enter. Press I. The harder the landing, the flatter the pose.",
+      "text": "Two frames later the floor has stopped it, and it gets really flat. The harder the landing, the flatter the pose. Go to frame 26.\n- Press Alt + S.\n- Press S, Z, 0.6 and Enter.\n- Press S, Shift + Z, 1.3 and Enter.\nPress I.",
       "key": "S, Shift + Z",
       "menu": "Object > Transform > Scale",
       "model": "splat",
@@ -90,7 +90,7 @@
     },
     {
       "id": "s8",
-      "text": "Jelly swings back. Go to frame 31. Press Alt + S. Press S, Z, 1.1 and Enter. Then press S, Shift + Z, 0.95 and Enter. Press I.",
+      "text": "Jelly swings back. Go to frame 31.\n- Press Alt + S.\n- Press S, Z, 1.1 and Enter.\n- Press S, Shift + Z, 0.95 and Enter.\nPress I.",
       "key": "Alt + S, S",
       "menu": "Object > Clear > Scale",
       "model": "over",
