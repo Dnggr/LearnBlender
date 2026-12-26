@@ -36,7 +36,7 @@ OBJECTS = {"door_high": "Door high", "door_low": "Door low", "stone_high": "Ston
 DOORS = {key: OBJECTS[key] for key in ("door_high", "door_low")}
 
 # The shape that the page shows from each of these steps on.
-STAGES = {"s1": "grey", "s4": "faces", "s5": "grey", "s6": "plain_grey", "s7": "grey", "s9": "iron", "s24": "plain", "s28": "done", "s32": "plain_grey"}
+STAGES = {"s1": "grey", "s4": "faces", "s5": "grey", "s6": "plain_grey", "s7": "grey", "s9": "iron", "s24": "plain", "s28": "done", "s30": "plain_grey", "s33": "done"}
 
 
 # The models.
@@ -181,11 +181,11 @@ def follow_steps(lesson, build):
     hide(show=True)
     shows("s7")
     outliner(low)
-    nodes("s9")
+    nodes("s9b")
     picture = add_picture(low, "Door normal", seen=nodes)
     nodes(*(f"s{number}" for number in range(12, 19)))
     set_bake()
-    shows(*(f"s{number}" for number in range(8, 19)))
+    shows("s9b", *(f"s{number}" for number in range(8, 19)))
     outliner(high)
     shows("s19")
     nodes("s19")
@@ -207,7 +207,7 @@ def follow_steps(lesson, build):
     if compared != [key for key, step in steps.items() if "nodes" in step]:
         common.fail(f"the nodes were compared in the steps {compared}, and the lesson shows them in others")
     picture.image.pack()
-    shows("s32")
+    shows("s32", "s33", "s34")
     # In Edit Mode the page shows what is selected in the mesh: nothing, on the active object.
     for key, obj in (("s4", high), ("s30", low), ("s31", low)):
         if steps[key]["select"] or named(DOORS[steps[key]["active"]]) != obj or any(face.select for face in obj.data.polygons):
@@ -438,8 +438,12 @@ def prove_facts(lesson):
         expect("H and Alt + H", (keys.on("Object Mode", "H"), keys.on("Object Mode", "H", alt=True)), (["object.hide_view_set"], ["object.hide_view_clear"])),
         expect("Show/Hide", facts.menu_rows("VIEW3D_MT_object_showhide")[:2], ["Show Hidden Objects", "Hide Selected"]),
         expect("Normal Map is in the Displacement menu", normal_map_row(), True),
-        expect("UV Editing goes to Edit Mode", workspace_mode("UV Editing"), "EDIT"),
+        # Solid view leaves pictures out, so the page shows the plain door in these two.
+        expect("UV Editing, its mode and its view", facts.workspace("UV Editing"), ("EDIT", "SOLID", "MATERIAL")),
+        expect("Layout, its mode and its view", facts.workspace("Layout"), ("OBJECT", "SOLID", "MATERIAL")),
+        expect("Shading, its mode and its view", facts.workspace("Shading")[:2], ("OBJECT", "MATERIAL")),
     ]
+    build_starter()
     # How far the details stand out, which Extrusion must be more than.
     out = max(-vertex.co.y for vertex in named("Door high").data.vertices) - relief.DOOR[1] / 2
     proofs.append(expect("the details stand out by 4 centimeters", round(out * 100), 4))
@@ -461,6 +465,12 @@ def prove_facts(lesson):
     outliner(named("Stone low"), ctrl=True)
     set_bake(from_selected=False)
     proofs.append(expect("a bake of both without the tick", refused in what_bake_says(), True))
+    outliner(named("Stone low"))
+    press_bake()
+    red, green, blue = common.pixels_of(picture.image)[..., :3].reshape(-1, 3).mean(axis=0) / 255
+    proofs.append(expect("a bake of the box alone without the tick is light blue", [round(float(value), 1) for value in (red, green, blue)], [0.5, 0.5, 1.0]))
+    set_bake()
+    proofs.append(expect("a bake of the box alone with the tick", "No valid selected objects" in what_bake_says(), True))
     return proofs
 
 
@@ -476,14 +486,6 @@ def normal_map_row():
 
     menu = node_add_menu_shader.NODE_MT_shader_node_displacement_base
     return menu.bl_label == "Displacement" and '"ShaderNodeNormalMap"' in inspect.getsource(menu.draw)
-
-
-def workspace_mode(name):
-    """Which mode a workspace of Blender's own new file starts in."""
-    bpy.ops.wm.read_factory_settings()
-    mode = bpy.data.workspaces[name].object_mode
-    build_starter()
-    return mode
 
 
 def main():

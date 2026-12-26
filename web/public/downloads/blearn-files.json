@@ -31,8 +31,8 @@
     "lessons/3-04-image-textures.json": "bbed5d87c9b8ba73329048bd5cde61a6cf242dbb075d6c815a347f0eccf95324",
     "lessons/3-05-texture-paint.json": "d64becde64f414b5cbe3f4a7c41f209bb1c27589dd709d09ab7e145c6f914175",
     "lessons/3-06-baking.json": "36f5485672b2b28b690ce1e868e1f6a560941c70bc09e4c7b0f66d28611b1996",
-    "lessons/3-07-normal-maps.json": "4d911dc96e7bd14d8fbd2d5fac37058113cad44271a557c159a5ddcae93c0374",
-    "lessons/3-08-textured-props.json": "49998620de661d10a4b901f9df58cf9ce33ab85000766f3c0ec3b9e768c324c3",
+    "lessons/3-07-normal-maps.json": "f3f1f70ea58f1154fa038d3a357f4c34da80c94ac200f68be75807bf9e298a9d",
+    "lessons/3-08-textured-props.json": "d78ba91b03fd17c5c398b1023dc51a2499a1dba261845be4ddfea90b35120e21",
     "lessons/4-01-three-point-light.json": "034ee4eab653a0cf626466590c8926fa8ddb97d276c630d3f31d26bec27fc9f9",
     "lessons/4-02-camera.json": "85a1a2c1990c234458c9ea95f2797eb82974f2df36db568d9853b4a6165bad5c",
     "lessons/4-03-eevee-cycles.json": "893c88ba79d9bd4756545407a047a43b02ff7a3e76fae7a10f6d04f88a65713e",
@@ -113,7 +113,7 @@
     "lessons/assets/8-04-fighter-in-unity/starter.blend": "35728ab27032ee00c9bdf944f7beb55022767d91a5e81c27d77945de1feebcd2",
     "result_link.py": "a5e468079c5a0ec06b83ab6f5419b9972bff3b5e977e757c20e70149176ff3dc",
     "rig_rules.py": "8252a3497c1505fcba64cdef49076fd5ace7510cd1b7812413203b13faefaca7",
-    "rules.py": "63f524a65eb4bf5b0e119cde083edd6d589e59aa3c6816bd60cde42a527429a8",
+    "rules.py": "fd220fc1c3babb604ba5530a317530bb5ec67747dd4258a34aa59963de69fb6e",
     "ui.py": "e3ceb9544c2481c8bf29c11e12021a216e82c1cfcab99158d37e113cdb31fcb0"
   }
 }

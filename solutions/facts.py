@@ -105,6 +105,14 @@ def in_viewport():
     return bpy.context.temp_override(window=window, area=area, region=region)
 
 
+def workspace(name: str) -> tuple:
+    """The mode, the shading and the color of the 3D viewport of a workspace in Blender's own new file, which this opens."""
+    bpy.ops.wm.read_factory_settings()
+    space = bpy.data.workspaces[name]
+    view = next(area for area in space.screens[0].areas if area.type == "VIEW_3D").spaces.active.shading
+    return space.object_mode, view.type, view.color_type
+
+
 def click(obj):
     """A click on an object in Object Mode."""
     for other in bpy.context.scene.objects:

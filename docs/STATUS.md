@@ -74,8 +74,8 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 3-04, image textures: bricks on a wall, 21 steps
 - [x] Lesson 3-05, texture painting: a shield, 27 steps
 - [x] Lesson 3-06, baking: a stool, 22 steps
-- [x] Lesson 3-07, normal maps: an iron door and a carved stone, 32 steps, 7 checks
-- [x] Lesson 3-08, the level 3 project: a textured brazier and crate, 11 steps, 18 checks
+- [x] Lesson 3-07, normal maps: an iron door and a carved stone, 35 steps, 7 checks
+- [x] Lesson 3-08, the level 3 project: a textured brazier and crate, 49 steps, 18 checks
 - [x] Lesson 4-01, three-point lighting, 22 steps, 17 checks
 - [x] Lesson 4-02, the camera, 14 steps, 8 checks
 - [x] Lesson 4-03, EEVEE and Cycles, 17 steps, 10 checks
@@ -172,7 +172,7 @@ Other:
 
 Viewer:
 
-- [x] A small node diagram per step (`nodes`): in 3-01, 3-06 and 3-07 it stands under the 3D view, where Blender's Shading workspace has the Shader Editor. So no "Model | Nodes" switch is needed
+- [x] A small node diagram per step (`nodes`): in 3-01, 3-06, 3-07 and 3-08 it stands under the 3D view, where Blender's Shading workspace has the Shader Editor. So no "Model | Nodes" switch is needed
 
 Lessons:
 
@@ -343,6 +343,9 @@ Lesson 3-07, normal maps. The bakes, the messages and the selections are Blender
 Lesson 3-08, the level 3 project:
 
 - [ ] The whole plan done by hand gives 18 of 18; the same with the brazier of lesson 2-11
+- [ ] From the front, a click between the ends of the right one of the two lines on the stem takes that line and not a ring
+- [ ] The paint in Texture Paint looks the same before and after Metallic is 1, and Material Preview in Layout shows the metal
+- [ ] UV Editing opens Crate baked in the left half after the bake, and the picture icon there has Brazier paint
 
 Lesson 4-01, three-point lighting. The numbers and the light are proved by renders, the clicks are not:
 

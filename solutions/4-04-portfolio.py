@@ -44,7 +44,7 @@ def finished_props():
     props = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(props)
     props.SIZE = PICTURE
-    models = props.follow_steps(until="s10")
+    models = props.follow_steps(until="s10e")
     bpy.context.scene.render.engine = "BLENDER_EEVEE"  # the crate was baked with Cycles
     return models
 
