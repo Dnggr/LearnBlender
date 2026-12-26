@@ -6,7 +6,7 @@ The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are 
 
 ## What works
 
-Lessons: all 63 lessons of levels 1 to 9 in `PLAN.md`, and 10-01 to 10-08 of level 10. Each has steps with a 3D model, an exercise with checks, three hints, common mistakes and review cards.
+Lessons: all 71 lessons of levels 1 to 10 in `PLAN.md`. Each has steps with a 3D model, an exercise with checks, three hints, common mistakes and review cards.
 
 - [x] Every step gives one action, or a short list of them, in about 60 words or fewer. "Your turn" is a list too
 - [x] A script in `solutions/` does each lesson in Blender 5.2.6, proves that the numbers in the text give the picture, and passes every check
@@ -90,7 +90,7 @@ Left there:
 - [ ] A PC with a graphics card: choosing it in the Preferences, and GPU Compute (4-03)
 - [ ] The checks of 5-02 to 5-07 are kind on purpose: a cactus with long spikes and a small difference between left and right pass. The exercises do not forbid them. Look whether that is too kind
 
-Everything in Unity: level 8, steps 19 to 22 of lesson 9-07, the end of 9-08, steps 18 to 21 of 10-05, and steps 12 to 20 of 10-07. No Unity was available here, so these screens come from its manual:
+Everything in Unity: level 8, steps 19 to 22 of lesson 9-07, the end of 9-08, steps 18 to 21 of 10-05, steps 12 to 20 of 10-07, and step 13 of 10-08. No Unity was available here, so these screens come from its manual:
 
 Lesson 10-05, painted materials:
 
@@ -109,6 +109,13 @@ Lesson 10-07, the attack hits:
 - [ ] After the third blow the enemy falls on its back and lies on the floor
 - [ ] Hit Frame 24 looks clearly too late
 - [ ] In the exercise, Rig|Heavy may be missing from the clips of an old import until you add it with the plus. The lesson says so in its mistakes
+
+Lesson 10-08, the finished fighter:
+
+- [ ] The painted picture in Base Map lies right on the body, face and all
+- [ ] The fighter is as tall as in Blender and stands on the floor
+- [ ] Idle and Walk repeat, and no clip more than the four (and Heavy) is in the file
+- [ ] The red ball follows a weapon that is not the sword
 
 Lesson 9-07, far models:
 
