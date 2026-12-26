@@ -193,7 +193,7 @@
     },
     {
       "id": "s3g",
-      "text": "Now lay it flat. Hold the middle mouse button and move the mouse, until you see the brazier from the side again.",
+      "text": "Now lay it flat. Hold the middle mouse button and move the mouse, until the brazier stands upright again and you see it from the side.",
       "key": "Drag with the middle mouse button",
       "model": "marked",
       "mode": "edit",
@@ -218,7 +218,7 @@
     },
     {
       "id": "s4b",
-      "text": "Turn on UV Stretch in the left half and look for blue. Is a piece green or red? Then a ring is missing. Turn UV Stretch off again. Stuck? Lesson 3-03, UV unwrap.",
+      "text": "At the top of the left half, click the small arrow beside the two circles. Not there? Turn the mouse wheel over that bar. Tick the box under UV Stretch. Blue or purple is good. Is a piece green, yellow or red? Then a ring is missing. Take the tick away and press Esc. Stuck? Lesson 3-03, UV unwrap.",
       "menu": "UV Editor > Overlays > UV Stretch",
       "model": "marked",
       "mode": "edit",
@@ -230,14 +230,14 @@
     },
     {
       "id": "s5",
-      "text": "Give the brazier a picture to paint on. Click Texture Paint in the row at the top of the window. Then click Texture Slots, press + and choose Base Color. A small window opens.",
+      "text": "Give the brazier a picture to paint on. Click Texture Paint in the row at the top of the window. The brazier is pink there, because it has no picture yet. Then click Texture Slots, press + and choose Base Color. A small window opens.",
       "menu": "Texture Slots > + > Base Color",
       "model": "marked",
       "mode": "paint"
     },
     {
       "id": "s5b",
-      "text": "Set the new picture in that window:\n- Name: Brazier paint\n- Color: 70757D\nPress Add. Stuck? Lesson 3-05, texture painting.",
+      "text": "Set the new picture in that window:\n- Name: Brazier paint\n- Color: 70757D\nMove the mouse to the left, over the word Color, to close the color picker. Press Add, then Esc to close the small panel. Stuck? Lesson 3-05, texture painting.",
       "menu": "Texture Slots > + > Base Color",
       "model": "iron",
       "mode": "paint"
@@ -251,7 +251,7 @@
     },
     {
       "id": "s6",
-      "text": "Next, paint the foot and the rim in another metal. Press 1 on the number row to switch the paint mask on. Then press the period key on the numpad to see the brazier up close.",
+      "text": "Next, paint the foot and the rim in another metal. Move the mouse over the right half and press 1 on the number row to switch the paint mask on. Then press the period key on the numpad to see the brazier up close.",
       "key": "1, Numpad .",
       "model": "iron",
       "mode": "paint",
@@ -259,7 +259,7 @@
     },
     {
       "id": "s6b",
-      "text": "Press Alt + A, so that nothing is selected. Put the mouse on the foot and press L. Do the same on the rim. L stops at your seams, so you get only these two parts.",
+      "text": "Press Alt + A, so that nothing is selected. Put the mouse on the foot and press L. Do the same on the rim, the flat ring at the top. Turn the view, until you look down on it. L stops at your seams, so you get only these two parts.",
       "key": "Alt + A, L",
       "model": "iron",
       "mode": "paint",
@@ -267,7 +267,7 @@
     },
     {
       "id": "s6c",
-      "text": "Click the Fill tool. Type A8703A in the left color field, a dull bronze. Then click the foot. The rim turns bronze too, because it is selected.",
+      "text": "Click the Fill tool. Type A8703A in the left color field, a dull bronze. Click beside the color picker to close it. Then click the foot. The rim turns bronze too, because it is selected.",
       "menu": "Tools at the left edge > Fill",
       "model": "painted",
       "mode": "paint",
@@ -304,7 +304,7 @@
     },
     {
       "id": "s7c",
-      "text": "In the Material tab, press the plus button beside the list, then New. Set the new material:\n- Name: Embers\n- Base Color: D9481C",
+      "text": "In the Material tab, press the plus button beside the list, then New. Set the new material:\n- Name: Embers\n- Base Color: D9481C\nClick beside the color picker to close it.",
       "menu": "Material tab > the plus button beside the list",
       "model": "metal",
       "mode": "object",
@@ -314,7 +314,7 @@
     },
     {
       "id": "s7d",
-      "text": "Press Tab for Edit Mode and 3 for face select. Then press Alt + A, so that nothing is selected.",
+      "text": "Move the mouse over the viewport. Press Tab for Edit Mode and 3 for face select. Then press Alt + A, so that nothing is selected.",
       "key": "Tab, 3, Alt + A",
       "model": "metal",
       "mode": "edit",
@@ -372,7 +372,7 @@
     },
     {
       "id": "s8b",
-      "text": "Move the mouse over the right half. Press A, then the period key on the numpad, then 2 for edge select.",
+      "text": "Move the mouse over the right half. Press A, then the period key on the numpad, then 2 for edge select. Turn the mouse wheel toward you, until you see the whole crate.",
       "key": "A, Numpad ., 2",
       "model": "marked",
       "mode": "edit",
@@ -486,7 +486,7 @@
     },
     {
       "id": "s9d",
-      "text": "Press Shift + A, choose Color > Color Ramp and drop it on the wire. Give its two stops these colors:\n- Left: 5A3417\n- Right: A86F3C\nStuck? Lesson 3-01, shader nodes.",
+      "text": "Press Shift + A, choose Color > Color Ramp and drop it on the wire. Give its two stops these colors:\n- Left: 5A3417\n- Right: A86F3C\nTo choose the right stop, click its handle where it touches the strip. The number below the strip is 1 then. Stuck? Lesson 3-01, shader nodes.",
       "key": "Shift + A",
       "menu": "Add > Color > Color Ramp",
       "model": "wood",
@@ -507,7 +507,7 @@
     },
     {
       "id": "s10",
-      "text": "Bake the wood into a picture. Add an Image Texture and press New on it. Type the name Crate baked and press New Image. Leave the node unconnected and click its title.",
+      "text": "Bake the wood into a picture. Add an Image Texture and press New on it. Type Crate baked, press Enter and press New Image. Leave the node unconnected and click its title.",
       "key": "Shift + A",
       "menu": "Add > Texture > Image Texture",
       "model": "wood",
@@ -656,7 +656,7 @@
     },
     {
       "id": "s11",
-      "text": "Save both pictures. Go to UV Editing. The left half shows Crate baked. Choose Image > Save As.",
+      "text": "Save both pictures. Go to UV Editing. The left half shows Crate baked. Choose Image > Save As, pick a folder and press Save As Image.",
       "key": "Shift + Alt + S",
       "menu": "Image > Save As",
       "model": "crate_marked",

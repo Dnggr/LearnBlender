@@ -81,7 +81,7 @@ For the owner to decide:
 
 Background mode cannot show these. Each takes a few minutes.
 
-Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and lessons 1-01 to 2-11, 4-01 to 4-04, 5-01 to 5-07 and 6-01 to 6-07. All their exercises pass. What did not match was corrected.
+Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and levels 1 to 6. All their exercises pass. What did not match was corrected.
 
 Left there:
 
@@ -90,66 +90,6 @@ Left there:
 - [ ] Auto Save after a real crash (1-05)
 - [ ] A PC with a graphics card: choosing it in the Preferences, and GPU Compute (4-03)
 - [ ] The checks of 5-02 to 5-07 are kind: a cactus with clearly long spikes, a dwarf whose feet overlap and a small difference between left and right all pass. Look whether that is too kind
-
-Lesson 3-01, shader nodes:
-
-- [ ] The color picker has a Hex field as the steps describe
-- [ ] The Color Ramp shows the stop number, "Pos", the color field below it, and a + button
-- [ ] The small dot beside Base Color in the Material tab opens a node list
-- [ ] A node dropped on a wire lights it up and lands with Factor in and Color out
-- [ ] Double-clicking the name in the material slot list renames it
-- [ ] How Material Preview really looks at each step
-
-Lesson 3-02, material slots:
-
-- [ ] Whether clicking a face changes the chosen row in the slot list (step 18 says so; unproved)
-- [ ] The Material tab looks like the panel under the steps: the signs beside the list, the row with the name, and the dots before the settings
-- [ ] The number beside the material name and the ball icon; Alt + Click on the short upright line of a band
-- [ ] The hammer done by the last hint
-
-Lesson 3-03, UV unwrap:
-
-- [ ] Clicking UV Editing switches to Edit Mode; the stretch overlay is where the text says and all faces turn blue
-- [ ] The dot beside Base Color leads to Image Texture, then New, and the button reads "New Image"
-- [ ] The squares of the Color Grid look right in Material Preview
-- [ ] The UV Editor on the page looks like the one in Blender: dots, lines, orange, and the blue of UV Stretch
-- [ ] The UV Editor opens the Color Grid by itself after New Image (step 28), and keeps it in Object Mode (step 30)
-
-Lesson 3-04, image textures:
-
-- [ ] The browser saves both pictures; Open and the file window look as described; the wall turns pink when the picture is gone
-- [ ] Cube Projection shows its panel at the bottom left, with Cube Size
-- [ ] After Image Texture is chosen behind the dot, New and Open show below Base Color without another click
-
-Lesson 3-05, texture painting. No real brush stroke was ever made: a script has no mouse, so it colored the points that a brush would reach:
-
-- [ ] The + in Texture Slots opens a window with Name, Color, Width and Height; the color picker there has a Hex field
-- [ ] With the paint mask on and nothing selected, a stroke does nothing; L selects a part; Fill colors only that part
-- [ ] The two color fields in the bar; F for the size; Alt + E > Line draws one straight line
-- [ ] Where Texture Slots was, the bar shows the name of the picture; Save All Images is in that panel
-
-Lesson 3-06, baking:
-
-- [ ] The Shading workspace shows the picture at the bottom left after the bake
-- [ ] New Image on the Image Texture node; the white outline; the progress bar; how long the bake takes on a PC
-- [ ] Image > Save As in the UV Editing workspace
-
-Lesson 3-07, normal maps. The bakes, the messages and the selections are Blender's own, the clicks are not:
-
-- [ ] Click and Ctrl + Click in the Outliner make Door low the active one; the Shader Editor then shows its material
-- [ ] The Outliner on the page looks like the one in Blender, also after the tick of a collection is gone (1-04, step 22)
-- [ ] The nodes under the picture look like those in Blender, and the title of an Image Texture node is the name of its picture (3-06, 3-07)
-- [ ] The panels of the Properties editor on the page look like those in Blender: Mirror (2-07), Array with the box of Merge in a folded panel (2-08), Subdivision (2-09), Deform in the Bone tab (6-04), Limit Rotation with Min and Max beside the box (6-04), IK (6-05)
-- [ ] The arrow with Apply is beside the X in the top row of a modifier (2-07, 2-08, 5-04)
-- [ ] Color Space is on the Image Texture node after New; Extrusion is inside Selected to Active
-- [ ] The rivets show in Material Preview after the last wire, and Solid view has none
-
-Lesson 3-08, the level 3 project:
-
-- [ ] The whole plan done by hand gives 18 of 18; the same with the brazier of lesson 2-11
-- [ ] From the front, a click between the ends of the right one of the two lines on the stem takes that line and not a ring
-- [ ] The paint in Texture Paint looks the same before and after Metallic is 1, and Material Preview in Layout shows the metal
-- [ ] UV Editing opens Crate baked in the left half after the bake, and the picture icon there has Brazier paint
 
 Lesson 7-01, keyframes:
 

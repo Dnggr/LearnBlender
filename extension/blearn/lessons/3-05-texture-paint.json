@@ -34,14 +34,14 @@
     },
     {
       "id": "s4",
-      "text": "Click Texture Paint in the row of names at the very top of the window. The window now has two large halves. The right half shows the model, and you can paint on it with the mouse. The left half shows the picture that the paint goes into. It is still empty, because there is no picture yet.",
+      "text": "Click Texture Paint in the row of names at the very top of the window. The window now has two large halves. In the right half you paint on the model with the mouse. The shield is pink, because it has no picture yet. The left half shows the picture later. Now it only shows the UV map.",
       "menu": "Texture Paint, in the row at the top of the window",
       "model": "bare",
       "mode": "paint"
     },
     {
       "id": "s5",
-      "text": "Move the mouse over the right half and press 1 on the numpad to look at the shield from the front. No numpad? Choose View > Viewpoint > Front. Then turn the mouse wheel until the shield fills most of the right half.",
+      "text": "Move the mouse over the right half. Press 1 on the numpad to look at the shield from the front. The period key on the numpad brings it to the middle. No numpad? Choose View > Viewpoint > Front, then View > Center Last Stroke. Now turn the mouse wheel until the shield fills most of the right half.",
       "key": "Numpad 1",
       "menu": "View > Viewpoint > Front",
       "model": "bare",
@@ -58,7 +58,7 @@
     },
     {
       "id": "s7",
-      "text": "Give the picture a name. Double-click the field beside Name, type Shield paint and press Enter.",
+      "text": "Give the picture a name. Click the field beside Name, type Shield paint and press Enter.",
       "menu": "Texture Slots > + > Base Color > Name",
       "model": "bare",
       "mode": "paint",
@@ -66,7 +66,7 @@
     },
     {
       "id": "s7b",
-      "text": "Click the field beside Color. Type 8A5A32 beside Hex and press Enter. Then move the mouse out of the color picker.",
+      "text": "Click the field beside Color. A color picker opens. Click the field beside Hex, type 8A5A32 and press Enter. Then move the mouse to the left, over the word Color. The color picker closes.",
       "menu": "Texture Slots > + > Base Color > Color",
       "model": "bare",
       "mode": "paint",
@@ -74,7 +74,7 @@
     },
     {
       "id": "s7c",
-      "text": "Press Add. The shield is brown now. Blender made a brown picture of 1024 by 1024 pixels, and a material with that picture in it.",
+      "text": "Press Add. The shield is brown now. Blender made a brown picture of 1024 by 1024 pixels, and a material with that picture in it. Press Esc to close the small panel.",
       "menu": "Texture Slots > + > Base Color > Add",
       "model": "wood",
       "mode": "paint",
@@ -82,7 +82,7 @@
     },
     {
       "id": "s8",
-      "text": "Now the iron parts. Paint must not run onto the wood, so you cover the wood first. Keep the mouse over the shield and press 1 on the number row, not on the numpad. This switches on the paint mask. From now on, you can only paint on faces that are selected. Nothing is selected yet.",
+      "text": "Now the iron parts. Paint must not run onto the wood, so you cover the wood first. Move the mouse over the shield and press 1 on the number row, not on the numpad. This switches on the paint mask. You can only paint on selected faces now. Nothing is selected yet, so everything looks pale.",
       "key": "1",
       "model": "wood",
       "mode": "paint",
@@ -114,7 +114,7 @@
     },
     {
       "id": "s12",
-      "text": "The bar at the top of the right half has two color fields side by side. Click the left one. Click the field beside Hex, type 5B6068 and press Enter. Move the mouse away, and the color picker closes.",
+      "text": "The bar at the top of the right half has two color fields side by side. Click the left one. Click the field beside Hex, type 5B6068 and press Enter. Click beside the color picker to close it.",
       "key": "Enter",
       "model": "wood",
       "mode": "paint",
@@ -138,7 +138,7 @@
     },
     {
       "id": "s15",
-      "text": "Click the left color field again, type 9E2B25 beside Hex and press Enter. Move the mouse away and click the wood. The board turns red.",
+      "text": "Click the left color field again, type 9E2B25 beside Hex and press Enter. Click beside the color picker to close it. Then click the wood. The board turns red.",
       "key": "Left Click",
       "model": "red",
       "mode": "paint",
@@ -146,7 +146,7 @@
     },
     {
       "id": "s16",
-      "text": "Now you paint by hand. Click Brush at the top of the tools. Then click the left color field, type E8DFC8 beside Hex and press Enter. That is the color of old linen.",
+      "text": "Now you paint by hand. Click Brush at the top of the tools. Then click the left color field, type E8DFC8 beside Hex and press Enter. That is the color of old linen. Click beside the color picker to close it.",
       "menu": "Tools at the left edge > Brush",
       "model": "red",
       "mode": "paint",
@@ -187,7 +187,7 @@
     },
     {
       "id": "s21",
-      "text": "Press 1 on the number row to switch the paint mask off. Then look at the left half of the window. It shows the picture, with the red circle and the cross in it. No picture there? Click the picture icon at the top of the left half and choose Shield paint. You can paint on this side too.",
+      "text": "Press 1 on the number row to switch the paint mask off. Then put the mouse over the left half and press Home. You see the whole picture, with the red circle and the cross. No picture there? Click the picture icon at the top of the left half and choose Shield paint. You can paint on this side too.",
       "key": "1",
       "model": "cross",
       "mode": "paint",
@@ -195,7 +195,7 @@
     },
     {
       "id": "s22",
-      "text": "Your picture is only in the memory of the computer. Blender does not save it by itself. Look at the bar at the top of the right half again. Where Texture Slots was, it now says Shield paint. Click it and press Save All Images. The picture is now a part of the Blender file.",
+      "text": "Your picture is only in the memory of the computer. Blender does not save it by itself. In the bar at the top of the right half, Texture Slots is now called Shield paint. Click it and press Save All Images. The picture is now a part of the Blender file. Press Esc to close the small panel.",
       "menu": "Shield paint > Save All Images",
       "model": "cross",
       "mode": "paint",
@@ -210,7 +210,7 @@
     },
     {
       "id": "s24",
-      "text": "Move the mouse over the 3D viewport, press Z and click Material Preview. Your painting is there.",
+      "text": "Move the mouse over the 3D viewport, press Z and click Material Preview. Your painting is there. Press the period key on the numpad to see it from close by.",
       "key": "Z",
       "menu": "Z > Material Preview",
       "model": "cross",
@@ -499,7 +499,7 @@
       "rule": "image_own",
       "label": "The banner has a picture of its own",
       "name": "Banner",
-      "hint": "The banner uses the same material or the same picture as another model, so paint on one shows on the other. Click the banner in Layout and open the Material tab. Press the X beside the name of the material. Then go to Texture Paint, click Texture Slots, press + and choose Base Color."
+      "hint": "Does the banner use the same material or the same picture as another model? Then paint on one shows on the other too. Click the banner in Layout and open the Material tab. Press the X beside the name of the material. Then go to Texture Paint, click Texture Slots, press + and choose Base Color."
     },
     {
       "rule": "painted_colors",
@@ -525,7 +525,7 @@
   "hints": [
     "It is the same work as on the shield, only with one part instead of three. First the picture with the color of the cloth, then the sign, then save the picture. You need no mask.",
     "In Layout, click the banner and go to Texture Paint. Make a new slot for Base Color and pick the color of the cloth right there, in the window that opens. Take the Brush tool, a very different color and a large brush. With Alt + E and Line you get straight stripes. Do not forget Save All Images.",
-    "Click Layout and click the banner. Click Texture Paint. With the mouse over the right half, hold Shift and the middle mouse button and drag to the left until you see the banner. Click Texture Slots in the bar at the top of the right half, press + and choose Base Color. Click the field beside Color, type 1F4E8C beside Hex, press Enter, and press Add. Click Brush at the top of the tools. Click the left color field, type E0B040 beside Hex and press Enter. Press F, make the circle about a third as wide as the banner and click. Press Alt + E and choose Line. Drag from the upper part of the banner down to the middle. Drag once more from left to right across it. Click Banner paint, or whatever your picture is called, in the bar at the top and press Save All Images."
+    "Click Layout and click the banner. Click Texture Paint. With the mouse over the right half, hold Shift and the middle mouse button and drag to the left until you see the banner. Click Texture Slots in the bar at the top of the right half, press + and choose Base Color. Click the field beside Color, type 1F4E8C beside Hex and press Enter. Move the mouse to the left, over the word Color, and press Add. Press Esc. Click Brush at the top of the tools. Click the left color field, type E0B040 beside Hex, press Enter and click beside the color picker. Put the mouse on the banner. Press F, make the circle about a third as wide as the banner and click. Press Alt + E and choose Line. Drag from the upper part of the banner down to the middle. Drag once more from left to right across it. Click Banner paint, or whatever your picture is called, in the bar at the top and press Save All Images."
   ],
   "cards": [
     {

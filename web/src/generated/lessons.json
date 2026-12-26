@@ -21385,7 +21385,7 @@
       },
       {
         "id": "s5",
-        "text": "Press Z. A round menu with four names opens around the mouse. Click Material Preview. The brazier now stands in soft light. Before, you were in Solid view, which is fast but does not show a material as it really looks. The first time, Blender may need a few seconds.",
+        "text": "Press Z. A round menu with four names opens around the mouse. Click Material Preview. The brazier now stands in soft light. Before, you were in Solid view, which is fast but does not show a material as it really looks. The first time, the models may be gone for a few seconds, while Blender gets ready.",
         "key": "Z",
         "menu": "The third of the four round buttons at the top right of the viewport",
         "model": "bare",
@@ -21510,7 +21510,7 @@
       },
       {
         "id": "s10",
-        "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The brazier is a darker gray now.",
+        "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then click anywhere outside the picker, and it closes. Don't press Esc, because that brings the old color back. The brazier is a darker gray now.",
         "key": "Enter",
         "model": "painted",
         "mode": "object",
@@ -21560,7 +21560,7 @@
       },
       {
         "id": "s11",
-        "text": "Double-click the number beside Metallic, type 1 and press Enter. The brazier gets darker, and it mirrors what is around it, as metal does. Use 1 for bare metal and 0 for everything else, such as wood, stone or skin.",
+        "text": "Click the middle of the number beside Metallic, type 1 and press Enter. The brazier gets darker, and it mirrors what is around it, as metal does. Use 1 for bare metal and 0 for everything else, such as wood, stone or skin.",
         "menu": "Material tab > Surface > Metallic",
         "model": "metal",
         "mode": "object",
@@ -21610,7 +21610,7 @@
       },
       {
         "id": "s12",
-        "text": "Double-click the number beside Roughness, type 0.2 and press Enter. The reflections get sharper, as if many hands had rubbed the iron smooth. At 0 a surface is a perfect mirror. At 1 it is as dull as chalk.",
+        "text": "Click the middle of the number beside Roughness, type 0.2 and press Enter. The reflections get sharper, as if many hands had rubbed the iron smooth. At 0 a surface is a perfect mirror. At 1 it is as dull as chalk.",
         "menu": "Material tab > Surface > Roughness",
         "model": "iron",
         "mode": "object",
@@ -22601,8 +22601,8 @@
       },
       {
         "id": "s24",
-        "text": "The left stop is already chosen, so the number under the strip is 0. Double-click Pos beside that number, type 0.45 and press Enter. The dark parts of the clouds turn black. Everything below 0.45 now gets the color of the left stop.",
-        "key": "Double Click",
+        "text": "The left stop is already chosen, so the number under the strip is 0. Click the middle of the field Pos beside that number, type 0.45 and press Enter. The dark parts of the clouds turn black. Everything below 0.45 now gets the color of the left stop.",
+        "key": "Left Click",
         "model": "dark",
         "mode": "object",
         "nodes": {
@@ -22746,7 +22746,7 @@
       },
       {
         "id": "s25",
-        "text": "Click the handle at the right end of the strip. The number under the strip changes to 1. Now the right stop is chosen.",
+        "text": "Click the handle at the right end, where it touches the strip. The number under the strip changes to 1. Now the right stop is chosen. A click on the lowest part of a handle does nothing.",
         "key": "Left Click",
         "model": "dark",
         "mode": "object",
@@ -22891,8 +22891,8 @@
       },
       {
         "id": "s26",
-        "text": "Double-click Pos, type 0.55 and press Enter. The clouds break up into black and white patches. The closer the two stops are, the harder the edge between the patches is.",
-        "key": "Double Click",
+        "text": "Click the middle of the field Pos, type 0.55 and press Enter. The clouds break up into black and white patches. The closer the two stops are, the harder the edge between the patches is.",
+        "key": "Left Click",
         "model": "patches",
         "mode": "object",
         "nodes": {
@@ -23181,7 +23181,7 @@
       },
       {
         "id": "s28",
-        "text": "Find Hex in the color picker. Click the field beside it, type B5602D and press Enter. Then move the mouse away, and the picker closes. The white patches turn into rust.",
+        "text": "Find Hex in the color picker. Click the field beside it, type B5602D and press Enter. Then click anywhere outside the picker, and it closes. The white patches turn into rust.",
         "key": "Enter",
         "model": "rust",
         "mode": "object",
@@ -23326,7 +23326,7 @@
       },
       {
         "id": "s29",
-        "text": "Click the left handle on the strip. The number under the strip is 0 again. Now the left stop is chosen.",
+        "text": "Click the left handle, where it touches the strip. The number under the strip is 0 again. Now the left stop is chosen.",
         "key": "Left Click",
         "model": "rust",
         "mode": "object",
@@ -23616,7 +23616,7 @@
       },
       {
         "id": "s31",
-        "text": "Find Hex in the color picker. Click the field beside it, type 3C3F45 and press Enter. Then move the mouse away, and the picker closes. The black patches turn into dark iron. The texture says where each color goes. The Color Ramp says which colors there are.",
+        "text": "Find Hex in the color picker. Click the field beside it, type 3C3F45 and press Enter. Then click anywhere outside the picker, and it closes. The black patches turn into dark iron. The texture says where each color goes. The Color Ramp says which colors there are.",
         "key": "Enter",
         "model": "fine",
         "mode": "object",
@@ -23761,8 +23761,8 @@
       },
       {
         "id": "s32",
-        "text": "Now go to the Noise Texture node. Double-click the number beside Scale, type 3 and press Enter. The patches get larger. A smaller number makes a larger pattern. A larger number makes a finer one.",
-        "key": "Double Click",
+        "text": "Now go to the Noise Texture node. Click the middle of the number beside Scale, type 3 and press Enter. The patches get larger. A smaller number makes a larger pattern. A larger number makes a finer one.",
+        "key": "Left Click",
         "model": "brazier",
         "mode": "object",
         "nodes": {
@@ -24511,9 +24511,9 @@
             "model": "painted"
           },
           {
-            "text": "Double-click the number beside Metallic, type 1 and press Enter.",
+            "text": "Click the middle of the number beside Metallic, type 1 and press Enter.",
             "keys": [
-              "Double Click",
+              "Click",
               "1",
               "Enter"
             ],
@@ -24749,9 +24749,9 @@
             "model": "metal"
           },
           {
-            "text": "Double-click the number beside Roughness, type 0.2 and press Enter.",
+            "text": "Click the middle of the number beside Roughness, type 0.2 and press Enter.",
             "keys": [
-              "Double Click",
+              "Click",
               "0.2",
               "Enter"
             ],
@@ -25281,16 +25281,16 @@
             "model": "ramp"
           },
           {
-            "text": "On the Color Ramp node, double-click Pos, type 0.45 and press Enter.",
+            "text": "On the Color Ramp node, click the middle of Pos, type 0.45 and press Enter.",
             "keys": [
-              "Double Click",
+              "Click",
               "0.45",
               "Enter"
             ],
             "model": "dark"
           },
           {
-            "text": "Click the right handle on the strip. Double-click Pos, type 0.55 and press Enter.",
+            "text": "Click the right handle on the strip. Click the middle of Pos, type 0.55 and press Enter.",
             "keys": [
               "Click",
               "0.55",
@@ -25658,9 +25658,9 @@
             "model": "fine"
           },
           {
-            "text": "Double-click the number beside Scale, type 3 and press Enter.",
+            "text": "Click the middle of the number beside Scale, type 3 and press Enter.",
             "keys": [
-              "Double Click",
+              "Click",
               "3",
               "Enter"
             ],
@@ -25669,7 +25669,7 @@
           }
         ],
         "how": "Scale says how often the pattern fits on the model. A small number spreads the pattern out, so the patches are large. Large patches are easy to see from far away, as a player sees the brazier. Very fine ones turn into a flicker.",
-        "key": "Double Click",
+        "key": "Left Click",
         "step": "s32"
       }
     ],
@@ -25760,7 +25760,7 @@
         "name": "Crate",
         "setting": "Metallic",
         "at_most": 0.1,
-        "hint": "On the Principled BSDF node, double-click the number beside Metallic, type 0 and press Enter. If a wire ends at Metallic, drag its end off the dot and let go over empty space. The number comes back. If the material has another shader, add Principled BSDF with Shift + A. Drag from its BSDF to Surface on Material Output, and from Color on the Color Ramp to its Base Color."
+        "hint": "On the Principled BSDF node, click the middle of the number beside Metallic, type 0 and press Enter. If a wire ends at Metallic, drag its end off the dot and let go over empty space. The number comes back. If the material has another shader, add Principled BSDF with Shift + A. Drag from its BSDF to Surface on Material Output, and from Color on the Color Ramp to its Base Color."
       },
       {
         "rule": "material_setting",
@@ -25768,13 +25768,13 @@
         "name": "Crate",
         "setting": "Roughness",
         "at_least": 0.7,
-        "hint": "On the Principled BSDF node, double-click the number beside Roughness, type 0.8 and press Enter. If a wire ends at Roughness, drag its end off the dot and let go over empty space. The number comes back. The numbers under Viewport Display in the Material tab don't count. They only change Solid view."
+        "hint": "On the Principled BSDF node, click the middle of the number beside Roughness, type 0.8 and press Enter. If a wire ends at Roughness, drag its end off the dot and let go over empty space. The number comes back. The numbers under Viewport Display in the Material tab don't count. They only change Solid view."
       }
     ],
     "hints": [
       "Wood is two browns in a pattern. You already made two colors in a pattern on the brazier, with a texture, a Color Ramp and Principled BSDF in a row. Here only the pattern, the colors and the shine are different.",
       "Click the crate and work in the Shading layout. Press New at the top of the Shader Editor and give the material its own name. Set Roughness first. Then add a texture and wire it to Base Color. Drop a Color Ramp on the wire. Wave Texture draws stripes, and its Distortion makes them wavy, as in real wood.",
-      "Click the crate. Click Shading at the top of the window and press New at the top of the Shader Editor. Set Roughness to 0.8 and leave Metallic at 0. Put the mouse over the Shader Editor, press Shift + A and add Texture > Wave Texture. In the node, change the menu that says X to Z and set Distortion to 5. Drag from its Color to Base Color. Press Shift + A, choose Color > Color Ramp and click when the wire lights up. Click the left handle, click the color field and type 5A3417 beside Hex. Click the right handle and type A86F3C in the same way."
+      "Click the crate. Click Shading at the top of the window and press New at the top of the Shader Editor. Set Roughness to 0.8 and leave Metallic at 0. Put the mouse over the Shader Editor, press Shift + A and add Texture > Wave Texture. In the node, change the menu that says X to Z and set Distortion to 5. Drag from its Color to Base Color. Press Shift + A, choose Color > Color Ramp and click when the wire lights up. Click the left handle, click the color field, type 5A3417 beside Hex and press Enter. Click outside the picker to close it. Click the right handle, where it touches the strip, and type A86F3C in the same way."
     ],
     "cards": [
       {
@@ -25876,7 +25876,7 @@
       },
       {
         "id": "s4",
-        "text": "Keep the mouse over the viewport and press the period key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Keep the mouse over the viewport and press the period key on the numpad. The crate comes so close that you don't see its lower end. Turn the mouse wheel toward you a few notches, until you see the whole crate. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "gray",
@@ -26092,7 +26092,7 @@
       },
       {
         "id": "s11",
-        "text": "Click the field beside Hex, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The crate is still all brown. You made the iron, but no face uses it.",
+        "text": "Click the field beside Hex, type 7A7D82 and press Enter. Then click anywhere outside the picker, and it closes. The crate is still all brown. You made the iron, but no face uses it.",
         "key": "Enter",
         "model": "wooden",
         "mode": "object",
@@ -26103,8 +26103,8 @@
       },
       {
         "id": "s12",
-        "text": "Double-click the number beside Metallic, type 1 and press Enter. The iron is ready.",
-        "key": "Double Click",
+        "text": "Click the middle of the number beside Metallic, type 1 and press Enter. The iron is ready.",
+        "key": "Left Click",
         "menu": "Material tab > Surface > Metallic",
         "model": "wooden",
         "mode": "object",
@@ -26510,7 +26510,7 @@
       },
       {
         "id": "s25",
-        "text": "Click the field beside Hex, type 5A3417 and press Enter. Then move the mouse away. The box gets darker, and the crate does too. You changed one material, so it changes on every object that uses it.",
+        "text": "Click the field beside Hex, type 5A3417 and press Enter. Click anywhere outside the picker to close it. The box gets darker, and the crate does too. You changed one material, so it changes on every object that uses it.",
         "key": "Enter",
         "model": "dark",
         "mode": "object",
@@ -26653,7 +26653,7 @@
       },
       {
         "id": "s29",
-        "text": "Click the field beside Hex, type 3F6B4F and press Enter. Then move the mouse away. Only the box turns green. The crate keeps its dark wood.",
+        "text": "Click the field beside Hex, type 3F6B4F and press Enter. Click anywhere outside the picker to close it. Only the box turns green. The crate keeps its dark wood.",
         "key": "Enter",
         "model": "finished",
         "mode": "object",
@@ -28269,7 +28269,7 @@
     "hints": [
       "One object can be made of two things when it has two material slots. You did this with the crate: first the slots and their materials, then the faces. Which part of the hammer is the largest? Its material can go in the first slot.",
       "Work in Object Mode first. Give the hammer two slots, one with wood and one with iron. Then go to Edit Mode. The parts of the hammer are not joined to each other, so L picks the whole part under the mouse. Pick the head and the ring, choose the row of the iron and press Assign.",
-      "Click the hammer and open the Material tab. Press New, name the material Handle wood and set Base Color to 8A5A2B. Press the plus button, press New, name it Hammer iron, set Base Color to 7A7D82 and Metallic to 1. Move the mouse over the viewport and press Tab, then 3, then Alt + A. Put the mouse over the head and press L. Put the mouse over the ring at the lower end of the handle and press L again. Click the row Hammer iron and press Assign."
+      "Click the hammer and press the period key on the numpad. Open the Material tab. Press New, name the material Handle wood and set Base Color to 8A5A2B. Press the plus button, press New, name it Hammer iron, set Base Color to 7A7D82 and Metallic to 1. Move the mouse over the viewport and press Tab, then 3, then Alt + A. Put the mouse over the head and press L. Put the mouse over the ring at the lower end of the handle and press L again. Click the row Hammer iron and press Assign."
     ],
     "cards": [
       {
@@ -28393,7 +28393,7 @@
       },
       {
         "id": "s6",
-        "text": "Keep the mouse over the right half and press the period key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the right half.",
+        "text": "Keep the mouse over the right half and press the period key on the numpad. The crate is too large now. Turn the mouse wheel toward you a few notches, until you see all of it. No numpad? Choose View > Frame Selected at the top of the right half.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "crate",
@@ -28495,7 +28495,7 @@
       },
       {
         "id": "s13",
-        "text": "Hold the middle mouse button and move the mouse until you see the crate from above again.",
+        "text": "Hold the middle mouse button and move the mouse down, until you see the front and the top of the crate.",
         "key": "Drag with the middle mouse button",
         "model": "marked",
         "mode": "edit",
@@ -28682,7 +28682,7 @@
       },
       {
         "id": "s24",
-        "text": "Is the map any good? At the right end of the header of the left half is an icon with two circles. Click the small arrow beside it and tick UV Stretch. All faces turn blue: they have the same shape on the map as on the model. Green, yellow or red would mean that a picture gets stretched there.",
+        "text": "Is the map any good? Put the mouse on the bar at the top of the left half. Turn the wheel toward you, until you see an icon with two circles. Click the small arrow beside it. Under UV Stretch, tick the box beside Angle. Blue, or purple under the highlight, is good. Green, yellow or red means stretched.",
         "menu": "UV Editor > Overlays > UV Stretch",
         "model": "apart",
         "mode": "edit",
@@ -28702,7 +28702,7 @@
       },
       {
         "id": "s25",
-        "text": "Click the box of UV Stretch again to switch the colors off.",
+        "text": "Click the same box again to switch the colors off. Then press Esc to close the panel.",
         "menu": "UV Editor > Overlays > UV Stretch",
         "model": "apart",
         "mode": "edit",
@@ -28857,7 +28857,7 @@
       },
       {
         "id": "s28",
-        "text": "Click Blank beside Generated Type and choose Color Grid. Then press New Image. Blender makes a picture of colored squares with letters and numbers. The left half shows it behind the map, so you see which part goes on which side. No picture there? Click the picture icon at the top of the left half and choose Untitled.",
+        "text": "Click Blank beside Generated Type. If no list opens, click it once more. Choose Color Grid and press New Image. The left half now shows a picture of colored squares behind the map. Put the mouse there and press Home to see all of it. No picture? Click the picture icon at its top and choose Untitled.",
         "menu": "Generated Type > Color Grid",
         "model": "apart",
         "mode": "edit",
@@ -29721,7 +29721,7 @@
       },
       {
         "id": "s5",
-        "text": "Both models are selected now. Move the mouse back over them and click the wall. The outline round the crate goes away. The next steps must change only the wall.",
+        "text": "Both models are selected now. Move the mouse back over them and click the wall. The outline round the crate goes away. The next steps must change only the wall. Now press the period key on the numpad. The wall comes close. No numpad? Choose View > Frame Selected.",
         "key": "Left Click",
         "model": "bare",
         "mode": "object"
@@ -29888,8 +29888,8 @@
       },
       {
         "id": "s15",
-        "text": "At the bottom left of the viewport is a small panel called Cube Projection. Is it closed? Click the small arrow beside its name. Double-click the number beside Cube Size, type 1 and press Enter. One picture now covers 1 meter of the wall, which is what it shows. Blender took 2, because the wall is 2 meters long.",
-        "key": "Double Click",
+        "text": "At the bottom left of the viewport is a small panel, Cube Projection. Is it closed? Click the arrow beside its name. Click the middle of the number beside Cube Size, type 1 and press Enter. One picture now covers 1 meter of the wall, which is what it shows. Blender took 2, because the wall is 2 meters long.",
+        "key": "Left Click",
         "menu": "Cube Projection > Cube Size",
         "model": "bricks",
         "mode": "edit",
@@ -29900,14 +29900,14 @@
       },
       {
         "id": "s16",
-        "text": "Press Tab to leave Edit Mode. Hold the middle mouse button and move the mouse to look at the wall from all sides. A brick has the same size everywhere. That is what you want in a game: no side looks sharper or larger than the one next to it.",
+        "text": "Move the mouse back over the wall and press Tab to leave Edit Mode. Hold the middle mouse button and move the mouse to look at the wall from all sides. A brick has the same size everywhere. That is what you want in a game: no side looks sharper or larger than the one next to it.",
         "key": "Tab",
         "model": "bricks",
         "mode": "object"
       },
       {
         "id": "s17",
-        "text": "In the Material tab, double-click the number beside Roughness, type 0.9 and press Enter. The wall shines less. Bricks are dull.",
+        "text": "In the Material tab, click the middle of the number beside Roughness, type 0.9 and press Enter. The wall shines less. Bricks are dull.",
         "menu": "Material tab > Surface > Roughness",
         "model": "done",
         "mode": "object",
@@ -29959,9 +29959,8 @@
       },
       {
         "id": "s18b",
-        "text": "Move the mouse over the left half and press Home to see the whole map. The long front sticks out of the square on the left and on the right. That is fine here, because the picture starts again outside its square.",
-        "key": "Home",
-        "menu": "View > Frame All",
+        "text": "Move the mouse over the left half and turn the mouse wheel toward you, until you see the whole map. The long front sticks out of the square on the left and on the right. That is fine here, because the picture starts again outside its square.",
+        "key": "Mouse Wheel",
         "model": "bare",
         "mode": "edit",
         "selectMode": "vertex",
@@ -30645,11 +30644,11 @@
       },
       {
         "problem": "The panel at the bottom left is gone.",
-        "fix": "It goes away as soon as you do something else. Press A, then U, and choose Cube Projection again. The panel comes back."
+        "fix": "It goes away as soon as you do something else. Press A, then U, and choose Cube Projection again. The panel comes back, and you type the Cube Size again."
       },
       {
         "problem": "You chose Cube Projection for another model, and the picture on it is too large or too small.",
-        "fix": "Blender remembers the last Cube Size you typed. Look at the number in the panel at the bottom left and type the one that fits this model."
+        "fix": "Blender takes a new Cube Size from the size of each model. It does not keep the number you typed before. Type the number that fits in the panel at the bottom left."
       },
       {
         "problem": "The new material ended up on the wrong model, or both models changed.",
@@ -30730,13 +30729,13 @@
         "name": "Crate",
         "setting": "Roughness",
         "at_least": 0.7,
-        "hint": "Click the crate and open the Material tab. Double-click the number beside Roughness, type 0.8 and press Enter. No material yet? Then press New first."
+        "hint": "Click the crate and open the Material tab. Click the middle of the number beside Roughness, type 0.8 and press Enter. No material yet? Then press New first."
       }
     ],
     "hints": [
       "The wall needed bricks of the right size, no matter where the picture starts and ends. The crate needs the opposite. The frame in the picture must end exactly where the side ends. All six sides are squares, and so is the picture.",
       "Make the material as you did for the wall: New, the dot beside Base Color, Image Texture, Open. This time choose crate.png. Then go into Edit Mode, select everything and open the U menu. One row there gives every face the whole picture. On the wall that was wrong, because the wall has no square sides.",
-      "Click the crate. In the Material tab, press New. Click the dot beside Base Color and choose Image Texture. Press Open, choose crate.png and press Open Image. Double-click the number beside Roughness, type 0.8 and press Enter. Move the mouse over the viewport and press Tab. Press A, then U, and choose Reset. Press Tab again."
+      "Click the crate. In the Material tab, press New. Click the dot beside Base Color and choose Image Texture. Press Open, click Downloads on the left, click crate.png and press Open Image. Click the middle of the number beside Roughness, type 0.8 and press Enter. Move the mouse over the viewport and press Tab. Press A, then U, and choose Reset. Press Tab again."
     ],
     "cards": [
       {
@@ -30821,14 +30820,14 @@
       },
       {
         "id": "s4",
-        "text": "Click Texture Paint in the row of names at the very top of the window. The window now has two large halves. The right half shows the model, and you can paint on it with the mouse. The left half shows the picture that the paint goes into. It is still empty, because there is no picture yet.",
+        "text": "Click Texture Paint in the row of names at the very top of the window. The window now has two large halves. In the right half you paint on the model with the mouse. The shield is pink, because it has no picture yet. The left half shows the picture later. Now it only shows the UV map.",
         "menu": "Texture Paint, in the row at the top of the window",
         "model": "bare",
         "mode": "paint"
       },
       {
         "id": "s5",
-        "text": "Move the mouse over the right half and press 1 on the numpad to look at the shield from the front. No numpad? Choose View > Viewpoint > Front. Then turn the mouse wheel until the shield fills most of the right half.",
+        "text": "Move the mouse over the right half. Press 1 on the numpad to look at the shield from the front. The period key on the numpad brings it to the middle. No numpad? Choose View > Viewpoint > Front, then View > Center Last Stroke. Now turn the mouse wheel until the shield fills most of the right half.",
         "key": "Numpad 1",
         "menu": "View > Viewpoint > Front",
         "model": "bare",
@@ -30845,7 +30844,7 @@
       },
       {
         "id": "s7",
-        "text": "Give the picture a name. Double-click the field beside Name, type Shield paint and press Enter.",
+        "text": "Give the picture a name. Click the field beside Name, type Shield paint and press Enter.",
         "menu": "Texture Slots > + > Base Color > Name",
         "model": "bare",
         "mode": "paint",
@@ -30853,7 +30852,7 @@
       },
       {
         "id": "s7b",
-        "text": "Click the field beside Color. Type 8A5A32 beside Hex and press Enter. Then move the mouse out of the color picker.",
+        "text": "Click the field beside Color. A color picker opens. Click the field beside Hex, type 8A5A32 and press Enter. Then move the mouse to the left, over the word Color. The color picker closes.",
         "menu": "Texture Slots > + > Base Color > Color",
         "model": "bare",
         "mode": "paint",
@@ -30861,7 +30860,7 @@
       },
       {
         "id": "s7c",
-        "text": "Press Add. The shield is brown now. Blender made a brown picture of 1024 by 1024 pixels, and a material with that picture in it.",
+        "text": "Press Add. The shield is brown now. Blender made a brown picture of 1024 by 1024 pixels, and a material with that picture in it. Press Esc to close the small panel.",
         "menu": "Texture Slots > + > Base Color > Add",
         "model": "wood",
         "mode": "paint",
@@ -30869,7 +30868,7 @@
       },
       {
         "id": "s8",
-        "text": "Now the iron parts. Paint must not run onto the wood, so you cover the wood first. Keep the mouse over the shield and press 1 on the number row, not on the numpad. This switches on the paint mask. From now on, you can only paint on faces that are selected. Nothing is selected yet.",
+        "text": "Now the iron parts. Paint must not run onto the wood, so you cover the wood first. Move the mouse over the shield and press 1 on the number row, not on the numpad. This switches on the paint mask. You can only paint on selected faces now. Nothing is selected yet, so everything looks pale.",
         "key": "1",
         "model": "wood",
         "mode": "paint",
@@ -30901,7 +30900,7 @@
       },
       {
         "id": "s12",
-        "text": "The bar at the top of the right half has two color fields side by side. Click the left one. Click the field beside Hex, type 5B6068 and press Enter. Move the mouse away, and the color picker closes.",
+        "text": "The bar at the top of the right half has two color fields side by side. Click the left one. Click the field beside Hex, type 5B6068 and press Enter. Click beside the color picker to close it.",
         "key": "Enter",
         "model": "wood",
         "mode": "paint",
@@ -30925,7 +30924,7 @@
       },
       {
         "id": "s15",
-        "text": "Click the left color field again, type 9E2B25 beside Hex and press Enter. Move the mouse away and click the wood. The board turns red.",
+        "text": "Click the left color field again, type 9E2B25 beside Hex and press Enter. Click beside the color picker to close it. Then click the wood. The board turns red.",
         "key": "Left Click",
         "model": "red",
         "mode": "paint",
@@ -30933,7 +30932,7 @@
       },
       {
         "id": "s16",
-        "text": "Now you paint by hand. Click Brush at the top of the tools. Then click the left color field, type E8DFC8 beside Hex and press Enter. That is the color of old linen.",
+        "text": "Now you paint by hand. Click Brush at the top of the tools. Then click the left color field, type E8DFC8 beside Hex and press Enter. That is the color of old linen. Click beside the color picker to close it.",
         "menu": "Tools at the left edge > Brush",
         "model": "red",
         "mode": "paint",
@@ -30974,7 +30973,7 @@
       },
       {
         "id": "s21",
-        "text": "Press 1 on the number row to switch the paint mask off. Then look at the left half of the window. It shows the picture, with the red circle and the cross in it. No picture there? Click the picture icon at the top of the left half and choose Shield paint. You can paint on this side too.",
+        "text": "Press 1 on the number row to switch the paint mask off. Then put the mouse over the left half and press Home. You see the whole picture, with the red circle and the cross. No picture there? Click the picture icon at the top of the left half and choose Shield paint. You can paint on this side too.",
         "key": "1",
         "model": "cross",
         "mode": "paint",
@@ -30982,7 +30981,7 @@
       },
       {
         "id": "s22",
-        "text": "Your picture is only in the memory of the computer. Blender does not save it by itself. Look at the bar at the top of the right half again. Where Texture Slots was, it now says Shield paint. Click it and press Save All Images. The picture is now a part of the Blender file.",
+        "text": "Your picture is only in the memory of the computer. Blender does not save it by itself. In the bar at the top of the right half, Texture Slots is now called Shield paint. Click it and press Save All Images. The picture is now a part of the Blender file. Press Esc to close the small panel.",
         "menu": "Shield paint > Save All Images",
         "model": "cross",
         "mode": "paint",
@@ -30997,7 +30996,7 @@
       },
       {
         "id": "s24",
-        "text": "Move the mouse over the 3D viewport, press Z and click Material Preview. Your painting is there.",
+        "text": "Move the mouse over the 3D viewport, press Z and click Material Preview. Your painting is there. Press the period key on the numpad to see it from close by.",
         "key": "Z",
         "menu": "Z > Material Preview",
         "model": "cross",
@@ -31557,7 +31556,7 @@
         "rule": "image_own",
         "label": "The banner has a picture of its own",
         "name": "Banner",
-        "hint": "The banner uses the same material or the same picture as another model, so paint on one shows on the other. Click the banner in Layout and open the Material tab. Press the X beside the name of the material. Then go to Texture Paint, click Texture Slots, press + and choose Base Color."
+        "hint": "Does the banner use the same material or the same picture as another model? Then paint on one shows on the other too. Click the banner in Layout and open the Material tab. Press the X beside the name of the material. Then go to Texture Paint, click Texture Slots, press + and choose Base Color."
       },
       {
         "rule": "painted_colors",
@@ -31595,7 +31594,7 @@
     "hints": [
       "It is the same work as on the shield, only with one part instead of three. First the picture with the color of the cloth, then the sign, then save the picture. You need no mask.",
       "In Layout, click the banner and go to Texture Paint. Make a new slot for Base Color and pick the color of the cloth right there, in the window that opens. Take the Brush tool, a very different color and a large brush. With Alt + E and Line you get straight stripes. Do not forget Save All Images.",
-      "Click Layout and click the banner. Click Texture Paint. With the mouse over the right half, hold Shift and the middle mouse button and drag to the left until you see the banner. Click Texture Slots in the bar at the top of the right half, press + and choose Base Color. Click the field beside Color, type 1F4E8C beside Hex, press Enter, and press Add. Click Brush at the top of the tools. Click the left color field, type E0B040 beside Hex and press Enter. Press F, make the circle about a third as wide as the banner and click. Press Alt + E and choose Line. Drag from the upper part of the banner down to the middle. Drag once more from left to right across it. Click Banner paint, or whatever your picture is called, in the bar at the top and press Save All Images."
+      "Click Layout and click the banner. Click Texture Paint. With the mouse over the right half, hold Shift and the middle mouse button and drag to the left until you see the banner. Click Texture Slots in the bar at the top of the right half, press + and choose Base Color. Click the field beside Color, type 1F4E8C beside Hex and press Enter. Move the mouse to the left, over the word Color, and press Add. Press Esc. Click Brush at the top of the tools. Click the left color field, type E0B040 beside Hex, press Enter and click beside the color picker. Put the mouse on the banner. Press F, make the circle about a third as wide as the banner and click. Press Alt + E and choose Line. Drag from the upper part of the banner down to the middle. Drag once more from left to right across it. Click Banner paint, or whatever your picture is called, in the bar at the top and press Save All Images."
     ],
     "cards": [
       {
@@ -31982,7 +31981,7 @@
       },
       {
         "id": "s7",
-        "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Stool baked and press Enter. Leave Width and Height at 1024 and press New Image. The picture is black, because nothing is in it yet. The title of the node now says Stool baked.",
+        "text": "Press New on this node. A small window opens, and its Name is ready for typing. Type Stool baked and press Enter. Leave Width and Height at 1024 and press New Image. The picture is black, because nothing is in it yet. The title of the node now says Stool baked.",
         "menu": "Image Texture > New",
         "model": "nodes",
         "mode": "object",
@@ -32470,7 +32469,7 @@
       },
       {
         "id": "s10",
-        "text": "Below it, open Sampling, then Render, if they are closed. Double-click the number beside Max Samples, type 16 and press Enter. Blender would look at every pixel up to 4096 times. For plain colors, 16 is enough, and it is much faster.",
+        "text": "Below it, open Sampling, then Render, if they are closed. Click the middle of the number beside Max Samples, type 16 and press Enter. Blender would look at every pixel up to 4096 times. For plain colors, 16 is enough, and it is much faster.",
         "menu": "Render tab > Sampling > Render > Max Samples",
         "model": "nodes",
         "mode": "object",
@@ -33876,7 +33875,7 @@
       },
       {
         "id": "s19",
-        "text": "The picture is only in the memory of the computer so far. Choose Image > Save As at the top of the left half. A window with your folders appears. Pick a folder, type stool.png as the name at the bottom and press Save As Image. This file is what you give to a game, together with the model.",
+        "text": "The picture is only in the memory of the computer. Choose Image > Save As at the top of the left half. Pick a folder in the window that opens. Click the name at the bottom, type stool.png and press Enter. Then press Save As Image. This file is what you give to a game, together with the model.",
         "key": "Shift + Alt + S",
         "menu": "Image > Save As",
         "model": "gray",
@@ -33895,7 +33894,7 @@
       },
       {
         "id": "s21",
-        "text": "Move the mouse over the 3D viewport, press Z and click Material Preview. The baked wood is there.",
+        "text": "Move the mouse over the 3D viewport, press Z and click Material Preview. The baked wood is there. Press the period key on the numpad to see it from close by.",
         "key": "Z",
         "menu": "Z > Material Preview",
         "model": "baked",
@@ -33969,7 +33968,7 @@
             ]
           },
           {
-            "text": "Press New on the node, type a name and press New Image.",
+            "text": "Press New on the node, type a name, press Enter and press New Image.",
             "keys": [
               "Click"
             ]
@@ -34224,7 +34223,7 @@
     "hints": [
       "The order is the same as for the stool: an empty picture, bake, connect, save. Cycles and the settings under Bake are still right if you go on in the same file.",
       "Click the stone in Layout, then go to Shading. Add an Image Texture, press New, and leave it unconnected. Click its title. Check the Render tab: Render Engine Cycles, Bake Type Diffuse, and only Color ticked under Influence. Press Bake. Only after that, connect the picture to Base Color. Then save the picture.",
-      "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked and press New Image. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, and under Influence tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
+      "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked, press Enter and press New Image. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, and under Influence tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
     ],
     "cards": [
       {
@@ -34540,7 +34539,7 @@
       },
       {
         "id": "s10",
-        "text": "Keep the mouse over the Shader Editor. Press Shift + A and choose Texture > Image Texture. Move the new node to empty space on the left and click. Do not connect it to anything yet.",
+        "text": "Keep the mouse over the Shader Editor. Press Shift + A and choose Texture > Image Texture. Move the new node to empty space on the left and click. Leave room for one more node between it and Principled BSDF. Do not connect it to anything yet.",
         "key": "Shift + A",
         "menu": "Add > Texture > Image Texture",
         "model": "iron",
@@ -34627,7 +34626,7 @@
       },
       {
         "id": "s11",
-        "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Door normal and press Enter. Leave Width and Height at 1024 and press New Image. The title of the node now says Door normal.",
+        "text": "Press New on this node. A small window opens, and its Name is ready for typing. Type Door normal and press Enter. Leave Width and Height at 1024 and press New Image. The title of the node now says Door normal.",
         "menu": "Image Texture > New",
         "model": "iron",
         "mode": "object",
@@ -35020,7 +35019,7 @@
       },
       {
         "id": "s15",
-        "text": "Below it, open Sampling, then Render, if they are closed. Double-click the number beside Max Samples, type 16 and press Enter. That is enough for a clean normal map.",
+        "text": "Below it, open Sampling, then Render, if they are closed. Click the middle of the number beside Max Samples, type 16 and press Enter. That is enough for a clean normal map.",
         "menu": "Render tab > Sampling > Render > Max Samples",
         "model": "iron",
         "mode": "object",
@@ -35385,7 +35384,7 @@
       },
       {
         "id": "s18",
-        "text": "Click the name Selected to Active to open that part. Double-click the number beside Extrusion, type 0.05 and press Enter. Blender starts 5 centimeters outside the box and looks inward until it meets the detailed door. The rivets and the lock stand out by about 4 centimeters, so 5 is enough.",
+        "text": "Click the name Selected to Active to open that part. Click the middle of the number beside Extrusion, type 0.05 and press Enter. Blender starts 5 centimeters outside the box and looks inward until it meets the detailed door. The rivets and the lock stand out by about 4 centimeters, so 5 is enough.",
         "menu": "Render tab > Bake > Selected to Active > Extrusion",
         "model": "iron",
         "mode": "object",
@@ -36308,7 +36307,7 @@
       },
       {
         "id": "s26",
-        "text": "Move the mouse over the Shader Editor. Press Shift + A and choose Displacement > Normal Map. Click to put the new node between the picture and Principled BSDF. This node turns the colors of the picture into directions.",
+        "text": "Move the mouse over the Shader Editor. Press Shift + A and choose Displacement > Normal Map. Click to put the new node between the picture and Principled BSDF. No node may cover the dots of another one. This node turns the colors of the picture into directions.",
         "key": "Shift + A",
         "menu": "Add > Displacement > Normal Map",
         "model": "plain",
@@ -36825,7 +36824,7 @@
       },
       {
         "id": "s30",
-        "text": "Now save the picture. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. Another picture there? Click the picture icon at the top of the left half and choose Door normal. The right half is in Solid view, so the door is plain.",
+        "text": "Now save the picture. Click UV Editing in the row at the top of the window. The left half shows the picture and the UV map. Press Home there to see all of it. Another picture there? Click the picture icon above it and choose Door normal. The right half is in Solid view, so the door is plain.",
         "menu": "UV Editing, in the row at the top of the window",
         "model": "plain_gray",
         "mode": "edit",
@@ -36838,7 +36837,7 @@
       },
       {
         "id": "s31",
-        "text": "The picture is only in the memory of the computer so far. Choose Image > Save As at the top of the left half. Pick a folder, type door_normal.png as the name at the bottom and press Save As Image. In a game engine you use this file as the normal map of the door.",
+        "text": "The picture is only in the memory of the computer so far. Choose Image > Save As at the top of the left half. Pick a folder. Click the name at the bottom, type door_normal.png and press Enter. Then press Save As Image. In a game engine you use this file as the normal map of the door.",
         "key": "Shift + Alt + S",
         "menu": "Image > Save As",
         "model": "plain_gray",
@@ -36863,7 +36862,7 @@
       },
       {
         "id": "s33",
-        "text": "Move the mouse over the viewport, press Z and click Material Preview. The rivets are back.",
+        "text": "Move the mouse over the viewport, press Z and click Material Preview. The rivets are back. Press the period key on the numpad to see them from close by.",
         "key": "Z",
         "model": "done",
         "mode": "object",
@@ -37391,7 +37390,7 @@
     "hints": [
       "The order is the same as for the door: an empty picture on the plain box, Non-Color, bake from the detailed model, connect, save. The settings under Bake are still right if you go on in the same file.",
       "Click Stone low in the Outliner and go to Shading. Add an Image Texture and press New. Set Color Space to Non-Color and click the title of the node. In the Outliner, click Stone high, then hold Ctrl and click Stone low. Press Bake. Only after that, add a Normal Map node and connect it. Then save the picture.",
-      "Click Layout, click Stone low in the Outliner and click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone normal and press New Image. Set Color Space to Non-Color. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake and choose Normal. Tick Selected to Active, open it and set Extrusion to 0.05. In the Outliner, click Stone high, then hold Ctrl and click Stone low. Press Bake. Click Stone high in the Outliner and press H over the large view. Click Stone low. In the Shader Editor, press Shift + A and choose Displacement > Normal Map. Drag from Color on the Image Texture to Color on the Normal Map, and from Normal there to Normal on Principled BSDF. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone normal. Choose Image > Save As, pick a folder and press Save As Image."
+      "Click Layout, click Stone low in the Outliner and click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone normal, press Enter and press New Image. Set Color Space to Non-Color. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake and choose Normal. Tick Selected to Active, open it and set Extrusion to 0.05. In the Outliner, click Stone high, then hold Ctrl and click Stone low. Press Bake. Click Stone high in the Outliner and press H over the large view. Click Stone low. In the Shader Editor, press Shift + A and choose Displacement > Normal Map. Drag from Color on the Image Texture to Color on the Normal Map, and from Normal there to Normal on Principled BSDF. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone normal. Choose Image > Save As, pick a folder and press Save As Image."
     ],
     "cards": [
       {
@@ -37775,7 +37774,7 @@
       },
       {
         "id": "s3g",
-        "text": "Now lay it flat. Hold the middle mouse button and move the mouse, until you see the brazier from the side again.",
+        "text": "Now lay it flat. Hold the middle mouse button and move the mouse, until the brazier stands upright again and you see it from the side.",
         "key": "Drag with the middle mouse button",
         "model": "marked",
         "mode": "edit",
@@ -37828,7 +37827,7 @@
       },
       {
         "id": "s4b",
-        "text": "Turn on UV Stretch in the left half and look for blue. Is a piece green or red? Then a ring is missing. Turn UV Stretch off again. Stuck? Lesson 3-03, UV unwrap.",
+        "text": "At the top of the left half, click the small arrow beside the two circles. Not there? Turn the mouse wheel over that bar. Tick the box under UV Stretch. Blue or purple is good. Is a piece green, yellow or red? Then a ring is missing. Take the tick away and press Esc. Stuck? Lesson 3-03, UV unwrap.",
         "menu": "UV Editor > Overlays > UV Stretch",
         "model": "marked",
         "mode": "edit",
@@ -37858,14 +37857,14 @@
       },
       {
         "id": "s5",
-        "text": "Give the brazier a picture to paint on. Click Texture Paint in the row at the top of the window. Then click Texture Slots, press + and choose Base Color. A small window opens.",
+        "text": "Give the brazier a picture to paint on. Click Texture Paint in the row at the top of the window. The brazier is pink there, because it has no picture yet. Then click Texture Slots, press + and choose Base Color. A small window opens.",
         "menu": "Texture Slots > + > Base Color",
         "model": "marked",
         "mode": "paint"
       },
       {
         "id": "s5b",
-        "text": "Set the new picture in that window:\n- Name: Brazier paint\n- Color: 70757D\nPress Add. Stuck? Lesson 3-05, texture painting.",
+        "text": "Set the new picture in that window:\n- Name: Brazier paint\n- Color: 70757D\nMove the mouse to the left, over the word Color, to close the color picker. Press Add, then Esc to close the small panel. Stuck? Lesson 3-05, texture painting.",
         "menu": "Texture Slots > + > Base Color",
         "model": "iron",
         "mode": "paint"
@@ -37879,7 +37878,7 @@
       },
       {
         "id": "s6",
-        "text": "Next, paint the foot and the rim in another metal. Press 1 on the number row to switch the paint mask on. Then press the period key on the numpad to see the brazier up close.",
+        "text": "Next, paint the foot and the rim in another metal. Move the mouse over the right half and press 1 on the number row to switch the paint mask on. Then press the period key on the numpad to see the brazier up close.",
         "key": "1, Numpad .",
         "model": "iron",
         "mode": "paint",
@@ -37895,7 +37894,7 @@
       },
       {
         "id": "s6b",
-        "text": "Press Alt + A, so that nothing is selected. Put the mouse on the foot and press L. Do the same on the rim. L stops at your seams, so you get only these two parts.",
+        "text": "Press Alt + A, so that nothing is selected. Put the mouse on the foot and press L. Do the same on the rim, the flat ring at the top. Turn the view, until you look down on it. L stops at your seams, so you get only these two parts.",
         "key": "Alt + A, L",
         "model": "iron",
         "mode": "paint",
@@ -37911,7 +37910,7 @@
       },
       {
         "id": "s6c",
-        "text": "Click the Fill tool. Type A8703A in the left color field, a dull bronze. Then click the foot. The rim turns bronze too, because it is selected.",
+        "text": "Click the Fill tool. Type A8703A in the left color field, a dull bronze. Click beside the color picker to close it. Then click the foot. The rim turns bronze too, because it is selected.",
         "menu": "Tools at the left edge > Fill",
         "model": "painted",
         "mode": "paint",
@@ -37984,7 +37983,7 @@
       },
       {
         "id": "s7c",
-        "text": "In the Material tab, press the plus button beside the list, then New. Set the new material:\n- Name: Embers\n- Base Color: D9481C",
+        "text": "In the Material tab, press the plus button beside the list, then New. Set the new material:\n- Name: Embers\n- Base Color: D9481C\nClick beside the color picker to close it.",
         "menu": "Material tab > the plus button beside the list",
         "model": "metal",
         "mode": "object",
@@ -38004,7 +38003,7 @@
       },
       {
         "id": "s7d",
-        "text": "Press Tab for Edit Mode and 3 for face select. Then press Alt + A, so that nothing is selected.",
+        "text": "Move the mouse over the viewport. Press Tab for Edit Mode and 3 for face select. Then press Alt + A, so that nothing is selected.",
         "key": "Tab, 3, Alt + A",
         "model": "metal",
         "mode": "edit",
@@ -38101,7 +38100,7 @@
       },
       {
         "id": "s8b",
-        "text": "Move the mouse over the right half. Press A, then the period key on the numpad, then 2 for edge select.",
+        "text": "Move the mouse over the right half. Press A, then the period key on the numpad, then 2 for edge select. Turn the mouse wheel toward you, until you see the whole crate.",
         "key": "A, Numpad ., 2",
         "model": "marked",
         "mode": "edit",
@@ -38390,7 +38389,7 @@
       },
       {
         "id": "s9d",
-        "text": "Press Shift + A, choose Color > Color Ramp and drop it on the wire. Give its two stops these colors:\n- Left: 5A3417\n- Right: A86F3C\nStuck? Lesson 3-01, shader nodes.",
+        "text": "Press Shift + A, choose Color > Color Ramp and drop it on the wire. Give its two stops these colors:\n- Left: 5A3417\n- Right: A86F3C\nTo choose the right stop, click its handle where it touches the strip. The number below the strip is 1 then. Stuck? Lesson 3-01, shader nodes.",
         "key": "Shift + A",
         "menu": "Add > Color > Color Ramp",
         "model": "wood",
@@ -38537,7 +38536,7 @@
       },
       {
         "id": "s10",
-        "text": "Bake the wood into a picture. Add an Image Texture and press New on it. Type the name Crate baked and press New Image. Leave the node unconnected and click its title.",
+        "text": "Bake the wood into a picture. Add an Image Texture and press New on it. Type Crate baked, press Enter and press New Image. Leave the node unconnected and click its title.",
         "key": "Shift + A",
         "menu": "Add > Texture > Image Texture",
         "model": "wood",
@@ -39462,7 +39461,7 @@
       },
       {
         "id": "s11",
-        "text": "Save both pictures. Go to UV Editing. The left half shows Crate baked. Choose Image > Save As.",
+        "text": "Save both pictures. Go to UV Editing. The left half shows Crate baked. Choose Image > Save As, pick a folder and press Save As Image.",
         "key": "Shift + Alt + S",
         "menu": "Image > Save As",
         "model": "crate_marked",

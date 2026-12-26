@@ -41,7 +41,7 @@
     },
     {
       "id": "s5",
-      "text": "Both models are selected now. Move the mouse back over them and click the wall. The outline round the crate goes away. The next steps must change only the wall.",
+      "text": "Both models are selected now. Move the mouse back over them and click the wall. The outline round the crate goes away. The next steps must change only the wall. Now press the period key on the numpad. The wall comes close. No numpad? Choose View > Frame Selected.",
       "key": "Left Click",
       "model": "bare",
       "mode": "object"
@@ -157,8 +157,8 @@
     },
     {
       "id": "s15",
-      "text": "At the bottom left of the viewport is a small panel called Cube Projection. Is it closed? Click the small arrow beside its name. Double-click the number beside Cube Size, type 1 and press Enter. One picture now covers 1 meter of the wall, which is what it shows. Blender took 2, because the wall is 2 meters long.",
-      "key": "Double Click",
+      "text": "At the bottom left of the viewport is a small panel, Cube Projection. Is it closed? Click the arrow beside its name. Click the middle of the number beside Cube Size, type 1 and press Enter. One picture now covers 1 meter of the wall, which is what it shows. Blender took 2, because the wall is 2 meters long.",
+      "key": "Left Click",
       "menu": "Cube Projection > Cube Size",
       "model": "bricks",
       "mode": "edit",
@@ -167,14 +167,14 @@
     },
     {
       "id": "s16",
-      "text": "Press Tab to leave Edit Mode. Hold the middle mouse button and move the mouse to look at the wall from all sides. A brick has the same size everywhere. That is what you want in a game: no side looks sharper or larger than the one next to it.",
+      "text": "Move the mouse back over the wall and press Tab to leave Edit Mode. Hold the middle mouse button and move the mouse to look at the wall from all sides. A brick has the same size everywhere. That is what you want in a game: no side looks sharper or larger than the one next to it.",
       "key": "Tab",
       "model": "bricks",
       "mode": "object"
     },
     {
       "id": "s17",
-      "text": "In the Material tab, double-click the number beside Roughness, type 0.9 and press Enter. The wall shines less. Bricks are dull.",
+      "text": "In the Material tab, click the middle of the number beside Roughness, type 0.9 and press Enter. The wall shines less. Bricks are dull.",
       "menu": "Material tab > Surface > Roughness",
       "model": "done",
       "mode": "object",
@@ -203,9 +203,8 @@
     },
     {
       "id": "s18b",
-      "text": "Move the mouse over the left half and press Home to see the whole map. The long front sticks out of the square on the left and on the right. That is fine here, because the picture starts again outside its square.",
-      "key": "Home",
-      "menu": "View > Frame All",
+      "text": "Move the mouse over the left half and turn the mouse wheel toward you, until you see the whole map. The long front sticks out of the square on the left and on the right. That is fine here, because the picture starts again outside its square.",
+      "key": "Mouse Wheel",
       "model": "bare",
       "mode": "edit",
       "selectMode": "vertex",
@@ -487,11 +486,11 @@
     },
     {
       "problem": "The panel at the bottom left is gone.",
-      "fix": "It goes away as soon as you do something else. Press A, then U, and choose Cube Projection again. The panel comes back."
+      "fix": "It goes away as soon as you do something else. Press A, then U, and choose Cube Projection again. The panel comes back, and you type the Cube Size again."
     },
     {
       "problem": "You chose Cube Projection for another model, and the picture on it is too large or too small.",
-      "fix": "Blender remembers the last Cube Size you typed. Look at the number in the panel at the bottom left and type the one that fits this model."
+      "fix": "Blender takes a new Cube Size from the size of each model. It does not keep the number you typed before. Type the number that fits in the panel at the bottom left."
     },
     {
       "problem": "The new material ended up on the wrong model, or both models changed.",
@@ -568,13 +567,13 @@
       "name": "Crate",
       "setting": "Roughness",
       "at_least": 0.7,
-      "hint": "Click the crate and open the Material tab. Double-click the number beside Roughness, type 0.8 and press Enter. No material yet? Then press New first."
+      "hint": "Click the crate and open the Material tab. Click the middle of the number beside Roughness, type 0.8 and press Enter. No material yet? Then press New first."
     }
   ],
   "hints": [
     "The wall needed bricks of the right size, no matter where the picture starts and ends. The crate needs the opposite. The frame in the picture must end exactly where the side ends. All six sides are squares, and so is the picture.",
     "Make the material as you did for the wall: New, the dot beside Base Color, Image Texture, Open. This time choose crate.png. Then go into Edit Mode, select everything and open the U menu. One row there gives every face the whole picture. On the wall that was wrong, because the wall has no square sides.",
-    "Click the crate. In the Material tab, press New. Click the dot beside Base Color and choose Image Texture. Press Open, choose crate.png and press Open Image. Double-click the number beside Roughness, type 0.8 and press Enter. Move the mouse over the viewport and press Tab. Press A, then U, and choose Reset. Press Tab again."
+    "Click the crate. In the Material tab, press New. Click the dot beside Base Color and choose Image Texture. Press Open, click Downloads on the left, click crate.png and press Open Image. Click the middle of the number beside Roughness, type 0.8 and press Enter. Move the mouse over the viewport and press Tab. Press A, then U, and choose Reset. Press Tab again."
   ],
   "cards": [
     {
