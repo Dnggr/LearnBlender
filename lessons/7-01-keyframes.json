@@ -17,14 +17,16 @@
       "text": "In this lesson, a fire crystal learns to float. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the crystal and its pedestal. Now look at the strip at the bottom of the window. That is the Timeline. Each number there is one frame, and a frame is one picture. Blender shows 24 of them in a second.",
       "model": "rest",
       "mode": "object",
-      "select": []
+      "select": ["crystal", "pedestal"],
+      "active": "crystal"
     },
     {
       "id": "s2",
       "text": "First, say how long the animation is. In the Timeline, at the right, there are two fields: Start 1 and End 250. Double-click End, type 48 and press Enter. Now two seconds play, and then they start again. A game loves such a short loop.",
       "model": "rest",
       "mode": "object",
-      "select": []
+      "select": ["crystal", "pedestal"],
+      "active": "crystal"
     },
     {
       "id": "s3",

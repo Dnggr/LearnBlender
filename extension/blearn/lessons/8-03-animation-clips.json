@@ -17,7 +17,8 @@
       "text": "In a new file, delete the grey cube and load the starter file. It is the fighter with the clips Idle, Walk, Attack and Hit. Click the rig, open the Object tab in the Properties editor, and look at the list in the panel Animation. Unity gets every clip in this list. So only what the game needs may be there.",
       "model": "guard",
       "mode": "object",
-      "select": []
+      "select": ["rig"],
+      "active": "rig"
     },
     {
       "id": "s2",
@@ -25,7 +26,8 @@
       "menu": "Include > Object Types",
       "model": "guard",
       "mode": "object",
-      "select": []
+      "select": ["rig"],
+      "active": "rig"
     },
     {
       "id": "s3",
@@ -33,7 +35,8 @@
       "menu": "Transform > Apply Scalings > FBX All",
       "model": "guard",
       "mode": "object",
-      "select": []
+      "select": ["rig"],
+      "active": "rig"
     },
     {
       "id": "s4",
@@ -41,7 +44,8 @@
       "menu": "Armature > Only Deform Bones",
       "model": "guard",
       "mode": "object",
-      "select": []
+      "select": ["rig"],
+      "active": "rig"
     },
     {
       "id": "s5",
@@ -49,7 +53,8 @@
       "menu": "Animation > All Actions",
       "model": "guard",
       "mode": "object",
-      "select": []
+      "select": ["rig"],
+      "active": "rig"
     },
     {
       "id": "s6",

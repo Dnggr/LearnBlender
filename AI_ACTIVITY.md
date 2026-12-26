@@ -604,5 +604,7 @@ Tested:
 - In level 5 the orange outline goes round the object that is selected in Blender, and only that one: the body and not the ladder (5-03), the light mesh and not both sculpts (5-04), the new eyeball and not the whole head (5-06).
 - Step 3 of the fire fighter (5-07) shows the half that the Mirror modifier makes.
 - Lesson 4-01 said that the brazier stays dark in step 8. The picture shows it half lit, so the text now says what is really dark: the paper behind it.
-- Every step of levels 1 to 5 was compared with its picture in a browser.
+- After "Load starter file" Blender has everything selected. The first picture of a lesson now shows that in levels 3, 6 and 7 too.
+- Where a step says "Press A", all bones are blue (6-02, 7-05 to 7-08). After Symmetrize the new right side is selected (6-07), as in 6-01.
+- Every step of all 54 lessons was compared with its picture in a browser.
 - The scripts of the fighter and the heads now give the same file each time they run. Before, points and faces had another order each time. Because of that, some poses in level 6 moved by up to 2 cm.

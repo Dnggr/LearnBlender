@@ -17,7 +17,8 @@
       "menu": "Edit > Preferences",
       "model": "body",
       "mode": "object",
-      "select": []
+      "select": ["fighter", "sword"],
+      "active": "fighter"
     },
     {
       "id": "s2",

@@ -27,14 +27,14 @@
       "menu": "Pose > Animation > Insert Keyframe",
       "model": "stance",
       "mode": "pose",
-      "select": ["hips", "hips_tip", "spine", "spine_tip", "chest", "chest_tip", "head", "head_tip"]
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
     },
     {
       "id": "s3",
       "text": "All these keyframes together are an action. That is one clip for the game. Blender named it RigAction. In the Properties editor, open the Object tab with the orange square. In the panel Animation, double-click the name and type Idle. Then click the small shield beside it. That is Fake User. Without it, Blender throws the clip away when nothing plays it.",
       "model": "stance",
       "mode": "pose",
-      "select": []
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
     },
     {
       "id": "s4",

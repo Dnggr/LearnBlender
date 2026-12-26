@@ -24,10 +24,8 @@
       "menu": "View > Sidebar",
       "model": "grey",
       "mode": "object",
-      "select": [
-        "crate",
-        "box"
-      ]
+      "select": ["crate", "box"],
+      "active": "box"
     },
     {
       "id": "s3",

@@ -18,7 +18,8 @@
       "key": "Space",
       "model": "closed",
       "mode": "object",
-      "select": [],
+      "select": ["chest", "lid", "lock", "gold"],
+      "active": "chest",
       "clip": "slow"
     },
     {

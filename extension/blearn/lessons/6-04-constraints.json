@@ -16,7 +16,8 @@
       "text": "A constraint is a rule for a bone. For example: look at this point, or never bend more than this. You set it once, and it works in each pose. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights.",
       "model": "rest",
       "mode": "object",
-      "select": []
+      "select": ["fighter", "rig"],
+      "active": "fighter"
     },
     {
       "id": "s2",

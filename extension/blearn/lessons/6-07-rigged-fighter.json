@@ -16,7 +16,8 @@
       "text": "Now you make the whole rig from nothing: 20 bones for the body, 5 handles, clean weights and two weapons. The steps are short, because you know each of them. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. You get the fighter as one mesh, a sword and a shield. Nothing is connected.",
       "model": "body",
       "mode": "object",
-      "select": []
+      "select": ["fighter", "sword", "shield"],
+      "active": "fighter"
     },
     {
       "id": "s2",
@@ -91,7 +92,7 @@
       "menu": "Armature > Symmetrize",
       "model": "both",
       "mode": "edit",
-      "select": [],
+      "select": ["foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_r", "foot_r_tip", "hand_r", "hand_r_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_r", "lower_leg_r_tip", "shoulder_r", "shoulder_r_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
       "view": "front"
     },
     {

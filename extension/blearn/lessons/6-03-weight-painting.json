@@ -16,7 +16,8 @@
       "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones.",
       "model": "rest",
       "mode": "object",
-      "select": []
+      "select": ["fighter", "rig"],
+      "active": "fighter"
     },
     {
       "id": "s2",

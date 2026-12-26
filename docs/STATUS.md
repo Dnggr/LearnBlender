@@ -179,7 +179,7 @@ Checks nobody has done:
 - [ ] A person follows each lesson by hand in a real Blender window; see "Check by hand" below
 - [ ] Level 8 in Unity. No lesson was tried in Unity: the names of its windows and buttons were compared with Unity's manual for 2022.3 (Make Transition only with a search result, and Unity 6 may group some menus differently), and FighterMove.cs was only run with stand-ins for Unity's classes
 - [ ] Safari, Firefox and a screen reader
-- [ ] A second review, of the nine new lessons and of how the merged viewer features work together in a browser. Each lesson was walked in a browser on its own branch only
+- [x] A second review: every step of all 54 lessons, its picture against its text, in a browser
 
 For the owner to decide:
 

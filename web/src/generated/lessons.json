@@ -21045,7 +21045,8 @@
         "select": [
           "crate",
           "box"
-        ]
+        ],
+        "active": "box"
       },
       {
         "id": "s3",
@@ -34150,7 +34151,13 @@
         "text": "The skeleton is ready, but the body does not know it yet. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01. A sword and a shield lie on the ground beside it.",
         "model": "rest",
         "mode": "object",
-        "select": []
+        "select": [
+          "fighter",
+          "rig",
+          "sword",
+          "shield"
+        ],
+        "active": "fighter"
       },
       {
         "id": "s2",
@@ -34220,14 +34227,49 @@
         "model": "rest",
         "mode": "pose",
         "select": [
+          "chest",
+          "chest_tip",
+          "flame",
+          "flame_tip",
+          "foot_l",
+          "foot_l_tip",
+          "foot_r",
+          "foot_r_tip",
+          "hand_l",
+          "hand_l_tip",
+          "hand_r",
+          "hand_r_tip",
+          "head",
+          "head_tip",
+          "hips",
+          "hips_root",
+          "hips_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "lower_leg_l",
+          "lower_leg_l_tip",
           "lower_leg_r",
           "lower_leg_r_tip",
-          "upper_leg_r",
-          "upper_leg_r_tip",
+          "neck",
+          "neck_tip",
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "spine",
+          "spine_tip",
           "upper_arm_l",
           "upper_arm_l_tip",
-          "lower_arm_l",
-          "lower_arm_l_tip"
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip",
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
         ]
       },
       {
@@ -34635,7 +34677,11 @@
         "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones.",
         "model": "rest",
         "mode": "object",
-        "select": []
+        "select": [
+          "fighter",
+          "rig"
+        ],
+        "active": "fighter"
       },
       {
         "id": "s2",
@@ -35040,7 +35086,11 @@
         "text": "A constraint is a rule for a bone. For example: look at this point, or never bend more than this. You set it once, and it works in each pose. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights.",
         "model": "rest",
         "mode": "object",
-        "select": []
+        "select": [
+          "fighter",
+          "rig"
+        ],
+        "active": "fighter"
       },
       {
         "id": "s2",
@@ -36036,7 +36086,11 @@
         "menu": "Edit > Preferences",
         "model": "body",
         "mode": "object",
-        "select": []
+        "select": [
+          "fighter",
+          "sword"
+        ],
+        "active": "fighter"
       },
       {
         "id": "s2",
@@ -36543,7 +36597,12 @@
         "text": "Now you make the whole rig from nothing: 20 bones for the body, 5 handles, clean weights and two weapons. The steps are short, because you know each of them. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. You get the fighter as one mesh, a sword and a shield. Nothing is connected.",
         "model": "body",
         "mode": "object",
-        "select": []
+        "select": [
+          "fighter",
+          "sword",
+          "shield"
+        ],
+        "active": "fighter"
       },
       {
         "id": "s2",
@@ -36630,7 +36689,29 @@
         "menu": "Armature > Symmetrize",
         "model": "both",
         "mode": "edit",
-        "select": [],
+        "select": [
+          "foot_ik_r",
+          "foot_ik_r_root",
+          "foot_ik_r_tip",
+          "foot_r",
+          "foot_r_tip",
+          "hand_r",
+          "hand_r_tip",
+          "knee_pole_r",
+          "knee_pole_r_root",
+          "knee_pole_r_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "lower_leg_r",
+          "lower_leg_r_tip",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
+        ],
         "view": "front"
       },
       {
@@ -37235,14 +37316,22 @@
         "text": "In this lesson, a fire crystal learns to float. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the crystal and its pedestal. Now look at the strip at the bottom of the window. That is the Timeline. Each number there is one frame, and a frame is one picture. Blender shows 24 of them in a second.",
         "model": "rest",
         "mode": "object",
-        "select": []
+        "select": [
+          "crystal",
+          "pedestal"
+        ],
+        "active": "crystal"
       },
       {
         "id": "s2",
         "text": "First, say how long the animation is. In the Timeline, at the right, there are two fields: Start 1 and End 250. Double-click End, type 48 and press Enter. Now two seconds play, and then they start again. A game loves such a short loop.",
         "model": "rest",
         "mode": "object",
-        "select": []
+        "select": [
+          "crystal",
+          "pedestal"
+        ],
+        "active": "crystal"
       },
       {
         "id": "s3",
@@ -37564,7 +37653,13 @@
         "key": "Space",
         "model": "closed",
         "mode": "object",
-        "select": [],
+        "select": [
+          "chest",
+          "lid",
+          "lock",
+          "gold"
+        ],
+        "active": "chest",
         "clip": "slow"
       },
       {
@@ -38735,14 +38830,64 @@
         "model": "stance",
         "mode": "pose",
         "select": [
-          "hips",
-          "hips_tip",
-          "spine",
-          "spine_tip",
           "chest",
           "chest_tip",
+          "flame",
+          "flame_tip",
+          "foot_ik_l",
+          "foot_ik_l_root",
+          "foot_ik_l_tip",
+          "foot_ik_r",
+          "foot_ik_r_root",
+          "foot_ik_r_tip",
+          "foot_l",
+          "foot_l_tip",
+          "foot_r",
+          "foot_r_tip",
+          "hand_l",
+          "hand_l_tip",
+          "hand_r",
+          "hand_r_tip",
           "head",
-          "head_tip"
+          "head_tip",
+          "hips",
+          "hips_root",
+          "hips_tip",
+          "knee_pole_l",
+          "knee_pole_l_root",
+          "knee_pole_l_tip",
+          "knee_pole_r",
+          "knee_pole_r_root",
+          "knee_pole_r_tip",
+          "look",
+          "look_root",
+          "look_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "lower_leg_l",
+          "lower_leg_l_tip",
+          "lower_leg_r",
+          "lower_leg_r_tip",
+          "neck",
+          "neck_tip",
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "spine",
+          "spine_tip",
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip",
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
         ]
       },
       {
@@ -38750,7 +38895,66 @@
         "text": "All these keyframes together are an action. That is one clip for the game. Blender named it RigAction. In the Properties editor, open the Object tab with the orange square. In the panel Animation, double-click the name and type Idle. Then click the small shield beside it. That is Fake User. Without it, Blender throws the clip away when nothing plays it.",
         "model": "stance",
         "mode": "pose",
-        "select": []
+        "select": [
+          "chest",
+          "chest_tip",
+          "flame",
+          "flame_tip",
+          "foot_ik_l",
+          "foot_ik_l_root",
+          "foot_ik_l_tip",
+          "foot_ik_r",
+          "foot_ik_r_root",
+          "foot_ik_r_tip",
+          "foot_l",
+          "foot_l_tip",
+          "foot_r",
+          "foot_r_tip",
+          "hand_l",
+          "hand_l_tip",
+          "hand_r",
+          "hand_r_tip",
+          "head",
+          "head_tip",
+          "hips",
+          "hips_root",
+          "hips_tip",
+          "knee_pole_l",
+          "knee_pole_l_root",
+          "knee_pole_l_tip",
+          "knee_pole_r",
+          "knee_pole_r_root",
+          "knee_pole_r_tip",
+          "look",
+          "look_root",
+          "look_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "lower_leg_l",
+          "lower_leg_l_tip",
+          "lower_leg_r",
+          "lower_leg_r_tip",
+          "neck",
+          "neck_tip",
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "spine",
+          "spine_tip",
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip",
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
+        ]
       },
       {
         "id": "s4",
@@ -39159,7 +39363,66 @@
         "menu": "Pose > Paste Pose Flipped",
         "model": "other",
         "mode": "pose",
-        "select": []
+        "select": [
+          "chest",
+          "chest_tip",
+          "flame",
+          "flame_tip",
+          "foot_ik_l",
+          "foot_ik_l_root",
+          "foot_ik_l_tip",
+          "foot_ik_r",
+          "foot_ik_r_root",
+          "foot_ik_r_tip",
+          "foot_l",
+          "foot_l_tip",
+          "foot_r",
+          "foot_r_tip",
+          "hand_l",
+          "hand_l_tip",
+          "hand_r",
+          "hand_r_tip",
+          "head",
+          "head_tip",
+          "hips",
+          "hips_root",
+          "hips_tip",
+          "knee_pole_l",
+          "knee_pole_l_root",
+          "knee_pole_l_tip",
+          "knee_pole_r",
+          "knee_pole_r_root",
+          "knee_pole_r_tip",
+          "look",
+          "look_root",
+          "look_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "lower_leg_l",
+          "lower_leg_l_tip",
+          "lower_leg_r",
+          "lower_leg_r_tip",
+          "neck",
+          "neck_tip",
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "spine",
+          "spine_tip",
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip",
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
+        ]
       },
       {
         "id": "s6",
@@ -39583,7 +39846,66 @@
         "menu": "Pose > Animation > Insert Keyframe",
         "model": "guard",
         "mode": "pose",
-        "select": []
+        "select": [
+          "chest",
+          "chest_tip",
+          "flame",
+          "flame_tip",
+          "foot_ik_l",
+          "foot_ik_l_root",
+          "foot_ik_l_tip",
+          "foot_ik_r",
+          "foot_ik_r_root",
+          "foot_ik_r_tip",
+          "foot_l",
+          "foot_l_tip",
+          "foot_r",
+          "foot_r_tip",
+          "hand_l",
+          "hand_l_tip",
+          "hand_r",
+          "hand_r_tip",
+          "head",
+          "head_tip",
+          "hips",
+          "hips_root",
+          "hips_tip",
+          "knee_pole_l",
+          "knee_pole_l_root",
+          "knee_pole_l_tip",
+          "knee_pole_r",
+          "knee_pole_r_root",
+          "knee_pole_r_tip",
+          "look",
+          "look_root",
+          "look_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "lower_leg_l",
+          "lower_leg_l_tip",
+          "lower_leg_r",
+          "lower_leg_r_tip",
+          "neck",
+          "neck_tip",
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "spine",
+          "spine_tip",
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip",
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
+        ]
       },
       {
         "id": "s2",
@@ -39591,7 +39913,66 @@
         "key": "Shift + D",
         "model": "guard",
         "mode": "pose",
-        "select": []
+        "select": [
+          "chest",
+          "chest_tip",
+          "flame",
+          "flame_tip",
+          "foot_ik_l",
+          "foot_ik_l_root",
+          "foot_ik_l_tip",
+          "foot_ik_r",
+          "foot_ik_r_root",
+          "foot_ik_r_tip",
+          "foot_l",
+          "foot_l_tip",
+          "foot_r",
+          "foot_r_tip",
+          "hand_l",
+          "hand_l_tip",
+          "hand_r",
+          "hand_r_tip",
+          "head",
+          "head_tip",
+          "hips",
+          "hips_root",
+          "hips_tip",
+          "knee_pole_l",
+          "knee_pole_l_root",
+          "knee_pole_l_tip",
+          "knee_pole_r",
+          "knee_pole_r_root",
+          "knee_pole_r_tip",
+          "look",
+          "look_root",
+          "look_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "lower_leg_l",
+          "lower_leg_l_tip",
+          "lower_leg_r",
+          "lower_leg_r_tip",
+          "neck",
+          "neck_tip",
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "spine",
+          "spine_tip",
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip",
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
+        ]
       },
       {
         "id": "s3",
@@ -40036,21 +40417,33 @@
         "id": "s1",
         "text": "In a new file, delete the grey cube and load the starter file. Click the rig. In the Properties editor, open the Object tab and its panel Animation. Click the icon on the left of the name Idle. A list opens with all clips in the file: Attack, Idle, RigAction and Walk.",
         "model": "guard",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig"
       },
       {
         "id": "s2",
         "text": "Choose Walk and play it, then Attack. Blender does not know how long a clip is, so set End yourself each time: 24 for Walk, 33 for Attack and 48 for Idle. Unity reads the length later from the first and the last keyframe.",
         "key": "Space",
         "model": "guard",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig"
       },
       {
         "id": "s3",
         "text": "RigAction is a test that somebody forgot. Unity would take it too, and then nobody knows what it is for. Choose RigAction and click the shield, so that it is off. Then choose Idle again. Now nothing uses RigAction. Click File > Clean Up > Purge Unused Data... and confirm. Open the list again: three clips are left.",
         "menu": "File > Clean Up > Purge Unused Data...",
         "model": "guard",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig"
       },
       {
         "id": "s4",
@@ -40059,7 +40452,66 @@
         "menu": "Pose > Animation > Insert Keyframe",
         "model": "guard",
         "mode": "pose",
-        "select": []
+        "select": [
+          "chest",
+          "chest_tip",
+          "flame",
+          "flame_tip",
+          "foot_ik_l",
+          "foot_ik_l_root",
+          "foot_ik_l_tip",
+          "foot_ik_r",
+          "foot_ik_r_root",
+          "foot_ik_r_tip",
+          "foot_l",
+          "foot_l_tip",
+          "foot_r",
+          "foot_r_tip",
+          "hand_l",
+          "hand_l_tip",
+          "hand_r",
+          "hand_r_tip",
+          "head",
+          "head_tip",
+          "hips",
+          "hips_root",
+          "hips_tip",
+          "knee_pole_l",
+          "knee_pole_l_root",
+          "knee_pole_l_tip",
+          "knee_pole_r",
+          "knee_pole_r_root",
+          "knee_pole_r_tip",
+          "look",
+          "look_root",
+          "look_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "lower_leg_l",
+          "lower_leg_l_tip",
+          "lower_leg_r",
+          "lower_leg_r_tip",
+          "neck",
+          "neck_tip",
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "spine",
+          "spine_tip",
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip",
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
+        ]
       },
       {
         "id": "s5",
@@ -41109,7 +41561,10 @@
         "text": "In a new file, delete the grey cube and load the starter file. It is the fighter with the clips Idle, Walk, Attack and Hit. Click the rig, open the Object tab in the Properties editor, and look at the list in the panel Animation. Unity gets every clip in this list. So only what the game needs may be there.",
         "model": "guard",
         "mode": "object",
-        "select": []
+        "select": [
+          "rig"
+        ],
+        "active": "rig"
       },
       {
         "id": "s2",
@@ -41117,7 +41572,10 @@
         "menu": "Include > Object Types",
         "model": "guard",
         "mode": "object",
-        "select": []
+        "select": [
+          "rig"
+        ],
+        "active": "rig"
       },
       {
         "id": "s3",
@@ -41125,7 +41583,10 @@
         "menu": "Transform > Apply Scalings > FBX All",
         "model": "guard",
         "mode": "object",
-        "select": []
+        "select": [
+          "rig"
+        ],
+        "active": "rig"
       },
       {
         "id": "s4",
@@ -41133,7 +41594,10 @@
         "menu": "Armature > Only Deform Bones",
         "model": "guard",
         "mode": "object",
-        "select": []
+        "select": [
+          "rig"
+        ],
+        "active": "rig"
       },
       {
         "id": "s5",
@@ -41141,7 +41605,10 @@
         "menu": "Animation > All Actions",
         "model": "guard",
         "mode": "object",
-        "select": []
+        "select": [
+          "rig"
+        ],
+        "active": "rig"
       },
       {
         "id": "s6",

@@ -16,7 +16,8 @@
       "text": "The skeleton is ready, but the body does not know it yet. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01. A sword and a shield lie on the ground beside it.",
       "model": "rest",
       "mode": "object",
-      "select": []
+      "select": ["fighter", "rig", "sword", "shield"],
+      "active": "fighter"
     },
     {
       "id": "s2",
@@ -71,16 +72,7 @@
       "menu": "Pose > Clear Transform > Rotation",
       "model": "rest",
       "mode": "pose",
-      "select": [
-        "lower_leg_r",
-        "lower_leg_r_tip",
-        "upper_leg_r",
-        "upper_leg_r_tip",
-        "upper_arm_l",
-        "upper_arm_l_tip",
-        "lower_arm_l",
-        "lower_arm_l_tip"
-      ]
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
     },
     {
       "id": "s8",
