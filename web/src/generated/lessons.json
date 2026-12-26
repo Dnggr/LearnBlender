@@ -59041,7 +59041,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. Here is the fighter from the last lesson, in its guard. Click the rig and press Ctrl + Tab for Pose Mode. In the header of the Timeline, set End to 48. That is a loop of two seconds.",
+        "text": "In a new file, delete the gray cube. Load the starter file: your fighter, in its guard. Press the period key on the numpad (View > Frame Selected). Click the rig and press Ctrl + Tab for Pose Mode. In the header of the Timeline, set End to 48. It is a loop of two seconds.",
         "key": "Ctrl + Tab",
         "model": "stance",
         "mode": "pose",
@@ -59119,7 +59119,7 @@
       },
       {
         "id": "s4",
-        "text": "Double-click the name RigAction, type Idle and press Enter. Then click the small shield beside it. That is Fake User. Without it, Blender throws the clip away when nothing plays it.",
+        "text": "Click the name RigAction, type Idle and press Enter. Then click the small shield beside it. That is Fake User. Without it, Blender throws the clip away when nothing plays it.",
         "model": "stance",
         "mode": "pose",
         "select": [
@@ -59158,11 +59158,12 @@
       },
       {
         "id": "s5",
-        "text": "Go to frame 25, in the middle. The fighter breathes out. The feet stay, because their handles hold them.\n- Click Hips. Press G, Z, -0.04 and Enter.\n- Click Chest. Press R, X, 5 and Enter.",
+        "text": "Go to frame 25, in the middle. The fighter breathes out. The handles hold the feet.\nPress Numpad 1 (View > Viewpoint > Front). From there you can click each bone.\n- Click Hips, the lowest bone of the back. Press G, Z, -0.04 and Enter.\n- Click Chest. Press R, X, 5 and Enter.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "breath_body",
         "mode": "pose",
+        "view": "front",
         "select": [
           "chest"
         ],
@@ -59188,6 +59189,7 @@
         "menu": "Pose > Transform > Rotate",
         "model": "low",
         "mode": "pose",
+        "view": "front",
         "select": [
           "rig"
         ],
@@ -59206,10 +59208,11 @@
       },
       {
         "id": "s7",
-        "text": "Close the loop. Hold the mouse over the viewport and press A, because the Timeline shows only the keyframes of selected bones. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 48 and press Enter.",
+        "text": "Close the loop. Drag the line above the Timeline up, until you see the diamonds. Press A over the viewport, because the Timeline shows only the keyframes of selected bones. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 48 and press Enter.",
         "key": "A, Shift + D",
         "model": "low",
         "mode": "pose",
+        "view": "front",
         "select": [
           "rig"
         ],
@@ -59232,10 +59235,11 @@
       },
       {
         "id": "s8",
-        "text": "Press Space. The fighter breathes, but all parts turn back at the same time. It looks like a machine.",
+        "text": "Press Space. The fighter breathes, but all parts turn back at the same time. It looks like a machine. Press Space again to stop.",
         "key": "Space",
         "model": "stance",
         "mode": "pose",
+        "view": "front",
         "select": [
           "rig"
         ],
@@ -59260,6 +59264,7 @@
         "menu": "Pose > Transform > Rotate",
         "model": "stance",
         "mode": "pose",
+        "view": "front",
         "select": [
           "flame"
         ],
@@ -59289,6 +59294,7 @@
         "menu": "Pose > Transform > Rotate",
         "model": "stance",
         "mode": "pose",
+        "view": "front",
         "select": [
           "hand_r"
         ],
@@ -59322,6 +59328,7 @@
         "menu": "View > Channels",
         "model": "stance",
         "mode": "pose",
+        "view": "front",
         "select": [
           "hips",
           "flame",
@@ -59367,9 +59374,10 @@
       },
       {
         "id": "s12",
-        "text": "Drag the top edge of the Timeline up. Click the small arrow in front of Summary. Each bone has its own line now. The diamonds are not all under each other, and that is why it looks alive. Save the file.",
+        "text": "Drag the top edge of the Timeline up. Click the small arrow in front of Summary, then the one in front of Idle. Each bone has its own line now. The diamonds are not all under each other, and that is why it looks alive. Save the file.",
         "model": "stance",
         "mode": "pose",
+        "view": "front",
         "select": [
           "hips",
           "flame",
@@ -59438,7 +59446,8 @@
               ],
               "selected": [
                 31
-              ]
+              ],
+              "point": "arrow"
             },
             {
               "name": "Hips",
@@ -59554,7 +59563,7 @@
         "faces": [
           "fire"
         ],
-        "how": "It leans left at frame 13 and right at frame 37. The body has no keyframes there. This is called overlap.",
+        "how": "It leans to the fighter's left at frame 13 and to its right at frame 37. The body has no keyframes there. This is called overlap.",
         "key": "R, Y",
         "menu": "Pose > Transform > Rotate",
         "step": "s9"
@@ -59770,7 +59779,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter has its idle already. Set End to 24.",
+        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter has its idle already. Press the period key on the numpad (View > Frame Selected). Set End to 24.",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -59877,7 +59886,7 @@
       },
       {
         "id": "s5",
-        "text": "Now the back foot. The hips go down, or the legs are too short.\n- Click Foot IK.R. Press G, Y, 0.28 and Enter, then G, Z, 0.06 and Enter, then R, X, 35 and Enter.\n- Click Hips. Press G, Z, -0.07 and Enter.",
+        "text": "Now the back foot. The hips go down, or the legs are too short.\n- Click Foot IK.R. Press G, Y, 0.28 and Enter, then G, Z, 0.06 and Enter, then R, X, 35 and Enter.\n- From the side, an arm hides the hips. So press Numpad 1 for the front. Click Hips. Press G, Z, -0.07 and Enter.",
         "key": "G, Y",
         "menu": "Pose > Transform > Move",
         "model": "feet",
@@ -59895,11 +59904,12 @@
       },
       {
         "id": "s6",
-        "text": "Bring both arms down.\n- Click Upper Arm.L. Press R, Y, 30 and Enter.\n- Click Upper Arm.R. Press R, Y, -30 and Enter.",
+        "text": "Stay at the front to click bones, and press Numpad 3 when you want to see the pose. Bring both arms down.\n- Click Upper Arm.L. Press R, Y, 30 and Enter.\n- Click Upper Arm.R. Press R, Y, -30 and Enter.",
         "key": "R, Y",
         "menu": "Pose > Transform > Rotate",
         "model": "arms_down",
         "mode": "pose",
+        "view": "front",
         "select": [
           "upper_arm_r"
         ],
@@ -59917,6 +59927,7 @@
         "menu": "Pose > Transform > Rotate",
         "model": "arms",
         "mode": "pose",
+        "view": "front",
         "select": [
           "lower_arm_r"
         ],
@@ -59934,6 +59945,7 @@
         "menu": "Pose > Transform > Rotate",
         "model": "contact",
         "mode": "pose",
+        "view": "front",
         "select": [
           "rig"
         ],
@@ -59951,7 +59963,7 @@
       },
       {
         "id": "s9",
-        "text": "Blender has made a new action, RigAction. In the panel Animation, double-click its name, type Walk and press Enter. Click the shield beside it.",
+        "text": "Blender has made a new action, RigAction. In the panel Animation, click its name, type Walk and press Enter. Click the shield beside it.",
         "model": "contact",
         "mode": "pose",
         "select": [
@@ -60024,7 +60036,7 @@
         "select": [
           "lower_arm_l"
         ],
-        "view": "right",
+        "view": "front",
         "timeline": {
           "frame": 7,
           "start": 1,
@@ -60047,7 +60059,7 @@
         "select": [
           "rig"
         ],
-        "view": "right",
+        "view": "front",
         "timeline": {
           "frame": 7,
           "start": 1,
@@ -60147,7 +60159,7 @@
       },
       {
         "id": "s16",
-        "text": "Press Space. The fighter walks in place. In a game that is right, because the game moves it over the floor. But it has no weight yet. It glides like a ghost.",
+        "text": "Press Space. The fighter walks in place. In a game that is right, because the game moves it over the floor. But it has no weight yet. It glides like a ghost. Press Space again to stop.",
         "key": "Space",
         "model": "contact",
         "mode": "pose",
@@ -60615,6 +60627,10 @@
         "fix": "You did not click the X beside its name, so you wrote over it. Press Ctrl + Z until it is back. Then click the X first."
       },
       {
+        "problem": "You click Hips, Spine or an arm, and another bone is selected.",
+        "fix": "From the side, the left arm is in front of them. Press Numpad 1 and click from the front. Or click once more in the same place: Blender takes the next bone."
+      },
+      {
         "problem": "Paste Pose Flipped changes nothing, or both feet go to the same side.",
         "fix": "All bones must be selected when you copy and when you paste. Press A each time. The names must end with .L and .R."
       },
@@ -60809,7 +60825,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter has two clips, Idle and Walk. Set End to 33 and go to frame 1.",
+        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter has two clips, Idle and Walk. Press the period key on the numpad (View > Frame Selected). Set End to 33 and go to frame 1.",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -60881,7 +60897,7 @@
       },
       {
         "id": "s3",
-        "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, double-click the name RigAction, type Attack and press Enter. Click the shield beside it.",
+        "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, click the name RigAction, type Attack and press Enter. Click the shield beside it.",
         "key": "Ctrl + Tab, A, I",
         "menu": "Pose > Animation > Insert Keyframe",
         "model": "guard",
@@ -60953,11 +60969,12 @@
       },
       {
         "id": "s5",
-        "text": "First the fighter goes in the wrong direction. That is anticipation: it tells the player that something is coming. Go to frame 9.\n- Click Hips. Press G, Y, 0.06 and Enter.\n- Click Spine. Press R, Z, -10 and Enter.\n- Click Chest. Press R, Z, -15 and Enter, then R, X, -10 and Enter.",
+        "text": "First the fighter goes in the wrong direction. That is anticipation: it warns the player. Go to frame 9. Press Numpad 1, for the front.\n- Click Hips. Press G, Y, 0.06 and Enter.\n- Click Spine. Press R, Z, -10 and Enter.\n- Click Chest. Press R, Z, -15 and Enter, then R, X, -10 and Enter.",
         "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
         "model": "wind_body",
         "mode": "pose",
+        "view": "front",
         "select": [
           "chest"
         ],
@@ -60990,6 +61007,7 @@
         "menu": "Pose > Transform > Rotate",
         "model": "wind",
         "mode": "pose",
+        "view": "front",
         "select": [
           "rig"
         ],
@@ -61123,7 +61141,7 @@
       },
       {
         "id": "s11",
-        "text": "Play it. The strike is fast, but it has no force. The sword stops in the air at the point where it hits, as if there were a wall, and then it goes home at once.",
+        "text": "Play it. The strike is fast, but it has no force. The sword stops in the air at the point where it hits, as if there were a wall, and then it goes home at once. Press Space again to stop.",
         "key": "Space",
         "model": "guard",
         "mode": "pose",
@@ -61147,11 +61165,12 @@
       },
       {
         "id": "s12",
-        "text": "A heavy sword goes on. Go to frame 15.\n- Click Hips. Press G, Z, -0.03 and Enter.\n- Click Spine. Press R, Z, 10 and Enter.\n- Click Chest. Press R, Z, 10 and Enter.",
+        "text": "A heavy sword goes on. Go to frame 15. Press Numpad 1 for the front.\n- Click Hips. Press G, Z, -0.03 and Enter.\n- Click Spine. Press R, Z, 10 and Enter.\n- Click Chest. Press R, Z, 10 and Enter.",
         "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
         "model": "follow_body",
         "mode": "pose",
+        "view": "front",
         "select": [
           "chest"
         ],
@@ -61180,6 +61199,7 @@
         "menu": "Pose > Transform > Rotate",
         "model": "follow",
         "mode": "pose",
+        "view": "front",
         "select": [
           "rig"
         ],
@@ -61205,6 +61225,7 @@
         "key": "Shift + D",
         "model": "follow",
         "mode": "pose",
+        "view": "front",
         "select": [
           "rig"
         ],
@@ -61403,6 +61424,10 @@
     "exerciseFromNothing": true,
     "exercise": "Give your own fighter a blow with more weight. Open your file from lesson 7-06, with Idle and Walk in it. If you have none, load the starter file again in a new file.\n- Frame 1: the first pose of your Idle.\n- Frame 13: the right arm, with the weapon, is far back, at least 15 degrees from where it was at 1.\n- Frame 16: it hits. The arm turns by at least 40 degrees between 13 and 16.\n- Frame 19: it goes on. The hips go at least 10 cm with the blow.\n- Frame 19 to 27: the body holds.\n- Frame 41: the first pose of your Idle again.\n- At each of these six frames, all bones have keyframes.\n- The clip is named Attack and has Fake User on.\n- Start is 1 and End is 41.\nFrom which side the blow comes is your choice.\nKeep the file for the project.",
     "mistakes": [
+      {
+        "problem": "You click a bone, and another one is selected.",
+        "fix": "One bone is in front of the other. Click once more in the same place: Blender takes the next one. Its name is at the top left of the viewport."
+      },
       {
         "problem": "The arm goes through the head or the chest on its way.",
         "fix": "Blender takes the shortest way between two poses. Go to the frame in the middle, move the arm around the body and press I with only the bones of that arm selected."

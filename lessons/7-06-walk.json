@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter has its idle already. Set End to 24.",
+      "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter has its idle already. Press the period key on the numpad (View > Frame Selected). Set End to 24.",
       "model": "guard",
       "mode": "object",
       "select": ["fighter", "rig", "sword", "shield"],
@@ -63,7 +63,7 @@
     },
     {
       "id": "s5",
-      "text": "Now the back foot. The hips go down, or the legs are too short.\n- Click Foot IK.R. Press G, Y, 0.28 and Enter, then G, Z, 0.06 and Enter, then R, X, 35 and Enter.\n- Click Hips. Press G, Z, -0.07 and Enter.",
+      "text": "Now the back foot. The hips go down, or the legs are too short.\n- Click Foot IK.R. Press G, Y, 0.28 and Enter, then G, Z, 0.06 and Enter, then R, X, 35 and Enter.\n- From the side, an arm hides the hips. So press Numpad 1 for the front. Click Hips. Press G, Z, -0.07 and Enter.",
       "key": "G, Y",
       "menu": "Pose > Transform > Move",
       "model": "feet",
@@ -74,11 +74,12 @@
     },
     {
       "id": "s6",
-      "text": "Bring both arms down.\n- Click Upper Arm.L. Press R, Y, 30 and Enter.\n- Click Upper Arm.R. Press R, Y, -30 and Enter.",
+      "text": "Stay at the front to click bones, and press Numpad 3 when you want to see the pose. Bring both arms down.\n- Click Upper Arm.L. Press R, Y, 30 and Enter.\n- Click Upper Arm.R. Press R, Y, -30 and Enter.",
       "key": "R, Y",
       "menu": "Pose > Transform > Rotate",
       "model": "arms_down",
       "mode": "pose",
+      "view": "front",
       "select": ["upper_arm_r"],
       "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
     },
@@ -89,6 +90,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "arms",
       "mode": "pose",
+      "view": "front",
       "select": ["lower_arm_r"],
       "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
     },
@@ -99,12 +101,13 @@
       "menu": "Pose > Transform > Rotate",
       "model": "contact",
       "mode": "pose",
+      "view": "front",
       "select": ["rig"],
       "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [1], "selected": [1] }
     },
     {
       "id": "s9",
-      "text": "Blender has made a new action, RigAction. In the panel Animation, double-click its name, type Walk and press Enter. Click the shield beside it.",
+      "text": "Blender has made a new action, RigAction. In the panel Animation, click its name, type Walk and press Enter. Click the shield beside it.",
       "model": "contact",
       "mode": "pose",
       "select": ["rig"],
@@ -137,7 +140,7 @@
       "model": "passing_arms",
       "mode": "pose",
       "select": ["lower_arm_l"],
-      "view": "right",
+      "view": "front",
       "timeline": { "frame": 7, "start": 1, "end": 24, "keys": [1], "selected": [1] }
     },
     {
@@ -148,7 +151,7 @@
       "model": "passing",
       "mode": "pose",
       "select": ["rig"],
-      "view": "right",
+      "view": "front",
       "timeline": { "frame": 7, "start": 1, "end": 24, "keys": [1, 7], "selected": [7] }
     },
     {
@@ -183,7 +186,7 @@
     },
     {
       "id": "s16",
-      "text": "Press Space. The fighter walks in place. In a game that is right, because the game moves it over the floor. But it has no weight yet. It glides like a ghost.",
+      "text": "Press Space. The fighter walks in place. In a game that is right, because the game moves it over the floor. But it has no weight yet. It glides like a ghost. Press Space again to stop.",
       "key": "Space",
       "model": "contact",
       "mode": "pose",
@@ -403,6 +406,10 @@
     {
       "problem": "Your Idle has changed, and it walks now.",
       "fix": "You did not click the X beside its name, so you wrote over it. Press Ctrl + Z until it is back. Then click the X first."
+    },
+    {
+      "problem": "You click Hips, Spine or an arm, and another bone is selected.",
+      "fix": "From the side, the left arm is in front of them. Press Numpad 1 and click from the front. Or click once more in the same place: Blender takes the next bone."
     },
     {
       "problem": "Paste Pose Flipped changes nothing, or both feet go to the same side.",
