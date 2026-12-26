@@ -2,7 +2,7 @@
   "id": "2-04-inset",
   "level": 2,
   "order": 4,
-  "title": "Inset: a panelled door",
+  "title": "Inset: a paneled door",
   "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/face/inset_faces.html",
   "why": "Inset draws a smaller copy of a face inside that face, with a border of new faces around it. Push the smaller face in or pull it out and you have a door panel, a window or a drawer, which is how many doors, crates and walls in games get their detail.",
   "goal": {
@@ -256,7 +256,7 @@
       "fix": "The minus sign was missing. If the extrude is still running, press Enter first. Press Ctrl + Z once, then press E, type -0.04 and press Enter."
     },
     {
-      "problem": "You pressed E, then cancelled with right-click or Esc. The faces look the same as before, but new ones are still there, lying exactly on top of the old edges.",
+      "problem": "You pressed E, then canceled with right-click or Esc. The faces look the same as before, but new ones are still there, lying exactly on top of the old edges.",
       "fix": "Press Ctrl + Z until the extra faces are undone. If you noticed too late, press A in Edit Mode to select everything, then M and choose By Distance to merge the doubled points."
     },
     {
@@ -312,8 +312,8 @@
       "label": "Every panel is 0.06 m deep",
       "name": "Cupboard",
       "depth": 0.06,
-      "tolerance": 0.01,
-      "hint": "Press Ctrl + Z until the panels are flat again. Select all three inner faces, press E, type -0.06 and press Enter, so every panel gets the same depth. If you pressed E and cancelled it, see Common mistakes on the lesson page."
+      "tolerance": 0.005,
+      "hint": "Press Ctrl + Z until the panels are flat again. Select all three inner faces, press E, type -0.06 and press Enter, so every panel gets the same depth. If you pressed E and canceled it, see Common mistakes on the lesson page."
     }
   ],
   "hints": [

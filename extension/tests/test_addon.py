@@ -108,7 +108,7 @@ class AddonTests(unittest.TestCase):
         results = ui.current_results(bpy.context)
         self.assertEqual([r["ok"] for r in results], [True, True, True, False, True, True])
         self.assertEqual(results[3]["detail"], "Rests on 3 places, needs 4")
-        self.assertIn("Is a leg missing", results[3]["hint"])
+        self.assertIn("Is only one leg missing", results[3]["hint"])
 
     def test_check_correct_bench(self):
         scenes.make_bench()

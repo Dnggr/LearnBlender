@@ -129,7 +129,7 @@
     },
     {
       "id": "s13",
-      "text": "The underside of the foot has eight corners too. Turn the view until you see it from below and cut it in the same way. Now every face has four corners. Stuck? Lesson 2-10, clean topology.",
+      "text": "The underside of the foot has eight corners too. Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look at it from below. Cut it in the same way. Now every face has four corners. Stuck? Lesson 2-10, clean topology.",
       "key": "J",
       "menu": "Vertex > Connect Vertex Path",
       "model": "brazier",
@@ -532,7 +532,7 @@
       "faces": ["floor"],
       "make": [
         {
-          "text": "Go on until the edges are bevelled. Then press 1 for vertex select.",
+          "text": "Go on until the edges are beveled. Then press 1 for vertex select.",
           "keys": ["1"],
           "mode": "edit",
           "selectMode": "vertex",
@@ -589,7 +589,7 @@
       "fix": "Another face was selected. Press Ctrl + Z until the change is gone. Press 3, click the face you want and look at what is orange before you press E or I."
     },
     {
-      "problem": "You pressed E and cancelled with a right click. The model looks the same.",
+      "problem": "You pressed E and canceled with a right click. The model looks the same.",
       "fix": "The new faces are still there, squashed flat. Press Ctrl + Z until they are gone. Not sure? Press A, then M, and choose By Distance."
     },
     {
@@ -613,7 +613,7 @@
       "fix": "You don't need one here, because a cylinder is already the same on all sides. If you want to add something to one side and have it on the other too, you can use a Mirror modifier as in lesson 2-07. You may leave it on or apply it."
     }
   ],
-  "exercise": "Now make this brazier your own. You can keep the one you built with the plan and change it, or start again in a new file and shape it your way.\nThese things must be true:\n- It stands on the grid, 0.8 to 1.5 m high and 0.6 to 1.2 m wide.\n- It has a foot, a slim stem and a bowl that is open at the top and at least 0.1 m deep.\n- It is one piece with 500 faces or fewer, so that a game can show many of them. A Subdivision Surface goes over that fast, as you saw in lesson 2-09.\n- The mesh is clean, as in lesson 2-10. A Mirror modifier may stay on.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Brazier.\nThe rest is up to you: how many sides it has, round or square, bevels, rings on the stem, or points that rise from the rim.\nKeep the file, because you can use this brazier again in level 3.",
+  "exercise": "Now make this brazier your own. You can keep the one you built with the plan and change it, or start again in a new file and shape it your way.\nThese things must be true:\n- It stands on the grid, 0.8 to 1.5 m high and 0.6 to 1.2 m wide.\n- It has a foot, a slim stem and a bowl that is open at the top and at least 0.1 m deep.\n- It is one piece with 500 faces or fewer, so that a game can show many of them. A Subdivision Surface goes over that fast, as you saw in lesson 2-09.\n- The mesh is clean, as in lesson 2-10. A Mirror modifier may stay on.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Brazier.\nThe rest is up to you: how many sides it has, round or square, bevels, rings on the stem, or points that rise from the rim.\nSave the file, because you can use this brazier again in level 3.",
   "exerciseModel": "brazier",
   "checks": [
     {
@@ -646,7 +646,7 @@
         [-0.1607, -0.388, 1.1],
         [0.2217, 0.0918, 0.84]
       ],
-      "hint": "Lesson 3-01 hands out a finished brazier to practise materials on. In Object Mode, click that one and press Delete. Then click the brazier you built, press F2, type Brazier and press Enter."
+      "hint": "Lesson 3-01 hands out a finished brazier to practice materials on. In Object Mode, click that one and press Delete. Then click the brazier you built, press F2, type Brazier and press Enter."
     },
     {
       "rule": "scale_applied",

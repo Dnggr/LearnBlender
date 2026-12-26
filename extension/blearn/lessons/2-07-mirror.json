@@ -76,7 +76,7 @@
     },
     {
       "id": "s6",
-      "text": "Look at the new panel Mirror. In the row Axis, X is on. X runs from left to right, so the mirror stands in the middle. It goes through the object's origin, the small orange dot. Your half is open there, so the two halves touch.",
+      "text": "Look at the new panel. It is called Mirror, but a narrow panel shows only Mi. In the row Axis, X is on. X runs from left to right, so the mirror stands in the middle. It goes through the object's origin, the small orange dot. Your half is open there, so the two halves touch.",
       "menu": "Mirror panel > Axis",
       "model": "mirrored",
       "mode": "object",
@@ -503,7 +503,7 @@
       "fix": "In Object Mode, click the old trident and press Delete. Then click the new one, press F2 and name it Trident."
     }
   ],
-  "exercise": "Now build a trident, a spear with three prongs, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. Load a fresh starter half. Move the mouse back over it and press the period key on the numpad to see it from close by. The grip is the trident's handle.\n- Add a Mirror modifier and tick Clipping before you model anything. Model only the right half and let the mirror make the left.\n- Give it a cross bar that sticks out on both sides.\n- Give it three prongs that point up: one in the middle, on top of the handle, and one on each end of the cross bar. Leave a gap between them.\n- All three prongs are equally high and at least 0.2 m tall.\n- Leave the Mirror modifier on and don't apply it, because the checker looks at it.\n- Name the object Trident.",
+  "exercise": "Now build a trident, a spear with three prongs, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. The new file has closed the sidebar, so press N again. Load a fresh starter half. Move the mouse back over it and press the period key on the numpad to see it from close by. The grip is the trident's handle.\n- Add a Mirror modifier and tick Clipping before you model anything. Model only the right half and let the mirror make the left.\n- Give it a cross bar that sticks out on both sides.\n- Give it three prongs that point up: one in the middle, on top of the handle, and one on each end of the cross bar. Leave a gap between them.\n- All three prongs are equally high and at least 0.2 m tall.\n- Leave the Mirror modifier on and don't apply it, because the checker looks at it.\n- Name the object Trident.",
   "exerciseModel": "trident",
   "starter": "starter.blend",
   "checks": [

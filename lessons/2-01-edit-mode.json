@@ -280,7 +280,7 @@
         { "text": "Click the dot on the top corner at the far right.", "keys": ["Click"], "select": ["tip"] },
         { "text": "Press G, then Z, type 0.5 and press Enter.", "keys": ["G", "Z", "0.5", "Enter"], "model": "pointed", "main": true }
       ],
-      "how": "The tip is one vertex that you moved 0.5 m up before anything else. It stayed 0.5 m above its neighbour through the later steps, because those moved whole edges and faces by the same amount at each corner.",
+      "how": "The tip is one vertex that you moved 0.5 m up before anything else. It stayed 0.5 m above its neighbor through the later steps, because those moved whole edges and faces by the same amount at each corner.",
       "key": "G",
       "menu": "Mesh > Transform > Move",
       "step": "s7"
@@ -352,6 +352,10 @@
   ],
   "mistakes": [
     {
+      "problem": "You press G and then Z, and a round menu with Wireframe and Solid opens.",
+      "fix": "Nothing was selected, so G did not start a move. Z alone opens this menu. Press Esc to close it. Click the part again, look that it is highlighted, and only then press G and Z."
+    },
+    {
       "problem": "You press 1, 2 or 3 and the select mode does not change.",
       "fix": "These keys only switch the select mode in Edit Mode, with the mouse over the 3D viewport. If the box at the top left of the viewport says Object Mode, press Tab first. Use the number row above the letters. On the numpad, 1 and 3 show the model from the front and from the right instead. If that happened, drag with the middle mouse button to turn the view back."
     },
@@ -373,7 +377,7 @@
     },
     {
       "problem": "Other corners moved a little too, though you selected only one part.",
-      "fix": "Proportional Editing is on, a tool that drags the neighbours along. If the move is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and move the part again."
+      "fix": "Proportional Editing is on, a tool that drags the neighbors along. If the move is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and move the part again."
     },
     {
       "problem": "After you press 2 or 3, your selection is gone.",

@@ -226,7 +226,7 @@
       },
       {
         "id": "s17",
-        "text": "Now look straight at one side. Click View, then Viewpoint, then Front. You see the front of the house with its door, flat like a drawing. The text at the top left of the viewport says Front Orthographic. With a numpad, 1 does the same.",
+        "text": "Now look straight at one side. Click View, then Viewpoint, then Front. You see the front of the house, flat like a drawing. A box hides half of the door. The text at the top left of the viewport says Front Orthographic. With a numpad, 1 does the same.",
         "key": "Numpad 1",
         "menu": "View > Viewpoint > Front",
         "model": "yard",
@@ -6114,7 +6114,7 @@
       },
       {
         "id": "s10",
-        "text": "Go back to Blender and add a barrel. Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner, and set Location X to 3 m in its panel. The star is back in the title bar.",
+        "text": "Go back to Blender and add a barrel. Press Shift + A, go to Mesh and click Cylinder. It is still inside the crates. Click the name Add Cylinder in the bottom left corner, and set Location X to 3 m in its panel. The star is back in the title bar.",
         "key": "Shift + A",
         "menu": "Add > Mesh > Cylinder",
         "model": "three",
@@ -8783,7 +8783,7 @@
       {
         "rule": "file_saved",
         "label": "The stack is saved in a file",
-        "hint": "Move the mouse over the 3D viewport and press Ctrl + S. In the Blender File View window, click a folder that you will find again. Click the name field at the bottom, press Ctrl + A, type stack.blend and press Enter. Then click Save Blender File."
+        "hint": "Move the mouse over the 3D viewport and press Ctrl + S. In the Blender File View window, click a folder that you will find again. Click the name field at the bottom, press Ctrl + A, type my-stack.blend and press Enter. Then click Save Blender File."
       }
     ],
     "hints": [
@@ -9633,7 +9633,7 @@
             "main": true
           }
         ],
-        "how": "The tip is one vertex that you moved 0.5 m up before anything else. It stayed 0.5 m above its neighbour through the later steps, because those moved whole edges and faces by the same amount at each corner.",
+        "how": "The tip is one vertex that you moved 0.5 m up before anything else. It stayed 0.5 m above its neighbor through the later steps, because those moved whole edges and faces by the same amount at each corner.",
         "key": "G",
         "menu": "Mesh > Transform > Move",
         "step": "s7"
@@ -9964,6 +9964,10 @@
     ],
     "mistakes": [
       {
+        "problem": "You press G and then Z, and a round menu with Wireframe and Solid opens.",
+        "fix": "Nothing was selected, so G did not start a move. Z alone opens this menu. Press Esc to close it. Click the part again, look that it is highlighted, and only then press G and Z."
+      },
+      {
         "problem": "You press 1, 2 or 3 and the select mode does not change.",
         "fix": "These keys only switch the select mode in Edit Mode, with the mouse over the 3D viewport. If the box at the top left of the viewport says Object Mode, press Tab first. Use the number row above the letters. On the numpad, 1 and 3 show the model from the front and from the right instead. If that happened, drag with the middle mouse button to turn the view back."
       },
@@ -9985,7 +9989,7 @@
       },
       {
         "problem": "Other corners moved a little too, though you selected only one part.",
-        "fix": "Proportional Editing is on, a tool that drags the neighbours along. If the move is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and move the part again."
+        "fix": "Proportional Editing is on, a tool that drags the neighbors along. If the move is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and move the part again."
       },
       {
         "problem": "After you press 2 or 3, your selection is gone.",
@@ -10880,7 +10884,7 @@
       },
       {
         "problem": "After S the rings above and below changed size too, though you selected only one ring.",
-        "fix": "Proportional Editing is on, a tool that drags the neighbours along. If S is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and scale the ring again."
+        "fix": "Proportional Editing is on, a tool that drags the neighbors along. If S is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and scale the ring again."
       },
       {
         "problem": "After S and Shift + Z you see only thin lines, and you can look through the post.",
@@ -11739,7 +11743,7 @@
     ],
     "mistakes": [
       {
-        "problem": "You pressed E, then cancelled with right-click or Esc. The legs look gone, but the new faces are still there, lying exactly on top of the old edges.",
+        "problem": "You pressed E, then canceled with right-click or Esc. The legs look gone, but the new faces are still there, lying exactly on top of the old edges.",
         "fix": "Press Ctrl + Z until the extra faces are undone. If you noticed too late, press A in Edit Mode to select everything, then M and choose By Distance to merge the doubled points."
       },
       {
@@ -11790,7 +11794,7 @@
         "label": "Rests on 4 feet of equal length",
         "name": "Bench",
         "count": 4,
-        "hint": "Is a leg missing, or is one longer or shorter than the others? Press Ctrl + Z until the legs are gone, select all four corner squares under the slab and extrude them in one go. If that also undid your backrest, make it again afterwards."
+        "hint": "Is only one leg missing? In Edit Mode, press 3, click its corner square under the slab and extrude it 0.7 m. Is one leg longer or shorter than the others? Press Ctrl + Z until the legs are gone, select all four corner squares under the slab and extrude them in one go. If that also undid your backrest, make it again afterwards."
       },
       {
         "rule": "top_coverage",
@@ -11846,7 +11850,7 @@
     "id": "2-04-inset",
     "level": 2,
     "order": 4,
-    "title": "Inset: a panelled door",
+    "title": "Inset: a paneled door",
     "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/face/inset_faces.html",
     "why": "Inset draws a smaller copy of a face inside that face, with a border of new faces around it. Push the smaller face in or pull it out and you have a door panel, a window or a drawer, which is how many doors, crates and walls in games get their detail.",
     "goal": {
@@ -12910,7 +12914,7 @@
         "fix": "The minus sign was missing. If the extrude is still running, press Enter first. Press Ctrl + Z once, then press E, type -0.04 and press Enter."
       },
       {
-        "problem": "You pressed E, then cancelled with right-click or Esc. The faces look the same as before, but new ones are still there, lying exactly on top of the old edges.",
+        "problem": "You pressed E, then canceled with right-click or Esc. The faces look the same as before, but new ones are still there, lying exactly on top of the old edges.",
         "fix": "Press Ctrl + Z until the extra faces are undone. If you noticed too late, press A in Edit Mode to select everything, then M and choose By Distance to merge the doubled points."
       },
       {
@@ -12966,8 +12970,8 @@
         "label": "Every panel is 0.06 m deep",
         "name": "Cupboard",
         "depth": 0.06,
-        "tolerance": 0.01,
-        "hint": "Press Ctrl + Z until the panels are flat again. Select all three inner faces, press E, type -0.06 and press Enter, so every panel gets the same depth. If you pressed E and cancelled it, see Common mistakes on the lesson page."
+        "tolerance": 0.005,
+        "hint": "Press Ctrl + Z until the panels are flat again. Select all three inner faces, press E, type -0.06 and press Enter, so every panel gets the same depth. If you pressed E and canceled it, see Common mistakes on the lesson page."
       }
     ],
     "hints": [
@@ -14066,10 +14070,10 @@
     "order": 6,
     "title": "Bevel: a stone block",
     "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/edge/bevel.html",
-    "why": "A bevel cuts a sharp edge away and puts a narrow face or a rounding in its place. No real object has perfectly sharp edges, so a bevelled edge catches the light the way a real one does, while a sharp edge makes a game model look fake.",
+    "why": "A bevel cuts a sharp edge away and puts a narrow face or a rounding in its place. No real object has perfectly sharp edges, so a beveled edge catches the light the way a real one does, while a sharp edge makes a game model look fake.",
     "goal": {
       "model": "seat",
-      "caption": "A stone seat with a round edge all the way round its top, bevelled out of a plain block."
+      "caption": "A stone seat with a round edge all the way round its top, beveled out of a plain block."
     },
     "steps": [
       {
@@ -14533,7 +14537,7 @@
             ]
           },
           {
-            "text": "Press Ctrl + B and type 0.05. All four edges are bevelled at once.",
+            "text": "Press Ctrl + B and type 0.05. All four edges are beveled at once.",
             "keys": [
               "Ctrl + B",
               "0.05"
@@ -14542,7 +14546,7 @@
             "main": true
           }
         ],
-        "how": "Two strips meet here in one clean line. That works because all four top edges were selected and bevelled in one go, so Blender could fit the strips to each other. Every face still has four corners.",
+        "how": "Two strips meet here in one clean line. That works because all four top edges were selected and beveled in one go, so Blender could fit the strips to each other. Every face still has four corners.",
         "key": "Ctrl + B",
         "menu": "Edge > Bevel Edges",
         "step": "s11"
@@ -14845,7 +14849,7 @@
       },
       {
         "problem": "The corners of the stone are cut off and the edges between them are still sharp.",
-        "fix": "You bevelled the vertices instead of the edges, with Ctrl + Shift + B or by pressing V while the bevel was running. Press Ctrl + Z until the stone is plain again. Then press Ctrl + B without Shift, type the width and press Enter."
+        "fix": "You beveled the vertices instead of the edges, with Ctrl + Shift + B or by pressing V while the bevel was running. Press Ctrl + Z until the stone is plain again. Then press Ctrl + B without Shift, type the width and press Enter."
       },
       {
         "problem": "After you typed the width, the stone turned into a tangle of faces that is larger than the stone was.",
@@ -14872,7 +14876,7 @@
         "fix": "In Object Mode, click the old block and press Delete. Then click the new one, press F2 and name it Block."
       }
     ],
-    "exercise": "Now bevel a whole stone, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the stone. Load a fresh starter stone. Turn it into a block for an old wall.\n- All twelve edges have a bevel, about 0.1 m wide. Flat or round, both are fine.\n- No face has more than four corners, and no face is missing.\n- Bevel the mesh itself, without a modifier.\n- If you resize the stone in Object Mode, apply the scale.\n- Name the object Block.",
+    "exercise": "Now bevel a whole stone, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the stone. The new file has closed the sidebar, so press N again. Load a fresh starter stone. Turn it into a block for an old wall.\n- All twelve edges have a bevel, about 0.1 m wide. Flat or round, both are fine.\n- No face has more than four corners, and no face is missing.\n- Bevel the mesh itself, without a modifier.\n- If you resize the stone in Object Mode, apply the scale.\n- Name the object Block.",
     "exerciseModel": "block",
     "starter": "starter.blend",
     "checks": [
@@ -14898,7 +14902,7 @@
         "rule": "no_intersecting_faces",
         "label": "No faces pass through each other",
         "name": "Block",
-        "hint": "The bevel is wider than the stone has room for, or the stone was bevelled twice. Press Ctrl + Z until the stone is plain again, or delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A to select everything and bevel it once. Type 0.1 for the width, with the decimal point in it, and press Enter. Name the stone Block when you are done."
+        "hint": "The bevel is wider than the stone has room for, or the stone was beveled twice. Press Ctrl + Z until the stone is plain again, or delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A to select everything and bevel it once. Type 0.1 for the width, with the decimal point in it, and press Enter. Name the stone Block when you are done."
       },
       {
         "rule": "no_sharp_edges",
@@ -15114,7 +15118,7 @@
       },
       {
         "id": "s6",
-        "text": "Look at the new panel Mirror. In the row Axis, X is on. X runs from left to right, so the mirror stands in the middle. It goes through the object's origin, the small orange dot. Your half is open there, so the two halves touch.",
+        "text": "Look at the new panel. It is called Mirror, but a narrow panel shows only Mi. In the row Axis, X is on. X runs from left to right, so the mirror stands in the middle. It goes through the object's origin, the small orange dot. Your half is open there, so the two halves touch.",
         "menu": "Mirror panel > Axis",
         "model": "mirrored",
         "mode": "object",
@@ -16176,7 +16180,7 @@
         "fix": "In Object Mode, click the old trident and press Delete. Then click the new one, press F2 and name it Trident."
       }
     ],
-    "exercise": "Now build a trident, a spear with three prongs, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. Load a fresh starter half. Move the mouse back over it and press the period key on the numpad to see it from close by. The grip is the trident's handle.\n- Add a Mirror modifier and tick Clipping before you model anything. Model only the right half and let the mirror make the left.\n- Give it a cross bar that sticks out on both sides.\n- Give it three prongs that point up: one in the middle, on top of the handle, and one on each end of the cross bar. Leave a gap between them.\n- All three prongs are equally high and at least 0.2 m tall.\n- Leave the Mirror modifier on and don't apply it, because the checker looks at it.\n- Name the object Trident.",
+    "exercise": "Now build a trident, a spear with three prongs, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. The new file has closed the sidebar, so press N again. Load a fresh starter half. Move the mouse back over it and press the period key on the numpad to see it from close by. The grip is the trident's handle.\n- Add a Mirror modifier and tick Clipping before you model anything. Model only the right half and let the mirror make the left.\n- Give it a cross bar that sticks out on both sides.\n- Give it three prongs that point up: one in the middle, on top of the handle, and one on each end of the cross bar. Leave a gap between them.\n- All three prongs are equally high and at least 0.2 m tall.\n- Leave the Mirror modifier on and don't apply it, because the checker looks at it.\n- Name the object Trident.",
     "exerciseModel": "trident",
     "starter": "starter.blend",
     "checks": [
@@ -17730,7 +17734,7 @@
       },
       {
         "id": "s5",
-        "text": "In the Properties editor at the bottom right of the window, click the wrench. The tab shows a panel called Subdivision. In it, Levels Viewport is 1, because you pressed Ctrl + 1. Each level cuts every face in four once more.",
+        "text": "In the Properties editor at the bottom right of the window, click the wrench. The tab shows a panel called Subdivision. In it, Levels Viewport is 1, because you pressed Ctrl + 1. A narrow panel cuts both names short. Each level cuts every face in four once more.",
         "key": "Left Click",
         "model": "sub1",
         "mode": "object",
@@ -18346,7 +18350,7 @@
         "fix": "The small faces have become your mesh. Press Ctrl + Z until the Subdivision panel is back and the mesh is simple again. If that is too far back, delete the object and load a fresh starter block."
       }
     ],
-    "exercise": "Now make a stone to sit on by the fire, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. Load a fresh starter block.\n- Give it a Subdivision Surface modifier with Levels Viewport 2, and shade it smooth.\n- The top and the underside are flat this time, each with a tight edge all the way round.\n- The sides stay round: seen from above, the stone is an oval without corners.\n- Leave the modifier on and don't apply it, because the checker looks at it.\n- Name the object Stone.",
+    "exercise": "Now make a stone to sit on by the fire, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. The new file has closed the sidebar, so press N again. Load a fresh starter block.\n- Give it a Subdivision Surface modifier with Levels Viewport 2, and shade it smooth.\n- The top and the underside are flat this time, each with a tight edge all the way round.\n- The sides stay round: seen from above, the stone is an oval without corners.\n- Leave the modifier on and don't apply it, because the checker looks at it.\n- Name the object Stone.",
     "exerciseModel": "stone",
     "starter": "starter.blend",
     "checks": [
@@ -18386,7 +18390,7 @@
         "label": "Top and underside are flat, each with a tight edge",
         "name": "Stone",
         "axis": "Z",
-        "hint": "If the check for the modifier fails, fix that first. Then press Tab to enter Edit Mode. Put the mouse over one of the four short upright edges at the corners and press Ctrl + R, so that the yellow line lies level round the block. Click once, move the mouse up until the line is close to the top, and click again. Make a second cut the same way and move it down, close to the underside. A line you made before that is too far from the edge can stay. Press Tab when you are done."
+        "hint": "If the check for the modifier fails, fix that first. Then press Tab to enter Edit Mode. Put the mouse over one of the four short upright edges at the corners and press Ctrl + R, so that the yellow line lies level round the block. Click once, move the mouse up until the line is close to the top, and click again. Make a second cut the same way and move it down, close to the underside. Close means at most a sixth of the height of the block. A line you made before that is too far from the edge can stay. Press Tab when you are done."
       },
       {
         "rule": "round_sides",
@@ -19549,7 +19553,7 @@
           "inside_out",
           "sides"
         ],
-        "how": "Every face now shares its corners with its neighbours and shows its front to the outside. That is what people mean by a clean mesh: one closed skin without gaps, without faces that look inwards and without hidden extras.",
+        "how": "Every face now shares its corners with its neighbors and shows its front to the outside. That is what people mean by a clean mesh: one closed skin without gaps, without faces that look inwards and without hidden extras.",
         "step": "s27"
       },
       {
@@ -19624,7 +19628,7 @@
       },
       {
         "problem": "You pressed J, and the face still has too many corners.",
-        "fix": "Two corners next to each other already have an edge between them, so J cuts nothing. Two corners with only one corner between them cut off a triangle and leave a face with five corners. If that happened, press Ctrl + Z once. Click a corner, hold Shift and click a corner with two corners between them, and press J."
+        "fix": "Two corners next to each other already have an edge between them, so J cuts nothing. Two corners with only one corner between them cut off a triangle and leave a face with five corners. If that happened, press Ctrl + Z once. Click a corner, hold Shift and click a corner with two corners between them, and press J. If Blender says Could not connect vertices, one of the two points belongs to another face. Click the first corner again without Shift and start over."
       },
       {
         "problem": "You pressed F, and a line runs across the face, but the face is still one.",
@@ -19911,7 +19915,7 @@
         "a": "In Edit Mode press A, then M, and choose By Distance"
       },
       {
-        "q": "How can you test whether a face is joined to its neighbours?",
+        "q": "How can you test whether a face is joined to its neighbors?",
         "a": "Move it. If it comes off, it has points of its own. Then press Ctrl + Z."
       },
       {
@@ -20100,7 +20104,7 @@
       },
       {
         "id": "s13",
-        "text": "The underside of the foot has eight corners too. Turn the view until you see it from below and cut it in the same way. Now every face has four corners. Stuck? Lesson 2-10, clean topology.",
+        "text": "The underside of the foot has eight corners too. Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look at it from below. Cut it in the same way. Now every face has four corners. Stuck? Lesson 2-10, clean topology.",
         "key": "J",
         "menu": "Vertex > Connect Vertex Path",
         "model": "brazier",
@@ -20982,7 +20986,7 @@
         ],
         "make": [
           {
-            "text": "Go on until the edges are bevelled. Then press 1 for vertex select.",
+            "text": "Go on until the edges are beveled. Then press 1 for vertex select.",
             "keys": [
               "1"
             ],
@@ -21079,7 +21083,7 @@
         "fix": "Another face was selected. Press Ctrl + Z until the change is gone. Press 3, click the face you want and look at what is orange before you press E or I."
       },
       {
-        "problem": "You pressed E and cancelled with a right click. The model looks the same.",
+        "problem": "You pressed E and canceled with a right click. The model looks the same.",
         "fix": "The new faces are still there, squashed flat. Press Ctrl + Z until they are gone. Not sure? Press A, then M, and choose By Distance."
       },
       {
@@ -21103,7 +21107,7 @@
         "fix": "You don't need one here, because a cylinder is already the same on all sides. If you want to add something to one side and have it on the other too, you can use a Mirror modifier as in lesson 2-07. You may leave it on or apply it."
       }
     ],
-    "exercise": "Now make this brazier your own. You can keep the one you built with the plan and change it, or start again in a new file and shape it your way.\nThese things must be true:\n- It stands on the grid, 0.8 to 1.5 m high and 0.6 to 1.2 m wide.\n- It has a foot, a slim stem and a bowl that is open at the top and at least 0.1 m deep.\n- It is one piece with 500 faces or fewer, so that a game can show many of them. A Subdivision Surface goes over that fast, as you saw in lesson 2-09.\n- The mesh is clean, as in lesson 2-10. A Mirror modifier may stay on.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Brazier.\nThe rest is up to you: how many sides it has, round or square, bevels, rings on the stem, or points that rise from the rim.\nKeep the file, because you can use this brazier again in level 3.",
+    "exercise": "Now make this brazier your own. You can keep the one you built with the plan and change it, or start again in a new file and shape it your way.\nThese things must be true:\n- It stands on the grid, 0.8 to 1.5 m high and 0.6 to 1.2 m wide.\n- It has a foot, a slim stem and a bowl that is open at the top and at least 0.1 m deep.\n- It is one piece with 500 faces or fewer, so that a game can show many of them. A Subdivision Surface goes over that fast, as you saw in lesson 2-09.\n- The mesh is clean, as in lesson 2-10. A Mirror modifier may stay on.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Brazier.\nThe rest is up to you: how many sides it has, round or square, bevels, rings on the stem, or points that rise from the rim.\nSave the file, because you can use this brazier again in level 3.",
     "exerciseModel": "brazier",
     "checks": [
       {
@@ -21200,7 +21204,7 @@
             0.84
           ]
         ],
-        "hint": "Lesson 3-01 hands out a finished brazier to practise materials on. In Object Mode, click that one and press Delete. Then click the brazier you built, press F2, type Brazier and press Enter."
+        "hint": "Lesson 3-01 hands out a finished brazier to practice materials on. In Object Mode, click that one and press Delete. Then click the brazier you built, press F2, type Brazier and press Enter."
       },
       {
         "rule": "scale_applied",

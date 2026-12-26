@@ -463,7 +463,7 @@
       ],
       "models": ["stand", "repaired"],
       "faces": ["inside_out", "sides"],
-      "how": "Every face now shares its corners with its neighbours and shows its front to the outside. That is what people mean by a clean mesh: one closed skin without gaps, without faces that look inwards and without hidden extras.",
+      "how": "Every face now shares its corners with its neighbors and shows its front to the outside. That is what people mean by a clean mesh: one closed skin without gaps, without faces that look inwards and without hidden extras.",
       "step": "s27"
     },
     {
@@ -510,7 +510,7 @@
     },
     {
       "problem": "You pressed J, and the face still has too many corners.",
-      "fix": "Two corners next to each other already have an edge between them, so J cuts nothing. Two corners with only one corner between them cut off a triangle and leave a face with five corners. If that happened, press Ctrl + Z once. Click a corner, hold Shift and click a corner with two corners between them, and press J."
+      "fix": "Two corners next to each other already have an edge between them, so J cuts nothing. Two corners with only one corner between them cut off a triangle and leave a face with five corners. If that happened, press Ctrl + Z once. Click a corner, hold Shift and click a corner with two corners between them, and press J. If Blender says Could not connect vertices, one of the two points belongs to another face. Click the first corner again without Shift and start over."
     },
     {
       "problem": "You pressed F, and a line runs across the face, but the face is still one.",
@@ -595,7 +595,7 @@
   "cards": [
     { "q": "What are doubles?", "a": "Two points in the same place. They look like one, but the parts are not joined." },
     { "q": "How do you merge double points?", "a": "In Edit Mode press A, then M, and choose By Distance" },
-    { "q": "How can you test whether a face is joined to its neighbours?", "a": "Move it. If it comes off, it has points of its own. Then press Ctrl + Z." },
+    { "q": "How can you test whether a face is joined to its neighbors?", "a": "Move it. If it comes off, it has points of its own. Then press Ctrl + Z." },
     { "q": "Where do you see which faces look the wrong way?", "a": "Viewport Overlays > Face Orientation. The back of a face is red." },
     { "q": "Turn all faces outwards", "a": "Select everything with A, then press Shift + N" },
     { "q": "Why does a face that looks inwards matter in a game?", "a": "Most game engines draw only the front of a face, so you look straight through it" },

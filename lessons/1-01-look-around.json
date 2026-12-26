@@ -164,7 +164,7 @@
     },
     {
       "id": "s17",
-      "text": "Now look straight at one side. Click View, then Viewpoint, then Front. You see the front of the house with its door, flat like a drawing. The text at the top left of the viewport says Front Orthographic. With a numpad, 1 does the same.",
+      "text": "Now look straight at one side. Click View, then Viewpoint, then Front. You see the front of the house, flat like a drawing. A box hides half of the door. The text at the top left of the viewport says Front Orthographic. With a numpad, 1 does the same.",
       "key": "Numpad 1",
       "menu": "View > Viewpoint > Front",
       "model": "yard",
