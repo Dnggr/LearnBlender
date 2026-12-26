@@ -24,7 +24,7 @@ const STEPS: { title: string; body: React.ReactNode }[] = [
     title: "Install the file",
     body: (
       <>
-        Click the small down arrow at the top right, choose <Menu>Install from Disk</Menu> and pick the zip you downloaded.
+        Click the small down arrow after <Menu>Repositories</Menu> at the top right, choose <Menu>Install from Disk</Menu> and pick the zip you downloaded.
       </>
     ),
   },

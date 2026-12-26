@@ -1,5 +1,6 @@
 """Heads of few faces that grow out of one cube, for lesson 5-06 and the character after it."""
 
+import bmesh
 import bpy
 
 import growing
@@ -37,6 +38,11 @@ def eyeballs(plan, name="Eyes"):
         first = bpy.context.object
         bpy.ops.object.transform_apply(rotation=False, scale=False)
     first.name = name
+    bm = bmesh.new()
+    bm.from_mesh(first.data)
+    growing.sort_faces(bm)
+    bm.to_mesh(first.data)
+    bm.free()
     return first
 
 

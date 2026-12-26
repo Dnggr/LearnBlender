@@ -3493,6 +3493,19 @@ class SimpleShapeTests(unittest.TestCase):
         scenes.make_box(name="Big", size=(2, 2, 2), location=(9, 0, 0))
         self.assertEqual(self.nothing_else(copies={"Thing": 5}), (False, '"Big" does not belong here'))
 
+    def test_nothing_else_leaves_swapped_names_to_other_rules(self):
+        # The copy of the crate is "Barrel.001", because the crate has the name of the barrel.
+        scenes.make_box(name="Barrel")
+        scenes.make_box(name="Crate", size=(1, 1, 3), location=(3, 0, 0))
+        scenes.make_box(name="Barrel.001", location=(6, 0, 0))
+        both = {"names": ("Barrel", "Crate"), "copies": {"Crate": 1}}
+        self.assertEqual(self.nothing_else(**both), (True, ""))
+        scenes.make_box(name="Barrel.002", location=(9, 0, 0))
+        self.assertEqual(self.nothing_else(**both), (False, '"Barrel.002" does not belong here'))
+        # A real copy of the crate takes the place, so the other one is too many.
+        scenes.make_box(name="Crate.001", size=(1, 1, 3), location=(12, 0, 0))
+        self.assertEqual(self.nothing_else(**both)[0], False)
+
     def test_nothing_else_leaves_a_hidden_copy_to_alike_objects(self):
         scenes.make_box()
         copy = scenes.make_box(name="Copy", location=(3, 0, 0))

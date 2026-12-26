@@ -104,7 +104,8 @@
       "model": "yard",
       "mode": "object",
       "select": ["box_a", "box_b", "box_c", "box_d", "house"],
-      "active": "box_a"
+      "active": "box_a",
+      "closeup": ["house"]
     },
     {
       "id": "s13",
@@ -178,13 +179,14 @@
     },
     {
       "id": "s20",
-      "text": "Click View, then Frame Selected. With a numpad, press the full stop key. The box fills the view. Orbit now, and the view turns round the box and no longer round the house. Frame Selected does two things: it goes close to what is selected, and it makes that the middle of your orbit. The picture on this page stays where it is.",
+      "text": "Click View, then Frame Selected. With a numpad, press the full stop key. The box fills the view. Orbit now, and the view turns round the box and no longer round the house. Frame Selected does two things: it goes close to what is selected, and it makes that the middle of your orbit. The picture on this page goes there too.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "yard",
       "mode": "object",
       "select": ["box_a"],
-      "active": "box_a"
+      "active": "box_a",
+      "closeup": ["box_a"]
     },
     {
       "id": "s21",

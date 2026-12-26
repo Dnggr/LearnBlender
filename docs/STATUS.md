@@ -151,14 +151,12 @@ Checkers, right results that fail:
 
 - [ ] Clean topology and material slots: a model rotated, then resized along one axis, with both applied, fails. Rotated and applied alone passes now
 - [ ] Move, rotate, scale: for a crate scaled by a negative number, only the last sentence of the hint helps
-- [ ] Add objects: with the two names swapped, one extra message says "Barrel.001 does not belong here"
 - [ ] UV unwrap: Smart UV Project fails on purpose, and the lesson says so
 
 Code:
 
 - [ ] Lesson 1-04 and the level 1 project each have their own rules for the same three jobs (`objects_exist` and `objects_named`, `collection_holds` and `sorted_into`, `collections_shown` and `all_shown`); `_listed` is defined twice in `rules.py`
 - [ ] `useDeck.ts`, and `isDue` and `formatGap` in `srs.ts`, are used by no page
-- [ ] The site's extension page says "small down arrow at the top right"; Get Extensions has two, and the right one is after "Repositories"
 
 Other:
 

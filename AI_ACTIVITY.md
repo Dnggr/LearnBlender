@@ -593,3 +593,7 @@ Tested:
 - An object with more than one color can now have the orange line that shows it is selected. The crate in 3-02, the brazier in 8-01 and the chest in 8-02 use it.
 - In Edit Mode, the lines and points show only on the object that is edited, as in Blender. Lessons 3-02 and 8-01 use it.
 - The brazier project (2-11) shows the floor of the bowl from above when you cut it.
+- When two names are swapped, the check no longer says that one of the two objects "does not belong here".
+- The page about the extension now says exactly where the arrow for Install from Disk is.
+- Lesson 1-01 zooms in the picture too, where the step zooms.
+- The scripts of the fighter and the heads now give the same file each time they run. Before, points and faces had another order each time. Because of that, some poses in level 6 moved by up to 2 cm.

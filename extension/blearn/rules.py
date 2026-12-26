@@ -961,7 +961,8 @@ def nothing_else(context, names: list[str], copies: dict[str, int] | None = None
     `copies` says how many more objects may be alike one of them: {"Crate": 1} allows one
     copy of the crate, whatever its name. A hidden object counts too, because hiding is
     not deleting. A hidden copy that is allowed is not too many: `alike_objects` asks to
-    show it. While one of the names is missing or not a mesh, this says only that:
+    show it. With no copy of the crate, one of another named object counts: two names are
+    swapped then, which other rules say. While one of the names is missing or not a mesh, this says only that:
     nobody can tell yet which objects are too many. With `plain`, none of the named objects
     may have a modifier, because an Array shows more objects than the scene has.
     """
@@ -973,6 +974,9 @@ def nothing_else(context, names: list[str], copies: dict[str, int] | None = None
     for name, allowed in (copies or {}).items():
         alike = [*_alike(context, name)[1:], *_hidden_alike(context, name)]
         others = [obj for obj in alike if obj not in kept]
+        if not others:
+            # With two names swapped, the copy is alike the other one. The names are wrong then, not the copy.
+            others = [obj for other in names if other != name for obj in _alike(context, other)[1:] if obj not in kept]
         kept += others[:allowed]
     extra = [
         f'"{obj.name}"' if obj.visible_get(view_layer=context.view_layer) else f'"{obj.name}" (hidden)'

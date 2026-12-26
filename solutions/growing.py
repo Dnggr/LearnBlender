@@ -15,6 +15,17 @@ import common
 import facts
 
 
+def sort_faces(bm, number=lambda vert: vert.index):
+    """Puts the faces in the order of the numbers of their points.
+
+    Blender gives the new faces of an inset or a sphere another order each time it runs, so an export would never be the
+    same twice.
+    """
+    for place, face in enumerate(sorted(bm.faces, key=lambda face: sorted(number(vert) for vert in face.verts))):
+        face.index = place
+    bm.faces.sort()
+
+
 class Grown:
     def __init__(self, name: str, low, high, cuts, half=False):
         """A block between two corners. `cuts` is how many lines go across it on X, Y and Z.
@@ -121,6 +132,7 @@ class Grown:
         if grew:
             top = {vert for face in bm.faces if face.select for vert in face.verts}
             below = {vert: [edge.other_vert(vert) for edge in vert.link_edges if edge.other_vert(vert) not in top] for vert in top}
+            grown = []
             for vert, joined in below.items():
                 if not joined:
                     continue
@@ -129,7 +141,10 @@ class Grown:
                 number = min(self.placed, key=lambda known: (self.placed[known] - joined[0].co).length)
                 if (self.placed[number] - joined[0].co).length > 1e-5:
                     common.fail(f"{self.name}: the point under a new one has moved")
-                joined[0][layer] = number
+                grown.append((number, tuple(round(value, 5) for value in vert.co), vert, joined[0]))
+            # A set of points has another order each time Blender runs, so they are sorted: the export is then the same.
+            for number, _place, vert, under in sorted(grown, key=lambda one: one[:2]):
+                under[layer] = number
                 vert[layer] = len(self.parents)
                 self.parents.append(number)
         self.placed = {vert[layer]: vert.co.copy() for vert in bm.verts}
@@ -192,7 +207,13 @@ class Grown:
         """Back to Object Mode. `faces` and `groups` are those of the site, with the numbers of the points."""
         bm = self.edit()
         numbers, parts = bm.verts.layers.int["number"], bm.faces.layers.int["part"]
-        self.faces = [[vert[numbers] for vert in face.verts] for face in bm.faces]
+        sort_faces(bm, lambda vert: vert[numbers])
+        bmesh.update_edit_mesh(self.obj.data)
+        self.faces = []
+        for face in bm.faces:
+            ring = [vert[numbers] for vert in face.verts]
+            first = ring.index(min(ring))
+            self.faces.append(ring[first:] + ring[:first])
         self.groups = {}
         for number, face in enumerate(bm.faces):
             self.groups.setdefault(self.parts[face[parts]], []).append(number)
