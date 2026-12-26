@@ -129,7 +129,7 @@
     },
     {
       "id": "s14",
-      "text": "In that panel, double-click the Width field, type 0.1 and press Enter. The round edge gets twice as wide, without a new bevel.",
+      "text": "In that panel, click the middle of the number beside Width, type 0.1 and press Enter. The round edge gets twice as wide, without a new bevel.",
       "menu": "Bevel panel > Width",
       "model": "seat",
       "mode": "edit",
@@ -330,7 +330,7 @@
     },
     {
       "problem": "You pressed Ctrl + Z while the bevel was still running, and since then your round bevels come out flat.",
-      "fix": "A running bevel has its own keys, and there Z switches Profile Type to Custom, with or without Ctrl. Blender remembers that for your next bevels, until you start a new file. Make a bevel and keep it with Enter. Open the Bevel panel at the bottom left of the viewport, scroll to its end and click Superellipse. Next time, first end the running tool with Esc or Enter, and only then press Ctrl + Z."
+      "fix": "A running bevel has its own keys, and there Z switches Profile Type to Custom, with or without Ctrl. Blender remembers that for your next bevels, until you start a new file. Make a bevel and keep it with Enter. Open the Bevel panel at the bottom left of the viewport and scroll down to Profile Type. Click Superellipse. Next time, first end the running tool with Esc or Enter, and only then press Ctrl + Z."
     },
     {
       "problem": "The bevel is wider on one side of the edge than on the other.",

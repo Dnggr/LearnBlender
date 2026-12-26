@@ -14218,7 +14218,7 @@
       },
       {
         "id": "s14",
-        "text": "In that panel, double-click the Width field, type 0.1 and press Enter. The round edge gets twice as wide, without a new bevel.",
+        "text": "In that panel, click the middle of the number beside Width, type 0.1 and press Enter. The round edge gets twice as wide, without a new bevel.",
         "menu": "Bevel panel > Width",
         "model": "seat",
         "mode": "edit",
@@ -14868,7 +14868,7 @@
       },
       {
         "problem": "You pressed Ctrl + Z while the bevel was still running, and since then your round bevels come out flat.",
-        "fix": "A running bevel has its own keys, and there Z switches Profile Type to Custom, with or without Ctrl. Blender remembers that for your next bevels, until you start a new file. Make a bevel and keep it with Enter. Open the Bevel panel at the bottom left of the viewport, scroll to its end and click Superellipse. Next time, first end the running tool with Esc or Enter, and only then press Ctrl + Z."
+        "fix": "A running bevel has its own keys, and there Z switches Profile Type to Custom, with or without Ctrl. Blender remembers that for your next bevels, until you start a new file. Make a bevel and keep it with Enter. Open the Bevel panel at the bottom left of the viewport and scroll down to Profile Type. Click Superellipse. Next time, first end the running tool with Esc or Enter, and only then press Ctrl + Z."
       },
       {
         "problem": "The bevel is wider on one side of the edge than on the other.",
@@ -16319,7 +16319,7 @@
       },
       {
         "id": "s3",
-        "text": "Move the mouse back over the viewport. Click the drum, the round model, and press Delete. You only need the section now. You get a new drum when you load the starter file again in Your turn.",
+        "text": "Both models look small. Move the mouse back over the viewport and press the period key on the numpad (View > Frame Selected) to see them from close by. Then click the drum, the round one, and press Delete. You only need the section now. In Your turn you load a new drum.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "section",
@@ -16383,7 +16383,7 @@
       },
       {
         "id": "s7",
-        "text": "Click Add Modifier, go to Generate and click Array, the first entry. Don't take Array (Legacy), which is the older kind. Three sections stand in a row now, and the last ones reach out of the view. The first one is your mesh. The modifier makes the two others as copies.",
+        "text": "Click Add Modifier, go to Generate and click Array, the first entry. Not Array (Legacy), the older kind. Three sections stand in a row now, partly outside the view. The first one is your mesh, the others are copies. Leave the colored arrows and rings alone. Dragging them changes the row.",
         "menu": "Add Modifier > Generate > Array",
         "model": "three",
         "mode": "object",
@@ -16446,7 +16446,7 @@
       },
       {
         "id": "s9",
-        "text": "In the Array panel, find Offset with the numbers X, Y and Z. Each copy moves by X times the length of your section. Double-click the 1 of X, type 1.5 and press Enter. Now gaps open between the sections.",
+        "text": "In the Array panel, find Offset with the numbers X, Y and Z. Each copy moves by X times the length of your section. Click the middle of the 1 beside X, type 1.5 and press Enter. Now gaps open between the sections.",
         "menu": "Array panel > Offset",
         "model": "apart",
         "mode": "object",
@@ -16503,7 +16503,7 @@
       },
       {
         "id": "s10",
-        "text": "Just above those numbers, click the button Offset. The numbers are called Translation now, and they count in meters. X says 1 m, so each copy starts 1 m after the one before it. Your section is 0.5 m long, so the gaps are 0.5 m wide.",
+        "text": "Just above those numbers are three buttons. Their names may be cut off. Click the one in the middle, Offset. The numbers are called Translation now, and they count in meters. X says 1 m, so each copy starts 1 m after the one before it. Your section is 0.5 m long, so the gaps are 0.5 m wide.",
         "menu": "Array panel > Offset",
         "model": "metres",
         "mode": "object",
@@ -16560,7 +16560,7 @@
       },
       {
         "id": "s11",
-        "text": "Double-click the number of X under Translation, type 0.5 and press Enter. That is exactly the length of a section, so the sections touch again.",
+        "text": "Click the middle of the number beside Translation X, type 0.5 and press Enter. That is exactly the length of a section, so the sections touch again.",
         "menu": "Array panel > Translation",
         "model": "three",
         "mode": "object",
@@ -16617,7 +16617,7 @@
       },
       {
         "id": "s12",
-        "text": "Now make the fence longer. Double-click the number beside Count, type 5 and press Enter. Count is the number of sections in the row, with your own. The fence is now 2.5 m long.",
+        "text": "Now make the fence longer. Click the middle of the number beside Count, type 5 and press Enter. Count is the number of sections in the row, with your own. The fence is now 2.5 m long.",
         "menu": "Array panel > Count",
         "model": "five",
         "mode": "object",
@@ -16724,7 +16724,7 @@
       },
       {
         "id": "s16",
-        "text": "The top of your section has three faces. Click the square one in the middle. Is it too small to hit? Roll the mouse wheel away from you to go closer.",
+        "text": "Press A to select your whole section, then the period key on the numpad (View > Frame Selected). Now only your own section fills the view, and the colored rings are out of the way. Its top has three faces. Click the square one in the middle.",
         "key": "Left Click",
         "model": "five",
         "mode": "edit",
@@ -16759,7 +16759,7 @@
       },
       {
         "id": "s18",
-        "text": "Press Tab to go back to Object Mode. The fence looks like one model, but it is not joined yet. Where two sections meet, each one has its own points, and they lie in the same place.",
+        "text": "Press Tab to go back to Object Mode, then the period key on the numpad to see the whole fence. It looks like one model, but it is not joined yet. Where two sections meet, each one has its own points, and they lie in the same place.",
         "key": "Tab",
         "model": "posts",
         "mode": "object",
@@ -17403,6 +17403,10 @@
     ],
     "mistakes": [
       {
+        "problem": "You typed 5 beside Count and now there are 35 sections, or another number came out wrong.",
+        "fix": "You clicked the number twice. The first click selects the old number, the second lets go of it, and then you type behind it. Click the middle of the number once, type the right number and press Enter."
+      },
+      {
         "problem": "The Array panel looks different. It has Fit Type and a box called Relative Offset.",
         "fix": "You chose Array (Legacy), the older kind. Put the mouse over its panel and press X to remove it. Then choose Add Modifier > Generate > Array, the first entry in that menu."
       },
@@ -17412,7 +17416,7 @@
       },
       {
         "problem": "The copies push into each other, or there are gaps between them.",
-        "fix": "In the Array panel, click Relative in the row of three buttons. Under Offset, set the number for the direction of the row to 1 and the two others to 0. Each copy then moves by exactly one length of your piece."
+        "fix": "In the Array panel, click Relative, the first of the three buttons. Under Offset, set the number for the direction of the row to 1 and the two others to 0. Each copy then moves by exactly one length of your piece."
       },
       {
         "problem": "You typed the length of your piece under Translation, and there are still gaps or overlaps.",
@@ -17447,7 +17451,7 @@
         "fix": "In Object Mode, click the old column and press Delete. Then click the new one, press F2 and name it Column."
       }
     ],
-    "exercise": "Now build a column for the arena, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete. Load the starter file. This time click the section and press Delete, then click the drum.\nThe drum is one piece of a column. It is open at the top and at the bottom, because the next drum joins on there.\n- Use an Array modifier to stand 4 drums on top of each other, yours and three copies.\n- Each drum stands exactly on the one below it, with no gap and no overlap.\n- The column is one piece.\n- Don't change the drum itself, and don't make copies by hand.\n- Leave the Array modifier on and don't apply it, because the checker looks at it.\n- Name the object Column.\nThe top and the bottom of the column stay open, and that is fine here.",
+    "exercise": "Now build a column for the arena, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete. Load the starter file. Both models look small, so move the mouse back over the viewport and press the period key on the numpad. This time click the section and press Delete, then click the drum.\nThe drum is one piece of a column. It is open at the top and at the bottom, because the next drum joins on there.\n- Use an Array modifier to stand 4 drums on top of each other, yours and three copies.\n- Each drum stands exactly on the one below it, with no gap and no overlap.\n- The column is one piece.\n- Don't change the drum itself, and don't make copies by hand.\n- Leave the Array modifier on and don't apply it, because the checker looks at it.\n- Name the object Column.\nThe top and the bottom of the column stay open, and that is fine here.",
     "exerciseModel": "column",
     "starter": "starter.blend",
     "checks": [
@@ -17620,14 +17624,14 @@
         "label": "Has one Array modifier, switched on, with Count 4",
         "name": "Column",
         "count": 4,
-        "hint": "If the line above talks about Count, double-click the number beside Count in the Array panel, type 4 and press Enter. If you applied the modifier, press Ctrl + Z until its panel is back. If that is too far back, start a new file, load the starter file again and add the modifier to the new drum. If you never added one, or made the copies by hand, delete the copies, click the drum, click the wrench in the Properties editor and choose Add Modifier > Generate > Array. For anything else, do what the line above says."
+        "hint": "If the line above talks about Count, click the middle of the number beside Count in the Array panel, type 4 and press Enter. If you applied the modifier, press Ctrl + Z until its panel is back. If that is too far back, start a new file, load the starter file again and add the modifier to the new drum. If you never added one, or made the copies by hand, delete the copies, click the drum, click the wrench in the Properties editor and choose Add Modifier > Generate > Array. For anything else, do what the line above says."
       },
       {
         "rule": "array_in_a_row",
         "label": "Each drum stands exactly on the one below it",
         "name": "Column",
         "axis": "Z",
-        "hint": "If the check above this one fails, fix that first. Then look at the row of three buttons in the Array panel and click Relative. Under Offset, double-click the number of X, type 0 and press Enter. Set Y to 0 in the same way, and Z to 1. Each copy then moves straight up by exactly one drum, whatever size the drum has."
+        "hint": "If the check above this one fails, fix that first. Then click Relative in the Array panel, the first of the three buttons. Click the middle of the number beside Offset X, type 0 and press Enter. Set Y to 0 in the same way, and Z to 1. Each copy then moves straight up by exactly one drum, whatever size the drum has."
       },
       {
         "rule": "array_one_piece",
@@ -17645,7 +17649,7 @@
     "hints": [
       "A column is one drum repeated upwards. The modifier makes the copies, so you only say how many there are and where each one goes. Up is Z.",
       "Add the Array modifier to the drum and set Count to 4. A new array moves each copy along X, so the drums stand side by side at first. Move them along Z instead: X must be 0, and Z must be exactly one drum. Then tick Merge, so the drums become one piece.",
-      "Click the drum. Click the wrench in the Properties editor and choose Add Modifier > Generate > Array. Double-click the number beside Count, type 4 and press Enter. Under Offset, double-click the number of X, type 0 and press Enter. Double-click the number of Z, type 1 and press Enter. Tick the box in front of Merge, near the bottom of the panel. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected) to see the whole column. Press F2, type Column and press Enter. Don't apply the modifier."
+      "Click the drum. Click the wrench in the Properties editor and choose Add Modifier > Generate > Array. Click the middle of the number beside Count, type 4 and press Enter. Click the middle of the number beside Offset X, type 0 and press Enter. Set Z to 1 in the same way. Tick the box in front of Merge, near the bottom of the panel. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected) to see the whole column. Press F2, type Column and press Enter. Don't apply the modifier."
     ],
     "cards": [
       {
@@ -18317,7 +18321,7 @@
       },
       {
         "problem": "You set Levels Viewport to 5 or 6, and Blender became slow.",
-        "fix": "Each level makes four times as many faces. Level 6 makes more than four thousand faces of each face of yours. In the Subdivision panel, double-click the number beside Levels Viewport, type 2 and press Enter. If you changed Render too, set it to 2 the same way."
+        "fix": "Each level makes four times as many faces. Level 6 makes more than four thousand faces of each face of yours. In the Subdivision panel, click the middle of the number beside Levels Viewport, type 2 and press Enter. If you changed Render too, set it to 2 the same way."
       },
       {
         "problem": "You chose Shade Smooth, but the model has no Subdivision Surface modifier, or its level is 0. The flat sides look stained, with dark and light smears across them.",
@@ -18325,7 +18329,7 @@
       },
       {
         "problem": "You pressed Ctrl + 3. Levels Viewport is now 3, but Render is still 2.",
-        "fix": "A finished picture would be rougher than what you see while you work. Press Ctrl + 2 with the mouse over the model to go back to 2. If you really want 3, double-click the number beside Render, type 3 and press Enter, so that both are the same."
+        "fix": "A finished picture would be rougher than what you see while you work. Press Ctrl + 2 with the mouse over the model to go back to 2. If you really want 3, click the middle of the number beside Render, type 3 and press Enter, so that both are the same."
       },
       {
         "problem": "The yellow line of Ctrl + R runs along the block, from end to end, and not round it.",
@@ -18366,7 +18370,7 @@
         "rule": "subdivision_modifier",
         "label": "Has one Subdivision Surface modifier, switched on, with Levels Viewport 2 or 3 and Render the same",
         "name": "Stone",
-        "hint": "Click the wrench in the Properties editor to see the modifier. If there is no Subdivision panel, press Tab until you are in Object Mode, put the mouse over the stone and press Ctrl + 2 on the number row. For anything else, do what the line above says. To change a number in the panel, double-click it, type the new number and press Enter."
+        "hint": "Click the wrench in the Properties editor to see the modifier. If there is no Subdivision panel, press Tab until you are in Object Mode, put the mouse over the stone and press Ctrl + 2 on the number row. For anything else, do what the line above says. To change a number in the panel, click the middle of it, type the new number and press Enter."
       },
       {
         "rule": "faces_at_most",

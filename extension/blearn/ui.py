@@ -19,6 +19,8 @@ EXT_VERSION = tomllib.loads(_MANIFEST.read_text(encoding="utf-8"))["version"]
 
 # The last Check. Memory only, so nothing is saved into the user's file.
 _last_results: dict | None = None
+# The lesson the learner picked. Blender forgets it when a file is opened or started new.
+_picked_lesson: str | None = None
 
 
 def current_results(context) -> list[dict] | None:
@@ -34,14 +36,19 @@ def _set_last_results(value: dict | None):
 
 
 def _on_lesson_change(window_manager, _context):
+    global _picked_lesson
+    _picked_lesson = window_manager.blearn_lesson
     if _last_results and _last_results["lesson_id"] != window_manager.blearn_lesson:
         _set_last_results(None)
 
 
 @persistent  # without this, Blender drops the handler when a file is opened
 def _on_file_load(*_args):
-    """Results describe the file they were checked in, not the one just opened."""
+    """Keep the lesson. Results describe the file they were checked in, not the one just opened."""
     _set_last_results(None)
+    window_manager = bpy.context.window_manager
+    if _picked_lesson and window_manager.blearn_lesson != _picked_lesson:
+        window_manager.blearn_lesson = _picked_lesson
 
 
 def _selected_lesson(context) -> dict | None:
@@ -296,8 +303,10 @@ def register():
 
 
 def unregister():
+    global _picked_lesson
     if _on_file_load in bpy.app.handlers.load_post:
         bpy.app.handlers.load_post.remove(_on_file_load)
     del bpy.types.WindowManager.blearn_lesson
     _unregister_classes()
     _set_last_results(None)
+    _picked_lesson = None

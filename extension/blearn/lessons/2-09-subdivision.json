@@ -351,7 +351,7 @@
     },
     {
       "problem": "You set Levels Viewport to 5 or 6, and Blender became slow.",
-      "fix": "Each level makes four times as many faces. Level 6 makes more than four thousand faces of each face of yours. In the Subdivision panel, double-click the number beside Levels Viewport, type 2 and press Enter. If you changed Render too, set it to 2 the same way."
+      "fix": "Each level makes four times as many faces. Level 6 makes more than four thousand faces of each face of yours. In the Subdivision panel, click the middle of the number beside Levels Viewport, type 2 and press Enter. If you changed Render too, set it to 2 the same way."
     },
     {
       "problem": "You chose Shade Smooth, but the model has no Subdivision Surface modifier, or its level is 0. The flat sides look stained, with dark and light smears across them.",
@@ -359,7 +359,7 @@
     },
     {
       "problem": "You pressed Ctrl + 3. Levels Viewport is now 3, but Render is still 2.",
-      "fix": "A finished picture would be rougher than what you see while you work. Press Ctrl + 2 with the mouse over the model to go back to 2. If you really want 3, double-click the number beside Render, type 3 and press Enter, so that both are the same."
+      "fix": "A finished picture would be rougher than what you see while you work. Press Ctrl + 2 with the mouse over the model to go back to 2. If you really want 3, click the middle of the number beside Render, type 3 and press Enter, so that both are the same."
     },
     {
       "problem": "The yellow line of Ctrl + R runs along the block, from end to end, and not round it.",
@@ -400,7 +400,7 @@
       "rule": "subdivision_modifier",
       "label": "Has one Subdivision Surface modifier, switched on, with Levels Viewport 2 or 3 and Render the same",
       "name": "Stone",
-      "hint": "Click the wrench in the Properties editor to see the modifier. If there is no Subdivision panel, press Tab until you are in Object Mode, put the mouse over the stone and press Ctrl + 2 on the number row. For anything else, do what the line above says. To change a number in the panel, double-click it, type the new number and press Enter."
+      "hint": "Click the wrench in the Properties editor to see the modifier. If there is no Subdivision panel, press Tab until you are in Object Mode, put the mouse over the stone and press Ctrl + 2 on the number row. For anything else, do what the line above says. To change a number in the panel, click the middle of it, type the new number and press Enter."
     },
     {
       "rule": "faces_at_most",

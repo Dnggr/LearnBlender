@@ -344,6 +344,11 @@ class AddonTests(unittest.TestCase):
                 self.assertIsNone(ui.current_results(bpy.context))
                 self.assertFalse(bpy.ops.blearn.send_to_site.poll())
 
+    def test_a_new_file_keeps_the_lesson(self):
+        # An exercise says "start a new Blender file, load a fresh starter": it must be the same lesson.
+        bpy.ops.wm.read_homefile()
+        self.assertEqual(bpy.context.window_manager.blearn_lesson, LESSON_ID)
+
     def test_unregister_removes_the_file_load_handler(self):
         handlers = bpy.app.handlers.load_post
         self.assertEqual(handlers[:].count(ui._on_file_load), 1)
