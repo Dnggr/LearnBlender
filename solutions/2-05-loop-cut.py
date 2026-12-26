@@ -441,7 +441,7 @@ def expect(what, found, wanted):
 
 
 def prove_select_mode(start, after_cut, after_3):
-    """Cut the board from a select mode. Checks how many edges and faces are selected afterwards.
+    """Cut the board from a select mode. Checks how many edges and faces are selected afterward.
 
     When the slide ends in a window, Blender goes back to vertex select if the cut
     started there, but not to face select (transformops_loopsel_hack in its source).

@@ -1579,13 +1579,13 @@ class RampTests(unittest.TestCase):
 
     def test_edge_moved_down_and_into_the_block_is_bent(self):
         """The leaning side points up more than the slope, but it is not the whole top."""
-        for inwards in (0.3, 0.9):
-            with self.subTest(inwards):
+        for inward in (0.3, 0.9):
+            with self.subTest(inward):
                 scenes.reset()
                 block = scenes.make_ramp()
                 for vert in block.data.vertices:
                     if abs(vert.co.z - 0.2) < 1e-5:
-                        vert.co.y += inwards
+                        vert.co.y += inward
                 self.assertEqual(self.slope(), (False, BENT_TOP))
 
     def test_a_side_moved_with_its_bottom_edge(self):
@@ -2035,8 +2035,8 @@ class BevelTests(unittest.TestCase):
 
 
 DOUBLES = "Some points lie on top of each other, so there are more than you see"
-SOME_INWARD = "Some faces look inwards, with their back to the outside"
-ALL_INWARD = "All faces look inwards, so the model is inside out"
+SOME_INWARD = "Some faces look inward, with their back to the outside"
+ALL_INWARD = "All faces look inward, so the model is inside out"
 HOLE = "The surface has a hole or a gap in it"
 CROWDED = (
     "More than two faces meet at some edges, "

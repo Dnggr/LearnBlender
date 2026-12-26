@@ -7,7 +7,7 @@
   "why": "A model can look right and still be broken. Some parts only touch and are not joined. Some faces look the wrong way. Some faces have too many corners. In a game such a model shows gaps and holes that you can see through, and Blender's own tools stop halfway across it.",
   "goal": {
     "model": "repaired",
-    "caption": "The stone stand of a brazier, repaired. It is one piece, every face looks outwards, and every face has four corners."
+    "caption": "The stone stand of a brazier, repaired. It is one piece, every face looks outward, and every face has four corners."
   },
   "steps": [
     {
@@ -143,7 +143,7 @@
     },
     {
       "id": "s13",
-      "text": "Every face has a front and a back, and the front should look outwards. At the top right of the viewport, find the button with two overlapping circles. Click the small arrow to the right of it. The panel Viewport Overlays opens.",
+      "text": "Every face has a front and a back, and the front should look outward. At the top right of the viewport, find the button with two overlapping circles. Click the small arrow to the right of it. The panel Viewport Overlays opens.",
       "menu": "Viewport Overlays",
       "model": "broken",
       "mode": "edit",
@@ -191,7 +191,7 @@
     },
     {
       "id": "s17",
-      "text": "Press Shift + N. Blender works out which side is the outside and turns every selected face that looks inwards. No face of the stand is red any more. The bowl keeps its red faces, because you did not select it.",
+      "text": "Press Shift + N. Blender works out which side is the outside and turns every selected face that looks inward. No face of the stand is red any more. The bowl keeps its red faces, because you did not select it.",
       "key": "Shift + N",
       "menu": "Mesh > Normals > Recalculate Outside",
       "model": "broken",
@@ -348,7 +348,7 @@
     },
     {
       "id": "red",
-      "label": "Faces that look inwards",
+      "label": "Faces that look inward",
       "at": [0.24, -0.1386, 0.5],
       "also": [
         [-0.307, 0.178, 0.56], [0.24, -0.1386, 0.3], [0.2, -0.2078, 0.325], [0.28, -0.0693, 0.325]
@@ -361,7 +361,7 @@
     },
     {
       "id": "turn",
-      "label": "Turn the faces outwards",
+      "label": "Turn the faces outward",
       "at": [0, -0.433, 0],
       "also": [
         [0, -0.355, 0.075], [0.1, -0.355, 0.075], [-0.1, -0.355, 0.075]
@@ -371,7 +371,7 @@
       "make": [
         { "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "active": "stand", "selectMode": "vertex", "select": [], "closeup": ["top", "inside_out", "sides", "under"], "inwards": ["inside_out", "bowl_inside_out"] },
         { "text": "Press A to select everything.", "keys": ["A"], "select": ["top", "inside_out", "sides", "under"], "together": true },
-        { "text": "Press Shift + N to turn the front of every face outwards. The red goes away.", "keys": ["Shift + N"], "inwards": ["bowl_inside_out"], "main": true }
+        { "text": "Press Shift + N to turn the front of every face outward. The red goes away.", "keys": ["Shift + N"], "inwards": ["bowl_inside_out"], "main": true }
       ],
       "how": "Shift + N looks at each joined piece and works out which side is its outside. Then it turns the selected faces that disagree. That is why you merge the double points first: a part that only lies against the rest is judged alone and can come out wrong.",
       "key": "Shift + N",
@@ -463,7 +463,7 @@
       ],
       "models": ["stand", "repaired"],
       "faces": ["inside_out", "sides"],
-      "how": "Every face now shares its corners with its neighbors and shows its front to the outside. That is what people mean by a clean mesh: one closed skin without gaps, without faces that look inwards and without hidden extras.",
+      "how": "Every face now shares its corners with its neighbors and shows its front to the outside. That is what people mean by a clean mesh: one closed skin without gaps, without faces that look inward and without hidden extras.",
       "step": "s27"
     },
     {
@@ -502,7 +502,7 @@
     },
     {
       "problem": "The whole model is red with Face Orientation on.",
-      "fix": "All faces look inwards. That is what Shift + Ctrl + N does. Press A, then press Shift + N without Ctrl."
+      "fix": "All faces look inward. That is what Shift + Ctrl + N does. Press A, then press Shift + N without Ctrl."
     },
     {
       "problem": "You deleted the red faces, and now there are holes.",
@@ -525,7 +525,7 @@
       "fix": "That is a loose part. A tool or a delete often leaves one behind. Press A to select everything and choose Mesh > Clean Up > Delete Loose. It removes only points and edges that no face uses."
     }
   ],
-  "exercise": "Now repair the bowl, without step-by-step help. It still stands to the right of your stand, just out of view. Zoom out with the mouse wheel until you see it, and click it in Object Mode.\nIt has the same three kinds of fault, in other places:\n- double points\n- faces that look inwards\n- a face with more than four corners\nRepair all three. Look inside the bowl too: you can turn the view in Blender again, with the middle mouse button.\nDon't delete or move any part of the bowl. If you resize it in Object Mode, apply the scale. Name the object Bowl.",
+  "exercise": "Now repair the bowl, without step-by-step help. It still stands to the right of your stand, just out of view. Zoom out with the mouse wheel until you see it, and click it in Object Mode.\nIt has the same three kinds of fault, in other places:\n- double points\n- faces that look inward\n- a face with more than four corners\nRepair all three. Look inside the bowl too: you can turn the view in Blender again, with the middle mouse button.\nDon't delete or move any part of the bowl. If you resize it in Object Mode, apply the scale. Name the object Bowl.",
   "exerciseModel": "bowl",
   "starter": "starter.blend",
   "exerciseContinues": true,
@@ -564,7 +564,7 @@
     },
     {
       "rule": "faces_outward",
-      "label": "Every face looks outwards",
+      "label": "Every face looks outward",
       "name": "Bowl",
       "hint": "If there are double points too, merge them first. Then click the bowl and press Tab for Edit Mode. Press A to select everything and press Shift + N. To see which faces are wrong, tick Face Orientation in the Viewport Overlays panel. The wrong faces are red."
     },
@@ -597,8 +597,8 @@
     { "q": "How do you merge double points?", "a": "In Edit Mode press A, then M, and choose By Distance" },
     { "q": "How can you test whether a face is joined to its neighbors?", "a": "Move it. If it comes off, it has points of its own. Then press Ctrl + Z." },
     { "q": "Where do you see which faces look the wrong way?", "a": "Viewport Overlays > Face Orientation. The back of a face is red." },
-    { "q": "Turn all faces outwards", "a": "Select everything with A, then press Shift + N" },
-    { "q": "Why does a face that looks inwards matter in a game?", "a": "Most game engines draw only the front of a face, so you look straight through it" },
+    { "q": "Turn all faces outward", "a": "Select everything with A, then press Shift + N" },
+    { "q": "Why does a face that looks inward matter in a game?", "a": "Most game engines draw only the front of a face, so you look straight through it" },
     { "q": "What is an n-gon?", "a": "A face with more than four corners. Tools such as the loop cut stop at it." },
     { "q": "How do you find every face with more than four corners?", "a": "Select > Select All by Trait > Faces by Sides, then set Type to Greater Than" },
     { "q": "Cut a face between two of its corners", "a": "Select the two corners and press J" },

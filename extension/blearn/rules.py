@@ -550,7 +550,7 @@ def no_sharp_edges(
 
     A box turns 90 degrees at each of its 12 edges. A bevel leaves turns of 45
     degrees, or 60 where two bevels meet at a corner. Angles are measured in the
-    world, and an edge that points inwards counts like one that points outwards.
+    world, and an edge that points inward counts like one that points outward.
 
     With `min_width`, in metres, the surface may not turn that much within that
     distance either. A bevel that is too narrow to see then leaves its edge
@@ -752,8 +752,8 @@ def faces_outward(context, name: str, modifiers: bool = False) -> Result:
             return OK
         place = mesh_at(obj, bm, wrong, modifiers)
         if len(wrong) == len(faces):
-            return Fault("All faces look inwards, so the model is inside out", place)
-        return Fault("Some faces look inwards, with their back to the outside", place)
+            return Fault("All faces look inward, so the model is inside out", place)
+        return Fault("Some faces look inward, with their back to the outside", place)
 
 
 def no_holes(context, name: str, modifiers: bool = False) -> Result:
@@ -1924,7 +1924,7 @@ def _box(points: list[Vector]) -> tuple[Vector, Vector]:
 
 
 def _faces_beside(faces: dict) -> dict:
-    """At each edge of the faces of `_welded`: the faces there, and whether each runs along it upwards."""
+    """At each edge of the faces of `_welded`: the faces there, and whether each runs along it upward."""
     beside = {}
     for face, ring in faces.items():
         for a, b in zip(ring, ring[1:] + ring[:1]):
@@ -4330,7 +4330,7 @@ def slim_stem(
 
 
 def hollow_bowl(context, name: str, depth: float = 0.1, at_least: float = 0.15) -> Result:
-    """The top must be a hollow that is open upwards and `depth` metres deep, so that it can hold a fire.
+    """The top must be a hollow that is open upward and `depth` metres deep, so that it can hold a fire.
 
     Looks straight down at many places. A place is in the hollow when, `depth` above what is
     seen there, the model is all the way round it. The hollow must take up the share

@@ -87,11 +87,11 @@ def crate_mesh(name):
         after = (number + 1) % 4
         corners = (number, after, after + 4, number + 4)
         x = Vector(points[after]) - Vector(points[number])
-        inwards = Vector((0, 0, 1)).cross(x)
+        inward = Vector((0, 0, 1)).cross(x)
         first = len(points)
         for corner, along, up in zip(corners, (1, -1, -1, 1), (1, 1, -1, -1)):
             points.append(
-                tuple(Vector(points[corner]) + x * along * FRAME + Vector((0, 0, up * FRAME)) + inwards * SUNK)
+                tuple(Vector(points[corner]) + x * along * FRAME + Vector((0, 0, up * FRAME)) + inward * SUNK)
             )
         inner = tuple(range(first, first + 4))
         faces.append(inner)

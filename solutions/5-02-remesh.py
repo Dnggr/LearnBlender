@@ -75,7 +75,7 @@ SIDES = ((0, 0.36, 0.2), (0.34, 0.0, 0.05), (0.34, 0.2, 0.05))
 
 
 def soft(obj, places, times=6):
-    """Shift over the places where two parts meet: they are the ones that bend inwards."""
+    """Shift over the places where two parts meet: they are the ones that bend inward."""
     clay = sculpting.Clay(obj)
     for at in places:
         clay.smooth(at, 0.26, 0.9, times)

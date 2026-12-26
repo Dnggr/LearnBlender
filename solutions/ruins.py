@@ -1,7 +1,7 @@
 """The modular kit of level 9: the pieces that the arena of ruins is built from.
 
 Every piece is a closed mesh with one material, in meters, with a scale of 1. Its origin is in a bottom corner at the
-front, so a piece that stands on whole meters meets its neighbor. All detail goes inwards. A piece therefore fills
+front, so a piece that stands on whole meters meets its neighbor. All detail goes inward. A piece therefore fills
 exactly the box that its size says, and nothing sticks out into the piece beside it.
 
     wall = ruins.wall()                               a new object at the origin, that runs along X
@@ -47,7 +47,7 @@ def material(name: str = "Stone", color: str = STONE, roughness: float = 0.9):
 
 
 def new(name: str, bm, color: str = STONE, look: str = "Stone", turned: bool = True):
-    """An object from a mesh that is being built, in the open scene. Without `turned` the faces already look outwards."""
+    """An object from a mesh that is being built, in the open scene. Without `turned` the faces already look outward."""
     if turned:
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
@@ -83,8 +83,8 @@ def paneled(low, high, panels=()):
     bm.faces.new(back[::-1])
     joined(back, front)
     margin = depth = 0
-    for inwards, deep in panels:
-        for margin, depth in ((margin + inwards, depth), (margin + inwards, depth + deep)):
+    for inward, deep in panels:
+        for margin, depth in ((margin + inward, depth), (margin + inward, depth + deep)):
             inner = ring(margin, depth)
             joined(front, inner)
             front = inner
@@ -137,7 +137,7 @@ def prism(outline: list, front: float, back: float, slots: dict | None = None, p
     def ring(points, y):
         return [bm.verts.new((x, y, z)) for x, z in points]
 
-    def inwards(points, by):
+    def inward(points, by):
         """Every side moves in by the same distance, as Inset does it."""
         normals = []
         for a, b in sides:
@@ -157,7 +157,7 @@ def prism(outline: list, front: float, back: float, slots: dict | None = None, p
         bm.faces.new((near[a], far[a], far[b], near[b])).material_index = (slots or {}).get(a, 0)
     y = front
     for margin, depth in panels:
-        outline = inwards(outline, margin) if margin else outline
+        outline = inward(outline, margin) if margin else outline
         for y in (y, y + depth):
             inner = ring(outline, y)
             for a, b in sides:

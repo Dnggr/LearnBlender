@@ -368,7 +368,7 @@ Blender coordinates, in meters:
 ## Geometry Nodes: 9-05
 
 - The rules are in `extension/blearn/node_rules.py`. They look at what an object shows, with its instances, and not at its nodes, so another way to the same result passes. Only `nodes_modifier` asks for the modifier. The ground is the widest piece without an edge to the rest. Every other piece is a copy, whether it is an instance or real mesh after Realize Instances or Apply.
-- How a copy is turned and how large it is comes from comparing its points with those of the model, in their order. So `scatter_varied` and `scatter_upright` only see copies that have as many points and triangles as the model.
+- How a copy is turned and how large it is comes from comparing its points with those of the model, in their order. So `scatter_varied` and `scatter_upright` only see copies that have as many points and triangles as the model. A copy smaller than 0.12 of the largest is refused as too small to see (`TINY`).
 - The heights are measured against the triangles that Blender makes of the ground. A square that is not flat can be cut two ways, and Distribute Points on Faces uses Blender's cut. With the other one some tufts seem to float.
 - A face counts for Selection as soon as one of its corners is in the vertex group. So the group `Grass` of the starter has no corner of the path.
 - The FBX export leaves instances out without a word, and Apply without Realize Instances loses them too. `prove_facts` measures both in a real `.fbx`.
@@ -410,7 +410,7 @@ The site draws meshes only. `solutions/9-03-curves.py` shows a curve with what i
 - The steps cut an arched gate of 2 x 3 m into a wall of 4 x 0.5 x 4 m. The exercise is a tower wall of 4 x 1 x 6 m with two slits and a round window. The builders are in `solutions/ruins.py`: `gate_wall`, `gate_cutter`, `tower_wall`, `tower_cutters`, and `cut`, which adds the modifiers and applies them. The project of the level can import `gate_wall` and `tower_wall`.
 - The cutter stays in `build.json` after step 16, folded to a point. Its brown color is only there so that it stands out from the wall. From step 11 on it is in `wire` (see Build data).
 - `openings` looks through the wall with a grid of straight lines, about 4 cm apart. A line that meets nothing is open, and open cells side by side are one opening. So a live modifier and an applied one are the same, and a gate that touches the ground counts. The price: sizes are right to about 4 cm, and an opening that runs through the wall at a slant is seen smaller or not at all.
-- `opening_shape` knows a circle by how much of its box is open (0.79). A square has 1 and a diamond 0.5.
+- `opening_shape` knows a circle by how much of its box is open (0.79). A square has 1 and a diamond 0.5. With `on_top` all other openings must be lower. `kit_detail` ignores faces without an area, because a panel that was pushed out and back again leaves such rims.
 - A live Boolean does nothing in Edit Mode, unless the learner switches that on. Then `openings` finds none and says to press Tab.
 - `cutters_hidden` also finds a cutter whose modifier was applied: a mesh that goes through the wall and sticks out on both sides. A frame inside an opening is no cutter.
 - There is no check on n-gons. A flat face with many corners is fine in a game, and the text says when it is not: a wall that bends, or Subdivision Surface.

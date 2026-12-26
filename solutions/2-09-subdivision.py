@@ -685,10 +685,10 @@ def prove_checks(lesson):
     proofs.append(passes(lesson, "stone with two lines close to the top and two close to the underside"))
     loop_cut(build_stone(), Z, HEIGHT / 2)
     proofs.append(passes(lesson, "stone with one more level line, round its middle"))
-    # The cuts first and the modifier afterwards.
+    # The cuts first and the modifier afterward.
     stone = build_stone(levels=None, smooth=False)
     shade_smooth(press_ctrl(stone, 2))
-    proofs.append(passes(lesson, "stone cut first, with the modifier and the shading added afterwards"))
+    proofs.append(passes(lesson, "stone cut first, with the modifier and the shading added afterward"))
     # Shade Auto Smooth adds a modifier of its own after the Subdivision Surface.
     stone = build_stone(smooth=False)
     with in_viewport():
@@ -761,7 +761,7 @@ def prove_checks(lesson):
     stone = build_stone()
     with in_viewport():
         bpy.ops.object.shade_flat()
-    proofs.append(fails(lesson, "stone with Shade Flat chosen afterwards", ["shaded_smooth"], shaded_smooth=FLAT))
+    proofs.append(fails(lesson, "stone with Shade Flat chosen afterward", ["shaded_smooth"], shaded_smooth=FLAT))
 
     # The shape: no lines, too few, too far from the edge, or round the wrong way.
     stone = build_stone(gaps=(None, None))

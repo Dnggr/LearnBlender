@@ -271,7 +271,7 @@
         { "text": "Press Ctrl + B, type 0.05, turn the mouse wheel to 3 segments and press Enter.", "keys": ["Ctrl + B", "0.05", "Mouse Wheel", "Enter"], "model": "rounded" },
         { "text": "In the Bevel panel at the bottom left of the viewport, set Width to 0.1.", "model": "seat", "main": true }
       ],
-      "how": "This is the same bevel, made wider afterwards in the Bevel panel. The rounding now starts 0.1 m in from where the edge was and ends 0.1 m down the side. A wide, soft edge like this shows as a band of light, and that makes the seat look like worn stone and not like a box.",
+      "how": "This is the same bevel, made wider afterward in the Bevel panel. The rounding now starts 0.1 m in from where the edge was and ends 0.1 m down the side. A wide, soft edge like this shows as a band of light, and that makes the seat look like worn stone and not like a box.",
       "key": "F9",
       "menu": "Edit > Adjust Last Operation",
       "step": "s14"

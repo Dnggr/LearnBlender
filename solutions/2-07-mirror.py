@@ -578,7 +578,7 @@ def prove_checks(lesson):
         bpy.ops.object.mode_set(mode="EDIT")
         proofs.append(passes(lesson, "trident checked in Edit Mode"))
         bpy.ops.object.mode_set(mode="OBJECT")
-    # Clipping only matters while modelling, so switching it off afterwards changes nothing.
+    # Clipping only matters while modelling, so switching it off afterward changes nothing.
     set_up(build_trident(), use_clip=False)
     proofs.append(passes(lesson, "trident with Clipping switched off after modelling"))
     # A cancelled extrude leaves faces without area, which nobody can see.
@@ -762,7 +762,7 @@ def prove_checks(lesson):
     trident = build_trident(mirror=False)
     add_mirror(trident)
     proofs.append(
-        only_failures(lesson, "trident built first, mirror added afterwards", {"mirror_no_inner_faces": INNER})
+        only_failures(lesson, "trident built first, mirror added afterward", {"mirror_no_inner_faces": INNER})
     )
 
     # F on the open side closes it with a face, which the mirror then hides inside.

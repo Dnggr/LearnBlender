@@ -11794,7 +11794,7 @@
         "label": "Rests on 4 feet of equal length",
         "name": "Bench",
         "count": 4,
-        "hint": "Is only one leg missing? In Edit Mode, press 3, click its corner square under the slab and extrude it 0.7 m. Is one leg longer or shorter than the others? Press Ctrl + Z until the legs are gone, select all four corner squares under the slab and extrude them in one go. If that also undid your backrest, make it again afterwards."
+        "hint": "Is only one leg missing? In Edit Mode, press 3, click its corner square under the slab and extrude it 0.7 m. Is one leg longer or shorter than the others? Press Ctrl + Z until the legs are gone, select all four corner squares under the slab and extrude them in one go. If that also undid your backrest, make it again afterward."
       },
       {
         "rule": "top_coverage",
@@ -12976,7 +12976,7 @@
     ],
     "hints": [
       "A cupboard door is the practice door with one more panel. You need two moves for all of it: inset makes the borders, and extrude pushes the faces inside them into the board.",
-      "Work in Edit Mode with face select on, and select all three faces on the front before you start. They touch each other, so the inset must give each face its own border. Afterwards the three inner faces are still selected, ready to be pushed in together.",
+      "Work in Edit Mode with face select on, and select all three faces on the front before you start. They touch each other, so the inset must give each face its own border. Afterward the three inner faces are still selected, ready to be pushed in together.",
       "Move the mouse over the board. Press the period key on the numpad (View > Frame Selected). Press Tab, then 3. Click one face on the front and Shift-click the other two. Put the mouse near the outer edge of the board, press I and move it toward the middle face. If you see one border round all three, press I again. Type 0.1 and press Enter. Press E, type -0.06 and press Enter. Press Tab, then press F2 and name it Cupboard."
     ],
     "cards": [
@@ -14735,7 +14735,7 @@
             "main": true
           }
         ],
-        "how": "This is the same bevel, made wider afterwards in the Bevel panel. The rounding now starts 0.1 m in from where the edge was and ends 0.1 m down the side. A wide, soft edge like this shows as a band of light, and that makes the seat look like worn stone and not like a box.",
+        "how": "This is the same bevel, made wider afterward in the Bevel panel. The rounding now starts 0.1 m in from where the edge was and ends 0.1 m down the side. A wide, soft edge like this shows as a band of light, and that makes the seat look like worn stone and not like a box.",
         "key": "F9",
         "menu": "Edit > Adjust Last Operation",
         "step": "s14"
@@ -17641,7 +17641,7 @@
       }
     ],
     "hints": [
-      "A column is one drum repeated upwards. The modifier makes the copies, so you only say how many there are and where each one goes. Up is Z.",
+      "A column is one drum repeated upward. The modifier makes the copies, so you only say how many there are and where each one goes. Up is Z.",
       "Add the Array modifier to the drum and set Count to 4. A new array moves each copy along X, so the drums stand side by side at first. Move them along Z instead: X must be 0, and Z must be exactly one drum. Then tick Merge, so the drums become one piece.",
       "Click the drum. Click the wrench in the Properties editor and choose Add Modifier > Generate > Array. Click the middle of the number beside Count, type 4 and press Enter. Click the middle of the number beside Offset X, type 0 and press Enter. Set Z to 1 in the same way. Tick the box in front of Merge, near the bottom of the panel. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected) to see the whole column. Press F2, type Column and press Enter. Don't apply the modifier."
     ],
@@ -18461,7 +18461,7 @@
     "why": "A model can look right and still be broken. Some parts only touch and are not joined. Some faces look the wrong way. Some faces have too many corners. In a game such a model shows gaps and holes that you can see through, and Blender's own tools stop halfway across it.",
     "goal": {
       "model": "repaired",
-      "caption": "The stone stand of a brazier, repaired. It is one piece, every face looks outwards, and every face has four corners."
+      "caption": "The stone stand of a brazier, repaired. It is one piece, every face looks outward, and every face has four corners."
     },
     "steps": [
       {
@@ -18665,7 +18665,7 @@
       },
       {
         "id": "s13",
-        "text": "Every face has a front and a back, and the front should look outwards. At the top right of the viewport, find the button with two overlapping circles. Click the small arrow to the right of it. The panel Viewport Overlays opens.",
+        "text": "Every face has a front and a back, and the front should look outward. At the top right of the viewport, find the button with two overlapping circles. Click the small arrow to the right of it. The panel Viewport Overlays opens.",
         "menu": "Viewport Overlays",
         "model": "broken",
         "mode": "edit",
@@ -18747,7 +18747,7 @@
       },
       {
         "id": "s17",
-        "text": "Press Shift + N. Blender works out which side is the outside and turns every selected face that looks inwards. No face of the stand is red any more. The bowl keeps its red faces, because you did not select it.",
+        "text": "Press Shift + N. Blender works out which side is the outside and turns every selected face that looks inward. No face of the stand is red any more. The bowl keeps its red faces, because you did not select it.",
         "key": "Shift + N",
         "menu": "Mesh > Normals > Recalculate Outside",
         "model": "broken",
@@ -19064,7 +19064,7 @@
       },
       {
         "id": "red",
-        "label": "Faces that look inwards",
+        "label": "Faces that look inward",
         "at": [
           0.24,
           -0.1386,
@@ -19104,7 +19104,7 @@
       },
       {
         "id": "turn",
-        "label": "Turn the faces outwards",
+        "label": "Turn the faces outward",
         "at": [
           0,
           -0.433,
@@ -19166,7 +19166,7 @@
             "together": true
           },
           {
-            "text": "Press Shift + N to turn the front of every face outwards. The red goes away.",
+            "text": "Press Shift + N to turn the front of every face outward. The red goes away.",
             "keys": [
               "Shift + N"
             ],
@@ -19553,7 +19553,7 @@
           "inside_out",
           "sides"
         ],
-        "how": "Every face now shares its corners with its neighbors and shows its front to the outside. That is what people mean by a clean mesh: one closed skin without gaps, without faces that look inwards and without hidden extras.",
+        "how": "Every face now shares its corners with its neighbors and shows its front to the outside. That is what people mean by a clean mesh: one closed skin without gaps, without faces that look inward and without hidden extras.",
         "step": "s27"
       },
       {
@@ -19620,7 +19620,7 @@
       },
       {
         "problem": "The whole model is red with Face Orientation on.",
-        "fix": "All faces look inwards. That is what Shift + Ctrl + N does. Press A, then press Shift + N without Ctrl."
+        "fix": "All faces look inward. That is what Shift + Ctrl + N does. Press A, then press Shift + N without Ctrl."
       },
       {
         "problem": "You deleted the red faces, and now there are holes.",
@@ -19643,7 +19643,7 @@
         "fix": "That is a loose part. A tool or a delete often leaves one behind. Press A to select everything and choose Mesh > Clean Up > Delete Loose. It removes only points and edges that no face uses."
       }
     ],
-    "exercise": "Now repair the bowl, without step-by-step help. It still stands to the right of your stand, just out of view. Zoom out with the mouse wheel until you see it, and click it in Object Mode.\nIt has the same three kinds of fault, in other places:\n- double points\n- faces that look inwards\n- a face with more than four corners\nRepair all three. Look inside the bowl too: you can turn the view in Blender again, with the middle mouse button.\nDon't delete or move any part of the bowl. If you resize it in Object Mode, apply the scale. Name the object Bowl.",
+    "exercise": "Now repair the bowl, without step-by-step help. It still stands to the right of your stand, just out of view. Zoom out with the mouse wheel until you see it, and click it in Object Mode.\nIt has the same three kinds of fault, in other places:\n- double points\n- faces that look inward\n- a face with more than four corners\nRepair all three. Look inside the bowl too: you can turn the view in Blender again, with the middle mouse button.\nDon't delete or move any part of the bowl. If you resize it in Object Mode, apply the scale. Name the object Bowl.",
     "exerciseModel": "bowl",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -19877,7 +19877,7 @@
       },
       {
         "rule": "faces_outward",
-        "label": "Every face looks outwards",
+        "label": "Every face looks outward",
         "name": "Bowl",
         "hint": "If there are double points too, merge them first. Then click the bowl and press Tab for Edit Mode. Press A to select everything and press Shift + N. To see which faces are wrong, tick Face Orientation in the Viewport Overlays panel. The wrong faces are red."
       },
@@ -19923,11 +19923,11 @@
         "a": "Viewport Overlays > Face Orientation. The back of a face is red."
       },
       {
-        "q": "Turn all faces outwards",
+        "q": "Turn all faces outward",
         "a": "Select everything with A, then press Shift + N"
       },
       {
-        "q": "Why does a face that looks inwards matter in a game?",
+        "q": "Why does a face that looks inward matter in a game?",
         "a": "Most game engines draw only the front of a face, so you look straight through it"
       },
       {
@@ -20006,7 +20006,7 @@
       },
       {
         "id": "s5",
-        "text": "Open the bowl. Extrude the top face up by 0.25, then scale it by 3.6. Only the top gets wider, so the sides slope outwards. Stuck? Lesson 2-03 for the extrude, and lesson 2-02 for S.",
+        "text": "Open the bowl. Extrude the top face up by 0.25, then scale it by 3.6. Only the top gets wider, so the sides slope outward. Stuck? Lesson 2-03 for the extrude, and lesson 2-02 for S.",
         "key": "S",
         "menu": "Mesh > Transform > Scale",
         "model": "cone",
@@ -20118,7 +20118,7 @@
       },
       {
         "id": "s14",
-        "text": "Check the mesh. Select everything and merge By Distance. It should remove 0 vertices. Then press Shift + N, so that every face looks outwards. Stuck? Lesson 2-10, clean topology.",
+        "text": "Check the mesh. Select everything and merge By Distance. It should remove 0 vertices. Then press Shift + N, so that every face looks outward. Stuck? Lesson 2-10, clean topology.",
         "key": "Shift + N",
         "menu": "Mesh > Normals > Recalculate Outside",
         "model": "brazier",
@@ -21296,7 +21296,7 @@
       },
       {
         "rule": "faces_outward",
-        "label": "Every face looks outwards",
+        "label": "Every face looks outward",
         "name": "Brazier",
         "modifiers": true,
         "hint": "If there are double points or holes too, repair them first. Then click the brazier and press Tab for Edit Mode. Press A to select everything and press Shift + N."
@@ -21304,7 +21304,7 @@
     ],
     "hints": [
       "Work from the ground up and keep one face selected. The top face of the foot becomes the top of the stem, then the top of the bowl, and in the end the floor inside the bowl. Add details such as rings and bevels only when the whole shape is there.",
-      "Start with a cylinder with few sides. For the stem, inset its top face and extrude it up. For the bowl, extrude, scale the face out, and extrude again. For the hollow, inset, extrude with a minus sign and scale the floor in. Then clean up: cut the floor and the underside with J, merge By Distance, and turn the faces outwards.",
+      "Start with a cylinder with few sides. For the stem, inset its top face and extrude it up. For the bowl, extrude, scale the face out, and extrude again. For the hollow, inset, extrude with a minus sign and scale the floor in. Then clean up: cut the floor and the underside with J, merge By Distance, and turn the faces outward.",
       "Add a cylinder with Vertices 8, Radius 0.35, Depth 0.08 and Location Z 0.04. Move the mouse over it. Press the period key on the numpad (View > Frame Selected). Roll the wheel six notches toward you. Press Tab, then 3, and click the top face. Now press these one after another, each number followed by Enter: I 0.2, E 0.6, E 0.25, S 3.6, E 0.15, I 0.08, E -0.25, S 0.6. Press 1. On the floor of the bowl, click a corner, hold Shift, click the third corner after it and press J. Do the same with the four corners that are left. Cut the underside of the foot in the same way. Press A, press M and choose By Distance, then press Shift + N. Press Tab, press F2 and name it Brazier."
     ],
     "cards": [
@@ -33396,7 +33396,7 @@
       },
       {
         "id": "s15",
-        "text": "The stool does not use the picture yet. Look at the Shader Editor again. Its color still comes from the Color Ramp. Always bake first and connect afterwards. If the picture is connected while you bake, Blender would have to read the picture that it is just making. The result is black.",
+        "text": "The stool does not use the picture yet. Look at the Shader Editor again. Its color still comes from the Color Ramp. Always bake first and connect afterward. If the picture is connected while you bake, Blender would have to read the picture that it is just making. The result is black.",
         "model": "nodes",
         "mode": "object",
         "nodes": {
@@ -42102,7 +42102,7 @@
       },
       {
         "q": "What does Camera to View do?",
-        "a": "The camera moves with you when you orbit and zoom. Turn it off again afterwards"
+        "a": "The camera moves with you when you orbit and zoom. Turn it off again afterward"
       },
       {
         "q": "What does a higher Focal Length do?",
@@ -65453,7 +65453,7 @@
       },
       {
         "id": "s6",
-        "text": "Give the wall a sunken panel:\n- Press I, type 0.2 and press Enter.\n- Press E, type -0.1 and press Enter.\nIn a kit, detail goes inwards. Then the wall still fills exactly 2 x 0.5 x 2 m, and nothing sticks out into the piece beside it.",
+        "text": "Give the wall a sunken panel:\n- Press I, type 0.2 and press Enter.\n- Press E, type -0.1 and press Enter.\nIn a kit, detail goes inward. Then the wall still fills exactly 2 x 0.5 x 2 m, and nothing sticks out into the piece beside it.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "panel",
@@ -66380,7 +66380,7 @@
         "fix": "The magnet is still on, and Snap Target is Vertex. Press Ctrl + Z, then Shift + Tab to turn the magnet off. Numbers that you type work with and without the magnet."
       }
     ],
-    "exercise": "Now make two other pieces and build a longer run, without step-by-step help. Start a new Blender file. The grid is 1 m this time.\n- LowWall is 3 m long, 1 m wide and 1 m high.\n- Pillar is 1 m long, 1 m wide and 3 m high.\n- Both have some detail, such as a sunken panel, a foot or a cap. It goes inwards, so the sizes stay.\n- The origin is in a bottom corner, and the scale is 1.\n- Build a run with at least 3 pillars and 2 low walls. A pillar stands at both ends of every low wall. The run may turn a corner.\n- Make every copy with Alt + D. The pieces touch without a gap, and none overlap.",
+    "exercise": "Now make two other pieces and build a longer run, without step-by-step help. Start a new Blender file. The grid is 1 m this time.\n- LowWall is 3 m long, 1 m wide and 1 m high.\n- Pillar is 1 m long, 1 m wide and 3 m high.\n- Both have some detail, such as a sunken panel, a foot or a cap. It goes inward, so the sizes stay.\n- The origin is in a bottom corner, and the scale is 1.\n- Build a run with at least 3 pillars and 2 low walls. A pillar stands at both ends of every low wall. The run may turn a corner.\n- Make every copy with Alt + D. The pieces touch without a gap, and none overlap.",
     "exerciseModel": "run",
     "checks": [
       {
@@ -66410,7 +66410,7 @@
           1,
           1
         ],
-        "hint": "Start from a new cube, which is 2 m along each side. In Edit Mode, S, X, 1.5 makes it 3 m long, S, Y, 0.5 makes it 1 m wide and S, Z, 0.5 makes it 1 m high. If the size is only a little off, some detail sticks out. Move it inwards."
+        "hint": "Start from a new cube, which is 2 m along each side. In Edit Mode, S, X, 1.5 makes it 3 m long, S, Y, 0.5 makes it 1 m wide and S, Z, 0.5 makes it 1 m high. If the size is only a little off, some detail sticks out. Move it inward."
       },
       {
         "rule": "kit_size",
@@ -66421,7 +66421,7 @@
           1,
           3
         ],
-        "hint": "Start from a new cube, which is 2 m along each side. In Edit Mode, S, then Shift + Z, and 0.5 makes it 1 m long and wide. S, Z, 1.5 makes it 3 m high. If the size is only a little off, some detail sticks out. Move it inwards."
+        "hint": "Start from a new cube, which is 2 m along each side. In Edit Mode, S, then Shift + Z, and 0.5 makes it 1 m long and wide. S, Z, 1.5 makes it 3 m high. If the size is only a little off, some detail sticks out. Move it inward."
       },
       {
         "rule": "each",
@@ -66456,7 +66456,7 @@
       },
       {
         "rule": "each",
-        "label": "All faces look outwards",
+        "label": "All faces look outward",
         "names": [
           "LowWall",
           "Pillar"
@@ -66544,7 +66544,7 @@
         "a": "In a bottom corner. Then whole meters at Location put its ends on the grid."
       },
       {
-        "q": "Why does detail on a kit piece go inwards?",
+        "q": "Why does detail on a kit piece go inward?",
         "a": "What sticks out runs into the piece beside it"
       }
     ]
@@ -66555,7 +66555,7 @@
     "order": 2,
     "title": "Boolean modifier: a gate in a wall",
     "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/booleans.html",
-    "why": "Gates, windows and arrow slits are holes in a wall. Making them by hand with cuts and deleted faces is slow, and an arch is hard to get right. The Boolean modifier takes the shape of one object out of another one, and you can still move the hole afterwards.",
+    "why": "Gates, windows and arrow slits are holes in a wall. Making them by hand with cuts and deleted faces is slow, and an arch is hard to get right. The Boolean modifier takes the shape of one object out of another one, and you can still move the hole afterward.",
     "goal": {
       "model": "gate",
       "caption": "A wall of the kit, 4 m long and 4 m high, with a gate that a fighter walks through."
@@ -66653,7 +66653,7 @@
       },
       {
         "id": "s6",
-        "text": "Press 2 on the number row for edge select. Click the left edge of the top, the one that runs toward the wall. Hold Shift and click the right edge that runs beside it. Two edges are selected.",
+        "text": "Press 2 on the number row for edge select. At the top of the cutter, two edges run into the wall. Click one of them, hold Shift and click the other. Two edges are selected.",
         "key": "2",
         "model": "tall",
         "mode": "edit",
@@ -67061,7 +67061,7 @@
       },
       {
         "id": "s18",
-        "text": "One face round the whole arch is handy now. Give it a frame:\n- Press I, type 0.2 and press Enter.\n- Press E, type -0.1 and press Enter.\nThe panel runs along the edges of the wall and round the arch. It goes inwards, so the wall keeps its size.",
+        "text": "One face round the whole arch is handy now. Give it a frame:\n- Press I, type 0.2 and press Enter.\n- Press E, type -0.1 and press Enter.\nThe panel runs along the edges of the wall and round the arch. It goes inward, so the wall keeps its size.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "gate",
@@ -67647,13 +67647,14 @@
       },
       {
         "rule": "opening_shape",
-        "label": "One is a round window, 1 m wide or more",
+        "label": "Above them is a round window, 1 m wide or more",
         "name": "TowerWall",
         "shape": "round",
         "width": [
           1,
           3.5
         ],
+        "on_top": true,
         "hint": "Use a cylinder as the cutter: Shift + A, then Mesh > Cylinder. It stands upright, so turn it with R, X, 90. Then it goes through the wall from the front to the back. Scale it with S so that it stays round."
       },
       {
@@ -67671,7 +67672,7 @@
       },
       {
         "rule": "faces_outward",
-        "label": "All its faces look outwards",
+        "label": "All its faces look outward",
         "name": "TowerWall",
         "modifiers": true,
         "hint": "Click the wall, press Tab, then A, and press Shift + N. Do the same with each cutter that you still have."
@@ -71186,7 +71187,7 @@
       },
       {
         "id": "s16",
-        "text": "Next, the sizes. Press Shift + A, type random and click Random Value. Drop it below Instance on Points and press Home, so that you see all of it. Click the middle of the number beside Min, type 0.6 and press Enter. Set Max to 1.4 in the same way.",
+        "text": "Next, the sizes. Press Shift + A, type random and click Random Value. Drop it below Instance on Points and press Home, so that you see all of it. Turn the mouse wheel to make the nodes larger. Click the middle of the number beside Min, type 0.6 and press Enter. Set Max to 1.4 in the same way.",
         "key": "Shift + A",
         "menu": "Add > Utilities > Random Value",
         "model": "ring",
@@ -73779,7 +73780,7 @@
         "fix": "A face counts as soon as one of its corners is in the group. Select the corners along the edge of the free part and take them out of the group with Remove, in the tab Data of the Properties editor."
       }
     ],
-    "exercise": "Now let grass grow in a yard, without step-by-step help. Go on in the same file. The green ground with a path is called Yard, and the small tuft beside it Tuft. Click the yard first, so that your nodes go on it.\n- Yard has a Geometry Nodes modifier with a node group of its own, and you still see the yard.\n- 12 to 60 copies of Tuft stand on the grass, and none on the path. The yard came with a vertex group called Grass.\n- Every tuft grows upward from the ground. None floats, and none is sunk in.\n- The tufts are turned different ways and have different sizes.\n- The yard and its tufts have at most 700 triangles together.\n- Leave the modifier on and don't apply it, because the checker looks at it. The panel with Check my work has more room in the workspace Layout.",
+    "exercise": "Now let grass grow in a yard, without step-by-step help. Go on in the same file. The green ground with a path is called Yard, and the small tuft beside it Tuft. Click the yard first, so that your nodes go on it.\n- Yard has a Geometry Nodes modifier with a node group of its own, and you still see the yard.\n- 12 to 60 copies of Tuft stand on the grass, and none on the path. The yard came with a vertex group called Grass.\n- Every tuft grows upward from the ground. None floats, and none is sunk in.\n- The tufts are turned different ways and have different sizes. None is too small to see.\n- The yard and its tufts have at most 700 triangles together.\n- Leave the modifier on and don't apply it, because the checker looks at it. The panel with Check my work has more room in the workspace Layout.",
     "exerciseModel": "grass",
     "exerciseContinues": true,
     "starter": "starter.blend",
@@ -75052,7 +75053,7 @@
         "id": "s4",
         "text": "A game with 200 such rocks has to draw all their triangles, also for a rock that is a dot on the horizon. So it gets lighter copies for far away. LOD means level of detail, and 0 is the best one. Press F2, type Rock_LOD0 and press Enter.",
         "key": "F2",
-        "menu": "Edit > Rename Active Object",
+        "menu": "Edit > Rename Active Item",
         "model": "start",
         "mode": "object",
         "select": [
@@ -75066,7 +75067,7 @@
       },
       {
         "id": "s5",
-        "text": "Make a copy beside it.\n- Press Shift + D, then Y. Type 2.5 and press Enter.\n- Press F2, type Rock_LOD1 and press Enter.\nThe exact names matter. Unity reads them later.",
+        "text": "Make a copy beside it.\n- Press Shift + D, then Y. Type 2.5 and press Enter.\n- Press F2, type Rock_LOD1 and press Enter.\nThe exact names matter. Unity reads them later. Turn the mouse wheel toward you until there is room for two more rocks.",
         "key": "Shift + D, Y",
         "menu": "Object > Duplicate Objects",
         "model": "copied",
@@ -75306,7 +75307,7 @@
       },
       {
         "id": "s15",
-        "text": "Move the mouse over the viewport and press Alt + G. All four go to the center of the world, into each other. It looks wrong, and it is right: when Unity changes from one rock to the next, the new one must be in the same place. Otherwise the rock jumps.",
+        "text": "Move the mouse over the viewport and press Alt + G. All four go to the center of the world, into each other. Can't see them? Press Home. It looks wrong, and it is right: when Unity changes from one rock to the next, the new one must be in the same place. Otherwise the rock jumps.",
         "key": "Alt + G",
         "menu": "Object > Clear > Location",
         "model": "together",

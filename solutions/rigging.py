@@ -897,7 +897,7 @@ def _ways(stages, played: dict, given: dict | None) -> dict:
                 known = ways.get(start, {}).get(end)
                 if known is None or len(stops) < len(known):
                     ways.setdefault(start, {})[end] = stops
-    # The viewer takes a way backwards too, so of the two only the shorter one is kept.
+    # The viewer takes a way backward too, so of the two only the shorter one is kept.
     longer = [(start, end) for start, ends in ways.items() for end, stops in ends.items() if len(stops) > len(ways.get(end, {}).get(start, stops))]
     for start, end in longer:
         del ways[start][end]

@@ -169,7 +169,7 @@
     },
     {
       "id": "s16",
-      "text": "Next, the sizes. Press Shift + A, type random and click Random Value. Drop it below Instance on Points and press Home, so that you see all of it. Click the middle of the number beside Min, type 0.6 and press Enter. Set Max to 1.4 in the same way.",
+      "text": "Next, the sizes. Press Shift + A, type random and click Random Value. Drop it below Instance on Points and press Home, so that you see all of it. Turn the mouse wheel to make the nodes larger. Click the middle of the number beside Min, type 0.6 and press Enter. Set Max to 1.4 in the same way.",
       "key": "Shift + A",
       "menu": "Add > Utilities > Random Value",
       "model": "ring",
@@ -372,7 +372,7 @@
       "fix": "A face counts as soon as one of its corners is in the group. Select the corners along the edge of the free part and take them out of the group with Remove, in the tab Data of the Properties editor."
     }
   ],
-  "exercise": "Now let grass grow in a yard, without step-by-step help. Go on in the same file. The green ground with a path is called Yard, and the small tuft beside it Tuft. Click the yard first, so that your nodes go on it.\n- Yard has a Geometry Nodes modifier with a node group of its own, and you still see the yard.\n- 12 to 60 copies of Tuft stand on the grass, and none on the path. The yard came with a vertex group called Grass.\n- Every tuft grows upward from the ground. None floats, and none is sunk in.\n- The tufts are turned different ways and have different sizes.\n- The yard and its tufts have at most 700 triangles together.\n- Leave the modifier on and don't apply it, because the checker looks at it. The panel with Check my work has more room in the workspace Layout.",
+  "exercise": "Now let grass grow in a yard, without step-by-step help. Go on in the same file. The green ground with a path is called Yard, and the small tuft beside it Tuft. Click the yard first, so that your nodes go on it.\n- Yard has a Geometry Nodes modifier with a node group of its own, and you still see the yard.\n- 12 to 60 copies of Tuft stand on the grass, and none on the path. The yard came with a vertex group called Grass.\n- Every tuft grows upward from the ground. None floats, and none is sunk in.\n- The tufts are turned different ways and have different sizes. None is too small to see.\n- The yard and its tufts have at most 700 triangles together.\n- Leave the modifier on and don't apply it, because the checker looks at it. The panel with Check my work has more room in the workspace Layout.",
   "exerciseModel": "grass",
   "exerciseContinues": true,
   "starter": "starter.blend",

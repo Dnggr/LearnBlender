@@ -36,7 +36,7 @@ def tuft():
 
 
 class Nodes:
-    """A node tree on an object: stones or tufts on points, with the ground. `change` can rewire it afterwards."""
+    """A node tree on an object: stones or tufts on points, with the ground. `change` can rewire it afterward."""
 
     def __init__(self, obj, model, distance=0.6, group="Grass", turn=(0, 0, 6.28), sizes=(0.7, 1.3), ground=True):
         self.tree = bpy.data.node_groups.new("Scatter", "GeometryNodeTree")
@@ -228,6 +228,14 @@ class NodeRuleTests(unittest.TestCase):
         Nodes(self.yard, self.tuft, turn=(0, 0, 0.6), sizes=(1, 1.1))
         self.fails("almost the same way", "scatter_varied", other="Tuft", what="turns")
         self.fails("almost the same size", "scatter_varied", other="Tuft", what="sizes")
+
+    def test_a_smallest_size_of_nothing_makes_specks(self):
+        Nodes(self.yard, self.tuft, sizes=(0, 1))
+        self.fails("so small that nobody sees", "scatter_varied", other="Tuft", what="sizes")
+
+    def test_a_wide_range_of_sizes_is_fine(self):
+        Nodes(self.yard, self.tuft, sizes=(0.3, 1.8))
+        self.assertTrue(self.check("scatter_varied", other="Tuft", what="sizes")[0])
 
     def test_triangles_count_the_copies_too(self):
         Nodes(self.yard, self.tuft)

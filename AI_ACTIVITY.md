@@ -706,3 +706,4 @@ Tested:
 - A push no longer deploys the site: `web/vercel.json` turns that off for every branch. The owner wants the code in `main`, but the site not live yet.
 - Nine lessons of levels 3 and 4 were played a second time. A render that does not fit its window needs Home, and the lessons say so. After Show me, the Blearn tab says to leave out the first Tab of a hint, because Blender is in Edit Mode already.
 - Lesson 9-08, the project of level 9: a ruined arena from linked pieces, with a rope, scattered stones, evening sun, a picture and an export to Unity. 13 checks, and seven different arenas pass them. With it level 9 is complete, and the course has 63 lessons.
+- Lessons 9-01 to 9-07 were played by an agent who had not written them. Three checks passed wrong work and no longer do: in 9-01 a panel that was pushed out and back again, in 9-02 a round window below the slits, in 9-05 copies too small to see. US spelling: inward, outward and afterward everywhere.

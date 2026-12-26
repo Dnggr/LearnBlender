@@ -472,7 +472,7 @@ def export_shapes(path, starter) -> list[str]:
     if any(len(face.vertices) != 4 for model in (crate, box, hammer) for face in model.data.polygons):
         common.fail("a face of the starter does not have four corners")
     turned = [obj.name for obj in (crate, box, hammer) if RULES["faces_outward"](bpy.context, obj.name) != (True, "")]
-    expect("the models with faces that look inwards", turned, [])
+    expect("the models with faces that look inward", turned, [])
     pair = world_mesh(crate, box)
     proofs = [f"shape {name} equals Blender's: {common.assert_shape_matches(build, name, pair)} faces" for name in MODELS]
     proofs.append(f"shape hammer equals Blender's: {common.assert_shape_matches(build, 'hammer', hammer.data)} faces")

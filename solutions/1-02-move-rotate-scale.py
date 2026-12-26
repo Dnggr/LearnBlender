@@ -68,11 +68,11 @@ def crate_mesh(name):
         after = (number + 1) % 4
         corners = (number, after, after + 4, number + 4)
         x = Vector(points[after]) - Vector(points[number])
-        inwards = Vector((0, 0, 1)).cross(x)
+        inward = Vector((0, 0, 1)).cross(x)
         first = len(points)
         for corner, along, up in zip(corners, (1, -1, -1, 1), (1, 1, -1, -1)):
             points.append(
-                tuple(Vector(points[corner]) + x * along * FRAME + Vector((0, 0, up * FRAME)) + inwards * SUNK)
+                tuple(Vector(points[corner]) + x * along * FRAME + Vector((0, 0, up * FRAME)) + inward * SUNK)
             )
         inner = tuple(range(first, first + 4))
         faces.append(inner)
@@ -883,7 +883,7 @@ def wrong_piles():
         ("S, 1.5 twice", {"red": work(RED, s(1.5), s(1.5), scale_only)}, {**size_of(RED, 2.25), **off(too_low(0.75)), **into(0.375 + 1e-9)}),
         ("15 typed instead of 1.5", {"red": work(RED, s(15), scale_only)}, {**size_of(RED, 15), **off(too_low(13.5)), **into(6.75)}),
         (
-            "red crate resized upwards only",
+            "red crate resized upward only",
             {"red": lambda: (click(RED), press_s(1.5, "Z"), scale_only())},
             {
                 ("box_size", RED): f'"{RED}" is 1.00 by 1.00 m and 1.50 m high, needs 1.50 by 1.50 m and 1.50 m high',

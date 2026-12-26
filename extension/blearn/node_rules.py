@@ -22,6 +22,8 @@ MOST = 1500
 MARGIN = 0.05
 # Two copies that are turned less than this against each other count as turned alike.
 ALIKE = 15
+# A copy smaller than this part of the largest one can't be seen.
+TINY = 0.12
 # A look at the ground starts this far over a copy.
 HIGH, DOWN = 1000, Vector((0, 0, -1))
 
@@ -331,6 +333,10 @@ def scatter_varied(context, name: str, other: str, what: str) -> Result:
                     steps, start = steps + 1, size
             if steps == 1:
                 return False, "All copies have the same size"
+            # Random Value starts at 0. Left like that, some copies are only specks that nobody sees.
+            specks = sum(size < TINY * sizes[-1] for size in sizes)
+            if specks:
+                return False, f"{_many(specks, 'copy is', 'copies are')} so small that nobody sees {'it' if specks == 1 else 'them'}"
             if steps < 3 or sizes[-1] < 1.25 * sizes[0]:
                 return False, "The copies are almost the same size: the largest is only {:.2f} times as large as the smallest".format(sizes[-1] / sizes[0])
             return OK

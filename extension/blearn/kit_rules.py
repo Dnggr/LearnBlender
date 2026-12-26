@@ -1,7 +1,7 @@
 """The rules of level 9 about a modular kit: pieces with sizes on a grid that meet without a gap, and openings in a wall.
 
 A piece is a mesh object, and its linked copies are the visible objects with the same mesh. A piece is measured as the
-box round what is shown of it, because the pieces of a kit meet at their boxes: detail that goes inwards changes nothing.
+box round what is shown of it, because the pieces of a kit meet at their boxes: detail that goes inward changes nothing.
 """
 
 import itertools
@@ -161,7 +161,9 @@ def kit_detail(context, name: str) -> Result:
         if failure:
             return failure
         # Cuts across a flat side show nothing, so only the ways that the faces look and where they lie count.
-        flat = {(*(round(value, 2) for value in face.normal), round(face.normal.dot(face.verts[0].co), 3)) for face in bm.faces}
+        # A panel that was pushed out and back again has rims without an area. They look nowhere.
+        seen = [face for face in bm.faces if face.calc_area() > 1e-5]
+        flat = {(*(round(value, 2) for value in face.normal), round(face.normal.dot(face.verts[0].co), 3)) for face in seen}
     if len(flat) > 6:
         return OK
     return False, f'"{name}" is still a plain box'
@@ -264,6 +266,8 @@ class _Opening(NamedTuple):
     height: float
     # How much of its own box is open, from 0 to 1. A circle fills 0.79 of it.
     filled: float
+    # The height of its middle, measured from the bottom of the wall in meters.
+    middle: float
 
 
 # How far apart the lines are that look through a wall, in meters, and how many of them at most along one side.
@@ -331,7 +335,7 @@ def _look_through(context, name: str) -> tuple:
     openings = []
     for area in _areas(opened):
         wide, tall = [max(cell[side] for cell in area) - min(cell[side] for cell in area) + 1 for side in (0, 1)]
-        openings.append(_Opening(wide * steps[0] * scale[across], tall * steps[1] * scale[up], len(area) / (wide * tall)))
+        openings.append(_Opening(wide * steps[0] * scale[across], tall * steps[1] * scale[up], len(area) / (wide * tall), (min(cell[1] for cell in area) + tall / 2) * steps[1] * scale[up]))
     return openings, len(_areas(hollow)), None
 
 
@@ -369,8 +373,8 @@ def openings(context, name: str, count: int) -> Result:
     return Fault(detail, objects_at(context.scene.objects[name]))
 
 
-def opening_shape(context, name: str, shape: str, count: int = 1, width: list[float] | None = None, height: float = 0.0) -> Result:
-    """At least `count` openings are a `slit`, much higher than wide, or `round`.
+def opening_shape(context, name: str, shape: str, count: int = 1, width: list[float] | None = None, height: float = 0.0, on_top: bool = False) -> Result:
+    """At least `count` openings are a `slit`, much higher than wide, or `round`. With `on_top` all others must be lower.
 
     `width` is the least and the most in meters, and `height` the least. Both are measured with lines that are some
     centimeters apart, so that much is allowed.
@@ -390,6 +394,8 @@ def opening_shape(context, name: str, shape: str, count: int = 1, width: list[fl
     least, most = width or (0.0, math.inf)
     good = [one for one in like if least - STEP - 1e-6 <= one.width <= most + STEP + 1e-6 and one.height >= height - STEP - 1e-6]
     if len(good) >= count:
+        if on_top and any(other.middle >= one.middle for one in good for other in found if other not in good):
+            return Fault(f'The {"round opening" if shape == "round" else "slit"} is not above the other openings', place)
         return OK
     wrong = next(one for one in like if one not in good)
     size = f"about {_meters(round(wrong.width, 1))} m wide and {_meters(round(wrong.height, 1))} m high"

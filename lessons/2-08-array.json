@@ -1029,7 +1029,7 @@
     }
   ],
   "hints": [
-    "A column is one drum repeated upwards. The modifier makes the copies, so you only say how many there are and where each one goes. Up is Z.",
+    "A column is one drum repeated upward. The modifier makes the copies, so you only say how many there are and where each one goes. Up is Z.",
     "Add the Array modifier to the drum and set Count to 4. A new array moves each copy along X, so the drums stand side by side at first. Move them along Z instead: X must be 0, and Z must be exactly one drum. Then tick Merge, so the drums become one piece.",
     "Click the drum. Click the wrench in the Properties editor and choose Add Modifier > Generate > Array. Click the middle of the number beside Count, type 4 and press Enter. Click the middle of the number beside Offset X, type 0 and press Enter. Set Z to 1 in the same way. Tick the box in front of Merge, near the bottom of the panel. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected) to see the whole column. Press F2, type Column and press Enter. Don't apply the modifier."
   ],

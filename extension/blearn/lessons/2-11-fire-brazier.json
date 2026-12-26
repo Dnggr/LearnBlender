@@ -48,7 +48,7 @@
     },
     {
       "id": "s5",
-      "text": "Open the bowl. Extrude the top face up by 0.25, then scale it by 3.6. Only the top gets wider, so the sides slope outwards. Stuck? Lesson 2-03 for the extrude, and lesson 2-02 for S.",
+      "text": "Open the bowl. Extrude the top face up by 0.25, then scale it by 3.6. Only the top gets wider, so the sides slope outward. Stuck? Lesson 2-03 for the extrude, and lesson 2-02 for S.",
       "key": "S",
       "menu": "Mesh > Transform > Scale",
       "model": "cone",
@@ -140,7 +140,7 @@
     },
     {
       "id": "s14",
-      "text": "Check the mesh. Select everything and merge By Distance. It should remove 0 vertices. Then press Shift + N, so that every face looks outwards. Stuck? Lesson 2-10, clean topology.",
+      "text": "Check the mesh. Select everything and merge By Distance. It should remove 0 vertices. Then press Shift + N, so that every face looks outward. Stuck? Lesson 2-10, clean topology.",
       "key": "Shift + N",
       "menu": "Mesh > Normals > Recalculate Outside",
       "model": "brazier",
@@ -732,7 +732,7 @@
     },
     {
       "rule": "faces_outward",
-      "label": "Every face looks outwards",
+      "label": "Every face looks outward",
       "name": "Brazier",
       "modifiers": true,
       "hint": "If there are double points or holes too, repair them first. Then click the brazier and press Tab for Edit Mode. Press A to select everything and press Shift + N."
@@ -740,7 +740,7 @@
   ],
   "hints": [
     "Work from the ground up and keep one face selected. The top face of the foot becomes the top of the stem, then the top of the bowl, and in the end the floor inside the bowl. Add details such as rings and bevels only when the whole shape is there.",
-    "Start with a cylinder with few sides. For the stem, inset its top face and extrude it up. For the bowl, extrude, scale the face out, and extrude again. For the hollow, inset, extrude with a minus sign and scale the floor in. Then clean up: cut the floor and the underside with J, merge By Distance, and turn the faces outwards.",
+    "Start with a cylinder with few sides. For the stem, inset its top face and extrude it up. For the bowl, extrude, scale the face out, and extrude again. For the hollow, inset, extrude with a minus sign and scale the floor in. Then clean up: cut the floor and the underside with J, merge By Distance, and turn the faces outward.",
     "Add a cylinder with Vertices 8, Radius 0.35, Depth 0.08 and Location Z 0.04. Move the mouse over it. Press the period key on the numpad (View > Frame Selected). Roll the wheel six notches toward you. Press Tab, then 3, and click the top face. Now press these one after another, each number followed by Enter: I 0.2, E 0.6, E 0.25, S 3.6, E 0.15, I 0.08, E -0.25, S 0.6. Press 1. On the floor of the bowl, click a corner, hold Shift, click the third corner after it and press J. Do the same with the four corners that are left. Cut the underside of the foot in the same way. Press A, press M and choose By Distance, then press Shift + N. Press Tab, press F2 and name it Brazier."
   ],
   "cards": [

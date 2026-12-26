@@ -318,7 +318,7 @@
   ],
   "hints": [
     "A cupboard door is the practice door with one more panel. You need two moves for all of it: inset makes the borders, and extrude pushes the faces inside them into the board.",
-    "Work in Edit Mode with face select on, and select all three faces on the front before you start. They touch each other, so the inset must give each face its own border. Afterwards the three inner faces are still selected, ready to be pushed in together.",
+    "Work in Edit Mode with face select on, and select all three faces on the front before you start. They touch each other, so the inset must give each face its own border. Afterward the three inner faces are still selected, ready to be pushed in together.",
     "Move the mouse over the board. Press the period key on the numpad (View > Frame Selected). Press Tab, then 3. Click one face on the front and Shift-click the other two. Put the mouse near the outer edge of the board, press I and move it toward the middle face. If you see one border round all three, press I again. Type 0.1 and press Enter. Press E, type -0.06 and press Enter. Press Tab, then press F2 and name it Cupboard."
   ],
   "cards": [

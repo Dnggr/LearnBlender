@@ -290,7 +290,7 @@ def opened(crate_faces, uvs, share):
     """The corners of each face of the crate while it opens, from closed (0) to flat (1).
 
     Starts from the map of one piece that Blender made, at its size on the floor. Every face is
-    turned about the edge it hangs on, from the top outwards, as cardboard is.
+    turned about the edge it hangs on, from the top outward, as cardboard is.
     """
     flat = [[on_floor(uv) for uv in face] for face in uvs]
     top = CRATE_FACES.index("top")

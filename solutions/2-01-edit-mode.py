@@ -193,7 +193,7 @@ def rename(obj, name):
 
 
 def follow(last):
-    """Do the lesson's steps 1 to `last`. What each step says is selected afterwards is checked here."""
+    """Do the lesson's steps 1 to `last`. What each step says is selected afterward is checked here."""
 
     def check(step, mode, counts):
         expect(f"select mode after step {step}", select_mode(), MODES[mode])

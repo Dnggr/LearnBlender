@@ -308,7 +308,7 @@ def prove_checks(lesson):
     scene(fine)
     bad("a round bevel with 8 segments", "Both are light")
     scene(lambda: bpy.data.objects["Pillar"].data.flip_normals())
-    bad("a pillar that is inside out", "All faces look outwards")
+    bad("a pillar that is inside out", "All faces look outward")
 
     def own(name):
         bpy.data.objects[name].data = bpy.data.objects[name].data.copy()

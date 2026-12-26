@@ -278,7 +278,7 @@
     },
     {
       "id": "s15",
-      "text": "The stool does not use the picture yet. Look at the Shader Editor again. Its color still comes from the Color Ramp. Always bake first and connect afterwards. If the picture is connected while you bake, Blender would have to read the picture that it is just making. The result is black.",
+      "text": "The stool does not use the picture yet. Look at the Shader Editor again. Its color still comes from the Color Ramp. Always bake first and connect afterward. If the picture is connected while you bake, Blender would have to read the picture that it is just making. The result is black.",
       "model": "nodes",
       "mode": "object",
       "nodes": {

@@ -169,6 +169,17 @@ class KitRuleTests(unittest.TestCase):
         scenes.reset()
         piece(PILLAR, (1, 1, 3))
         self.check("kit_detail", name=PILLAR)
+        # A panel that went out and back again until it lies flat with its side shows nothing.
+        scenes.reset()
+        piece(PILLAR, (1, 1, 3), detail=False)
+
+        def flush(bm):
+            top = max(bm.faces, key=lambda face: face.calc_center_median().z)
+            bmesh.ops.inset_individual(bm, faces=[top], thickness=0.15)
+            bmesh.ops.extrude_discrete_faces(bm, faces=[top])
+
+        _edit(bpy.data.objects[PILLAR], flush)
+        self.check("kit_detail", f'"{PILLAR}" is still a plain box', {PILLAR}, name=PILLAR)
 
     def test_on_the_grid(self):
         parts = run()
@@ -289,6 +300,14 @@ class KitRuleTests(unittest.TestCase):
         self.check("opening_shape", "The round opening is about 0.6 m wide and 0.6 m high, needs to be at least 1 m wide", {"Wall"}, modes=["OBJECT"], **window)
         third.scale = (1, 1, 0.6)
         self.check("opening_shape", '0 openings of "Wall" are round, needs 1', {"Wall"}, modes=["OBJECT"], **window)
+
+    def test_the_window_must_be_above_the_slits(self):
+        wall = tower()
+        window = {"name": "Wall", "shape": "round", "width": [1, 3.5], "on_top": True}
+        self.check("opening_shape", modes=["OBJECT"], **window)
+        first, second, third = [modifier.object for modifier in wall.modifiers]
+        third.location.z, first.location.z, second.location.z = 1.2, 4, 4
+        self.check("opening_shape", "The round opening is not above the other openings", {"Wall"}, modes=["OBJECT"], **window)
 
     def test_a_square_or_a_diamond_is_not_round(self):
         square = cutter((2, 0.5, 3), (1.5, 2, 1.5))

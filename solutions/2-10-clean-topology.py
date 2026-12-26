@@ -1,7 +1,7 @@
 """Builds the broken stand and the broken bowl of lesson 2-10, repairs them and proves the checks.
 
 Both have the same three faults: a part that only lies against the rest, faces that look
-inwards and a face with more than four corners. The steps repair the stand. The exercise asks
+inward and a face with more than four corners. The steps repair the stand. The exercise asks
 for the bowl, so the stand must fail it. Everything the lesson tells the learner to press is
 done here with the operator that the key or the menu starts.
 
@@ -65,8 +65,8 @@ LEFT, RIGHT = 4, 1
 BOWL_CUTS = ((0, 3), (4, 7))
 
 DOUBLES = "Some points lie on top of each other, so there are more than you see"
-SOME_INWARD = "Some faces look inwards, with their back to the outside"
-ALL_INWARD = "All faces look inwards, so the model is inside out"
+SOME_INWARD = "Some faces look inward, with their back to the outside"
+ALL_INWARD = "All faces look inward, so the model is inside out"
 HOLE = "The surface has a hole or a gap in it"
 CROWDED = "More than two faces meet at some edges, so a face probably lies inside the model or on top of another one"
 LOOSE = "Some points or edges are loose: they belong to no face"
@@ -254,7 +254,7 @@ def size():
 
 
 def inward(model):
-    """How many wall faces of a model look inwards, by where they are."""
+    """How many wall faces of a model look inward, by where they are."""
     bm = edit_mesh()
     bm.normal_update()
     middles = []
@@ -330,12 +330,12 @@ def follow(last, facts=None):
     if last >= 12:
         select_none()
     if last >= 14:
-        note(14, "faces that look inwards", inward(STAND), 3)
+        note(14, "faces that look inward", inward(STAND), 3)
     if last >= 16:
         select_all()
     if last >= 17:
         outside()
-        note(17, "faces that look inwards", inward(STAND), 0)
+        note(17, "faces that look inward", inward(STAND), 0)
     if last >= 19:
         select_none()
     if last in (20, 21):
@@ -619,13 +619,13 @@ def prove_facts():
 
     follow(16)
     bpy.ops.mesh.normals_make_consistent(inside=True)
-    facts.append(expect("Shift + Ctrl + N turns this many walls inwards", inward(STAND), 24))
+    facts.append(expect("Shift + Ctrl + N turns this many walls inward", inward(STAND), 24))
     outside()
     facts.append(expect("  and Shift + N leaves", inward(STAND), 0))
 
     follow(14)
     outside()
-    facts.append(expect("Shift + N with nothing selected leaves this many faces inwards", inward(STAND), 3))
+    facts.append(expect("Shift + N with nothing selected leaves this many faces inward", inward(STAND), 3))
 
     follow(14)
 
@@ -818,7 +818,7 @@ def prove_checks(lesson, starter):
     select_all()
     bpy.ops.mesh.normals_make_consistent(inside=True)
     leave(bowl)
-    bad("everything turned inwards with Shift + Ctrl + N", {"faces_outward": ALL_INWARD})
+    bad("everything turned inward with Shift + Ctrl + N", {"faces_outward": ALL_INWARD})
     tab()
     select_all()
     outside()
@@ -972,7 +972,7 @@ def prove_checks(lesson, starter):
     again("a floor face extruded and cancelled", floor_extruded, {"no_doubled_vertices": DOUBLES}, (*by_menu, None))
     again("a corner extruded and cancelled", corner_extruded,
           {"no_doubled_vertices": DOUBLES, "no_loose_parts": LOOSE}, (*by_menu, None))
-    again("a corner extruded upwards", lambda: corner_extruded(0.3), {"no_loose_parts": LOOSE},
+    again("a corner extruded upward", lambda: corner_extruded(0.3), {"no_loose_parts": LOOSE},
           ("Delete Loose", bpy.ops.mesh.delete_loose, None))
 
     def inner_floor():

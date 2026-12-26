@@ -32,7 +32,7 @@ LOW = Vector((-0.6, -0.4, 0.0))
 HIGH = Vector((0.6, 0.4, 0.4))
 TRY_WIDTH = 0.1  # the first bevel, on one edge
 SEAT_WIDTH = 0.05  # typed for the four top edges
-SEAT_WIDTH_AFTER = 0.1  # set in the Bevel panel afterwards
+SEAT_WIDTH_AFTER = 0.1  # set in the Bevel panel afterward
 SEAT_SEGMENTS = 3
 BLOCK_WIDTH = 0.1
 
@@ -728,7 +728,7 @@ def prove_fixes(lesson):
         bpy.ops.object.modifier_apply(modifier=modifier.name)
     proofs.append(passes(lesson, "Bevel modifier applied as it comes"))
 
-    # Scale: apply it first, then bevel. Applied afterwards, the check passes and the bevel stays uneven.
+    # Scale: apply it first, then bevel. Applied afterward, the check passes and the bevel stays uneven.
     stone = named(build_stone(), "Block")
     stone.scale = (1.5, 1, 1)
     bpy.context.view_layer.update()
@@ -939,7 +939,7 @@ def prove_facts():
     note("one edge bevelled 0.1: the new lines are at depths", spans(one, Y)[:2], [-0.4, -0.3])
     note("  and at heights", spans(one, Z)[-2:], [0.3, 0.4])
     note("  faces by number of corners", sides(one), {4: 5, 5: 2})
-    note("  vertices, edges and faces selected afterwards", selected(one), [4, 4, 1])
+    note("  vertices, edges and faces selected afterward", selected(one), [4, 4, 1])
 
     # Ctrl + Z takes the bevel back and keeps what was clicked. Blender only remembers for
     # Ctrl + Z what a person does, so the click and the bevel are noted here.
@@ -960,7 +960,7 @@ def prove_facts():
     note("four top edges bevelled flat: faces by number of corners", sides(build_chamfer()), {4: 10})
     rounded = build_rounded()
     note("  in 3 segments", sides(rounded), {4: 18})
-    note("  selected afterwards", selected(rounded), [16, 28, 13])
+    note("  selected afterward", selected(rounded), [16, 28, 13])
     note("  faces, and the ways they point", directions(rounded), (18, 18))
     seat = build_seat()
     top = [vert.co for vert in seat.data.vertices if vert.co.z > 0.399]
@@ -974,7 +974,7 @@ def prove_facts():
 
     block = build_block()
     note("every edge bevelled: faces by number of corners", sides(block), {3: 8, 4: 18})
-    note("  selected afterwards", selected(block), [24, 48, 26])
+    note("  selected afterward", selected(block), [24, 48, 26])
     note("  in 3 segments", sides(build_block(segments=3)), {3: 8, 4: 90})
     corners = build_block(affect="VERTICES")
     note("corners bevelled instead: faces by number of corners", sides(corners), {3: 8, 8: 6})
