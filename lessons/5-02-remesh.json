@@ -233,7 +233,7 @@
           "main": true
         }
       ],
-      "how": "A part must be at least two or three voxels thick, or it breaks. If the thinnest part of your model is 10 cm, use a Voxel Size of 3 to 5 cm.",
+      "how": "Remesh builds the model from small cubes, called voxels. A part must be at least two or three voxels thick, or it breaks. If the thinnest part of your model is 10 cm, use a Voxel Size of 3 to 5 cm.",
       "step": "s13"
     },
     {

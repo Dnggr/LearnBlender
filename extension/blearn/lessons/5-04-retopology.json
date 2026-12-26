@@ -229,7 +229,7 @@
       "at": [0.5, -0.1143, 0.66],
       "models": ["clay", "circle", "pulled", "snug", "two", "three", "above", "elbow", "lower_arm", "arm", "alone"],
       "faces": ["leg_clay"],
-      "how": "The sculpt stays under the light mesh as a model to copy from. In a studio it also gives the small details: they are baked into a picture, as you did in lesson 3-06."
+      "how": "The sculpt stays under the light mesh as a model to copy from. In a studio it also gives the small details: they are baked into a normal map, as you did in lesson 3-07."
     },
     {
       "id": "band",
