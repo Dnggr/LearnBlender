@@ -17,7 +17,8 @@ export interface Selecting {
 export function canSelect(build: Build, { mode, selectMode, select }: Pick<Selecting, "mode" | "selectMode" | "select">): boolean {
   const { rig, objects = [] } = build;
   if (mode === "object" && (rig || objects.length > 0)) return select.every((name) => objects.includes(name) || name === rig?.object || name === rig?.body);
-  return select.every((name) => (selectMode ? hasGroup(build, name) : Object.hasOwn(build.groups, name)));
+  // In the modes of a rig its name stands for all its bones.
+  return select.every((name) => (rig && name === rig.object) || (selectMode ? hasGroup(build, name) : Object.hasOwn(build.groups, name)));
 }
 
 /** How the drawn parts of a shape hang together. Corners and sides are numbered as in its `Surface`. */

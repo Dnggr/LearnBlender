@@ -161,7 +161,7 @@ def prove_checks(lesson):
 
 def by_hand(lesson):
     """The steps on the starter file."""
-    walk = hand.Walk(lesson, STAGES, {"fighter": "Fighter", "sword": "Sword"}, rig=RIG, roots=LOOSE, controls=CONTROLS)
+    walk = hand.Walk(lesson, STAGES, {"fighter": "Fighter", "sword": "Sword"}, rig=RIG, loose=LOOSE, controls=CONTROLS, places={"the frame around the left foot": "foot_ik.L", "the box around the belly": "torso"})
     facts.load_starter(lesson)
     addon_utils.enable("rigify", default_set=True)
     body = bpy.data.objects["Fighter"]
@@ -202,7 +202,7 @@ def by_hand(lesson):
     facts.click(meta)
     meta.hide_set(True)
     walk.step("metarig")
-    facts.click(rig)
+    hand.click(rig)
     rig.show_in_front = True
     walk.step("In Front")
     hand.tab("POSE")
@@ -214,23 +214,23 @@ def by_hand(lesson):
         common.fail(f"with (FK) and (Tweak) off, these controls are hidden: {set(CONTROLS) - seen}")
     walk.step("(FK)", "(Tweak)")
     hand.tab("OBJECT")
-    facts.click(body)
-    hand.add_with_shift(rig)
+    hand.click(body)
+    hand.click(rig, shift=True)
     walk.step()
     bpy.ops.object.parent_set(type="ARMATURE_AUTO")
     walk.step("With Automatic Weights")
-    facts.click(rig)
+    hand.click(rig)
     hand.tab("POSE")
-    hand.pick_pose(rig, "foot_ik.L")
+    hand.click_bone(rig, "foot_ik.L")
     walk.step("foot_ik.L")
     hand.grab("Z", 0.16)
     walk.step("then Z, type 0.16")
     hand.grab("Y", -0.3)
     walk.step("then Y, type -0.3")
-    hand.pick_pose(rig, "torso")
+    hand.click_bone(rig, "torso")
     hand.grab("Z", -0.14)
     walk.step("torso", "then Z, type -0.14")
-    hand.pick_pose(rig, "hand_ik.L")
+    hand.click_bone(rig, "hand_ik.L")
     hand.grab("Z", 0.45)
     walk.step("hand_ik.L", "then Z, type 0.45")
     return [walk.end(), f"controls that (FK) and (Tweak) leave: {len(seen)}, and the page draws {len(CONTROLS)} of them: not " + ", ".join(sorted(seen - set(CONTROLS)))]

@@ -685,6 +685,13 @@ export function validateBuild(build) {
     if (!Array.isArray(bones) || bones.length === 0 || new Set(bones).size !== bones.length || !bones.every((name) => isText(name) && Object.hasOwn(groups, name))) {
       problems.push("rig.bones must be a non-empty list of different groups of faces that build.json has");
     }
+    // A selected bone brings its balls along: the tip, and the root in `roots`, or in `rootsIn` where a shape has another.
+    const { roots, rootsIn = {} } = isObject(build.rig) ? build.rig : {};
+    const areBalls = (own) => isObject(own) && Object.entries(own).every((pair) => [...pair, `${pair[0]}_tip`].every((name) => Array.isArray(bones) && bones.includes(name)));
+    if (!areBalls(roots) || Object.keys(roots).length === 0) problems.push("rig.roots must map each bone to the ball at its root");
+    if (!isObject(rootsIn) || !Object.entries(rootsIn).every(([shape, own]) => isObject(build.shapes) && Object.hasOwn(build.shapes, shape) && areBalls(own))) {
+      problems.push("rig.rootsIn must map a shape to the bones with another ball at their root");
+    }
   }
   if (build.weights !== undefined && !isObject(build.weights)) problems.push("weights must be an object of lists, by shape name");
   for (const [shape, list] of namedGroups("weights")) {
@@ -858,7 +865,9 @@ export function validateLessonBuild(lesson, build) {
   };
   /** A lesson that gives no select mode can only select faces. */
   const requireSelection = (names, where, selectMode) => {
-    if (Array.isArray(names) && names.length === 0) return; // nothing is selected
+    // The name of the rig stands for all its bones.
+    if (Array.isArray(names)) names = names.filter((name) => !build.rig || name !== build.rig.object);
+    if (Array.isArray(names) && names.length === 0) return; // nothing is selected, or all bones are
     requireGroups(names, where, (kind) =>
       kind !== "groups" && !GROUP_MODES[kind].includes(selectMode) && `needs selectMode ${GROUP_MODES[kind].join(" or ")}`);
   };

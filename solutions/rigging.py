@@ -263,7 +263,7 @@ def hang(thing, rig, bone: str):
     rig.select_set(True)
     bpy.context.view_layer.objects.active = rig
     bpy.ops.object.mode_set(mode="POSE")
-    rig.data.bones.active = rig.data.bones[bone]
+    click_bone(rig, bone)
     bpy.ops.object.parent_set(type="BONE")
     bpy.ops.object.mode_set(mode="OBJECT")
 
@@ -296,9 +296,7 @@ def constrain(rig, kind: str, owner: str, target: str | None = None, **settings)
     """Shift + Ctrl + C in Pose Mode: the target is selected first, the bone that gets the constraint last."""
     facts.click(rig)
     bpy.ops.object.mode_set(mode="POSE")
-    for bone in rig.pose.bones:
-        bone.select = bone.name in (owner, target)
-    rig.data.bones.active = rig.data.bones[owner]
+    pick(rig, *([target] if target else []), owner)
     bpy.ops.pose.constraint_add_with_targets(type=kind)
     made = rig.pose.bones[owner].constraints[-1]
     if made.type != kind or (target and made.subtarget != target):
@@ -323,8 +321,85 @@ def on_bone(rig, name: str, mode: str = "POSE"):
     """A click on a bone, in Pose Mode or in Edit Mode. The Bone tabs show the active one."""
     facts.click(rig)
     bpy.ops.object.mode_set(mode=mode)
-    bones = rig.data.edit_bones if mode == "EDIT" else rig.data.bones
-    bones.active = bones[name]
+    click_bone(rig, name)
+
+
+# Clicks on bones. Blender has no operator for one that works without a window, so these do what its source says:
+# ED_armature_edit_select_pick_bone in armature_select.cc and ED_armature_pose_select_pick_bone in pose_select.cc of
+# Blender 5.2. Which bone or ball lies under the mouse they can't say.
+
+# Every click since a `Walk` last looked: the name, the part, whether Shift was held, the bone that was active before,
+# and for a ball whether it is the lower or the upper one of its bone.
+CLICKS: list[dict] = []
+
+
+def ends_selected(bones) -> dict:
+    """Which ends of each bone are selected in Edit Mode: the root, the tip. Two bones that are connected share an end."""
+    return {bone.name: [bone.parent.select_tail if bone.use_connect else bone.select_head, bone.select_tail] for bone in bones}
+
+
+def _select_ends(bones, ends: dict):
+    """Selects these ends, and each bone with both of them, as ED_armature_edit_sync_selection does."""
+    for bone in bones:
+        root, tip = ends[bone.parent.name][1] if bone.use_connect else ends[bone.name][0], ends[bone.name][1]
+        bone.select, bone.select_head, bone.select_tail = root and tip, root, tip
+
+
+def click_bone(rig, name: str, shift: bool = False, part: str = "bone"):
+    """A click on a bone in Edit Mode, Pose Mode or Weight Paint. In Edit Mode `part` can be one of its balls: "root" or "tip".
+
+    A plain click selects only that. With Shift it is added, or taken away if it was selected; in Pose Mode a bone that
+    is selected and not active only gets active. What a click selects is the active bone after it.
+    """
+    editing = rig.mode == "EDIT"
+    bones = rig.data.edit_bones if editing else rig.data.bones
+    bone, was = bones[name], bones.active
+    CLICKS.append({"name": name, "part": part, "shift": shift, "was": was and was.name})
+    if not editing:
+        if part != "bone":
+            common.fail(f"a ball of {name} can be selected only in Edit Mode")
+        posed = rig.pose.bones[name]
+        away = shift and posed.select and was == bone
+        if not shift:
+            for other in rig.pose.bones:
+                other.select = False
+        bones.active = bone
+        posed.select = not away
+        body = bpy.context.view_layer.objects.active
+        if body and body.mode == "WEIGHT_PAINT" and name in body.vertex_groups:
+            body.vertex_groups.active_index = body.vertex_groups[name].index
+        return
+    if part == "root" and bone.use_connect:
+        common.fail(f"{name} has no ball at its root: it is the tip of {bone.parent.name}")
+    if part != "bone":
+        CLICKS[-1]["side"] = "lower" if (bone.head.z < bone.tail.z) == (part == "root") else "upper"
+    ends = ends_selected(bones)
+    if not shift:
+        ends = {other: [False, False] for other in ends}
+    root, tip = (ends[bone.parent.name], 1) if bone.use_connect else (ends[name], 0), (ends[name], 1)
+    away = shift and all(end[at] for end, at in {"bone": (root, tip), "root": (root,), "tip": (tip,)}[part])
+    if away and part == "bone" and bone.use_connect and bone.parent.select:
+        tip[0][1] = False  # the ball between two bones stays with the other one
+    else:
+        for end, at in {"bone": (root, tip), "root": (root,), "tip": (tip,)}[part]:
+            end[at] = not away
+    # Blender's API selects a bone when it makes it active, so the ends come after that.
+    if root[0][root[1]] or tip[0][1]:
+        bones.active = bone
+    _select_ends(bones, ends)
+
+
+def click_nothing(rig):
+    """A click on an empty place. The active bone stays the active one."""
+    (bpy.ops.armature if rig.mode == "EDIT" else bpy.ops.pose).select_all(action="DESELECT")
+
+
+def pick(rig, first: str, *more: str):
+    """A click on a bone, and with Shift on more of them. The last one is active."""
+    click_bone(rig, first)
+    for name in more:
+        click_bone(rig, name, shift=True)
+    return rig.data.edit_bones
 
 
 # The handles that lessons 6-04 and 6-05 add. They bend nothing themselves.
@@ -335,49 +410,49 @@ HANDLE = 0.35
 
 
 def add_look(rig, done=True):
-    """The steps with Blender's own tools: a bone out of the tip of Head, without a parent, in front of the face."""
+    """The steps with Blender's own tools: a bone out of the tip of Head, without a parent, in front of the face. `done` can be "free", before it is moved."""
     with editing(rig) as bones:
-        old = {bone.name for bone in bones}
-        bpy.ops.armature.select_all(action="DESELECT")
-        bones["Head"].select_tail = True
-        bpy.ops.armature.extrude_move(TRANSFORM_OT_translate={"value": (0, -0.1, 0)})
-        next(bone for bone in bones if bone.name not in old).name = LOOK
+        click_bone(rig, HEAD, part="tip")
+        grow(rig, LOOK)
         if done:
-            bpy.ops.armature.select_all(action="DESELECT")
-            for part in ("select", "select_head", "select_tail"):
-                setattr(bones[LOOK], part, True)
+            click_bone(rig, LOOK)
             bpy.ops.armature.parent_clear(type="CLEAR")
+        if done is True:
             bpy.ops.transform.translate(value=(0, -0.6, 0))
             bpy.ops.transform.translate(value=(0, 0, -0.1))
             bones[LOOK].use_deform = False
 
 
-def clear_parent(rig, name):
-    bones = pick(rig, name)
-    bpy.ops.armature.parent_clear(type="CLEAR")
-    bones[name].use_deform = False
+def grow(rig, name: str):
+    """E, then Y, -0.1 and Enter, and F2. The new bone is the active one, and only its tip is selected."""
+    bpy.ops.armature.extrude_move(TRANSFORM_OT_translate={"value": (0, -0.1, 0)})
+    rig.data.edit_bones.active.name = name
 
 
-def add_leg_controls(rig, pole=True):
-    """The steps with Blender's own tools: a copy of the foot, and a bone out of the knee."""
-    facts.click(rig)
-    bpy.ops.object.mode_set(mode="EDIT")
-    bones = pick(rig, "Foot.L")
-    old = {bone.name for bone in bones}
-    bpy.ops.armature.duplicate()
-    made = next(bone for bone in rig.data.edit_bones if bone.name not in old)
-    made.name = "Foot IK.L"
-    clear_parent(rig, "Foot IK.L")
-    rig.data.edit_bones["Foot IK.L"].length = HANDLE
-    if pole:
-        bones = pick(rig, "Upper Leg.L", parts=("select_tail",))
-        old = {bone.name for bone in bones}
-        bpy.ops.armature.extrude_move(TRANSFORM_OT_translate={"value": (0, -0.1, 0)})
-        next(bone for bone in rig.data.edit_bones if bone.name not in old).name = "Knee Pole.L"
-        clear_parent(rig, "Knee Pole.L")
-        pick(rig, "Knee Pole.L")
+def add_leg_controls(rig, pole: bool | str = True, foot=True):
+    """The steps with Blender's own tools: a copy of the foot, and a bone out of the knee.
+
+    Without `foot` the copy is as Shift + D leaves it, but for its name. `pole` can be "grown", before it is moved.
+    """
+    with editing(rig) as bones:
+        click_bone(rig, "Foot.L")
+        bpy.ops.armature.duplicate()
+        bones.active.name = "Foot IK.L"
+        if not foot:
+            return
+        bpy.ops.armature.parent_clear(type="CLEAR")
+        bones["Foot IK.L"].use_deform = False
+        bones["Foot IK.L"].length = HANDLE
+        if not pole:
+            return
+        click_bone(rig, "Upper Leg.L", part="tip")
+        grow(rig, "Knee Pole.L")
+        if pole == "grown":
+            return
+        click_bone(rig, "Knee Pole.L")
+        bpy.ops.armature.parent_clear(type="CLEAR")
+        bones["Knee Pole.L"].use_deform = False
         bpy.ops.transform.translate(value=(0, -0.4, 0))
-    bpy.ops.object.mode_set(mode="OBJECT")
 
 
 def symmetrize(rig):
@@ -403,20 +478,6 @@ def move(rig, bone: str, by):
     matrix.translation += Vector(by)
     posed.matrix = matrix
     bpy.context.view_layer.update()
-
-
-def pick(rig, *names, parts=("select", "select_head", "select_tail")):
-    """Clicks bones in Edit Mode. The last one is active."""
-    bones = rig.data.edit_bones
-    bpy.ops.armature.select_all(action="DESELECT")
-    for name in names:
-        for part in parts:
-            setattr(bones[name], part, True)
-    bones.active = bones[names[-1]]
-    # A bone at the end of a chain counts as clicked only after Blender has read it again.
-    bpy.ops.object.mode_set(mode="OBJECT")
-    bpy.ops.object.mode_set(mode="EDIT")
-    return rig.data.edit_bones
 
 
 def paint(body, bone: str, low, high, side: int = 0):
@@ -468,10 +529,9 @@ def in_hand(plan) -> dict:
 
 
 def symmetrize_all(rig):
-    """A click on a left bone, then A and Armature > Symmetrize."""
+    """A and Armature > Symmetrize."""
     facts.click(rig)
     bpy.ops.object.mode_set(mode="EDIT")
-    pick(rig, "Lower Leg.L")
     bpy.ops.armature.select_all(action="SELECT")
     bpy.ops.armature.symmetrize()
     bpy.ops.object.mode_set(mode="OBJECT")
@@ -615,6 +675,52 @@ def _tube(start, end, width=0.004) -> list:
 _TUBE_FACES = [(0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)]
 
 
+def root_balls(rig, bones: list, loose) -> dict:
+    """The ball at the root of each bone, by the names of the page: its own, or that at the tip of its parent.
+
+    Blender draws a ball at the root only for a bone that is not connected (draw_points in overlay_armature.cc). In Pose
+    Mode it has the color of the bone. In Edit Mode each ball has its own, and a connected bone and its parent share one.
+    """
+    balls = {}
+    for bone in rig.data.bones if rig else ():
+        if bone.name not in bones:
+            continue
+        if not bone.use_connect and bone.name not in loose:
+            common.fail(f"{bone.name} is not connected, so it needs a ball at its root")
+        balls[slug(bone.name)] = f"{slug(bone.parent.name)}_tip" if bone.use_connect else f"{slug(bone.name)}_root"
+    return balls
+
+
+def shown_bones(select: list, balls: dict, mode: str) -> list[str]:
+    """What the page colors in a step that selects these: a bone brings its balls along. `splitLook` in web/src/lib/rig.ts does the same.
+
+    `balls` are those of `root_balls`, and "rig" stands for all bones.
+    """
+    found = set()
+    for name in dict.fromkeys(other for name in select for other in (balls if name == "rig" else [name])):
+        found.add(name)
+        if name in balls:
+            found.add(f"{name}_tip")
+            if mode == "edit" or balls[name] == f"{name}_root":
+                found.add(balls[name])
+    return sorted(found)
+
+
+def selected_bones(rig, bones=None) -> list[str]:
+    """What Blender colors in Edit, Pose or Weight Paint Mode, by the names of the page: bones, and the balls at their ends. `bones` leaves out the others."""
+    if rig.mode == "EDIT":
+        parts = [(bone.name, bone.select, bone.select_tail, bone.select_head and not bone.use_connect) for bone in rig.data.edit_bones]
+    else:
+        parts = [(bone.name, bone.select, bone.select, bone.select and not bone.bone.use_connect) for bone in rig.pose.bones]
+    return sorted(
+        name
+        for bone, whole, tip, root in parts
+        if bones is None or bone in bones
+        for name, on in ((slug(bone), whole), (f"{slug(bone)}_tip", tip), (f"{slug(bone)}_root", root))
+        if on
+    )
+
+
 def _placed(rig, bone: str) -> Matrix | None:
     posed = rig.pose.bones.get(bone) if rig else None
     if posed is None:
@@ -638,7 +744,7 @@ def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: d
     parents = {**PARENTS, **(parents or {})}
     pieces = _pieces(bones, [bone for bone in bones if bone in loose])
     faces, groups, colors, seen, starts = [], {}, {}, {}, {}
-    read, lines = {}, {}
+    read, lines, balls = {}, {}, {}
 
     def look(shape):
         """Takes the picture of the scene as it is now."""
@@ -652,6 +758,7 @@ def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: d
             meshes.append(bpy.data.objects[name])
         armature = bpy.data.objects.get(rig)
         placed = {bone: _placed(armature, bone) for bone in bones}
+        balls[shape] = root_balls(armature, bones, loose)
         for bone, matrix in placed.items():
             if matrix is not None:
                 starts.setdefault(bone, matrix.translation.copy())
@@ -703,13 +810,13 @@ def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: d
                 common.fail(f"the clip {name} does not start with the shape {start}")
             if same is None:
                 same = f"{name}_{frame:03}"
-                read[same] = read[name, frame]
+                read[same], balls[same] = read[name, frame], balls[name, frame]
                 if start in far:
                     far.append(same)
             shown.append([frame, same])
         played[name] = {"frames": shown, "keys": keys, **({"end": end} if end else {})}
         for frame in frames:
-            del read[name, frame]
+            del read[name, frame], balls[name, frame]
     for name, kind, _bone in pieces:
         start = seen["points"] + sum(len(_PYRAMID) if other == "bone" else len(BALL) for _name, other, _ in pieces[: [piece[0] for piece in pieces].index(name)])
         own = len(faces)
@@ -737,7 +844,8 @@ def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: d
                 all_points += [tuple(matrix @ Vector(corner)) for corner in _PYRAMID]
             else:
                 middle = matrix @ Vector((0, 1 if kind == "tail" else 0, 0))
-                size = 0.008 + 0.04 * matrix.to_scale().y
+                # A connected bone has no ball of its own at the root, so that one is folded to a point.
+                size = 0.008 + 0.04 * matrix.to_scale().y if kind == "tail" or balls[shape][slug(bone)] == f"{slug(bone)}_root" else 0
                 all_points += [tuple(middle + Vector(corner) * size) for corner in BALL]
         for bone in drawn:
             at = next(other[3][bone] for other in read.values() if bone in other[3])
@@ -754,13 +862,22 @@ def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: d
         objects=list(props or {}) or None,
         paints={shape: colors for shape in shapes},
         clay_groups=[name for name, kind, _bone in pieces if kind != "bone"] + names[len(pieces):],
-        rig={"object": "rig", "body": "fighter", "bones": names},
+        rig={"object": "rig", "body": "fighter", "bones": names, **_roots(balls)},
         weights=heat or None,
         between=_ways(stages, played, between) or None,
         clips=played or None,
         apart=sorted(far) or None,
     )
     return names
+
+
+def _roots(balls: dict) -> dict:
+    """`roots` has the ball at the root of every bone, and `rootsIn` what is different in a shape."""
+    roots = {}
+    for own in reversed(balls.values()):
+        roots.update(own)
+    changed = {shape: {bone: ball for bone, ball in own.items() if ball != roots[bone]} for shape, own in balls.items()}
+    return {"roots": roots, "rootsIn": {shape: own for shape, own in changed.items() if own}}
 
 
 def _ways(stages, played: dict, given: dict | None) -> dict:

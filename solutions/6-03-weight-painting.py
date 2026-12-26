@@ -115,10 +115,10 @@ def by_hand(lesson):
     body, rig = bpy.data.objects["Fighter"], bpy.data.objects["Rig"]
     tools = bpy.context.scene.tool_settings
     walk.step("shows its name")
-    facts.click(rig)
+    bones.click(rig)
     bones.tab("POSE")
     walk.step()
-    bones.pick_pose(rig, "Foot.L")
+    bones.click_bone(rig, "Foot.L")
     walk.step("Foot.L")
     walk.step()
     bones.turn(*TOE_UP[1:])
@@ -126,18 +126,14 @@ def by_hand(lesson):
     bpy.ops.pose.rot_clear()
     walk.step("Alt + R")
     bones.tab("OBJECT")
-    facts.click(rig)
-    bones.add_with_shift(body)
+    bones.click(rig)
+    bones.click(body, shift=True)
     walk.step()
     bones.tab("WEIGHT_PAINT")
     walk.step()
 
-    def show(bone):
-        """Alt + Left Click on a bone: it is selected, and its group of points is the active one."""
-        bones.pick_pose(rig, bone)
-        body.vertex_groups.active_index = body.vertex_groups[bone].index
-
-    show("Foot.L")
+    # Alt + Left Click on a bone: it is selected, and its group of points is the active one.
+    bones.click_bone(rig, "Foot.L")
     walk.step("Hold Alt and click Foot.L")
     tools.use_auto_normalize = True
     walk.step("Auto Normalize")
@@ -151,7 +147,7 @@ def by_hand(lesson):
     walk.step("then X, type -35")
     bpy.ops.pose.rot_clear()
     walk.step("Alt + R")
-    show("Lower Leg.L")
+    bones.click_bone(rig, "Lower Leg.L")
     walk.step("click Lower Leg.L")
     bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=4)
     walk.step("Limit Total", "Limit is 4", "All Groups")

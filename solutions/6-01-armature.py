@@ -186,7 +186,7 @@ def by_hand(lesson):
     walk.step()
     bones.tab("POSE")
     walk.step()
-    bones.pick_pose(rig, "Upper Arm.L")
+    bones.click_bone(rig, "Upper Arm.L")
     bones.turn("Y", -50)
     walk.step("Upper Arm.L")
     bpy.ops.pose.rot_clear()

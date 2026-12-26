@@ -119,7 +119,8 @@ def export_build(
     gives them. A paint of `paint_of` with an image names one of each.
 
     `rig` is for a model with bones: `object` and `body` are the names of the armature and of the mesh in Object Mode,
-    and `bones` lists the groups of faces that are bones. The site draws them in front of all other faces. `weights`
+    and `bones` lists the groups of faces that are bones. The site draws them in front of all other faces. `roots` maps
+    each bone to the ball at its root, and `rootsIn` a shape to those that are another one there. `weights`
     maps the name of a shape to how much each vertex follows the selected bone, which Weight Paint shows.
 
     `clips` maps a name to an animation, as `animating.clip_of` gives it: `frames` with a shape for each, `keys`, and
@@ -206,7 +207,11 @@ def export_build(
         taken = set(groups) & {rig["object"], rig["body"]}
         if taken or rig["object"] == rig["body"] or not rig["bones"] or set(rig["bones"]) - set(groups):
             fail(f"rig is {rig}, expected two names that no group has, and bones that are groups of faces")
-        build["rig"] = {"object": rig["object"], "body": rig["body"], "bones": sorted(rig["bones"])}
+        roots, changed = rig["roots"], rig.get("rootsIn") or {}
+        named = {name for own in (roots, *changed.values()) for pair in own.items() for name in pair} | {f"{bone}_tip" for bone in roots}
+        if named - set(rig["bones"]) or set(changed) - set(shapes):
+            fail(f"roots of the rig names {sorted(named - set(rig['bones']))}, expected bones and their balls, and shapes that are exported")
+        build["rig"] = {"object": rig["object"], "body": rig["body"], "bones": sorted(rig["bones"]), "roots": roots, **({"rootsIn": changed} if changed else {})}
     for shape, listed in (weights or {}).items():
         if shape not in shapes or len(listed) != len(mesh.vertices) or not all(0 <= weight <= 1 for weight in listed):
             fail(f"weights of {shape} is not a number from 0 to 1 for each vertex, for a shape that is exported")

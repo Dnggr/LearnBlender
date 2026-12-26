@@ -210,7 +210,7 @@ def by_hand(lesson):
     walk.step("Look", "then Y, type -0.1", "Clear Parent", pull("Y", -0.6), pull("Z", -0.1), "Deform")
 
     def rule(kind, source, owner):
-        bones.pick_pose(rig, source, owner)
+        bones.click_bone(rig, source, owner)
         bpy.ops.pose.constraint_add_with_targets(type=kind)
         return rig.pose.bones[owner].constraints[-1]
 
@@ -219,7 +219,7 @@ def by_hand(lesson):
     reach.chain_count, reach.pole_target, reach.pole_subtarget, reach.pole_angle = 2, rig, "Knee Pole.L", math.radians(-90)
     walk.step("Inverse Kinematics", "Chain Length to 2", "Pole Target to Rig", "Knee Pole.L", "Pole Angle to -90")
     rule("COPY_ROTATION", "Foot IK.L", "Foot.L")
-    bones.pick_pose(rig, "Foot IK.L")
+    bones.click_bone(rig, "Foot IK.L")
     bones.grab("Z", 0.2)
     bpy.context.view_layer.update()
     if rig.pose.bones["Lower Leg.L"].head.y > -0.1:
@@ -231,48 +231,48 @@ def by_hand(lesson):
     bpy.ops.armature.symmetrize()
     walk.step("Symmetrize", f"{len(rig.data.edit_bones)} bones")
     bones.tab("OBJECT")
-    facts.click(body)
-    bones.add_with_shift(rig)
+    bones.click(body)
+    bones.click(rig, shift=True)
     bpy.ops.object.parent_set(type="ARMATURE_AUTO")
     walk.step("With Automatic Weights")
-    facts.click(rig)
-    bones.add_with_shift(body)
+    bones.click(rig)
+    bones.click(body, shift=True)
     bones.tab("WEIGHT_PAINT")
     for side, letter in ((1, "L"), (-1, "R")):
         rigging.paint(body, f"Foot.{letter}", (-1, -1, -1), (1, 1, ENDS["Foot.L"][0].z + 0.035), side)
     rigging.paint(body, "Head", (-1, -1, ENDS["Head"][0].z + 0.02), (1, 1, ENDS["Head"][1].z - 0.05))
-    bones.pick_pose(rig, "Foot.L")
-    body.vertex_groups.active_index = body.vertex_groups["Foot.L"].index
+    bones.click_bone(rig, "Head")
+    bones.click_bone(rig, "Foot.L")
     walk.step("Weight Paint", "click Head", "click Foot.L")
     bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=4)
     bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
     walk.step("Limit Total", "Normalize All")
     bones.tab("OBJECT")
-    facts.click(rig)
+    bones.click(rig)
     bones.tab("POSE")
     rule("DAMPED_TRACK", "Look", "Head").track_axis = "TRACK_NEGATIVE_Z"
     walk.step("Damped Track", "Track Axis to -Z")
-    bones.pick_pose(rig, "Look")
+    bones.click_bone(rig, "Look")
     bones.grab("X", 0.4)
     walk.step("then X, type 0.4")
     bpy.ops.pose.loc_clear()
     walk.step("Alt + G")
 
     def hang(thing, bone):
-        bones.add_with_shift(rig)
+        bones.click(rig, shift=True)
         bones.tab("POSE")
-        bones.pick_pose(rig, bone)
+        bones.click_bone(rig, bone)
         bpy.ops.object.parent_set(type="BONE")
         walk.step(bone, "choose Bone")
 
     bones.tab("OBJECT")
-    facts.click(sword)
+    bones.click(sword)
     bones.grab("Z", 1)
     bones.turn("X", -90)
     walk.step("then Z, type 1 ", "then X, type -90")
     hang(sword, "Hand.R")
     bones.tab("OBJECT")
-    facts.click(shield)
+    bones.click(shield)
     bones.turn("Y", 50)
     walk.step("then Y, 50", *(pull(axis, value) for axis, value in (("X", -0.205), ("Y", -0.09), ("Z", 1.215))))
     hang(shield, "Lower Arm.L")
@@ -280,7 +280,8 @@ def by_hand(lesson):
     def pose(*changes, short=True):
         words = []
         for name, axis, value in changes:
-            bones.pick_pose(rig, name)
+            if name not in words:
+                bones.click_bone(rig, name)
             if name in rigging.HANDLES or name == "Hips":
                 bones.grab(axis, value)
                 words.append(f"G, {axis}, {value:g}" if short else f"then {axis}, {value:g}")
