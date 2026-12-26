@@ -671,6 +671,15 @@ class OddSceneTests(ShowMeCase):
                     self.press(CRATE)
                     self.assert_objects(NAME)
 
+    def test_says_how_to_get_back_to_the_brushes(self):
+        obj, _ = self.bad_crate()
+        bpy.context.view_layer.objects.active = obj
+        for mode, told in (("OBJECT", False), ("EDIT", False), ("SCULPT", True)):
+            with self.subTest(mode):
+                bpy.ops.object.mode_set(mode=mode)
+                self.press(NGONS)
+                self.assertEqual("Ctrl + Z brings you back to Sculpt Mode" in self.message, told, self.message)
+
     def test_what_was_just_done_in_edit_mode_counts(self):
         obj = scenes.make_box()
         bpy.context.view_layer.objects.active = obj

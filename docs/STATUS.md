@@ -88,7 +88,6 @@ Left there:
 - [ ] A touchpad, and a mouse without a wheel button (Emulate 3 Button Mouse)
 - [ ] Windows and macOS: the window with folders in 1-01 and 1-05, and keys that macOS keeps for itself
 - [ ] Auto Save after a real crash (1-05)
-- [ ] After Show me in Sculpt Mode, Tab leads to Object Mode. Ctrl + Z leads back to Sculpt Mode, and nothing tells the learner
 
 Lesson 2-10, clean topology:
 

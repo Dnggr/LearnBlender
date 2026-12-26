@@ -13,6 +13,7 @@ from .checker import check_now
 from .places import Place
 
 _MODES = {"OBJECT": "Object Mode", "BONE": "Pose Mode"}  # and Edit Mode for the parts of a mesh
+_BRUSHES = {"SCULPT": "Sculpt Mode", "TEXTURE_PAINT": "Texture Paint", "WEIGHT_PAINT": "Weight Paint", "VERTEX_PAINT": "Vertex Paint"}
 _PARTS = {"VERT": ("point", "points"), "EDGE": ("edge", "edges"), "FACE": ("face", "faces")}
 _GONE = "This problem is gone, so there is nothing to show. Press Check my work again"
 
@@ -45,6 +46,8 @@ def show(context, check: dict) -> tuple[str, str, bool]:
     if problem:
         return "WARNING", problem, False
     modes = [obj for obj in context.view_layer.objects if obj.mode != "OBJECT"]
+    # The Tab key does not lead back to these.
+    before = next((_BRUSHES[obj.mode] for obj in modes if obj.mode in _BRUSHES), None)
     if modes:
         _leave_modes(context, modes)
         # Only now does the mesh itself have what was done in Edit Mode or Sculpt Mode, in this order.
@@ -65,6 +68,7 @@ def show(context, check: dict) -> tuple[str, str, bool]:
         hidden = len(place.objects) - len(shown)
     covered = _bring_into_view(context, shown[0], place)
     more = f". {hidden} more {'is' if hidden == 1 else 'are'} hidden" if hidden else ""
+    more += f". Ctrl + Z brings you back to {before}" if before else ""
     more += ". The model covers what is selected: press Alt + Z to see through it" if covered else ""
     return "INFO", f"{_what(place, shown, hidden)} selected in {_MODES.get(place.kind, 'Edit Mode')}{more}", True
 
