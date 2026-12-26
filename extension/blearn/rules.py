@@ -5,9 +5,11 @@ The rules about the saved file, at the end, also read the folder of the open fil
 never write there.
 """
 
+import functools
 import itertools
 import math
 import os
+import re
 from collections.abc import Callable, Iterable
 from contextlib import contextmanager
 from typing import NamedTuple
@@ -109,12 +111,14 @@ def no_ngons(context, name: str, modifiers: bool = False) -> Result:
         return Fault(f"{faces} more than 4 sides", mesh_at(obj, bm, ngons, modifiers))
 
 
-def ground_contacts(context, name: str, count: int, tolerance: float = 0.01) -> Result:
+def ground_contacts(context, name: str, count: int, min_length: float = 0.0, tolerance: float = 0.01) -> Result:
     """Count the separate places the object rests on.
 
     The floor is the object's own lowest point, so a table that was moved or
     lifted off the grid still passes. Vertices without a face are ignored: they
     are easy to leave behind and can't be seen on the finished model.
+
+    With `min_length` the largest part of the underside must be that many metres above the floor.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
@@ -126,12 +130,22 @@ def ground_contacts(context, name: str, count: int, tolerance: float = 0.01) -> 
         touching = {vert for vert, z in heights.items() if z - floor <= tolerance}
         found = _count_groups(touching)
         if found == count:
+            underside = _main_level(obj, bm, down=True) if min_length else None
+            if underside is not None and underside - floor < min_length - tolerance:
+                return Fault(f"The legs are only {underside - floor:.2f} m long, needs at least {min_length:g} m", mesh_at(obj, bm, touching))
             return OK
         places = "1 place" if found == 1 else f"{found} places"
         return Fault(f"Rests on {places}, needs {count}", mesh_at(obj, bm, touching))
 
 
-def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) -> Result:
+def top_coverage(
+    context,
+    name: str,
+    at_most: float,
+    min_height: float = 0.0,
+    along_long_side: bool = False,
+    tolerance: float = 0.01,
+) -> Result:
     """Limit how much of the object, seen from above, is at its highest level.
 
     A flat table top is all at one height, so it covers 100%. With a backrest,
@@ -140,6 +154,10 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
 
     The limit has a slack of 0.1%, so rounding errors, which change when the
     object is rotated, can't decide a shape that is exactly at the limit.
+
+    With `min_height` the highest part must be that many metres above the largest part that
+    faces up, such as a seat. With `along_long_side` it must also run along a long side of the
+    object, over at least half of its length: four posts are no backrest.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
@@ -163,6 +181,13 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
         if total == 0:
             return False, f'"{name}" has no faces that point up'
         if top / total <= at_most + 0.001:
+            level = _main_level(obj, bm)
+            tall = {vert for vert in bm.verts if vert.link_faces and (matrix @ vert.co).z > (level + highest) / 2}
+            if highest - level < min_height - tolerance:
+                return Fault(f"The highest part rises only {highest - level:.2f} m, needs at least {min_height:g} m", mesh_at(obj, bm, tall))
+            problem = _not_along_long_side(obj, bm, tall) if along_long_side else ""
+            if problem:
+                return Fault(problem, mesh_at(obj, bm, tall))
             return OK
         # Rounded up and down, so the first number is always the larger one. The
         # 0.01 keeps a rounding error from turning 25% into 26%, or 29% into 28%.
@@ -173,6 +198,52 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
             f"needs {limit}% or less",
             mesh_at(obj, bm, at_the_top),
         )
+
+
+def _main_level(obj, bm, down: bool = False) -> float | None:
+    """The height at which the faces that look up have half of their area below them, or those that look down.
+
+    That is the seat of a bench, or its underside: the legs and the backrest are small beside it.
+    """
+    matrix = obj.matrix_world
+    way = (-1 if matrix.determinant() < 0 else 1) * (-1 if down else 1)
+    levels = []
+    for face in bm.faces:
+        corners = [matrix @ vert.co for vert in face.verts]
+        normal = _area_normal(corners)
+        if way * normal.z > 0.5 * normal.length:
+            levels.append((sum(corner.z for corner in corners) / len(corners), normal.length))
+    left = sum(area for _level, area in levels) / 2
+    for level, area in sorted(levels):
+        left -= area
+        if left <= 0:
+            return level
+    return None
+
+
+def _not_along_long_side(obj, bm, tall: set) -> str:
+    """Why the tallest part does not run along a long side of the object, by its own X and Y, or "".
+
+    An object that is about as wide as it is long has no long side, so there any side will do.
+    """
+    scale = obj.matrix_world.to_scale()
+
+    def extent(verts, axis):
+        places = [vert.co[axis] * abs(scale[axis]) for vert in verts]
+        return max(places) - min(places)
+
+    whole = [vert for vert in bm.verts if vert.link_faces]
+    short, long = sorted((0, 1), key=lambda axis: extent(whole, axis))
+    length = extent(whole, long)
+    has_long_side = length > 1.2 * extent(whole, short)
+    part = max(_groups(tall), key=lambda group: max(extent(group, 0), extent(group, 1)))
+    lean_on = max(extent(part, 0), extent(part, 1)) >= 0.5 * extent(whole, short)
+    if has_long_side and lean_on and extent(part, short) > extent(part, long):
+        return "The highest part runs along a short side, not along a long one"
+    found = extent(part, long) if has_long_side and lean_on else max(extent(part, 0), extent(part, 1))
+    if found < 0.5 * length:
+        return f"The highest part is only {found:.2f} m long, and the long side is {length:.2f} m. It must be in one piece and at least half as long"
+    return ""
 
 
 def top_parts(
@@ -3196,6 +3267,8 @@ def file_beside(context, file: str) -> Result:
 def file_objects(context, file: str, has: list[str] | None = None, lacks: list[str] | None = None) -> Result:
     """The file with this name, beside the open file, must hold the objects in `has` and none of those in `lacks`.
 
+    A name in `lacks` also counts when it is spelled with other capital letters or has a number like .001.
+
     Only the names of its objects are read. The open file itself can't be looked at this
     way, and what is on the screen may differ from what is on the disk.
     """
@@ -3215,9 +3288,15 @@ def file_objects(context, file: str, has: list[str] | None = None, lacks: list[s
         if wanted not in objects:
             return False, f'"{name}" has no object named "{wanted}"'
     for unwanted in lacks or []:
-        if unwanted in objects:
-            return False, f'"{name}" already has an object named "{unwanted}"'
+        for found_name in sorted(objects):
+            if _bare_name(found_name) == _bare_name(unwanted):
+                return False, f'"{name}" already has an object named "{found_name}"'
     return OK
+
+
+def _bare_name(name: str) -> str:
+    """The name without the number Blender adds, its capital letters and the spaces round it: "barrel.001 " is a barrel too."""
+    return re.sub(r"\.\d{3,}$", "", name.strip()).casefold()
 
 
 _FILE_RULES = {
@@ -3400,6 +3479,8 @@ def only_selected(context, name: str) -> Result:
         return False, "Nothing is selected"
     if len(selected) > 1:
         return False, f"{len(selected)} objects are selected, needs only one"
+    if selected[0] != wanted and _bare_name(selected[0].name) == _bare_name(name):
+        return False, f'"{selected[0].name}" is a copy of the right object, probably because the starter file was loaded twice. Press Delete with the mouse over the 3D viewport, then click the same place again'
     if selected[0] != wanted:
         return False, f'"{selected[0].name}" is selected, and that is not the right object'
     return OK
@@ -3527,6 +3608,9 @@ def array_modifier(context, name: str, count: int) -> Result:
         return OK
 
 
+_RESHAPING = {"BEVEL", "BOOLEAN", "DECIMATE", "DISPLACE", "MIRROR", "REMESH", "SCREW", "SIMPLE_DEFORM", "SKIN", "SOLIDIFY", "SUBSURF", "WIREFRAME"}
+
+
 def array_in_a_row(context, name: str, axis: str = "Z", tolerance: float = 0.002) -> Result:
     """Each copy must begin exactly where the one before it ends, along `axis` and along no other axis.
 
@@ -3549,6 +3633,8 @@ def array_in_a_row(context, name: str, axis: str = "Z", tolerance: float = 0.002
         count = _array_count(arrays[0])
         if count is None or count < 2:
             return False, "The Array modifier makes no copies yet, so there is nothing to measure"
+        # Rounded or thickened, one drum is another size than the four in the row are made of.
+        other = next((modifier for modifier in obj.modifiers if modifier.type in _RESHAPING and modifier.show_viewport), None)
         _low, one = _box([vert.co for vert in bm.verts if vert.link_faces])
     with _shown_mesh(context, name) as (obj, shown, failure):
         if failure:
@@ -3558,12 +3644,17 @@ def array_in_a_row(context, name: str, axis: str = "Z", tolerance: float = 0.002
         steps = [(whole[number] - one[number]) / (count - 1) for number in range(3)]
         slack = [max(tolerance * one[number], 1e-6) for number in range(3)]
         moving = [number for number in range(3) if abs(steps[number]) > slack[number]]
+        gap = steps[along] - one[along]
+        if other and (moving != [along] or abs(gap) > slack[along]):
+            return False, (
+                f'The modifier "{other.name}" changes the shape of "{name}" too, so the copies can\'t be measured. '
+                "Click the icon called Realtime in the top row of its panel to switch it off"
+            )
         if not moving:
             return False, f'All copies of "{name}" lie in the same place'
         if moving != [along]:
             found = " and ".join("XYZ"[number] for number in moving)
             return False, f'The copies of "{name}" follow each other along {found}, needs {"XYZ"[along]} only'
-        gap = steps[along] - one[along]
         metres = abs(gap) * obj.matrix_world.to_3x3().col[along].length
         if gap > slack[along]:
             return False, f'There are gaps of {_length(metres)} between the copies of "{name}"'
@@ -3741,7 +3832,10 @@ def _shown_mesh(context, name: str, weld: float | None = None):
 
 
 def material_slots(context, name: str, count: int, or_more: bool = False) -> Result:
-    """The object must have `count` material slots with a material in each, or at least that many with `or_more`."""
+    """The object must have `count` material slots with another material in each, or at least that many with `or_more`.
+
+    One material in two slots counts once.
+    """
     with _open_mesh(context, name) as (obj, _bm, failure):
         if failure:
             return failure
@@ -3752,6 +3846,9 @@ def material_slots(context, name: str, count: int, or_more: bool = False) -> Res
             return False, f"Slot {materials.index(None) + 1} from the top is empty"
         if len(materials) < count or (len(materials) > count and not or_more):
             return False, f'"{name}" has {len(materials)} material slot{"" if len(materials) == 1 else "s"}, needs {"at least " if or_more else ""}{count}'
+        if len(set(materials)) < count:
+            twice = next(material for material in materials if materials.count(material) > 1)
+            return False, f'"{twice.name}" is in {materials.count(twice)} slots, so "{name}" has only {len(set(materials))} different material{"" if len(set(materials)) == 1 else "s"}, needs {"at least " if or_more else ""}{count}'
         return OK
 
 
@@ -4789,14 +4886,66 @@ RULES |= {
 
 
 @contextmanager
-def _open_uvs(context, name: str):
-    """As _open_mesh, with the places of each face's corners in the UV map: (obj, bm, uvs, failure)."""
+def _open_uvs(context, name: str, use: str = ""):
+    """As _open_mesh, with the places of each face's corners in the UV map: (obj, bm, uvs, failure).
+
+    That is the map that is clicked in the list, which Unwrap changes. With `use`, "color" or "normal", it is the one
+    that lays that picture in a render: see `_map_in_render`.
+    """
     with _open_mesh(context, name) as (obj, bm, failure):
         layer = None if failure else bm.loops.layers.uv.active
+        if layer and use:
+            wanted = _map_in_render(obj, bm, use)
+            layer = bm.loops.layers.uv.get(wanted)
+            if layer is None:
+                failure = False, f'The UV Map node asks for "{wanted}", and "{name}" has no UV map with that name'
         if failure or layer is None:
             yield None, None, None, failure or (False, f'"{name}" has no UV map yet')
         else:
             yield obj, bm, {face: [loop[layer].uv.copy() for loop in face.loops] for face in bm.faces}, None
+
+
+def _map_in_render(obj, bm, use: str) -> str:
+    """The name of the UV map that lays the picture of the color, or the normal map: the one with the camera, unless a UV Map node names another."""
+    maps = obj.data.uv_layers
+    in_render = next((layer.name for layer in maps if layer.active_render), maps[0].name)
+    _tree, shaders, problem = _surface(obj, bm)
+    for shader in [] if problem else shaders:
+        start = _colour_input(shader) if use == "color" else shader.inputs.get("Normal")
+        texture = next((node for node in _nodes_behind(start) if node.bl_idname == "ShaderNodeTexImage"), None) if start else None
+        if texture:
+            named = next((node.uv_map for node in _nodes_behind(texture.inputs["Vector"]) if node.bl_idname == "ShaderNodeUVMap"), "")
+            return named or in_render
+    return in_render
+
+
+def _says_which_map(use: str):
+    """For a rule that reads the UV map of a render: when it fails and another map is clicked in the list, say so.
+
+    Unwrap and Reset change the clicked one, so without this the hint would not help.
+    """
+
+    def around(rule):
+        @functools.wraps(rule)
+        def judged(context, name, *arguments, **options):
+            result = rule(context, name, *arguments, **options)
+            if result[0]:
+                return result
+            with _open_mesh(context, name) as (obj, bm, failure):
+                if failure or not obj.data.uv_layers:
+                    return result
+                shown, clicked = _map_in_render(obj, bm, use), obj.data.uv_layers.active.name
+            if shown == clicked or obj.data.uv_layers.get(shown) is None:
+                return result
+            detail = (
+                f'{result[1]}. A render uses the UV map "{shown}", and you work on "{clicked}". '
+                f'In the Data tab, under UV Maps, click the camera beside "{clicked}"'
+            )
+            return Fault(detail, result.place) if isinstance(result, Fault) else (False, detail)
+
+        return judged
+
+    return around
 
 
 def _cross(a, b) -> float:
@@ -5013,16 +5162,17 @@ def image_on_color(context, name: str, picture: list[str] | None = None) -> Resu
         images, problem = _images_behind(tree, shaders)
         if problem:
             return False, problem
-        problems = [_image_problem(obj, node, picture) for node in images]
+        problems = [_image_problem(obj, node, picture) or _not_as_colors(node.image) for node in images]
         return OK if "" in problems else (False, problems[0])
 
 
+@_says_which_map("color")
 def uv_whole_picture(context, name: str, tolerance: float = 0.01) -> Result:
     """Every face must show the whole picture, once. It may be turned or mirrored on a face.
 
     The picture goes on outside the square, so a face may lie on any whole square beside it.
     """
-    with _open_uvs(context, name) as (obj, bm, uvs, failure):
+    with _open_uvs(context, name, "color") as (obj, bm, uvs, failure):
         if failure:
             return failure
         wrong = {face: corners for face, corners in uvs.items() if not _is_whole_square(corners, tolerance)}
@@ -5078,6 +5228,12 @@ def _image_problem(obj, node, picture: list[str] | None = None) -> str:
     if not obj.data.uv_layers:
         return f'"{obj.name}" has no UV map yet, so the picture is only one color on it'
     return ""
+
+
+def _not_as_colors(image) -> str:
+    """Why the numbers of an image are not read as colors, or ""."""
+    space = image.colorspace_settings
+    return f'Color Space of "{image.name}" is {space.name}, so its colors come out wrong. On the Image Texture, set Color Space to sRGB' if space.is_data else ""
 
 
 def _shows(image, picture: list[str], tolerance: float = 0.05) -> bool:
@@ -5145,10 +5301,11 @@ def _is_copy(obj, other) -> bool:
     return bool((numpy.abs(one - two) <= _SAME_PLACE).all())
 
 
-def image_own(context, name: str, use: str = "color") -> Result:
+def image_own(context, name: str, use: str = "color", size: int = 0) -> Result:
     """The picture on the object must not be on another object of the scene too. A copy of the object itself may have it.
 
-    `use` is "color" for the picture of its color, or "normal" for its normal map.
+    `use` is "color" for the picture of its color, or "normal" for its normal map. With `size`, both sides
+    of the picture must be that many pixels or more.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
@@ -5162,13 +5319,15 @@ def image_own(context, name: str, use: str = "color") -> Result:
             for slot in other.material_slots:
                 if slot.material and slot.material.node_tree and _uses_image(slot.material.node_tree, image):
                     return False, f'"{other.name}" uses the picture "{image.name}" too'
+        if min(image.size) < size:
+            return False, f'"{image.name}" is {image.size[0]} by {image.size[1]} pixels, needs {size} by {size} or more'
         return OK
 
 
-def image_kept(context, name: str, use: str = "color") -> Result:
+def image_kept(context, name: str, use: str = "color", packed: bool = False) -> Result:
     """The picture on the object must be stored: packed into the Blender file, or in a file of its own, as it is now.
 
-    `use` is as for `image_own`.
+    `use` is as for `image_own`. With `packed`, only the Blender file will do.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
@@ -5178,18 +5337,21 @@ def image_kept(context, name: str, use: str = "color") -> Result:
             return False, problem
         if image.is_dirty:
             return False, f'The picture "{image.name}" has changes that are not saved'
+        if packed and not image.packed_file:
+            return False, f'The picture "{image.name}" is not packed into the Blender file'
         if not image.packed_file and not os.path.isfile(bpy.path.abspath(image.filepath, library=image.library)):
             return False, f'The picture "{image.name}" is not saved'
         return OK
 
 
+@_says_which_map("color")
 def painted_colors(context, name: str, colors: int = 2, at_least: float = 0.05) -> Result:
     """The picture must show at least `colors` different colours on the object, each on `at_least` this share of it.
 
     Read where the faces lie in the UV map, so what is painted beside them does not count. Colours that
     look nearly alike are one.
     """
-    with _open_uvs(context, name) as (obj, bm, uvs, failure):
+    with _open_uvs(context, name, "color") as (obj, bm, uvs, failure):
         if failure:
             return failure
         image, problem = _picture_on(obj, bm)
@@ -5206,6 +5368,7 @@ def painted_colors(context, name: str, colors: int = 2, at_least: float = 0.05) 
         return False, f'"{name}" has {len(enough)} colors that cover {at_least:.0%} or more of it, needs {colors}'
 
 
+@_says_which_map("color")
 def baked_colors(context, name: str, colors: list[str], tolerance: float = 0.05) -> Result:
     """The picture must show these colours where the object uses it, as a bake of its material does.
 
@@ -5213,7 +5376,7 @@ def baked_colors(context, name: str, colors: list[str], tolerance: float = 0.05)
     faces lie in the UV map counts, so the size of the picture and what is beside them make no difference.
     `surface_colors(context, name, parts)` gives them.
     """
-    with _open_uvs(context, name) as (obj, bm, uvs, failure):
+    with _open_uvs(context, name, "color") as (obj, bm, uvs, failure):
         if failure:
             return failure
         image, problem = _picture_on(obj, bm)
@@ -5230,7 +5393,7 @@ def baked_colors(context, name: str, colors: list[str], tolerance: float = 0.05)
 
 def surface_colors(context, name: str, parts: int = 16) -> list[str]:
     """What `baked_colors` needs as `colors`, read from the picture that is on the object now."""
-    with _open_uvs(context, name) as (obj, bm, uvs, failure):
+    with _open_uvs(context, name, "color") as (obj, bm, uvs, failure):
         image, problem = (None, failure[1]) if failure else _picture_on(obj, bm)
         if problem:
             raise ValueError(problem)
@@ -5346,6 +5509,7 @@ def _box_fits(bm, box: list) -> list:
     return [moved, *turned]
 
 
+@_says_which_map("normal")
 def baked_normals(
     context, name: str, places: list, source: str, tolerance: float = 0.12, box: list | None = None
 ) -> Result:
@@ -5356,7 +5520,7 @@ def baked_normals(
     `normal_places(context, name, points)` gives them. `box` is the lowest and the highest corner of the mesh as it
     was handed out: the places then go along when its location, rotation or scale was applied.
     """
-    with _open_uvs(context, name) as (obj, bm, uvs, failure):
+    with _open_uvs(context, name, "normal") as (obj, bm, uvs, failure):
         if failure:
             return failure
         image, problem = _normals_on(obj, bm)
@@ -5384,7 +5548,7 @@ def baked_normals(
 
 def normal_places(context, name: str, points: list) -> list:
     """What `baked_normals` needs as `places`, read at these points from the normal map that is on the object now."""
-    with _open_uvs(context, name) as (obj, bm, uvs, failure):
+    with _open_uvs(context, name, "normal") as (obj, bm, uvs, failure):
         image, problem = (None, failure[1]) if failure else _normals_on(obj, bm)
         if problem:
             raise ValueError(problem)
@@ -5485,15 +5649,30 @@ def no_light(context, light: str) -> str:
         return f'No light named "{light}" in this scene' + (f". {near}" if near else "")
     if obj.type != "LIGHT":
         return f'"{light}" is {_KINDS.get(obj.type, "a mesh" if obj.type == "MESH" else "another kind of object")}, not a light'
-    if not _shines(context, obj):
-        if obj.hide_render and obj.visible_get(view_layer=context.view_layer):
-            return f'"{light}" is off in the render. Click the small camera on its line in the Outliner'
+    if not obj.visible_get(view_layer=context.view_layer):
         return f'"{light}" is hidden, so it gives no light'
-    return ""
+    return _why_not_rendered(context, obj)
 
 
-def _shines(context, obj) -> bool:
-    return not obj.hide_render and obj.visible_get(view_layer=context.view_layer)
+def _why_not_rendered(context, obj) -> str:
+    """Say what keeps an object out of a render, or "" when it comes out.
+
+    An eye that is closed does not: what H hides still comes out. A collection without its tick does, and so
+    does one that is off in the render, with all that is inside it.
+    """
+    off = "is off in the render. Click the small camera on its line in the Outliner"
+    if obj.hide_render:
+        return f'"{obj.name}" {off}'
+    reasons, left = [], [(context.view_layer.layer_collection, "")]
+    while left:
+        line, above = left.pop()
+        name = line.collection.name
+        above = above or (f'The collection "{name}" {off}' if line.collection.hide_render else "")
+        if obj.name in line.collection.objects:
+            # A tick is the collection's own: one inside a collection without a tick can still have its tick.
+            reasons.append(above or (_hidden_line(line, with_tick=True) if line.exclude else ""))
+        left += [(child, above) for child in line.children]
+    return min(reasons, key=len, default="")
 
 
 def light_exists(context, light: str, kinds: list[str] | None = None) -> Result:
@@ -5713,16 +5892,34 @@ def light_tone(context, light: str, tone: str) -> Result:
     found = "warm" if red > 1.25 * blue else "cold" if blue > 1.15 * red else "white"
     if found == tone:
         return OK
-    return False, f'"{light}" is {"almost white" if found == "white" else found}, needs a {tone} color'
+    twin = next((obj.name for obj in context.scene.objects if obj.name != light and obj.data == data), None)
+    return False, (
+        f'"{light}" is {"almost white" if found == "white" else found}, needs a {tone} color'
+        + (f'. It is a linked copy of "{twin}", so the two always have the same color. Delete it and add a new light' if twin else "")
+    )
 
 
 def only_lights(context, lights: list[str], world: float = 0.02) -> Result:
-    """No other light may shine, and the world may be at most this bright."""
-    others = sorted(obj.name for obj in context.scene.objects if obj.type == "LIGHT" and obj.name not in lights and _shines(context, obj))
+    """No other light may shine, and the world may be at most this bright.
+
+    A lamp that is only hidden in the viewport counts, because it still shines in a render.
+    """
+    others = sorted(
+        (obj for obj in context.scene.objects if obj.type == "LIGHT" and obj.name not in lights and obj.data.energy > 0 and not _why_not_rendered(context, obj)),
+        key=lambda obj: obj.name,
+    )
     if others:
+        one = len(others) == 1
+        shown = any(obj.visible_get(view_layer=context.view_layer) for obj in others)
+        it = "it" if one else "them"
+        what = (
+            f". Delete {it}"
+            if shown
+            else f", because a hidden lamp still shines in a render. Click {it} in the Outliner and press Delete there"
+        )
         return Fault(
-            f"{_listed(others[:3])} {'shines' if len(others) == 1 else 'shine'} too. Delete {'it' if len(others) == 1 else 'them'}",
-            objects_at(*(context.scene.objects[name] for name in others)),
+            f"{_listed([obj.name for obj in others[:3]])} {'shines' if one else 'shine'} too{what}",
+            objects_at(*others),
         )
     found = _world_brightness(context.scene.world)
     if found is None:
@@ -5814,7 +6011,7 @@ def camera_frames(context, name: str, fills: list[float], off_center: float = 0.
     `off_center` is how far its middle may be from the middle of the picture, as a share of that.
     """
     camera, problem = _active_camera(context)
-    problem = problem or not_a_mesh(context, name)
+    problem = problem or not_a_mesh(context, name) or _why_not_rendered(context, context.scene.objects[name])
     if problem:
         return False, problem
     found = _on_picture(context, camera, context.scene.objects[name])
@@ -6002,7 +6199,8 @@ def camera_clear(context, name: str) -> Result:
     """Nothing may stand between the active camera and the object, as a crate or the floor would.
 
     A line goes from the camera to the middle of each face that is turned to it. Parts of the object that hide
-    others don't count, and a few faces may be covered.
+    others don't count, and a few faces may be covered. What counts is the render: a thing that is hidden in the
+    viewport still comes out in it, and one that is off in the render does not.
     """
     camera, problem = _active_camera(context)
     if problem:
@@ -6017,17 +6215,42 @@ def camera_clear(context, name: str) -> Result:
     if not places:
         return False, f'The camera does not see "{name}"'
     depsgraph = context.evaluated_depsgraph_get()
+    # What a line passes through: nothing of it comes out in the render.
+    unseen = {other.name for other in context.scene.objects if not other.visible_camera or _why_not_rendered(context, other)}
+    closed = []
+    for other in context.scene.objects:
+        if other.type == "MESH" and other.name != name and other.name not in unseen and not other.visible_get(view_layer=context.view_layer):
+            with _open_mesh(context, other.name) as (_other, mesh, failure):
+                if not failure:
+                    mesh.verts.index_update()
+                    closed.append((other.name, _world_tree(other, mesh)[0]))
+
+    def first_on(way: Vector, reach: float) -> str:
+        """The name of the first thing on a line from the camera that comes out in the render, or ""."""
+        start = 0.0
+        while start < reach:
+            hit, at, _normal, _index, other, _matrix = context.scene.ray_cast(depsgraph, eye + way * start, way, distance=reach - start)
+            if not hit:
+                break
+            if other.name not in unseen:
+                return other.name
+            start = max((at - eye).dot(way), start) + 1e-4
+        return ""
+
     hidden, covered = 0, {}
     for place in places:
-        way = place - eye
-        hit, _place, _normal, _index, other, _matrix = context.scene.ray_cast(depsgraph, eye, way.normalized(), distance=way.length - 1e-3)
-        if hit and other.name != name:
+        way, reach = (place - eye).normalized(), (place - eye).length - 1e-3
+        front = first_on(way, reach)
+        if front in ("", name):
+            front = next((other for other, tree in closed if tree.ray_cast(eye, way, reach)[0] is not None), front)
+        if front not in ("", name):
             hidden += 1
-            covered[other.name] = covered.get(other.name, 0) + 1
+            covered[front] = covered.get(front, 0) + 1
     if hidden <= 0.25 * len(places):
         return OK
     front = max(covered, key=covered.get)
-    return Fault(f'"{front}" is in front of "{name}" as the camera sees it', objects_at(context.scene.objects.get(front)))
+    but = ". It is hidden in the viewport, but it still comes out in the render" if front in dict(closed) else ""
+    return Fault(f'"{front}" is in front of "{name}" as the camera sees it{but}', objects_at(context.scene.objects.get(front)))
 
 
 def hidden_in_render(context, name: str, or_gone: bool = False) -> Result:
@@ -6042,20 +6265,9 @@ def hidden_in_render(context, name: str, or_gone: bool = False) -> Result:
     if problem:
         return False, problem
     obj = context.scene.objects[name]
-    if obj.hide_render or not obj.visible_camera or obj.is_holdout or any(line.collection.hide_render for line in _lines_of(context, obj)):
+    if not obj.visible_camera or obj.is_holdout or _why_not_rendered(context, obj):
         return OK
     return False, f'"{name}" comes out in the render'
-
-
-def _lines_of(context, obj) -> list:
-    """The lines in the Outliner of the collections that hold an object."""
-    found, left = [], [context.view_layer.layer_collection]
-    while left:
-        line = left.pop()
-        left += line.children
-        if obj.name in line.collection.objects:
-            found.append(line)
-    return found
 
 
 RULES |= {"camera_clear": camera_clear, "hidden_in_render": hidden_in_render}

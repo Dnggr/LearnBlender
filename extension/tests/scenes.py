@@ -39,6 +39,8 @@ BACKRESTS = {
     "middle": lambda x, y: y > 0.45 and abs(x) < 0.85,
     "edge and side": lambda x, y: y > 0.45 or x > 0.85,
     "both edges": lambda x, y: abs(y) > 0.45,
+    "short side": lambda x, y: x > 0.85,
+    "four posts": lambda x, y: abs(x) > 0.85 and abs(y) > 0.45,
 }
 
 
@@ -92,16 +94,20 @@ def make_table(
 
 
 def make_bench(
-    legs=4, backrest="edge", name="Bench", location=(0, 0, 0), rotation_z=0.0
+    legs=4, backrest="edge", name="Bench", location=(0, 0, 0), rotation_z=0.0, height=0.6, leg_length=None
 ):
     """A table with a backrest: a key of BACKRESTS, or "none"."""
     obj = make_table(legs, name, location, rotation_z)
     if backrest != "none":
         bm = bmesh.new()
         bm.from_mesh(obj.data)
-        add_backrest(bm, backrest)
+        add_backrest(bm, backrest, height)
         bm.to_mesh(obj.data)
         bm.free()
+    if leg_length:
+        for vert in obj.data.vertices:
+            if vert.co.z < SLAB_BOTTOM - 1e-4:
+                vert.co.z = SLAB_BOTTOM - leg_length
     return obj
 
 

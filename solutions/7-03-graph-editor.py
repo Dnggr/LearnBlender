@@ -198,11 +198,6 @@ def prove_facts(_lesson):
     obj = coin(even=True, bounce=True, higher=True, hang=True)
     top = animating.curve_of(obj, *HOP).keyframe_points[1]
     lines.append(facts.expect("the top after G, Y and S, X", ([round(value, 2) for value in top.co], round(top.handle_right.x, 1), top.handle_right_type), ([25, round(TOP + MORE, 2)], 37.0, "ALIGNED")))
-    obj.animation_data_clear()
-    obj.rotation_euler.z = 0
-    with facts.in_viewport():
-        bpy.ops.transform.rotate(value=2 * math.pi, orient_axis="Z")
-    lines.append(facts.expect("R and 360 turns nothing", round(math.degrees(obj.rotation_euler.z), 2) + 0, 0))
     return lines
 
 

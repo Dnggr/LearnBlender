@@ -366,9 +366,8 @@ def prove_correct(lesson):
     follow_steps()
     bake(bpy.data.objects["Milestone"], "Stone baked")
     good("made after the steps, in the same file")
-    for size in (512, 2048):
-        baked_stone(size=size)
-        good(f"with a picture of {size} pixels")
+    baked_stone(size=2048)
+    good("with a picture of 2048 pixels")
     with tempfile.TemporaryDirectory() as folder:
         stone, _node = baked_stone(folder=folder)
         good("saved as a file of its own")
@@ -447,6 +446,9 @@ def prove_wrong(lesson):
         baked_colors='"Stool baked" has other colors than the material that was baked',
         image_own='"Stool" uses the picture "Stool baked" too',
     )
+
+    baked_stone(size=512)
+    bad("with a picture of 512 pixels", image_own='"Stone baked" is 512 by 512 pixels, needs 1024 by 1024 or more')
     return proofs
 
 

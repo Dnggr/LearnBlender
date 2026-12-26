@@ -7,8 +7,9 @@ learner clicked in the export window. The file must be in the folder of the open
 import itertools
 import os
 from functools import lru_cache
+from math import radians
 
-from mathutils import Vector
+from mathutils import Euler, Vector
 
 from . import rules
 from .rules import OK, Result
@@ -17,6 +18,9 @@ from .rules import OK, Result
 SECOND = 46186158000
 # What an empty and an armature are in the file. A bone is a "LimbNode".
 OBJECT_KINDS = {"Mesh", "Null", "Root", "Camera", "Light"}
+SIDES = {"to the front": (0, -1, 0), "to the back": (0, 1, 0), "to the right": (1, 0, 0), "to the left": (-1, 0, 0), "up": (0, 0, 1), "down": (0, 0, -1)}
+# Within 10 degrees, faces look the same way.
+FACING = 0.985
 
 
 class _File:
@@ -48,14 +52,22 @@ class _File:
                     "scale": settings.get("Lcl Scaling", [1.0] * 3),
                     "size": None,
                     "triangles": None,
+                    "faces": {},
                 }
         shapes = {thing.props[0]: thing for thing in things if thing.id == b"Geometry"}
+        colors = {thing.props[0]: _name(thing) for thing in things if thing.id == b"Material"}
+        # The slots of an object, in the order of the lines that connect them.
+        slots = {}
+        for link in parts[b"Connections"].elems:
+            if link.props[1] in colors:
+                slots.setdefault(link.props[2], []).append(colors[link.props[1]])
         for link in parts[b"Connections"].elems:
             child, parent = link.props[1:3]
             if child in shapes and names.get(parent) in self.objects:
                 thing = self.objects[names[parent]]
                 thing["size"] = self._size(shapes[child], thing["scale"])
                 thing["triangles"] = _triangles(shapes[child])
+                thing["faces"] = _faces(shapes[child], slots.get(parent, []), thing["turn"])
         self.clips = {_name(thing): _settings(thing).get("LocalStop", [0])[0] / SECOND for thing in things if thing.id == b"AnimationStack"}
 
     def _size(self, shape, scale) -> list[float]:
@@ -68,6 +80,33 @@ def _triangles(shape) -> int:
     """How many triangles the faces of a mesh make. The last corner of each face is written as a number below 0."""
     corners = next(part.props[0] for part in shape.elems if part.id == b"PolygonVertexIndex")
     return len(corners) - 2 * sum(corner < 0 for corner in corners)
+
+
+def _faces(shape, slots: list[str], turn: list[float]) -> dict[str, Vector]:
+    """Where the faces with each material look, as in Blender, where Z is up. In the file Y is up."""
+    points = _part(shape, b"Vertices")
+    points = [Vector(points[start : start + 3]) for start in range(0, len(points), 3)]
+    layer = next((part for part in shape.elems if part.id == b"LayerElementMaterial"), None)
+    numbers = _part(layer, b"Materials") if layer else []
+    # One number stands for all faces, or each face has its own.
+    each = layer and _part(layer, b"MappingInformationType") == b"ByPolygon"
+    turned = Euler([radians(angle) for angle in turn]).to_matrix()
+    ways, corners, face = {}, [], 0
+    for corner in _part(shape, b"PolygonVertexIndex"):
+        corners.append(points[corner if corner >= 0 else -corner - 1])
+        if corner >= 0:
+            continue
+        number = numbers[face if each else 0] if numbers else 0
+        if number < len(slots):
+            x, y, z = turned @ rules._area_normal(corners)
+            ways[slots[number]] = ways.get(slots[number], Vector()) + Vector((x, -z, y))
+        corners, face = [], face + 1
+    return ways
+
+
+def _part(thing, name: bytes):
+    """What stands in a part of a part of the file."""
+    return next(part.props[0] for part in thing.elems if part.id == name)
 
 
 def _name(thing) -> str:
@@ -180,8 +219,12 @@ def _box(context, name: str) -> tuple[Vector, Vector, Result | None]:
         return low, high, None
 
 
-def fbx_same_size(context, file: str, name: str, tolerance: float = 0.02) -> Result:
-    """The object is as big in the file as it is now, and has as many triangles. If not, it was changed after the export."""
+def fbx_same_size(context, file: str, name: str, tolerance: float = 0.02, material: str | None = None) -> Result:
+    """The object is as big in the file as it is now, and has as many triangles. If not, it was changed after the export.
+
+    With `material`, its faces with that material must also look the same way in the file as now: a sign that was turned
+    after the export keeps its size.
+    """
     found, problem = _file(context, file)
     if problem:
         return problem
@@ -196,12 +239,26 @@ def fbx_same_size(context, file: str, name: str, tolerance: float = 0.02) -> Res
     if all(abs(one - other) <= max(tolerance * other, 0.001) for one, other in zip(there, here)):
         with rules._open_shown(context, name) as (_obj, bm, _failure):
             now = rules._triangles(bm)
-        if thing["triangles"] == now:
-            return OK
-        return False, f'"{name}" has {thing["triangles"]} triangles in "{file}", and {now} now. Export it again with Apply Modifiers on'
+        if thing["triangles"] != now:
+            return False, f'"{name}" has {thing["triangles"]} triangles in "{file}", and {now} now. Export it again with Apply Modifiers on'
+        return _same_way(context, file, name, material, thing["faces"]) if material else OK
     if abs(there[-1] - here[-1]) > max(tolerance * here[-1], 0.001):
         return False, f'"{name}" is {_plain(there[-1])} m long in "{file}", and {_plain(here[-1])} m now. Export it again'
     return False, f'"{name}" is as long as in "{file}", but wider or narrower now. Export it again'
+
+
+def _same_way(context, file: str, name: str, material: str, there: dict) -> Result:
+    way, _failure = _way(context, name, material)
+    if way is None or way.length < 1e-6:
+        return OK  # looks_front says what is wrong with it
+    if material not in there:
+        return False, f'No face in "{file}" has the material "{material}". Export it again'
+    if there[material].length < 1e-6 or there[material].normalized().dot(way.normalized()) > FACING:
+        return OK
+    was, now = _side(there[material]), _side(way)
+    if was == now:
+        return False, f'"{name}" was turned a little after the export. Export it again'
+    return False, f'The faces with "{material}" look {was} in "{file}", and {now} now. Export it again'
 
 
 def fbx_bones(context, file: str, rig: str) -> Result:
@@ -289,22 +346,32 @@ def origin_below(context, name: str, tolerance: float = 0.03) -> Result:
     return False, f'The origin of "{name}" is {abs(low.z):.2f} m {"above" if low.z < 0 else "below"} its underside'
 
 
-def looks_front(context, name: str, material: str) -> Result:
-    """The faces with this material must look to the front, against the Y axis. Unity makes that its forward."""
+def _way(context, name: str, material: str) -> tuple[Vector | None, Result | None]:
+    """Where the faces with this material look, all together, and why that can't be said."""
     with rules._open_mesh(context, name) as (obj, bm, failure):
         if failure:
-            return failure
+            return None, failure
         slots = [number for number, slot in enumerate(obj.material_slots) if slot.material and slot.material.name == material]
         faces = [rules._area_normal([vert.co for vert in face.verts]) for face in bm.faces if face.material_index in slots]
         if not faces:
-            return False, f'No face of "{name}" has a material named "{material}"'
-        way = obj.matrix_world.to_3x3().inverted_safe().transposed() @ sum(faces, Vector())
-    sides = {"to the front": (0, -1, 0), "to the back": (0, 1, 0), "to the right": (1, 0, 0), "to the left": (-1, 0, 0), "up": (0, 0, 1), "down": (0, 0, -1)}
+            return None, (False, f'No face of "{name}" has a material named "{material}"')
+        return obj.matrix_world.to_3x3().inverted_safe().transposed() @ sum(faces, Vector()), None
+
+
+def _side(way: Vector) -> str:
+    return max(SIDES, key=lambda side: way.dot(Vector(SIDES[side])))
+
+
+def looks_front(context, name: str, material: str) -> Result:
+    """The faces with this material must look to the front, against the Y axis. Unity makes that its forward."""
+    way, failure = _way(context, name, material)
+    if failure:
+        return failure
     if way.length < 1e-6:
         return False, f'The faces with "{material}" look in opposite directions'
-    if way.normalized().dot(Vector(sides["to the front"])) > 0.985:
+    if way.normalized().dot(Vector(SIDES["to the front"])) > FACING:
         return OK
-    nearest = max(sides, key=lambda side: way.dot(Vector(sides[side])))
+    nearest = _side(way)
     if nearest == "to the front":
         return False, f'The faces with "{material}" look a little past the front'
     return False, f'The faces with "{material}" look {nearest}, seen with Numpad 1'

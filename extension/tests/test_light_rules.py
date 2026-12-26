@@ -210,8 +210,23 @@ class LightTests(unittest.TestCase):
 
         self.assertEqual(only("Key"), OK)
         self.assertEqual(only("Fill"), (False, '"Key" shines too. Delete it'))
+        self.key.data.energy = 0
+        self.assertEqual(only("Fill"), OK)
+        self.key.data.energy = 150
+        # H does not switch a lamp off in a render.
+        self.key.hide_set(True)
+        self.assertEqual(only("Fill"), (False, '"Key" shines too, because a hidden lamp still shines in a render. Click it in the Outliner and press Delete there'))
+        self.key.hide_set(False)
         self.key.hide_render = True
         self.assertEqual(only("Fill"), OK)
+
+    def test_a_linked_copy_has_the_color_of_the_other(self):
+        fill = add_light("Fill")
+        fill.data = self.key.data
+        self.key.data.color = (0.5, 0.7, 1)
+        self.assertEqual(rules.light_tone(bpy.context, "Key", "cold"), OK)
+        self.assertEqual(rules.light_tone(bpy.context, "Fill", "warm"),
+                         (False, '"Fill" is cold, needs a warm color. It is a linked copy of "Key", so the two always have the same color. Delete it and add a new light'))
 
     def test_only_with_a_world(self):
         world = bpy.data.worlds.new("World")
@@ -315,6 +330,9 @@ class CameraTests(unittest.TestCase):
                 self.assertIn(detail, self.frames()[1])
         self.camera.location = (0, 5, 0.5)
         self.assertIn("The camera does not look at", self.frames()[1])
+        self.camera.location = (0, -5, 0.5)
+        bpy.context.scene.objects[THING].hide_render = True
+        self.assertEqual(self.frames(), (False, '"Thing" is off in the render. Click the small camera on its line in the Outliner'))
 
     def test_clear(self):
         def clear():
@@ -328,8 +346,17 @@ class CameraTests(unittest.TestCase):
         self.assertEqual(clear(), OK)
         wall = scenes.make_box(name="Wall", location=(0, -2, 0.5))
         self.assertEqual(clear(), (False, '"Wall" is in front of "Thing" as the camera sees it'))
+        # What H hides still comes out in a render. What is off in the render does not.
         wall.hide_set(True)
-        self.assertEqual(clear(), OK)
+        self.assertEqual(clear(), (False, '"Wall" is in front of "Thing" as the camera sees it. It is hidden in the viewport, but it still comes out in the render'))
+        wall.hide_set(False)
+        for setting, value in (("hide_render", True), ("visible_camera", False)):
+            with self.subTest(setting=setting):
+                setattr(wall, setting, value)
+                self.assertEqual(clear(), OK)
+                setattr(wall, setting, not value)
+        self.assertFalse(clear()[0])
+        wall.hide_render = True
         scenes.make_box((20, 20, 0.1), name="Floor", location=(0, 0, -0.05))
         self.assertEqual(clear(), OK)
         self.camera.location = (0, -4, -1)
@@ -424,6 +451,23 @@ class RenderTests(unittest.TestCase):
         self.scene.collection.children.link(box)
         self.scene.collection.objects.unlink(thing)
         box.objects.link(thing)
+        box.hide_render = True
+        self.assertEqual(rules.hidden_in_render(bpy.context, THING), OK)
+        box.hide_render = False
+        self.assertFalse(rules.hidden_in_render(bpy.context, THING)[0])
+        # A collection without its tick, and one inside a collection that is off, do not render either. A closed eye does.
+        line = bpy.context.view_layer.layer_collection.children["Box"]
+        line.exclude = True
+        self.assertEqual(rules.hidden_in_render(bpy.context, THING), OK)
+        line.exclude = False
+        line.hide_viewport = True
+        self.assertFalse(rules.hidden_in_render(bpy.context, THING)[0])
+        line.hide_viewport = False
+        inner = bpy.data.collections.new("Inner")
+        box.children.link(inner)
+        box.objects.unlink(thing)
+        inner.objects.link(thing)
+        self.assertFalse(rules.hidden_in_render(bpy.context, THING)[0])
         box.hide_render = True
         self.assertEqual(rules.hidden_in_render(bpy.context, THING), OK)
 

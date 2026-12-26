@@ -107,6 +107,12 @@ class ImageOnColorTests(ImageCase):
         self.material(self.picture(pictures.bricks()))
         self.assertEqual(rules.image_on_color(bpy.context, NAME), OK)
 
+    def test_a_picture_read_as_numbers(self):
+        image = self.picture()
+        self.material(image)
+        image.colorspace_settings.name = "Non-Color"
+        self.fails(self.image(), 'Color Space of "crate.png" is Non-Color', "set Color Space to sRGB")
+
     def test_no_picture_yet(self):
         self.material()
         self.assertEqual(self.image(), (False, "The Image Texture has no picture in it yet"))
@@ -192,6 +198,27 @@ class WholePictureTests(ImageCase):
         self.lay(SQUARE[::-1], (2,))
         self.lay([(x + 1, y - 2) for x, y in SQUARE], (3,))
         self.assertEqual(self.whole(), OK)
+
+    def test_the_map_of_the_render_counts(self):
+        tree, node = self.material(self.picture())
+        maps = self.crate.data.uv_layers
+        first = maps.active.name
+        maps.new(name="Second")
+        maps.active = maps["Second"]
+        self.lay(((0, 0), (0.5, 0), (0.5, 0.5), (0, 0.5)))
+        self.assertEqual(self.whole(), OK)
+        maps["Second"].active_render = True
+        self.fails(self.whole(), "6 of 6 sides show only a part of the picture")
+        self.assertNotIn("A render uses", self.whole()[1])
+        maps.active = maps[first]
+        self.fails(self.whole(), f'A render uses the UV map "Second", and you work on "{first}"', f'click the camera beside "{first}"')
+        # A UV Map node goes before the camera.
+        named = tree.nodes.new("ShaderNodeUVMap")
+        tree.links.new(named.outputs["UV"], node.inputs["Vector"])
+        named.uv_map = first
+        self.assertEqual(self.whole(), OK)
+        named.uv_map = "Gone"
+        self.assertEqual(self.whole(), (False, 'The UV Map node asks for "Gone", and "Crate" has no UV map with that name'))
 
     def test_a_part_of_the_picture(self):
         self.lay([(x * 0.8, y * 0.8) for x, y in SQUARE])

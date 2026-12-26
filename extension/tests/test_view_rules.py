@@ -85,6 +85,18 @@ class OnlySelectedTests(unittest.TestCase):
         click("Box")
         self.assertEqual(self.selected(), OK)
 
+    def test_the_starter_file_loaded_twice(self):
+        # The second copy lies in the same place, so a click may well select that one.
+        twin = bpy.data.objects["Box"].copy()
+        bpy.context.scene.collection.objects.link(twin)
+        click(twin.name)
+        ok, detail = self.selected()
+        self.assertFalse(ok)
+        self.assertIn('"Box.001" is a copy of the right object, probably because the starter file was loaded twice', detail)
+        bpy.data.objects.remove(twin)
+        click("Box")
+        self.assertEqual(self.selected(), OK)
+
     def test_it_need_not_be_the_active_one(self):
         # As after a box select round it.
         click("Box")

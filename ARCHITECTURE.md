@@ -260,7 +260,7 @@ Blender coordinates, in meters:
 
 - The starter has `Shield`, with loose parts for the board, the rim and the boss, and `Banner`, a flat cloth. Both have a UV map.
 - Blender can't draw a stroke without a window. `Canvas` in `solutions/painting.py` finds the place on the model of every point of the picture and colors the points a brush would reach. Slots, the mask and saving are Blender's own operators.
-- `painted_colors` reads the picture where the faces lie, spread evenly over the surface, and groups colors that look alike. `image_own` says when another object uses the same picture (a copy of the object itself may), and `image_kept` when it is not packed, has no file or was changed after that.
+- `painted_colors` reads the picture where the faces lie, spread evenly over the surface, and groups colors that look alike. `image_own` says when another object uses the same picture (a copy of the object itself may), and `image_kept` when it is not packed, has no file or was changed after that. `size` on `image_own` is the least number of pixels on each side, and `packed` on `image_kept` asks for a picture inside the file. All picture rules read the UV map that a render uses, not the one that was clicked last.
 
 ## Stool and milestone for 3-06
 
@@ -659,8 +659,10 @@ What a tap does:
 ## Rules worth knowing
 
 - A rule never ends in a Python error, whatever the scene is, and never changes the file. `extension/tests/test_fairness.py` runs every check of every lesson in an empty scene, with other kinds of objects under the right names, with a scale of 0, with hidden objects and in Edit Mode. It finds new lessons by itself. A new key of a check that names an object belongs in one of the lists at its top.
-- `ground_contacts` counts the separate places an object rests on. The floor is the object's own lowest point, not the grid, so a table that was moved or lifted still passes. Its text must not promise more than that.
-- `top_coverage` looks at the faces that point up and measures how much of their area lies at the object's highest level. It passes when that share is `at_most` or less, with a slack of 0.1%. A flat table is 100%, the bench 12.5%. In 2-03 the limit is 0.2, because pulling up both long edges gives exactly 25%. Don't set a limit that a likely mistake lands on.
+- The rules of lights and camera judge what a render shows. Something hidden with H still renders, and something switched off with the camera icon does not.
+- `material_slots` counts different materials: one material in four slots is one.
+- `ground_contacts` counts the separate places an object rests on. The floor is the object's own lowest point, not the grid, so a table that was moved or lifted still passes. Its text must not promise more than that. With `min_length`, the legs must be at least that long.
+- `top_coverage` looks at the faces that point up and measures how much of their area lies at the object's highest level. It passes when that share is `at_most` or less, with a slack of 0.1%. A flat table is 100%, the bench 12.5%. In 2-03 the limit is 0.2, because pulling up both long edges gives exactly 25%. Don't set a limit that a likely mistake lands on. With `min_height` the part must rise that far above the seat, and with `along_long_side` it is one piece along a long edge.
 - `top_parts` counts the separate parts at the object's highest level, the opposite of `ground_contacts`. With `min_height`, the parts must also rise that far above the next level that faces up.
 - `top_parts_even` checks that those parts are equally wide with equal gaps. It needs the widths too: cuts that were made together and then slid keep equal gaps, and only the first and last part show it. With `both_ends`, the row must start and end where the object does. That catches one cut too many, which leaves equal widths and gaps and a flat end.
 - All four ignore vertices that belong to no face.

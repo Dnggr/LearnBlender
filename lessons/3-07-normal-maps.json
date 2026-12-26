@@ -863,10 +863,11 @@
     },
     {
       "rule": "image_own",
-      "label": "Stone low has a normal map of its own",
+      "label": "Stone low has a normal map of its own, 1024 by 1024 pixels",
       "name": "Stone low",
       "use": "normal",
-      "hint": "The stone needs its own picture, not the one of the door. Click Stone low and go to Shading. On its Image Texture node, press the X beside the name of the picture. Then press New, choose Non-Color and bake again."
+      "size": 1024,
+      "hint": "The stone needs its own picture, not the one of the door. Click Stone low and go to Shading. On its Image Texture node, press the X beside the name of the picture. Then press New, set Width and Height to 1024, choose Non-Color and bake again."
     },
     {
       "rule": "image_kept",

@@ -46,15 +46,16 @@ def own(hit=OWN_HIT, name="Hit"):
     return rig
 
 
-def before_the_arms():
+def on_the_way(stage: str):
     rig = rigging.complete()
     acting.pose(rig, **acting.GUARD)
-    acting.make(rig, "Hit", acting.HIT, "hit_body")
+    acting.make(rig, "Hit", acting.HIT, stage)
 
 
 STAGES = {
     "guard": lambda: posed(acting.GUARD),
-    "hit_body": before_the_arms,
+    "hit_body": lambda: on_the_way("hit_body"),
+    "hit_arm": lambda: on_the_way("hit_arm"),
     "hit": lambda: posed(HIT[1][1]),
     "own": lambda: posed(rigging.LUNGE, fighter.BRUTE),
 }

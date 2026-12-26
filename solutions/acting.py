@@ -360,7 +360,8 @@ HIT = (
     ("guard", 1, (), "I"),
     ("both_ends", 16, ("copy", 1)),
     ("hit_body", 4, (("Hips", "G", "Y", 0.14), ("Spine", "R", "X", -12), ("Chest", "R", "X", -20), ("Chest", "R", "Z", -10), ("Flame", "R", "X", -45))),
-    ("hit", 4, (("Upper Arm.R", "R", "Y", -15), ("Lower Arm.R", "R", "Z", 30), ("Lower Arm.R", "R", "Y", -25), ("Hand.R", "R", "X", 35), ("Hand.R", "R", "Z", -30), ("Lower Arm.L", "R", "Y", 25), ("Lower Arm.L", "R", "X", 35)), "I"),
+    ("hit_arm", 4, (("Upper Arm.R", "R", "Y", -15), ("Lower Arm.R", "R", "Z", 30), ("Lower Arm.R", "R", "Y", -25), ("Hand.R", "R", "X", 35), ("Hand.R", "R", "Z", -30))),
+    ("hit", 4, (("Lower Arm.L", "R", "Y", 25), ("Lower Arm.L", "R", "X", 35)), "I"),
 )
 
 
