@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+from replay import click_at, from_starter  # noqa: E402
 
 LESSON_ID = "2-06-bevel"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -890,6 +891,24 @@ def selected(obj):
     return [sum(item.select for item in items) for items in (obj.data.vertices, obj.data.edges, obj.data.polygons)]
 
 
+def prove_steps(lesson):
+    """Every step after the starter file, done in Blender and compared with its picture. Returns a summary line."""
+    lines = from_starter(lesson)
+
+    def again(width, segments):
+        """The wheel or a field of the panel: Blender takes the bevel back and does it with the new number."""
+        bpy.ops.ed.undo()
+        run_bevel(width, segments)
+
+    edges = [(0, LOW.y, HIGH.z), (0, HIGH.y, HIGH.z), (LOW.x, 0, HIGH.z), (HIGH.x, 0, HIGH.z)]
+    lines.step(3).step(4).step(5).step(6, click_at("edge", edges[0])).step(7).step(8).step(9)
+    lines.step(10, click_at("edge", *edges)).step(11)
+    segments = int(lines.says(12, r"Segments: (\d)"))
+    lines.step(12, lambda: again(lines.says(11, r"type ([\d.]+)"), segments)).step(13)
+    lines.step(14, lambda: again(lines.says(14, r"Width field, type ([\d.]+) and"), segments)).step(15).step(16)
+    return lines.all_after(2).line()
+
+
 def prove_facts():
     """What the lesson says about bevel, tried in this Blender. Returns summary lines."""
     facts = []
@@ -1005,7 +1024,7 @@ def main():
     common.save_starter(starter, [build_stone()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_fixes(lesson), *prove_facts(), facts.opens_with_starter(lesson)]
+    proofs = [*export_shapes(build_file), prove_steps(lesson), *prove_checks(lesson), *prove_fixes(lesson), *prove_facts(), facts.opens_with_starter(lesson)]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")
