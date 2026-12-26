@@ -16,7 +16,7 @@
     "join_rules.py": "4f74f0c863bb358741b61b196a288e04833d314e55523165373917eddbf67d06",
     "kit_rules.py": "e1c1275601316f8f3f6d6397a033a5d2f79b739c299f4a1b98c2bce066cc7682",
     "lessons.py": "d29a90f70303b6b8ab2f10874372e49b5fe3868ea6ad93ea8c97f70fd9dcae0f",
-    "lessons/1-01-look-around.json": "2752e0ddc77c4f8732c92d39886dbebbc3603b92c8994e031fdcf62b8223a625",
+    "lessons/1-01-look-around.json": "f0f923cbb3058a4abdfe108e81ca271f985307b966b62fd6c42273340652fb47",
     "lessons/1-02-move-rotate-scale.json": "c08ed107dc4e66ae9a0074d722a4dd08bf351c9c63f092e0b051a93f8b819467",
     "lessons/1-03-add-objects.json": "b9c102209b6bce6d391273ef062d5d2d6e205111c684c053a849b335e51d0733",
     "lessons/1-04-collections.json": "01b8d6c73aad7a072bc8e3fa20dff2ccfef557f010cb4b5f7d5431141fd43e4f",
@@ -156,7 +156,7 @@
     "rules.py": "f25cad8661c60bb648c3fcf8a1514d5f1ca93df5d325bb66f5f93797a72609da",
     "show_me.py": "1658ea22a88faa42b149d2ed0329373b8504eae457f7c1e0f0a2285777108aba",
     "texture_export_rules.py": "1f64950fe738de68c96fad56c960db0966eaa019f7e6968315a61c7da7e8a1a0",
-    "ui.py": "4ba4761af3e4e6c873e54d49e8c8ff82e1ae2b884c2350ca723a41c95b3d14db",
+    "ui.py": "c858657a6acc9b8b45633228fce9fbc6d8b2e3996d003d722ca823bf0391722d",
     "unwrap_rules.py": "79825b5eeeb908d43eb41784c49ecb63f3db53fd7134905fd31662faa7083019",
     "video_rules.py": "acc9813fd576287a40838b64fcfcfb6f990cc3624effb2e067315bc4356ab010"
   }

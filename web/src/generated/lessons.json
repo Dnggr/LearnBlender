@@ -13,7 +13,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Open Blender. A welcome picture covers the middle of the window. The first time, there are settings under it. Leave them as they are. Click beside the picture, and it goes away. Now you see a gray cube, as in the picture on this page. The dashed lines here are a house. You load it in step 11.",
+        "text": "Open Blender. A welcome picture covers the middle of the window. The first time, there are settings under it. Set Language to English (US), because these lessons use the English names. Then click beside the picture, and it goes away. Now you see a gray cube. The dashed lines here are a house. You load it in step 11.",
         "key": "Left Click",
         "model": "cube",
         "mode": "object",
@@ -914,6 +914,10 @@
       }
     ],
     "mistakes": [
+      {
+        "problem": "Blender is in another language, and you can't find the names from the lesson.",
+        "fix": "Click the second menu at the top left, the one after File. Choose the last entry, which has a gear. In the window that opens, click the first tab on the left. The third section on the right has a menu with the name of your language. Choose English (US) in it."
+      },
       {
         "problem": "You are lost: you see only the grid, or nothing at all.",
         "fix": "Click View, then Frame All, or press Home with the mouse over the viewport. Everything in the scene comes back into the view. Then click the house and choose View > Frame Selected to get close to it."

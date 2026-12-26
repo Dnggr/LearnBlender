@@ -32,6 +32,7 @@ class LayoutRecorder:
 
     def __init__(self):
         self.labels = []
+        self.translated = []  # the texts that Blender in another language may change
         self.operators = []
         self.buttons = []
         self.drawn = []  # both, in order
@@ -45,8 +46,10 @@ class LayoutRecorder:
         self.drawn.append("row")
         return self
 
-    def label(self, text="", icon="NONE"):
+    def label(self, text="", icon="NONE", translate=True):
         self.labels.append((text, icon))
+        if text and translate:
+            self.translated.append(text)
         self.drawn.append((text, icon))
 
     def prop(self, *_args, **_options):
@@ -210,6 +213,21 @@ class AddonTests(unittest.TestCase):
             self.assertLessEqual(blf.dimensions(0, text)[0], 130, text)
         result = ui.current_results(bpy.context)[3]
         self.assertIn(" ".join((result["label"], result["detail"], result["hint"])), " ".join(" ".join(text for text, _icon in layout.labels).split()))
+
+    def test_no_line_is_translated(self):
+        # A line of a broken text can be a word of Blender, such as "Head", and a German Blender would then show "Kopf".
+        scenes.make_bench(legs=3)
+        bpy.ops.blearn.check()
+        number = next(number for number, result in enumerate(ui.current_results(bpy.context)) if result["has_place"])
+        bpy.context.view_layer.objects.active = bpy.data.objects["Bench"]
+        bpy.ops.object.mode_set(mode="EDIT")
+        with mock.patch.object(ui.show_me, "last_shown", (number, "1 face is selected in Edit Mode")):
+            layout = LayoutRecorder()
+            ui._draw_results(layout, ui.current_results(bpy.context), 130)
+            self.assertIn("1 face is selected", " ".join(text for text, _icon in layout.labels))
+            self.assertEqual(layout.translated, [])
+        self.assertEqual(self.draw_panel().translated, [])
+        bpy.ops.object.mode_set(mode="OBJECT")
 
     def test_the_same_problem_is_told_once(self):
         bpy.ops.blearn.check()

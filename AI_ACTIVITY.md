@@ -725,3 +725,4 @@ Tested:
 - The checks of 10-01, 10-02, 10-05, 10-06 and 10-07 were attacked. A flat shield, a video with a brazier left in the scene and a fighter without its sword in the render now fail. A small hit point, a hand that was clicked last and a crate with its location applied no longer do.
 - Lessons 10-03 and 10-05 were played by somebody who had not written them. 10-05 has 21 steps in place of 25. A picture that was made a second time and got a number in its name is now named by the check.
 - Lesson 10-04 paints the whole fighter in one picture of 2048 pixels. Two agents had each made a short form for pictures on the site; there is one now, `runs`, which can lie over an earlier picture.
+- The panel of the extension stays English in a translated Blender, and lesson 1-01 says how to set Blender to English, because the lessons use the English names.
