@@ -45,9 +45,9 @@ COLORS = {
     "Wood": (0.48, 0.30, 0.13, 1.0),
     "Cross": (0.95, 0.95, 0.95, 1.0),
 }
-LAST_STEP = 22
+LAST_STEP = 23
 # The steps after which Blender looks straight at a side, and the view the picture has there.
-SIDE_STEPS = {14: "front", 15: "right", 16: "top", 17: "right"}
+SIDE_STEPS = {15: "front", 16: "right", 17: "top", 18: "right"}
 
 
 def expect(what, found, wanted):
@@ -237,32 +237,32 @@ def load_starter(path):
 def follow(last, starter):
     """The lesson's steps 1 to `last`, in the file that Blender starts with."""
     bpy.ops.wm.read_factory_settings()
-    if last >= 7:
+    if last >= 8:
         expect("the cube is selected before Delete", [obj.name for obj in bpy.context.selected_objects], ["Cube"])
         bpy.ops.object.delete(use_global=False, confirm=False)
-    if last >= 8:
-        load_starter(starter)
     if last >= 9:
-        frame_selected()
-    # Steps 10 to 13 orbit, zoom and pan by hand, which leaves the view at an angle.
+        load_starter(starter)
     if last >= 10:
+        frame_selected()
+    # Steps 11 to 14 orbit, zoom and pan by hand, which leaves the view at an angle.
+    if last >= 11:
         orbit(35)
     for step, side in SIDE_STEPS.items():
-        # The click on the red ball of the gizmo in step 17 is the same operator as Numpad 3.
+        # The click on the red ball of the gizmo in step 18 is the same operator as Numpad 3.
         if last >= step:
             viewpoint(side)
-    if last >= 18:
+    if last >= 19:
         # A drag can only be made in a window. Numpad 4 turns the view the same way, but only the drag
         # goes back to perspective, which the setting Auto Perspective does.
         orbit()
         view().view_perspective = "PERSP"
-    if last >= 19:
-        click(BOX_A)
     if last >= 20:
-        frame_selected()
+        click(BOX_A)
     if last >= 21:
-        frame_all()
+        frame_selected()
     if last >= 22:
+        frame_all()
+    if last >= 23:
         click()
 
 
@@ -270,8 +270,8 @@ def solve(starter=None):
     """The exercise, done as the last hint says. With a starter file, in the file the steps leave behind."""
     if starter:
         follow(LAST_STEP, starter)
-    click(MARKED)
     viewpoint("back")
+    click(MARKED)
     frame_selected()
 
 
@@ -521,7 +521,7 @@ def facing(obj, paint):
 def prove_views(lesson, starter):
     """What each view of the steps shows of the house, with Blender's own view operators. Returns summary lines."""
     proofs = []
-    follow(8, starter)
+    follow(9, starter)
     names = sorted(obj.name for obj in bpy.context.selected_objects)
     proofs.append(expect("selected after Load starter file", names, sorted(GROUPS.values())))
     proofs.append(expect("  and the active one, with the lighter line", bpy.context.view_layer.objects.active.name, BOX_A))
@@ -583,13 +583,59 @@ def prove_views(lesson, starter):
     # In each step that names a side, the picture looks from the side that Blender looks from.
     for number, step in enumerate(lesson["steps"], 1):
         follow(number, starter)
-        if number >= 8:
+        if number >= 9:
             shown = rules.side_seen(view().view_rotation)
             if shown != step.get("view"):
                 common.fail(f"step {number} has the view {step.get('view')}, and Blender looks from {shown}")
         elif "view" in step:
             common.fail(f"step {number} has a view before the house is loaded")
     proofs.append(f"the picture of steps {sorted(SIDE_STEPS)} looks from the side that Blender looks from, and no other step looks straight at a side")
+    return proofs
+
+
+def seen_boxes():
+    """The boxes of which the learner sees a corner or the middle of a side, from left to right in the view."""
+    from bpy_extras.view3d_utils import location_3d_to_region_2d, region_2d_to_origin_3d
+
+    scene, graph = bpy.context.scene, bpy.context.evaluated_depsgraph_get()
+    region = next(region for region in view_area()[1].regions if region.type == "WINDOW")
+    found = {}
+    for name in BOXES:
+        corners = rules._world_corners(get(name))
+        low, high = rules._span(corners)
+        middle = (low + high) / 2
+        sides = [middle + Vector(way) * BOX_SIZE / 2 for way in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1))]
+        for point in (*corners, *sides):
+            pixel = location_3d_to_region_2d(region, view(), point)
+            if pixel is None:
+                continue
+            start = region_2d_to_origin_3d(region, view(), pixel)
+            hit, place, _normal, _face, obj, _matrix = scene.ray_cast(graph, start, (point - start).normalized())
+            if hit and obj.name == name and (place - point).length < 0.1:
+                found[name] = location_3d_to_region_2d(region, view(), middle).x
+                break
+    return sorted(found, key=found.get)
+
+
+def prove_sight(lesson, starter):
+    """Which boxes the learner sees where a text says so. Returns summary lines."""
+    proofs = []
+    follow(9, starter)
+    proofs.append(expect("boxes to see in the first view, one is behind the house", sorted(seen_boxes()), [BOX_A, BOX_B, BOX_D]))
+    follow(19, starter)
+    proofs.append(expect("the box on the left when step 20 says to click it", seen_boxes()[0], BOX_A))
+    follow(LAST_STEP, starter)
+    viewpoint("back")
+    # In front of the house: nearer to the eye, and between its walls.
+    walls = [corner.x for corner in rules._world_corners(get(HOUSE))]
+    before = [name for name in seen_boxes() if BOXES[name][1] > 1 and min(walls) < BOXES[name][0] < max(walls)]
+    proofs.append(expect("the box in front of the house from the back", before, [MARKED]))
+    hint = lesson["hints"][2]
+    order = [hint.index(words) for words in ("then Back", "Click it", "then Frame Selected")]
+    proofs.append(expect("the last hint goes to the back, clicks and frames, in that order", order == sorted(order), True))
+    # The button at the bottom right of the window with your folders has the name of its operator.
+    package = bpy.ops.extensions.package_install_files.get_rna_type().name
+    proofs.append(expect("the button that installs the file you clicked", package, "Install from Disk"))
     return proofs
 
 
@@ -609,7 +655,7 @@ def prove_starter(lesson, starter):
     added = [get(name) for name in GROUPS.values()]
     proofs.append(expect("with the cube still there, Load starter file warns about", ui._overlapping_meshes(bpy.context, added), ["Cube"]))
 
-    follow(9, starter)
+    follow(10, starter)
     box = get(MARKED)
     slot = [made.name for made in box.data.materials].index("Cross")
     front = max((box.matrix_world @ box.data.vertices[vertex].co).y for face in box.data.polygons if face.material_index == slot for vertex in face.vertices)
@@ -642,7 +688,7 @@ def prove_selection(lesson, starter):
     """Every step and action outlines the objects that are selected in Blender then. Returns summary lines."""
     for number, step in enumerate(lesson["steps"], 1):
         follow(number, starter)
-        # Before step 8 the picture shows what is not in Blender yet, without a line.
+        # Before step 9 the picture shows what is not in Blender yet, without a line.
         common.assert_objects_selected(step, GROUPS, f"step {number}")
     actions = 0
     for hotspot in lesson["hotspots"]:
@@ -830,7 +876,7 @@ def main():
         *export_shapes(build_file),
         *prove_keys(),
         *prove_screen(),
-        *prove_views(lesson, starter),
+        *prove_views(lesson, starter), *prove_sight(lesson, starter),
         *prove_starter(lesson, starter),
         *prove_selection(lesson, starter),
         *prove_checks(lesson, starter),
