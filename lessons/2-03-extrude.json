@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the slab. The picture on this page already shows the slab, with the outline it gets when you load it in step 2.",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the slab. The picture here already shows the slab, as it looks after you load it in step 2.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "slab",
@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A flat slab called Slab appears, already selected and floating 0.7 m above the grid.",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A flat slab called Slab floats 0.7 m above the grid. It is already selected.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "slab",
@@ -28,7 +28,7 @@
     },
     {
       "id": "s3",
-      "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the slab, then press the full stop key on the numpad to fill the view with the slab. No numpad? Choose View > Frame Selected at the top of the viewport. You are about to click small squares, and they are much easier to hit from close by.",
+      "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the slab and press the full stop key on the numpad. The slab fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "slab",
@@ -37,7 +37,7 @@
     },
     {
       "id": "s4",
-      "text": "Click the slab, so that it is the active object. That is the object you clicked last, and the one that Tab opens. Then press Tab to enter Edit Mode. You can now change the parts of the mesh instead of moving the whole object. You can also use the mode selector. It is the box at the left end of the viewport header, the row of menus along the top of the viewport.",
+      "text": "Press Tab for Edit Mode. Now you can change the parts of the mesh. You can also use the mode selector, the box at the top left of the viewport.",
       "key": "Tab",
       "model": "slab",
       "mode": "edit",
@@ -46,7 +46,7 @@
     },
     {
       "id": "s5",
-      "text": "Press 3 on the number row, not the numpad, to switch to face select. Clicking now picks whole faces. The three small buttons beside the mode selector do the same job: vertex, edge, face.",
+      "text": "Press 3 on the number row, not the numpad, for face select. A click now picks a whole face. The three small buttons beside the mode selector do the same: vertex, edge, face.",
       "key": "3",
       "model": "slab",
       "mode": "edit",
@@ -55,7 +55,7 @@
     },
     {
       "id": "s6",
-      "text": "Press Ctrl + Numpad 7 to look at the slab from below. No numpad? Drag the round axis gizmo in the top right corner of the viewport until you can see the underside.",
+      "text": "Press Ctrl + Numpad 7 to look at the slab from below. No numpad? Drag the round gizmo in the top right corner of the viewport until you see the underside.",
       "key": "Ctrl + Numpad 7",
       "menu": "View > Viewpoint > Bottom",
       "view": "below",
@@ -66,7 +66,7 @@
     },
     {
       "id": "s7",
-      "text": "Click one of the small square faces in a corner, then hold Shift and click the other three corners. All four small squares should be highlighted, and nothing else.",
+      "text": "Click one of the small square faces in a corner. Then hold Shift and click the other three corners. All four small squares must be selected, and nothing else.",
       "key": "Shift + Left Click",
       "view": "below",
       "model": "slab",
@@ -77,23 +77,33 @@
     },
     {
       "id": "s8",
-      "text": "Press E, type 0.7, then press Enter. Each square moves 0.7 m down, straight out of the slab, and Blender builds the sides of the leg behind it. From straight below you won't see much change, so orbit the view by dragging with the middle mouse button to see all four legs. If they don't fit in the view, roll the mouse wheel towards you.",
+      "text": "Press E, type 0.7 and press Enter. Each square moves 0.7 m down, straight out of the slab, and Blender builds the sides of the leg behind it. From straight below you hardly see that.",
       "key": "E",
       "menu": "Face > Extrude Faces",
+      "model": "table",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["feet"],
+      "view": "below"
+    },
+    {
+      "id": "s9",
+      "text": "Hold the middle mouse button and drag, until you see all four legs from the side. If they don't fit in the view, roll the mouse wheel towards you.",
+      "key": "Middle Mouse",
       "model": "table",
       "mode": "edit",
       "selectMode": "face",
       "select": ["feet"]
     },
     {
-      "id": "s9",
+      "id": "s10",
       "text": "Press Tab again to go back to Object Mode. The table is one object, and its feet rest on the grid.",
       "key": "Tab",
       "model": "table",
       "mode": "object"
     },
     {
-      "id": "s10",
+      "id": "s11",
       "text": "With the mouse over the viewport, press F2, type Table and press Enter. Your practice table is finished. Now go on to Your turn and use the same moves to build something else.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",

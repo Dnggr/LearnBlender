@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+from replay import choose, from_starter  # noqa: E402
 
 LESSON_ID = "2-03-extrude"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -236,6 +237,18 @@ def export_shapes(path):
     ]
 
 
+def prove_steps(lesson):
+    """Every step after the starter file, done in Blender and compared with its picture. Returns a summary line."""
+
+    def feet():
+        corner = lambda face: all(abs(face.calc_center_median()[axis]) > CUTS[2 * axis + 1][0][axis] for axis in (0, 1))  # noqa: E731
+        if choose(lambda face: face.normal.z < -0.99 and corner(face)) != 4:
+            common.fail("the slab does not have four small squares under its corners")
+
+    lines = from_starter(lesson).step(3).step(4).step(5).step(6).step(7, feet)
+    return lines.step(8).step(9).step(10).step(11).all_after(2).line()
+
+
 def prove_checks(lesson):
     """The bench passes, and the wrong models fail. Returns one summary line for each proof."""
     build_bench(legs=4)
@@ -290,7 +303,7 @@ def main():
     common.save_starter(starter, [build_slab()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    proofs = [*export_shapes(build_file), common.assert_select_modes(lesson), *prove_checks(lesson), facts.opens_with_starter(lesson), prove_close(lesson)]
+    proofs = [*export_shapes(build_file), prove_steps(lesson), common.assert_select_modes(lesson), *prove_checks(lesson), facts.opens_with_starter(lesson), prove_close(lesson)]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")

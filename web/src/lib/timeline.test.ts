@@ -225,11 +225,11 @@ describe("stepChange", () => {
   });
 
   it("is there when only the mode, the select mode, the selection or the view changes", () => {
-    for (const id of ["s4", "s5", "s6", "s7", "s9"]) expect(change(id), id).not.toBeNull();
+    for (const id of ["s4", "s5", "s6", "s7", "s9", "s10"]) expect(change(id), id).not.toBeNull();
   });
 
   it("is null for the first step, for a step that looks like the one before, and for no step", () => {
-    for (const id of ["s1", "s2", "s3", "s10", "start"]) expect(change(id), id).toBeNull();
+    for (const id of ["s1", "s2", "s3", "s11", "start"]) expect(change(id), id).toBeNull();
   });
 
   it("is null for a step that only changes the view when the camera is there already, as after Back from the next step", () => {
