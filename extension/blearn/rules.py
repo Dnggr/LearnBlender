@@ -526,7 +526,7 @@ def no_intersecting_faces(context, name: str, modifiers: bool = False) -> Result
 
 
 def no_sharp_edges(
-    context, name: str, max_angle: float = 80.0, min_width: float = 0.0
+    context, name: str, max_angle: float = 80.0, min_width: float = 0.0, closed: bool = False
 ) -> Result:
     """No edge may be sharp: where two faces meet, the surface turns `max_angle` degrees at most.
 
@@ -541,7 +541,7 @@ def no_sharp_edges(
     The rule reads the mesh. A modifier that is not applied changes what is shown
     and not the mesh, and the message says so. Edges where more than two faces meet
     are skipped, and so are edges with a face on one side only: a model that misses
-    a face can pass.
+    a face can pass, unless `closed` is on.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
@@ -562,6 +562,8 @@ def no_sharp_edges(
                 "Some edges still look sharp, because the bevel is too narrow to see "
                 "or leaves only a thin strip of a side"
             )
+        if closed and any(len(beside) == 1 for beside in _faces_beside(faces).values()):
+            return False, "A face is missing, so the surface has a hole"
         return OK
 def narrow_rings(
     context, name: str, count: int, at_most: float = 0.9, tolerance: float = 0.01, ends_widest: bool = False

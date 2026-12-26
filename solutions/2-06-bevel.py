@@ -574,6 +574,15 @@ def prove_checks(lesson):
             )
         )
 
+    block = build_block()
+    bm = bmesh.new()
+    bm.from_mesh(block.data)
+    bmesh.ops.delete(bm, geom=[max(bm.faces, key=lambda face: face.normal.z)], context="FACES")
+    bm.to_mesh(block.data)
+    bm.free()
+    missing = "A face is missing, so the surface has a hole"
+    proofs.append(only_failures(lesson, "a block without its top face", {"no_sharp_edges": missing}))
+
     for kind in ("BEVEL", "SUBSURF"):
         add_modifier(named(build_stone(), "Block"), kind)
         proofs.append(only_failures(lesson, f"plain stone with a {kind} modifier", {"no_sharp_edges": MODIFIER}))

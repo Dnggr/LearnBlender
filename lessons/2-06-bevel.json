@@ -328,7 +328,7 @@
       "fix": "In Object Mode, click the old block and press Delete. Then click the new one, press F2 and name it Block."
     }
   ],
-  "exercise": "Now bevel a whole stone, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the stone. Load a fresh starter stone from the Blearn tab. Turn it into a block for an old wall: all twelve of its edges get a bevel, about 0.1 m wide. Flat or round, both are fine, but no face may end up with more than four corners. Bevel the mesh itself, without a modifier. If you resize the stone in Object Mode, apply the scale. Name the object Block. Then press Check my work, and press Send to site when every check passes.",
+  "exercise": "Now bevel a whole stone, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the stone. Load a fresh starter stone from the Blearn tab. Turn it into a block for an old wall: all twelve of its edges get a bevel, about 0.1 m wide. Flat or round, both are fine, but no face may end up with more than four corners. No face may be missing. Bevel the mesh itself, without a modifier. If you resize the stone in Object Mode, apply the scale. Name the object Block. Then press Check my work, and press Send to site when every check passes.",
   "exerciseModel": "block",
   "starter": "starter.blend",
   "checks": [
@@ -361,7 +361,8 @@
       "label": "Every edge has a bevel that is wide enough to see",
       "name": "Block",
       "min_width": 0.03,
-      "hint": "A bevel can be there and still be too narrow to see, so start again from a plain stone: delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A so that all twelve edges are selected, then press Ctrl + B, type 0.1 and press Enter. Name the stone Block when you are done. A width of 0.2 or more leaves nothing of the sides of the stone. A modifier does not count, so bevel the mesh itself."
+      "closed": true,
+      "hint": "A bevel can be there and still be too narrow to see, so start again from a plain stone: delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A so that all twelve edges are selected, then press Ctrl + B, type 0.1 and press Enter. Name the stone Block when you are done. A width of 0.2 or more leaves nothing of the sides of the stone. A modifier does not count, so bevel the mesh itself. If a face is missing, start again from a plain stone, too."
     }
   ],
   "hints": [

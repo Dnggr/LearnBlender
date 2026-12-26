@@ -1798,6 +1798,14 @@ class BevelTests(unittest.TestCase):
         self.edit(scenes.make_block("none"), bevel_all_but_one)
         self.assertEqual(self.sharp(), (False, SHARP))
 
+    def test_a_missing_face_counts_only_when_asked(self):
+        scenes.delete_faces(scenes.make_block(), lambda face: face.normal.z > 0.9)
+        self.assertEqual(self.sharp(), (True, ""))
+        self.assertEqual(self.sharp(closed=True), (False, "A face is missing, so the surface has a hole"))
+        scenes.reset()
+        scenes.make_block()
+        self.assertEqual(self.sharp(closed=True), (True, ""))
+
     def test_bevelled_vertices_leave_every_edge_sharp(self):
         scenes.make_block(affect="VERTICES")
         self.assertEqual(self.sharp(), (False, SHARP))
