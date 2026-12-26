@@ -450,7 +450,7 @@ export function validateLesson(lesson) {
     if (step?.turn !== undefined && (!Number.isFinite(step.turn) || step.view !== undefined)) problems.push(`${where}turn must be a number of degrees, on a step without a view`);
     if (step?.pan !== undefined && !(Array.isArray(step.pan) && step.pan.length === 2 && step.pan.every((share) => Math.abs(share) <= 0.5))) problems.push(`${where}pan must be two numbers from -0.5 to 0.5`);
     if (step?.active !== undefined && !isShapeName(step.active)) problems.push(`${where}active must be ${OBJECT_NAME}`);
-    if (step?.download !== undefined && ![".png", ".cs"].some((kind) => isFileName(step.download, kind))) problems.push(`${where}download must be a .png or .cs file name`);
+    if (step?.download !== undefined && ![".png", ".cs", ".blend"].some((kind) => isFileName(step.download, kind))) problems.push(`${where}download must be a .png, .cs or .blend file name`);
     optionalRender(step?.render, `${where}render`);
     if (step?.outliner !== undefined) problems.push(...outlinerProblems(step.outliner, where));
     if (step?.nodes !== undefined) problems.push(...nodeProblems(step.nodes, where));
@@ -1217,7 +1217,8 @@ function expectedOutputs(root) {
       if (name === "build.json" || picturesOf(lesson).some(([, file]) => file === name)) {
         outputs.set(`${SITE_ASSETS}/${lesson.id}/${name}`, read());
       }
-      if (name.endsWith(".blend")) {
+      // The add-on loads the starter. A part to append is a download of the page.
+      if (name === lesson.starter) {
         outputs.set(`${EXTENSION_LESSONS}/assets/${lesson.id}/${name}`, read());
       }
     }
