@@ -98,7 +98,17 @@
       "model": "ready",
       "mode": "object",
       "select": ["brazier"],
-      "active": "brazier"
+      "active": "brazier",
+      "panel": {
+        "tab": "Export FBX",
+        "rows": [
+          { "header": "Include" },
+          { "label": "Limit to", "tick": true, "name": "Selected Objects", "point": true },
+          { "tick": false, "name": "Visible Objects" },
+          { "tick": false, "name": "Active Collection" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s10",

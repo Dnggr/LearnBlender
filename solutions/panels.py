@@ -1,12 +1,14 @@
-"""The rows of a tab of the Properties editor, read from the Blender that runs, for the `panel` of a step.
+"""The rows of a tab of the Properties editor or of the export window, read from the Blender that runs, for the `panel` of a step.
 
-Blender draws no panel without a window. Three things take the place of that:
+Blender draws no panel without a window. Four things take the place of that:
 
 - Most tabs are drawn by Python scripts that come with Blender. They run here, on a layout that writes down what
   it is told to draw. So the labels, their order and what is left out are the script's own.
 - The panel of a node group, as the new Array is one, lists the inputs of the group. The modifier says which show.
 - The panels of the older modifiers are drawn in C++. Their rows are copied into `DRAWN_IN_C` from the source of
   5.2.6 (source/blender/modifiers/intern/MOD_mirror.cc, MOD_subsurf.cc and MOD_shrinkwrap.cc).
+- The row of an action, the row of its slot and the row Operator Presets are drawn in C++ too. `Layout.template_action`,
+  `Layout.template_search` and `_export` say what they copy.
 
 Every value is read from the property that the row belongs to.
 """
@@ -21,6 +23,9 @@ import common
 
 # The name that the mouse shows over a tab, and what its panels have as `bl_context`.
 TABS = {item.name: item.identifier.lower() for item in bpy.types.SpaceProperties.bl_rna.properties["context"].enum_items_static}
+
+# The settings at the right side of the window that exports. The name is that of the button in the window.
+EXPORT_WINDOW = "Export FBX"
 
 XYZ = ("X", "Y", "Z")
 DRAWN_IN_C = {
@@ -55,9 +60,10 @@ CONSTRAINTS = {"DAMPED_TRACK": "bDampTrack", "LIMIT_ROTATION": "bRotLimit", "COP
 
 
 def _choices(owner, name: str) -> tuple:
-    """The names of an enum's items, and which of them is chosen."""
+    """The names of an enum's items, and which of them is chosen. Some enums can have more than one."""
     items = [item for item in owner.bl_rna.properties[name].enum_items if item.identifier]
-    return [item.name for item in items], [item.identifier == getattr(owner, name) for item in items]
+    value = getattr(owner, name)
+    return [item.name for item in items], [item.identifier in value if isinstance(value, set) else item.identifier == value for item in items]
 
 
 def number_text(prop, value: float) -> str:
@@ -141,7 +147,11 @@ class Layout:
         label = prop.name if text is None else text
         if icon != "NONE" and not label:
             return  # only a small icon at the end of a row
-        self.value(label, prop, value, *(_choices(owner, name) if prop.type == "ENUM" else ()), expand=expand, toggle=toggle)
+        several = prop.type == "ENUM" and prop.is_enum_flag
+        self.value(label, prop, value, *(_choices(owner, name) if prop.type == "ENUM" else ()), expand=expand or several, toggle=toggle)
+        # Blender always opens an enum with more than one choice, in the direction of the layout (`Layout::prop` in interface_layout.cc).
+        if several and not any(layout._across for layout in self._around()):
+            self.rows[-1]["stacked"] = True
 
     def value(self, label, prop, value, names=(), chosen=(), expand=False, toggle=False):
         if prop.type == "BOOLEAN" and toggle:
@@ -177,6 +187,32 @@ class Layout:
     def header(self, title, inside=False, closed=False, tick=None):
         self.rows.append({"header": title, **({"inside": True} if inside else {}), **({"closed": True} if closed else {}), **({} if tick is None else {"tick": tick})})
 
+    def panel(self, _idname, default_closed=False):
+        """A panel that a script makes in its own layout. Its title comes later, so `_unfolded` works out whether its rows show."""
+        self.rows.append({"title": [], "body": [], "default_closed": default_closed})
+        return Layout(self.rows[-1]["title"]), Layout(self.rows[-1]["body"])
+
+    def template_action(self, owner, **_operators):
+        """The action of an object, as `template_ID` in interface_template_id.cc draws it for `template_action`.
+
+        It is a button with a list, the name, the shield, New as a small sign for a copy, and X. Without an action it is
+        the button with the list, and New. Behind the name stands the number of users, when more than one has the action.
+        The script gives no label. The list is `id_search_cb`: every action in the order of the file, by name, and before
+        the name an F when it has Fake User, or a 0 when nothing uses it (`BKE_id_full_name_ui_prefix_get` in lib_id.cc).
+        """
+        action = owner.animation_data.action if owner.animation_data else None
+        if action and action.users - action.use_fake_user > 1:
+            common.fail(f"{action.name} has more than one user. Blender shows how many, and the page does not")
+        self.rows.append({"action": action.name, "shield": action.use_fake_user} if action else {"action": ""})
+        self.rows += [{"item": f"{'F' if one.use_fake_user else ' ' if one.users else '0'} {one.name}".strip()} for one in bpy.data.actions]
+
+    def template_search(self, owner, name, *_place, **_operators):
+        """The slot of the action, as `template_search_buttons` in interface_template_search.cc draws it: a button with a list, the name, New as a small sign, and X."""
+        slot = getattr(owner, name)
+        if slot is None:
+            common.fail("the action has no slot for the object, and Blender then shows the button New")
+        self.rows.append({"slot": slot.name_display})
+
     def operator(self, _name, text=None, **_rest):
         if text:
             self._add(None, button=text)
@@ -184,8 +220,11 @@ class Layout:
 
     operator_menu_enum = lambda self, _name, _prop, text="", **_rest: self._add(None, button=text)
 
-    def label(self, text="", **_rest):
-        if text:
+    def label(self, text="", icon="NONE", **_rest):
+        line = next((layout for layout in self._around() if layout._across), None)
+        if icon == "ERROR" and not text and line and line._now:
+            line._now["warning"] = True
+        elif text:
             self._add(None, other=text)
 
     def __getattr__(self, name):
@@ -208,8 +247,8 @@ class _Seen(SimpleNamespace):
 
 def _draw(panel, seen, rows, method="draw", **more):
     """Run one of a panel's own functions, with everything the panel has to help it."""
-    helpers = {name: item for base in reversed(panel.__mro__) if base.__module__ != "builtins" for name, item in vars(base).items() if callable(item) or isinstance(item, (staticmethod, classmethod))}
-    helpers = {name: item for name, item in helpers.items() if not name.startswith("__")}
+    helpers = {name: item for base in reversed(panel.__mro__) if base.__module__ != "builtins" for name, item in vars(base).items() if callable(item) or isinstance(item, (staticmethod, classmethod, str))}
+    helpers = {name: item for name, item in helpers.items() if not name.startswith(("__", "bl_"))}
     getattr(type("Panel", (), {**helpers, "bl_space_type": "PROPERTIES", "layout": Layout(rows), **more})(), method)(seen)
 
 
@@ -264,6 +303,44 @@ def _bone_constraints(bone, rows):
         _draw(getattr(bpy.types, f"BONE_PT_{CONSTRAINTS[constraint.type]}Constraint"), _Seen(object=bone.id_data, pose_bone=bone), rows, custom_data=constraint)
 
 
+def _unfolded(rows, open_panels, inside=False):
+    """The rows of a layout with panels in it, without those of the closed ones."""
+    for row in rows:
+        if "body" not in row:
+            yield row
+            continue
+        title = next(part["other"] for part in row["title"] if "other" in part)
+        closed = row["default_closed"] and title not in open_panels
+        Layout(line := []).header(title, inside, closed, next((part["tick"] for part in row["title"] if "tick" in part), None))
+        yield from line
+        if not closed:
+            yield from _unfolded(row["body"], open_panels, True)
+
+
+def _export(open_panels, settings, rows):
+    """The right side of the export window, drawn by the add-on that comes with Blender. The operator gets `settings`, and has its own first values for all others."""
+    from io_scene_fbx import ExportFBX
+
+    values = {}
+
+    def look(operator, _context):
+        kinds = operator.properties.bl_rna
+        values.update(bl_rna=kinds, **{name: getattr(operator, name) for name in kinds.properties.keys() if name != "rna_type"})
+        return {"CANCELLED"}
+
+    write, ExportFBX.execute = ExportFBX.execute, look
+    try:
+        bpy.ops.export_scene.fbx(filepath="nothing.fbx", **settings)
+    finally:
+        ExportFBX.execute = write
+    # Over what the script draws, `template_operator_property_buts_draw_single` in interface_template_operator_property.cc
+    # puts the menu with the presets, a plus and a minus. The menu keeps the title that it was registered with, also after a
+    # preset is made or chosen: scripts then change it only for themselves (`pyrna_struct_meta_idprop_setattro` in bpy_rna.cc).
+    drawn = [{"menu": "Operator Presets", "plus": True}]
+    ExportFBX.draw(SimpleNamespace(layout=Layout(drawn), **values), _Seen(space_data=SimpleNamespace(type="FILE_BROWSER")))
+    rows += _unfolded(drawn, open_panels)
+
+
 def _place(panel) -> tuple:
     """Where a panel stands among those of its tab: by its number, then in the order that its script registers them."""
     classes = getattr(sys.modules[panel.__module__], "classes", ())
@@ -309,11 +386,16 @@ def _scripted(tab, open_panels, rows):
     add("", False)
 
 
-def rows_of(tab: str, open_panels=()) -> list[dict]:
-    """The rows of a tab for the active object or bone. `open_panels` are the ones the learner opened, among those that start closed."""
+def rows_of(tab: str, open_panels=(), settings=None) -> list[dict]:
+    """The rows of a tab for the active object or bone. `open_panels` are the ones the learner opened, among those that start closed.
+
+    `settings` are what the learner changed in the export window. After an action stand the rows of its list, as if it were open.
+    """
     rows = []
     if tab == "Modifiers":
         _modifiers(bpy.context.object, rows)
+    elif tab == EXPORT_WINDOW:
+        _export(open_panels, settings or {}, rows)
     elif tab == "Bone Constraints":
         _bone_constraints(bpy.context.object.pose.bones[bpy.context.object.data.bones.active.name], rows)
     else:
@@ -321,7 +403,19 @@ def rows_of(tab: str, open_panels=()) -> list[dict]:
     return rows
 
 
-def assert_panel(step: dict, what: str = "it") -> int:
+def rings_of(said: dict) -> set:
+    """The names of what has a ring in a panel: a part of a row, or the row itself."""
+    rings = {said["tab"]} if said.get("point") else set()
+    for row in said["rows"]:
+        for point in row["point"] if isinstance(row.get("point"), list) else [row.get("point")]:
+            if point is True:
+                rings.add(next(row[key] for key in ("header", "button", "name", "label") if key in row))
+            elif point:
+                rings.add(f"{point} of {row['header']}" if "header" in row else point)
+    return rings
+
+
+def assert_panel(step: dict, what: str = "it", settings=None) -> int:
     """A step with a `panel` must show rows that Blender has now, in its order. Returns how many rows.
 
     A row `more` must stand wherever rows are left out, and nowhere else. What is above the first panel that the
@@ -331,12 +425,14 @@ def assert_panel(step: dict, what: str = "it") -> int:
     said = step.get("panel")
     if said is None:
         return 0
-    if said["tab"] not in TABS:
+    if said["tab"] not in (*TABS, EXPORT_WINDOW):
         common.fail(f"{what} shows the tab {said['tab']}. Blender has {', '.join(TABS)}")
     if said["tab"] == "Data" and said["kind"] != bpy.context.object.type.lower():
         common.fail(f"{what} shows the Data tab of a {said['kind']}, and in Blender the active object is a {bpy.context.object.type.lower()}")
     rows = [{key: value for key, value in row.items() if key != "point"} for row in said["rows"]]
-    found = rows_of(said["tab"], [row["header"] for row in rows if "header" in row and not row.get("closed")])
+    found = rows_of(said["tab"], [row["header"] for row in rows if "header" in row and not row.get("closed")], settings)
+    if not any("item" in row for row in rows):
+        found = [row for row in found if "item" not in row]  # the list of actions is closed
     for row in said["rows"]:
         if row.get("point") == "cage" and not bpy.context.object.modifiers[row["header"]].show_on_cage:
             common.fail(f"{what} points at On Cage, and it is off in Blender")
