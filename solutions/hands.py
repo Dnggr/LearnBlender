@@ -75,7 +75,7 @@ class Hand:
                 self._face("palm", *(grid[1, r, c] for r, c in reversed(here)))
             self._face("palm", grid[1, row, 0], grid[0, row, 0], grid[0, row + 1, 0], grid[1, row + 1, 0])
         for column in range(columns):
-            self._face("palm", grid[1, 0, column], grid[1, 0, column + 1], grid[0, 0, column + 1], grid[0, 0, column])
+            self._face("wrist", grid[1, 0, column], grid[1, 0, column + 1], grid[0, 0, column + 1], grid[0, 0, column])
         self.tops = [
             self._face(f"finger{column}", grid[0, rows, column], grid[0, rows, column + 1], grid[1, rows, column + 1], grid[1, rows, column])
             for column in range(columns)
@@ -136,6 +136,8 @@ class Hand:
         self.keep("inset")
         for finger in fingers:
             self.move(self.tops[finger], (0, 0, plan["knuckles"][finger]))
+            if finger == 0:
+                self.keep("knuckle_low")
         self.keep("knuckles")
         for number, bone in enumerate(plan["bones"]):
             for finger in fingers:
@@ -144,6 +146,10 @@ class Hand:
             self.keep(f"bone{number}")
         for finger in fingers:
             self.move(self.tops[finger], (0, 0, plan["tips"][finger]))
+            if finger == 0:
+                self.keep("tip_low")
+        self.keep("tips")
+        for finger in fingers:
             self.scale(self.tops[finger], plan["tip"])
         self.keep("fingers")
         thumb = self.sides[plan["thumb_row"]]
@@ -151,6 +157,7 @@ class Hand:
         first, *others = plan["thumb_bones"]
         turn = math.radians(plan["thumb_turn"])
         self.grow(thumb, "thumb", [(x + first, y, z) for x, y, z in self.corners(thumb)])
+        self.keep("thumb_out")
         middle = self.middle(thumb)
         for number in self.faces[thumb]:
             x, y, z = (self.points[number][axis] - middle[axis] for axis in range(3))
@@ -158,12 +165,17 @@ class Hand:
         self.keep("thumb_turned")
         for bone in others:
             self.grow(thumb, "thumb", [(x + bone * math.cos(turn), y, z + bone * math.sin(turn)) for x, y, z in self.corners(thumb)])
+        self.keep("thumb_long")
         self.scale(thumb, plan["tip"])
         self.keep("thumb")
         for number in range(self.palm_points):
             if abs(self.points[number][2]) < 1e-9:
                 self.points[number][0] *= plan["wrist"]
         self.keep("done")
+        # The faces that the steps click and pull. At each stage they are the end of what is there.
+        for face, group, end in [(top, f"finger{number}", f"tip{number}") for number, top in enumerate(self.tops)] + [(thumb, "thumb", "thumb_tip")]:
+            self.groups[group].remove(face)
+            self.groups[end] = [face]
         return self
 
     def object(self, stage="done", at=(0, 0, 0)):

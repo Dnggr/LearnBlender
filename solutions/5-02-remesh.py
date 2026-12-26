@@ -3,6 +3,8 @@
 Run it with `node scripts/run-blender.mjs solutions/5-02-remesh.py`, then `npm run sync`.
 """
 
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -15,6 +17,7 @@ import common  # noqa: E402
 import facts  # noqa: E402
 import sculpting  # noqa: E402
 import studio  # noqa: E402
+from replay import Replay  # noqa: E402
 
 LESSON_ID = "5-02-remesh"
 COLOR = "#C99A3B"
@@ -66,12 +69,21 @@ def joined(plan=DUCK, name="Duck"):
     return obj
 
 
-def soft(obj, times=6):
+# Where two parts of the duck meet, from the origin in the middle of the body: the neck, and the tail and the wings.
+NECK = ((0, -0.3, 0.33), (0.16, -0.12, 0.3), (0, -0.42, 0.4))
+SIDES = ((0, 0.36, 0.2), (0.34, 0.0, 0.05), (0.34, 0.2, 0.05))
+
+
+def soft(obj, places, times=6):
     """Shift over the places where two parts meet: they are the ones that bend inwards."""
     clay = sculpting.Clay(obj)
-    for at in ((0, -0.3, 0.33), (0.16, -0.12, 0.3), (0, 0.36, 0.2), (0.34, 0.0, 0.05), (0.34, 0.2, 0.05), (0, -0.42, -0.02 + 0.42)):
+    for at in places:
         clay.smooth(at, 0.26, 0.9, times)
-    return clay.put().obj
+    return seen(clay.put().obj)
+
+
+def seen(obj):
+    return np.array([tuple(obj.matrix_world @ vert.co) for vert in obj.data.vertices])
 
 
 def export(path):
@@ -89,8 +101,10 @@ def export(path):
         points = layers.add(layer, obj)
         # A little inside the parts, so it can grow where nobody sees it, and the parts can shrink inside it.
         inside[layer] = points + (layers.core - points) * 0.02
-    smooth = soft(obj)
-    smoothed = np.array([tuple(smooth.matrix_world @ vert.co) for vert in smooth.data.vertices])
+    neck, smoothed = soft(obj, NECK), soft(obj, SIDES)
+    long_tail = seen(sculpting.Clay(obj).grab((0, 0.7, 0.24), (0, 0.16, 0.05), 0.3).put().obj)
+    points = layers.add("even", sculpting.even_skin(obj, 0.05))
+    inside["even"] = points + (layers.core - points) * 0.02
     common.reset_scene()
     layers.add("cactus", sculpting.even_skin(joined(CACTUS, "Cactus"), 0.075))
     shapes = {
@@ -99,7 +113,11 @@ def export(path):
         "coarse": layers.shape(coarse=True),
         "coarse_skin": layers.shape(coarse=inside["coarse"], skin=True),
         "skin": layers.shape(skin=True),
+        "neck": layers.shape(skin=neck),
         "soft": layers.shape(skin=smoothed),
+        "long_tail": layers.shape(skin=long_tail),
+        "long_even": layers.shape(skin=long_tail, even=inside["even"]),
+        "even": layers.shape(even=True),
         "cactus": layers.shape(cactus=True),
     }
     yellow, green = ({"*": {"color": color, "metallic": 0, "roughness": 0.7}} for color in (COLOR, GREEN))
@@ -109,10 +127,10 @@ def export(path):
         shapes,
         layers.groups,
         paints={name: green if name == "cactus" else yellow for name in shapes},
-        objects=[*faces, "coarse", "skin", "cactus"],
+        objects=[*faces, "coarse", "skin", "even", "cactus"],
         smooth=list(shapes),
         clay=list(shapes),
-        between={"parts": {"coarse": ["parts_coarse"]}, "coarse": {"skin": ["coarse_skin"]}},
+        between={"parts": {"coarse": ["parts_coarse"]}, "coarse": {"skin": ["coarse_skin"]}, "long_tail": {"even": ["long_even"]}},
     )
 
 
@@ -169,6 +187,7 @@ def prove_facts(lesson):
     facts.load_starter(lesson)
     names = {name.lower().replace(".", "_"): name for name in DUCK}
     proofs.append(common.assert_objects_selected(lesson["steps"][0], names, "step 1, after the button"))
+    proofs += prove_steps(lesson)
     obj = fresh()
     proofs.append(facts.expect("Voxel Size at first", round(obj.data.remesh_voxel_size, 3), 0.1))
     proofs.append(facts.expect("its name", type(obj.data).bl_rna.properties["remesh_voxel_size"].name, "Voxel Size"))
@@ -179,6 +198,49 @@ def prove_facts(lesson):
         proofs.append(facts.expect(f"faces at Voxel Size {voxel}, corners", kinds, {4}))
         proofs.append(f"faces: {before} before, {len(mesh.polygons)} at {voxel}, smooth: {mesh.polygons[0].use_smooth}")
     return proofs
+
+
+def prove_steps(lesson):
+    """The steps from the starter to the even skin, but for the strokes, which need a window."""
+    build = json.loads((common.repo_root() / "lessons" / "assets" / LESSON_ID / "build.json").read_text())
+    steps = {step["id"]: step for step in lesson["steps"]}
+    facts.load_starter(lesson)
+    names = {name.lower().replace(".", "_"): name for name in DUCK}
+    lines = []
+    view = bpy.context.view_layer.objects
+
+    def click(name, shift=False):
+        for obj in view:
+            obj.select_set(obj.name == name or shift and obj.select_get())
+        view.active = view[name]
+
+    replay = Replay(lesson, build)
+    replay.step(2, lambda: (click("Body"), click("Head")))
+    lines.append(common.assert_objects_selected(steps["s2"], names, "step 2"))
+    replay.step(3, lambda: bpy.ops.object.select_all(action="SELECT"))
+    lines.append(common.assert_objects_selected(steps["s3"], names, "step 3"))
+    replay.step(4, lambda: click("Body", shift=True))
+    lines.append(common.assert_objects_selected(steps["s4"], names, "step 4"))
+    replay.step(5, bpy.ops.object.join).step(6, lambda: setattr(bpy.context.object, "name", "Duck"))
+    replay.step(7, lambda: bpy.ops.object.mode_set(mode="SCULPT"))
+    duck = bpy.context.object
+    typed = float(re.search(r"Set Voxel Size to ([\d.]*\d)", steps["s12"]["text"])[1])
+    joined_mesh = duck.data.copy()
+
+    def remesh(number, voxel):
+        """In Object Mode, because Remesh in Sculpt Mode needs a window. See `sculpting.even_skin`."""
+        bpy.ops.object.mode_set(mode="OBJECT")
+        sculpting.even_skin(duck, voxel)
+        replay.compare({**steps[number], "mode": "object"})
+
+    remesh("s9", duck.data.remesh_voxel_size)
+    # Ctrl + Z.
+    duck.data = joined_mesh
+    bpy.ops.object.mode_set(mode="SCULPT")
+    replay.step(11).step(12)
+    remesh("s13", typed)
+    replay.step(14, lambda: (bpy.ops.object.mode_set(mode="EDIT"), bpy.ops.mesh.select_mode(type="EDGE"))).step(15, lambda: bpy.ops.object.mode_set(mode="SCULPT"))
+    return [*lines, f"Remesh at 0.1 and at {typed:g} gives the shapes of steps 9 and 13", replay.line()]
 
 
 def fresh():
@@ -192,4 +254,4 @@ def starter():
 
 
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(600_000, 0), near=0.05)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(1_300_000, 0), near=0.05)

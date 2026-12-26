@@ -80,13 +80,13 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 4-02, the camera, 14 steps, 8 checks
 - [x] Lesson 4-03, EEVEE and Cycles, 14 steps, 10 checks
 - [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 12 steps, 22 checks
-- [x] Lesson 5-01, sculpt brushes: a head from clay, 13 steps, 9 checks
-- [x] Lesson 5-02, Remesh: a duck from six parts, 11 steps, 6 checks
-- [x] Lesson 5-03, blockout: a body of 1.8 m from boxes, 14 steps, 9 checks
-- [x] Lesson 5-04, retopology: a light mesh over a sculpted arm with Shrinkwrap, 9 steps, 6 checks
-- [x] Lesson 5-05, a hand from one cube, 11 steps, 10 checks
-- [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 13 steps, 11 checks
-- [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 15 steps, 15 checks
+- [x] Lesson 5-01, sculpt brushes: a head from clay, 24 steps, 9 checks
+- [x] Lesson 5-02, Remesh: a duck from six parts, 20 steps, 6 checks
+- [x] Lesson 5-03, blockout: a body of 1.8 m from boxes, 31 steps, 9 checks
+- [x] Lesson 5-04, retopology: a light mesh over a sculpted arm with Shrinkwrap, 19 steps, 6 checks
+- [x] Lesson 5-05, a hand from one cube, 24 steps, 10 checks
+- [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 32 steps, 11 checks
+- [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 39 steps, 16 checks
 - [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 29 steps, 7 checks
 - [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 18 steps, 4 checks
 - [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 19 steps, 5 checks
@@ -382,7 +382,7 @@ Lesson 5-02, Remesh:
 Lesson 5-03, blockout:
 
 - [ ] The row Bisect in the Mirror panel has X, Y and Z
-- [ ] R with Ctrl held turns in steps of 5 degrees, and the header shows the angle
+- [ ] R, then Y, then -40 turns the lower end of the arm away from the body
 - [ ] A dwarf made by hand passes 9 of 9
 
 Lesson 5-04, retopology:
@@ -395,13 +395,15 @@ Lesson 5-05, a hand from one cube:
 
 - [ ] Ctrl + R over the long upper edge gives upright lines, and the wheel changes how many
 - [ ] I, I, then a number insets each face by itself
+- [ ] The full stop key on the main keyboard opens the pivot menu with Individual Origins and Median Point
+- [ ] R, then Y, then -45 turns the end of the thumb up to the right
 - [ ] After the turn with R, E moves the thumb along the way its end looks
 - [ ] A glove made by hand passes 10 of 10
 
 Lesson 5-06, a face that can move:
 
 - [ ] Shift + Alt + S, then 0.7, rounds the block (To Sphere)
-- [ ] With X-ray on, a box round the lowest line takes the points at the back too
+- [ ] With X-ray on, a box over the lower side takes its points at the back and at the corners too, and stops under the next row
 - [ ] Alt + E has Extrude Faces Along Normals, and both ears grow outward
 - [ ] An ogre made by hand passes 11 of 11
 
@@ -409,9 +411,11 @@ Lesson 5-07, project fire fighter:
 
 - [ ] With Clipping on, E makes no wall in the middle, and the scaled neck and head stay closed there
 - [ ] Boundary is in the Inset Faces panel, and without it there is no border along the middle
-- [ ] R with Ctrl held shows 40 degrees in the header
+- [ ] Ctrl + Numpad 7 looks from below, and with X-ray off a click there takes only the four lower faces
+- [ ] R, then Y, then 40 turns the end of the shoulder down to the right
+- [ ] A double-click on the name in the list of slots renames the material of the first cube
 - [ ] Statistics in the Overlays menu shows 696 triangles for the fighter of the steps
-- [ ] A fighter made by hand passes 15 of 15
+- [ ] A fighter made by hand passes 16 of 16
 
 Lesson 6-01, armatures:
 

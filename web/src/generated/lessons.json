@@ -38587,7 +38587,7 @@
       },
       {
         "id": "s4",
-        "text": "Learn three things before you start. Press F, move the mouse and click: that sets the size of the brush. Press Shift + F in the same way: that sets its strength. Press Ctrl + Z to take a stroke back. Try some strokes and take them all back.",
+        "text": "Press F, move the mouse and click. That sets the size of the brush.",
         "key": "F",
         "model": "ball",
         "mode": "sculpt",
@@ -38595,72 +38595,157 @@
       },
       {
         "id": "s5",
-        "text": "Begin with the big shape. Press G for the Grab brush, and Numpad 1 for the front view. Make the brush almost as large as the ball. Drag the sides in a little. Then drag the lower part down, to make a chin. Grab moves a large piece at once, as your hand would.",
-        "key": "G",
-        "model": "shape",
+        "text": "Press Shift + F, move the mouse and click. That sets the strength of the brush.",
+        "key": "Shift + F",
+        "model": "ball",
         "mode": "sculpt",
         "view": "front"
       },
       {
         "id": "s6",
-        "text": "Look from the side with Numpad 3. Pull the chin a little to the front and the back of the head a little to the back. A head is about as deep as it is high. Turn the view often: a shape that is good from the front can be wrong from the side.",
-        "key": "Numpad 3",
-        "menu": "View > Viewpoint > Right",
-        "model": "shape",
+        "text": "Hold the left mouse button and draw over the clay. That is a stroke. Press Ctrl + Z to take it back. Try some strokes and take them all back.",
+        "key": "Ctrl + Z",
+        "menu": "Edit > Undo",
+        "model": "ball",
         "mode": "sculpt",
-        "view": "right"
+        "view": "front"
       },
       {
         "id": "s7",
-        "text": "Press V for the Draw brush. It lifts the clay under it. Hold Ctrl and it presses the clay in. Make the brush as large as an eye. Hold Ctrl and rub in one place until you have a deep eye socket. It sits at half the height of the head, not higher.",
-        "key": "V",
-        "model": "sockets",
+        "text": "Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front.",
+        "key": "Numpad 1",
+        "menu": "View > Viewpoint > Front",
+        "model": "ball",
         "mode": "sculpt",
         "view": "front"
       },
       {
         "id": "s8",
-        "text": "Let go of Ctrl. With a smaller brush, draw a line above both eyes, from the middle to the outside. That is the brow. It makes a face look strong or angry.",
-        "key": "V",
-        "model": "brow",
+        "text": "Press G for the Grab brush. Press F and make the circle almost as large as the ball. Grab moves a large piece at once, as your hand would.",
+        "key": "G",
+        "model": "ball",
         "mode": "sculpt",
         "view": "front"
       },
       {
         "id": "s9",
-        "text": "Draw a short line down the middle, from between the eyes: the nose. Then press G, make the brush small and pull the tip of the nose to the front. You can pull it further from the side view.",
-        "key": "V, G",
+        "text": "Begin with the big shape. Drag one side of the ball in a little. The other side follows. Then drag the lower part down, to make a chin.",
+        "model": "front_shape",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s10",
+        "text": "Press Numpad 3 to look from the side. No numpad? Choose View > Viewpoint > Right. The face looks to the left here. Turn the view often: a shape that is good from the front can be wrong from the side.",
+        "key": "Numpad 3",
+        "menu": "View > Viewpoint > Right",
+        "model": "front_shape",
+        "mode": "sculpt",
+        "view": "right"
+      },
+      {
+        "id": "s11",
+        "text": "Pull the chin a little to the left. Pull the back of the head a little to the right. A head is about as deep as it is high.",
+        "model": "shape",
+        "mode": "sculpt",
+        "view": "right"
+      },
+      {
+        "id": "s12",
+        "text": "Press Numpad 1 to look from the front again. Press V for the Draw brush. It lifts the clay under it. Press F and make the brush as large as an eye.",
+        "key": "V",
+        "model": "shape",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s13",
+        "text": "Hold Ctrl, and the brush presses the clay in. Rub in one place until you have a deep eye socket. It sits at half the height of the head, not higher.",
+        "key": "Ctrl",
+        "model": "sockets",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s14",
+        "text": "Let go of Ctrl. Press F and make the brush smaller. Draw a line above one eye, from the middle to the outside. That is the brow. It makes a face look strong or angry.",
+        "key": "F",
+        "model": "brow",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s15",
+        "text": "Draw a short line down the middle, from between the eyes. That is the ridge of the nose.",
+        "model": "ridge",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s16",
+        "text": "Press Numpad 3. Press G and make the brush small. Pull the tip of the nose to the left, away from the face.",
+        "key": "Numpad 3, G",
         "model": "nose",
         "mode": "sculpt",
         "view": "right"
       },
       {
-        "id": "s10",
-        "text": "Press Shift + C for the Crease Polish brush. It cuts a thin line. Draw the mouth from the middle to one side. Then press V and draw a little under the line, for the lower lip.",
+        "id": "s17",
+        "text": "Press Numpad 1. Press Shift + C for the Crease Polish brush. It cuts a thin line. Draw the mouth from the middle to one side.",
         "key": "Shift + C",
+        "model": "mouth_line",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s18",
+        "text": "Press V. Draw a little under the line, for the lower lip. Then draw a thin line above it, for the upper lip.",
+        "key": "V",
         "model": "mouth",
         "mode": "sculpt",
         "view": "front"
       },
       {
-        "id": "s11",
-        "text": "Press I for the Inflate/Deflate brush. It blows the clay up like a balloon. Touch the cheeks with it. Then use Grab once more to bring the chin to the front.",
+        "id": "s19",
+        "text": "Press I for the Inflate/Deflate brush. It blows the clay up like a balloon. Touch the cheek with it.",
         "key": "I",
-        "model": "cheeks",
+        "model": "round_cheeks",
         "mode": "sculpt",
         "view": "front"
       },
       {
-        "id": "s12",
-        "text": "The surface has bumps from all the strokes. Hold Shift and draw over them. Shift makes any brush smooth. The brush that does only this is Smooth, on the S key. Use it a little and often, or your nose will melt away.",
+        "id": "s20",
+        "text": "Press Numpad 3, then G. Pull the chin a little to the left once more.",
+        "key": "Numpad 3, G",
+        "model": "cheeks",
+        "mode": "sculpt",
+        "view": "right"
+      },
+      {
+        "id": "s21",
+        "text": "The surface has bumps from all the strokes. Press Numpad 1. Hold Shift and draw over the bumps. Shift makes any brush smooth.",
+        "key": "Shift",
+        "model": "smooth",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s22",
+        "text": "The brush that does only this is Smooth, on the S key. Use it a little and often, or your nose will melt away.",
         "key": "S",
         "model": "smooth",
         "mode": "sculpt",
         "view": "front"
       },
       {
-        "id": "s13",
-        "text": "Turn the head round and compare all sides. Then press Ctrl + Tab and choose Object Mode. Big shapes first, then the small ones, then smooth: work in this order every time.",
+        "id": "s23",
+        "text": "Turn the head round and compare all sides. Big shapes first, then the small ones, then smooth: work in this order every time.",
+        "model": "smooth",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s24",
+        "text": "Press Ctrl + Tab and choose Object Mode.",
         "key": "Ctrl + Tab",
         "menu": "Mode menu > Object Mode",
         "model": "smooth",
@@ -38678,11 +38763,15 @@
         ],
         "models": [
           "ball",
+          "front_shape",
           "shape",
           "sockets",
           "brow",
+          "ridge",
           "nose",
+          "mouth_line",
           "mouth",
+          "round_cheeks",
           "cheeks",
           "smooth"
         ],
@@ -38702,8 +38791,11 @@
         "models": [
           "sockets",
           "brow",
+          "ridge",
           "nose",
+          "mouth_line",
           "mouth",
+          "round_cheeks",
           "cheeks",
           "smooth"
         ],
@@ -38731,7 +38823,7 @@
         ],
         "how": "Eyes lie deep, under the brow and beside the nose. So the hole comes first and the eyeball later. Artists who start with the eyeball get eyes that stand out like those of a frog.",
         "key": "V",
-        "step": "s7"
+        "step": "s13"
       },
       {
         "id": "brow",
@@ -38743,8 +38835,11 @@
         ],
         "models": [
           "brow",
+          "ridge",
           "nose",
+          "mouth_line",
           "mouth",
+          "round_cheeks",
           "cheeks",
           "smooth"
         ],
@@ -38764,7 +38859,7 @@
         ],
         "how": "The brow throws a shadow on the eyes. Low and close to the nose it looks angry. High it looks surprised.",
         "key": "V",
-        "step": "s8"
+        "step": "s14"
       },
       {
         "id": "nose",
@@ -38776,7 +38871,9 @@
         ],
         "models": [
           "nose",
+          "mouth_line",
           "mouth",
+          "round_cheeks",
           "cheeks",
           "smooth"
         ],
@@ -38789,7 +38886,7 @@
             "keys": [
               "V"
             ],
-            "model": "brow",
+            "model": "ridge",
             "mode": "sculpt"
           },
           {
@@ -38804,7 +38901,7 @@
         ],
         "how": "The nose needs two brushes. Draw makes the long ridge, and Grab pulls the tip out. On the middle line, Symmetry keeps it straight.",
         "key": "G",
-        "step": "s9"
+        "step": "s16"
       },
       {
         "id": "mouth",
@@ -38816,6 +38913,7 @@
         ],
         "models": [
           "mouth",
+          "round_cheeks",
           "cheeks",
           "smooth"
         ],
@@ -38829,14 +38927,22 @@
               "Shift",
               "C"
             ],
-            "model": "mouth",
+            "model": "mouth_line",
             "mode": "sculpt",
             "main": true
+          },
+          {
+            "text": "Draw the lips under and above it.",
+            "keys": [
+              "V"
+            ],
+            "model": "mouth",
+            "mode": "sculpt"
           }
         ],
         "how": "A mouth is first of all a dark line. The soft edge under it makes the lower lip. For a character that you see from far away in a game, this is all you need.",
         "key": "Shift + C",
-        "step": "s10"
+        "step": "s18"
       },
       {
         "id": "cheeks",
@@ -38855,18 +38961,26 @@
         ],
         "make": [
           {
-            "text": "Inflate the cheek a little, and pull the chin to the front.",
+            "text": "Inflate the cheek a little.",
             "keys": [
               "I"
             ],
-            "model": "cheeks",
+            "model": "round_cheeks",
             "mode": "sculpt",
             "main": true
+          },
+          {
+            "text": "Pull the chin to the front.",
+            "keys": [
+              "G"
+            ],
+            "model": "cheeks",
+            "mode": "sculpt"
           }
         ],
         "how": "These two make the difference between a skull and a face. A strong chin and high cheeks make a fighter. Round cheeks make a child.",
         "key": "I",
-        "step": "s11"
+        "step": "s20"
       }
     ],
     "mistakes": [
@@ -39100,7 +39214,7 @@
     "manual": "https://docs.blender.org/manual/en/5.2/sculpt_paint/sculpting/tool_settings/remesh.html",
     "why": "This is how most characters begin: balls for the head, the body and the arms, pushed into each other and melted together. You get the big shape in five minutes, and then you sculpt on one clean skin.",
     "goal": {
-      "model": "soft",
+      "model": "even",
       "caption": "A duck from six parts, melted into one skin."
     },
     "steps": [
@@ -39111,6 +39225,7 @@
         "menu": "View > Sidebar",
         "model": "parts",
         "mode": "object",
+        "active": "beak",
         "select": [
           "body",
           "head",
@@ -39118,8 +39233,7 @@
           "tail",
           "wing_l",
           "wing_r"
-        ],
-        "active": "beak"
+        ]
       },
       {
         "id": "s2",
@@ -39133,7 +39247,40 @@
       },
       {
         "id": "s3",
-        "text": "Press A to select all parts. Then hold Shift and click the body once more. The body is now the active object, with the lighter line. Press Ctrl + J. The six parts are one object, but it still has six skins inside each other.",
+        "text": "Press A to select all parts.",
+        "key": "A",
+        "menu": "Select > All",
+        "model": "parts",
+        "mode": "object",
+        "active": "head",
+        "select": [
+          "body",
+          "head",
+          "beak",
+          "tail",
+          "wing_l",
+          "wing_r"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "Hold Shift and click the body once more. The body is now the active object, with the lighter line.",
+        "key": "Shift + Click",
+        "model": "parts",
+        "mode": "object",
+        "active": "body",
+        "select": [
+          "body",
+          "head",
+          "beak",
+          "tail",
+          "wing_l",
+          "wing_r"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "Press Ctrl + J. The six parts are one object, but it still has six skins inside each other.",
         "key": "Ctrl + J",
         "menu": "Object > Join",
         "model": "parts",
@@ -39149,71 +39296,131 @@
         ]
       },
       {
-        "id": "s4",
-        "text": "Press F2, type Duck and press Enter. Then press Ctrl + Tab and choose Sculpt Mode.",
-        "key": "F2, Ctrl + Tab",
+        "id": "s6",
+        "text": "Press F2, type Duck and press Enter.",
+        "key": "F2",
+        "model": "parts",
+        "mode": "object",
+        "active": "body",
+        "select": [
+          "body",
+          "head",
+          "beak",
+          "tail",
+          "wing_l",
+          "wing_r"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "Press Ctrl + Tab and choose Sculpt Mode.",
+        "key": "Ctrl + Tab",
         "menu": "Mode menu > Sculpt Mode",
         "model": "parts",
         "mode": "sculpt"
       },
       {
-        "id": "s5",
-        "text": "Click Remesh at the top right of the viewport. A small panel opens. Voxel Size is 0.1 m. That is how large each new face will be. Press the Remesh button below it. Or press Ctrl + R, which does the same.",
-        "key": "Ctrl + R",
-        "menu": "Remesh > Remesh",
-        "model": "coarse",
-        "mode": "sculpt"
-      },
-      {
-        "id": "s6",
-        "text": "Now it is one skin, and what was inside is gone. But the beak is a lump. Each face is 10 cm wide, so nothing smaller than that can stay. Press Ctrl + Z to go back. A coarse mesh can't get its details back by itself.",
-        "key": "Ctrl + Z",
-        "menu": "Edit > Undo",
-        "model": "coarse",
-        "mode": "sculpt"
-      },
-      {
-        "id": "s7",
-        "text": "Set Voxel Size to 0.05 and press Ctrl + R again. Now the beak keeps its form. Half the size gives four times as many faces. So never type a very small number: 0.005 would make this duck so heavy that Blender stops for minutes.",
-        "key": "Ctrl + R",
-        "menu": "Remesh > Remesh",
-        "model": "skin",
-        "mode": "sculpt"
-      },
-      {
         "id": "s8",
-        "text": "Look at the new mesh. Press Tab for Edit Mode. All faces are squares of about the same size, on the whole duck. That is what clay needs. Press Tab again to go back to Sculpt Mode.",
-        "key": "Tab",
-        "menu": "Mode menu > Edit Mode",
-        "model": "skin",
-        "mode": "edit",
-        "selectMode": "edge"
+        "text": "Click Remesh at the top right of the viewport. A small panel opens. Voxel Size is 0.1 m. That is how large each new face will be.",
+        "menu": "Remesh > Voxel Size",
+        "model": "parts",
+        "mode": "sculpt"
       },
       {
         "id": "s9",
-        "text": "Now a brush can go over the neck. Hold Shift and draw where the head meets the body, until the hard line is a soft bend. Do the same at the wings and at the tail.",
+        "text": "Press the Remesh button in the panel. With the mouse over the duck, Ctrl + R does the same.",
+        "key": "Ctrl + R",
+        "menu": "Remesh > Remesh",
+        "model": "coarse",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s10",
+        "text": "Now it is one skin, and what was inside is gone. But the beak is a lump. Each face is 10 cm wide, so nothing smaller than that can stay.",
+        "model": "coarse",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s11",
+        "text": "Press Ctrl + Z to go back. A coarse mesh can't get its details back by itself.",
+        "key": "Ctrl + Z",
+        "menu": "Edit > Undo",
+        "model": "parts",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s12",
+        "text": "Click Remesh at the top right again. Set Voxel Size to 0.05 and press Enter. Never type a very small number: 0.005 would make this duck so heavy that Blender stops for minutes.",
+        "menu": "Remesh > Voxel Size",
+        "model": "parts",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s13",
+        "text": "Move the mouse back over the duck and press Ctrl + R. Now the beak keeps its form. Half the size gives four times as many faces.",
+        "key": "Ctrl + R",
+        "menu": "Remesh > Remesh",
+        "model": "skin",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s14",
+        "text": "Press Tab for Edit Mode, then 2 for edge select, and look at the new mesh. All faces are squares of about the same size, on the whole duck. That is what clay needs.",
+        "key": "Tab, 2",
+        "menu": "Mode menu > Edit Mode",
+        "model": "skin",
+        "mode": "edit",
+        "active": "skin",
+        "selectMode": "edge",
+        "select": []
+      },
+      {
+        "id": "s15",
+        "text": "Press Tab again to go back to Sculpt Mode.",
+        "key": "Tab",
+        "menu": "Mode menu > Sculpt Mode",
+        "model": "skin",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s16",
+        "text": "Now a brush can go over the neck. Hold Shift and draw where the head meets the body, until the hard line is a soft bend.",
+        "key": "Shift",
+        "model": "neck",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s17",
+        "text": "Do the same at the wings and at the tail.",
         "key": "Shift",
         "model": "soft",
         "mode": "sculpt"
       },
       {
-        "id": "s10",
-        "text": "From now on, use Ctrl + R again and again while you sculpt. Pull a long tail with the Grab brush, and its faces get long. Press Ctrl + R, and they are even again. Start with a large Voxel Size, and make it smaller only when you need finer parts.",
-        "key": "Ctrl + R",
-        "menu": "Remesh > Remesh",
-        "model": "soft",
+        "id": "s18",
+        "text": "Press G for the Grab brush and pull the tail a little longer. Its faces get long too.",
+        "key": "G",
+        "model": "long_tail",
         "mode": "sculpt"
       },
       {
-        "id": "s11",
+        "id": "s19",
+        "text": "Press Ctrl + R, and they are even again. Do this again and again while you sculpt. Start with a large Voxel Size, and make it smaller only when you need finer parts.",
+        "key": "Ctrl + R",
+        "menu": "Remesh > Remesh",
+        "model": "even",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s20",
         "text": "Press Ctrl + Tab and choose Object Mode. The duck is one closed skin. It is good clay, but it has far too many faces for a game. That is what lesson 5-04 is for.",
         "key": "Ctrl + Tab",
         "menu": "Mode menu > Object Mode",
-        "model": "soft",
+        "model": "even",
         "mode": "object",
-        "active": "skin",
+        "active": "even",
         "select": [
-          "skin"
+          "even"
         ]
       }
     ],
@@ -39230,10 +39437,14 @@
           "parts",
           "coarse",
           "skin",
-          "soft"
+          "neck",
+          "soft",
+          "long_tail",
+          "even"
         ],
         "faces": [
-          "skin"
+          "skin",
+          "even"
         ],
         "make": [
           {
@@ -39276,7 +39487,7 @@
         ],
         "how": "Remesh fills the model with small cubes, as if you built it from blocks, and lays a new skin over them. It keeps only the outside. So two parts that touch become one, and what was inside is gone.",
         "key": "Ctrl + R",
-        "step": "s7"
+        "step": "s13"
       },
       {
         "id": "beak",
@@ -39289,10 +39500,14 @@
         "models": [
           "parts",
           "skin",
-          "soft"
+          "neck",
+          "soft",
+          "long_tail",
+          "even"
         ],
         "faces": [
-          "skin"
+          "skin",
+          "even"
         ],
         "make": [
           {
@@ -39316,7 +39531,7 @@
           }
         ],
         "how": "A part must be at least two or three voxels thick, or it breaks. If the thinnest part of your model is 10 cm, use a Voxel Size of 3 to 5 cm.",
-        "step": "s7"
+        "step": "s13"
       },
       {
         "id": "wing",
@@ -39330,10 +39545,14 @@
           "parts",
           "coarse",
           "skin",
-          "soft"
+          "neck",
+          "soft",
+          "long_tail",
+          "even"
         ],
         "faces": [
-          "skin"
+          "skin",
+          "even"
         ],
         "how": "Push each part a little into the other before you remesh. If they only touch, or if there is a gap, they stay two pieces, also after Remesh."
       }
@@ -39468,67 +39687,166 @@
         "menu": "View > Sidebar",
         "model": "guide",
         "mode": "object",
+        "active": "ladder",
         "select": [
           "ladder"
-        ],
-        "active": "ladder"
+        ]
       },
       {
         "id": "s2",
-        "text": "In Object Mode, press Shift + A, then choose Mesh and Cube. Press F2 and name it Body. Press Tab for Edit Mode. Press S, type 0.12 and press Enter. Press S, then X, type 0.8 and press Enter. Press G, then Z, type 1.68 and press Enter. That is the head. Its origin is still on the ground, between the feet, because you moved it in Edit Mode.",
+        "text": "In Object Mode, press Shift + A, then choose Mesh and Cube. The new cube is 2 m wide. That is larger than a person, and half of it is under the ground.",
         "key": "Shift + A",
         "menu": "Add > Mesh > Cube",
+        "model": "big_cube",
+        "mode": "object",
+        "active": "person",
+        "select": [
+          "person"
+        ],
+        "closeup": [
+          "guide"
+        ]
+      },
+      {
+        "id": "s3",
+        "text": "Press F2, type Body and press Enter.",
+        "key": "F2",
+        "model": "big_cube",
+        "mode": "object",
+        "active": "person",
+        "select": [
+          "person"
+        ],
+        "closeup": [
+          "guide"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "Press Tab for Edit Mode. Press S, type 0.12 and press Enter. The cube is one head high now. Press S, then X, type 0.8 and press Enter.",
+        "key": "Tab, S",
+        "model": "small_cube",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "vertex",
+        "select": [
+          "head",
+          "head_low"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "Press G, then Z, type 1.68 and press Enter. That is the head. Its origin is still on the ground, between the feet, because you moved it in Edit Mode.",
+        "key": "G, Z",
+        "model": "cube",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "vertex",
+        "select": [
+          "head",
+          "head_low"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "Press 3 for face select. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom. Click the lower face of the head.",
+        "key": "3, Ctrl + Numpad 7",
+        "menu": "View > Viewpoint > Bottom",
         "model": "cube",
         "mode": "edit",
         "active": "person",
         "selectMode": "face",
         "select": [
-          "head"
-        ]
+          "head_low"
+        ],
+        "view": "below"
       },
       {
-        "id": "s3",
-        "text": "Press 3 for face select and click the lower face of the head. Look from below for that. Press S, type 0.8 and press Enter. A head is narrower at the jaw. One such change already turns a box into a body part.",
-        "key": "3, S",
+        "id": "s7",
+        "text": "Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front. Press S, type 0.8 and press Enter. A head is narrower at the jaw. One such change already turns a box into a body part.",
+        "key": "Numpad 1, S",
+        "menu": "View > Viewpoint > Front",
         "model": "head",
         "mode": "edit",
         "active": "person",
         "selectMode": "face",
         "select": [
-          "head"
+          "head_low"
         ],
         "view": "front"
       },
       {
-        "id": "s4",
-        "text": "Next, the chest. Stay in Edit Mode and press Shift + A, then Cube. The new cube is part of the same object. Press S, type 0.2 and press Enter. Press S, then Y, type 0.6 and press Enter. Press S, then Z, type 1.05 and press Enter. Press G, then Z, type 1.25 and press Enter.",
+        "id": "s8",
+        "text": "Next, the chest. Stay in Edit Mode and press Shift + A, then Cube. The new cube is part of the same object. Press S, type 0.2 and press Enter. Press S, then Y, type 0.6 and press Enter.",
         "key": "Shift + A",
         "menu": "Add > Cube",
+        "model": "torso_new",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "face",
+        "select": [
+          "torso",
+          "torso_low"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s9",
+        "text": "Press S, then Z, type 1.05 and press Enter. Press G, then Z, type 1.25 and press Enter.",
+        "key": "S, Z, G, Z",
         "model": "torso_plain",
         "mode": "edit",
         "active": "person",
         "selectMode": "face",
         "select": [
-          "torso"
+          "torso",
+          "torso_low"
         ],
         "view": "front"
       },
       {
-        "id": "s5",
-        "text": "Click the lower face of the chest. Press S, type 0.75 and press Enter. The shoulders are wide and the waist is thin. This one line tells more about a character than the whole face. Turn it around, and the hero becomes a baker.",
-        "key": "S",
+        "id": "s10",
+        "text": "Press Ctrl + Numpad 7 and click the lower face of the chest. Press S, type 0.75 and press Enter. Press Numpad 1. The shoulders are wide and the waist is thin. This one line tells more about a character than the whole face. Turn it around, and the hero becomes a baker.",
+        "key": "Ctrl + Numpad 7, S",
         "model": "torso",
         "mode": "edit",
         "active": "person",
         "selectMode": "face",
         "select": [
-          "torso"
+          "torso_low"
         ],
         "view": "front"
       },
       {
-        "id": "s6",
-        "text": "Now the hips: Shift + A, Cube. Press S, type 0.16 and press Enter. Press S, then Y, type 0.7. Press S, then Z, type 0.55. Press G, then Z, type 0.94. Then the neck: Shift + A, Cube. Press S, type 0.05. Press G, then Z, type 1.51. Press Enter after each number.",
+        "id": "s11",
+        "text": "Now the hips. Press Shift + A, then Cube. Press S, type 0.16 and press Enter. Press S, then Y, type 0.7 and press Enter.",
+        "key": "Shift + A",
+        "menu": "Add > Cube",
+        "model": "pelvis_new",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "face",
+        "select": [
+          "pelvis"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s12",
+        "text": "Press S, then Z, type 0.55 and press Enter. Press G, then Z, type 0.94 and press Enter.",
+        "key": "S, Z, G, Z",
+        "model": "hips",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "face",
+        "select": [
+          "pelvis"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s13",
+        "text": "The neck. Press Shift + A, then Cube. Press S, type 0.05 and press Enter. Press G, then Z, type 1.51 and press Enter.",
         "key": "Shift + A",
         "menu": "Add > Cube",
         "model": "middle",
@@ -39536,30 +39854,70 @@
         "active": "person",
         "selectMode": "face",
         "select": [
-          "pelvis",
           "neck"
         ],
         "view": "front"
       },
       {
-        "id": "s7",
-        "text": "The right leg. Press Shift + A, then Cube. Press S, type 0.08. Press S, then Z, type 2.5. Press G, then X, type 0.1. Press G, then Z, type 0.65. Click its lower face, press S and type 0.8. Now the hips are at half of the height. Beginners make legs too short, almost always.",
+        "id": "s14",
+        "text": "The right leg. Press Shift + A, then Cube. Press S, type 0.08 and press Enter. Press S, then Z, type 2.5 and press Enter.",
         "key": "Shift + A",
         "menu": "Add > Cube",
+        "model": "thigh_new",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "face",
+        "select": [
+          "thigh",
+          "thigh_low"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s15",
+        "text": "Press G, then X, type 0.1 and press Enter. Press G, then Z, type 0.65 and press Enter. Now the hips are at half of the height. Beginners make legs too short, almost always.",
+        "key": "G, X, G, Z",
+        "model": "thigh_plain",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "face",
+        "select": [
+          "thigh",
+          "thigh_low"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s16",
+        "text": "Press Ctrl + Numpad 7 and click the lower face of the leg. Press S, type 0.8 and press Enter. Press Numpad 1 to look from the front again.",
+        "key": "Ctrl + Numpad 7, S",
         "model": "thigh",
         "mode": "edit",
         "active": "person",
         "selectMode": "face",
         "select": [
-          "thigh"
+          "thigh_low"
         ],
         "view": "front"
       },
       {
-        "id": "s8",
-        "text": "The lower leg is a copy. Hold the mouse over the upper leg and press L. L selects one whole part. Press Shift + D, then Z, type -0.385 and press Enter. Press S, type 0.9 and press Enter.",
+        "id": "s17",
+        "text": "The lower leg is a copy. Hold the mouse over the upper leg and press L. L selects one whole part. Press Shift + D, then Z, type -0.385 and press Enter.",
         "key": "L, Shift + D",
         "menu": "Mesh > Duplicate",
+        "model": "shin_copy",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "face",
+        "select": [
+          "shin"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s18",
+        "text": "Press S, type 0.9 and press Enter. The lower leg is a little thinner and shorter than the upper leg.",
+        "key": "S",
         "model": "shin",
         "mode": "edit",
         "active": "person",
@@ -39570,10 +39928,22 @@
         "view": "front"
       },
       {
-        "id": "s9",
-        "text": "The foot: Shift + A, Cube. Press S, type 0.055. Press S, then Y, type 2.5. Press G, then X, type 0.1. Press G, then Y, type -0.05. Press G, then Z, type 0.055. The foot is longer in front of the leg than behind it. It is about as long as the head is high.",
+        "id": "s19",
+        "text": "The foot. Press Shift + A, then Cube. Press S, type 0.055 and press Enter. Press S, then Y, type 2.5 and press Enter.",
         "key": "Shift + A",
         "menu": "Add > Cube",
+        "model": "foot_new",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "face",
+        "select": [
+          "foot"
+        ]
+      },
+      {
+        "id": "s20",
+        "text": "Press G, then X, type 0.1 and press Enter. Press G, then Y, type -0.05 and press Enter. Press G, then Z, type 0.055 and press Enter. The foot is longer in front of the leg than behind it. It is about as long as the head is high.",
+        "key": "G",
         "model": "leg",
         "mode": "edit",
         "active": "person",
@@ -39583,20 +39953,60 @@
         ]
       },
       {
-        "id": "s10",
-        "text": "Now the left leg, for nothing. Click the wrench in the Properties editor, then Add Modifier, Generate and Mirror. In the row Bisect, click X. Bisect cuts away the left half first. Without it, the head and the chest would be there twice, one in the other. Tick Clipping too.",
+        "id": "s21",
+        "text": "Now the left leg, for nothing. Click the wrench in the Properties editor, then Add Modifier, Generate and Mirror. A left leg appears. But the head and the chest are there twice now, one in the other. You don't see that yet.",
         "menu": "Add Modifier > Generate > Mirror",
         "model": "legs",
         "mode": "edit",
         "active": "person",
         "selectMode": "face",
-        "select": []
+        "select": [
+          "foot"
+        ]
       },
       {
-        "id": "s11",
-        "text": "The upper arm: Shift + A, Cube. Press S, type 0.05. Press S, then Z, type 3. Press G, then X, type 0.32. Press G, then Z, type 1.31. Press Numpad 1. Press R, hold Ctrl and turn it until the header says 40 degrees and the lower end is away from the body. The left arm follows.",
-        "key": "Shift + A, R",
+        "id": "s22",
+        "text": "In the row Bisect of the Mirror panel, click X. Bisect cuts away the left half first, so nothing is there twice. Leave Clipping off here. It would hold each new part at the middle.",
+        "menu": "Mirror panel > Bisect > X",
+        "model": "legs",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "face",
+        "select": [
+          "foot"
+        ]
+      },
+      {
+        "id": "s23",
+        "text": "The upper arm. Press Numpad 1. Press Shift + A, then Cube. Press S, type 0.05 and press Enter. Press S, then Z, type 3 and press Enter.",
+        "key": "Shift + A",
         "menu": "Add > Cube",
+        "model": "upper_new",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "face",
+        "select": [
+          "upper_arm"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s24",
+        "text": "Press G, then X, type 0.32 and press Enter. Press G, then Z, type 1.31 and press Enter. The left arm follows by itself.",
+        "key": "G, X, G, Z",
+        "model": "upper_plain",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "face",
+        "select": [
+          "upper_arm"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s25",
+        "text": "Press R, then Y, type -40 and press Enter. The lower end points away from the body now.",
+        "key": "R, Y",
         "model": "upper",
         "mode": "edit",
         "active": "person",
@@ -39607,43 +40017,81 @@
         "view": "front"
       },
       {
-        "id": "s12",
-        "text": "Press L over the upper arm, then Shift + D, and put the copy at its end. Press S and type 0.9. Add a flat box for the hand in the same way. The finger tips reach to the middle of the upper leg when the arm hangs down.",
-        "key": "L, Shift + D",
+        "id": "s26",
+        "text": "The lower arm is a copy. The upper arm is still selected. Press Shift + D, then X, type 0.19 and press Enter. Press G, then Z, type -0.225 and press Enter. Press S, type 0.9 and press Enter.",
+        "key": "Shift + D, G, S",
         "menu": "Mesh > Duplicate",
-        "model": "body",
+        "model": "forearm",
         "mode": "edit",
         "active": "person",
         "selectMode": "face",
         "select": [
-          "forearm",
+          "forearm"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s27",
+        "text": "The hand. Press Shift + A, then Cube. Press S, type 0.08 and press Enter. Press S, then X, type 0.28 and press Enter. Press S, then Y, type 0.56 and press Enter.",
+        "key": "Shift + A",
+        "menu": "Add > Cube",
+        "model": "hand_new",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "face",
+        "select": [
           "hand"
         ],
         "view": "front"
       },
       {
-        "id": "s13",
-        "text": "Look from the side with Numpad 3. Nothing stands behind the heels, and the head is over the feet. Then move, turn and stretch the parts until you like the person. L, then G, R or S: each try takes two seconds. That is why nobody starts with the details.",
+        "id": "s28",
+        "text": "Press R, then Y, type -40 and press Enter. Press G, then X, type 0.655 and press Enter. Press G, then Z, type 0.915 and press Enter. The finger tips reach to the middle of the upper leg when the arm hangs down.",
+        "key": "R, Y, G",
+        "model": "body",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "face",
+        "select": [
+          "hand"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s29",
+        "text": "Press Numpad 3 to look from the side. No numpad? Choose View > Viewpoint > Right. Nothing stands behind the heels, and the head is over the feet.",
         "key": "Numpad 3",
         "menu": "View > Viewpoint > Right",
         "model": "body",
         "mode": "edit",
         "active": "person",
         "selectMode": "face",
-        "select": [],
+        "select": [
+          "hand"
+        ],
         "view": "right"
       },
       {
-        "id": "s14",
+        "id": "s30",
+        "text": "Now change the parts until you like the person. Press Alt + A to select nothing. Hold the mouse over a part and press L. Then use G, R or S. Do the same for each part. Each try takes two seconds. That is why nobody starts with the details.",
+        "key": "Alt + A, L",
+        "model": "body",
+        "mode": "edit",
+        "active": "person",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s31",
         "text": "Press Tab for Object Mode. Zoom out until the body is as small as your thumb. Do you still see a person? Then the blockout is good. The arms stand away from the body on purpose. Later you put bones in, and there the hands need room.",
         "key": "Tab",
         "menu": "Mode menu > Object Mode",
         "model": "body",
         "mode": "object",
+        "active": "person",
         "select": [
           "person"
-        ],
-        "active": "person"
+        ]
       }
     ],
     "hotspots": [
@@ -39657,16 +40105,29 @@
         ],
         "models": [
           "guide",
+          "big_cube",
+          "small_cube",
           "cube",
           "head",
+          "torso_new",
           "torso_plain",
           "torso",
+          "pelvis_new",
+          "hips",
           "middle",
+          "thigh_new",
+          "thigh_plain",
           "thigh",
+          "shin_copy",
           "shin",
+          "foot_new",
           "leg",
           "legs",
+          "upper_new",
+          "upper_plain",
           "upper",
+          "forearm",
+          "hand_new",
           "body"
         ],
         "faces": [
@@ -39684,18 +40145,30 @@
         ],
         "models": [
           "head",
+          "torso_new",
           "torso_plain",
           "torso",
+          "pelvis_new",
+          "hips",
           "middle",
+          "thigh_new",
+          "thigh_plain",
           "thigh",
+          "shin_copy",
           "shin",
+          "foot_new",
           "leg",
           "legs",
+          "upper_new",
+          "upper_plain",
           "upper",
+          "forearm",
+          "hand_new",
           "body"
         ],
         "faces": [
-          "head"
+          "head",
+          "head_low"
         ],
         "make": [
           {
@@ -39706,22 +40179,24 @@
             "model": "cube",
             "mode": "edit",
             "active": "person",
-            "selectMode": "face",
+            "selectMode": "vertex",
             "select": [
-              "head"
+              "head",
+              "head_low"
             ],
             "view": "front"
           },
           {
-            "text": "Make the lower face smaller.",
+            "text": "Click the lower face in face select, and make it smaller.",
             "keys": [
+              "3",
               "S"
             ],
             "model": "head",
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "head"
+              "head_low"
             ],
             "view": "front",
             "main": true
@@ -39729,7 +40204,7 @@
         ],
         "how": "The head comes first, because all other sizes are counted in heads.",
         "key": "S",
-        "step": "s3"
+        "step": "s7"
       },
       {
         "id": "chest",
@@ -39741,16 +40216,27 @@
         ],
         "models": [
           "torso",
+          "pelvis_new",
+          "hips",
           "middle",
+          "thigh_new",
+          "thigh_plain",
           "thigh",
+          "shin_copy",
           "shin",
+          "foot_new",
           "leg",
           "legs",
+          "upper_new",
+          "upper_plain",
           "upper",
+          "forearm",
+          "hand_new",
           "body"
         ],
         "faces": [
-          "torso"
+          "torso",
+          "torso_low"
         ],
         "make": [
           {
@@ -39764,12 +40250,13 @@
             "active": "person",
             "selectMode": "face",
             "select": [
-              "torso"
+              "torso",
+              "torso_low"
             ],
             "view": "front"
           },
           {
-            "text": "Make the waist smaller.",
+            "text": "Click the lower face and make the waist smaller.",
             "keys": [
               "S"
             ],
@@ -39777,7 +40264,7 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "torso"
+              "torso_low"
             ],
             "view": "front",
             "main": true
@@ -39785,7 +40272,7 @@
         ],
         "how": "The chest and the hips are two parts, with a soft place between them. A real body bends there. If you make one long box, your character looks as if it wears a barrel.",
         "key": "Shift + A",
-        "step": "s4"
+        "step": "s8"
       },
       {
         "id": "leg",
@@ -39797,14 +40284,21 @@
         ],
         "models": [
           "thigh",
+          "shin_copy",
           "shin",
+          "foot_new",
           "leg",
           "legs",
+          "upper_new",
+          "upper_plain",
           "upper",
+          "forearm",
+          "hand_new",
           "body"
         ],
         "faces": [
-          "thigh"
+          "thigh",
+          "thigh_low"
         ],
         "make": [
           {
@@ -39818,7 +40312,8 @@
             "active": "person",
             "selectMode": "face",
             "select": [
-              "thigh"
+              "thigh",
+              "thigh_low"
             ],
             "view": "front"
           },
@@ -39860,7 +40355,7 @@
         ],
         "how": "Each part ends where a joint is: the hip, the knee and the ankle. Later, one bone goes into each part.",
         "key": "Shift + D",
-        "step": "s8"
+        "step": "s17"
       },
       {
         "id": "arm",
@@ -39872,6 +40367,8 @@
         ],
         "models": [
           "upper",
+          "forearm",
+          "hand_new",
           "body"
         ],
         "faces": [
@@ -39911,7 +40408,7 @@
         ],
         "how": "Arms at 40 to 45 degrees are called an A-pose. The shoulder is relaxed there, so it bends well up and down.",
         "key": "R",
-        "step": "s11"
+        "step": "s25"
       }
     ],
     "mistakes": [
@@ -39922,6 +40419,10 @@
       {
         "problem": "The new cube appears somewhere in the air.",
         "fix": "New things appear at the 3D cursor. Press Shift + C to put it back in the middle, delete the cube and add it again."
+      },
+      {
+        "problem": "A new part does not come away from the middle, or it gets very wide when you move it.",
+        "fix": "Clipping is on in the Mirror modifier, and it holds the points that are at the middle. Press Ctrl + Z until the part is a cube again, untick Clipping, and move it then."
       },
       {
         "problem": "The mirrored leg sticks in the first one, or it is on the wrong side.",
@@ -40043,7 +40544,7 @@
     "hints": [
       "Start with the head again, and count in heads: a dwarf of 1.3 m has a head of about 0.33 m. The hips are lower than half of the height.",
       "Add a cube for each part in Edit Mode, as in the steps. Build the head, the chest and the hips in the middle, and the leg and the arm only on the right. Then add the Mirror modifier with X on in the row Bisect.",
-      "Half sizes to start with: the head S 0.16 at a height of 1.13, the chest S 0.25 with S, Y, 0.7 and S, Z, 0.8 at 0.77, the hips S 0.21 with S, Z, 0.45 at 0.49. The upper leg S 0.09 at 0.31 and 0.12 to the right, the lower leg below it at 0.15, and the foot S 0.08 with S, Y, 1.8 on the ground. The upper arm S 0.08 with S, Z, 1.6 at 0.82 and 0.36 to the right, turned by 35 degrees, then a copy below it and a hand. Mirror with Bisect on X, and name it Dwarf."
+      "Half sizes to start with: the head S 0.16 at a height of 1.13, the chest S 0.25 with S, Y, 0.7 and S, Z, 0.8 at 0.77, the hips S 0.21 with S, Z, 0.45 at 0.49. The upper leg S 0.09 at 0.31 and 0.12 to the right, the lower leg below it at 0.15, and the foot S 0.08 with S, Y, 1.8 on the ground. The upper arm S 0.08 with S, Z, 1.6 at 0.82 and 0.36 to the right, turned by 35 degrees, then a copy below it. The hand S 0.08 with S, X, 0.6, at 0.46 and 0.6 to the right, turned like the arm. Mirror with Bisect on X, and name it Dwarf."
     ],
     "cards": [
       {
@@ -40095,37 +40596,51 @@
         "menu": "View > Sidebar",
         "model": "clay",
         "mode": "object",
+        "active": "arm_sculpt",
         "select": [
           "arm_sculpt",
           "leg_sculpt"
-        ],
-        "active": "arm_sculpt"
+        ]
       },
       {
         "id": "s2",
-        "text": "In Object Mode, press Shift + A, then choose Mesh and Circle. Open the panel Add Circle at the bottom left. Set Vertices to 8, Radius to 0.11 and Location Z to 0.7. Press F2 and name it Arm. Eight points are enough for an arm in a game.",
+        "text": "In Object Mode, press Shift + A, then choose Mesh and Circle. The panel Add Circle appears at the bottom left. Click its name if it is closed. Set Vertices to 8, Radius to 0.11 and Location Z to 0.7. Eight points are enough for an arm in a game.",
         "key": "Shift + A",
         "menu": "Add > Mesh > Circle",
         "model": "circle",
         "mode": "object",
+        "active": "arm_mesh",
         "select": [
           "arm_mesh"
         ],
-        "active": "arm_mesh",
         "closeup": [
           "arm_clay"
         ]
       },
       {
         "id": "s3",
-        "text": "Click the wrench in the Properties editor, then Add Modifier, Deform and Shrinkwrap. Click the field Target and choose ArmSculpt. Set Snap Mode to Above Surface and Offset to 0.012 m. The circle jumps onto the arm and stays just above it. From now on, each new point does the same by itself.",
-        "menu": "Add Modifier > Deform > Shrinkwrap",
-        "model": "snug",
+        "text": "Press F2, type Arm and press Enter.",
+        "key": "F2",
+        "model": "circle",
         "mode": "object",
+        "active": "arm_mesh",
         "select": [
           "arm_mesh"
         ],
+        "closeup": [
+          "arm_clay"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "Click the wrench in the Properties editor, then Add Modifier, Deform and Shrinkwrap. Nothing changes yet, because the modifier doesn't know what to stick to.",
+        "menu": "Add Modifier > Deform > Shrinkwrap",
+        "model": "circle",
+        "mode": "object",
         "active": "arm_mesh",
+        "select": [
+          "arm_mesh"
+        ],
         "closeup": [
           "arm_clay"
         ],
@@ -40145,13 +40660,91 @@
             },
             {
               "label": "Snap Mode",
-              "menu": "Above Surface",
-              "point": true
+              "menu": "On Surface"
+            },
+            {
+              "label": "Target",
+              "object": ""
+            },
+            {
+              "label": "Offset",
+              "number": "0 m"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "text": "Click the field Target and choose ArmSculpt. The circle jumps onto the arm. From now on, each new point does the same by itself.",
+        "model": "pulled",
+        "mode": "object",
+        "active": "arm_mesh",
+        "select": [
+          "arm_mesh"
+        ],
+        "closeup": [
+          "arm_clay"
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "header": "Shrinkwrap"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Snap Mode",
+              "menu": "On Surface"
             },
             {
               "label": "Target",
               "object": "ArmSculpt",
               "point": true
+            },
+            {
+              "label": "Offset",
+              "number": "0 m"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s6",
+        "text": "Set Snap Mode to Above Surface and Offset to 0.012 m. Now the circle stays just above the arm, so the clay does not hide it.",
+        "model": "snug",
+        "mode": "object",
+        "active": "arm_mesh",
+        "select": [
+          "arm_mesh"
+        ],
+        "closeup": [
+          "arm_clay"
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "header": "Shrinkwrap"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Snap Mode",
+              "menu": "Above Surface",
+              "point": true
+            },
+            {
+              "label": "Target",
+              "object": "ArmSculpt"
             },
             {
               "label": "Offset",
@@ -40165,16 +40758,29 @@
         }
       },
       {
-        "id": "s4",
-        "text": "Press Tab for Edit Mode and A to select the circle. In the top row of the Shrinkwrap panel, click the On Cage button, a triangle with three points. Now you see and click the points where they really lie. Press E, then Z, type -0.12 and press Enter. A band of eight faces lies on the arm. Each has four corners.",
-        "key": "E",
-        "menu": "Mesh > Extrude > Extrude Edges",
-        "model": "two",
+        "id": "s7",
+        "text": "Press Tab for Edit Mode. Press 1 for vertex select, then A to select the circle. In face select, the next steps would make no faces.",
+        "key": "Tab, 1, A",
+        "model": "snug",
         "mode": "edit",
         "active": "arm_mesh",
-        "selectMode": "face",
+        "selectMode": "vertex",
         "select": [
-          "top"
+          "ring_1"
+        ],
+        "closeup": [
+          "arm_clay"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "In the top row of the Shrinkwrap panel, click the On Cage button, a triangle with three points. Now you see and click the points where they really lie.",
+        "model": "snug",
+        "mode": "edit",
+        "active": "arm_mesh",
+        "selectMode": "vertex",
+        "select": [
+          "ring_1"
         ],
         "closeup": [
           "arm_clay"
@@ -40208,73 +40814,137 @@
         }
       },
       {
-        "id": "s5",
-        "text": "Press E, then Z, type -0.13 and press Enter. The arm is thinner here, so press S and type 0.8. The modifier does the exact fit. You only have to be near. Where nothing bends, long faces are fine.",
-        "key": "E, S",
+        "id": "s9",
+        "text": "Move the mouse over the viewport. Press E, then Z, type -0.12 and press Enter. A band of eight faces lies on the arm. Each has four corners. The new ring at its lower end is selected.",
+        "key": "E, Z",
+        "menu": "Mesh > Extrude > Extrude Edges",
+        "model": "two",
+        "mode": "edit",
+        "active": "arm_mesh",
+        "selectMode": "vertex",
+        "select": [
+          "ring_2"
+        ],
+        "closeup": [
+          "arm_clay"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "Press E, then Z, type -0.13 and press Enter. The arm is thinner here, so press S, type 0.8 and press Enter. The modifier does the exact fit. You only have to be near. Where nothing bends, long faces are fine.",
+        "key": "E, Z, S",
         "menu": "Mesh > Extrude > Extrude Edges",
         "model": "three",
         "mode": "edit",
         "active": "arm_mesh",
-        "selectMode": "face",
+        "selectMode": "vertex",
         "select": [
-          "upper"
+          "ring_3"
         ],
         "closeup": [
           "arm_clay"
         ]
       },
       {
-        "id": "s6",
-        "text": "Now the elbow. Here the arm bends, so it needs three rings close together: one above, one on it and one below. Press E, then Z, type -0.05, and press Enter. Do E, Z and -0.03 two times more. With only one ring, the elbow would get flat like a bent straw.",
-        "key": "E",
+        "id": "s11",
+        "text": "Now the elbow. Here the arm bends, so it needs three rings close together: one above, one on it and one below. Press E, then Z, type -0.05 and press Enter. That is the first one.",
+        "key": "E, Z",
+        "menu": "Mesh > Extrude > Extrude Edges",
+        "model": "above",
+        "mode": "edit",
+        "active": "arm_mesh",
+        "selectMode": "vertex",
+        "select": [
+          "ring_4"
+        ],
+        "closeup": [
+          "arm_clay"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "Press E, then Z, type -0.03 and press Enter. Press E, then Z, type -0.03 and press Enter once more. With only one ring, the elbow would get flat like a bent straw.",
+        "key": "E, Z",
         "menu": "Mesh > Extrude > Extrude Edges",
         "model": "elbow",
         "mode": "edit",
         "active": "arm_mesh",
-        "selectMode": "face",
+        "selectMode": "vertex",
         "select": [
-          "above",
-          "elbow_a",
-          "elbow_b"
+          "ring_6"
         ],
         "closeup": [
           "arm_clay"
         ]
       },
       {
-        "id": "s7",
-        "text": "Go on to the hand. Press E, then Z, type -0.1 for the thick part of the lower arm. Press E, then Z, type -0.14 for the wrist, and scale it with S. The arm is ready: 56 faces in place of more than a thousand.",
-        "key": "E",
+        "id": "s13",
+        "text": "Go on to the hand. Press E, then Z, type -0.1 and press Enter. This is the thick part of the lower arm.",
+        "key": "E, Z",
+        "menu": "Mesh > Extrude > Extrude Edges",
+        "model": "lower_arm",
+        "mode": "edit",
+        "active": "arm_mesh",
+        "selectMode": "vertex",
+        "select": [
+          "ring_7"
+        ],
+        "closeup": [
+          "arm_clay"
+        ]
+      },
+      {
+        "id": "s14",
+        "text": "Press E, then Z, type -0.14 and press Enter. Press S, type 0.6 and press Enter. This is the wrist. The arm is ready: 56 faces in place of more than a thousand.",
+        "key": "E, Z, S",
         "menu": "Mesh > Extrude > Extrude Edges",
         "model": "arm",
         "mode": "edit",
         "active": "arm_mesh",
-        "selectMode": "face",
+        "selectMode": "vertex",
         "select": [
-          "lower",
-          "wrist"
+          "ring_8"
         ],
         "closeup": [
-          "top",
-          "upper",
-          "above",
-          "elbow_a",
-          "elbow_b",
-          "lower",
-          "wrist"
+          "arm_clay"
         ]
       },
       {
-        "id": "s8",
-        "text": "Turn the view and look for bad places. A ring must lie across the arm, like a bracelet. Clay that looks through the middle of a long face does no harm, because only the points must fit. If a point sits wrong, press G twice and slide it along its edge. The faces must point outward: press A, then Shift + N.",
-        "key": "G, G, Shift + N",
+        "id": "s15",
+        "text": "Press Alt + A to select nothing. Turn the view and look for bad places. A ring must lie across the arm, like a bracelet. Clay that looks through the middle of a long face does no harm, because only the points must fit.",
+        "key": "Alt + A",
+        "model": "arm",
+        "mode": "edit",
+        "active": "arm_mesh",
+        "selectMode": "vertex",
+        "select": [],
+        "closeup": [
+          "arm_clay"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Does a point sit wrong? Click it. Press G twice, move the mouse and click. The point slides along its edge. If all points are fine, go on.",
+        "key": "G, G",
+        "model": "arm",
+        "mode": "edit",
+        "active": "arm_mesh",
+        "selectMode": "vertex",
+        "select": [],
+        "closeup": [
+          "arm_clay"
+        ]
+      },
+      {
+        "id": "s17",
+        "text": "The faces must point outward. Press A to select all, then Shift + N.",
+        "key": "A, Shift + N",
         "menu": "Mesh > Normals > Recalculate Outside",
         "model": "arm",
         "mode": "edit",
         "active": "arm_mesh",
-        "selectMode": "face",
-        "select": [],
-        "closeup": [
+        "selectMode": "vertex",
+        "select": [
           "top",
           "upper",
           "above",
@@ -40282,24 +40952,24 @@
           "elbow_b",
           "lower",
           "wrist"
+        ],
+        "closeup": [
+          "arm_clay"
         ]
       },
       {
-        "id": "s9",
-        "text": "Press Tab for Object Mode. Open the menu behind the small arrow of the Shrinkwrap panel and choose Apply. Now the form is in the mesh, and it needs the sculpt no more. Click ArmSculpt and press H to hide it.",
-        "key": "Tab, H",
+        "id": "s18",
+        "text": "Press Tab for Object Mode. Open the menu behind the small arrow of the Shrinkwrap panel and choose Apply. Now the form is in the mesh, and it needs the sculpt no more.",
+        "key": "Tab",
         "menu": "Shrinkwrap panel > Apply",
-        "model": "alone",
+        "model": "arm",
         "mode": "object",
-        "select": [],
+        "active": "arm_mesh",
+        "select": [
+          "arm_mesh"
+        ],
         "closeup": [
-          "top",
-          "upper",
-          "above",
-          "elbow_a",
-          "elbow_b",
-          "lower",
-          "wrist"
+          "arm_clay"
         ],
         "panel": {
           "tab": "Modifiers",
@@ -40314,6 +40984,23 @@
             }
           ]
         }
+      },
+      {
+        "id": "s19",
+        "text": "Click ArmSculpt and press H to hide it.",
+        "key": "H",
+        "model": "alone",
+        "mode": "object",
+        "select": [],
+        "closeup": [
+          "top",
+          "upper",
+          "above",
+          "elbow_a",
+          "elbow_b",
+          "lower",
+          "wrist"
+        ]
       }
     ],
     "hotspots": [
@@ -40328,10 +41015,13 @@
         "models": [
           "clay",
           "circle",
+          "pulled",
           "snug",
           "two",
           "three",
+          "above",
           "elbow",
+          "lower_arm",
           "arm",
           "alone"
         ],
@@ -40351,7 +41041,9 @@
         "models": [
           "two",
           "three",
+          "above",
           "elbow",
+          "lower_arm",
           "arm",
           "alone"
         ],
@@ -40384,16 +41076,16 @@
             ]
           },
           {
-            "text": "Extrude it down.",
+            "text": "In vertex select, extrude it down.",
             "keys": [
               "E"
             ],
             "model": "two",
             "mode": "edit",
             "active": "arm_mesh",
-            "selectMode": "face",
+            "selectMode": "vertex",
             "select": [
-              "top"
+              "ring_2"
             ],
             "closeup": [
               "arm_clay"
@@ -40403,7 +41095,7 @@
         ],
         "how": "Shrinkwrap moves each point to the nearest place on the sculpt. So you think only about where the rings go, and never about how thick the arm is.",
         "key": "E",
-        "step": "s4"
+        "step": "s9"
       },
       {
         "id": "elbow",
@@ -40415,6 +41107,7 @@
         ],
         "models": [
           "elbow",
+          "lower_arm",
           "arm",
           "alone"
         ],
@@ -40431,9 +41124,9 @@
             "model": "three",
             "mode": "edit",
             "active": "arm_mesh",
-            "selectMode": "face",
+            "selectMode": "vertex",
             "select": [
-              "upper"
+              "ring_3"
             ],
             "closeup": [
               "arm_clay"
@@ -40446,11 +41139,9 @@
             ],
             "model": "elbow",
             "mode": "edit",
-            "selectMode": "face",
+            "selectMode": "vertex",
             "select": [
-              "above",
-              "elbow_a",
-              "elbow_b"
+              "ring_6"
             ],
             "closeup": [
               "arm_clay"
@@ -40460,7 +41151,7 @@
         ],
         "how": "When the arm bends, the outer side gets longer and the inner side gets shorter. Three rings share that work, so the elbow stays round. Knees, fingers and shoulders need the same.",
         "key": "E",
-        "step": "s6"
+        "step": "s11"
       }
     ],
     "mistakes": [
@@ -40471,6 +41162,10 @@
       {
         "problem": "Parts of the light mesh are hidden inside the sculpt.",
         "fix": "Set Snap Mode to Above Surface and make Offset a little larger. In the middle of a large face it can still go in. Add a ring there, or leave it: only the points must fit."
+      },
+      {
+        "problem": "E makes only lines or nothing at all, and no faces.",
+        "fix": "You are in face select, or the ring is not selected. Press Ctrl + Z. Press 1 for vertex select, select the lowest ring with Alt + Click, and press E again."
       },
       {
         "problem": "In Edit Mode, the points float beside the faces.",
@@ -40549,7 +41244,7 @@
     "hints": [
       "It is the same work as on the arm, only at another place. The leg is half a meter to the right, and it begins at a height of 0.86 m.",
       "Add the circle with Location X 0.5 and Location Z 0.84, 8 vertices and a radius of 0.13. Give it the Shrinkwrap modifier with LegSculpt as Target. Then extrude down with E and Z, and think about where the knee is.",
-      "Circle: Vertices 8, Radius 0.13, Location X 0.5, Location Z 0.84. Name it Leg. Shrinkwrap: Target LegSculpt, Snap Mode Above Surface, Offset 0.012 m. Tab, A, and then these, each with E and Z: -0.16, -0.14, -0.05, -0.035, -0.035, -0.12, -0.18. After the first two, press S and type 0.8. After the last one, press S and type 0.6. Then press A and Shift + N."
+      "Circle: Vertices 8, Radius 0.13, Location X 0.5, Location Z 0.84. Name it Leg. Shrinkwrap: Target LegSculpt, Snap Mode Above Surface, Offset 0.012 m. Tab, 1, A, and then these, each with E and Z: -0.16, -0.14, -0.05, -0.035, -0.035, -0.12, -0.18. After the first two, press S and type 0.8. After the last one, press S and type 0.6. Then press A and Shift + N."
     ],
     "cards": [
       {
@@ -40592,143 +41287,327 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Hands scare beginners, so you build one from numbers. It grows out of a single cube. In a new file, click the grey cube, press F2 and name it Hand. Press Tab for Edit Mode. Press S, type 0.5 and press Enter. Press S, then Y, type 0.3 and press Enter. Press G, then Z, type 0.5 and press Enter. This is the palm. It is ten times too large, because small numbers are hard to type.",
-        "key": "Tab, S",
-        "model": "block",
-        "mode": "edit",
-        "selectMode": "face",
-        "select": [
-          "palm"
-        ]
+        "text": "Hands scare beginners, so you build one from numbers. It grows out of a single cube. In a new file, click the grey cube. Press F2, type Hand and press Enter.",
+        "key": "F2",
+        "model": "start",
+        "mode": "object"
       },
       {
         "id": "s2",
+        "text": "Press Tab for Edit Mode. Press S, type 0.5 and press Enter. Press S, then Y, type 0.3 and press Enter. Press G, then Z, type 0.5 and press Enter. This is the palm. It is ten times too large, because small numbers are hard to type.",
+        "key": "Tab, S, G",
+        "model": "block",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "palm",
+          "wrist",
+          "finger0",
+          "finger1",
+          "finger2",
+          "finger3",
+          "tip0",
+          "tip1",
+          "tip2",
+          "tip3",
+          "thumb",
+          "thumb_tip"
+        ]
+      },
+      {
+        "id": "s3",
         "text": "Four fingers need four columns. Put the mouse over the long upper edge and press Ctrl + R. Turn the mouse wheel until you see three lines. Click, then right-click, so that the lines stay in even places.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "columns",
         "mode": "edit",
-        "selectMode": "face",
-        "select": []
+        "selectMode": "edge",
+        "select": [
+          "upright_lines"
+        ]
       },
       {
-        "id": "s3",
+        "id": "s4",
         "text": "Put the mouse over an upright edge and press Ctrl + R again. Turn the wheel until you see two lines. Click, then right-click. The thumb needs the lowest row later.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "cuts",
         "mode": "edit",
-        "selectMode": "face",
-        "select": []
+        "selectMode": "edge",
+        "select": [
+          "level_lines"
+        ]
       },
       {
-        "id": "s4",
-        "text": "Press 3 for face select. Click the first of the four faces on top, and the other three with Shift. Press I. If the four faces share one border, press I once more, so that each gets its own. Type 0.02 and press Enter. The borders become the skin between the fingers.",
-        "key": "3, I, I",
+        "id": "s5",
+        "text": "Press 3 for face select. Turn the view until you look down on the top. Click the first of the four faces there. Hold Shift and click the other three.",
+        "key": "3",
+        "model": "cuts",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "tip0",
+          "tip1",
+          "tip2",
+          "tip3"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "Press I. If the four faces share one border, press I once more, so that each gets its own. Type 0.02 and press Enter. The borders become the skin between the fingers.",
+        "key": "I, I",
         "menu": "Face > Inset Faces",
         "model": "inset",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "finger0",
-          "finger1",
-          "finger2",
-          "finger3"
+          "tip0",
+          "tip1",
+          "tip2",
+          "tip3"
         ]
       },
       {
-        "id": "s5",
-        "text": "The knuckles of a hand never lie in a straight line. Click only the inner face on the left, for the little finger. Press G, then Z, type -0.12 and press Enter. Click the third one, for the middle finger. Press G, then Z, type 0.06 and press Enter.",
+        "id": "s7",
+        "text": "The knuckles of a hand never lie in a straight line. Click only the inner face on the left, for the little finger. Press G, then Z, type -0.12 and press Enter.",
         "key": "G, Z",
+        "menu": "Mesh > Transform > Move",
+        "model": "knuckle_low",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "tip0"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Click the third one, for the middle finger. Press G, then Z, type 0.06 and press Enter.",
+        "key": "G, Z",
+        "menu": "Mesh > Transform > Move",
         "model": "knuckles",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "finger0",
-          "finger2"
+          "tip2"
         ]
       },
       {
-        "id": "s6",
-        "text": "Select all four inner faces again. Press E, type 0.35 and press Enter. Press E, type 0.3 and press Enter. Press E, type 0.25 and press Enter. A finger has three bones, and each is shorter than the one before. The rings between them are the joints.",
+        "id": "s9",
+        "text": "Click the inner face on the left again. Hold Shift and click the other three.",
+        "model": "knuckles",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "tip0",
+          "tip1",
+          "tip2",
+          "tip3"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "Press E, type 0.35 and press Enter. Press E, type 0.3 and press Enter. Press E, type 0.25 and press Enter. A finger has three bones, and each is shorter than the one before. The rings between them are the joints.",
         "key": "E",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "bone2",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "finger0",
-          "finger1",
-          "finger2",
-          "finger3"
-        ],
-        "view": "front"
+          "tip0",
+          "tip1",
+          "tip2",
+          "tip3"
+        ]
       },
       {
-        "id": "s7",
-        "text": "Click the tip of the little finger. Press G, then Z, type -0.12 and press Enter. Move the tip of the index finger, on the right, by -0.04 in the same way. Now the middle finger is the longest. Select all four tips. Press the period key and choose Individual Origins. Press S, type 0.8 and press Enter. Each finger gets thinner at its own tip.",
+        "id": "s11",
+        "text": "Look down on the tips. Click the tip of the little finger. Press G, then Z, type -0.12 and press Enter.",
         "key": "G, Z",
+        "menu": "Mesh > Transform > Move",
+        "model": "tip_low",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "tip0"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "Click the tip of the index finger, on the right. Press G, then Z, type -0.04 and press Enter. Now the middle finger is the longest.",
+        "key": "G, Z",
+        "menu": "Mesh > Transform > Move",
+        "model": "tips",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "tip3"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "Click one tip, and the other three with Shift. Press the full stop key on the main keyboard, not the numpad, and choose Individual Origins. Now each face keeps its own middle.",
         "menu": "Transform Pivot Point > Individual Origins",
+        "model": "tips",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "tip0",
+          "tip1",
+          "tip2",
+          "tip3"
+        ]
+      },
+      {
+        "id": "s14",
+        "text": "Press S, type 0.8 and press Enter. Each finger gets thinner at its own tip.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
         "model": "fingers",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "finger0",
-          "finger1",
-          "finger2",
-          "finger3"
-        ],
-        "view": "front"
+          "tip0",
+          "tip1",
+          "tip2",
+          "tip3"
+        ]
       },
       {
-        "id": "s8",
-        "text": "The thumb grows from the side, not from the top. Click the lowest face on the right side. Press I, type 0.03 and press Enter. Press E, type 0.2 and press Enter. Press Numpad 1 for the front view. Press R, hold Ctrl and turn the face until the header says 45 degrees and the face looks up to the right.",
-        "key": "I, E, R",
+        "id": "s15",
+        "text": "Press the full stop key again and choose Median Point. Then S works again as you know it.",
+        "menu": "Transform Pivot Point > Median Point",
+        "model": "fingers",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "tip0",
+          "tip1",
+          "tip2",
+          "tip3"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "The thumb grows from the side, not from the top. Turn the view until you see the right side. Click the lowest face there.",
+        "model": "fingers",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "thumb_tip"
+        ]
+      },
+      {
+        "id": "s17",
+        "text": "Press I, type 0.03 and press Enter. Press E, type 0.2 and press Enter.",
+        "key": "I, E",
         "menu": "Face > Inset Faces",
+        "model": "thumb_out",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "thumb_tip"
+        ]
+      },
+      {
+        "id": "s18",
+        "text": "Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front. Press R, then Y, type -45 and press Enter. The face looks up to the right.",
+        "key": "Numpad 1, R, Y",
+        "menu": "Mesh > Transform > Rotate",
         "model": "thumb_turned",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "thumb"
+          "thumb_tip"
         ],
         "view": "front"
       },
       {
-        "id": "s9",
-        "text": "Press E, type 0.35 and press Enter. Press E, type 0.3 and press Enter. Then press S, type 0.8 and press Enter. The new parts go where the face looks, so the thumb points up to the right by itself. A thumb has only two bones that you can see.",
+        "id": "s19",
+        "text": "Press E, type 0.35 and press Enter. Press E, type 0.3 and press Enter. The new parts go where the face looks, so the thumb points up to the right by itself.",
         "key": "E",
         "menu": "Mesh > Extrude > Extrude Faces",
+        "model": "thumb_long",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "thumb_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s20",
+        "text": "Press S, type 0.8 and press Enter. A thumb has only two bones that you can see.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
         "model": "thumb",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "thumb"
+          "thumb_tip"
         ],
         "view": "front"
       },
       {
-        "id": "s10",
-        "text": "A wrist is thinner than a palm. Look from below and select the four faces on the lower side. Press S, then X, type 0.7 and press Enter. The hand is ready: one mesh with 118 faces. Later, the arm joins on here.",
+        "id": "s21",
+        "text": "A wrist is thinner than a palm. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom. Click one of the four faces on the lower side. Hold Shift and click the other three.",
+        "key": "Ctrl + Numpad 7",
+        "menu": "View > Viewpoint > Bottom",
+        "model": "thumb",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "wrist"
+        ],
+        "view": "below"
+      },
+      {
+        "id": "s22",
+        "text": "Press Numpad 1. Press S, then X, type 0.7 and press Enter. The hand is ready: one mesh with 118 faces. Later, the arm joins on here.",
         "key": "S, X",
+        "menu": "Mesh > Transform > Scale",
         "model": "hand",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "palm"
+          "wrist"
         ],
         "view": "front"
       },
       {
-        "id": "s11",
-        "text": "Press Tab for Object Mode. Hold Ctrl and press 2. Then right-click and choose Shade Smooth. The Subdivision Surface modifier rounds everything, and the rings that you built hold the form. For a game, press Ctrl + 0 to go back to the light mesh.",
+        "id": "s23",
+        "text": "Press Tab for Object Mode. Hold Ctrl and press 2. The Subdivision Surface modifier rounds everything, and the rings that you built hold the form.",
         "key": "Tab, Ctrl + 2",
         "menu": "Add Modifier > Generate > Subdivision Surface",
+        "model": "rounded",
+        "mode": "object",
+        "view": "front"
+      },
+      {
+        "id": "s24",
+        "text": "Right-click the hand and choose Shade Smooth. For a game, press Ctrl + 0 to go back to the light mesh.",
+        "menu": "Object > Shade Smooth",
         "model": "smooth",
         "mode": "object",
         "view": "front"
       }
     ],
     "hotspots": [
+      {
+        "id": "start",
+        "label": "First cube",
+        "at": [
+          0.3,
+          -1,
+          0.2
+        ],
+        "models": [
+          "start"
+        ],
+        "faces": [
+          "palm"
+        ],
+        "how": "This is the cube of a new file. All of the hand grows out of it."
+      },
       {
         "id": "palm",
         "label": "Palm",
@@ -40742,12 +41621,18 @@
           "columns",
           "cuts",
           "inset",
+          "knuckle_low",
           "knuckles",
           "bone2",
+          "tip_low",
+          "tips",
           "fingers",
+          "thumb_out",
           "thumb_turned",
+          "thumb_long",
           "thumb",
           "hand",
+          "rounded",
           "smooth"
         ],
         "faces": [
@@ -40762,8 +41647,10 @@
             ],
             "model": "columns",
             "mode": "edit",
-            "selectMode": "face",
-            "select": [],
+            "selectMode": "edge",
+            "select": [
+              "upright_lines"
+            ],
             "main": true
           },
           {
@@ -40774,13 +41661,15 @@
             ],
             "model": "cuts",
             "mode": "edit",
-            "selectMode": "face",
-            "select": []
+            "selectMode": "edge",
+            "select": [
+              "level_lines"
+            ]
           }
         ],
         "how": "You look at the inside of a right hand. The palm is about as long as the middle finger. Measure it on your own hand: most hands that look wrong have a palm that is too small.",
         "key": "Ctrl + R",
-        "step": "s2"
+        "step": "s3"
       },
       {
         "id": "finger",
@@ -40792,8 +41681,12 @@
         ],
         "models": [
           "bone2",
+          "tip_low",
+          "tips",
           "fingers",
+          "thumb_out",
           "thumb_turned",
+          "thumb_long",
           "thumb",
           "hand"
         ],
@@ -40810,10 +41703,10 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "finger0",
-              "finger1",
-              "finger2",
-              "finger3"
+              "tip0",
+              "tip1",
+              "tip2",
+              "tip3"
             ]
           },
           {
@@ -40826,8 +41719,7 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "finger0",
-              "finger2"
+              "tip2"
             ]
           },
           {
@@ -40839,10 +41731,10 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "finger0",
-              "finger1",
-              "finger2",
-              "finger3"
+              "tip0",
+              "tip1",
+              "tip2",
+              "tip3"
             ],
             "view": "front",
             "main": true
@@ -40856,17 +41748,17 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "finger0",
-              "finger1",
-              "finger2",
-              "finger3"
+              "tip0",
+              "tip1",
+              "tip2",
+              "tip3"
             ],
             "view": "front"
           }
         ],
         "how": "Each ring is a joint, so a bone can bend the finger there. For a game with small characters, two parts for each finger are enough.",
         "key": "E",
-        "step": "s6"
+        "step": "s10"
       },
       {
         "id": "thumb",
@@ -40877,6 +41769,7 @@
           0.5202
         ],
         "models": [
+          "thumb_long",
           "thumb",
           "hand"
         ],
@@ -40893,7 +41786,7 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "thumb"
+              "thumb_tip"
             ],
             "view": "front",
             "main": true
@@ -40907,14 +41800,14 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "thumb"
+              "thumb_tip"
             ],
             "view": "front"
           }
         ],
         "how": "The thumb starts low, near the wrist, and it stands away from the fingers. Without that, the hand looks like a fork.",
         "key": "R",
-        "step": "s8"
+        "step": "s18"
       }
     ],
     "mistakes": [
@@ -40928,7 +41821,7 @@
       },
       {
         "problem": "All tips move to the middle when you scale them.",
-        "fix": "The pivot point is still Median Point. Press the period key and choose Individual Origins. Set it back to Median Point later."
+        "fix": "The pivot point is still Median Point. Press the full stop key on the main keyboard, not the numpad, and choose Individual Origins. Set it back to Median Point later."
       },
       {
         "problem": "A finger has a dark line round its lower end, or it moves away from nothing.",
@@ -40996,7 +41889,7 @@
         "name": "Glove",
         "up": 0.25,
         "count": 2,
-        "hint": "Extrude the lowest face at one side, turn it with R and extrude it again. Seen from the front, there must be a gap between the thumb and the palm, at a quarter of the height."
+        "hint": "Extrude the lowest face on the right side. In the front view, turn it with R, Y and -45. Then extrude it again. Seen from the front, there must be a gap between the thumb and the palm, at a quarter of the height."
       },
       {
         "rule": "rings_between",
@@ -41029,7 +41922,7 @@
     "hints": [
       "The way is the same. Only the first cut is different: how many lines give three columns?",
       "Make the block thicker than in the steps, about half as deep as it is high. Cut it into three columns and three rows. Then inset, extrude three times, and do the thumb last. Fingers of a dwarf are short: each part is about 0.2 m long.",
-      "Cube: S 0.5, then S, X, 1.2, then S, Y, 0.5, then G, Z, 0.5. Ctrl + R with two lines for the columns, and Ctrl + R with two lines for the rows. Select the three top faces: I by 0.05, each face by itself, then E 0.25, E 0.22 and E 0.2. Move the tip in the middle up by 0.05 with G and Z. Lowest side face: I 0.03, E 0.22, R by 45 degrees, E 0.25, E 0.22. Name it Glove."
+      "Cube: S 0.5, then S, X, 1.2, then S, Y, 0.5, then G, Z, 0.5. Ctrl + R with two lines for the columns, and Ctrl + R with two lines for the rows. Select the three top faces: I by 0.05, each face by itself, then E 0.25, E 0.22 and E 0.2. Move the tip in the middle up by 0.05 with G and Z. Lowest side face: I 0.03, E 0.22, R, Y, -45, E 0.25, E 0.22. Name it Glove."
     ],
     "cards": [
       {
@@ -41072,173 +41965,422 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A face has to blink, speak and shout, so it needs rings of faces round the eyes and the mouth. In a new file, click the grey cube, press F2 and name it Head. Press Tab for Edit Mode. Press S, then X, type 0.75. Press S, then Y, type 0.95. Press S, then Z, type 1.15. Press G, then Z, type 1.15. Press Enter after each number.",
-        "key": "Tab, S",
-        "model": "block",
-        "mode": "edit",
-        "selectMode": "face",
+        "text": "A face has to blink, speak and shout, so it needs rings of faces round the eyes and the mouth. In a new file, click the grey cube. Press F2, type Head and press Enter.",
+        "key": "F2",
+        "model": "start",
+        "mode": "object",
+        "active": "head",
         "select": [
-          "rest",
-          "chin",
-          "eyes",
-          "nose",
-          "mouth",
-          "ears"
+          "head"
         ]
       },
       {
         "id": "s2",
-        "text": "A face is as wide as five eyes. So it needs five columns. Put the mouse over the upper edge of the front, press Ctrl + R and turn the wheel until you see four lines. Click, then right-click.",
+        "text": "Press Tab for Edit Mode. Press S, then X, type 0.75. Press S, then Y, type 0.95. Press S, then Z, type 1.15. Press G, then Z, type 1.15. Press Enter after each number. It is ten times too large, like the hand.",
+        "key": "Tab, S, G",
+        "model": "block",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "rest",
+          "chin",
+          "eyes",
+          "eye_inner",
+          "nose",
+          "nose_tip",
+          "mouth",
+          "mouth_inner",
+          "ear_right",
+          "ear_left"
+        ]
+      },
+      {
+        "id": "s3",
+        "text": "A face is as wide as five eyes. So it needs five columns. Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front. Put the mouse over the upper edge of the front, press Ctrl + R and turn the wheel until you see four lines. Click, then right-click.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "columns",
         "mode": "edit",
-        "selectMode": "face",
-        "select": [],
-        "view": "front"
-      },
-      {
-        "id": "s3",
-        "text": "Put the mouse over an upright edge, press Ctrl + R and turn the wheel until you see six lines. Click, then right-click. Now there are seven rows, and the one in the middle is for the eyes. The eyes are at half of the height of the head. Almost all beginners put them too high.",
-        "key": "Ctrl + R",
-        "menu": "Edge > Loop Cut and Slide",
-        "model": "rows",
-        "mode": "edit",
-        "selectMode": "face",
+        "selectMode": "edge",
         "select": [
-          "eyes"
+          "column_lines"
         ],
         "view": "front"
       },
       {
         "id": "s4",
-        "text": "Turn the view until you see a side. Put the mouse over its upper edge, press Ctrl + R and make two lines. Click, then right-click. Press A to select all. Press Shift + Alt + S, type 0.7 and press Enter. To Sphere pulls all points toward a ball. The block becomes a skull.",
-        "key": "Shift + Alt + S",
+        "text": "Put the mouse over an upright edge, press Ctrl + R and turn the wheel until you see six lines. Click, then right-click. Now there are seven rows, and the one in the middle is for the eyes. The eyes are at half of the height of the head. Almost all beginners put them too high.",
+        "key": "Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "model": "rows",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "row_lines"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s5",
+        "text": "Turn the view until you see a side. Put the mouse over its upper edge and press Ctrl + R. Turn the wheel until you see two lines. Click, then right-click.",
+        "key": "Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "model": "cuts",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "side_lines"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "Press A to select all. Press Shift + Alt + S, type 0.7 and press Enter. To Sphere pulls all points toward a ball. The block becomes a skull.",
+        "key": "A, Shift + Alt + S",
         "menu": "Mesh > Transform > To Sphere",
         "model": "round",
         "mode": "edit",
-        "selectMode": "face",
+        "selectMode": "edge",
         "select": [
           "rest",
           "chin",
           "eyes",
+          "eye_inner",
           "nose",
+          "nose_tip",
           "mouth",
-          "ears"
+          "mouth_inner",
+          "ear_right",
+          "ear_left"
         ]
       },
       {
-        "id": "s5",
-        "text": "Press Numpad 1, then 1 for vertex select. Press Alt + Z to see through the head. Drag a box round the lowest line of points. Press S, then X, type 0.8 and press Enter. Press G, then Y, type -0.15 and press Enter. Drag a box round the next line of points. Press S, then X, type 0.9 and press Enter. Press Alt + Z again. The chin is narrow now, and it is in front of the neck.",
-        "key": "Alt + Z, S, X",
-        "menu": "Mesh > Transform > Scale",
-        "model": "chin",
+        "id": "s7",
+        "text": "Press Numpad 1, then 1 on the number row for vertex select. Press Alt + A to select nothing. Press Alt + Z. This is X-ray: you see through the head, and you can select the points at the back too.",
+        "key": "1, Alt + A, Alt + Z",
+        "model": "round",
         "mode": "edit",
-        "selectMode": "face",
+        "selectMode": "vertex",
+        "select": [],
+        "view": "front"
+      },
+      {
+        "id": "s8",
+        "text": "Now select with a box. Put the mouse left of the chin, hold the left button and drag over the lower side of the head. The lower side is curved, so take all its points and stop just under the next row.",
+        "model": "round",
+        "mode": "edit",
+        "selectMode": "vertex",
         "select": [
           "chin"
         ],
         "view": "front"
       },
       {
-        "id": "s6",
-        "text": "Press 3 for face select. In the middle row, click the second face from the left and, with Shift, the fourth. Press I, type 0.03 and press Enter. Press I, type 0.04 and press Enter. Now two rings go round each eye. When an eyelid closes, the rings follow it.",
-        "key": "3, I",
+        "id": "s9",
+        "text": "Press S, then X, type 0.8 and press Enter. Press G, then Y, type -0.15 and press Enter. The chin comes toward you. You see that only from the side.",
+        "key": "S, X, G, Y",
+        "menu": "Mesh > Transform > Scale",
+        "model": "chin_low",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "chin"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "Press Numpad 1 again. Drag a box over the next row of points. Press S, then X, type 0.9 and press Enter.",
+        "key": "S, X",
+        "menu": "Mesh > Transform > Scale",
+        "model": "chin",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "jaw_points"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s11",
+        "text": "Press Alt + Z to turn X-ray off again. Press Numpad 3 to look from the side. The chin is in front of the neck now.",
+        "key": "Alt + Z, Numpad 3",
+        "menu": "View > Viewpoint > Right",
+        "model": "chin",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "jaw_points"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s12",
+        "text": "Press Numpad 1, then 3 for face select. In the middle row, click the second face from the left. Hold Shift and click the fourth.",
+        "key": "3",
+        "model": "chin",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "eye_inner"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s13",
+        "text": "Press I, type 0.03 and press Enter. Press I, type 0.04 and press Enter. Now two rings go round each eye. When an eyelid closes, the rings follow it.",
+        "key": "I",
         "menu": "Face > Inset Faces",
         "model": "eye_rings",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "eyes"
+          "eye_inner"
         ],
         "view": "front"
       },
       {
-        "id": "s7",
+        "id": "s14",
         "text": "The two small faces are still selected. Press G, then Y, type 0.08 and press Enter. The sockets lie deeper than the face now. That gives a shadow, and the shadow makes the look.",
         "key": "G, Y",
+        "menu": "Mesh > Transform > Move",
         "model": "eyes",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "eyes"
+          "eye_inner"
         ]
       },
       {
-        "id": "s8",
-        "text": "Click the face between the eyes and, with Shift, the one below it. Press E, type 0.24 and press Enter. Press S, then X, type 0.7 and press Enter. This is a nose from two faces.",
+        "id": "s15",
+        "text": "Press Numpad 1. Click the face between the eyes. Hold Shift and click the one below it.",
+        "key": "Numpad 1",
+        "model": "eyes",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "nose_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s16",
+        "text": "Turn the view a little, so that you see the nose grow. Press E, type 0.24 and press Enter. Press S, then X, type 0.7 and press Enter. This is a nose from two faces.",
         "key": "E, S, X",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "nose_block",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "nose"
+          "nose_tip"
         ]
       },
       {
-        "id": "s9",
+        "id": "s17",
         "text": "Press 2 for edge select. Click the upper edge of the nose block, between the eyes. Press G, then Y, type 0.2 and press Enter. The nose is flat between the eyes and sticks out at the tip.",
         "key": "2, G, Y",
+        "menu": "Mesh > Transform > Move",
+        "model": "nose",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "nose_edge"
+        ]
+      },
+      {
+        "id": "s18",
+        "text": "Press Numpad 1, then 3 for face select. In the second row from below, click the first of the three faces in the middle. Hold Shift and click the other two.",
+        "key": "3",
         "model": "nose",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "nose"
-        ]
+          "mouth_inner"
+        ],
+        "view": "front"
       },
       {
-        "id": "s10",
-        "text": "Press 3. In the second row from below, select the three faces in the middle. Press I, type 0.03 and press Enter. If each face gets its own border, press I once more before Enter. Press I, type 0.04 and press Enter. Press S, then X, type 0.8. Press S, then Z, type 0.4. Press G, then Y, type 0.06. Press Enter after each number. The outer ring is the lips.",
-        "key": "I, S, Z",
+        "id": "s19",
+        "text": "Press I. If each face gets its own border, press I once more, so that the three share one. Type 0.03 and press Enter. Press I, type 0.04 and press Enter.",
+        "key": "I",
         "menu": "Face > Inset Faces",
+        "model": "lip_rings",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "mouth_inner"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s20",
+        "text": "Press S, then X, type 0.8 and press Enter. Press S, then Z, type 0.4 and press Enter. The mouth is flat now.",
+        "key": "S, X, Z",
+        "menu": "Mesh > Transform > Scale",
+        "model": "lips_flat",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "mouth_inner"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s21",
+        "text": "Press G, then Y, type 0.06 and press Enter. The inner faces go into the head, and the ring round them becomes the lips.",
+        "key": "G, Y",
+        "menu": "Mesh > Transform > Move",
         "model": "mouth",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "mouth"
-        ],
-        "view": "front"
+          "mouth_inner"
+        ]
       },
       {
-        "id": "s11",
-        "text": "Ears reach from the eyes down to the tip of the nose. On the side, click the face in the middle column of the eye row, and the one below it with Shift. Take the same two on the other side. Press Alt + E and choose Extrude Faces Along Normals. Type 0.12 and press Enter. Each ear grows out of its own side. Press G, then Y, type 0.08. Press S, then Y, type 0.6. Press Enter after each number.",
+        "id": "s22",
+        "text": "Ears reach from the eyes down to the tip of the nose. Turn the view until you see the right side. In the row of the eyes, click the face in the middle. Hold Shift and click the one below it.",
+        "model": "mouth",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "ear_right"
+        ]
+      },
+      {
+        "id": "s23",
+        "text": "Turn the view to the other side. Hold Shift and click the same two faces there. Now four faces are selected.",
+        "model": "mouth",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "ear_right",
+          "ear_left"
+        ],
+        "turn": -60
+      },
+      {
+        "id": "s24",
+        "text": "Press Alt + E and choose Extrude Faces Along Normals. Type 0.12 and press Enter. Each ear grows out of its own side.",
         "key": "Alt + E",
         "menu": "Mesh > Extrude > Extrude Faces Along Normals",
+        "model": "ears_out",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "ear_right",
+          "ear_left"
+        ]
+      },
+      {
+        "id": "s25",
+        "text": "Press G, then Y, type 0.08 and press Enter. Press S, then Y, type 0.6 and press Enter.",
+        "key": "G, Y, S",
+        "menu": "Mesh > Transform > Move",
         "model": "ears",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "ears"
+          "ear_right",
+          "ear_left"
         ]
       },
       {
-        "id": "s12",
-        "text": "Press Tab for Object Mode. Press Shift + A, then choose Mesh and UV Sphere. In the panel at the bottom left, set Radius to 0.15 and Location to 0.345, -0.93 and 1.15. Press Shift + D, then X, type -0.69 and press Enter. Eyeballs are objects of their own, so they can turn later. With them, the thing looks back at you.",
-        "key": "Shift + A, Shift + D",
+        "id": "s26",
+        "text": "Press Tab for Object Mode. Press Shift + A, then choose Mesh and UV Sphere. A large ball appears in the head. In the panel at the bottom left, set Segments to 16 and Rings to 8. That is enough for an eye.",
+        "key": "Tab, Shift + A",
         "menu": "Add > Mesh > UV Sphere",
-        "model": "head",
+        "model": "ball",
         "mode": "object",
+        "active": "eye_first",
         "select": [
-          "eye_copy"
+          "eye_first"
+        ]
+      },
+      {
+        "id": "s27",
+        "text": "In the same panel, set Radius to 0.15. Set Location X to 0.345, Y to -0.93 and Z to 1.15. The ball sits in the socket.",
+        "menu": "Add UV Sphere > Radius",
+        "model": "one_eye",
+        "mode": "object",
+        "active": "eye_first",
+        "select": [
+          "eye_first"
         ],
-        "active": "eye_copy",
         "view": "front"
       },
       {
-        "id": "s13",
-        "text": "Click the head. Hold Ctrl and press 2, then right-click and choose Shade Smooth. The rings hold the lips and the eyelids in form. Now play: select a ring, move it a little, and look how the mood of the face changes.",
+        "id": "s28",
+        "text": "Make the eye dark. In the Material tab, press New. Click the field of Base Color, type 16181D at Hex and press Enter. Set Roughness to 0.2, so that the eye shines. To see it, move the mouse over the viewport, press Z and click Material Preview.",
+        "menu": "Material tab > New",
+        "model": "dark_eye",
+        "mode": "object",
+        "active": "eye_first",
+        "select": [
+          "eye_first"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s29",
+        "text": "Press Shift + D, then X, type -0.69 and press Enter. Eyeballs are objects of their own, so they can turn later. With them, the thing looks back at you.",
+        "key": "Shift + D, X",
+        "menu": "Object > Duplicate Objects",
+        "model": "head",
+        "mode": "object",
+        "active": "eye_copy",
+        "select": [
+          "eye_copy"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s30",
+        "text": "Click the head. Hold Ctrl and press 2. The Subdivision Surface modifier rounds the head, and the rings hold the lips and the eyelids in form.",
         "key": "Ctrl + 2",
         "menu": "Add Modifier > Generate > Subdivision Surface",
-        "model": "smooth",
+        "model": "rounded",
         "mode": "object",
+        "active": "head",
         "select": [
           "head"
-        ],
-        "active": "head"
+        ]
+      },
+      {
+        "id": "s31",
+        "text": "Right-click the head and choose Shade Smooth.",
+        "menu": "Object > Shade Smooth",
+        "model": "smooth",
+        "mode": "object",
+        "active": "head",
+        "select": [
+          "head"
+        ]
+      },
+      {
+        "id": "s32",
+        "text": "Now play. In Edit Mode, select a ring with Alt + Click and move it a little. Look how the mood of the face changes.",
+        "key": "Alt + Click",
+        "model": "smooth",
+        "mode": "object",
+        "active": "head",
+        "select": [
+          "head"
+        ]
       }
     ],
     "hotspots": [
+      {
+        "id": "start",
+        "label": "First cube",
+        "at": [
+          0.3,
+          -1,
+          0.2
+        ],
+        "models": [
+          "start"
+        ],
+        "how": "This is the cube of a new file. All of the head grows out of it."
+      },
       {
         "id": "skull",
         "label": "Skull",
@@ -41249,13 +42391,20 @@
         ],
         "models": [
           "round",
+          "chin_low",
           "chin",
           "eye_rings",
           "eyes",
           "nose_block",
           "nose",
+          "lip_rings",
+          "lips_flat",
           "mouth",
+          "ears_out",
           "ears",
+          "ball",
+          "one_eye",
+          "dark_eye",
           "head"
         ],
         "faces": [
@@ -41270,8 +42419,10 @@
             ],
             "model": "rows",
             "mode": "edit",
-            "selectMode": "face",
-            "select": []
+            "selectMode": "edge",
+            "select": [
+              "row_lines"
+            ]
           },
           {
             "text": "Pull all points toward a ball.",
@@ -41283,13 +42434,24 @@
             "model": "round",
             "mode": "edit",
             "selectMode": "face",
-            "select": [],
+            "select": [
+              "rest",
+              "chin",
+              "eyes",
+              "eye_inner",
+              "nose",
+              "nose_tip",
+              "mouth",
+              "mouth_inner",
+              "ear_right",
+              "ear_left"
+            ],
             "main": true
           }
         ],
         "how": "Half of the head lies above the eyes. It holds the brain, and later the hair or the helmet. If the forehead is too low, the character looks as if its head was cut off.",
         "key": "Shift + Alt + S",
-        "step": "s4"
+        "step": "s6"
       },
       {
         "id": "block",
@@ -41302,7 +42464,8 @@
         "models": [
           "block",
           "columns",
-          "rows"
+          "rows",
+          "cuts"
         ],
         "how": "Everything on a face is measured in eyes. Five eyes fit into its width, one eye fits between the two eyes, and the mouth is about two eyes wide."
       },
@@ -41319,8 +42482,14 @@
           "eyes",
           "nose_block",
           "nose",
+          "lip_rings",
+          "lips_flat",
           "mouth",
+          "ears_out",
           "ears",
+          "ball",
+          "one_eye",
+          "dark_eye",
           "head"
         ],
         "faces": [
@@ -41336,7 +42505,7 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "eyes"
+              "eye_inner"
             ],
             "view": "front",
             "main": true
@@ -41351,13 +42520,13 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "eyes"
+              "eye_inner"
             ]
           }
         ],
         "how": "The muscles round a real eye form a ring too. A mesh that copies the muscles folds in the same places as skin.",
         "key": "I",
-        "step": "s6"
+        "step": "s13"
       },
       {
         "id": "eyeball",
@@ -41368,7 +42537,10 @@
           1.15
         ],
         "models": [
+          "one_eye",
+          "dark_eye",
           "head",
+          "rounded",
           "smooth"
         ],
         "faces": [
@@ -41377,7 +42549,7 @@
         ],
         "how": "A real eyeball is a ball that is mostly hidden. Lids and skin lie on it. If you make it a flat disc, the look dies as soon as the head turns.",
         "key": "Shift + A",
-        "step": "s12"
+        "step": "s27"
       },
       {
         "id": "nose",
@@ -41389,8 +42561,14 @@
         ],
         "models": [
           "nose",
+          "lip_rings",
+          "lips_flat",
           "mouth",
+          "ears_out",
           "ears",
+          "ball",
+          "one_eye",
+          "dark_eye",
           "head"
         ],
         "faces": [
@@ -41406,7 +42584,7 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "nose"
+              "nose_tip"
             ],
             "main": true
           },
@@ -41418,15 +42596,15 @@
             ],
             "model": "nose",
             "mode": "edit",
-            "selectMode": "face",
+            "selectMode": "edge",
             "select": [
-              "nose"
+              "nose_edge"
             ]
           }
         ],
         "how": "From the side, the nose decides who somebody is. Try other numbers: long and thin, short and wide, or broken in the middle.",
         "key": "E",
-        "step": "s8"
+        "step": "s16"
       },
       {
         "id": "mouth",
@@ -41438,7 +42616,11 @@
         ],
         "models": [
           "mouth",
+          "ears_out",
           "ears",
+          "ball",
+          "one_eye",
+          "dark_eye",
           "head"
         ],
         "faces": [
@@ -41454,14 +42636,14 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "mouth"
+              "mouth_inner"
             ],
             "main": true
           }
         ],
         "how": "With the rings, the mouth can open: the inner ring moves down, and the lips go with it. Without rings, the whole cheek would tear.",
         "key": "I",
-        "step": "s10"
+        "step": "s21"
       }
     ],
     "mistakes": [
@@ -41472,6 +42654,10 @@
       {
         "problem": "The box selects only the points in front.",
         "fix": "X-ray is off. Press Alt + Z, then drag the box again. Now it takes the points at the back too."
+      },
+      {
+        "problem": "The chin is crooked, or some of its points stay behind.",
+        "fix": "The box was too narrow. The lower side is curved, so its corners lie higher than its middle. Press Ctrl + Z, and drag the box from the left to the right of the head, up to just under the next row."
       },
       {
         "problem": "The two ears move in the same direction, or not at all.",
@@ -41670,72 +42856,230 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Now you build a whole character for your game: a fighter of the fire element, 1.8 m high plus the flame on the head. All of it grows out of one cube. In a new file, click the grey cube, press F2 and name it Fighter. Press Tab. Press S, then X, 0.19. Press S, then Y, 0.115. Press S, then Z, 0.27. Press G, then Z, 1.19. Type each number and press Enter. This is the body from the shoulders to the hips. Stuck? Lesson 5-03, blockout.",
-        "key": "Tab, S",
+        "text": "Now you build a whole character for your game: a fighter of the fire element, 1.8 m high plus the flame on the head. All of it grows out of one cube. In a new file, click the grey cube, press F2, type Fighter and press Enter.",
+        "key": "F2",
+        "model": "start",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Press Tab for Edit Mode. Press S, then X, 0.19. Press S, then Y, 0.115. Press S, then Z, 0.27. Press G, then Z, 1.19. Type each number and press Enter. This is the body from the shoulders to the hips. Stuck? Lesson 5-03, blockout.",
+        "key": "Tab, S, G",
         "model": "block",
         "mode": "edit",
-        "selectMode": "face",
+        "selectMode": "vertex",
         "select": [
+          "sole",
+          "copy_sole",
+          "toes",
+          "copy_toes",
+          "fist",
+          "copy_fist",
+          "top",
+          "copy_top",
+          "eye",
+          "copy_eye",
           "shirt",
           "copy_shirt",
           "thigh",
           "copy_thigh",
+          "shin",
+          "copy_shin",
+          "boots",
+          "copy_boots",
+          "sleeve",
+          "copy_sleeve",
+          "forearm",
+          "copy_forearm",
+          "gloves",
+          "copy_gloves",
           "neck",
           "copy_neck",
-          "sleeve",
-          "copy_sleeve"
+          "face",
+          "copy_face",
+          "hair",
+          "copy_hair",
+          "flame",
+          "copy_flame"
         ]
       },
       {
-        "id": "s2",
-        "text": "Put the mouse over the upper edge of the front and press Ctrl + R. Make 3 lines. Click, then right-click. Do the same over an upright edge, with 3 lines too. Then turn to the side and make 1 line over its upper edge. Stuck? Lesson 5-05, a hand from one cube.",
+        "id": "s3",
+        "text": "Put the mouse over the upper edge of the front and press Ctrl + R. Make 3 lines with the mouse wheel. Click, then right-click. Do the same over an upright edge, with 3 lines too. Stuck? Lesson 5-05, a hand from one cube.",
+        "key": "Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "model": "rows",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "rows"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "Turn the view to the right side of the block. Put the mouse over its upper edge, press Ctrl + R and make 1 line. Click, then right-click.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "cuts",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "ring"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "Press 3 for face select and Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front. Press Alt + Z for X-ray, so that you see and select through the block. Drag a box over the left half. Press X and choose Faces.",
+        "key": "3, Alt + Z, X",
+        "menu": "Mesh > Delete > Faces",
+        "model": "half",
         "mode": "edit",
         "selectMode": "face",
         "select": [],
         "view": "front"
       },
       {
-        "id": "s3",
-        "text": "Press 3 for face select, Numpad 1 for the front and Alt + Z to see through. Drag a box over the left half. Press X and choose Faces. Then add a Mirror modifier and tick Clipping. From now on you build one half, and nothing can cross the middle. Stuck? Lesson 2-07, Mirror.",
-        "key": "Alt + Z, X",
+        "id": "s6",
+        "text": "In the Modifiers tab, press Add Modifier and choose Generate and Mirror. Tick Clipping, and leave Merge ticked. From now on you build only the right half, and nothing can cross the middle. Stuck? Lesson 2-07, Mirror.",
         "menu": "Add Modifier > Generate > Mirror",
         "model": "mirrored",
         "mode": "edit",
         "selectMode": "face",
         "select": [],
-        "view": "front"
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "Mirror"
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "X"
+              ]
+            },
+            {
+              "more": true
+            },
+            {
+              "name": "Clipping",
+              "tick": true,
+              "point": true
+            },
+            {
+              "label": "Merge",
+              "tick": true,
+              "number": "0.001 m"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
-        "id": "s4",
-        "text": "Press 1 for vertex select. Drag a box over the points at the right border: first over the second and the third line from below. Press G, then X, -0.045 for the waist. The lowest line: G, X, -0.01. The two upper lines: G, X, 0.02 for the shoulders. Type each number and press Enter. Press Numpad 7 to look from above. Select the front corner and the back corner of the border with two boxes, the second one with Shift. Press S, then Y, 0.7. The chest is round now.",
-        "key": "G, X",
+        "id": "s7",
+        "text": "Leave X-ray on and press 1 for vertex select. The body has five lines of points. At the right border, drag a box over the second and the third line from below. Press G, then X, -0.045. Press Enter. That is the waist.",
+        "key": "1, G, X",
         "menu": "Mesh > Transform > Move",
-        "model": "torso",
+        "model": "waist",
         "mode": "edit",
-        "selectMode": "face",
+        "selectMode": "vertex",
         "select": [
-          "shirt"
+          "waist_points"
         ],
         "view": "front"
       },
       {
-        "id": "s5",
-        "text": "Press 3 and Alt + Z. Look from below and select the four faces there. Press Numpad 1 to look from the front again. Press I, 0.01. That leaves room between the legs. Press E, 0.36. Press S, 0.8. This is the upper leg. Type each number and press Enter.",
-        "key": "I, E, S",
+        "id": "s8",
+        "text": "At the right border, drag a box over the lowest line. Press G, then X, -0.01 and press Enter. Those are the hips.",
+        "key": "G, X",
+        "menu": "Mesh > Transform > Move",
+        "model": "hips",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "hips_points"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s9",
+        "text": "At the right border, drag a box over the two upper lines. Press G, then X, 0.02 and press Enter. The shoulders are wider than the waist now.",
+        "key": "G, X",
+        "menu": "Mesh > Transform > Move",
+        "model": "shoulders",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "shoulders_points"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s10",
+        "text": "Press Numpad 7 to look from above. Drag a box over the front corner of the right border. Hold Shift and drag a box over its back corner. Press S, then Y, 0.7 and press Enter. The chest is round now.",
+        "key": "Numpad 7, S, Y",
+        "menu": "Mesh > Transform > Scale",
+        "model": "torso",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "corner_points"
+        ],
+        "view": "top"
+      },
+      {
+        "id": "s11",
+        "text": "Press 3 for face select. Press Alt + Z to turn X-ray off, so that a click takes only what you see. Press Ctrl + Numpad 7 to look from below. Click one of the four faces on the right, and the other three with Shift. The left ones are only the mirror.",
+        "key": "3, Alt + Z",
+        "menu": "View > Viewpoint > Bottom",
+        "model": "torso",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "sole"
+        ],
+        "view": "below"
+      },
+      {
+        "id": "s12",
+        "text": "Press I, 0.01 and press Enter. The new border leaves room between the legs.",
+        "key": "I",
+        "menu": "Face > Inset Faces",
+        "model": "leg_inset",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "sole"
+        ],
+        "view": "below"
+      },
+      {
+        "id": "s13",
+        "text": "Press Numpad 1 to look from the front. Press E, 0.36. Press S, 0.8. Type each number and press Enter. This is the upper leg.",
+        "key": "E, S",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "thigh",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "thigh"
+          "sole"
         ],
         "view": "front"
       },
       {
-        "id": "s6",
+        "id": "s14",
         "text": "Go on down. Press E, 0.04. Press E, 0.04 again. Press E, 0.32. Press S, 0.85. Type each number and press Enter. The three rings close together are the knee, so the leg can bend there. Stuck? Lesson 5-04, retopology.",
         "key": "E, S",
         "menu": "Mesh > Extrude > Extrude Faces",
@@ -41743,37 +43087,76 @@
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "shin"
+          "sole"
         ],
         "view": "front"
       },
       {
-        "id": "s7",
-        "text": "The boot: press E, 0.16. Press S, 1.3. Then select the two faces at the front of the boot. Press E, 0.13. Press S, then Z, 0.6. Type each number and press Enter. Large boots make a small fighter stand firmly. In a game, they are easy to see from above too.",
+        "id": "s15",
+        "text": "The boot: press E, 0.16. Press S, 1.3. Type each number and press Enter.",
+        "key": "E, S",
+        "menu": "Mesh > Extrude > Extrude Faces",
+        "model": "boot_plain",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "sole"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s16",
+        "text": "At the front of the boot, click one of the two faces, and the other one with Shift. Press E, 0.13. Press S, then Z, 0.6. Type each number and press Enter. Large boots make a small fighter stand firmly. In a game, they are easy to see from above too.",
         "key": "E, S, Z",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "boots",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "boots"
+          "toes"
         ]
       },
       {
-        "id": "s8",
-        "text": "The shoulder: on the side of the chest, select the two faces of the highest row. Press E, 0.05. Press Numpad 1. Press R, hold Ctrl and turn the end until the header says 40 degrees and it looks down to the right. Press S, 0.85. Type each number and press Enter.",
-        "key": "E, R, S",
-        "menu": "Mesh > Extrude > Extrude Faces",
-        "model": "shoulder",
+        "id": "s17",
+        "text": "The shoulder: press Numpad 3 to look at the right side. Click one of the two faces in the highest row of the chest, and the other one with Shift.",
+        "key": "Numpad 3",
+        "menu": "View > Viewpoint > Right",
+        "model": "boots",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "sleeve"
+          "fist"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s18",
+        "text": "Press Numpad 1. Press E, 0.05 and press Enter.",
+        "key": "E",
+        "menu": "Mesh > Extrude > Extrude Faces",
+        "model": "shoulder_out",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "fist"
         ],
         "view": "front"
       },
       {
-        "id": "s9",
+        "id": "s19",
+        "text": "Press R, then Y, 40. The end looks down to the right. Press S, 0.85. Type each number and press Enter.",
+        "key": "R, Y, S",
+        "menu": "Mesh > Transform > Rotate",
+        "model": "shoulder",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "fist"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s20",
         "text": "The arm grows where the end looks. Press E, 0.2. Press E, 0.03. Press E, 0.03 again for the elbow. Press E, 0.18. Press S, 0.8. Type each number and press Enter. Stuck? Lesson 5-05 made a thumb in the same way.",
         "key": "E, S",
         "menu": "Mesh > Extrude > Extrude Faces",
@@ -41781,13 +43164,12 @@
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "sleeve",
-          "forearm"
+          "fist"
         ],
         "view": "front"
       },
       {
-        "id": "s10",
+        "id": "s21",
         "text": "The glove: press E, 0.03. Press S, 1.5. Press E, 0.12. Press E, 0.05. Press S, 0.6. Type each number and press Enter. It is a fist without fingers. Many game characters are seen from so far away that nobody misses them. If you want fingers, build the hand from lesson 5-05 here.",
         "key": "E, S",
         "menu": "Mesh > Extrude > Extrude Faces",
@@ -41795,70 +43177,357 @@
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "gloves"
+          "fist"
         ],
         "view": "front"
       },
       {
-        "id": "s11",
-        "text": "The neck: look from above and select the two faces next to the middle. Press I, 0.02 and press Enter. In the Inset Faces panel at the bottom left, untick Boundary. Now there is no border along the middle, where the mirror is. Press E, 0.05 and press Enter.",
-        "key": "I, E",
+        "id": "s22",
+        "text": "The neck: press Numpad 7 to look from above. On the right of the middle, click one of the two faces next to it, and the other one with Shift.",
+        "key": "Numpad 7",
+        "menu": "View > Viewpoint > Top",
+        "model": "hand",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ],
+        "view": "top"
+      },
+      {
+        "id": "s23",
+        "text": "Press I, 0.02 and press Enter. In the Inset Faces panel at the bottom left, untick Boundary. Now there is no border along the middle, where the mirror is.",
+        "key": "I",
         "menu": "Face > Inset Faces",
+        "model": "neck_in",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ],
+        "view": "top"
+      },
+      {
+        "id": "s24",
+        "text": "Press Numpad 1. Press E, 0.05 and press Enter.",
+        "key": "E",
+        "menu": "Mesh > Extrude > Extrude Faces",
         "model": "neck",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "neck"
+          "top"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s25",
+        "text": "The head: press E, 0.02. Press S, 1.35. Press G, then Y, -0.02 for the chin. Type each number and press Enter.",
+        "key": "E, S, G",
+        "menu": "Mesh > Extrude > Extrude Faces",
+        "model": "jaw",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ],
+        "closeup": [
+          "shirt",
+          "face",
+          "top",
+          "sleeve",
+          "copy_sleeve"
         ]
       },
       {
-        "id": "s12",
-        "text": "The head: press E, 0.02. Press S, 1.35. Press G, then Y, -0.02 for the chin. Press E, 0.07. Press S, 1.2. Press E, 0.07 for the row of the eyes. Press E, 0.08. Press S, 0.8. Type each number and press Enter. The head is a little larger than a real one. That helps, because people look at it first.",
+        "id": "s26",
+        "text": "Press E, 0.07. Press S, 1.2. Press E, 0.07 for the row of the eyes. Type each number and press Enter.",
+        "key": "E, S",
+        "menu": "Mesh > Extrude > Extrude Faces",
+        "model": "cheeks",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ],
+        "closeup": [
+          "shirt",
+          "face",
+          "top",
+          "sleeve",
+          "copy_sleeve"
+        ]
+      },
+      {
+        "id": "s27",
+        "text": "Press E, 0.08. Press S, 0.8. Type each number and press Enter. The head is a little larger than a real one. That helps, because people look at it first.",
         "key": "E, S",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "head",
         "mode": "edit",
         "selectMode": "face",
         "select": [
+          "top"
+        ],
+        "closeup": [
+          "shirt",
           "face",
-          "hair"
+          "top",
+          "sleeve",
+          "copy_sleeve"
         ]
       },
       {
-        "id": "s13",
-        "text": "The eye: select the face at the front in the row of the eyes. Press I, 0.018 and press Enter. If there is no border along the middle, tick Boundary again. Press G, then Y, 0.01 and press Enter. Stuck? Lesson 5-06, a face that can move.",
+        "id": "s28",
+        "text": "The eye: press Numpad 1. On the right half, click the face next to the middle in the row of the eyes. Press I, 0.018 and press Enter. If there is no border along the middle, tick Boundary again. Press G, then Y, 0.01 and press Enter. Stuck? Lesson 5-06, a face that can move.",
         "key": "I, G, Y",
         "menu": "Face > Inset Faces",
         "model": "eyes",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "eyes"
+          "eye"
         ],
-        "view": "front"
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "face",
+          "top",
+          "sleeve",
+          "copy_sleeve"
+        ]
       },
       {
-        "id": "s14",
-        "text": "The hair is a flame. Select the two faces on top of the head. Press E, 0.06. Press S, 1.15. Press G, then Y, 0.02. Press E, 0.08. Press S, 0.7. Press G, then Y, 0.04. Press E, 0.07. Press S, 0.1. Press G, then Y, 0.06. Type each number and press Enter. The flame blows back, as if the fighter runs toward you.",
+        "id": "s29",
+        "text": "The hair is a flame. Press Numpad 7. On the right half of the head, click one of the two faces on top, and the other one with Shift.",
+        "key": "Numpad 7",
+        "menu": "View > Viewpoint > Top",
+        "model": "eyes",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ],
+        "view": "top",
+        "closeup": [
+          "shirt",
+          "face",
+          "top",
+          "sleeve",
+          "copy_sleeve"
+        ]
+      },
+      {
+        "id": "s30",
+        "text": "Turn the view, so that you see the head from the front and a little from the side. Press E, 0.06. Press S, 1.15. Press G, then Y, 0.02. Type each number and press Enter.",
+        "key": "E, S, G",
+        "menu": "Mesh > Extrude > Extrude Faces",
+        "model": "flame_1",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ],
+        "closeup": [
+          "shirt",
+          "face",
+          "top",
+          "sleeve",
+          "copy_sleeve"
+        ]
+      },
+      {
+        "id": "s31",
+        "text": "Press E, 0.08. Press S, 0.7. Press G, then Y, 0.04. Type each number and press Enter.",
+        "key": "E, S, G",
+        "menu": "Mesh > Extrude > Extrude Faces",
+        "model": "flame_2",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ],
+        "closeup": [
+          "shirt",
+          "face",
+          "top",
+          "sleeve",
+          "copy_sleeve"
+        ]
+      },
+      {
+        "id": "s32",
+        "text": "Press E, 0.07. Press S, 0.1. Press G, then Y, 0.06. Type each number and press Enter. The flame blows back, as if the fighter runs toward you.",
         "key": "E, S, G",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "flame",
         "mode": "edit",
         "selectMode": "face",
         "select": [
+          "top"
+        ],
+        "closeup": [
+          "shirt",
+          "face",
+          "top",
+          "sleeve",
+          "copy_sleeve"
+        ]
+      },
+      {
+        "id": "s33",
+        "text": "Press A to select all, then Shift + N, so that all faces point outward.",
+        "key": "A, Shift + N",
+        "menu": "Mesh > Normals > Recalculate Outside",
+        "model": "flame",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "sole",
+          "toes",
+          "fist",
+          "top",
+          "eye",
+          "shirt",
+          "thigh",
+          "shin",
+          "boots",
+          "sleeve",
+          "forearm",
+          "gloves",
+          "neck",
+          "face",
+          "hair",
           "flame"
         ]
       },
       {
-        "id": "s15",
-        "text": "Press A, then Shift + N, then Tab. Now the colors. Give the fighter one material for each: shirt, trousers, leather, skin, fire and eyes. In Edit Mode, select the faces and press Assign. Give fire and eyes an Emission Strength of 1.2. Stuck? Lesson 3-02, material slots. Then open the Overlays menu and tick Statistics: 696 triangles. That is little, even for a phone.",
-        "key": "Shift + N, Tab",
+        "id": "s34",
+        "text": "Now the colors. Only Material Preview shows them. Move the mouse over the viewport, press Z and click Material Preview.",
+        "key": "Z",
+        "model": "flame",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "sole",
+          "toes",
+          "fist",
+          "top",
+          "eye",
+          "shirt",
+          "thigh",
+          "shin",
+          "boots",
+          "sleeve",
+          "forearm",
+          "gloves",
+          "neck",
+          "face",
+          "hair",
+          "flame"
+        ]
+      },
+      {
+        "id": "s35",
+        "text": "Open the Material tab. The cube brought one material with it. Double-click its name in the list, type Shirt and press Enter. Click the field of Base Color. At Hex, type 8C2A1E and press Enter. Set Roughness to 0.8, so that it is dull like cloth. The whole fighter is red now. Stuck? Lesson 3-02, material slots.",
+        "menu": "Material tab > Surface > Base Color",
+        "model": "red",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "sole",
+          "toes",
+          "fist",
+          "top",
+          "eye",
+          "shirt",
+          "thigh",
+          "shin",
+          "boots",
+          "sleeve",
+          "forearm",
+          "gloves",
+          "neck",
+          "face",
+          "hair",
+          "flame"
+        ]
+      },
+      {
+        "id": "s36",
+        "text": "Make five more materials. For each one, press the plus beside the list and then New. Name it, and give it its color at Hex and Roughness 0.8. Trousers: 2F3440. Leather: 4A2A1E. Skin: C98A63. Fire: F0641E. Eyes: FFD24A. You see no change yet.",
+        "menu": "Material tab > Add Material Slot",
+        "model": "red",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "sole",
+          "toes",
+          "fist",
+          "top",
+          "eye",
+          "shirt",
+          "thigh",
+          "shin",
+          "boots",
+          "sleeve",
+          "forearm",
+          "gloves",
+          "neck",
+          "face",
+          "hair",
+          "flame"
+        ]
+      },
+      {
+        "id": "s37",
+        "text": "Press Alt + A to select nothing. Click the faces of one color, with Shift. Click the slot of its material and press Assign. Then do the next color. Leather is for the boots and the gloves. Fire is for the flame and the row below it. Do the eyes last.",
+        "key": "Alt + A",
+        "menu": "Material tab > Assign",
+        "model": "dressed",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "eye"
+        ]
+      },
+      {
+        "id": "s38",
+        "text": "Fire and eyes glow. Click the slot Fire and open Emission. Click the field of Color, type F0641E at Hex and press Enter. A new material glows white, so this color is needed too. Set Strength to 1.2. Do the same for the slot Eyes, with FFD24A.",
+        "menu": "Material tab > Emission",
+        "model": "dressed",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "eye"
+        ]
+      },
+      {
+        "id": "s39",
+        "text": "Press Tab for Object Mode. Open the Overlays menu and tick Statistics: 696 triangles. That is little, even for a phone.",
+        "key": "Tab",
         "menu": "Viewport Overlays > Statistics",
         "model": "finished",
         "mode": "object"
       }
     ],
     "hotspots": [
+      {
+        "id": "start",
+        "label": "First cube",
+        "at": [
+          0.3,
+          -1,
+          0.2
+        ],
+        "models": [
+          "start"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "how": "This is the cube of a new file. It is 2 m high, so you make it as small as a body first."
+      },
       {
         "id": "block",
         "label": "Body",
@@ -41869,8 +43538,13 @@
         ],
         "models": [
           "block",
+          "rows",
           "cuts",
-          "mirrored"
+          "half",
+          "mirrored",
+          "waist",
+          "hips",
+          "shoulders"
         ],
         "faces": [
           "shirt"
@@ -41887,16 +43561,26 @@
         ],
         "models": [
           "torso",
+          "leg_inset",
           "thigh",
           "leg",
+          "boot_plain",
           "boots",
+          "shoulder_out",
           "shoulder",
           "arm",
           "hand",
+          "neck_in",
           "neck",
+          "jaw",
+          "cheeks",
           "head",
           "eyes",
+          "flame_1",
+          "flame_2",
           "flame",
+          "red",
+          "dressed",
           "finished"
         ],
         "faces": [
@@ -41922,9 +43606,9 @@
             ],
             "model": "torso",
             "mode": "edit",
-            "selectMode": "face",
+            "selectMode": "vertex",
             "select": [
-              "shirt"
+              "corner_points"
             ],
             "view": "front",
             "main": true
@@ -41932,7 +43616,7 @@
         ],
         "how": "Wide shoulders and a thin waist say fighter, even in a black shadow.",
         "key": "G, X",
-        "step": "s4"
+        "step": "s7"
       },
       {
         "id": "leg",
@@ -41944,14 +43628,23 @@
         ],
         "models": [
           "leg",
+          "boot_plain",
           "boots",
+          "shoulder_out",
           "shoulder",
           "arm",
           "hand",
+          "neck_in",
           "neck",
+          "jaw",
+          "cheeks",
           "head",
           "eyes",
+          "flame_1",
+          "flame_2",
           "flame",
+          "red",
+          "dressed",
           "finished"
         ],
         "faces": [
@@ -41967,7 +43660,7 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "thigh"
+              "sole"
             ],
             "view": "front"
           },
@@ -41980,7 +43673,7 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "shin"
+              "sole"
             ],
             "view": "front",
             "main": true
@@ -41994,13 +43687,13 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "boots"
+              "toes"
             ]
           }
         ],
         "how": "Eight sides are enough for a leg. The three rings keep the knee round when it bends in level 6.",
         "key": "E",
-        "step": "s6"
+        "step": "s14"
       },
       {
         "id": "arm",
@@ -42012,10 +43705,17 @@
         ],
         "models": [
           "hand",
+          "neck_in",
           "neck",
+          "jaw",
+          "cheeks",
           "head",
           "eyes",
+          "flame_1",
+          "flame_2",
           "flame",
+          "red",
+          "dressed",
           "finished"
         ],
         "faces": [
@@ -42031,7 +43731,7 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "sleeve"
+              "fist"
             ],
             "view": "front"
           },
@@ -42044,8 +43744,7 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "sleeve",
-              "forearm"
+              "fist"
             ],
             "view": "front",
             "main": true
@@ -42059,14 +43758,14 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "gloves"
+              "fist"
             ],
             "view": "front"
           }
         ],
         "how": "The gloves are larger than real hands. Hands tell what a fighter does, so games make them big.",
         "key": "E",
-        "step": "s10"
+        "step": "s21"
       },
       {
         "id": "head",
@@ -42079,7 +43778,11 @@
         "models": [
           "head",
           "eyes",
+          "flame_1",
+          "flame_2",
           "flame",
+          "red",
+          "dressed",
           "finished"
         ],
         "faces": [
@@ -42095,7 +43798,7 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "neck"
+              "top"
             ]
           },
           {
@@ -42107,8 +43810,7 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "face",
-              "hair"
+              "top"
             ],
             "main": true
           },
@@ -42121,13 +43823,13 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "eyes"
+              "eye"
             ]
           }
         ],
         "how": "Two glowing eyes are the whole face. For close pictures you would use the head from lesson 5-06.",
         "key": "E",
-        "step": "s12"
+        "step": "s27"
       },
       {
         "id": "flame",
@@ -42138,7 +43840,11 @@
           1.78
         ],
         "models": [
+          "flame_1",
+          "flame_2",
           "flame",
+          "red",
+          "dressed",
           "finished"
         ],
         "faces": [
@@ -42154,14 +43860,14 @@
             "mode": "edit",
             "selectMode": "face",
             "select": [
-              "flame"
+              "top"
             ],
             "main": true
           }
         ],
         "how": "One strong idea makes a character easy to remember. For fire it is the flame. For ice it could be sharp crystals, for wind a scarf.",
         "key": "E",
-        "step": "s14"
+        "step": "s30"
       }
     ],
     "mistakes": [
@@ -42174,6 +43880,14 @@
         "fix": "Extrude makes a wall there if Clipping is off. Hide the modifier for a moment, select the faces that lie flat in the middle, press X and choose Faces."
       },
       {
+        "problem": "A click or a box takes faces that you don't see.",
+        "fix": "X-ray is still on. Press Alt + Z to turn it off, and select again."
+      },
+      {
+        "problem": "Fire and eyes glow white.",
+        "fix": "You only set the Strength. In the Material tab, open Emission and give Color the same Hex as the Base Color."
+      },
+      {
         "problem": "The legs grow together.",
         "fix": "The inset of the four lower faces is missing, or the boot is too wide. Move the inner points of the leg a little away from the middle."
       },
@@ -42183,7 +43897,7 @@
       },
       {
         "problem": "The size of the head jumps when you scale it.",
-        "fix": "The pivot point must be Median Point. Press the period key and choose it. With Clipping on, the middle stays where it is."
+        "fix": "The pivot point must be Median Point. Press the full stop key on the main keyboard, not the numpad, and choose it. With Clipping on, the middle stays where it is."
       },
       {
         "problem": "The fighter has black stripes or dark faces.",
@@ -42194,7 +43908,7 @@
         "fix": "At the top right of the viewport, click the small arrow beside the two circles. That is the Overlays menu. Tick Statistics there."
       }
     ],
-    "exercise": "Now make a fire fighter of your own. You can keep the one you built with the plan and change it, or start again in a new file. These things must be true. The fighter is 1.6 to 2.05 m high, with everything on its head, and it stands on both feet. It has two legs with a gap between them, and its arms stand away from the body. Three rings lie close together at the knee. It is one closed mesh of 1500 triangles or fewer, each face has four corners, and both sides are alike. It has at least four materials. Name it Fighter. The Mirror modifier may stay on. The rest is up to you: tall or small, a mask, armor on the shoulders, a belt, another flame. Here you see one that is broad, with short legs and large fists. When you are done, press Check my work, and then Send to site. Keep the file, because level 6 begins with it.",
+    "exercise": "Now make a fire fighter of your own. You can keep the one you built with the plan and change it, or start again in a new file. These things must be true. The fighter is 1.6 to 2.05 m high, with everything on its head, and it stands on both feet. It has two legs with a gap between them, and its arms stand away from the body. Three rings lie close together at the knee. It is one closed mesh of 1500 triangles or fewer, without double points, each face has four corners, and both sides are alike. It has at least four materials. Name it Fighter. The Mirror modifier may stay on. The rest is up to you: tall or small, a mask, armor on the shoulders, a belt, another flame. Here you see one that is broad, with short legs and large fists. When you are done, press Check my work, and then Send to site. Keep the file, because level 6 begins with it.",
     "exerciseModel": "own",
     "checks": [
       {
@@ -42289,6 +44003,13 @@
         "name": "Fighter",
         "modifiers": true,
         "hint": "Half a body needs its Mirror modifier. If the modifier is there, look in the middle: points that are not at the mirror make a gap, and faces that lie flat in the middle are hidden walls. Check in Object Mode."
+      },
+      {
+        "rule": "no_doubled_vertices",
+        "label": "The two halves are joined, without double points",
+        "name": "Fighter",
+        "modifiers": true,
+        "hint": "Click the wrench, open the Mirror modifier and tick Merge. If the modifier is already applied, press A in Edit Mode, then M, and choose By Distance."
       },
       {
         "rule": "faces_outward",
