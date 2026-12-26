@@ -40,6 +40,8 @@ def object_exists(context, name: str, mesh: bool = False, shown: bool = False) -
     if mesh and obj.type != "MESH":
         return False, not_a_mesh(context, name)
     if shown and not obj.visible_get(view_layer=context.view_layer):
+        if not obj.hide_get(view_layer=context.view_layer):
+            return False, _why_hidden(context, name)
         return False, f'"{name}" is there, but it is hidden. In Object Mode, press Alt + H with the mouse over the model'
     return OK
 
@@ -1155,6 +1157,13 @@ def not_a_mesh(context, name: str) -> str:
     return f'"{name}" is {_KINDS.get(obj.type, "another kind of object")}, not a mesh'
 
 
+def no_place(obj) -> str | None:
+    """Why nothing about an object can be measured, or None. A place of a million kilometers was typed by mistake."""
+    if all(abs(value) < 1e9 for row in obj.matrix_world for value in row):
+        return None
+    return f'"{obj.name}" is much too far away to measure it. Press Alt + G in Object Mode'
+
+
 @contextmanager
 def _open_mesh(context, name: str):
     """Yield (obj, bm, None) for a mesh with faces, else (None, None, failure).
@@ -1166,6 +1175,10 @@ def _open_mesh(context, name: str):
         yield None, None, (False, problem)
         return
     obj = context.scene.objects[name]
+    problem = no_place(obj)
+    if problem:
+        yield None, None, (False, problem)
+        return
 
     # Ask the mesh, not obj.mode: a linked duplicate may be the one in Edit Mode.
     editing = obj.data.is_editmode
@@ -1523,6 +1536,13 @@ def _crosses_itself(corners: list[Vector], margin: float = 0.001) -> bool:
     return False
 
 
+def _no_modifiers_now(context, shown) -> str | None:
+    """Why Blender works out no modifiers for an object that has some, or None. It does so for one that is switched off in the viewport."""
+    if shown.is_evaluated or not any(modifier.show_viewport for modifier in shown.modifiers):
+        return None
+    return f"{_why_hidden(context, shown.name)}. So its modifiers do nothing now"
+
+
 @contextmanager
 def _open_result(context, name: str):
     """Like _open_mesh, but for the mesh as the object's modifiers make it, the way it is shown.
@@ -1537,6 +1557,10 @@ def _open_result(context, name: str):
         return
     obj = context.scene.objects[name]
     shown = obj.evaluated_get(context.evaluated_depsgraph_get())
+    problem = _no_modifiers_now(context, shown)
+    if problem:
+        yield None, None, (False, problem)
+        return
     bm = bmesh.new()
     try:
         bm.from_mesh(shown.to_mesh())
@@ -3602,6 +3626,10 @@ def _shown_mesh(context, name: str, weld: float | None = None):
         return
     obj = context.scene.objects[name]
     shown = obj.evaluated_get(context.evaluated_depsgraph_get())
+    problem = _no_modifiers_now(context, shown)
+    if problem:
+        yield None, None, (False, problem)
+        return
     bm = bmesh.new()
     try:
         bm.from_mesh(shown.to_mesh())
@@ -3834,12 +3862,8 @@ def all_shown(context, names: list[str] = (), collections: list[str] = ()) -> Re
         if problem:
             return False, problem
     for name in names:
-        obj = context.scene.objects[name]
-        if not obj.visible_get(view_layer=context.view_layer):
-            homes = [home for home, (place, _parents) in _scene_collections(context).items() if name in place.objects]
-            why = _hidden_object(context, obj) or next(filter(None, (_hidden_collection(context, home) for home in homes)), "")
-            # An eye or a tick of a collection is named with the first object that it hides.
-            return False, why if why.startswith(f'"{name}"') else f'"{name}" is hidden' + (f". {why}" if why else "")
+        if not context.scene.objects[name].visible_get(view_layer=context.view_layer):
+            return False, _why_hidden(context, name)
     for name in collections:
         problem = _hidden_collection(context, name)
         for obj in _scene_collections(context)[name][0].objects:
@@ -3847,6 +3871,14 @@ def all_shown(context, names: list[str] = (), collections: list[str] = ()) -> Re
         if problem:
             return False, problem
     return OK
+
+
+def _why_hidden(context, name: str) -> str:
+    """Say what hides an object that doesn't show in the 3D viewport: its own line of the Outliner, or a collection."""
+    homes = [home for home, (place, _parents) in _scene_collections(context).items() if name in place.objects]
+    why = _hidden_object(context, context.scene.objects[name]) or next(filter(None, (_hidden_collection(context, home) for home in homes)), "")
+    # An eye or a tick of a collection is named with the first object that it hides.
+    return why if why.startswith(f'"{name}"') else f'"{name}" is hidden' + (f". {why}" if why else "")
 
 
 def _hidden_object(context, obj) -> str:
@@ -4053,12 +4085,17 @@ def _open_shown(context, name: str):
             yield opened
         return
     shown = obj.evaluated_get(context.evaluated_depsgraph_get())
+    problem = _no_modifiers_now(context, shown)
+    if problem:
+        yield None, None, (False, problem)
+        return
     bm = bmesh.new()
     try:
         bm.from_mesh(shown.to_mesh())
         shown.to_mesh_clear()
-        if len(bm.faces) == 0:
-            yield None, None, (False, f'"{name}" has no faces')
+        problem = no_place(obj)
+        if problem or len(bm.faces) == 0:
+            yield None, None, (False, problem or f'"{name}" has no faces')
         else:
             yield obj, bm, None
     finally:
@@ -5773,10 +5810,24 @@ def _world_tree(obj, bm) -> tuple[BVHTree, Vector, Vector]:
     return tree, low, high
 
 
+def _middle_across(obj, low: Vector, high: Vector) -> Vector:
+    """The middle of a model from left to right and from front to back.
+
+    It is the origin, where Symmetry and Mirror have their mirror. The middle of the box moves when one ear is missing.
+    An origin far from there is not in the model at all: it was moved, or the location was applied. Then the box counts.
+    """
+    middle = obj.matrix_world.translation.copy()
+    for axis in range(2):
+        center = (low[axis] + high[axis]) / 2
+        if abs(middle[axis] - center) > (high[axis] - low[axis]) / 4:
+            middle[axis] = center
+    return middle
+
+
 def relief(context, name: str, kind: str, across: list[float], up: list[float], by: float, reach: float = 0.15, look: str = "front") -> Result:
     """Somewhere in a part of the model there must be a bump or a dent.
 
-    `look` is the side it is seen from: "front", "back", "right" or "left". `across` is measured from the origin of
+    `look` is the side it is seen from: "front", "back", "right" or "left". `across` is measured from the middle of
     the object and `up` from its lowest point, both in shares of its height. A bump rises over the places `reach` to
     its left and right. A dent lies under the places `reach` above and below it, so a ball has no dent anywhere.
     `by` is how far, as a share of the height too.
@@ -5790,8 +5841,7 @@ def relief(context, name: str, kind: str, across: list[float], up: list[float], 
     if height < 1e-6:
         return False, f'"{name}" is flat'
     eye, right = _LOOKS[look]
-    # From the origin, where Symmetry has its mirror. The middle of the box moves when one ear is missing.
-    middle = obj.matrix_world.translation.copy()
+    middle = _middle_across(obj, low, high)
 
     def depth(over, above) -> float | None:
         """How far towards the eye the surface lies there, or None beside the model."""
@@ -5811,7 +5861,7 @@ def relief(context, name: str, kind: str, across: list[float], up: list[float], 
             best = found if best is None else max(best, found)
     if best is None:
         return False, f'"{name}" has no surface there'
-    if best >= by:
+    if best >= by - 0.0005:
         return OK
     found = "nothing sticks out" if kind == "bump" else "nothing is pressed in"
     if best > 0.2 * by:
@@ -5827,15 +5877,22 @@ def _percent(share: float) -> str:
 def symmetric(context, name: str, within: float = 0.01, share: float = 0.98) -> Result:
     """The left half must be a mirror image of the right half, across the X axis of the object.
 
-    `within` is how far apart the two sides may be, as a share of the largest size. `share` of the points must fit.
+    The mirror is at the origin, or in the middle of the mesh when the origin is somewhere else. `within` is how far
+    apart the two sides may be, as a share of the largest size. `share` of the points must fit.
     """
     with _open_shown(context, name) as (_obj, bm, failure):
         if failure:
             return failure
         tree = BVHTree.FromBMesh(bm)
         points = [vert.co.copy() for vert in bm.verts]
-    size = max(max(point[axis] for point in points) - min(point[axis] for point in points) for axis in range(3))
-    off = sum(1 for point in points if (tree.find_nearest(Vector((-point.x, point.y, point.z)))[3] or 0) > within * size)
+    low, high = ([pick(point[axis] for point in points) for axis in range(3)] for pick in (min, max))
+    size = max(end - start for start, end in zip(low, high))
+
+    def alone(ends: float) -> int:
+        """How many points have no partner when both ends of the model add up to this along X."""
+        return sum((tree.find_nearest(Vector((ends - point.x, point.y, point.z)))[3] or 0) > within * size for point in points)
+
+    off = min(alone(0), alone(low[0] + high[0]))
     if off <= (1 - share) * len(points):
         return OK
     return False, f"{100 * off / len(points):.0f}% of the points have no partner on the other side"
@@ -5984,7 +6041,8 @@ def faces_off(context, name: str, target: str) -> Result:
                 return False, f'"{name}" has no faces'
             skin, _low, _high = _world_tree(under, sculpt)
             turn = obj.matrix_world.inverted_safe().transposed().to_3x3()
-            sign = -1 if obj.matrix_world.determinant() < 0 else 1
+            # A negative scale turns the corners of the sculpt round, and with them the side its faces look to.
+            sign = -1 if under.matrix_world.determinant() < 0 else 1
             wrong = total = 0
             for face in bm.faces:
                 normal = skin.find_nearest(obj.matrix_world @ face.calc_center_median())[1]
@@ -6031,7 +6089,7 @@ def faces_between(context, name: str, at_least: int, at_most: int) -> Result:
 def rings_round(context, name: str, across: list[float], up: list[float], count: int) -> Result:
     """Seen from the front, closed rings of faces must run round a place, as they do round an eye or a mouth.
 
-    `across` is measured from the origin of the object and `up` from its lowest point, in shares of its height. What
+    `across` is measured from the middle of the object and `up` from its lowest point, in shares of its height. What
     lies in the rings may be one face or a row of them. A plain grid has no such ring: there the four faces beside a
     face do not touch each other along an edge.
     """
@@ -6044,7 +6102,7 @@ def rings_round(context, name: str, across: list[float], up: list[float], count:
         height = high.z - low.z
         if height < 1e-6:
             return False, f'"{name}" is flat'
-        middle = obj.matrix_world.translation.x
+        middle = _middle_across(obj, low, high).x
         found = set()
         for one in range(5):
             for two in range(5):

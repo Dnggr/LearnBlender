@@ -145,6 +145,15 @@ class SculptRules(unittest.TestCase):
         self.assertEqual(self.relief(), (False, f'"{CLAY}" is flat'))
         self.assertFalse(rules.proportion(bpy.context, CLAY, "x", "z", 1, 2)[0])
 
+    def test_a_mesh_at_no_place_is_refused_without_an_error(self):
+        obj = tube()
+        for inside in (clay(), obj):
+            inside.location.x = 1e20
+            bpy.context.view_layer.update()
+            for rule, options in ((rules.hugs, (0.02, 0.5)), (rules.faces_off, ())):
+                self.assertEqual(rule(bpy.context, "Tube", CLAY, *options), (False, f'"{inside.name}" is much too far away to measure it. Press Alt + G in Object Mode'))
+            inside.location.x = 0
+
     def test_symmetry_is_about_the_two_sides_of_x(self):
         clay(nose(0.5))
         self.assertEqual(rules.symmetric(bpy.context, CLAY), rules.OK)
@@ -159,6 +168,15 @@ class SculptRules(unittest.TestCase):
         obj.location.x = 4
         bpy.context.view_layer.update()
         self.assertEqual(rules.symmetric(bpy.context, CLAY), rules.OK)
+
+    def test_an_origin_beside_the_model_makes_no_difference(self):
+        # Moved, and then the location was applied: the origin is far outside.
+        clay(lambda x, y, z: (nose(0.5)(x, y, z)[0] + 3, nose(0.5)(x, y, z)[1] + 2, z))
+        self.assertEqual(rules.symmetric(bpy.context, CLAY), rules.OK)
+        self.assertEqual(self.relief(), rules.OK)
+        scenes.reset()
+        clay(lambda x, y, z: (x + 3 + (0.5 * hill(y, z) if x > 0 else 0), y, z))
+        self.assertFalse(rules.symmetric(bpy.context, CLAY)[0])
 
     def test_proportion_counts_the_size_in_the_world(self):
         obj = clay()
@@ -240,9 +258,49 @@ class SculptRules(unittest.TestCase):
         obj.data.polygons[0].flip()
         obj.data.flip_normals()
         self.assertEqual(rules.faces_off(bpy.context, "Tube", CLAY), (False, 'All faces look into "Clay", so the mesh is inside out'))
+        # Blender shows a mesh with a negative scale with the same side outside, so it stays inside out.
         obj.scale.x = -1
         bpy.context.view_layer.update()
-        self.assertEqual(rules.faces_off(bpy.context, "Tube", CLAY), rules.OK)
+        self.assertFalse(rules.faces_off(bpy.context, "Tube", CLAY)[0])
+
+    def test_faces_off_a_sculpt_that_was_mirrored_by_its_scale(self):
+        tube(), tube("Clay", radius=0.48, sides=32)
+        self.assertEqual(rules.faces_off(bpy.context, "Tube", "Clay"), rules.OK)
+        for name in ("Clay", "Tube"):
+            bpy.data.objects[name].scale.x = -1
+            bpy.context.view_layer.update()
+            self.assertEqual(rules.faces_off(bpy.context, "Tube", "Clay"), rules.OK, name)
+
+    def test_a_hidden_object_is_not_judged_without_its_modifiers(self):
+        obj = clay(lambda x, y, z: (abs(x), y, z))
+        mirror = obj.modifiers.new("Mirror", "MIRROR")
+        self.assertTrue(mirror.show_viewport)
+        aside = bpy.data.collections.new("Aside")
+        bpy.context.scene.collection.children.link(aside)
+        bpy.context.view_layer.update()
+        self.assertEqual(rules.symmetric(bpy.context, CLAY), rules.OK)
+        obj.hide_set(True)
+        self.assertEqual(rules.symmetric(bpy.context, CLAY), rules.OK)
+        self.assertRegex(rules.object_exists(bpy.context, CLAY, shown=True)[1], "press Alt \\+ H")
+        obj.hide_set(False)
+        obj.hide_viewport = True
+        bpy.context.view_layer.update()
+        why = '"Clay" is hidden: the screen on its line, Disable in Viewports, is off'
+        self.assertEqual(rules.object_exists(bpy.context, CLAY, shown=True), (False, why))
+        for rule in (lambda *options: rules.symmetric(*options), lambda *options: rules.no_holes(*options, modifiers=True)):
+            self.assertEqual(rule(bpy.context, CLAY), (False, f"{why}. So its modifiers do nothing now"))
+        obj.hide_viewport = False
+        bpy.context.scene.collection.objects.unlink(obj)
+        aside.objects.link(obj)
+        bpy.context.view_layer.layer_collection.children["Aside"].exclude = True
+        bpy.context.view_layer.update()
+        ok, detail = rules.object_exists(bpy.context, CLAY, shown=True)
+        self.assertFalse(ok)
+        self.assertIn('"Aside"', detail)
+        self.assertEqual(rules.symmetric(bpy.context, CLAY), (False, f"{detail}. So its modifiers do nothing now"))
+        # Without modifiers there is nothing that is missing.
+        obj.modifiers.clear()
+        self.assertNotIn("hidden", rules.symmetric(bpy.context, CLAY)[1])
 
     def test_rings_between_counts_rings(self):
         tube(levels=5)
@@ -267,6 +325,12 @@ class SculptRules(unittest.TestCase):
         inset(obj, lambda at: abs(at.x) < 0.3 and abs(at.z - 0.5) < 0.1, 2)
         self.assertEqual(rules.rings_round(bpy.context, "Panel", [-0.02, 0.02], [0.45, 0.55], 2), rules.OK)
         self.assertFalse(rules.rings_round(bpy.context, "Panel", [-0.02, 0.02], [0.8, 0.9], 1)[0])
+
+    def test_rings_round_with_the_origin_beside_the_model(self):
+        obj = panel()
+        inset(obj, lambda at: abs(at.x) < 0.1 and abs(at.z - 0.5) < 0.1, 1)
+        obj.data.transform(Matrix.Translation((3, 0, 0)))
+        self.assertEqual(rules.rings_round(bpy.context, "Panel", [-0.1, 0.1], [0.4, 0.6], 1), rules.OK)
 
     def test_rings_round_needs_four_corners(self):
         obj = panel()
