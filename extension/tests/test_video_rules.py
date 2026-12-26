@@ -213,6 +213,16 @@ class VideoRuleTests(unittest.TestCase):
         wall.hide_render = True
         self.check("turntable_sees", name="Model", least=0.4)
 
+    def test_a_thing_that_must_not_be_there(self):
+        self.hang()
+        self.check("turntable_sees", name="Model", least=0.4, without=["Brazier"])
+        brazier = box("Brazier", (0.2, 0.2, 0.2), (0, 0, 1))
+        self.check("turntable_sees", '"Brazier" is still in the video. ', name="Model", least=0.4, without=["Brazier"])
+        brazier.hide_set(True)
+        self.check("turntable_sees", '"Brazier" is still in the video, also when you hide it with H. ', name="Model", least=0.4, without=["Brazier"])
+        brazier.hide_render = True
+        self.check("turntable_sees", name="Model", least=0.4, without=["Brazier"])
+
     # A rig with a sword
 
     def rig(self):
@@ -250,6 +260,24 @@ class VideoRuleTests(unittest.TestCase):
         self.check("turntable_sees", name="Model", least=0.4)
         sword.scale.z = 4
         self.check("turntable_sees", 'In frame ', name="Model", least=0.4)
+
+    def test_a_part_that_no_render_shows(self):
+        _rig, sword = self.rig()
+        self.hang()
+        for obj in (sword, self.model):
+            obj.hide_set(True)  # the eye in the Outliner: it still renders
+            self.check("turntable_sees", name="Model", least=0.4)
+            obj.hide_set(False)
+            obj.hide_render = True
+            self.check("turntable_sees", f'"{obj.name}" is not in the render, so the video does not show it. In the Outliner, click the camera icon beside "{obj.name}"', name="Model", least=0.4)
+            obj.hide_render = False
+        kit = bpy.data.collections.new("Kit")
+        self.scene.collection.children.link(kit)
+        kit.objects.link(sword)
+        self.scene.collection.objects.unlink(sword)
+        self.check("turntable_sees", name="Model", least=0.4)
+        kit.hide_render = True
+        self.check("turntable_sees", '"Sword" is not in the render, so the video does not show it. In the Outliner, click the camera icon beside its collection', name="Model", least=0.4)
 
     # clip_in_video
 

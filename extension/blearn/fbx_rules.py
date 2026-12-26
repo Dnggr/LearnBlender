@@ -34,6 +34,8 @@ class _File:
         # Everything in the file is in centimeters, times this.
         self.unit = _settings(parts[b"GlobalSettings"]).get("UnitScaleFactor", [1.0])[0]
         things = parts[b"Objects"].elems
+        models = {thing.props[0] for thing in things if thing.id == b"Model"}
+        above = {link.props[2] for link in parts[b"Connections"].elems if link.props[1] in models}
         names = {}
         self.objects, self.bones = {}, []
         for thing in things:
@@ -53,6 +55,7 @@ class _File:
                     "size": None,
                     "triangles": None,
                     "faces": {},
+                    "alone": thing.props[0] not in above,
                 }
         shapes = {thing.props[0]: thing for thing in things if thing.id == b"Geometry"}
         colors = {thing.props[0]: _name(thing) for thing in things if thing.id == b"Material"}
@@ -178,12 +181,15 @@ def fbx_scale(context, file: str) -> Result:
     if problem:
         return problem
     for name, thing in found.objects.items():
-        # Their scale does nothing, and the learner would look for the fault in the camera.
-        if thing["kind"] in ("Camera", "Light"):
+        # Their scale does nothing, and the learner would look for the fault in the camera. An empty on which nothing hangs is only a place.
+        if thing["kind"] in ("Camera", "Light") or (thing["kind"] == "Null" and thing["alone"]):
             continue
         wrong = [axis for axis in thing["scale"] if abs(axis - 1) > 0.001]
         if wrong:
-            return False, f'"{name}" has the scale {_plain(wrong[0])} in "{file}", needs 1'
+            obj = context.scene.objects.get(name)
+            own = obj and all(abs(one - other) < 0.001 for one, other in zip(sorted(obj.scale), sorted(thing["scale"])))
+            why = ". It comes from Blender: in Object Mode, click it, press Ctrl + A with the mouse over the viewport and choose Scale. Then export again" if own else ""
+            return False, f'"{name}" has the scale {_plain(wrong[0])} in "{file}", needs 1{why}'
     if abs(found.unit - 100) > 0.1:
         return False, f'"{file}" makes everything {_plain(found.unit / 100)} times as big as it is in Blender'
     return OK

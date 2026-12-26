@@ -350,6 +350,12 @@ def prove_checks(lesson):
         crate.location, crate.scale = (0, 4, 0), (3, 1, 3)
         bad("a crate between the camera and the fighter", SEES)
         answer()
+        bpy.data.objects["Sword"].hide_render = True
+        bad("a sword that no render shows", SEES)
+        answer()
+        studio.add_brazier()
+        bad("the brazier is still there", SEES)
+        answer()
         bpy.data.objects["Rig"].animation_data.action = None
         bad("no clip", CLIP)
         own(frames=24)

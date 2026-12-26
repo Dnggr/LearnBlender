@@ -337,7 +337,7 @@
     },
     {
       "problem": "The enemy never flies back, and the Console says nothing.",
-      "fix": "It has no Capsule Collider, or Center is still 0, 0, 0. Or it stands too far away: set its Position Z to 1.5 and stand at 0, 0, 0."
+      "fix": "It has no Capsule Collider, or Center is still 0, 0, 0. Or it stands too far away: set its Position Z to 1.5 and stand at 0, 0, 0. With a short weapon, walk closer with W."
     },
     {
       "problem": "In Blender, the ball stays in the air when the sword moves.",

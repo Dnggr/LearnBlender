@@ -87,11 +87,17 @@ def _numbers_at(picture: _Picture, bm, uvs: dict, points: list):
 
 
 def _parts(context, name: str, picture: _Picture, parts: dict) -> tuple[dict, Result | None]:
-    """The numbers of the picture on each part of the model, by the name of the part. A part has points `at`."""
+    """The numbers of the picture on each part of the model, by the name of the part. A part has points `at`.
+
+    They count from the middle of the model's lower side, so an origin at another place changes nothing.
+    """
     with rules._open_uvs(context, name) as (_obj, bm, uvs, failure):
         if failure:
             return {}, failure
-        return {part: _numbers_at(picture, bm, uvs, wanted["at"]) for part, wanted in parts.items()}, None
+        places = [vert.co for vert in bm.verts if vert.link_faces]
+        low, high = (Vector([pick(place[axis] for place in places) for axis in range(3)]) for pick in (min, max))
+        foot = Vector(((low.x + high.x) / 2, (low.y + high.y) / 2, low.z))
+        return {part: _numbers_at(picture, bm, uvs, [foot + Vector(point) for point in wanted["at"]]) for part, wanted in parts.items()}, None
 
 
 def _hex(color) -> str:

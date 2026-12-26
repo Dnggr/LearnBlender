@@ -5,10 +5,12 @@ width and height, from the lower left corner. So a rule knows where in the world
 learner did to the picture.
 """
 
+import itertools
 import re
 from math import cos, radians
 
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 from . import rules
 from .places import Fault, mesh_at, objects_at
@@ -83,12 +85,30 @@ def _found(context, file: str, view: str):
     return None, Fault(f'"{obj.name}" with {file} {wrong[obj]}', objects_at(obj))
 
 
-def reference_pictures(context, front: str, side: str) -> Result:
-    """Both pictures are there as empties. One stands as Numpad 1 looks at it and the other as Numpad 3 does."""
+def reference_pictures(context, front: str, side: str, behind: str = "") -> Result:
+    """Both pictures are there as empties. One stands as Numpad 1 looks at it and the other as Numpad 3 does.
+
+    With `behind`, the name of the model, they stand behind it too: at least three quarters of its depth is before them.
+    """
+    found = {}
     for view, file in (("front", front), ("side", side)):
-        obj, failure = _found(context, file, view)
+        found[view], failure = _found(context, file, view)
         if failure:
             return failure
+    if not behind:
+        return OK
+    with rules._open_shown(context, behind) as (model, bm, failure):
+        if failure:  # the checks about the model itself say so
+            return OK
+        points = rules._in_world(model, bm).values()
+        # Numpad 1 looks along +Y, and Numpad 3 looks along -X.
+        for view, away, place in (("front", Vector((0, 1, 0)), "a larger Location Y"), ("side", Vector((-1, 0, 0)), "a smaller Location X")):
+            obj = found[view]
+            if obj.empty_image_depth == "BACK":  # Blender draws it behind everything, wherever it is
+                continue
+            near, far = (pick(point.dot(away) for point in points) for pick in (min, max))
+            if _place(obj, 0.5, 0.5).dot(away) < far - (far - near) / 4:
+                return Fault(f'"{obj.name}" is not behind "{behind}" in the view of {VIEWS[view][2]}. In the tab Object, give it {place}', objects_at(obj))
     return OK
 
 
@@ -207,11 +227,38 @@ def _inside(point: Vector, line: list) -> bool:
     return odd
 
 
-def outline_fits(context, name: str, picture: str, view: str, outline: list, within: float) -> Result:
+def _drop(flat: list) -> float:
+    """How far the front of the model lies further back near its left and right rim than in its middle, in the mean of 9 heights.
+
+    `flat` holds the corners of every face: how far right, how high, and how far back.
+    """
+    tree = BVHTree.FromPolygons([place for face in flat for place in face], _numbers(flat))
+    heights = [place.y for face in flat for place in face]
+    low, high = min(heights), max(heights)
+    drops = []
+    for step in range(1, 10):
+        level = low + (high - low) * step / 10
+        across = [one.x + (two.x - one.x) * (level - one.y) / (two.y - one.y) for face in flat for one, two in zip(face, [*face[1:], face[0]]) if (one.y > level) != (two.y > level)]
+        left, right = min(across), max(across)
+        middle, half = (left + right) / 2, (right - left) / 2
+        hits = [tree.ray_cast(Vector((middle + half * share, level, -1e4)), Vector((0, 0, 1)))[0] for share in (-0.85, 0, 0.85)]
+        if all(hits):
+            drops.append((hits[0].z + hits[2].z) / 2 - hits[1].z)
+    return sum(drops) / len(drops) if drops else 0.0
+
+
+def _numbers(faces: list) -> list:
+    """The corners of every face as numbers, when no two faces share one."""
+    ends = [0, *itertools.accumulate(len(face) for face in faces)]
+    return [range(one, two) for one, two in zip(ends, ends[1:])]
+
+
+def outline_fits(context, name: str, picture: str, view: str, outline: list, within: float, bulge: float = 0) -> Result:
     """Seen from this side, the edge of the model lies on the drawn outline, nowhere more than `within` meters off.
 
     `outline` are the corners of the drawing on its picture. Both ways count: what sticks out over the line, and what
-    is drawn where the model has nothing. What lies inside the outline is not looked at.
+    is drawn where the model has nothing. What lies inside the outline is not looked at. But with `bulge`, the left and
+    the right rim must lie at least so many meters further back than the middle, which the outline can't show.
     """
     if len(outline) < 3:
         return False, "This check has no outline"
@@ -239,6 +286,8 @@ def outline_fits(context, name: str, picture: str, view: str, outline: list, wit
         short, spot = max(gaps, key=lambda gap: gap[0])
         short -= size / 80
         if max(far, short) <= within:
+            if bulge and _drop([[Vector((world[vert].x, world[vert].z, world[vert].y)) for vert in face.verts] for face in bm.faces]) < bulge:
+                return Fault("The outline fits, but the front is flat. Only the middle comes forward, and the left and the right rim lie as far back as the thin line of the drawing", objects_at(obj))
             return OK
         if far >= short:
             spot, off = over[0], far
@@ -255,7 +304,8 @@ def outline_fits(context, name: str, picture: str, view: str, outline: list, wit
         verts |= {vert for edge in flat for vert in edge.verts if any((flatten(world[vert]) - end).length < 1e-3 for end in ends)}
         low = min(point.y for point in line)
         side = _side(spot, line, view)
-        return Fault(f"From the {view}, the model is {_centimeters(off)} {what} the drawn line {(spot.y - low) * 100:.0f} cm above its lower end, {side}", mesh_at(obj, bm, verts, shown=True))
+        up = (spot.y - low) * 100
+        return Fault(f"From the {view}, the model is {_centimeters(off)} {what} the drawn line {abs(up):.0f} cm {'above' if up > -0.5 else 'below'} its lower end, {side}", mesh_at(obj, bm, verts, shown=True))
 
 
 def _within(flat: dict, spot: Vector) -> bool:

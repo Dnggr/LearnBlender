@@ -6,6 +6,7 @@ from pathlib import Path
 
 import bpy
 import numpy
+from mathutils import Matrix
 
 import scenes
 from blearn import checker, texture_export_rules
@@ -57,6 +58,12 @@ class TextureExportRuleTests(unittest.TestCase):
 
     def test_colors_right(self):
         self.write(IRON, WOOD)
+        self.colors()
+
+    def test_the_origin_is_somewhere_else(self):
+        """As after Ctrl + A > Location, or with the origin in the middle."""
+        self.write(IRON, WOOD)
+        bpy.data.objects["Board"].data.transform(Matrix.Translation((1.3, 0.2, -0.4)))
         self.colors()
 
     def test_colors_between_two(self):

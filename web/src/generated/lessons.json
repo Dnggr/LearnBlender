@@ -78425,6 +78425,7 @@
         "label": "The two drawings stand in the front view and in the right view",
         "front": "shield-front.png",
         "side": "shield-side.png",
+        "behind": "Shield",
         "hint": "Press Numpad 1, then Shift + A, and choose Image > Reference for shield-front.png. Press Numpad 3 and do the same for shield-side.png. If one stands wrong, click it in the Outliner in Object Mode. In the tab Object, set Rotation to 90, 0, 0 for the front one, or to 90, 0, 90 for the side one."
       },
       {
@@ -78544,6 +78545,7 @@
           ]
         ],
         "within": 0.021,
+        "bulge": 0.03,
         "hint": "Press Numpad 3. Be in Edit Mode with X-ray on: Tab, Alt + Z. The front line of the drawing belongs to the middle column of points, and the back line to the rim. Move them with G and Y."
       },
       {
@@ -84979,6 +84981,9 @@
         "label": "It is whole and large in every picture",
         "name": "Fighter",
         "least": 0.4,
+        "without": [
+          "Brazier"
+        ],
         "hint": "Look through the camera with Numpad 0 and drag the playhead over all frames. The sword reaches far in the strike. Click the camera, which is under the empty in the Outliner, and change its Location, or aim it higher or lower with Rotation X."
       },
       {
@@ -85783,7 +85788,7 @@
       },
       {
         "problem": "The enemy never flies back, and the Console says nothing.",
-        "fix": "It has no Capsule Collider, or Center is still 0, 0, 0. Or it stands too far away: set its Position Z to 1.5 and stand at 0, 0, 0."
+        "fix": "It has no Capsule Collider, or Center is still 0, 0, 0. Or it stands too far away: set its Position Z to 1.5 and stand at 0, 0, 0. With a short weapon, walk closer with W."
       },
       {
         "problem": "In Blender, the ball stays in the air when the sword moves.",

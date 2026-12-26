@@ -59,6 +59,16 @@ class JoinRuleTests(unittest.TestCase):
         body().location = (3, 1, 0)
         self.check()
 
+    def test_an_origin_that_came_from_another_part(self):
+        """The hand or the head was clicked last, and the object got its name back with F2."""
+        for origin in ((-0.6, 0, 1.1), (0, 0, 1.5)):
+            for twist, detail in ((0, ""), (math.pi, "The thumb of the right hand is at the back")):
+                scenes.reset()
+                obj = body(twist=twist)
+                obj.data.transform(Matrix.Translation(origin).inverted())
+                obj.location = origin
+                self.check(detail)
+
     def test_no_hand(self):
         body(there=False)
         self.check('There is no hand on the right arm of "Fighter"', "OBJECT")

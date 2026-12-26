@@ -209,11 +209,26 @@ class HitRuleTests(unittest.TestCase):
         mark("Late", 5)
         lands('"Late" is not in "fighter.fbx"', action="Late")
 
+    def test_a_fighter_that_looks_another_way(self):
+        add_point()
+        mark("Attack", 12)
+        self.rig.rotation_euler.z = radians(180)
+        self.export()
+        self.check("hit_lands", '"Rig" is turned, so the fighter does not look to the front, along -Y. In Object Mode, click it, press Alt + R, and export again', file="fighter.fbx", **THERE, action="Attack")
+
+    def test_an_empty_that_was_made_small_with_s(self):
+        add_point().scale = (0.3, 0.3, 0.3)
+        self.export()
+        self.check("fbx_scale", file="fighter.fbx")
+        bpy.data.objects["Sword"].scale = (1.2, 1.2, 1.2)
+        self.export()
+        self.check("fbx_scale", '"Sword" has the scale 1.2 in "fighter.fbx", needs 1. It comes from Blender: in Object Mode, click it, press Ctrl + A with the mouse over the viewport and choose Scale. Then export again', file="fighter.fbx")
+
     def test_a_point_that_stays_does_not_strike(self):
         add_point(at=(0, -0.8, 1.2), above="Rig")
         mark("Attack", 12)
         self.export()
-        self.check("hit_lands", '"Hit Point" does not move in "Attack"', file="fighter.fbx", **THERE, action="Attack")
+        self.check("hit_lands", '"Hit Point" does not move in "Attack" in "fighter.fbx"', file="fighter.fbx", **THERE, action="Attack")
 
     def test_the_file_and_blender_agree_on_the_place(self):
         from blearn import hit_rules

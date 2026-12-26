@@ -328,6 +328,18 @@ def prove_checks(lesson):
     good("a fighter who is still in Edit Mode")
     bpy.ops.object.mode_set(mode="OBJECT")
 
+    body, hand = joined(), bpy.data.objects["Hand"]
+    joining.open_wrist(hand)
+    joining.press_all(hand, joining.HAND_SCALE, joining.HAND_TURNS, joining.wrist_at())
+    joining.only(hand, body)
+    bpy.ops.object.join()
+    hand.name = "Fighter"
+    bpy.ops.object.mode_set(mode="EDIT")
+    joining.pick(hand, joining.open_edge, "EDGE")
+    bpy.ops.mesh.bridge_edge_loops()
+    bpy.ops.object.mode_set(mode="OBJECT")
+    good("the hand clicked last, and the name put right with F2")
+
     scene()
     in_edit(lambda: bpy.ops.mesh.quads_convert_to_tris())
     good("a fighter of triangles")
