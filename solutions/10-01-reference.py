@@ -383,6 +383,8 @@ def prove_checks(lesson):
     bad("a shield without pictures", *pictures, *fits, silent="No reference")
     scene(lambda obj: setattr(obj, "scale", (0.5, 1, 1)) or obj.data.transform(Matrix.Diagonal((2, 1, 1, 1))))
     bad("the width made in Object Mode", "Its scale is 1")
+    scene(lambda obj: setattr(picture("front").location, "y", 0))
+    bad("a front picture that was not pushed back", *pictures[:1])
     scene(lambda obj: setattr(picture("side"), "hide_select", False))
     bad("a picture that a click takes", "A click does not select")
     scene(lambda obj: setattr(picture("side"), "rotation_euler", (1.2, 0, 1)))
@@ -408,6 +410,14 @@ def prove_checks(lesson):
     bad("a shield that is too wide", fits[0])
     scene(stretched((0, 1, 0), 0.4))
     bad("a flat board", fits[1])
+
+    def thick(obj):
+        for vert in obj.data.vertices:
+            row, corner = divmod(vert.index, 6)
+            vert.co.y = SHIELD["front" if corner < 3 else "back"][row]
+
+    scene(thick)
+    bad("whole rows that were moved forward, not only the middle", fits[1])
     scene(lambda obj: obj.data.transform(Matrix.Scale(-1, 4, (0, 1, 0))) or obj.data.flip_normals())
     bad("a shield that bulges to the back", fits[1])
 

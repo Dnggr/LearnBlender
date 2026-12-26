@@ -67,8 +67,8 @@ class ReferenceRuleTests(unittest.TestCase):
 
     # reference_pictures
 
-    def pictures(self, detail="", place=None):
-        self.check("reference_pictures", detail, place, **FILES)
+    def pictures(self, detail="", place=None, **more):
+        self.check("reference_pictures", detail, place, **FILES, **more)
 
     def test_two_pictures_at_right_angles(self):
         self.pictures()
@@ -111,6 +111,16 @@ class ReferenceRuleTests(unittest.TestCase):
         bpy.context.scene.collection.objects.link(empty)
         picture(FRONT).rotation_euler = (0, 0, 0)
         self.pictures()
+
+    def test_a_picture_that_is_not_behind_the_model(self):
+        self.pictures(behind="Vase")
+        self.front.location.y = 0
+        self.pictures('"vase-front" is not behind "Vase" in the view of Numpad 1. In the tab Object, give it a larger Location Y', behind="Vase")
+        self.front.empty_image_depth = "BACK"
+        self.side.location.x = 1
+        self.pictures('"vase-side" is not behind "Vase" in the view of Numpad 3. In the tab Object, give it a smaller Location X', behind="Vase")
+        # A model that is not there is for its own check.
+        self.pictures(behind="Shield")
 
     # reference_lined_up
 
@@ -191,8 +201,8 @@ class ReferenceRuleTests(unittest.TestCase):
 
     # outline_fits
 
-    def fits(self, detail="", place=None, view="front", within=0.03):
-        self.check("outline_fits", detail, place, name="Vase", picture=FILES[view], view=view, outline=OUTLINE, within=within)
+    def fits(self, detail="", place=None, view="front", within=0.03, **more):
+        self.check("outline_fits", detail, place, name="Vase", picture=FILES[view], view=view, outline=OUTLINE, within=within, **more)
 
     def test_a_model_on_its_outline(self):
         for view in FILES:
@@ -241,6 +251,23 @@ class ReferenceRuleTests(unittest.TestCase):
     def test_a_model_beside_its_picture(self):
         self.vase.location.x = 0.2
         self.fits("From the front, the model is 20 cm outside the drawn line 49 cm above its lower end, on the right")
+
+    def test_a_model_far_below_its_picture(self):
+        self.vase.location.z = -2
+        self.fits("From the front, the model is 200 cm outside the drawn line 200 cm below its lower end, in the middle")
+
+    def test_the_middle_comes_forward(self):
+        self.fits(view="side", bulge=0.05)
+        bpy.data.objects.remove(self.vase)
+        # The same outline from both sides, and as thick at its left and right rim as in the middle.
+        bm = bmesh.new()
+        rings = [[bm.verts.new((x * wide, y * wide, z)) for x, y in ((1, 1), (-1, 1), (-1, -1), (1, -1))] for wide, z in WIDE]
+        for low, high in zip(rings, rings[1:]):
+            for one in range(4):
+                bm.faces.new((low[one], low[(one + 1) % 4], high[(one + 1) % 4], high[one]))
+        self.vase = scenes._placed(bm, "Vase", (0, 0, 0))
+        self.fits(view="side")
+        self.fits("The outline fits, but the front is flat. Only the middle comes forward, and the left and the right rim lie as far back as the thin line of the drawing", view="side", bulge=0.05)
 
     def test_the_picture_is_not_there(self):
         bpy.data.objects.remove(self.front)
