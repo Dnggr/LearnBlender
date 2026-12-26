@@ -1,8 +1,8 @@
 import type { Step } from "@/lib/lessons";
-import { wholeIds } from "@/lib/wholeIds";
 import { Shortcut } from "../LessonParts";
 import { Icon } from "../ui";
 import Outliner from "./Outliner";
+import Prose from "./Prose";
 import PropertiesPanel from "./PropertiesPanel";
 
 interface StepScreenProps {
@@ -19,7 +19,7 @@ export default function StepScreen({ step, number, downloadUrl, onWatchAgain }: 
   return (
     <>
       <h1 className="sr-only">Step {number}</h1>
-      <p className="text-lg leading-normal">{wholeIds(step.text)}</p>
+      <Prose text={step.text} />
       <Shortcut keys={step.key} menu={step.menu} />
       {step.outliner && <Outliner rows={step.outliner} />}
       {step.panel && <PropertiesPanel panel={step.panel} />}

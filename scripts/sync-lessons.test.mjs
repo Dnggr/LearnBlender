@@ -219,10 +219,13 @@ test("validateLesson accepts exerciseFromNothing only as true, in a lesson with 
   }
 });
 
-test("validateLesson wants an exercise without empty lines and without spaces around a line", () => {
+test("validateLesson wants an exercise and steps without empty lines and without spaces around a line", () => {
   assert.deepEqual(validateLesson({ ...realLesson(), exercise: "Build it.\n- One leg.\n- One seat.\nKeep the file." }), []);
   for (const exercise of ["Build it.\n\nKeep the file.", "Build it. \nKeep the file.", "Build it.\n  - One leg."]) {
     assert.match(validateLesson({ ...realLesson(), exercise }).join(), /exercise has an empty line/);
+    const lesson = realLesson();
+    lesson.steps[0].text = exercise;
+    assert.match(validateLesson(lesson).join(), /steps\[0\]\.text has an empty line/);
   }
 });
 

@@ -222,6 +222,7 @@ export interface TimelinePicture extends Diamonds {
 
 export interface Step {
   id: string;
+  /** each line is a paragraph, and lines that begin with "- " are a list */
   text: string;
   key?: string;
   menu?: string;
@@ -350,7 +351,7 @@ export interface Lesson {
   steps: Step[];
   hotspots: Hotspot[];
   mistakes: { problem: string; fix: string }[];
-  /** each line is a paragraph, and lines that begin with "- " are a list */
+  /** written like the text of a step, with lines and lists */
   exercise: string;
   /** the shape of what the exercise asks for */
   exerciseModel?: string;

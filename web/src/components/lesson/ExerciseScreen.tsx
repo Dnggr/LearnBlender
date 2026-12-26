@@ -5,6 +5,7 @@ import { wholeIds } from "@/lib/wholeIds";
 import { ScreenTitle, Section } from "../LessonParts";
 import { Icon } from "../ui";
 import { usePassed } from "../usePassed";
+import Prose from "./Prose";
 import SelfCheck from "./SelfCheck";
 import TickList from "./TickList";
 
@@ -15,32 +16,6 @@ interface ExerciseScreenProps {
   /** how many hints are open */
   hintsShown: number;
   onShowHint(): void;
-}
-
-/** The exercise: each line is a paragraph, and lines that begin with "- " are a list together. */
-function Task({ text }: { text: string }) {
-  const parts: (string | string[])[] = [];
-  for (const line of wholeIds(text).split("\n")) {
-    const last = parts.at(-1);
-    if (!line.startsWith("- ")) parts.push(line);
-    else if (Array.isArray(last)) last.push(line.slice(2));
-    else parts.push([line.slice(2)]);
-  }
-  return (
-    <div className="mt-3 grid gap-3 text-lg leading-normal">
-      {parts.map((part, i) =>
-        Array.isArray(part) ? (
-          <ul key={i} className="grid list-disc gap-2 pl-5 marker:text-muted">
-            {part.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        ) : (
-          <p key={i}>{part}</p>
-        ),
-      )}
-    </div>
-  );
 }
 
 /** What to build without steps, how it is checked, and help for it. */
@@ -69,7 +44,9 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
           Passed
         </p>
       )}
-      <Task text={exercise} />
+      <div className="mt-3">
+        <Prose text={exercise} />
+      </div>
       {starter && (
         <Section title={exerciseContinues ? "Go on in the same file" : "Get the starter"}>
           <p className="mt-2 leading-relaxed text-muted">

@@ -97,7 +97,7 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
   it("shows each step with its keys and its menu", () => {
     for (const [i, step] of lesson.steps.entries()) {
       const html = htmlOf(lesson, screens[i + 1]);
-      shows(html, [step.text, step.menu]);
+      shows(html, [...lines(step.text), step.menu]);
       showsKeys(html, step.key?.split(/ \+ |, /));
       shows(html, step.outliner?.map(({ name }) => name) ?? []);
       shows(html, (step.panel?.rows ?? []).flatMap((row) => [row.header, row.label, row.name, row.number, row.menu, row.object, row.bone, row.button, row.is, row.typed, row.item, row.action, row.slot, ...(row.buttons ?? []), row.material, row.node, ...(row.slots ?? []).map(({ name }) => name)]));

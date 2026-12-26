@@ -17,6 +17,10 @@ const GENERATED_DIRS = [SITE_ASSETS, EXTENSION_LESSONS];
 const isText = (value) => typeof value === "string" && value.trim() !== "";
 const isFileName = (value, extension) =>
   isText(value) && /^[\w.-]+$/.test(value) && value.endsWith(extension);
+/** Adds a problem for a text whose lines the page would show with a gap, or as a list that is none. */
+const requireLines = (text, name, problems) => {
+  if (isText(text) && text.split("\n").some((line) => !isText(line) || line !== line.trim())) problems.push(`${name} has an empty line, or a space around one`);
+};
 /** The most actions a hotspot's `make` can have. */
 const MAX_ACTIONS = 5;
 /** What a shape or a group of faces in a build.json can be called. */
@@ -378,7 +382,7 @@ export function validateLesson(lesson) {
   };
 
   requireText(lesson, "", ["title", "why", "exercise"]);
-  if (isText(lesson.exercise) && lesson.exercise.split("\n").some((line) => !isText(line) || line !== line.trim())) problems.push("exercise has an empty line, or a space at the end of one");
+  requireLines(lesson.exercise, "exercise", problems);
   if (!isText(lesson.id) || !/^[a-z0-9-]+$/.test(lesson.id)) {
     problems.push("id must use only a-z, 0-9 and -");
   }
@@ -420,6 +424,7 @@ export function validateLesson(lesson) {
   steps.forEach((step, index) => {
     const where = `steps[${index}].`;
     requireText(step, where, ["id", "text"]);
+    requireLines(step.text, `${where}text`, problems);
     optionalText(step, where, ["key", "menu"]);
     problems.push(...unknownKeys(step, where, STEP_KEYS));
     requireModel(step?.model, `${where}model`);
