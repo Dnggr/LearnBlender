@@ -166,18 +166,18 @@ def prove_steps(lesson):
             return abs((one - two)[axis]) > 0.05 and (at is None or at((one + two) / 2))
         return test
 
-    def front_lines():
-        cut(3, across(0))
-        # The lines over an upright edge.
-        cut(3, across(2))
-
     def mode(kind):
         bpy.ops.mesh.select_mode(type=kind)
+
+    def front_lines():
+        # A window goes back to vertex select when a slide ends. See `cut`. The second cut is over an upright edge.
+        for axis in (0, 2):
+            cut(3, across(axis))
+            mode("VERT")
 
     def left_half():
         mode("FACE")
         choose(lambda face: face.calc_center_median().x < 0)
-        bpy.ops.mesh.delete(type="FACE")
 
     def mirror():
         bpy.ops.object.modifier_add(type="MIRROR")
@@ -216,7 +216,7 @@ def prove_steps(lesson):
         bpy.ops.mesh.normals_make_consistent(inside=False)
 
     replay.step(1, name).step(2, edit).step(3, front_lines).step(4, lambda: cut(1, across(1)))
-    replay.step(5, left_half).step(6, mirror)
+    replay.step(5, left_half).step("5b", lambda: bpy.ops.mesh.delete(type="FACE")).step(6, mirror)
     replay.step(7, border(1, 2)).step(8, border(0)).step(9, border(3, 4)).step(10, corners)
     replay.step(11, faces(lambda at, normal: normal.z < -0.7)).step(12).step(13).step(14).step(15)
     replay.step(16, faces(lambda at, normal: at.z < 0.16 and normal.y < -0.5))
@@ -246,8 +246,10 @@ def prove_steps(lesson):
 
     def shirt():
         slots.append(bpy.data.materials.new("Material"))  # as the cube of a new file has it
-        slots[0].name = "Shirt"
-        set_look(slots[0], re.search(r"At Hex, type (\w{6})", replay.steps["s35"]["text"])[1])
+        slots[0].name = re.search(r"type (\w+) and press Enter", replay.steps["s35"]["text"])[1]
+
+    def red():
+        set_look(slots[0], re.search(r"At Hex, type (\w{6})", replay.steps["s35b"]["text"])[1])
 
     def glow(name, number):
         def lit():
@@ -259,7 +261,7 @@ def prove_steps(lesson):
 
         return lit
 
-    replay.step(33, outward).step(34).step(35, shirt).step(36, lambda: [material(*one) for one in codes.items()])
+    replay.step(33, outward).step(34).step(35, shirt).step("35b", red).step(36, lambda: [material(*one) for one in codes.items()])
     replay.step(37, faces(lambda at, normal: normal.y < -0.999 and 1.6 < at.z < 1.67 and at.y > -0.17))
     replay.step(38, glow("Fire", "s38")).step("38b", glow("Eyes", "s38b")).step(39, lambda: bpy.ops.object.mode_set(mode="OBJECT"))
     return replay.line()
