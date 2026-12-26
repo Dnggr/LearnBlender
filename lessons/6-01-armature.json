@@ -21,148 +21,287 @@
     },
     {
       "id": "s2",
-      "text": "Press Shift + C, so that the 3D cursor is in the middle. Then press Shift + A and choose Armature, then Single Bone. Press F2 and name it Rig. The bone is hard to see inside the body. In the Properties editor, click the green tab Data with the small figure. Open Viewport Display and tick In Front and Names.",
+      "text": "Move the mouse over the 3D viewport and press Shift + C. The 3D cursor goes to the middle of the world. A new object always appears at the 3D cursor.",
+      "key": "Shift + C",
+      "menu": "View > Align View > Center Cursor and Frame All",
+      "model": "body",
+      "mode": "object",
+      "select": ["fighter"],
+      "active": "fighter"
+    },
+    {
+      "id": "s3",
+      "text": "Press Shift + A and click Armature. If a small menu opens there, choose Single Bone. You get an armature with one bone, 1 m high. It stands inside the body, so you see little of it.",
       "key": "Shift + A",
-      "menu": "Add > Armature > Single Bone",
+      "menu": "Add > Armature",
       "model": "one",
       "mode": "object",
       "select": ["rig"],
       "active": "rig"
     },
     {
-      "id": "s3",
-      "text": "Press Tab for Edit Mode and Numpad 1 for the front. A bone has a ball at each end: the thick end is the root, the thin end is the tip. Click the lower ball. Press G, then Z, 0.95. Click the upper ball. Press G, then Z, 0.08. Press Enter after each number. Press F2 and name the bone Hips. Everything else will hang on it.",
-      "key": "G, Z",
-      "menu": "Armature > Transform > Move",
-      "model": "hips",
-      "mode": "edit",
-      "select": ["hips", "hips_tip", "hips_root"],
-      "view": "front",
-      "closeup": ["shirt"]
-    },
-    {
       "id": "s4",
-      "text": "Click the upper ball of Hips. Press E, then Z, 0.16. A new bone grows out of the tip. Go on in the same way: E, Z, 0.2, then E, Z, 0.1, then E, Z, 0.21. Press Enter after each number. Click each new bone, press F2 and give it its name, from below: Spine, Chest, Neck and Head.",
-      "key": "E, Z",
-      "menu": "Armature > Extrude",
-      "model": "spine",
-      "mode": "edit",
-      "select": ["spine", "spine_tip", "chest", "chest_tip", "neck", "neck_tip", "head", "head_tip"],
-      "view": "front"
+      "text": "Press F2, type Rig and press Enter. That is the name of the whole skeleton.",
+      "key": "F2",
+      "menu": "Edit > Rename Active Item",
+      "model": "one",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig"
     },
     {
       "id": "s5",
-      "text": "Now the arm. Click the upper ball of Chest. Press E, move the mouse into the shoulder and click. Press E again and go to the elbow, then to the wrist, then to the end of the glove. A bone bends the body only at its balls, so each ball must be in the middle of a joint.",
-      "key": "E",
-      "menu": "Armature > Extrude",
-      "model": "arm",
-      "mode": "edit",
-      "select": [
-        "shoulder_l",
-        "shoulder_l_tip",
-        "upper_arm_l",
-        "upper_arm_l_tip",
-        "lower_arm_l",
-        "lower_arm_l_tip",
-        "hand_l",
-        "hand_l_tip"
-      ],
-      "view": "front"
+      "text": "The bone is hard to see inside the body. In the Properties editor, click the green tab Data with the small figure. Open Viewport Display and tick In Front and Names. Now the bone shows through the body, with its name.",
+      "model": "one",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig"
     },
     {
       "id": "s6",
-      "text": "The leg starts at the hips. Click the lower ball of Hips. Press E, then Z, -0.38 and press Enter. Click the middle of the new bone, so that all of it is selected. Press G and move it into the leg, with its tip in the knee. Then click its tip and press E to the ankle. Press Numpad 3 for the side view and press E once more, forward to the toes.",
-      "key": "E, Z",
-      "menu": "Armature > Extrude",
-      "model": "leg",
+      "text": "Press Tab for Edit Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front at the top of the viewport. A bone has a ball at each end: the thick end is the root, the thin end is the tip.",
+      "key": "Tab, Numpad 1",
+      "menu": "View > Viewpoint > Front",
+      "model": "one",
       "mode": "edit",
-      "select": [
-        "upper_leg_l",
-        "upper_leg_l_tip",
-        "lower_leg_l",
-        "lower_leg_l_tip",
-        "foot_l",
-        "foot_l_tip",
-        "upper_leg_l_root"
-      ],
+      "select": ["hips_tip"],
       "view": "front"
     },
     {
       "id": "s7",
-      "text": "A knee bends forward and an elbow bends back. Show the bones that way now, because lesson 6-05 needs it. In the side view, click the ball in the knee. Press G, then Y, -0.02. Click the ball in the elbow. Press G, then Y, 0.02. Press Enter after each number.",
+      "text": "The first bone belongs in the hips. Click its lower ball. Press G, then Z, type 0.95 and press Enter. The root goes up, and the tip stays where it is.",
+      "key": "G, Z",
+      "menu": "Armature > Transform > Move",
+      "model": "root",
+      "mode": "edit",
+      "select": ["hips_root"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s8",
+      "text": "Click the upper ball. Press G, then Z, type 0.08 and press Enter. Now the bone fills the hips.",
+      "key": "G, Z",
+      "menu": "Armature > Transform > Move",
+      "model": "hips",
+      "mode": "edit",
+      "select": ["hips_tip"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s9",
+      "text": "Press F2, type Hips and press Enter. In Edit Mode, F2 names the bone and not the whole armature. Everything else will hang on this bone.",
+      "key": "F2",
+      "menu": "Edit > Rename Active Item",
+      "model": "hips",
+      "mode": "edit",
+      "select": ["hips_tip"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s10",
+      "text": "The upper ball of Hips is still orange. Press E, then Z, type 0.16 and press Enter. A new bone grows out of the tip. Press F2, type Spine and press Enter.",
+      "key": "E, Z",
+      "menu": "Armature > Extrude",
+      "model": "waist",
+      "mode": "edit",
+      "select": ["spine_tip"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s11",
+      "text": "Go on in the same way. Press E, then Z, type 0.2 and press Enter. Press F2 and name this bone Chest.",
+      "key": "E, Z",
+      "menu": "Armature > Extrude",
+      "model": "ribs",
+      "mode": "edit",
+      "select": ["chest_tip"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s12",
+      "text": "Two more bones. Press E, then Z, type 0.1 and press Enter. Name this one Neck. Press E, then Z, type 0.21 and press Enter. Name this one Head.",
+      "key": "E, Z",
+      "menu": "Armature > Extrude",
+      "model": "spine",
+      "mode": "edit",
+      "select": ["head_tip"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s13",
+      "text": "Now the arm on the right side of the picture. Click the upper ball of Chest. Press E, move the mouse into the shoulder and click. Press F2 and name the bone Shoulder.L. The L means left: it is the left side of the fighter, not yours. The fighter looks at you.",
+      "key": "E",
+      "menu": "Armature > Extrude",
+      "model": "shoulder",
+      "mode": "edit",
+      "select": ["shoulder_l_tip"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s14",
+      "text": "A bone bends the body only at its balls, so each ball must be in the middle of a joint. Press N and open the Item tab. Under Tail you see the place of the tip. Type 0.22 at X, 0 at Y and 1.42 at Z.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "shoulder",
+      "mode": "edit",
+      "select": ["shoulder_l_tip"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s15",
+      "text": "Press E, move the mouse to the elbow and click. Press F2 and name the bone Upper Arm.L. Under Tail, type 0.44, 0 and 1.24.",
+      "key": "E",
+      "menu": "Armature > Extrude",
+      "model": "upper",
+      "mode": "edit",
+      "select": ["upper_arm_l_tip"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s16",
+      "text": "Press E, move the mouse to the wrist and click. Press F2 and name the bone Lower Arm.L. Under Tail, type 0.61, 0 and 1.1.",
+      "key": "E",
+      "menu": "Armature > Extrude",
+      "model": "fore",
+      "mode": "edit",
+      "select": ["lower_arm_l_tip"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s17",
+      "text": "Press E, move the mouse to the end of the glove and click. Press F2 and name the bone Hand.L. Under Tail, type 0.75, 0 and 0.98.",
+      "key": "E",
+      "menu": "Armature > Extrude",
+      "model": "arm",
+      "mode": "edit",
+      "select": ["hand_l_tip"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s18",
+      "text": "The leg starts at the hips. Click the lower ball of Hips. Press E, then Z, type -0.38 and press Enter. Press F2 and name the bone Upper Leg.L.",
+      "key": "E, Z",
+      "menu": "Armature > Extrude",
+      "model": "thigh",
+      "mode": "edit",
+      "select": ["upper_leg_l_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s19",
+      "text": "This bone hangs between the legs. Click its middle, so that all of it is selected. Press G, then X, type 0.09 and press Enter. Press G, then Z, type -0.05 and press Enter. Now its tip is in the knee.",
+      "key": "G, X",
+      "menu": "Armature > Transform > Move",
+      "model": "upper_leg",
+      "mode": "edit",
+      "select": ["upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s20",
+      "text": "Click the lower ball of Upper Leg.L. Press E, then Z, type -0.4 and press Enter. Press F2 and name the new bone Lower Leg.L. It ends at the ankle.",
+      "key": "E, Z",
+      "menu": "Armature > Extrude",
+      "model": "shin",
+      "mode": "edit",
+      "select": ["lower_leg_l_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s21",
+      "text": "Press Numpad 3 to look from the side. No numpad? Choose View > Viewpoint > Right. Press E, move the mouse to the left, to the toes, and click. Press F2 and name the bone Foot.L. Under Tail, type 0.11, -0.17 and 0.03.",
+      "key": "E",
+      "menu": "Armature > Extrude",
+      "model": "leg",
+      "mode": "edit",
+      "select": ["foot_l_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s22",
+      "text": "A knee bends to the front, and an elbow bends to the back. Show the bones that way now, because lesson 6-05 needs it. Click the ball in the knee. Press G, then Y, type -0.02 and press Enter. The knee is 2 cm further to the front now.",
+      "key": "G, Y",
+      "menu": "Armature > Transform > Move",
+      "model": "knee",
+      "mode": "edit",
+      "select": ["upper_leg_l_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s23",
+      "text": "From the side, a ball of the back lies exactly over the elbow. So press Numpad 1 and click the ball in the elbow from the front. Press G, then Y, type 0.02 and press Enter. It goes to the back, so from here you see almost no change.",
       "key": "G, Y",
       "menu": "Armature > Transform > Move",
       "model": "bent",
       "mode": "edit",
-      "select": ["upper_leg_l_tip", "upper_arm_l_tip"],
-      "view": "right"
-    },
-    {
-      "id": "s8",
-      "text": "Names tell Blender what is left and right. Click each bone, press F2 and type its name. The arm: Shoulder.L, Upper Arm.L, Lower Arm.L and Hand.L. The leg: Upper Leg.L, Lower Leg.L and Foot.L. This is the left side of the fighter, not yours. The fighter looks at you.",
-      "key": "F2",
-      "menu": "Edit > Rename Active Object",
-      "model": "bent",
-      "mode": "edit",
-      "select": [
-        "shoulder_l",
-        "shoulder_l_tip",
-        "upper_arm_l",
-        "upper_arm_l_tip",
-        "lower_arm_l",
-        "lower_arm_l_tip",
-        "hand_l",
-        "hand_l_tip",
-        "upper_leg_l",
-        "upper_leg_l_tip",
-        "lower_leg_l",
-        "lower_leg_l_tip",
-        "foot_l",
-        "foot_l_tip"
-      ],
+      "select": ["upper_arm_l_tip"],
       "view": "front"
     },
     {
-      "id": "s9",
+      "id": "s24",
       "text": "The leg does not hang on anything yet. Click Upper Leg.L. Hold Shift and click Hips, so that Hips is the last one. Press Ctrl + P and choose Keep Offset. A dashed line shows the connection. Now Hips is the parent: where it goes, the leg goes too.",
       "key": "Ctrl + P",
       "menu": "Armature > Parent > Make",
       "model": "bent",
       "mode": "edit",
-      "select": ["upper_leg_l", "upper_leg_l_tip", "hips", "hips_tip"],
+      "select": ["upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "hips", "hips_root", "hips_tip"],
       "view": "front"
     },
     {
-      "id": "s10",
+      "id": "s25",
       "text": "The other side is free. Press A to select all bones. Open the Armature menu and choose Symmetrize. Blender makes a mirror image of each bone with .L and gives it the end .R. Bones in the middle stay alone. Now there are 19 bones.",
       "menu": "Armature > Symmetrize",
       "model": "rest",
       "mode": "edit",
-      "select": [
-        "shoulder_r",
-        "shoulder_r_tip",
-        "upper_arm_r",
-        "upper_arm_r_tip",
-        "lower_arm_r",
-        "lower_arm_r_tip",
-        "hand_r",
-        "hand_r_tip",
-        "upper_leg_r",
-        "upper_leg_r_tip",
-        "lower_leg_r",
-        "lower_leg_r_tip",
-        "foot_r",
-        "foot_r_tip",
-        "upper_leg_r_root"
-      ],
+      "select": ["shoulder_r", "shoulder_r_tip", "upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip", "hand_r", "hand_r_tip", "upper_leg_r", "upper_leg_r_tip", "lower_leg_r", "lower_leg_r_tip", "foot_r", "foot_r_tip", "upper_leg_r_root", "chest_tip"],
       "view": "front"
     },
     {
-      "id": "s11",
-      "text": "Test it. Press Tab, then Ctrl + Tab for Pose Mode. A selected bone is blue here. Click Upper Arm.L, press R and move the mouse. All bones behind it come along. That is what a parent does. Press Alt + R to turn it back. The body stays where it is, because nothing connects it yet. You do that in the next lesson.",
-      "key": "Ctrl + Tab, R",
+      "id": "s26",
+      "text": "The skeleton is ready. Now test it. Press Tab for Object Mode.",
+      "key": "Tab",
+      "model": "rest",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig",
+      "view": "front"
+    },
+    {
+      "id": "s27",
+      "text": "Press Ctrl + Tab for Pose Mode. Here you turn bones and don't change the skeleton. A selected bone is blue in this mode.",
+      "key": "Ctrl + Tab",
+      "model": "rest",
+      "mode": "pose",
+      "select": ["shoulder_r", "shoulder_r_tip", "upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip", "hand_r", "hand_r_tip", "upper_leg_r", "upper_leg_r_tip", "lower_leg_r", "lower_leg_r_tip", "foot_r", "foot_r_tip", "upper_leg_r_root"],
+      "view": "front"
+    },
+    {
+      "id": "s28",
+      "text": "Click Upper Arm.L. Press R, move the mouse up and click. All bones behind it come along. That is what a parent does. The body stays where it is, because nothing connects it to the bones yet. You do that in the next lesson.",
+      "key": "R",
       "menu": "Pose > Transform > Rotate",
       "model": "posed",
+      "mode": "pose",
+      "select": ["upper_arm_l", "upper_arm_l_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s29",
+      "text": "Press Alt + R to turn the bone back. This is the rest pose again, and your skeleton is done.",
+      "key": "Alt + R",
+      "menu": "Pose > Clear Transform > Rotation",
+      "model": "rest",
       "mode": "pose",
       "select": ["upper_arm_l", "upper_arm_l_tip"],
       "view": "front"
@@ -173,7 +312,7 @@
       "id": "body",
       "label": "Fighter",
       "at": [-0.0615, -0.0777, 0.32],
-      "models": ["body", "one", "hips", "spine", "arm", "leg", "bent", "rest", "posed"],
+      "models": ["body", "one", "root", "hips", "waist", "ribs", "spine", "shoulder", "upper", "fore", "arm", "thigh", "upper_leg", "shin", "leg", "knee", "bent", "rest", "posed"],
       "faces": ["trousers"],
       "how": "The body is the skin and not the skeleton. It stands with its arms away from the sides, and it has rings at every joint. That makes it easy to put bones in and to bend it later.",
       "step": "s1"
@@ -182,7 +321,7 @@
       "id": "hips",
       "label": "Hips",
       "at": [0.0, -0.0087, 1.002],
-      "models": ["hips", "spine", "arm", "leg", "bent", "rest", "posed"],
+      "models": ["hips", "waist", "ribs", "spine", "shoulder", "upper", "fore", "arm", "thigh", "upper_leg", "shin", "leg", "knee", "bent", "rest", "posed"],
       "faces": ["hips"],
       "make": [
         {
@@ -194,24 +333,32 @@
           "view": "front"
         },
         {
-          "text": "Move its lower and its upper ball into the hips.",
+          "text": "Move its lower ball up, into the hips.",
+          "keys": ["G", "Z"],
+          "model": "root",
+          "mode": "edit",
+          "select": ["hips_root"],
+          "view": "front"
+        },
+        {
+          "text": "Move its upper ball up too.",
           "keys": ["G", "Z"],
           "model": "hips",
           "mode": "edit",
-          "select": ["hips", "hips_tip", "hips_root"],
+          "select": ["hips_tip"],
           "view": "front",
           "main": true
         }
       ],
       "how": "Hips has no parent. When you move it, the whole fighter moves. It is the one bone that a walk or a jump moves up and down.",
       "key": "G, Z",
-      "step": "s3"
+      "step": "s8"
     },
     {
       "id": "spine",
       "label": "Spine",
       "at": [0.0, -0.0133, 1.32],
-      "models": ["spine", "arm", "leg", "bent", "rest", "posed"],
+      "models": ["spine", "shoulder", "upper", "fore", "arm", "thigh", "upper_leg", "shin", "leg", "knee", "bent", "rest", "posed"],
       "faces": ["spine", "chest", "neck", "head"],
       "make": [
         {
@@ -219,14 +366,14 @@
           "keys": ["E", "Z"],
           "model": "spine",
           "mode": "edit",
-          "select": ["spine", "spine_tip", "chest", "chest_tip", "neck", "neck_tip", "head", "head_tip"],
+          "select": ["head_tip"],
           "view": "front",
           "main": true
         }
       ],
       "how": "Two bones are enough for the back of a game character. Each bone hangs on the one below, so a bent back takes the head with it.",
       "key": "E, Z",
-      "step": "s4"
+      "step": "s12"
     },
     {
       "id": "arm",
@@ -240,16 +387,7 @@
           "keys": ["E"],
           "model": "arm",
           "mode": "edit",
-          "select": [
-            "shoulder_l",
-            "shoulder_l_tip",
-            "upper_arm_l",
-            "upper_arm_l_tip",
-            "lower_arm_l",
-            "lower_arm_l_tip",
-            "hand_l",
-            "hand_l_tip"
-          ],
+          "select": ["hand_l_tip"],
           "view": "front"
         },
         {
@@ -263,8 +401,8 @@
         }
       ],
       "how": "The ball is in the middle of the three rings of the elbow. If it is next to them, the arm bends in a wrong place.",
-      "key": "E",
-      "step": "s5"
+      "key": "G, Y",
+      "step": "s23"
     },
     {
       "id": "leg",
@@ -274,34 +412,42 @@
       "faces": ["upper_leg_l"],
       "make": [
         {
-          "text": "Extrude the lower ball of the hips and move the new bone to the side.",
+          "text": "Extrude the lower ball of the hips, straight down.",
           "keys": ["E", "Z"],
-          "model": "leg",
+          "model": "thigh",
           "mode": "edit",
-          "select": [
-            "upper_leg_l",
-            "upper_leg_l_tip",
-            "lower_leg_l",
-            "lower_leg_l_tip",
-            "foot_l",
-            "foot_l_tip",
-            "upper_leg_l_root"
-          ],
+          "select": ["upper_leg_l_tip"],
+          "view": "front"
+        },
+        {
+          "text": "Move the new bone to the side, into the leg.",
+          "keys": ["G", "X"],
+          "model": "upper_leg",
+          "mode": "edit",
+          "select": ["upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip"],
           "view": "front",
           "main": true
+        },
+        {
+          "text": "Extrude the lower leg and the foot, and bend the knee a little.",
+          "keys": ["E"],
+          "model": "bent",
+          "mode": "edit",
+          "select": ["upper_leg_l_tip"],
+          "view": "front"
         },
         {
           "text": "Make Hips its parent and keep the gap.",
           "keys": ["Ctrl", "P"],
           "model": "bent",
           "mode": "edit",
-          "select": ["upper_leg_l", "upper_leg_l_tip", "hips", "hips_tip"],
+          "select": ["upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "hips", "hips_root", "hips_tip"],
           "view": "front"
         }
       ],
       "how": "This bone does not touch its parent. That is fine: Keep Offset connects them over the gap, as a thigh sits beside the hips.",
       "key": "Ctrl + P",
-      "step": "s9"
+      "step": "s24"
     },
     {
       "id": "other",
@@ -336,7 +482,7 @@
         }
       ],
       "how": "Symmetrize works with names. Without .L a bone gets no copy. Later you can also paste a pose from one side to the other because of these names.",
-      "step": "s10"
+      "step": "s25"
     }
   ],
   "mistakes": [
@@ -403,7 +549,7 @@
         "Lower Leg.R",
         "Foot.R"
       ],
-      "hint": "In Edit Mode, click the bone, press F2 and type the name. The names are in steps 4 and 8. If the right side is missing, press A and choose Symmetrize in the Armature menu."
+      "hint": "In Edit Mode, click the bone, press F2 and type the name. The names are in steps 9 to 21. If the right side is missing, press A and choose Symmetrize in the Armature menu."
     },
     {
       "rule": "bone_parents",
@@ -473,7 +619,7 @@
   "hints": [
     "The new bone grows out of the skeleton in the same way as Neck and Head did.",
     "In Edit Mode, click the ball at the tip of Head and press E. Look from the side, because the flame leans back. A bone that you extrude from a tip hangs on that bone at once.",
-    "Press Numpad 3. Click the upper ball of Head, press E, move the mouse up and a little to the back, to the end of the flame, and click. Press F2, type Flame and press Enter."
+    "Press Numpad 3. Click the upper ball of Head, press E, move the mouse up and a little to the back, to the end of the flame, and click. Press F2, type Flame and press Enter. You can also type the place of its tip in the Item tab, under Tail: 0, 0.09 and 1.93."
   ],
   "cards": [
     {
