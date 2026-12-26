@@ -364,6 +364,16 @@ Blender coordinates, in meters:
 - `steps[].panel` with the tab `Inspector` is Unity's Inspector. `of` is its top line. It has some rows more: `typed` (a field with text), `item` (a line of a list, `chosen` or not), `plus` (under a list), `xyz` (the three numbers of a line under Transform, which `assert_transforms` compares with the text), a second menu `is`, and `list` on the title of a list. The clips in it are compared with the exported file, and the numbers of the script with the script.
 - Unity itself was never run for these lessons. The names in its windows come from Unity's manual, and so do the look of the Animator window, the order of the rows in the Inspector, and every `more`. That Has Exit Time is off for a new arrow from Any State is from Unity's C# source (`AddAnyStateTransition`).
 
+## The kit of ruins: 9-01
+
+- The steps make a wall of 2 x 0.5 x 2 m, a floor of 2 x 2 x 0.2 m and a post of 0.5 x 0.5 x 2 m from cubes, and build the corner of a room. The exercise is a low wall of 3 x 1 x 1 m and a pillar of 1 x 1 x 3 m on a grid of 1 m.
+- `solutions/ruins.py` has the builders of all pieces (`wall`, `floor`, `post`, `low_wall`, `pillar`) and two scenes (`room`, `run`). Later lessons import them. Each piece has its origin in the bottom front corner: the body of a wall lies behind that line (+Y), and a floor lies in front of it (-Y). All detail goes inwards, so a piece fills exactly the size of its name.
+- The 0.5 m corner behind two walls is the reason for the post, and the reason for Vertex snapping: it does not lie on whole meters.
+- The rules are in `extension/blearn/kit_rules.py`. A piece is an object with the name of the piece and every linked copy of it, whatever the copy is called. A copy with a mesh of its own (Shift + D) counts as the same piece when it has the same shape. Then only `kit_copies` complains, and not every other check as well.
+- `kit_fits` compares boxes in the world, and `kit_on_grid` wants quarter turns. So the pieces of this lesson must fill a box. Something round or slanted needs another rule.
+- Increment snapping goes in steps of 1 m in the perspective view at every zoom, but in steps of 0.1 or 0.01 m in the views of the numpad. The lesson stays in the perspective view, and a mistake says why.
+- Pieces that touch have sides in the same place, so the replay needs `doubled=True` from step 14 on.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

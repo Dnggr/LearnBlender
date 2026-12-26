@@ -878,6 +878,7 @@ WITH_A_PLACE = {
     "material_on_faces", "material_look", "mirror_one_side", "mirror_no_inner_faces", "stands_free", "objects_in_place", "each",
     "follows_rig", "region_follows", "below_follows", "none_above_follow", "bones_per_point", "weights_add_up", "bone_parents", "bones_inside",
     "bone_ends", "bones_mirrored", "free_controls", "joints_at", "keys_at", "loops", "holds_still", "same_pose", "mirrored", "stride",
+    "kit_scale", "kit_on_grid", "kit_between",
 }  # fmt: skip
 # What such a rule says when the thing that it is about is not there, so that there is nothing to select.
 NOTHING_THERE = (
