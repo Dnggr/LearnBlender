@@ -128,8 +128,21 @@ class ImageOwnTests(PaintCase):
             bpy.context.scene.collection.objects.link(copy)
         self.assertEqual(self.ask("image_own"), OK)
 
+    def test_its_size(self):
+        self.new()
+        self.assertEqual(self.ask("image_own", size=SIZE), OK)
+        self.assertEqual(self.ask("image_own", size=SIZE * 2), (False, '"Paint" is 64 by 64 pixels, needs 128 by 128 or more'))
+
 
 class ImageKeptTests(PaintCase):
+    def test_only_packed_will_do(self):
+        image = self.picture(SIDE)
+        self.material(image)
+        self.assertEqual(self.ask("image_kept"), OK)
+        self.assertEqual(self.ask("image_kept", packed=True), (False, 'The picture "crate.png" is not packed into the Blender file'))
+        image.pack()
+        self.assertEqual(self.ask("image_kept", packed=True), OK)
+
     def test_painted_then_packed_then_painted(self):
         image = self.new()
         self.assertEqual(self.ask("image_kept"), (False, 'The picture "Paint" has changes that are not saved'))

@@ -312,6 +312,19 @@ class ArrayRuleTests(unittest.TestCase):
         make_column(Offset=(1, 0, 0))
         self.assertEqual(rules.array_in_a_row(bpy.context, NAME, axis="X"), OK)
 
+    def test_a_second_modifier_is_named(self):
+        for kind, name in (("BEVEL", "Round"), ("SUBSURF", "Soft")):
+            scenes.reset()
+            column = make_column()
+            other = column.modifiers.new(name, kind)
+            bpy.context.view_layer.update()
+            ok, detail = rules.array_in_a_row(bpy.context, NAME)
+            self.assertFalse(ok)
+            self.assertIn(f'The modifier "{name}" changes the shape of "{NAME}" too', detail)
+            other.show_viewport = False
+            bpy.context.view_layer.update()
+            self.assertEqual(rules.array_in_a_row(bpy.context, NAME), OK)
+
     def test_copies_in_one_place(self):
         make_column(Offset=(0, 0, 0))
         self.assertEqual(rules.array_in_a_row(bpy.context, NAME), (False, f'All copies of "{NAME}" lie in the same place'))

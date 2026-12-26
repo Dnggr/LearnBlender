@@ -37,6 +37,7 @@ BRICKS, SIDE = "bricks.png", "crate.png"
 PICTURES = {BRICKS: pictures.bricks(), SIDE: pictures.crate_side()}
 
 NO_MAP = '"Crate" has no UV map yet'
+NOT_PACKED = 'The picture "crate.png" is not packed into the Blender file'
 NOT_IT = '"bricks.png" is not the picture for this exercise'
 
 
@@ -261,12 +262,14 @@ def finished_crate():
     return crate
 
 
-def make(crate, picture=SIDE, operator="reset", roughness=0.8, **options):
+def make(crate, picture=SIDE, operator="reset", roughness=0.8, pack=True, **options):
     new_material(crate)
     open_picture(crate, picture)
     if operator:
         lay(crate, operator, **options)
     shader_of(crate).inputs["Roughness"].default_value = roughness
+    if pack:
+        bpy.ops.file.pack_all()
 
 
 def prove_correct(lesson):
@@ -284,8 +287,6 @@ def prove_correct(lesson):
     make(bpy.data.objects["Crate"])
     good("made after the steps, in the same file")
     crate = finished_crate()
-    bpy.ops.file.pack_all()
-    good("with the picture packed")
     crate.location, crate.rotation_euler = (0, 2, 0), (0, 0, 0.7)
     bpy.context.view_layer.update()
     good("moved and turned")
@@ -299,6 +300,7 @@ def prove_correct(lesson):
         make(crate, operator=None)
         open_picture(crate, "crate (1).png", Path(folder))
         lay(crate, "reset")
+        bpy.ops.file.pack_all()
         good("with the picture saved twice, as crate (1).png")
     return proofs
 
@@ -326,27 +328,33 @@ def prove_wrong(lesson):
         box_shape='"Crate" measures 0.20 by 1.00 by 2.00 m, needs 0.80 by 0.80 by 0.80 m',
         image_on_color=NOT_IT,
         uv_whole_picture="6 of 6 sides do not show the whole picture once",
+        image_kept='The picture "bricks.png" is not packed into the Blender file',
     )
 
     _wall, crate = build_starter()
     bare = '"Crate" has no material on its faces, so there is nothing to look at yet'
-    bad("the crate as it comes", image_on_color=bare, material_setting=bare, uv_whole_picture=NO_MAP)
+    bad("the crate as it comes", image_on_color=bare, material_setting=bare, image_kept=bare, uv_whole_picture=NO_MAP)
     make(crate)
     mended("the last hint")
 
     crate = crate_with(operator=None)
-    bad("no UV map", image_on_color='"Crate" has no UV map yet, so the picture is only one color on it', uv_whole_picture=NO_MAP)
+    plain = '"Crate" has no UV map yet, so the picture is only one color on it'
+    bad("no UV map", image_on_color=plain, uv_whole_picture=NO_MAP, image_kept=plain)
     lay(crate, "reset")
     mended("A and Reset")
 
     crate = crate_with(picture=BRICKS)
     bad("bricks on the crate", image_on_color=NOT_IT)
     open_picture(crate, SIDE)
-    mended("Open and crate.png")
+    bad("  then Open and crate.png", image_kept=NOT_PACKED)
+    bpy.ops.file.pack_all()
+    mended("Pack Resources")
+    crate_with(pack=False)
+    bad("the picture not packed", image_kept=NOT_PACKED)
 
     crate = crate_with()
     image_node(crate).image = None
-    bad("Image Texture without a picture", image_on_color="The Image Texture has no picture in it yet")
+    bad("Image Texture without a picture", image_on_color=(empty := "The Image Texture has no picture in it yet"), image_kept=empty)
 
     crate = crate_with(operator="cube_project", cube_size=1)
     bad("Cube Projection with the size of the bricks", uv_whole_picture="6 of 6 sides show only a part of the picture")
@@ -373,9 +381,36 @@ def prove_wrong(lesson):
     bad("wood that shines as a new material does", material_setting="Roughness is 0.5, needs 0.7 or more")
 
     crate = crate_with()
+    shader_of(crate).inputs["Metallic"].default_value = 1
+    bad("metallic wood", material_setting="Metallic is 1, needs 0.1 or less")
+
+    crate = crate_with()
+    image_node(crate).image.colorspace_settings.name = "Non-Color"
+    bad(
+        "the picture set to Non-Color",
+        image_on_color='Color Space of "crate.png" is Non-Color, so its colors come out wrong. On the Image Texture, set Color Space to sRGB',
+    )
+    image_node(crate).image.colorspace_settings.name = "sRGB"
+    mended("sRGB")
+
+    # The plus under UV Maps makes a second map. Reset changes the new one, and a render still uses the first.
+    crate = crate_with(operator="cube_project", cube_size=1)
+    facts.click(crate)
+    bpy.ops.mesh.uv_texture_add()
+    lay(crate, "reset")
+    bad(
+        "Reset on a second UV map",
+        uv_whole_picture='6 of 6 sides show only a part of the picture. A render uses the UV map "UVMap", and you work on "UVMap.001". '
+        'In the Data tab, under UV Maps, click the camera beside "UVMap.001"',
+    )
+    crate.data.uv_layers["UVMap.001"].active_render = True
+    mended("the camera beside the second map")
+
+    crate = crate_with()
     tree = crate.active_material.node_tree
     tree.links.remove(shader_of(crate).inputs["Base Color"].links[0])
-    bad("the wire taken away", image_on_color='"Image Texture" is in the material, but no wire leads from it to Base Color')
+    no_wire = '"Image Texture" is in the material, but no wire leads from it to Base Color'
+    bad("the wire taken away", image_on_color=no_wire, image_kept=no_wire)
 
     crate = crate_with()
     facts.click(crate)

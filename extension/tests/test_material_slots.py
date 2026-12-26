@@ -88,6 +88,14 @@ class MaterialSlotTests(unittest.TestCase):
         self.obj.data.materials.append(None)
         self.assertEqual(slots(2), (False, "Slot 3 from the top is empty"))
 
+    def test_one_material_in_several_slots_counts_once(self):
+        self.use([self.iron, self.iron, self.iron, self.wood], head=1, handle=3, ring=2)
+        told = (False, '"Iron" is in 3 slots, so "Hammer" has only 2 different materials, needs at least 4')
+        self.assertEqual(rules.material_slots(bpy.context, TOOL, count=4, or_more=True), told)
+        self.assertEqual(rules.material_slots(bpy.context, TOOL, count=2, or_more=True), OK)
+        self.use([self.iron, self.iron], head=0, handle=1, ring=0)
+        self.assertEqual(self.slots(), (False, '"Iron" is in 2 slots, so "Hammer" has only 1 different material, needs 2'))
+
     def test_order_and_names_do_not_matter(self):
         self.iron.name, self.wood.name = "Material.001", "Iron"
         self.use([self.iron, self.wood], head=0, handle=1, ring=0)

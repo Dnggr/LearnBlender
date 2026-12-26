@@ -248,6 +248,17 @@ class FileRuleTests(unittest.TestCase):
         save_incremental()
         self.assert_fails({"objects": '"stack.blend" already has an object named "Barrel"'})
 
+    def test_a_barrel_with_almost_that_name_is_a_barrel_too(self):
+        crate()
+        other = barrel()
+        for number, name in enumerate(("barrel", "Barrel ", "Barrel.001", "Barrels")):
+            other.name = name
+            save_as(self.folder / f"{number}.blend")
+            save_as(self.folder / "open.blend")
+            result = rules.file_objects(Context(), file=f"{number}.blend", has=["Crate"], lacks=["Barrel", "Cylinder"])
+            told = f'"{number}.blend" already has an object named "{name}"'
+            self.assertEqual(result, OK if name == "Barrels" else (False, told), name)
+
     def test_the_first_version_overwritten_by_the_second(self):
         crate()
         save_as(self.folder / "stack.blend")

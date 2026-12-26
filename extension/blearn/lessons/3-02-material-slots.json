@@ -741,10 +741,10 @@
     },
     {
       "rule": "material_slots",
-      "label": "Two slots, with a material in each",
+      "label": "Two slots, each with a material of its own",
       "name": "Hammer",
       "count": 2,
-      "hint": "Press Tab until you are in Object Mode, and click the hammer. The list at the top of the Material tab must have two rows, each with a name. Too few rows? Press the plus button. A row without a name is empty: click it and press New, or press the minus button if you don't need it. Too many rows? Click one you don't need and press the minus button. Its faces move to another row, so look at the other checks again after that."
+      "hint": "Press Tab until you are in Object Mode, and click the hammer. The list at the top of the Material tab must have two rows, each with a name. Too few rows? Press the plus button. A row without a name is empty: click it and press New, or press the minus button if you don't need it. The same name in both rows? Click one of them, press the X beside the name and press New. Too many rows? Click one you don't need and press the minus button. Its faces move to another row, so look at the other checks again after that."
     },
     {
       "rule": "material_slots_used",

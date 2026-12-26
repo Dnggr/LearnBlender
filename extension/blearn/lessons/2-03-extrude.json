@@ -287,14 +287,17 @@
       "label": "Rests on 4 feet of equal length",
       "name": "Bench",
       "count": 4,
-      "hint": "Is only one leg missing? In Edit Mode, press 3, click its corner square under the slab and extrude it 0.7 m. Is one leg longer or shorter than the others? Press Ctrl + Z until the legs are gone, select all four corner squares under the slab and extrude them in one go. If that also undid your backrest, make it again afterward."
+      "min_length": 0.56,
+      "hint": "Is only one leg missing? In Edit Mode, press 3, click its corner square under the slab and extrude it 0.7 m. Is one leg longer or shorter than the others, or are all four too short? Press Ctrl + Z until the legs are gone, select all four corner squares under the slab and extrude them 0.7 m in one go. If that also undid your backrest, make it again afterward."
     },
     {
       "rule": "top_coverage",
-      "label": "A backrest rises above the seat",
+      "label": "A backrest along a long edge",
       "name": "Bench",
       "at_most": 0.2,
-      "hint": "A bench needs a backrest along one long edge only. If you pulled up both long edges or the whole top, press Ctrl + Z until the top is flat again. Then, in Edit Mode with face select on, select only the three faces along one long edge of the top, press E, type 0.6 and press Enter."
+      "min_height": 0.48,
+      "along_long_side": true,
+      "hint": "A bench needs a backrest along one long edge only. If it is along a short edge, too short or too low, or if you pulled up both long edges or the whole top, press Ctrl + Z until the top is flat again. Then, in Edit Mode with face select on, select only the three faces along one long edge of the top, press E, type 0.6 and press Enter."
     },
     {
       "rule": "no_doubled_vertices",

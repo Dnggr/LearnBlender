@@ -505,7 +505,7 @@
       "fix": "The second crate is called Crate.001, and the check looks for Crate. Look at the list of names at the top right of the window. Double-click Crate there, type Old crate and press Enter. Then double-click Crate.001, type Crate and press Enter."
     }
   ],
-  "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. Click it first, so that your work goes on the crate.\n- Give it a new material of its own and put the picture crate.png on it.\n- Every side of the crate shows the whole picture, once and from edge to edge.\n- Wood is dull, so set Roughness to 0.7 or more.\n- Choose File > External Data > Pack Resources again, so that this picture is in the file too.\nThis picture is not like the bricks: it shows one whole side of a crate, with its frame. You know two rows of the U menu now. Which one always does that?",
+  "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. Click it first, so that your work goes on the crate.\n- Give it a new material of its own and put the picture crate.png on it.\n- Every side of the crate shows the whole picture, once and from edge to edge.\n- Wood is dull, so set Roughness to 0.7 or more. It is not a metal, so Metallic stays at 0.\n- Choose File > External Data > Pack Resources again, so that this picture is in the file too.\nThis picture is not like the bricks: it shows one whole side of a crate, with its frame. You know two rows of the U menu now. Which one always does that?",
   "exerciseModel": "crate",
   "starter": "starter.blend",
   "exerciseContinues": true,
@@ -553,7 +553,7 @@
         "#835932",
         "#926439"
       ],
-      "hint": "Click the crate and open the Material tab. No material yet? Press New. Click the dot beside Base Color and choose Image Texture. Press Open and choose crate.png. Step 2 of this lesson has a button to save it again. If another picture is there, click the folder icon in the row with its name and choose crate.png. Then the crate needs a UV map: press Tab, A and U."
+      "hint": "Click the crate and open the Material tab. No material yet? Press New. Click the dot beside Base Color and choose Image Texture. Press Open and choose crate.png. Step 2 of this lesson has a button to save it again. If another picture is there, click the folder icon in the row with its name and choose crate.png. Color Space, below the name, must be sRGB. Then the crate needs a UV map: press Tab, A and U."
     },
     {
       "rule": "uv_whole_picture",
@@ -568,12 +568,27 @@
       "setting": "Roughness",
       "at_least": 0.7,
       "hint": "Click the crate and open the Material tab. Click the middle of the number beside Roughness, type 0.8 and press Enter. No material yet? Then press New first."
+    },
+    {
+      "rule": "material_setting",
+      "label": "The wood is not a metal",
+      "name": "Crate",
+      "setting": "Metallic",
+      "at_most": 0.1,
+      "hint": "Click the crate and open the Material tab. Click the middle of the number beside Metallic, type 0 and press Enter. No material yet? Then press New first."
+    },
+    {
+      "rule": "image_kept",
+      "label": "The picture is packed into the Blender file",
+      "name": "Crate",
+      "packed": true,
+      "hint": "Put crate.png on the crate first. Then choose File > External Data > Pack Resources. Do this again when you have opened another picture after that."
     }
   ],
   "hints": [
     "The wall needed bricks of the right size, no matter where the picture starts and ends. The crate needs the opposite. The frame in the picture must end exactly where the side ends. All six sides are squares, and so is the picture.",
     "Make the material as you did for the wall: New, the dot beside Base Color, Image Texture, Open. This time choose crate.png. Then go into Edit Mode, select everything and open the U menu. One row there gives every face the whole picture. On the wall that was wrong, because the wall has no square sides.",
-    "Click the crate. In the Material tab, press New. Click the dot beside Base Color and choose Image Texture. Press Open, click Downloads on the left, click crate.png and press Open Image. Click the middle of the number beside Roughness, type 0.8 and press Enter. Move the mouse over the viewport and press Tab. Press A, then U, and choose Reset. Press Tab again."
+    "Click the crate. In the Material tab, press New. Click the dot beside Base Color and choose Image Texture. Press Open, click Downloads on the left, click crate.png and press Open Image. Click the middle of the number beside Roughness, type 0.8 and press Enter. Move the mouse over the viewport and press Tab. Press A, then U, and choose Reset. Press Tab again. Choose File > External Data > Pack Resources."
   ],
   "cards": [
     {

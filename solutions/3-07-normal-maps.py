@@ -330,9 +330,8 @@ def prove_correct(lesson):
     bake("Door")
     bake("Stone")
     good("made after the steps, in the same file")
-    for size in (512, 2048):
-        baked_stone(size=size)
-        good(f"with a picture of {size} pixels")
+    baked_stone(size=2048)
+    good("with a picture of 2048 pixels")
     baked_stone(extrusion=0.1)
     good("with an Extrusion of 0.1")
     with tempfile.TemporaryDirectory() as folder:
@@ -381,6 +380,8 @@ def prove_wrong(lesson):
     bad("with too little Extrusion", baked_normals=None)
     baked_stone(space="OBJECT")
     bad("with Space at Object", baked_normals=None)
+    baked_stone(size=512)
+    bad("with a picture of 512 pixels", image_own='"Stone normal" is 512 by 512 pixels, needs 1024 by 1024 or more')
     baked_stone(kind="DIFFUSE")
     bad("with the bake type Diffuse", baked_normals=None)
 
