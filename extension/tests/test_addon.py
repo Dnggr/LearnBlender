@@ -409,6 +409,10 @@ class AddonTests(unittest.TestCase):
             for line in lines:
                 self.assertFalse(line.startswith("+") or line.endswith("+"), lines)
 
+    def test_an_empty_text_takes_no_line(self):
+        self.assertEqual(ui._wrap("", 200), [])
+        self.assertEqual(ui._wrap("  ", 200), [])
+
     def test_bundled_lessons_match_source(self):
         name = f"{LESSON_ID}.json"
         source = json.loads((ROOT / "lessons" / name).read_text(encoding="utf-8"))

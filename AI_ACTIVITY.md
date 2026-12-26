@@ -675,3 +675,4 @@ Tested:
 - The switch "Render" had black text on blue, which was hard to read. It is white now, as on the other blue buttons. The production build was walked from the first to the last screen of all 55 lessons without an error.
 - Opened all 49 manual links for the first time. The links of 4-03 (Cycles) and 6-06 (Rigify) had moved, and now lead to the right pages.
 - The page Extension shows two pictures taken in Blender 5.2.6: where Install from Disk is, and the Blearn tab with a mistake in it. In the panel, a key combination such as Ctrl + Z no longer breaks over two lines.
+- An empty message in the Blearn panel drew blank lines after the change of the line breaks earlier today. It takes no line again.

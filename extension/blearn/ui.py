@@ -250,7 +250,7 @@ def _wrap(text: str, room: float) -> list[str]:
     """Break a text into lines that fit, at the spaces, but not within a key combination such as Ctrl + Z."""
     blf.size(0, 11)  # the size of Blender's own labels
     lines = []
-    for word in re.split(r"(?<!\+)\s+(?!\+)", text.strip()):
+    for word in re.findall(r"\S+(?:\s+\+\s+\S+)*", text):
         if lines and blf.dimensions(0, f"{lines[-1]} {word}")[0] <= room:
             lines[-1] += f" {word}"
         else:
