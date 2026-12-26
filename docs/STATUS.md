@@ -98,8 +98,8 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 7-02, timing: hold, overshoot and speed in the Timeline, 8 steps, 6 checks
 - [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 8 steps, 7 checks
 - [x] Lesson 7-04, squash and stretch: a slime that hops, 9 steps, 8 checks
-- [x] Lesson 7-05, idle: the first clip of the fighter, with a name, Fake User and overlap, 7 steps, 7 checks
-- [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, 9 steps, 10 checks
+- [x] Lesson 7-05, idle: the first clip of the fighter, with a name, Fake User and overlap, 8 steps, 7 checks
+- [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, 11 steps, 10 checks
 - [x] Lesson 7-07, attack: warning, strike, follow-through and recovery, 7 steps, 10 checks
 - [x] Lesson 7-08, project: Idle, Walk, Attack and Hit of one fighter, and a file with nothing left over, 8 steps, 12 checks
 - [x] Lesson 8-01, FBX export: a prop with its scale applied, its origin at the foot and nothing else in the file, 9 steps, 6 checks, 4 ticks for Unity
@@ -112,6 +112,7 @@ Viewer:
 - [x] A picture on a model, laid by its UV map (`images`, `uvs`; used from 3-04 on)
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
+- [x] A step can show Blender's Timeline or Graph Editor under the model (`timeline`): keyframes, selection, holds, playhead, Start and End, with a ring round what to use. In all steps of 7-01 to 7-08 but one, and the clip plays in the same strip
 - [x] The mode "Texture Paint" (`mode: "paint"`)
 - [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
 - [x] The self-check of `PLAN.md`: the learner's own picture beside the one of the lesson, with 4 or 5 yes/no questions (`selfCheck`; in 3-05, 3-08, 4-01, 4-02, 4-04 and 5-01)
@@ -452,6 +453,7 @@ Lesson 6-07, a rigged fire fighter:
 Lesson 7-01, keyframes:
 
 - [ ] The current frame, Start and End are in the Timeline under the viewport
+- [ ] The Timeline looks as in the pictures: one line, orange for selected diamonds, a dark part before Start and after End
 - [ ] I over the viewport makes a diamond for the selected object, without a menu
 - [ ] The fields in the Item tab are yellow, green and orange as step 9 says
 - [ ] A platform made by hand passes 4 of 4
@@ -460,6 +462,7 @@ Lesson 7-02, timing:
 
 - [ ] A click on a diamond in the Timeline selects only that one
 - [ ] G and a number over the Timeline move a diamond by that many frames, and Shift + D copies it
+- [ ] A bar joins the two diamonds of a hold
 - [ ] S over the Timeline changes the time around the playhead
 - [ ] A trap made by hand passes 6 of 6
 
@@ -481,6 +484,7 @@ Lesson 7-05, idle:
 
 - [ ] The Object tab in Pose Mode has the panel Animation with the name of the clip and the shield
 - [ ] The Timeline shows only the diamonds of the selected bones
+- [ ] View > Channels in the Timeline opens the list at the left, and after the arrow at Summary it has the lines Rig, Idle, Hips, Flame and Hand.R, as in the picture
 - [ ] Only Flame gets keyframes at 13 and 37 when only Flame is selected
 - [ ] The fighter from lesson 6-07 passes 7 of 7 with an idle made by hand
 

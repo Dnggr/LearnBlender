@@ -19,7 +19,8 @@
       "menu": "Pose > Clear Transform > All",
       "model": "rest",
       "mode": "pose",
-      "select": []
+      "select": [],
+      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [], "point": ["end"] }
     },
     {
       "id": "s2",
@@ -29,7 +30,8 @@
       "model": "feet",
       "mode": "pose",
       "select": ["foot_ik_l", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_tip", "hips", "hips_tip"],
-      "view": "right"
+      "view": "right",
+      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
     },
     {
       "id": "s3",
@@ -49,7 +51,8 @@
         "upper_arm_r_tip",
         "lower_arm_r",
         "lower_arm_r_tip"
-      ]
+      ],
+      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [1], "selected": [1] }
     },
     {
       "id": "s4",
@@ -59,16 +62,29 @@
       "model": "passing",
       "mode": "pose",
       "select": ["foot_ik_l", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_tip", "hips", "hips_tip"],
-      "view": "right"
+      "view": "right",
+      "timeline": { "frame": 7, "start": 1, "end": 24, "keys": [1, 7], "selected": [7], "point": ["playhead"] }
     },
     {
       "id": "s5",
-      "text": "You have one step. The other one is the same, with left and right changed. Go to frame 1, press A and then Ctrl + C. Go to frame 13, press Shift + Ctrl + V and then I. The right foot is in front now. Do the same with the pose at frame 7: copy it, and paste it flipped at frame 19. This works only because the names of the bones end with .L and .R.",
+      "text": "You have one step. The other one is the same, with left and right changed. Go to frame 1, press A and then Ctrl + C. Go to frame 13, press Shift + Ctrl + V and then I. The right foot is in front now. This works only because the names of the bones end with .L and .R.",
       "key": "Ctrl + C, Shift + Ctrl + V",
       "menu": "Pose > Paste Pose Flipped",
       "model": "other",
       "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "timeline": { "frame": 13, "start": 1, "end": 24, "keys": [1, 7, 13], "selected": [13], "point": ["playhead"] }
+    },
+    {
+      "id": "s5b",
+      "text": "Do the same with the other pose. Go to frame 7, press A and then Ctrl + C. Go to frame 19, press Shift + Ctrl + V and then I. Now the right leg carries the body, and the left one swings past it.",
+      "key": "Ctrl + C, Shift + Ctrl + V",
+      "menu": "Pose > Paste Pose Flipped",
+      "model": "other_passing",
+      "mode": "pose",
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "view": "right",
+      "timeline": { "frame": 19, "start": 1, "end": 24, "keys": [1, 7, 13, 19], "selected": [19], "point": ["playhead"] }
     },
     {
       "id": "s6",
@@ -77,7 +93,8 @@
       "model": "contact",
       "mode": "pose",
       "select": [],
-      "clip": "rough"
+      "clip": "rough",
+      "timeline": { "start": 1, "end": 24, "keys": [1, 7, 13, 19, 25], "selected": [25], "point": [1] }
     },
     {
       "id": "s7",
@@ -87,17 +104,30 @@
       "model": "down",
       "mode": "pose",
       "select": ["hips", "hips_tip", "foot_ik_l", "foot_ik_l_tip"],
-      "view": "right"
+      "view": "right",
+      "timeline": { "frame": 4, "start": 1, "end": 24, "keys": [1, 4, 7, 13, 19, 25], "selected": [4], "point": ["playhead"] }
     },
     {
       "id": "s8",
-      "text": "Go to frame 10. Now the back leg pushes the body up. Move Hips up by 3 cm. Swing Foot IK.R to the front, about 20 cm in front of the body and 12 cm high. Press A, then I. This pose is called up. Then paste both poses flipped for the other step: the one from frame 4 at frame 16, and the one from frame 10 at frame 22.",
+      "text": "Go to frame 10. Now the back leg pushes the body up. Move Hips up by 3 cm. Swing Foot IK.R to the front, about 20 cm in front of the body and 12 cm high. Press A, then I. This pose is called up.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
       "model": "up",
       "mode": "pose",
       "select": ["hips", "hips_tip", "foot_ik_r", "foot_ik_r_tip"],
-      "view": "right"
+      "view": "right",
+      "timeline": { "frame": 10, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 19, 25], "selected": [10], "point": ["playhead"] }
+    },
+    {
+      "id": "s8b",
+      "text": "The other step needs both poses too. Go to frame 4, press A and then Ctrl + C. Go to frame 16, press Shift + Ctrl + V and then I. Then go to frame 10, press Ctrl + C, and paste that pose flipped at frame 22. Press I.",
+      "key": "Ctrl + C, Shift + Ctrl + V",
+      "menu": "Pose > Paste Pose Flipped",
+      "model": "other_up",
+      "mode": "pose",
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "view": "right",
+      "timeline": { "frame": 22, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19, 22, 25], "selected": [22], "point": ["playhead"] }
     },
     {
       "id": "s9",
@@ -106,7 +136,8 @@
       "model": "contact",
       "mode": "pose",
       "select": [],
-      "clip": "walk"
+      "clip": "walk",
+      "timeline": { "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19, 22, 25], "selected": [22] }
     }
   ],
   "hotspots": [
@@ -174,6 +205,17 @@
       "step": "s5"
     },
     {
+      "id": "swing_left",
+      "label": "Lifted left foot",
+      "at": [0.1472, -0.1367, 0.1812],
+      "models": ["other_passing"],
+      "faces": ["leather"],
+      "how": "The same pose as at frame 7, for the other leg. You did not have to move a single bone.",
+      "key": "Shift + Ctrl + V",
+      "menu": "Pose > Paste Pose Flipped",
+      "step": "s5b"
+    },
+    {
       "id": "knee",
       "label": "Bent knee",
       "at": [0.1232, -0.2957, 0.4863],
@@ -194,6 +236,17 @@
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
       "step": "s8"
+    },
+    {
+      "id": "push_left",
+      "label": "Hips in the other step",
+      "at": [0.0592, -0.3242, 0.6749],
+      "models": ["other_up"],
+      "faces": ["trousers"],
+      "how": "As high as at frame 10. Both steps must rise and fall by the same amount, or the fighter limps.",
+      "key": "Shift + Ctrl + V",
+      "menu": "Pose > Paste Pose Flipped",
+      "step": "s8b"
     },
     {
       "id": "boot",

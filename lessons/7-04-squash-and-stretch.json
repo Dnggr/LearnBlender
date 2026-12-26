@@ -20,7 +20,8 @@
       "model": "rest",
       "mode": "object",
       "select": ["slime"],
-      "active": "slime"
+      "active": "slime",
+      "timeline": { "frame": 1, "start": 1, "end": 36, "keys": [1], "selected": [1], "point": ["end"] }
     },
     {
       "id": "s2",
@@ -30,7 +31,8 @@
       "model": "crouch",
       "mode": "object",
       "select": ["slime"],
-      "active": "slime"
+      "active": "slime",
+      "timeline": { "frame": 7, "start": 1, "end": 36, "keys": [1, 7], "selected": [7], "point": ["playhead"] }
     },
     {
       "id": "s3",
@@ -40,7 +42,8 @@
       "model": "stretch",
       "mode": "object",
       "select": ["slime"],
-      "active": "slime"
+      "active": "slime",
+      "timeline": { "frame": 10, "start": 1, "end": 36, "keys": [1, 7, 10], "selected": [10], "point": ["playhead"] }
     },
     {
       "id": "s4",
@@ -50,16 +53,18 @@
       "model": "high",
       "mode": "object",
       "select": ["slime"],
-      "active": "slime"
+      "active": "slime",
+      "timeline": { "frame": 17, "start": 1, "end": 36, "keys": [1, 7, 10, 17], "selected": [17], "point": ["playhead"] }
     },
     {
       "id": "s5",
-      "text": "On the way down it gets long again. You have this pose already. In the Timeline, click the diamond at frame 10, so that only this one is selected. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. That is the moment when the slime touches the floor.",
+      "text": "On the way down it gets long again. You have this pose already. In the Timeline, click the diamond at frame 10, so that only this one is selected. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. This is the moment when the slime touches the floor.",
       "key": "Shift + D",
       "model": "stretch",
       "mode": "object",
       "select": ["slime"],
-      "active": "slime"
+      "active": "slime",
+      "timeline": { "frame": 24, "start": 1, "end": 36, "keys": [1, 7, 10, 17, 24], "selected": [24], "point": [10, "playhead"] }
     },
     {
       "id": "s6",
@@ -69,7 +74,8 @@
       "model": "splat",
       "mode": "object",
       "select": ["slime"],
-      "active": "slime"
+      "active": "slime",
+      "timeline": { "frame": 26, "start": 1, "end": 36, "keys": [1, 7, 10, 17, 24, 26], "selected": [26], "point": ["playhead"] }
     },
     {
       "id": "s7",
@@ -79,7 +85,8 @@
       "model": "over",
       "mode": "object",
       "select": ["slime"],
-      "active": "slime"
+      "active": "slime",
+      "timeline": { "frame": 31, "start": 1, "end": 36, "keys": [1, 7, 10, 17, 24, 26, 31, 37], "selected": [37], "point": ["playhead", 1] }
     },
     {
       "id": "s8",
@@ -90,7 +97,25 @@
       "select": ["slime"],
       "active": "slime",
       "clip": "hop",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 7, 10, 17, 24, 26, 31, 37],
+        "selected": [37],
+        "rows": [
+          { "name": "Slime", "depth": 0, "open": true },
+          { "name": "SlimeAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true, "point": "arrow" },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true, "point": "name" },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "hidden": true },
+          { "name": "X Scale", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Scale", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Scale", "depth": 3, "axis": "z", "hidden": true }
+        ]
+      }
     },
     {
       "id": "s9",
@@ -102,7 +127,26 @@
       "select": ["slime"],
       "active": "slime",
       "clip": "sharp",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 7, 10, 17, 24, 26, 31, 37],
+        "selected": [10, 24],
+        "point": [10, 24],
+        "rows": [
+          { "name": "Slime", "depth": 0, "open": true },
+          { "name": "SlimeAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "hidden": true },
+          { "name": "X Scale", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Scale", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Scale", "depth": 3, "axis": "z", "hidden": true }
+        ]
+      }
     }
   ],
   "hotspots": [

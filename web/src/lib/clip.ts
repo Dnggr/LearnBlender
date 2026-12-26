@@ -49,9 +49,8 @@ export function shapesAt(clip: Clip, frame: number): { from: string; to: string;
   return { from, to, mix: (frame - start) / (end - start) };
 }
 
-/** The numbers under a Timeline: every 5, 10, 20 or 50 frames, so that there are not more than `most`. */
-export function frameNumbers(clip: Clip, most = 10): number[] {
-  const [first, last] = [firstFrame(clip), lastFrame(clip)];
+/** The numbers over a Timeline: every 5, 10, 20 or 50 frames, so that there are not more than `most`. */
+export function frameNumbers(first: number, last: number, most = 10): number[] {
   const step = [1, 2, 5, 10, 20, 50, 100].find((by) => (last - first) / by <= most) ?? 200;
   const numbers = [];
   for (let at = Math.ceil(first / step) * step; at <= last; at += step) numbers.push(at);

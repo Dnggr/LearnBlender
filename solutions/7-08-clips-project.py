@@ -149,5 +149,36 @@ def prove_facts(_lesson):
     return lines
 
 
+def prove_timeline(lesson):
+    """Does the steps with Blender's own keys and compares the Timeline of each."""
+    step, rig, scene = animating.Following(lesson), bpy.data.objects["Rig"], bpy.context.scene
+    facts.click(rig)
+    step.at("s1")
+    for name, end in (("Walk", 24), ("Attack", 33)):
+        rig.animation_data.action = bpy.data.actions[name]
+        scene.frame_end = end
+    step.at("s2")
+    rig.animation_data.action = bpy.data.actions["Idle"]
+    scene.frame_end = 48
+    step.at("s3")
+    scene.frame_set(1)
+    acting.enter_pose_mode(rig)
+    rig.animation_data.action = None
+    acting.pick_bones(rig)
+    animating.insert_key(1)
+    rig.animation_data.action.name = "Hit"
+    animating.copy_diamond(1, 15)
+    scene.frame_end = 16
+    step.at("s4")
+    acting.set_key(rig, 4, HIT[1][1], fresh=True)
+    step.at("s5")
+    step.at("s6")
+    rig.animation_data.action = bpy.data.actions["Idle"]
+    scene.frame_end = 48
+    scene.frame_set(1)
+    step.at("s8")
+    return step.done()
+
+
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(1_100_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), prove_timeline(lesson)], {}, limits=(1_100_000, 0), near=0.02)

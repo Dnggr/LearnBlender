@@ -181,5 +181,41 @@ def prove_facts(_lesson):
     return lines
 
 
+def prove_timeline(lesson):
+    """Does the steps with Blender's own keys and compares the Timeline and the Graph Editor of each."""
+    step = animating.Following(lesson, {"slime": "Slime", "eyes": "Eyes"})
+    scene, obj = bpy.context.scene, bpy.data.objects["Slime"]
+    facts.click(obj)
+    scene.frame_end = END
+
+    def key(frame, state):
+        scene.frame_set(frame)
+        pose(obj, state)
+        animating.insert_key()
+
+    for name, frame, state in (("s1", 1, REST), ("s2", 7, CROUCH), ("s3", 10, STRETCH), ("s4", 17, HIGH)):
+        key(frame, state)
+        step.at(name)
+    animating.copy_diamond(10, 14)
+    scene.frame_set(24)
+    step.at("s5")
+    key(26, SPLAT)
+    step.at("s6")
+    key(31, OVER)
+    animating.copy_diamond(1, 36)
+    step.at("s7")
+    with animating.graph_editor():
+        height = animating.curve_of(obj, "location", "Z")
+        height.group.show_expanded_graph = True
+        for curve in animating.curves_of(obj):
+            curve.select = curve == height
+        bpy.ops.graph.hide(unselected=True)
+        step.at("s8")
+        animating.select_keys(obj, ("location", "Z"), frames=(10, 24))
+        bpy.ops.graph.handle_type(type="VECTOR")
+        step.at("s9")
+    return step.done()
+
+
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(700_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), prove_timeline(lesson)], {}, limits=(700_000, 0), near=0.02)

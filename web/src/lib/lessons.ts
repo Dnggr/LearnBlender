@@ -66,6 +66,46 @@ export interface NodePicture {
   point?: [string, string?][];
 }
 
+/** The diamonds in a line of the Timeline, by frame. */
+export interface Diamonds {
+  keys?: number[];
+  selected?: number[];
+  /** from a keyframe to the next one, where nothing moves: Blender draws a bar there */
+  holds?: [number, number][];
+}
+
+/** A line in the list at the left of the Timeline or of the Graph Editor. The names in the list are those of Blender. */
+export interface ChannelRow extends Diamonds {
+  name: string;
+  /** how far it is indented */
+  depth: number;
+  /** the state of its arrow. A single value, such as "Z Location", has none */
+  open?: boolean;
+  /** the axis of a single value, which gives the color */
+  axis?: "x" | "y" | "z";
+  /** its name is selected */
+  lit?: true;
+  /** its curve is hidden */
+  hidden?: true;
+  /** what of the line the learner clicks in the step */
+  point?: "arrow" | "name";
+}
+
+/**
+ * The editor under the 3D viewport. That is the Timeline, or with `graph` on the step the Graph Editor, which has no
+ * fields for the frames. Without `rows` the Timeline has one line, which stands for everything that is selected.
+ */
+export interface TimelinePicture extends Diamonds {
+  keys: number[];
+  /** where the playhead is. With a clip it is left out, because then it moves */
+  frame?: number;
+  start?: number;
+  end?: number;
+  rows?: ChannelRow[];
+  /** what the learner uses in the step. A number is the diamond at that frame */
+  point?: ("start" | "end" | "frame" | "playhead" | "view" | number)[];
+}
+
 export interface Step {
   id: string;
   text: string;
@@ -99,6 +139,8 @@ export interface Step {
   outliner?: OutlinerRow[];
   /** the Shader Editor when the step is done, for a step in the Shading workspace */
   nodes?: NodePicture;
+  /** the Timeline or the Graph Editor when the step is done; the page shows it under the model */
+  timeline?: TimelinePicture;
 }
 
 /** One thing the learner does to make a part. What it leaves out stays as the action before left it. */

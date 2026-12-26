@@ -21,7 +21,8 @@
       "mode": "object",
       "select": ["coin"],
       "active": "coin",
-      "clip": "stutter"
+      "clip": "stutter",
+      "timeline": { "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [1, 25, 49], "point": ["end"] }
     },
     {
       "id": "s2",
@@ -32,7 +33,16 @@
       "select": ["coin"],
       "active": "coin",
       "clip": "stutter",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 25, 49],
+        "selected": [1, 25, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": false }
+        ]
+      }
     },
     {
       "id": "s3",
@@ -44,7 +54,22 @@
       "select": ["coin"],
       "active": "coin",
       "clip": "stutter",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 49],
+        "selected": [1, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true, "point": "arrow" },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "hidden": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "lit": true, "point": "name" }
+        ]
+      }
     },
     {
       "id": "s4",
@@ -56,7 +81,22 @@
       "select": ["coin"],
       "active": "coin",
       "clip": "even",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 49],
+        "selected": [1, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "hidden": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "lit": true }
+        ]
+      }
     },
     {
       "id": "s5",
@@ -68,7 +108,22 @@
       "select": ["coin"],
       "active": "coin",
       "clip": "hill",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 25, 49],
+        "selected": [1, 25, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true, "point": "name" },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "hidden": true }
+        ]
+      }
     },
     {
       "id": "s6",
@@ -80,7 +135,23 @@
       "select": ["coin"],
       "active": "coin",
       "clip": "bounce",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 25, 49],
+        "selected": [1, 49],
+        "point": [1, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "hidden": true }
+        ]
+      }
     },
     {
       "id": "s7",
@@ -92,7 +163,23 @@
       "select": ["coin"],
       "active": "coin",
       "clip": "high",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 25, 49],
+        "selected": [25],
+        "point": [25],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "hidden": true }
+        ]
+      }
     },
     {
       "id": "s8",
@@ -104,7 +191,22 @@
       "select": ["coin"],
       "active": "coin",
       "clip": "hang",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 25, 49],
+        "selected": [25],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "hidden": true }
+        ]
+      }
     }
   ],
   "hotspots": [

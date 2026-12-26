@@ -6,6 +6,7 @@ A pose is what `rigging.complete` takes: how far some bones move, and how they t
 import bpy
 
 import animating
+import facts
 import rigging
 
 CHANNELS = ("location", "rotation_quaternion", "scale")
@@ -51,6 +52,26 @@ def new_action(rig, name: str):
     return data.action
 
 
+def enter_pose_mode(rig):
+    """A click on the rig, and Ctrl + Tab."""
+    facts.click(rig)
+    bpy.ops.object.mode_set(mode="POSE")
+
+
+def pick_bones(rig, *names):
+    """A click on a bone, and Shift + clicks on more. Without names it is A: all of them."""
+    for bone in rig.pose.bones:
+        bone.select = not names or bone.name in names
+
+
+def set_key(rig, frame: int, spec: dict, fresh=False):
+    """The learner goes to a frame, sets a pose, and presses A and I. With `fresh`, the pose starts from the rest pose."""
+    bpy.context.scene.frame_set(frame)
+    (pose if fresh else change)(rig, **spec)
+    pick_bones(rig)
+    animating.insert_key()
+
+
 BREATH = {"moves": [("Hips", (0, 0, -0.04))], "turns": [("Chest", "X", 5), ("Upper Arm.L", "Y", 4), ("Upper Arm.R", "Y", -4)]}
 
 
@@ -75,7 +96,8 @@ def idle(rig, stance=rigging.STANCE, breath=BREATH, middle=25, last=49, flame=(1
 
 
 def kit() -> list:
-    """What a starter file needs: the body, its rig and what hangs on it."""
+    """What a starter file needs: the body, its rig and what hangs on it. All bones are selected, because the Timeline shows the keyframes of no others, even in Object Mode."""
+    pick_bones(bpy.data.objects["Rig"])
     return [bpy.data.objects[name] for name in ("Fighter", "Rig", "Sword", "Shield")]
 
 

@@ -18,7 +18,8 @@
       "model": "rest",
       "mode": "object",
       "select": ["crystal", "pedestal"],
-      "active": "crystal"
+      "active": "crystal",
+      "timeline": { "frame": 1, "start": 1, "end": 250, "keys": [] }
     },
     {
       "id": "s2",
@@ -26,7 +27,8 @@
       "model": "rest",
       "mode": "object",
       "select": ["crystal", "pedestal"],
-      "active": "crystal"
+      "active": "crystal",
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [], "point": ["end"] }
     },
     {
       "id": "s3",
@@ -36,7 +38,8 @@
       "model": "rest",
       "mode": "object",
       "select": ["crystal"],
-      "active": "crystal"
+      "active": "crystal",
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1], "selected": [1] }
     },
     {
       "id": "s4",
@@ -46,16 +49,18 @@
       "model": "up",
       "mode": "object",
       "select": ["crystal"],
-      "active": "crystal"
+      "active": "crystal",
+      "timeline": { "frame": 25, "start": 1, "end": 48, "keys": [1, 25], "selected": [25], "point": ["playhead"] }
     },
     {
       "id": "s5",
-      "text": "Drag the playhead slowly from 1 to 25 and back. The crystal goes along. You made only two keyframes, and Blender filled in the 23 frames between them. It even starts slowly and stops slowly. After frame 25 the crystal would jump down, because there is no way back yet.",
+      "text": "Drag the playhead slowly from 1 to 25 and back. The crystal goes along. You made only two keyframes, and Blender filled in the 23 frames between them. It even starts slowly and stops slowly. After frame 25 the crystal stays up. It would jump down when the animation starts again, because there is no way back yet.",
       "model": "rest",
       "mode": "object",
       "select": ["crystal"],
       "active": "crystal",
-      "clip": "rise"
+      "clip": "rise",
+      "timeline": { "start": 1, "end": 48, "keys": [1, 25], "selected": [25], "point": ["playhead"] }
     },
     {
       "id": "s6",
@@ -66,7 +71,8 @@
       "mode": "object",
       "select": ["crystal"],
       "active": "crystal",
-      "clip": "float"
+      "clip": "float",
+      "timeline": { "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [49], "point": ["playhead"] }
     },
     {
       "id": "s7",
@@ -76,7 +82,8 @@
       "mode": "object",
       "select": ["crystal"],
       "active": "crystal",
-      "clip": "float"
+      "clip": "float",
+      "timeline": { "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [49] }
     },
     {
       "id": "s8",
@@ -85,7 +92,8 @@
       "model": "higher",
       "mode": "object",
       "select": ["crystal"],
-      "active": "crystal"
+      "active": "crystal",
+      "timeline": { "frame": 25, "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [25] }
     },
     {
       "id": "s9",
@@ -96,7 +104,8 @@
       "mode": "object",
       "select": ["crystal"],
       "active": "crystal",
-      "clip": "float_high"
+      "clip": "float_high",
+      "timeline": { "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [25] }
     }
   ],
   "hotspots": [

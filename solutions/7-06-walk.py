@@ -54,8 +54,10 @@ STAGES = {
     "contact": lambda: posed(acting.CONTACT),
     "passing": lambda: posed(acting.PASSING),
     "other": lambda: posed(acting.flipped(acting.CONTACT)),
+    "other_passing": lambda: posed(acting.flipped(acting.PASSING)),
     "down": lambda: posed(acting.DOWN),
     "up": lambda: posed(acting.UP),
+    "other_up": lambda: posed(acting.flipped(acting.UP)),
     "own": lambda: acting.pose(rigging.complete(plan=fighter.BRUTE), **HEAVY[0][1]),
 }
 CLIPS = {"rough": ("contact", lambda: play(step=ROUGH), 1, 25, 24), "walk": ("contact", play, 1, 25, 24), "answer": ("own", own, 1, 33, 32)}
@@ -147,5 +149,48 @@ def prove_facts(_lesson):
     return lines
 
 
+def prove_timeline(lesson):
+    """Does the steps with Blender's own keys and compares the Timeline of each."""
+    step, rig = animating.Following(lesson), bpy.data.objects["Rig"]
+    acting.enter_pose_mode(rig)
+    bpy.context.scene.frame_end = 24
+    rig.animation_data.action = None
+    acting.pick_bones(rig)
+    acting.pose(rig)
+    step.at("s1")
+    acting.pose(rig, **acting.CONTACT)
+    step.at("s2")
+    animating.insert_key(1)
+    step.at("s3")
+    rig.animation_data.action.name = "Walk"
+
+    def flip(frame, to):
+        """Ctrl + C at one frame, then Shift + Ctrl + V and I at another."""
+        bpy.context.scene.frame_set(frame)
+        with facts.in_viewport():
+            bpy.ops.pose.copy()
+            bpy.context.scene.frame_set(to)
+            bpy.ops.pose.paste(flipped=True)
+        animating.insert_key()
+
+    acting.set_key(rig, 7, acting.PASSING, fresh=True)
+    step.at("s4")
+    flip(1, 13)
+    step.at("s5")
+    flip(7, 19)
+    step.at("s5b")
+    animating.copy_diamond(1, 24)
+    step.at("s6")
+    acting.set_key(rig, 4, acting.DOWN, fresh=True)
+    step.at("s7")
+    acting.set_key(rig, 10, acting.UP, fresh=True)
+    step.at("s8")
+    flip(4, 16)
+    flip(10, 22)
+    step.at("s8b")
+    step.at("s9")
+    return step.done()
+
+
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(1_100_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), prove_timeline(lesson)], {}, limits=(1_100_000, 0), near=0.02)

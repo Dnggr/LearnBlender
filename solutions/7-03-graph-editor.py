@@ -143,8 +143,10 @@ def export(path):
     show.ways["low"] = {"top": ["turn_7", "turn_13", "turn_19"]}
     clips = (("stutter", {}, SPIN), ("even", {"even": True}, SPIN), ("hill", {"even": True}, HOP), ("bounce", {"even": True, "bounce": True}, HOP),
              ("high", {"even": True, "bounce": True, "higher": True}, HOP), ("hang", {"even": True, "bounce": True, "higher": True, "hang": True}, HOP))  # fmt: skip
+    # Before the first Shift + H, the Graph Editor draws them all.
+    every = [(channel, axis) for channel in ("location", "rotation_euler") for axis in "XYZ"]
     for name, done, channel in clips:
-        show.clip(name, "low", lambda done=done: coin(**done), FIRST, LAST, end=END, obj="Coin", graph=[channel])
+        show.clip(name, "low", lambda done=done: coin(**done), FIRST, LAST, end=END, obj="Coin", graph=every if name == "stutter" else [channel])
     with show.second_scene():
         show.clip("saw", "saw", saw, 1, BACK, end=BACK - 1, obj="Saw", graph=[SLIDE], true_to=0.015)
     show.write(path)
@@ -209,5 +211,42 @@ def names(operator: str) -> list:
     return [item.name for item in getattr(getattr(bpy.ops, group), name).get_rna_type().properties["type"].enum_items]
 
 
+def prove_timeline(lesson):
+    """Does the steps with Blender's own keys and compares the Timeline and the Graph Editor of each."""
+    step = animating.Following(lesson)
+    obj = bpy.data.objects["Coin"]
+    facts.click(obj)
+    bpy.context.scene.frame_end = END
+    step.at("s1")
+    with animating.graph_editor():
+        step.at("s2")
+        group = animating.curve_of(obj, *SPIN).group
+
+        def only(channel):
+            """The arrow, a click on the name of a channel, and Shift + H."""
+            group.show_expanded_graph = True
+            for curve in animating.curves_of(obj):
+                curve.select = curve == animating.curve_of(obj, *channel)
+            bpy.ops.graph.hide(unselected=True)
+
+        only(SPIN)
+        step.at("s3")
+        bpy.ops.graph.select_all(action="SELECT")
+        bpy.ops.graph.interpolation_type(type="LINEAR")
+        step.at("s4")
+        bpy.ops.graph.reveal()
+        only(HOP)
+        step.at("s5")
+        animating.select_keys(obj, HOP, frames=(FIRST, LAST))
+        bpy.ops.graph.handle_type(type="VECTOR")
+        step.at("s6")
+        animating.select_keys(obj, HOP, frames=(MIDDLE,))
+        bpy.ops.transform.translate(value=(0, MORE, 0))
+        step.at("s7")
+        bpy.ops.transform.resize(value=(1.5, 1, 1))
+        step.at("s8")
+    return step.done()
+
+
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(900_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), prove_timeline(lesson)], {}, limits=(900_000, 0), near=0.02)

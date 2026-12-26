@@ -108,6 +108,42 @@ function nodeProblems(picture, where) {
   return problems;
 }
 
+const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+const FRAME_FIELDS = ["frame", "start", "end"];
+/** The problems in the picture of the Timeline or the Graph Editor under the model. */
+function timelineProblems({ timeline: picture, clip, graph }, where) {
+  const at = `${where}timeline`;
+  if (!isObject(picture)) return [`${at} must be an object`];
+  const problems = [];
+  const diamonds = ({ keys = [], selected = [], holds = [] }, line) => {
+    const inOrder = Array.isArray(keys) && keys.every((frame, i) => Number.isInteger(frame) && (i === 0 || frame > keys[i - 1]));
+    if (!inOrder) return problems.push(`${line}.keys must be whole frames in order`);
+    if (!Array.isArray(selected) || !selected.every((frame) => keys.includes(frame))) problems.push(`${line}.selected must be some of its keys`);
+    if (!Array.isArray(holds) || !holds.every((hold) => Array.isArray(hold) && hold.length === 2 && keys.includes(hold[0]) && keys[keys.indexOf(hold[0]) + 1] === hold[1])) problems.push(`${line}.holds must each go from a key to the next one`);
+  };
+  if (!Array.isArray(picture.keys)) problems.push(`${at}.keys must be a list`);
+  diamonds(picture, at);
+  if (graph) {
+    if (FRAME_FIELDS.some((key) => picture[key] !== undefined)) problems.push(`${at}: the Graph Editor has no fields for the frames`);
+    if (!picture.rows) problems.push(`${at}.rows is missing, and the Graph Editor has its list at the left`);
+  } else {
+    if (!(Number.isInteger(picture.start) && Number.isInteger(picture.end) && picture.start < picture.end)) problems.push(`${at} needs a start and an end after it`);
+    if (clip === undefined ? !Number.isInteger(picture.frame) : picture.frame !== undefined) problems.push(`${at}.frame must be a whole frame, and with a clip it must be left out`);
+  }
+  if (picture.rows !== undefined && !(Array.isArray(picture.rows) && picture.rows.length > 0)) problems.push(`${at}.rows must be a list of lines, or left out`);
+  else
+    picture.rows?.forEach((row, index) => {
+      const line = `${at}.rows[${index}]`;
+      if (!isText(row?.name) || !Number.isInteger(row.depth) || row.depth < 0) return problems.push(`${line} needs a name and a depth`);
+      if ((row.axis === undefined) !== (typeof row.open === "boolean") || !["x", "y", "z", undefined].includes(row.axis)) problems.push(`${line} needs an axis, or open as true or false`);
+      if (![undefined, "arrow", "name"].includes(row.point) || (row.point === "arrow" && row.axis)) problems.push(`${line}.point must be its arrow, if it has one, or its name`);
+      diamonds(row, line);
+    });
+  const spots = [...(graph ? [] : ["start", "end", "frame", "playhead", "view"]), ...(Array.isArray(picture.keys) ? picture.keys : [])];
+  if (picture.point !== undefined && !(Array.isArray(picture.point) && picture.point.every((spot) => spots.includes(spot)))) problems.push(`${at}.point is not in the picture`);
+  return problems;
+}
+
 /** The problems in the actions that make a part. `validateLessonBuild` checks the shapes and groups they name. */
 function makeProblems(make) {
   if (!Array.isArray(make) || make.length < 1 || make.length > MAX_ACTIONS) {
@@ -220,6 +256,7 @@ export function validateLesson(lesson) {
     optionalRender(step?.render, `${where}render`);
     if (step?.outliner !== undefined) problems.push(...outlinerProblems(step.outliner, where));
     if (step?.nodes !== undefined) problems.push(...nodeProblems(step.nodes, where));
+    if (step?.timeline !== undefined) problems.push(...timelineProblems(step, where));
     optionalClip(step, where);
     if (step?.selectMode !== undefined && !SELECT_MODES.includes(step.selectMode)) {
       problems.push(`${where}selectMode must be one of: ${SELECT_MODES.join(", ")}`);
@@ -379,7 +416,6 @@ function paintProblem(paint) {
  * `parseBuild` in web/src/lib/build.ts checks the same rules in the browser.
  */
 export function validateBuild(build) {
-  const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
   if (!isObject(build)) return ["build must be a JSON object"];
   const problems = [];
   if (build.v !== 1) problems.push("v must be 1");
@@ -745,6 +781,19 @@ export function validateLessonBuild(lesson, build) {
     else if (graph && !clip.curves) problems.push(`${where} is ${JSON.stringify(name)}, which has no curves for a graph`);
   };
 
+  /** While a clip plays, its playhead runs over the picture of the Timeline, so both must have the same frames. */
+  const requireSameFrames = ({ timeline, clip: name, graph }, where) => {
+    const clip = Object.hasOwn(build.clips ?? {}, name) ? build.clips[name] : null;
+    if (!timeline || !clip) return;
+    const [first, last] = [clip.frames[0][0], clip.frames.at(-1)[0]];
+    if (!graph && (timeline.start !== first || timeline.end !== (clip.end ?? last))) problems.push(`${where}timeline goes from ${timeline.start} to ${timeline.end}, and its clip from ${first} to ${clip.end ?? last}`);
+    if (!graph) return;
+    const drawn = clip.curves?.map(({ label }) => label) ?? [];
+    const shown = timeline.rows.filter((row) => row.axis && !row.hidden).map(({ name: label }) => label);
+    const missing = shown.filter((label) => !drawn.includes(label));
+    if (missing.length > 0) problems.push(`${where}timeline shows ${missing.join(", ")}, and its clip has no such curve`);
+  };
+
   requireShape(lesson.goal.model, "goal.model");
   requireClip(lesson.goal.clip, lesson.goal.model, "goal.clip", lesson.goal.graph);
   requireClip(lesson.exerciseClip, lesson.exerciseModel, "exerciseClip");
@@ -753,6 +802,7 @@ export function validateLessonBuild(lesson, build) {
     const where = `step "${step.id}": `;
     requireShape(step.model, `${where}model`);
     requireClip(step.clip, step.model, `${where}clip`, step.graph);
+    requireSameFrames(step, where);
     if (!MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${MODES.join(", ")}`);
     requireCloseup(step.closeup, where, false);
     requireInwards(step.inwards, where, false);

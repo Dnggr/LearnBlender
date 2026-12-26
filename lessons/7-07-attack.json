@@ -19,7 +19,8 @@
       "menu": "Pose > Animation > Insert Keyframe",
       "model": "guard",
       "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "timeline": { "frame": 1, "start": 1, "end": 33, "keys": [1], "selected": [1], "point": ["end"] }
     },
     {
       "id": "s2",
@@ -27,7 +28,8 @@
       "key": "Shift + D",
       "model": "guard",
       "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "timeline": { "frame": 1, "start": 1, "end": 33, "keys": [1, 33], "selected": [33], "holds": [[1, 33]], "point": [1] }
     },
     {
       "id": "s3",
@@ -47,7 +49,8 @@
         "upper_arm_r_tip",
         "hand_r",
         "hand_r_tip"
-      ]
+      ],
+      "timeline": { "frame": 9, "start": 1, "end": 33, "keys": [1, 9, 33], "selected": [9], "point": ["playhead"] }
     },
     {
       "id": "s4",
@@ -72,7 +75,8 @@
         "hand_r",
         "hand_r_tip"
       ],
-      "view": "right"
+      "view": "right",
+      "timeline": { "frame": 12, "start": 1, "end": 33, "keys": [1, 9, 12, 33], "selected": [12], "point": ["playhead"] }
     },
     {
       "id": "s5",
@@ -81,7 +85,8 @@
       "model": "guard",
       "mode": "pose",
       "select": [],
-      "clip": "stiff"
+      "clip": "stiff",
+      "timeline": { "start": 1, "end": 33, "keys": [1, 9, 12, 33], "selected": [12] }
     },
     {
       "id": "s6",
@@ -101,7 +106,8 @@
         "upper_arm_r_tip",
         "hand_r",
         "hand_r_tip"
-      ]
+      ],
+      "timeline": { "frame": 15, "start": 1, "end": 33, "keys": [1, 9, 12, 15, 33], "selected": [15], "point": ["playhead"] }
     },
     {
       "id": "s7",
@@ -110,7 +116,8 @@
       "model": "guard",
       "mode": "pose",
       "select": [],
-      "clip": "attack"
+      "clip": "attack",
+      "timeline": { "start": 1, "end": 33, "keys": [1, 9, 12, 15, 21, 33], "selected": [21], "holds": [[15, 21]], "point": [15] }
     }
   ],
   "hotspots": [

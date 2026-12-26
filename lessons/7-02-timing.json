@@ -20,7 +20,8 @@
       "mode": "object",
       "select": ["chest", "lid", "lock", "gold"],
       "active": "chest",
-      "clip": "slow"
+      "clip": "slow",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 49], "selected": [1, 49], "point": ["end"] }
     },
     {
       "id": "s2",
@@ -30,7 +31,8 @@
       "mode": "object",
       "select": ["lid"],
       "active": "lid",
-      "clip": "fast"
+      "clip": "fast",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 13], "selected": [13], "point": [13] }
     },
     {
       "id": "s3",
@@ -40,7 +42,8 @@
       "model": "over",
       "mode": "object",
       "select": ["lid"],
-      "active": "lid"
+      "active": "lid",
+      "timeline": { "frame": 13, "start": 1, "end": 96, "keys": [1, 13], "selected": [13], "point": ["playhead"] }
     },
     {
       "id": "s4",
@@ -51,7 +54,8 @@
       "mode": "object",
       "select": ["lid"],
       "active": "lid",
-      "clip": "heavy"
+      "clip": "heavy",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 13, 19], "selected": [19], "point": ["playhead"] }
     },
     {
       "id": "s5",
@@ -61,7 +65,8 @@
       "mode": "object",
       "select": ["lid"],
       "active": "lid",
-      "clip": "held"
+      "clip": "held",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 13, 19, 61], "selected": [61], "holds": [[19, 61]], "point": [19] }
     },
     {
       "id": "s6",
@@ -71,7 +76,8 @@
       "mode": "object",
       "select": ["lid"],
       "active": "lid",
-      "clip": "shut"
+      "clip": "shut",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 13, 19, 61, 69], "selected": [69], "holds": [[19, 61]], "point": [1] }
     },
     {
       "id": "s7",
@@ -81,7 +87,8 @@
       "mode": "object",
       "select": ["lid"],
       "active": "lid",
-      "clip": "twice"
+      "clip": "twice",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 7, 10, 31, 35], "selected": [1, 7, 10, 31, 35], "holds": [[10, 31]] }
     },
     {
       "id": "s8",
@@ -92,7 +99,8 @@
       "mode": "object",
       "select": ["lid"],
       "active": "lid",
-      "clip": "shut"
+      "clip": "shut",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 13, 19, 61, 69], "selected": [1, 13, 19, 61, 69], "holds": [[19, 61]] }
     }
   ],
   "hotspots": [

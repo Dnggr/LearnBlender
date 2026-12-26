@@ -143,8 +143,8 @@ def export(path):
     show.shape("open", lambda: standing(OPEN))
     show.way("closed", "over", lambda part: standing(OVER * part), 0.2, 0.4, 0.6, 0.8)
     show.way("open", "closed", lambda part: standing(OPEN * (1 - part)), 0.2, 0.4, 0.6, 0.8)
-    for name, keys, last in (("slow", SLOW, 73), ("fast", FAST, 49), ("heavy", HEAVY, 49), ("held", HELD, 61), ("shut", SHUT, END), ("twice", TWICE, END)):
-        show.clip(name, "closed", lambda keys=keys: chest(keys), 1, last, obj="Lid")
+    for name, keys in (("slow", SLOW), ("fast", FAST), ("heavy", HEAVY), ("held", HELD), ("shut", SHUT), ("twice", TWICE)):
+        show.clip(name, "closed", lambda keys=keys: chest(keys), 1, END, obj="Lid")
     with show.second_scene():
         show.clip("trap", "spikes", spikes, 1, 76, end=75, obj="Spikes")
     show.write(path)
@@ -190,5 +190,41 @@ def prove_facts(_lesson):
     return lines
 
 
+def prove_timeline(lesson):
+    """Does the steps with Blender's own keys and compares the Timeline of each."""
+    step = animating.Following(lesson, {part: PARTS[part] for part in ("chest", "lid", "lock", "gold")})
+    scene, lid = bpy.context.scene, bpy.data.objects["Lid"]
+
+    def turn(frame, degrees):
+        scene.frame_set(frame)
+        lid.rotation_euler.x += math.radians(degrees)
+        animating.insert_key()
+
+    scene.frame_end = END
+    step.at("s1")
+    facts.click(lid)
+    animating.pick(49)
+    animating.slide(-36)
+    step.at("s2")
+    turn(13, -20)
+    step.at("s3")
+    turn(19, 20)
+    step.at("s4")
+    animating.copy_diamond(19, 42)
+    step.at("s5")
+    animating.copy_diamond(1, 68)
+    step.at("s6")
+    scene.frame_set(1)
+    with animating.over_timeline():
+        bpy.ops.action.select_all(action="SELECT")
+        bpy.ops.transform.transform(mode="TIME_SCALE", value=(0.5, 0, 0, 0))
+    step.at("s7")
+    # Without a window there is no Ctrl + Z, so the other way round.
+    with animating.over_timeline():
+        bpy.ops.transform.transform(mode="TIME_SCALE", value=(2, 0, 0, 0))
+    step.at("s8")
+    return step.done()
+
+
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(280_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), prove_timeline(lesson)], {}, limits=(280_000, 0), near=0.02)

@@ -18,7 +18,8 @@
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
+      "active": "rig",
+      "timeline": { "frame": 1, "start": 1, "end": 250, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49] }
     },
     {
       "id": "s2",
@@ -27,7 +28,8 @@
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
+      "active": "rig",
+      "timeline": { "frame": 1, "start": 1, "end": 33, "keys": [1, 9, 12, 15, 21, 33], "selected": [1, 9, 12, 15, 21, 33], "holds": [[15, 21]], "point": ["end"] }
     },
     {
       "id": "s3",
@@ -36,7 +38,8 @@
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
+      "active": "rig",
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49] }
     },
     {
       "id": "s4",
@@ -45,7 +48,8 @@
       "menu": "Pose > Animation > Insert Keyframe",
       "model": "guard",
       "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "timeline": { "frame": 1, "start": 1, "end": 16, "keys": [1, 16], "selected": [16], "holds": [[1, 16]], "point": [1, "end"] }
     },
     {
       "id": "s5",
@@ -68,7 +72,8 @@
         "upper_arm_l",
         "upper_arm_l_tip"
       ],
-      "view": "right"
+      "view": "right",
+      "timeline": { "frame": 4, "start": 1, "end": 16, "keys": [1, 4, 16], "selected": [4], "point": ["playhead"] }
     },
     {
       "id": "s6",
@@ -78,7 +83,8 @@
       "mode": "pose",
       "select": [],
       "view": "right",
-      "clip": "reaction"
+      "clip": "reaction",
+      "timeline": { "start": 1, "end": 16, "keys": [1, 4, 16], "selected": [4] }
     },
     {
       "id": "s7",
@@ -90,12 +96,13 @@
     },
     {
       "id": "s8",
-      "text": "Save the file under a new name, for example fighter_animated. Choose Idle first, so that the file opens with it.",
+      "text": "Save the file under a new name, for example fighter_animated. Choose Idle first and set End to 48, so that the file opens with it.",
       "key": "Shift + Ctrl + S",
       "menu": "File > Save As...",
       "model": "guard",
       "mode": "pose",
-      "select": []
+      "select": [],
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49], "point": ["end"] }
     }
   ],
   "hotspots": [
