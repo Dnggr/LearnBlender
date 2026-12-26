@@ -8,6 +8,7 @@ never write there.
 import itertools
 import math
 import os
+import re
 from collections.abc import Callable, Iterable
 from contextlib import contextmanager
 from typing import NamedTuple
@@ -131,7 +132,14 @@ def ground_contacts(context, name: str, count: int, tolerance: float = 0.01) -> 
         return Fault(f"Rests on {places}, needs {count}", mesh_at(obj, bm, touching))
 
 
-def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) -> Result:
+def top_coverage(
+    context,
+    name: str,
+    at_most: float,
+    min_height: float = 0.0,
+    along_long_side: bool = False,
+    tolerance: float = 0.01,
+) -> Result:
     """Limit how much of the object, seen from above, is at its highest level.
 
     A flat table top is all at one height, so it covers 100%. With a backrest,
@@ -140,6 +148,10 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
 
     The limit has a slack of 0.1%, so rounding errors, which change when the
     object is rotated, can't decide a shape that is exactly at the limit.
+
+    With `min_height` the highest part must rise that many metres above the next level,
+    as in top_parts. With `along_long_side` it must run along a long side of the object
+    and not along a short one.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
@@ -163,6 +175,11 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
         if total == 0:
             return False, f'"{name}" has no faces that point up'
         if top / total <= at_most + 0.001:
+            rise = _top_rise(obj, bm, tolerance) if min_height else None
+            if rise is not None and rise < min_height - tolerance:
+                return Fault(f"The highest part rises only {rise:.2f} m, needs at least {min_height:g} m", mesh_at(obj, bm, at_the_top))
+            if along_long_side and _along_short_side(obj, bm, at_the_top):
+                return Fault("The highest part runs along a short side, not along a long one", mesh_at(obj, bm, at_the_top))
             return OK
         # Rounded up and down, so the first number is always the larger one. The
         # 0.01 keeps a rounding error from turning 25% into 26%, or 29% into 28%.
@@ -173,6 +190,22 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
             f"needs {limit}% or less",
             mesh_at(obj, bm, at_the_top),
         )
+
+
+def _along_short_side(obj, bm, at_the_top: list) -> bool:
+    """Whether these faces run along the short sides of the object, by its own X and Y.
+
+    An object that is about as wide as it is long has no long side, so the answer is no.
+    """
+
+    def extent(verts, axis):
+        places = [vert.co[axis] * abs(obj.matrix_world.to_scale()[axis]) for vert in verts]
+        return max(places) - min(places)
+
+    whole = {vert for vert in bm.verts if vert.link_faces}
+    top = {vert for face in at_the_top for vert in face.verts}
+    short, long = sorted((0, 1), key=lambda axis: extent(whole, axis))
+    return extent(whole, long) > 1.2 * extent(whole, short) and extent(top, short) > extent(top, long)
 
 
 def top_parts(
@@ -3191,6 +3224,8 @@ def file_beside(context, file: str) -> Result:
 def file_objects(context, file: str, has: list[str] | None = None, lacks: list[str] | None = None) -> Result:
     """The file with this name, beside the open file, must hold the objects in `has` and none of those in `lacks`.
 
+    A name in `lacks` also counts when it is spelled with other capital letters or has a number like .001.
+
     Only the names of its objects are read. The open file itself can't be looked at this
     way, and what is on the screen may differ from what is on the disk.
     """
@@ -3210,9 +3245,15 @@ def file_objects(context, file: str, has: list[str] | None = None, lacks: list[s
         if wanted not in objects:
             return False, f'"{name}" has no object named "{wanted}"'
     for unwanted in lacks or []:
-        if unwanted in objects:
-            return False, f'"{name}" already has an object named "{unwanted}"'
+        for found_name in sorted(objects):
+            if _bare_name(found_name) == _bare_name(unwanted):
+                return False, f'"{name}" already has an object named "{found_name}"'
     return OK
+
+
+def _bare_name(name: str) -> str:
+    """The name without the number Blender adds, its capital letters and the spaces round it: "barrel.001 " is a barrel too."""
+    return re.sub(r"\.\d{3,}$", "", name.strip()).casefold()
 
 
 _FILE_RULES = {

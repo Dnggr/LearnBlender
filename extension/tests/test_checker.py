@@ -68,6 +68,18 @@ class CheckerTests(unittest.TestCase):
             "The highest part covers 100% of the object seen from above, needs 20% or less",
         )
 
+    def test_real_lesson_backrest_on_a_short_side(self):
+        for turn in (0, 0.6, 1.5, 2.2):
+            with self.subTest(turn):
+                scenes.reset()
+                scenes.make_bench(backrest="short side", rotation_z=turn)
+                self.assert_only_failure("top_coverage", "The highest part runs along a short side, not along a long one")
+
+    def test_real_lesson_low_backrest(self):
+        # 0.06 typed in place of 0.6.
+        scenes.make_bench(height=0.06)
+        self.assert_only_failure("top_coverage", "The highest part rises only 0.06 m, needs at least 0.3 m")
+
     def test_real_lesson_both_edges_raised(self):
         for turn in (0, 0.6, 1.5, 2.2):
             with self.subTest(turn):
