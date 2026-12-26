@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
 import facts  # noqa: E402
 import fighter  # noqa: E402
+import growing  # noqa: E402
 import sculpting  # noqa: E402
 import studio  # noqa: E402
 from replay import Replay, choose, cut  # noqa: E402
@@ -117,10 +118,9 @@ def export(path):
     # The lines of Ctrl + R are there before the mirror, so they are in both halves.
     mesh, loops = layers.mesh(), {}
     level = high / 2
-    rows = [pair for line in range(1, 4) for pair in grown.loops(lambda at: abs(at.z - (low + line * level)) < 0.001)]
-    for name, pairs in (("rows", rows), ("ring", grown.loops(lambda at: abs(at.y) < 0.001))):
-        both_halves = {tuple(vert + half for vert in pair) for pair in pairs for half in (0, len(block))}
-        loops[name] = [edge.index for edge in mesh.edges if tuple(sorted(edge.vertices)) in both_halves]
+    rows = growing.loops(grown, *(lambda at, line=line: abs(at.z - (low + line * level)) < 0.001 for line in range(1, 4)))
+    for name, pairs in (("rows", rows), ("ring", growing.loops(grown, lambda at: abs(at.y) < 0.001))):
+        loops[name] = growing.edge_numbers(mesh, {tuple(vert + half for vert in pair) for pair in pairs for half in (0, len(block))})
     common.export_build(
         path, mesh, shapes, layers.groups,
         by_modifier={name: copies for name in ("mirrored", *MIRRORED, "red", "dressed", "finished")},

@@ -3,19 +3,22 @@
 Run it with `node scripts/run-blender.mjs solutions/5-05-hands.py`, then `npm run sync`.
 """
 
-import math
+import json
 import sys
 from pathlib import Path
 
+import bmesh
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+import growing  # noqa: E402
 import hands  # noqa: E402
 import sculpting  # noqa: E402
 import studio  # noqa: E402
+from replay import Replay, choose, cut  # noqa: E402
 
 LESSON_ID = "5-05-hands"
 
@@ -40,11 +43,22 @@ def export(path):
     layers.add("hand", hand, plan.groups, core=(0, 0, 0.5))
     layers.add("glove", glove, core=(0, 0, 0.5))
     layers.add("skin", skin, core=(0, 0, 0.5))
-    shapes = {stage: layers.shape(hand=plan.positions(stage)) for stage in plan.stages if stage != "done"}
+    shapes = {stage: layers.shape(hand=plan.positions(stage)) for stage in plan.stages if stage not in ("bone0", "bone1", "done")}
+    # The same block as the cube of a new file.
+    wide, deep, high = (hands.HAND[size] for size in ("wide", "deep", "high"))
+    shapes["start"] = layers.shape(hand=[(2 * x / wide, 2 * y / deep, 2 * z / high - 1) for x, y, z in plan.positions("block")])
     shapes["hand"] = layers.shape(hand=True)
+    shapes["rounded"] = layers.shape(skin=True)
     shapes["smooth"] = layers.shape(skin=True)
     shapes["glove"] = layers.shape(glove=True)
-    common.export_build(path, layers.mesh(), shapes, layers.groups, smooth=["smooth"], clay=["smooth"])
+    mesh = layers.mesh()
+
+    def lines(axis, count, first, size):
+        """The lines that Ctrl + R puts across the block in even places."""
+        return growing.edge_numbers(mesh, growing.loops(plan, *(lambda at, place=first + size * number / count: abs(at[axis] - place) < 0.001 for number in range(1, count))))
+
+    loops = {"upright_lines": lines(0, hands.HAND["columns"], -wide / 2, wide), "level_lines": lines(2, hands.HAND["rows"], 0, high)}
+    common.export_build(path, mesh, shapes, layers.groups, smooth=["smooth"], clay=["smooth"], edge_groups=loops, apart=["start"])
 
 
 def exercise(change=None, **other):
@@ -117,82 +131,65 @@ def prove_checks(lesson):
     return proofs
 
 
-def replay():
-    """The steps with their typed numbers, run with Blender's own tools. They must give the hand of the viewer."""
+def prove_steps(lesson):
+    """The steps from the cube of a new file to the smooth hand, with the keys and numbers of their texts."""
+    build = json.loads((common.repo_root() / "lessons" / "assets" / LESSON_ID / "build.json").read_text())
     common.reset_scene()
     bpy.ops.mesh.primitive_cube_add()
-    obj = bpy.context.object
-    bpy.ops.object.mode_set(mode="EDIT")
-    bpy.ops.transform.resize(value=(0.5, 0.5, 0.5))
-    bpy.ops.transform.resize(value=(1, 0.3, 1))
-    bpy.ops.transform.translate(value=(0, 0, 0.5))
+    replay = Replay(lesson, build)
 
-    def bisect(axis, places):
-        for place in places:
-            bpy.ops.mesh.select_all(action="SELECT")
-            bpy.ops.mesh.bisect(plane_co=[place if number == axis else 0 for number in range(3)], plane_no=[1 if number == axis else 0 for number in range(3)])
+    def name():
+        bpy.context.object.name = "Hand"
 
-    # A loop cut needs a window. Cuts at even places are the same.
-    bisect(0, (-0.25, 0, 0.25))
-    bisect(2, (1 / 3, 2 / 3))
+    def along(axis):
+        return lambda edge: abs((edge.verts[0].co - edge.verts[1].co)[axis]) > 0.1
 
-    def choose(test):
-        bpy.ops.mesh.select_all(action="DESELECT")
-        bpy.ops.mesh.select_mode(type="FACE")
+    def click(test):
+        def clicked():
+            bpy.context.object.update_from_editmode()
+            bpy.ops.mesh.select_mode(type="FACE")
+            choose(lambda face: test(face.calc_center_median(), face.normal))
+        return clicked
+
+    def finger(*columns):
+        """The upper end of these fingers, counted from the left."""
+        def highest(at, normal):
+            ends = {}
+            for face in bmesh.from_edit_mesh(bpy.context.object.data).faces:
+                middle = face.calc_center_median()
+                if face.normal.z > 0.99:
+                    column = next((number for number in range(4) if abs(middle.x + 0.375 - 0.25 * number) < 0.05 and abs(middle.y) < 0.05), None)
+                    ends[column] = max(ends.get(column, 0), middle.z)
+            return normal.z > 0.99 and any(abs(at.x + 0.375 - 0.25 * column) < 0.05 and abs(at.y) < 0.05 and at.z > ends[column] - 0.001 for column in columns)
+        return click(highest)
+
+    def pivot(kind):
+        def chosen():
+            bpy.context.scene.tool_settings.transform_pivot_point = kind
+        return chosen
+
+    def rounded():
         bpy.ops.object.mode_set(mode="OBJECT")
-        for face in obj.data.polygons:
-            face.select = bool(test(face.center, face.normal))
-        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.object.subdivision_set(level=2, relative=False)
 
-    top = {"high": 0.9}
-    choose(lambda at, _normal: at.z > top["high"])
-    bpy.ops.mesh.inset(thickness=0.02, use_individual=True)
-
-    def finger(column):
-        return lambda at, normal: normal.z > 0.99 and at.z > top["high"] and max(abs(at.x - (-0.375 + 0.25 * column)), abs(at.y)) < 0.05
-
-    for column, by in ((0, -0.12), (2, 0.06)):
-        choose(finger(column))
-        bpy.ops.transform.translate(value=(0, 0, by))
-    top["high"] = 0.8
-    # The border faces round the insets can be flat too, so take the inner ones only.
-    choose(lambda at, normal: any(finger(column)(at, normal) for column in range(4)))
-    for bone in (0.35, 0.3, 0.25):
-        bpy.ops.mesh.extrude_region_move(TRANSFORM_OT_translate={"value": (0, 0, bone)})
-    top["high"] = 1.6
-    for column, by in ((0, -0.12), (3, -0.04)):
-        choose(finger(column))
-        bpy.ops.transform.translate(value=(0, 0, by))
-    top["high"] = 1.5
-    for column in range(4):
-        choose(finger(column))
-        bpy.ops.transform.resize(value=(0.8, 0.8, 0.8))
-    choose(lambda at, normal: normal.x > 0.99 and at.z < 0.3 and at.x > 0.49)
-    bpy.ops.mesh.inset(thickness=0.03)
-    along = (math.cos(math.radians(45)), 0, math.sin(math.radians(45)))
-    bpy.ops.mesh.extrude_region_move(TRANSFORM_OT_translate={"value": (0.2, 0, 0)})
-    bpy.ops.transform.rotate(value=math.radians(-45), orient_axis="Y")
-    for bone in (0.35, 0.3):
-        bpy.ops.mesh.extrude_region_move(TRANSFORM_OT_translate={"value": [bone * part for part in along]})
-    bpy.ops.transform.resize(value=(0.8, 0.8, 0.8))
-    choose(lambda at, normal: normal.z < -0.99 and at.z < 0.01)
-    bpy.ops.transform.resize(value=(0.7, 1, 1))
-    bpy.ops.object.mode_set(mode="OBJECT")
-    return sorted(tuple(round(part, 4) + 0.0 for part in vert.co) for vert in obj.data.vertices)
+    replay.step(1, name).step(2, lambda: bpy.ops.object.mode_set(mode="EDIT"))
+    replay.step(3, lambda: cut(3, along(0))).step(4, lambda: cut(2, along(2)))
+    replay.step(5, finger(0, 1, 2, 3)).step(6, inset={"use_individual": True}).step(7, finger(0)).step(8, finger(2))
+    replay.step(9, finger(0, 1, 2, 3)).step(10).step(11, finger(0)).step(12, finger(3))
+    replay.step(13, finger(0, 1, 2, 3), pivot("INDIVIDUAL_ORIGINS"))
+    with facts.in_viewport():
+        replay.step(14)
+    replay.step(15, after=pivot("MEDIAN_POINT"))
+    replay.step(16, click(lambda at, normal: normal.x > 0.99 and at.z < 0.3))
+    for number in range(17, 21):
+        replay.step(number)
+    replay.step(21, click(lambda at, normal: normal.z < -0.99 and at.z < 0.01)).step(22)
+    replay.step(23, rounded).step(24, lambda: bpy.ops.object.shade_smooth())
+    return replay.line()
 
 
 def prove_facts(lesson):
     keys = facts.Keys()
-    made = replay()
-    planned = sorted(tuple(round(part, 4) + 0.0 for part in point) for point in hands.Hand(hands.HAND).build().points)
-    if len(made) != len(planned):
-        common.fail(f"the steps give {len(made)} points, not {len(planned)}")
-    left = list(planned)
-    for point in made:
-        near = min(left, key=lambda other: sum((a - b) ** 2 for a, b in zip(point, other)))
-        if max(abs(a - b) for a, b in zip(point, near)) > 0.001:
-            common.fail(f"the steps give a point at {point}, and the nearest one in the plan is {near}")
-        left.remove(near)
     text = " ".join(step["text"] for step in lesson["steps"])
     plan = hands.HAND
     for number in (*plan["bones"], *plan["thumb_bones"], plan["inset"], plan["thumb_inset"], plan["wrist"], plan["tip"], -0.12, 0.06, -0.04):
@@ -200,7 +197,7 @@ def prove_facts(lesson):
             common.fail(f"no step types {number:g}")
     faces = len(hands.Hand(plan).build().faces)
     return [
-        "the typed numbers give the hand of the viewer, with Blender's own Inset, Extrude, Move, Rotate and Scale",
+        prove_steps(lesson),
         facts.expect("faces of the hand", faces, 118),
         facts.expect("I in Edit Mode", keys.on("Mesh", "I"), ["mesh.inset"]),
         facts.expect("Ctrl + 2", keys.on("Object Mode", "TWO", ctrl=True), ["object.subdivision_set"]),

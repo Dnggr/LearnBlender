@@ -17,9 +17,11 @@ import common
 import facts
 import panels
 
-# "Press S, then X, type 0.8", "Press E, 0.04", "press Shift + D, then Z, type -0.385", "Shift + A, then Cube".
+# "Press S, then X, type 0.8", "Press E, 0.04", "press Shift + D, then Z, type -0.385", "Shift + A, then Cube", and
+# "Press I. If … press I once more. Type 0.02".
 TYPED = re.compile(
     r"[Pp]ress (?P<key>Shift \+ D|Shift \+ Alt \+ S|[SGREI])(?:, then (?P<axis>[XYZ]))?,? (?:type )?(?P<by>-?\d+(?:\.\d+)?)"
+    r"|[Pp]ress I\. .*?\bType (?P<late>\d+(?:\.\d+)?)"
     r"|(?P<cube>Shift \+ A,[^.]*\bCube\b)"
 )
 MODES = {"vertex": "VERT", "edge": "EDGE", "face": "FACE"}
@@ -110,7 +112,8 @@ class Replay:
             if found["cube"]:
                 bpy.ops.mesh.primitive_cube_add()
             else:
-                press(found["key"], found["axis"], float(found["by"]), **(inset if inset and found["key"] == "I" else {}))
+                key = found["key"] or "I"
+                press(key, found["axis"], float(found["by"] or found["late"]), **(inset if inset and key == "I" else {}))
         if after:
             after()
         if self.then:
@@ -186,7 +189,8 @@ class Replay:
 def same(one: set, other: set, near=0.0003, once=True) -> bool:
     """Whether two sets of parts are the same, but for the last decimal. Without `once`, two of one side may be one of the other."""
     def beside(part, there):
-        return len(there) == len(part) and all(max(abs(a - b) for a, b in zip(p, q)) <= near for p, q in zip(part, there))
+        # The last decimal can also change the order of the corners.
+        return len(there) == len(part) and all(any(max(abs(a - b) for a, b in zip(p, q)) <= near for q in there) for p in part)
 
     only, left = sorted(one - other), sorted(other - one)
     if not once:

@@ -26,6 +26,28 @@ def sort_faces(bm, number=lambda vert: vert.index):
     bm.faces.sort()
 
 
+def loops(grown, *lines) -> set:
+    """Edges for a step with Ctrl + R, as pairs of points: those with both ends on one of the `lines`.
+
+    A line is a test on the place of a point after the cuts. A point that is newer counts where it grew from, because
+    it still lies there in the shapes of these steps. `grown` can be a hand too.
+    """
+    first = []
+    for number, parent in enumerate(grown.parents):
+        first.append(number if parent is None else first[parent])
+    base, pairs = grown.stages["cuts"], set()
+    for ring in grown.faces:
+        for one, two in zip(ring, [*ring[1:], ring[0]]):
+            a, b = Vector(base[first[one]]), Vector(base[first[two]])
+            if (a - b).length > 1e-6 and any(on(a) and on(b) for on in lines):
+                pairs.add((min(one, two), max(one, two)))
+    return pairs
+
+
+def edge_numbers(mesh, pairs) -> list:
+    return [edge.index for edge in mesh.edges if tuple(sorted(edge.vertices)) in pairs]
+
+
 class Grown:
     def __init__(self, name: str, low, high, cuts, half=False):
         """A block between two corners. `cuts` is how many lines go across it on X, Y and Z.
@@ -218,19 +240,6 @@ class Grown:
         marked = {number for faces in self.ends.values() for number in faces}
         rest = {name: [number for number in faces if number not in marked] for name, faces in self.groups.items()}
         return {prefix + name: faces for name, faces in (rest | self.ends).items() if faces}
-
-    def loops(self, on) -> set:
-        """Edges of the block for a step with Ctrl + R, as pairs of points: those with both ends on places that `on` takes."""
-        first = []
-        for number, parent in enumerate(self.parents):
-            first.append(number if parent is None else first[parent])
-        base, pairs = self.stages["cuts"], set()
-        for ring in self.faces:
-            for one, two in zip(ring, ring[1:] + ring[:1]):
-                a, b = Vector(base[first[one]]), Vector(base[first[two]])
-                if (a - b).length > 1e-6 and on(a) and on(b):
-                    pairs.add((min(one, two), max(one, two)))
-        return pairs
 
     def keep(self, stage: str):
         self.stages[stage] = [tuple(self.placed[number]) for number in range(len(self.parents))]

@@ -84,7 +84,7 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 5-02, Remesh: a duck from six parts, 11 steps, 6 checks
 - [x] Lesson 5-03, blockout: a body of 1.8 m from boxes, 31 steps, 9 checks
 - [x] Lesson 5-04, retopology: a light mesh over a sculpted arm with Shrinkwrap, 19 steps, 6 checks
-- [x] Lesson 5-05, a hand from one cube, 11 steps, 10 checks
+- [x] Lesson 5-05, a hand from one cube, 24 steps, 10 checks
 - [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 13 steps, 11 checks
 - [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 39 steps, 16 checks
 - [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 11 steps, 7 checks
@@ -385,6 +385,8 @@ Lesson 5-05, a hand from one cube:
 
 - [ ] Ctrl + R over the long upper edge gives upright lines, and the wheel changes how many
 - [ ] I, I, then a number insets each face by itself
+- [ ] The full stop key on the main keyboard opens the pivot menu with Individual Origins and Median Point
+- [ ] R, then Y, then -45 turns the end of the thumb up to the right
 - [ ] After the turn with R, E moves the thumb along the way its end looks
 - [ ] A glove made by hand passes 10 of 10
 
