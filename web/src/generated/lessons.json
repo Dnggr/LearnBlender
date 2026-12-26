@@ -17288,7 +17288,7 @@
       },
       {
         "id": "s11",
-        "text": "Two faces still have eight corners. The first is the floor of the bowl. In vertex select, look down into the bowl and cut the floor into three faces with J. For each cut, pick two corners that have two other corners between them. Drag the picture here to see them from above. Stuck? Lesson 2-10, the same cut as in Your turn there.",
+        "text": "Two faces still have eight corners. The first is the floor of the bowl. In vertex select, press Numpad 7 to look straight down into the bowl. Cut the floor into three faces with J. For each cut, pick two corners that have two other corners between them. Stuck? Lesson 2-10, the same cut as in Your turn there.",
         "key": "J",
         "menu": "Vertex > Connect Vertex Path",
         "model": "floor",
@@ -17297,7 +17297,8 @@
         "select": [
           "floor_c",
           "floor_d"
-        ]
+        ],
+        "view": "top"
       },
       {
         "id": "s12",
@@ -18297,14 +18298,14 @@
       },
       {
         "problem": "The brazier looks round and smooth now, but the checker counts far too many faces.",
-        "fix": "A Subdivision Surface modifier makes four faces out of each one, again and again for every level. This brazier is meant to have flat sides. Put the mouse over the modifier's panel and press X."
+        "fix": "A Subdivision Surface modifier makes four faces out of each one, again and again for every level. Lesson 2-09 counts them. This brazier is meant to have flat sides. Put the mouse over the modifier's panel and press X."
       },
       {
         "problem": "You wonder where the mirror is.",
         "fix": "You don't need one here, because a cylinder is already the same on all sides. If you want to add something to one side and have it on the other too, you can use a Mirror modifier as in lesson 2-07. You may leave it on or apply it."
       }
     ],
-    "exercise": "Now make this brazier your own. You can keep the one you built with the plan and change it, or start again in a new file and shape it your way. These things must be true. It stands on the grid, 0.8 to 1.5 m high and 0.6 to 1.2 m wide. It has a foot, a slim stem and a bowl that is open at the top and at least 0.1 m deep. It is one piece with 500 faces or fewer, so that a game can show many of them. The mesh is clean, as in lesson 2-10. The rest is up to you: how many sides it has, round or square, bevels, rings on the stem, or points that rise from the rim. A Mirror modifier may stay on. Name the object Brazier. Then move the mouse over the viewport, press N, open the Blearn tab, pick this lesson and press Check my work. Keep the file, because you can use this brazier again in level 3.",
+    "exercise": "Now make this brazier your own. You can keep the one you built with the plan and change it, or start again in a new file and shape it your way. These things must be true. It stands on the grid, 0.8 to 1.5 m high and 0.6 to 1.2 m wide. It has a foot, a slim stem and a bowl that is open at the top and at least 0.1 m deep. It is one piece with 500 faces or fewer, so that a game can show many of them. A Subdivision Surface goes over that fast, as you saw in lesson 2-09. The mesh is clean, as in lesson 2-10. The rest is up to you: how many sides it has, round or square, bevels, rings on the stem, or points that rise from the rim. A Mirror modifier may stay on. Name the object Brazier. Then move the mouse over the viewport, press N, open the Blearn tab, pick this lesson and press Check my work. Keep the file, because you can use this brazier again in level 3.",
     "exerciseModel": "brazier",
     "checks": [
       {

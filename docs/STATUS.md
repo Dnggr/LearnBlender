@@ -132,7 +132,7 @@ Lesson screen and viewer:
 - [ ] Lesson 3-01 is very slow without a graphics card (about 20 s to arrive on step 12, over 40 s for the "Metallic" part in software rendering). Never measured on a PC with a graphics card; needs WebGL2
 - [ ] 2-08 leaves the drum out of its pictures. An object can have several groups of faces now (`objectGroups`), so it could be shown
 - [ ] The viewer cannot zoom or pan for a step, so 1-01 teaches those in text only; it has no picture of the Outliner (1-04) or of the test image on a UV map (3-03)
-- [ ] 2-08: ticking Merge and applying the modifier show no change in the picture; 2-11 step 11: the rim hides the bowl floor (a top view would fix it, and the viewer has one now)
+- [ ] 2-08: ticking Merge and applying the modifier show no change in the picture
 - [ ] 3-03: while the crate folds, a side facing away shows only its outline, and at step 25 the small island slides over the large one
 - [ ] Time limits in tests and solution scripts (5 s) fail when the PC is busy; they pass when run alone
 
@@ -174,7 +174,7 @@ Viewer:
 Lessons:
 
 - [ ] Nothing of the plan is left. New lessons are the owner's choice
-- [ ] After 2-08 and 2-09: the brazier project could offer bars made with an Array, and point its face limit to the Subdivision lesson
+- [x] The brazier project (2-11) points its face limit to the Subdivision lesson. It offers no bars made with an Array: they would be pieces of their own, and its checks ask for one piece
 
 
 Checks nobody has done:
