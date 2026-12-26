@@ -3603,6 +3603,9 @@ def array_modifier(context, name: str, count: int) -> Result:
         return OK
 
 
+_RESHAPING = {"BEVEL", "BOOLEAN", "DECIMATE", "DISPLACE", "MIRROR", "REMESH", "SCREW", "SIMPLE_DEFORM", "SKIN", "SOLIDIFY", "SUBSURF", "WIREFRAME"}
+
+
 def array_in_a_row(context, name: str, axis: str = "Z", tolerance: float = 0.002) -> Result:
     """Each copy must begin exactly where the one before it ends, along `axis` and along no other axis.
 
@@ -3625,6 +3628,8 @@ def array_in_a_row(context, name: str, axis: str = "Z", tolerance: float = 0.002
         count = _array_count(arrays[0])
         if count is None or count < 2:
             return False, "The Array modifier makes no copies yet, so there is nothing to measure"
+        # Rounded or thickened, one drum is another size than the four in the row are made of.
+        other = next((modifier for modifier in obj.modifiers if modifier.type in _RESHAPING and modifier.show_viewport), None)
         _low, one = _box([vert.co for vert in bm.verts if vert.link_faces])
     with _shown_mesh(context, name) as (obj, shown, failure):
         if failure:
@@ -3634,12 +3639,17 @@ def array_in_a_row(context, name: str, axis: str = "Z", tolerance: float = 0.002
         steps = [(whole[number] - one[number]) / (count - 1) for number in range(3)]
         slack = [max(tolerance * one[number], 1e-6) for number in range(3)]
         moving = [number for number in range(3) if abs(steps[number]) > slack[number]]
+        gap = steps[along] - one[along]
+        if other and (moving != [along] or abs(gap) > slack[along]):
+            return False, (
+                f'The modifier "{other.name}" changes the shape of "{name}" too, so the copies can\'t be measured. '
+                "Click the icon called Realtime in the top row of its panel to switch it off"
+            )
         if not moving:
             return False, f'All copies of "{name}" lie in the same place'
         if moving != [along]:
             found = " and ".join("XYZ"[number] for number in moving)
             return False, f'The copies of "{name}" follow each other along {found}, needs {"XYZ"[along]} only'
-        gap = steps[along] - one[along]
         metres = abs(gap) * obj.matrix_world.to_3x3().col[along].length
         if gap > slack[along]:
             return False, f'There are gaps of {_length(metres)} between the copies of "{name}"'

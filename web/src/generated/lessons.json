@@ -40387,7 +40387,7 @@
         "label": "The brazier has two materials",
         "name": "Brazier",
         "count": 2,
-        "hint": "The list at the top of the Material tab must have two rows, each with a name: one for the metal and one for the embers. Press the plus button for a new row, then New. Press the minus button for a row you don't need."
+        "hint": "The list at the top of the Material tab must have two rows, each with a different name: one for the metal and one for the embers. Press the plus button for a new row, then New. Press the minus button for a row you don't need."
       },
       {
         "rule": "material_slots_used",
