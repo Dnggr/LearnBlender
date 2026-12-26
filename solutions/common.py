@@ -966,6 +966,7 @@ def _describe_starter(path: Path) -> list:
     """
     with bpy.data.libraries.load(str(path), link=False) as (source, target):
         target.objects = source.objects
+        target.actions = source.actions
         names_in_file = list(source.objects)
         material_names = list(source.materials)
         action_names = list(source.actions)
@@ -994,17 +995,23 @@ def _describe_starter(path: Path) -> list:
         parent = next((name for name, other in zip(names_in_file, target.objects) if other == obj.parent), None) if obj.parent else None
         return [(modifier.type, modifier.name) for modifier in obj.modifiers], parent, obj.parent_bone, weights
 
-    def described_keyframes(obj):
-        data = obj.animation_data
-        if not (data and data.action and data.action_slot):
-            return []
-        bags = [strip.channelbag(data.action_slot) for layer in data.action.layers for strip in layer.strips]
+    def described_curves(bags):
         return [
             (curve.data_path, curve.array_index, [(rounded((*key.co, *key.handle_left, *key.handle_right)), key.interpolation, key.handle_left_type, key.handle_right_type) for key in curve.keyframe_points])
             for bag in bags
             if bag
             for curve in bag.fcurves
         ]
+
+    def described_keyframes(obj):
+        data = obj.animation_data
+        if not (data and data.action and data.action_slot):
+            return []
+        return described_curves(strip.channelbag(data.action_slot) for layer in data.action.layers for strip in layer.strips)
+
+    def described_clip(action):
+        """An action that nothing plays has its keyframes too."""
+        return described_curves(bag for layer in action.layers for strip in layer.strips for bag in strip.channelbags)
 
     def described_other(obj):
         """A light, a camera or an armature."""
@@ -1032,7 +1039,7 @@ def _describe_starter(path: Path) -> list:
         )
         for name, obj in zip(names_in_file, target.objects, strict=True)
     ]
-    return [material_names, action_names, objects]
+    return [material_names, action_names, [described_clip(action) for action in target.actions], objects]
 
 
 def lesson_models(lesson: dict) -> set[str]:

@@ -286,16 +286,27 @@ def over_timeline():
         yield area.spaces.active
 
 
-def pick(*frames: int):
-    """A click on the diamond at a frame, and Shift + clicks on more."""
+@contextmanager
+def same_frame():
+    """For a script that has to look at other frames: the learner stays where they are, with a pose that has no keyframe yet."""
     scene = bpy.context.scene
     before = scene.frame_current
-    with over_timeline():
+    things = [thing for obj in bpy.context.selected_objects for thing in (obj, *(obj.pose.bones if obj.pose else ()))]
+    places = [(thing, thing.location.copy(), thing.rotation_euler.copy(), thing.rotation_quaternion.copy(), thing.scale.copy()) for thing in things]
+    yield scene
+    scene.frame_set(before)
+    for thing, location, euler, quaternion, scale in places:
+        thing.location, thing.rotation_euler, thing.rotation_quaternion, thing.scale = location, euler, quaternion, scale
+    bpy.context.view_layer.update()
+
+
+def pick(*frames: int):
+    """A click on the diamond at a frame, and Shift + clicks on more."""
+    with same_frame() as scene, over_timeline():
         bpy.ops.action.select_all(action="DESELECT")
         for frame in frames:
             scene.frame_set(frame)
             bpy.ops.action.select_column(mode="CFRA")
-    scene.frame_set(before)
 
 
 def slide(by: int):
@@ -356,13 +367,11 @@ def row_of(curves: list) -> dict:
 
 def _jumps() -> list[int]:
     """The frames that Up Arrow visits, which are the diamonds of the Timeline as Blender lists them."""
-    scene, found = bpy.context.scene, []
-    before = scene.frame_current
-    scene.frame_set(-100)
-    with over_timeline():
+    found = []
+    with same_frame() as scene, over_timeline():
+        scene.frame_set(-100)
         while bpy.ops.screen.keyframe_jump(next=True) == {"FINISHED"} and scene.frame_current not in found:
             found.append(scene.frame_current)
-    scene.frame_set(before)
     return found
 
 
@@ -372,7 +381,14 @@ def rows_of(graph: bool) -> list[dict]:
     The names, which of them are folded and which curves are hidden come from Blender. That an object and its action are
     not folded is what Blender starts with (`EXPANDED_OBJC` and `EXPANDED_ACTC` in ED_anim_api.hh); no script can read it.
     """
-    rows = [] if graph else [{"name": "Summary", "depth": 0, "open": True, **row_of(shown_curves())}]
+    if not graph:
+        window = bpy.context.window_manager.windows[0]
+        opened = next(area for area in window.screen.areas if area.type == "DOPESHEET_EDITOR").spaces.active.dopesheet.show_expanded_summary
+        rows = [{"name": "Summary", "depth": 0, "open": opened, **row_of(shown_curves())}]
+        if not opened:
+            return rows
+    else:
+        rows = []
     for obj in bpy.context.selected_objects:
         curves = [curve for curve in shown_curves() if curve.id_data == obj.animation_data.action] if curves_of(obj) else []
         if not curves:
@@ -407,7 +423,7 @@ def timeline_of(step: dict) -> dict:
     space = next(area for area in window.screen.areas if area.type == "DOPESHEET_EDITOR").spaces.active
     if (space.mode, scene.show_keys_from_selected_only) != ("TIMELINE", True):
         common.fail(f"the editor under the viewport is {space.mode}")
-    if bool(listed) != (space.show_region_channels and space.dopesheet.show_expanded_summary):
+    if bool(listed) != space.show_region_channels:
         common.fail("the step shows a list of channels, or none, and Blender's Timeline has it the other way round")
     row = row_of(shown_curves())
     if row["keys"] != _jumps():
@@ -420,17 +436,19 @@ def timeline_of(step: dict) -> dict:
 class Following:
     """Goes through the steps of a lesson in Blender and compares what each one shows of the Timeline."""
 
-    def __init__(self, lesson: dict, parts: dict | None = None):
-        """`parts` maps the groups of the build to objects. With it, the model of a step must be what stands in the scene at the frame of its playhead."""
+    def __init__(self, lesson: dict, parts: dict | None = None, meshes=()):
+        """`parts` maps the groups of the build to objects, and for a rig `meshes` are the names of its first ones. With one of these, the model of a step must be what stands in the scene at the frame of its playhead."""
         self.steps = {step["id"]: step for step in lesson["steps"]}
         self.build = json.loads((common.repo_root() / "lessons/assets" / lesson["id"] / "build.json").read_text())
-        self.parts, self.seen = parts, []
+        self.parts, self.meshes, self.seen = parts, meshes, []
         facts.load_starter(lesson)
 
     def at(self, name: str):
         """The scene is now as it is when this step is done."""
         step = self.steps[name]
         said = step["timeline"]
+        if not step.get("graph") and not step.get("clip"):
+            self._same_shape(name, step)
         found = timeline_of(step)
         plain = {key: value for key, value in said.items() if key != "point"}
         if "rows" in plain:
@@ -446,14 +464,26 @@ class Following:
             extra = set(said["keys"]) - set(clip["keys"])
             if extra:
                 common.fail(f"{name} shows keyframes at {sorted(extra)}, which its clip does not have")
+        self.seen.append(name)
+
+    def _same_shape(self, name: str, step: dict):
+        shape = self.build["shapes"][step["model"]]
+        if self.meshes:
+            bpy.context.view_layer.update()
+            graph = bpy.context.evaluated_depsgraph_get()
+            objects = [bpy.data.objects[mesh].evaluated_get(graph) for mesh in self.meshes]
+            here = [value for obj in objects for vert in obj.data.vertices for value in obj.matrix_world @ vert.co]
+            there = shape[: len(here)]
         elif self.parts:
             places = Show(self.parts, {}).read()
             here = [value for places_of in places.values() for value in places_of]
-            faces, shape = self.build["groups"], self.build["shapes"][step["model"]]
-            there = [value for part in places for vertex in sorted({vertex for face in faces[part] for vertex in self.build["faces"][face]}) for value in shape[3 * vertex : 3 * vertex + 3]]
-            if len(here) != len(there) or max(abs(a - b) for a, b in zip(here, there)) > 2e-3:
-                common.fail(f"{name} shows the shape {step['model']}, and that is not what stands at frame {said['frame']}")
-        self.seen.append(name)
+            groups = self.build["groups"]
+            there = [value for part in places for vertex in sorted({vertex for face in groups[part] for vertex in self.build["faces"][face]}) for value in shape[3 * vertex : 3 * vertex + 3]]
+        else:
+            return
+        far = max((abs(a - b) for a, b in zip(here, there)), default=0)
+        if len(here) != len(there) or far > 2e-3:
+            common.fail(f"{name} shows the shape {step['model']}, and what stands at frame {step['timeline']['frame']} is up to {far * 100:.1f} cm away from it")
 
     def _same_curves(self, name: str, step: dict):
         """The curves of the clip that are not hidden must be those of the scene, with their handles."""

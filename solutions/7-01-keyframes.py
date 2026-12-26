@@ -163,20 +163,25 @@ def prove_timeline(lesson):
     facts.click(crystal)
     animating.insert_key(FIRST)
     step.at("s3")
-    for name, frame, lift in (("s4", TOP, LIFT), ("s6", LAST, -LIFT)):
+    for name, frame, lift in (("s4", TOP, LIFT), ("s7", LAST, -LIFT)):
         scene.frame_set(frame)
+        if name == "s4":
+            step.at("s4")
         crystal.location.z += lift
         animating.insert_key()
         if name == "s4":
-            step.at("s4")
             step.at("s5")
-    step.at("s6")
+            step.at("s6")
     step.at("s7")
-    scene.frame_set(TOP)
-    crystal.location.z += MORE
-    animating.insert_key()
     step.at("s8")
     step.at("s9")
+    scene.frame_set(FIRST)
+    bpy.ops.screen.keyframe_jump(next=True)
+    step.at("s10")
+    crystal.location.z += MORE
+    animating.insert_key()
+    step.at("s11")
+    step.at("s12")
     return step.done()
 
 

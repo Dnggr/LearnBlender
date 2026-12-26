@@ -43,17 +43,26 @@
     },
     {
       "id": "s4",
-      "text": "One second later is frame 25. Drag the playhead there. You can also double-click the number field to the left of Start and type 25. Now lift the crystal: press G, then Z, 0.5 and Enter. It is up, but Blender does not remember that yet. Press I to save it.",
+      "text": "One second later is frame 25. Drag the playhead there. You can also double-click the number field to the left of Start, type 25 and press Enter.",
+      "model": "rest",
+      "mode": "object",
+      "select": ["crystal"],
+      "active": "crystal",
+      "timeline": { "frame": 25, "start": 1, "end": 48, "keys": [1], "selected": [1], "point": ["playhead"] }
+    },
+    {
+      "id": "s5",
+      "text": "Hold the mouse over the viewport. Press G, then Z, 0.5 and Enter. The crystal is up, but Blender does not remember that yet. Press I to save it.",
       "key": "G, Z, I",
       "menu": "Object > Transform > Move",
       "model": "up",
       "mode": "object",
       "select": ["crystal"],
       "active": "crystal",
-      "timeline": { "frame": 25, "start": 1, "end": 48, "keys": [1, 25], "selected": [25], "point": ["playhead"] }
+      "timeline": { "frame": 25, "start": 1, "end": 48, "keys": [1, 25], "selected": [25] }
     },
     {
-      "id": "s5",
+      "id": "s6",
       "text": "Drag the playhead slowly from 1 to 25 and back. The crystal goes along. You made only two keyframes, and Blender filled in the 23 frames between them. It even starts slowly and stops slowly. After frame 25 the crystal stays up. It would jump down when the animation starts again, because there is no way back yet.",
       "model": "rest",
       "mode": "object",
@@ -63,19 +72,28 @@
       "timeline": { "start": 1, "end": 48, "keys": [1, 25], "selected": [25], "point": ["playhead"] }
     },
     {
-      "id": "s6",
-      "text": "Make the way back. Drag the playhead to frame 49. Press G, then Z, -0.5 and Enter. Press I. Frame 49 is now the same as frame 1. End is 48, one frame earlier, because the same picture must not show twice. That is the whole secret of a clean loop.",
+      "id": "s7",
+      "text": "Make the way back. Drag the playhead to frame 49. Hold the mouse over the viewport. Press G, then Z, -0.5 and Enter. Press I.",
       "key": "G, Z, I",
       "menu": "Object > Transform > Move",
       "model": "rest",
       "mode": "object",
       "select": ["crystal"],
       "active": "crystal",
-      "clip": "float",
-      "timeline": { "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [49], "point": ["playhead"] }
+      "timeline": { "frame": 49, "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [49], "point": ["playhead"] }
     },
     {
-      "id": "s7",
+      "id": "s8",
+      "text": "Frame 49 is now the same as frame 1. End is 48, one frame earlier, because the same picture must not show twice. That is the whole secret of a clean loop.",
+      "model": "rest",
+      "mode": "object",
+      "select": ["crystal"],
+      "active": "crystal",
+      "clip": "float",
+      "timeline": { "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [49] }
+    },
+    {
+      "id": "s9",
       "text": "Hold the mouse over the viewport and press Space. The crystal floats, again and again. Press Space once more to stop. Watch the turn at the bottom: there must be no jump and no stop.",
       "key": "Space",
       "model": "rest",
@@ -86,9 +104,20 @@
       "timeline": { "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [49] }
     },
     {
-      "id": "s8",
-      "text": "A keyframe can be changed. Press Shift + Left Arrow, then Down Arrow. The playhead jumps from keyframe to keyframe, and now it stands on frame 25. Press G, then Z, 0.3 and Enter. Then press I again. The new place replaces the old one, and there is still only one diamond.",
-      "key": "Down Arrow",
+      "id": "s10",
+      "text": "A keyframe can be changed. Hold the mouse over the viewport. Press Shift + Left Arrow, then Down Arrow. Down Arrow jumps to the next keyframe. Now the playhead stands on frame 25.",
+      "key": "Shift + Left Arrow, Down Arrow",
+      "model": "up",
+      "mode": "object",
+      "select": ["crystal"],
+      "active": "crystal",
+      "timeline": { "frame": 25, "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [49] }
+    },
+    {
+      "id": "s11",
+      "text": "Press G, then Z, 0.3 and Enter. Press I again. The new place replaces the old one, and there is still only one diamond.",
+      "key": "G, Z, I",
+      "menu": "Object > Transform > Move",
       "model": "higher",
       "mode": "object",
       "select": ["crystal"],
@@ -96,7 +125,7 @@
       "timeline": { "frame": 25, "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [25] }
     },
     {
-      "id": "s9",
+      "id": "s12",
       "text": "Press N and open the Item tab. The fields have a color now. Yellow means: there is a keyframe on this frame. Green means: this moves, but the keyframes are on other frames. Orange means: you changed it and did not save it with I. Press Space and watch your work.",
       "key": "N",
       "menu": "View > Sidebar",
@@ -153,7 +182,7 @@
       "models": ["up"],
       "how": "You set only the ends of the way. Blender fills in all frames between them, with a soft start and a soft end.",
       "faces": ["crystal"],
-      "step": "s4"
+      "step": "s6"
     },
     {
       "id": "pedestal",
