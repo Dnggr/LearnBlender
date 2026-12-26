@@ -65,7 +65,7 @@ Text and checkers:
 - [x] `stands_free` no longer fails for an open room corner or a ring round a crate
 - [x] `npm run solutions` runs every solution script it finds, so a new lesson needs no change in `package.json`
 
-## On branch `claude/peaceful-tesla-30c405`, not on main yet
+## From branch `claude/peaceful-tesla-30c405`, on main now
 
 Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 777 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 35 lessons.
 
@@ -179,7 +179,6 @@ Checks nobody has done:
 
 For the owner to decide:
 
-- [ ] Merge `claude/peaceful-tesla-30c405` into main
 - [ ] A licence (GPL-3.0-or-later was recommended)
 - [ ] Deploy the site, then put its address in `blearn.config.json` and build the extension again (the zip opens `http://localhost:3000` until then)
 - [ ] Should a level stay locked until the one before is passed? (all are open now)
