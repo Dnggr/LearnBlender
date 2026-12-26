@@ -211,6 +211,20 @@ def names(operator: str) -> list:
     return [item.name for item in getattr(getattr(bpy.ops, group), name).get_rna_type().properties["type"].enum_items]
 
 
+def two_turns():
+    """The number 720 in the Item tab at the last frame, then I: the even spin has two turns."""
+    coin(even=True)
+    obj = bpy.data.objects["Coin"]
+    facts.click(obj)
+    bpy.context.scene.frame_set(LAST)
+    before = round(math.degrees(obj.rotation_euler.z), 2)
+    obj.rotation_euler.z = math.radians(720)
+    animating.insert_key()
+    spin = animating.curve_of(obj, *SPIN)
+    turned = [round(math.degrees(spin.evaluate(frame)), 1) for frame in (13, MIDDLE, 37)]
+    return facts.expect("the turn at the last frame, and with 720 there at three frames before", (before, turned), (360, [180, 360, 540]))
+
+
 def prove_timeline(lesson):
     """Does the steps with Blender's own keys and compares the Timeline and the Graph Editor of each."""
     step = animating.Following(lesson)
@@ -218,35 +232,42 @@ def prove_timeline(lesson):
     facts.click(obj)
     bpy.context.scene.frame_end = END
     step.at("s1")
+    step.at("s2")
     with animating.graph_editor():
-        step.at("s2")
+        step.at("s3")
         group = animating.curve_of(obj, *SPIN).group
 
-        def only(channel):
-            """The arrow, a click on the name of a channel, and Shift + H."""
-            group.show_expanded_graph = True
+        def click(channel):
             for curve in animating.curves_of(obj):
                 curve.select = curve == animating.curve_of(obj, *channel)
-            bpy.ops.graph.hide(unselected=True)
 
-        only(SPIN)
-        step.at("s3")
+        group.show_expanded_graph = True
+        click(SPIN)
+        step.at("s4")
+        bpy.ops.graph.hide(unselected=True)
+        step.at("s5")
+        step.at("s6")
         bpy.ops.graph.select_all(action="SELECT")
         bpy.ops.graph.interpolation_type(type="LINEAR")
-        step.at("s4")
+        step.at("s7")
+        step.at("s8")
+        step.at("s9")
         bpy.ops.graph.reveal()
-        only(HOP)
-        step.at("s5")
+        click(HOP)
+        bpy.ops.graph.hide(unselected=True)
+        step.at("s10")
+        step.at("s11")
         animating.select_keys(obj, HOP, frames=(FIRST, LAST))
+        step.at("s12")
         bpy.ops.graph.handle_type(type="VECTOR")
-        step.at("s6")
+        step.at("s13")
         animating.select_keys(obj, HOP, frames=(MIDDLE,))
         bpy.ops.transform.translate(value=(0, MORE, 0))
-        step.at("s7")
+        step.at("s14")
         bpy.ops.transform.resize(value=(1.5, 1, 1))
-        step.at("s8")
+        step.at("s15")
     return step.done()
 
 
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), prove_timeline(lesson)], {}, limits=(900_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), two_turns(), prove_timeline(lesson)], {}, limits=(900_000, 0), near=0.02)
