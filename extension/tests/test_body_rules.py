@@ -80,6 +80,12 @@ class BodyRuleTests(unittest.TestCase):
         self.assertTrue(rules.proportion(bpy.context, NAME, "x", "y", 1.6, 6)[0])
         self.check("sticks_out_both", "Nothing sticks out clearly to the right, seen with Numpad 1", by=1.4)
 
+    def test_a_loose_point_is_no_part_of_the_body(self):
+        obj = body(TRUNK, LEFT, RIGHT)
+        obj.data.vertices.add(1)
+        obj.data.vertices[-1].co = (9, 0, -50)
+        self.check("sticks_out_both", by=1.4)
+
     def test_feet_to_the_front(self):
         obj = legs(0.2, 0)
         self.check("feet_to_front")

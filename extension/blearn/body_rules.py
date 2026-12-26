@@ -22,8 +22,9 @@ def sticks_out_both(context, name: str, by: float) -> Result:
     with rules._open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        low, high = rules._world_box(obj, bm)
         points = _points(obj, bm)
+        # Around the faces: a loose point far below would else be the foot.
+        low, high = Vector(points.min(axis=0)), Vector(points.max(axis=0))
         foot = points[points[:, 2] <= low.z + (high.z - low.z) / 10, 0].tolist()
     middle, deep = (min(foot) + max(foot)) / 2, (high.y - low.y) / 2
     if deep < 1e-6:
