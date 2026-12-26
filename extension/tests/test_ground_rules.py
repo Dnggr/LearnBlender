@@ -174,6 +174,9 @@ class GroundRuleTests(unittest.TestCase):
         ground(size=1)
         self.wrong("too small", HILLS)
         self.wrong("too small", WAY)
+        bpy.context.object.scale = (1e6, 1e6, 1e6)
+        bpy.context.view_layer.update()
+        self.wrong("far too large", WAY)
 
 
 if __name__ == "__main__":

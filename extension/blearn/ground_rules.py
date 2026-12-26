@@ -168,6 +168,9 @@ def way_in(context, name: str, width: float, slope: float = 45.0, rise: float = 
         size = ground.high - ground.low
         if level is None or min(size.x, size.y) < 4:
             return Fault("It is too small, or it has no middle", objects_at(obj))
+        if max(size.x, size.y) > 200:
+            # The search below looks at every half meter.
+            return Fault(f"It is {_meters(max(size.x, size.y))} long, so it is far too large to look for a way in", objects_at(obj))
         cell = 0.5
         across, along = (max(2, round(size[axis] / cell)) for axis in (0, 1))
         spots = {(i, j): ground.hit(ground.low.x + (i + 0.5) * size.x / across, ground.low.y + (j + 0.5) * size.y / along) for i in range(across) for j in range(along)}
@@ -232,7 +235,7 @@ def soft_slopes(context, name: str, steepest: float = 60.0, bend: float = 60.0) 
         return OK
 
 
-rules.RULES |= {
+GROUND_RULES = {
     "ground_size": ground_size,
     "one_sheet": one_sheet,
     "flat_middle": flat_middle,
@@ -240,3 +243,4 @@ rules.RULES |= {
     "way_in": way_in,
     "soft_slopes": soft_slopes,
 }
+rules.RULES |= GROUND_RULES
