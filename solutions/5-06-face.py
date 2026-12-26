@@ -164,6 +164,17 @@ def prove_checks(lesson):
 
     exercise(hole)
     bad("a hole in the top", "The surface is closed")
+
+    def extrude_and_escape(obj):
+        facts.click(obj)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_mode(type="FACE")
+        choose(lambda face: face.normal.z > 0.9 and abs(face.calc_center_median().x) < 0.2)
+        bpy.ops.mesh.extrude_region()
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+    exercise(extrude_and_escape)
+    bad("E and then Esc on the top", "No double points")
     return proofs
 
 

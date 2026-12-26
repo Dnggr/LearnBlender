@@ -21,7 +21,7 @@
     },
     {
       "id": "s2",
-      "text": "Press Tab for Edit Mode. Then make a block for the head:\n- Press S, X, 0.75 and Enter.\n- Press S, Y, 0.95 and Enter.\n- Press S, Z, 1.15 and Enter.\n- Press G, Z, 1.15 and Enter.\nIt is ten times too large, like the hand.",
+      "text": "Press Tab for Edit Mode. Then make a block for the head:\n- Press S, X, 0.75 and Enter.\n- Press S, Y, 0.95 and Enter.\n- Press S, Z, 1.15 and Enter.\n- Press G, Z, 1.15 and Enter.\nLike the hand, it is ten times too large. Press Numpad . or choose View > Frame Selected.",
       "key": "Tab, S, G",
       "model": "block",
       "mode": "edit",
@@ -123,7 +123,7 @@
     },
     {
       "id": "s12",
-      "text": "Press Numpad 1, then 3 for face select. In the middle row, click the second face from the left. Hold Shift and click the fourth.",
+      "text": "Press Numpad 1, then 3 for face select. In the middle row, the face in the middle is for the nose. Click the face to its left. Hold Shift and click the face to its right.",
       "key": "3",
       "model": "chin",
       "mode": "edit",
@@ -184,7 +184,7 @@
     },
     {
       "id": "s18",
-      "text": "Press Numpad 1, then 3 for face select. In the second row from below, click the first of the three faces in the middle. Hold Shift and click the other two.",
+      "text": "Press Numpad 1, then 3 for face select. Click the face directly below the nose. Hold Shift and click the face to its left and the face to its right.",
       "key": "3",
       "model": "nose",
       "mode": "edit",
@@ -194,7 +194,7 @@
     },
     {
       "id": "s19",
-      "text": "Make two rings round the mouth:\n- Press I. If each face gets its own border, press I once more, so that the three share one. Type 0.03 and press Enter.\n- Press I, 0.04 and Enter.",
+      "text": "Make two rings round the mouth:\n- Press I. Move the mouse a little. If each face gets its own border, press I once more, so that the three share one. Type 0.03 and press Enter.\n- Press I, 0.04 and Enter.",
       "key": "I",
       "menu": "Face > Inset Faces",
       "model": "lip_rings",
@@ -226,7 +226,7 @@
     },
     {
       "id": "s22",
-      "text": "Ears reach from the eyes down to the tip of the nose. Turn the view until you see the right side.\nIn the row of the eyes, click the face in the middle. Hold Shift and click the one below it.",
+      "text": "Ears reach from the eyes down to the tip of the nose. Turn the view until you see the right side, but still see an eye.\nIn the row of the eyes, click the face in the middle of the side. Hold Shift and click the one below it.",
       "model": "mouth",
       "mode": "edit",
       "selectMode": "face",
@@ -263,7 +263,7 @@
     },
     {
       "id": "s26",
-      "text": "Press Tab for Object Mode. Press Shift + A, then choose Mesh and UV Sphere. In the panel at the bottom left, set:\n- Segments to 16\n- Rings to 8\nThe ball is still much too large. So few faces are enough for an eye.",
+      "text": "Press Tab for Object Mode. Press Shift + A, then choose Mesh and UV Sphere. In the panel at the bottom left, set:\n- Segments to 16\n- Rings to 8\nIs the panel closed? Click its name. The ball is still much too large. So few faces are enough for an eye.",
       "key": "Tab, Shift + A",
       "menu": "Add > Mesh > UV Sphere",
       "model": "ball",
@@ -273,7 +273,7 @@
     },
     {
       "id": "s27",
-      "text": "Put the ball into the socket. In the same panel, set:\n- Radius to 0.15\n- Location X to 0.345\n- Y to -0.93\n- Z to 1.15",
+      "text": "Press Numpad 1. Put the ball into the socket. In the same panel, set:\n- Radius to 0.15\n- Location X to 0.345\n- Y to -0.93\n- Z to 1.15",
       "menu": "Add UV Sphere > Radius",
       "model": "one_eye",
       "mode": "object",
@@ -283,7 +283,7 @@
     },
     {
       "id": "s28",
-      "text": "Make the eye dark. In the Material tab, press New. Then:\n- Click the field of Base Color, type 16181D at Hex and press Enter.\n- Set Roughness to 0.2, so that the eye shines.\nYou see no change yet.",
+      "text": "Make the eye dark. In the Material tab, press New. Then:\n- Click the field of Base Color, type 16181D at Hex and press Enter.\n- Click anywhere outside the picker to close it. Don't press Esc, or the old color comes back.\n- Set Roughness to 0.2, so that the eye shines.\nYou see no change yet.",
       "menu": "Material tab > New",
       "model": "one_eye",
       "mode": "object",
@@ -346,7 +346,7 @@
     },
     {
       "id": "s32",
-      "text": "Now play. In Edit Mode, select a ring with Alt + Click and move it a little. Look how the mood of the face changes.",
+      "text": "Now play. Press Tab for Edit Mode and 2 for edge select. Select a ring with Alt + Click and move it a little with G. Look how the mood of the face changes.",
       "key": "Alt + Click",
       "model": "smooth",
       "mode": "object",
@@ -640,6 +640,12 @@
       "label": "The faces point outward",
       "name": "Ogre",
       "hint": "In Edit Mode, press A and then Shift + N."
+    },
+    {
+      "rule": "no_doubled_vertices",
+      "label": "No double points",
+      "name": "Ogre",
+      "hint": "They come from E and then Esc. In Edit Mode, press A, then M, and choose By Distance."
     }
   ],
   "selfCheck": [
