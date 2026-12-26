@@ -25894,6 +25894,7 @@
     "exercise": "Now give the hammer its materials, without step-by-step help. It is the hammer that came with the crate, and it has no material yet. The head is iron. The small ring at the lower end of the handle is iron too. The handle is wood. So the hammer needs two material slots. Iron is a grey metal, with Metallic at 1. Wood is brown, with Metallic at 0. The crate already has both materials, and one material can be used by many objects. So you can pick them from the list behind the ball icon left of New. You can also make new ones. The head, the handle and the ring are three separate parts in one mesh, so there is a quick way to pick each. Leave no slot empty, and no slot that no face uses. If the hammer is gone, start a new Blender file, delete the grey cube and load the starter file again. When you are done, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
     "exerciseModel": "hammer",
     "starter": "starter.blend",
+    "exerciseContinues": true,
     "checks": [
       {
         "rule": "object_exists",
@@ -26797,7 +26798,7 @@
       },
       {
         "id": "s10",
-        "text": "Press Ctrl + Numpad 7 to look at the crate from below. No numpad? Drag the round axis gizmo in the top right corner of the right half until you see the underside.",
+        "text": "Press Ctrl + Numpad 7 to look at the crate from below. No numpad? Choose View > Viewpoint > Bottom at the top of the right half.",
         "key": "Ctrl + Numpad 7",
         "menu": "View > Viewpoint > Bottom",
         "model": "sides_marked",
@@ -27153,9 +27154,9 @@
       },
       {
         "id": "s31",
-        "text": "Click Layout in the row at the top of the window. You are back in the view you know. Now go on to Your turn and unwrap the barrel.",
+        "text": "Click Layout in the row at the top of the window. The crate is grey here, because Layout is in Solid view. Now go on to Your turn and unwrap the barrel.",
         "menu": "Layout, in the row at the top of the window",
-        "model": "tested",
+        "model": "apart",
         "mode": "object"
       }
     ],
@@ -27724,6 +27725,7 @@
     "exercise": "Now unwrap the barrel, without step-by-step help. It is the barrel that came with the crate. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Click the barrel first, so that only the barrel is selected. A barrel is round, so the seams of a crate don't fit. Think of a tin can with a paper label: which cuts take off its two round ends, and which cut lets the label roll out flat? Choose the edges yourself, mark them as seams and unwrap. Use no more than 6 pieces. Nothing may be stretched much, no pieces may lie on top of each other, and all of it must be inside the square. Smart UV Project does not count here, because it cuts without your seams. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
     "exerciseModel": "barrel",
     "starter": "starter.blend",
+    "exerciseContinues": true,
     "checks": [
       {
         "rule": "object_exists",
@@ -27861,7 +27863,7 @@
     "hints": [
       "A tin can comes apart in three pieces: two round ends, and one side. The two ends come off with a cut all the way round. The side is still a closed tube then. It needs one more cut before it can lie flat.",
       "Work in UV Editing, in the right half, with edge select. Alt + Click selects a whole line. The upper rim and the lower rim are one line each. The third seam is one upright line from rim to rim, best at the back where nobody looks. Mark all three with Ctrl + E, and don't forget to select everything before you unwrap.",
-      "Click the barrel and click UV Editing at the top of the window. Move the mouse over the right half and press 2. Hold Alt and click an edge of the upper rim. Press Ctrl + E and choose Mark Seam. Hold Alt and click an edge of the lower rim, press Ctrl + E and choose Mark Seam. Hold Alt and click an upright line, about halfway up the barrel. It is selected from rim to rim. Press Ctrl + E and choose Mark Seam. Press A, then U, and choose Unwrap Angle Based."
+      "Click the barrel and click UV Editing at the top of the window. Move the mouse over the right half. Press A and then the full stop key on the numpad, to see the barrel up close. Press 2. Hold Alt and click an edge of the upper rim. Press Ctrl + E and choose Mark Seam. Hold Alt and click an edge of the lower rim, press Ctrl + E and choose Mark Seam. Hold Alt and click an upright line, about halfway up the barrel. It is selected from rim to rim. Press Ctrl + E and choose Mark Seam. Press A, then U, and choose Unwrap Angle Based."
     ],
     "cards": [
       {
@@ -28079,10 +28081,25 @@
       },
       {
         "id": "s18",
-        "text": "Click UV Editing in the row at the top of the window. Move the mouse over the left half and press Home. You see the UV map of the wall. The long front sticks out of the square on the left and on the right. That is fine here, because the picture starts again outside its square. No bricks behind the map? Click the picture icon at the top of the left half and choose bricks.png.",
+        "text": "Click UV Editing in the row at the top of the window. The left half shows the UV map of the wall, with the bricks behind it. No bricks? Click the picture icon at the top of the left half and choose bricks.png. The right half is in Solid view, so the wall is grey there.",
+        "menu": "UV Editing, in the row at the top of the window",
+        "model": "bare",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "wall"
+        ],
+        "uv": {
+          "map": "map_3",
+          "image": "bricks"
+        }
+      },
+      {
+        "id": "s18b",
+        "text": "Move the mouse over the left half and press Home to see the whole map. The long front sticks out of the square on the left and on the right. That is fine here, because the picture starts again outside its square.",
         "key": "Home",
         "menu": "View > Frame All",
-        "model": "done",
+        "model": "bare",
         "mode": "edit",
         "selectMode": "vertex",
         "select": [
@@ -28095,7 +28112,7 @@
       },
       {
         "id": "s19",
-        "text": "Click Layout in the row at the top of the window. You are back in the view you know, in Object Mode.",
+        "text": "Click Layout in the row at the top of the window. You are back in Object Mode. Layout is still in Material Preview, so the bricks are there.",
         "menu": "Layout, in the row at the top of the window",
         "model": "done",
         "mode": "object"
@@ -28208,7 +28225,7 @@
       },
       {
         "id": "grey",
-        "label": "No material yet",
+        "label": "Plain box",
         "at": [
           0,
           -0.1,
@@ -28784,7 +28801,7 @@
         "fix": "The second crate is called Crate.001, and the check looks for Crate. Look at the list of names at the top right of the window. Double-click Crate there, type Old crate and press Enter. Then double-click Crate.001, type Crate and press Enter."
       }
     ],
-    "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Click the crate first, so that your work goes on the crate. Give it a new material of its own and put the picture crate.png on it. This picture is not like the bricks. It shows one whole side of a crate, with its frame. So every side of the crate must show the whole picture, once and from edge to edge. You know two rows of the U menu now. Which one does that? Wood is dull, so set Roughness to 0.7 or more. When you are done, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+    "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Click the crate first, so that your work goes on the crate. Give it a new material of its own and put the picture crate.png on it. This picture is not like the bricks. It shows one whole side of a crate, with its frame. So every side of the crate must show the whole picture, once and from edge to edge. You know two rows of the U menu now. Which one does that? Wood is dull, so set Roughness to 0.7 or more. Then choose File > External Data > Pack Resources again, so that this picture is in the file too. When you are done, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
     "exerciseModel": "crate",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -28965,8 +28982,24 @@
       },
       {
         "id": "s7",
-        "text": "Double-click the field beside Name and type Shield paint. Then click the field beside Color, type 8A5A32 beside Hex and press Enter. Move the mouse out of the color picker and press OK. The shield is brown now. Blender made a brown picture of 1024 by 1024 pixels, and a material with that picture in it.",
-        "menu": "Texture Slots > + > Base Color",
+        "text": "Give the picture a name. Double-click the field beside Name, type Shield paint and press Enter.",
+        "menu": "Texture Slots > + > Base Color > Name",
+        "model": "bare",
+        "mode": "paint",
+        "view": "front"
+      },
+      {
+        "id": "s7b",
+        "text": "Click the field beside Color. Type 8A5A32 beside Hex and press Enter. Then move the mouse out of the color picker.",
+        "menu": "Texture Slots > + > Base Color > Color",
+        "model": "bare",
+        "mode": "paint",
+        "view": "front"
+      },
+      {
+        "id": "s7c",
+        "text": "Press Add. The shield is brown now. Blender made a brown picture of 1024 by 1024 pixels, and a material with that picture in it.",
+        "menu": "Texture Slots > + > Base Color > Add",
         "model": "wood",
         "mode": "paint",
         "view": "front"
@@ -29094,7 +29127,22 @@
       },
       {
         "id": "s23",
-        "text": "Click Layout in the row at the top of the window. You are back in Object Mode. Press Ctrl + S to save the Blender file, and the picture is saved with it. Do both again after you paint more: first Save All Images, then Ctrl + S. Now go on to Your turn.",
+        "text": "Click Layout in the row at the top of the window. You are back in Object Mode. The shield is grey here, because Layout is in Solid view.",
+        "menu": "Layout, in the row at the top of the window",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s24",
+        "text": "Move the mouse over the 3D viewport, press Z and click Material Preview. Your painting is there.",
+        "key": "Z",
+        "menu": "Z > Material Preview",
+        "model": "cross",
+        "mode": "object"
+      },
+      {
+        "id": "s25",
+        "text": "Press Ctrl + S to save the Blender file, and the picture is saved with it. Do both again after you paint more: first Save All Images, then Ctrl + S. Now go on to Your turn.",
         "key": "Ctrl + S",
         "menu": "File > Save",
         "model": "cross",
@@ -29206,7 +29254,7 @@
         "models": [
           "bare"
         ],
-        "how": "The board has no material yet. Its UV map is ready: the front is one large round piece, and the back is a small one, because nobody looks at it. More room on the map means a sharper picture."
+        "how": "The UV map of the board came with the starter file: the front is one large round piece, and the back is a small one, because nobody looks at it. More room on the map means a sharper picture."
       },
       {
         "id": "slot",
@@ -29253,7 +29301,7 @@
             ]
           },
           {
-            "text": "Type a name, pick a color and press OK.",
+            "text": "Type a name, pick a color and press Add.",
             "keys": [
               "Enter"
             ],
@@ -29262,7 +29310,7 @@
           }
         ],
         "how": "A brush needs a picture to paint on. A slot makes three things at once: a picture in this color, a material, and an Image Texture that is wired to Base Color. It is the same material that you made by hand in lesson 3-04.",
-        "step": "s7"
+        "step": "s7c"
       },
       {
         "id": "iron",
@@ -29586,7 +29634,7 @@
         "fix": "The second banner is called Banner.001, and the check looks for Banner. Click Layout. Look at the list of names at the top right of the window. Double-click Banner there, type Old banner and press Enter. Then double-click Banner.001, type Banner and press Enter."
       }
     ],
-    "exercise": "Now paint the banner, without step-by-step help. It is the banner that came with the shield. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. In Layout, click the banner first, so that you paint on the banner. Give it a picture of its own, not the one of the shield. Choose a strong color for the cloth. Then paint a sign on it in a second color: a cross, a sun, a letter, whatever you like. The sign must be large enough to be seen from far away, so it must cover 5% of the banner or more. Two colors that look nearly the same do not count. Then save the picture. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+    "exercise": "Now paint the banner, without step-by-step help. It is the banner that came with the shield. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. In Layout, click the banner first, so that you paint on the banner. In Texture Paint, the view is still close to the shield, and the banner stands to the right of it. Hold Shift and the middle mouse button and drag to the left until you see it. Give it a picture of its own, not the one of the shield. Choose a strong color for the cloth. Then paint a sign on it in a second color: a cross, a sun, a letter, whatever you like. The sign must be large enough to be seen from far away, so it must cover 5% of the banner or more. Two colors that look nearly the same do not count. Then save the picture. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
     "exerciseModel": "banner",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -29640,7 +29688,7 @@
         "rule": "image_on_color",
         "label": "A painted picture gives the banner its color",
         "name": "Banner",
-        "hint": "In Layout, click the banner. Click Texture Paint at the top of the window. Click Texture Slots in the bar at the top of the right half, press + and choose Base Color. Pick a color and press OK. Then paint on the banner."
+        "hint": "In Layout, click the banner. Click Texture Paint at the top of the window. Click Texture Slots in the bar at the top of the right half, press + and choose Base Color. Pick a color and press Add. Then paint on the banner."
       },
       {
         "rule": "image_own",
@@ -29684,7 +29732,7 @@
     "hints": [
       "It is the same work as on the shield, only with one part instead of three. First the picture with the color of the cloth, then the sign, then save the picture. You need no mask.",
       "In Layout, click the banner and go to Texture Paint. Make a new slot for Base Color and pick the color of the cloth right there, in the window that opens. Take the Brush tool, a very different color and a large brush. With Alt + E and Line you get straight stripes. Do not forget Save All Images.",
-      "Click Layout and click the banner. Click Texture Paint. Click Texture Slots in the bar at the top of the right half, press + and choose Base Color. Click the field beside Color, type 1F4E8C beside Hex, press Enter, and press OK. Click Brush at the top of the tools. Click the left color field, type E0B040 beside Hex and press Enter. Press F, make the circle about a third as wide as the banner and click. Press Alt + E and choose Line. Drag from the upper part of the banner down to the middle. Drag once more from left to right across it. Click Banner paint, or whatever your picture is called, in the bar at the top and press Save All Images."
+      "Click Layout and click the banner. Click Texture Paint. With the mouse over the right half, hold Shift and the middle mouse button and drag to the left until you see the banner. Click Texture Slots in the bar at the top of the right half, press + and choose Base Color. Click the field beside Color, type 1F4E8C beside Hex, press Enter, and press Add. Click Brush at the top of the tools. Click the left color field, type E0B040 beside Hex and press Enter. Press F, make the circle about a third as wide as the banner and click. Press Alt + E and choose Line. Drag from the upper part of the banner down to the middle. Drag once more from left to right across it. Click Banner paint, or whatever your picture is called, in the bar at the top and press Save All Images."
     ],
     "cards": [
       {
@@ -30071,7 +30119,7 @@
       },
       {
         "id": "s7",
-        "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Stool baked and press Enter. Leave Width and Height at 1024 and press OK. The picture is black, because nothing is in it yet. The title of the node now says Stool baked.",
+        "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Stool baked and press Enter. Leave Width and Height at 1024 and press New Image. The picture is black, because nothing is in it yet. The title of the node now says Stool baked.",
         "menu": "Image Texture > New",
         "model": "nodes",
         "mode": "object",
@@ -31790,9 +31838,9 @@
       },
       {
         "id": "s18",
-        "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked.",
+        "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked. The right half is in Solid view, so the stool is grey there.",
         "menu": "UV Editing, in the row at the top of the window",
-        "model": "baked",
+        "model": "grey",
         "mode": "edit",
         "uv": {
           "map": "map",
@@ -31804,7 +31852,7 @@
         "text": "Choose Image > Save As at the top of the left half. A window with your folders appears. Pick a folder, type stool.png as the name at the bottom and press Save As Image. This file is what you give to a game, together with the model.",
         "key": "Shift + Alt + S",
         "menu": "Image > Save As",
-        "model": "baked",
+        "model": "grey",
         "mode": "edit",
         "uv": {
           "map": "map",
@@ -31813,7 +31861,22 @@
       },
       {
         "id": "s20",
-        "text": "Click Layout in the row at the top of the window. You are back in the view you know. Press Ctrl + S to save the Blender file too. Now go on to Your turn and bake the stone.",
+        "text": "Click Layout in the row at the top of the window. The stool is grey here too, because Layout is in Solid view.",
+        "menu": "Layout, in the row at the top of the window",
+        "model": "grey",
+        "mode": "object"
+      },
+      {
+        "id": "s21",
+        "text": "Move the mouse over the 3D viewport, press Z and click Material Preview. The baked wood is there.",
+        "key": "Z",
+        "menu": "Z > Material Preview",
+        "model": "baked",
+        "mode": "object"
+      },
+      {
+        "id": "s22",
+        "text": "Press Ctrl + S to save the Blender file too. Now go on to Your turn and bake the stone.",
         "key": "Ctrl + S",
         "menu": "File > Save",
         "model": "baked",
@@ -31879,7 +31942,7 @@
             ]
           },
           {
-            "text": "Press New on the node, type a name and press OK.",
+            "text": "Press New on the node, type a name and press New Image.",
             "keys": [
               "Click"
             ]
@@ -32023,7 +32086,7 @@
       },
       {
         "problem": "The picture of another model changed.",
-        "fix": "Blender bakes into the picture of the node that was clicked last, in the material of the selected model. Press Ctrl + Z. In Layout, click the right model. Then click the title of its own Image Texture node, and bake."
+        "fix": "Blender bakes into the picture of the node that was clicked last, in the material of the selected model. Ctrl + Z does not bring the old picture back. Did you save it? Then choose it in the left half of UV Editing, and choose Image > Reload. If not, bake that model again. After that, click the right model in Layout. Click the title of its own Image Texture node, and bake."
       },
       {
         "problem": "You baked, but in the Image Editor you still see an old picture.",
@@ -32134,7 +32197,7 @@
     "hints": [
       "The order is the same as for the stool: an empty picture, bake, connect, save. Cycles and the settings under Bake are still right if you go on in the same file.",
       "Click the stone in Layout, then go to Shading. Add an Image Texture, press New, and leave it unconnected. Click its title. Check the Render tab: Render Engine Cycles, Bake Type Diffuse, and only Color ticked under Influence. Press Bake. Only after that, connect the picture to Base Color. Then save the picture.",
-      "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked and press OK. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, open Influence and tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
+      "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked and press New Image. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, open Influence and tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
     ],
     "cards": [
       {
@@ -36211,13 +36274,49 @@
         "render": {
           "file": "dark.webp",
           "label": "A black picture"
+        },
+        "panel": {
+          "tab": "World",
+          "rows": [
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Strength",
+              "number": "0.000",
+              "point": true
+            }
+          ]
         }
       },
       {
         "id": "s6",
-        "text": "Press Numpad 0 to leave the camera. Then add your first lamp. An area light is a flat, square lamp, like a window. It appears in the middle of the floor, inside the brazier. Press F2, type Key and press Enter.",
+        "text": "Press Numpad 0 to leave the camera. The view is still black, because there is no light. You only see lines. That is right.",
+        "key": "Numpad 0",
+        "menu": "View > Cameras > Active Camera",
+        "model": "start",
+        "mode": "object"
+      },
+      {
+        "id": "s6b",
+        "text": "Add your first lamp. An area light is a flat, square lamp, like a window. It appears in the middle of the floor, inside the brazier.",
         "key": "Shift + A",
         "menu": "Add > Light > Area",
+        "model": "key_new",
+        "mode": "object",
+        "select": [
+          "key"
+        ],
+        "active": "key"
+      },
+      {
+        "id": "s6c",
+        "text": "Give the lamp a name. Press F2, type Key and press Enter.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
         "model": "key_new",
         "mode": "object",
         "select": [
@@ -36239,8 +36338,7 @@
       },
       {
         "id": "s8",
-        "text": "Make it brighter. In the Properties editor, click the Data tab, the green lamp. Set Power to 150 W. Look through the camera: most of the light falls on the floor under the lamp, and the paper behind the brazier stays dark.",
-        "key": "Numpad 0",
+        "text": "Make it brighter. In the Properties editor, click the Data tab, the green lamp. Set Power to 150. That is 150 W, but the field leaves the W out. Press Numpad 0 to look through the camera: most of the light falls on the floor under the lamp, and the paper behind the brazier stays dark.",
         "menu": "Data tab > Light > Power",
         "model": "key_placed",
         "mode": "object",
@@ -36251,11 +36349,38 @@
         "render": {
           "file": "key_down.webp",
           "label": "A pool of light on the floor at the left. The brazier is almost black"
+        },
+        "panel": {
+          "tab": "Data",
+          "kind": "light",
+          "rows": [
+            {
+              "header": "Light"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Power",
+              "number": "150.000",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Size",
+              "number": "1 m"
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
         "id": "s9",
-        "text": "Turn the lamp to the brazier. In the Item tab, set Rotation X to 55, Y to 0 and Z to -45. The line that comes out of the lamp shows where it points. Look at the brazier: one side is light and one side is black. That difference shows its shape.",
+        "text": "Turn the lamp to the brazier. In the Item tab, set Rotation X to 55, Y to 0 and Z to -45. Look at the brazier: one side is light and one side is black. That difference shows its shape. To see the lamp itself, press Numpad 0. The line that comes out of it shows where it points. Press Numpad 0 again to go back.",
         "menu": "View > Sidebar > Item",
         "model": "key",
         "mode": "object",
@@ -36281,6 +36406,33 @@
         "render": {
           "file": "key_small.webp",
           "label": "The same light, but the shadow on the floor has a sharp edge"
+        },
+        "panel": {
+          "tab": "Data",
+          "kind": "light",
+          "rows": [
+            {
+              "header": "Light"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Power",
+              "number": "150.000"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Size",
+              "number": "0.1 m",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -36296,6 +36448,33 @@
         "render": {
           "file": "key.webp",
           "label": "The shadow on the floor has a soft edge again"
+        },
+        "panel": {
+          "tab": "Data",
+          "kind": "light",
+          "rows": [
+            {
+              "header": "Light"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Power",
+              "number": "150.000"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Size",
+              "number": "1 m",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -36334,6 +36513,34 @@
         "render": {
           "file": "fill.webp",
           "label": "The right side of the brazier is still darker, but you can see its faces"
+        },
+        "panel": {
+          "tab": "Data",
+          "kind": "light",
+          "rows": [
+            {
+              "header": "Light"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Power",
+              "number": "40.000",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Size",
+              "number": "2 m",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -36372,6 +36579,34 @@
         "render": {
           "file": "rim.webp",
           "label": "The brazier with light from three sides. The top of the rim and the foot have bright edges"
+        },
+        "panel": {
+          "tab": "Data",
+          "kind": "light",
+          "rows": [
+            {
+              "header": "Light"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Power",
+              "number": "100.000",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Size",
+              "number": "0.5 m",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -36387,6 +36622,27 @@
         "render": {
           "file": "key_warm.webp",
           "label": "The left side of the brazier and the floor have a warm, yellow light"
+        },
+        "panel": {
+          "tab": "Data",
+          "kind": "light",
+          "rows": [
+            {
+              "header": "Light"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Temperature",
+              "tick": true,
+              "number": "4000 K",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -36402,6 +36658,27 @@
         "render": {
           "file": "final.webp",
           "label": "The left side of the brazier is warm and the right side is cold and blue"
+        },
+        "panel": {
+          "tab": "Data",
+          "kind": "light",
+          "rows": [
+            {
+              "header": "Light"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Temperature",
+              "tick": true,
+              "number": "9000 K",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -36476,7 +36753,7 @@
         "how": "The key light is the strongest one, and it makes the shadows. In front, to one side and above is where the sun or a lamp usually is, so it looks normal to us. Straight in front, there would be no shadows and the model would look flat.",
         "key": "Shift + A",
         "menu": "Add > Light > Area",
-        "step": "s6"
+        "step": "s6b"
       },
       {
         "id": "fill",
@@ -36649,7 +36926,7 @@
         "fix": "A lamp can be off for renders only. In the Outliner, look for a small camera icon with a cross on the line of the lamp and click it. If there are no camera icons, open the funnel at the top right of the Outliner and click the camera there."
       }
     ],
-    "exercise": "Now make it night. Go on in the same file. The moon is the key light now: it stands on the right side of the camera and it is cold and blue. A fire is the fill light: it stands on the left, it is warm, and it is much weaker than the moon. The rim light stays behind the brazier. Use the same three lamps, with the names Key, Fill and Rim. If the file is gone, make a new one, delete everything, load the starter file and set the Strength of the world to 0.",
+    "exercise": "Now make it night. Go on in the same file. The moon is the key light now: it stands on the right side of the camera and it is cold and blue. A fire is the fill light: it stands on the left, it is warm, and it is much weaker than the moon. The rim light stays behind the brazier. Use the same three lamps, with the names Key, Fill and Rim. If the file is gone, make a new one, delete everything, load the starter file and set the Strength of the world to 0. Then add the three lamps again, as in the steps.",
     "exerciseModel": "night",
     "exerciseRender": {
       "file": "night.webp",
@@ -37556,18 +37833,62 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Make a new file, press A and then Delete. Load the starter file. In the World tab, the red globe, set Strength to 0. You get the brazier with glowing embers, a backdrop, a camera and three lamps. The lamps are weak here, so you can see the glow. The 3D model on this page leaves the backdrop out.",
+        "text": "Make a new file, press A and then Delete. Load the starter file. You get the brazier with glowing embers, a backdrop, a camera and three lamps. The 3D model on this page leaves the backdrop out.",
         "key": "N",
-        "menu": "World tab > Surface > Strength",
+        "menu": "View > Sidebar",
         "model": "start",
         "mode": "object"
+      },
+      {
+        "id": "s1b",
+        "text": "In the World tab, the red globe, set Strength to 0. The lamps are weak here, so you can see the glow.",
+        "menu": "World tab > Surface > Strength",
+        "model": "start",
+        "mode": "object",
+        "panel": {
+          "tab": "World",
+          "rows": [
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Strength",
+              "number": "0.000",
+              "point": true
+            }
+          ]
+        }
       },
       {
         "id": "s2",
         "text": "In the Output tab, the printer, set Resolution X and Y to 1080. That makes a square picture.",
         "menu": "Output tab > Format > Resolution",
         "model": "start",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Output",
+          "rows": [
+            {
+              "header": "Format"
+            },
+            {
+              "label": "Resolution X",
+              "number": "1080 px",
+              "point": true
+            },
+            {
+              "label": "Y",
+              "number": "1080 px",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s3",
@@ -37590,6 +37911,19 @@
         "render": {
           "file": "eevee.webp",
           "label": "The embers glow, but the inside of the bowl around them is dark"
+        },
+        "panel": {
+          "tab": "Render",
+          "point": true,
+          "rows": [
+            {
+              "label": "Render Engine",
+              "menu": "EEVEE"
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -37601,17 +37935,73 @@
         "render": {
           "file": "noise.webp",
           "label": "The inside of the bowl is orange now, but grain covers the whole picture"
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "label": "Render Engine",
+              "menu": "Cycles",
+              "point": true
+            },
+            {
+              "label": "Device",
+              "menu": "CPU"
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
         "id": "s6",
-        "text": "Each ray that goes through a point of the picture is one sample. More samples make less grain and take more time. A new file allows 4096 samples, and that can take very long. In the Render tab, open Sampling and then Render. Set Max Samples to 128.",
+        "text": "Each ray that goes through a point of the picture is one sample. More samples make less grain and take more time. A new file allows 4096 samples for a render, and that can take very long. In the Render tab, find the part Render under Sampling. Set Max Samples to 128. The view does not change: this number only counts when you render with F12.",
         "menu": "Render tab > Sampling > Render > Max Samples",
         "model": "start",
         "mode": "object",
         "render": {
           "file": "samples.webp",
-          "label": "Much less grain. Only the dark parts still have some"
+          "label": "A render with 128 samples has much less grain. Only the dark parts still have some"
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Sampling"
+            },
+            {
+              "header": "Viewport",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Render",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Max Samples",
+              "number": "128",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Denoise",
+              "inside": true,
+              "closed": true,
+              "tick": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -37623,11 +38013,50 @@
         "render": {
           "file": "cycles.webp",
           "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Sampling"
+            },
+            {
+              "header": "Viewport",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Render",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Max Samples",
+              "number": "128"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Denoise",
+              "inside": true,
+              "closed": true,
+              "tick": true,
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
         "id": "s8",
-        "text": "Render the picture. Cycles needs some seconds or minutes. The top of the window shows how many samples are done. Press Esc if you want to stop.",
+        "text": "Render the picture. Cycles needs some seconds or minutes. The top of the window shows how many samples are done. Press Esc if you want to stop. When it is done, press Esc to close the window.",
         "key": "F12",
         "menu": "Render > Render Image",
         "model": "start",
@@ -37639,13 +38068,52 @@
       },
       {
         "id": "s9",
-        "text": "Is it slow? Your graphics card is many times faster than your processor. Choose Edit > Preferences and click System. At the top, under Cycles Render Devices, click the kind that you have: OptiX for NVIDIA, HIP for AMD, oneAPI for Intel. Tick your card and close the window. Then choose GPU Compute beside Device in the Render tab. If your card is not in the list, stay with CPU. It gives the same picture.",
+        "text": "Is it slow? Your graphics card is many times faster than your processor. Choose Edit > Preferences and click System.",
         "menu": "Edit > Preferences > System",
         "model": "start",
         "mode": "object",
         "render": {
           "file": "cycles.webp",
           "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+        }
+      },
+      {
+        "id": "s9b",
+        "text": "At the top, under Cycles Render Devices, click the kind that you have: OptiX for NVIDIA, HIP for AMD, oneAPI for Intel, Metal for a Mac. Tick your card and close the window. If your card is not there, choose None.",
+        "menu": "Preferences > System > Cycles Render Devices",
+        "model": "start",
+        "mode": "object",
+        "render": {
+          "file": "cycles.webp",
+          "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+        }
+      },
+      {
+        "id": "s9c",
+        "text": "In the Render tab, choose GPU Compute beside Device. No card? Leave it at CPU. It is slower and gives the same picture.",
+        "menu": "Render tab > Device",
+        "model": "start",
+        "mode": "object",
+        "render": {
+          "file": "cycles.webp",
+          "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "label": "Render Engine",
+              "menu": "Cycles"
+            },
+            {
+              "label": "Device",
+              "menu": "GPU Compute",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -37657,6 +38125,25 @@
         "render": {
           "file": "raytracing.webp",
           "label": "EEVEE with raytracing: a weak orange light around the embers"
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "label": "Render Engine",
+              "menu": "EEVEE",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Raytracing",
+              "closed": true,
+              "tick": true,
+              "point": true
+            }
+          ]
         }
       },
       {
@@ -37668,6 +38155,19 @@
         "render": {
           "file": "cycles.webp",
           "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "label": "Render Engine",
+              "menu": "Cycles",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -37681,12 +38181,32 @@
         "id": "s13",
         "text": "Now the background is black. In the Render tab, open Film and tick Transparent. Press F12. Small grey squares show where the picture is empty. In a shop or a game, you see the page behind it there.",
         "key": "F12",
-        "menu": "Render tab > Film > Transparent",
+        "menu": "Render > Render Image",
         "model": "start",
         "mode": "object",
         "render": {
           "file": "transparent.webp",
           "label": "The brazier alone, without floor and wall. The rest of the picture is empty"
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Film"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Transparent",
+              "inside": true,
+              "tick": true,
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -37762,7 +38282,7 @@
     "mistakes": [
       {
         "problem": "The render takes forever.",
-        "fix": "Press Esc. Look at Max Samples in the Render tab, under Sampling > Render. It is 4096 in a new file. Set it to 128. If it is still slow, use your graphics card: see step 9."
+        "fix": "Press Esc. Look at Max Samples in the Render tab, under Sampling > Render. It is 4096 in a new file. Set it to 128. If it is still slow, use your graphics card, as this lesson shows after the first render."
       },
       {
         "problem": "The picture has grain or blurry spots.",
@@ -37864,7 +38384,7 @@
     "hints": [
       "Every setting is in one of three tabs of the Properties editor: Render, Output or Object. Go through the steps again and stop at each one that the shop needs.",
       "Render tab: the engine, the samples, Denoise and Transparent. Output tab: the size. Object tab: click Backdrop first, then look under Visibility. The light: click Key and look in the Data tab. Save the Blender file before the picture, so you know which folder to use.",
-      "In the Render tab, set Render Engine to Cycles. Under Sampling > Render, set Max Samples to 128 and leave Denoise on. Under Film, tick Transparent. In the Output tab, set Resolution X and Y to 1200. Click Backdrop, and in the Object tab under Visibility take the tick away from Renders. Click Key, and in the Data tab set the Power of Key to 150 W. Press Ctrl + S and save the file. Press F12 and wait. In the window with the render, press Shift + Alt + S, go to the same folder and click Save As Image."
+      "Make a new file, press A and then Delete. Load the starter file. In the World tab, set Strength to 0. In the Render tab, set Render Engine to Cycles. Under Sampling > Render, set Max Samples to 128 and leave Denoise on. Under Film, tick Transparent. In the Output tab, set Resolution X and Y to 1200. Click Backdrop, and in the Object tab under Visibility take the tick away from Renders. Click Key, and in the Data tab set the Power of Key to 150 W. Press Ctrl + S and save the file. Press F12 and wait. In the window with the render, press Shift + Alt + S, go to the same folder and click Save As Image."
     ],
     "cards": [
       {

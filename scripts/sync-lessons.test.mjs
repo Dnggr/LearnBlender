@@ -938,6 +938,8 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
   sync(good);
   sync({ tab: "Bone", point: true, rows: [{ header: "Deform", closed: true, tick: false }] });
   sync({ tab: "Data", kind: "camera", rows: [{ header: "Depth of Field", tick: true, point: true }] });
+  sync({ tab: "Render", rows: [{ label: "Render Engine", menu: "Cycles", point: true }, { more: true }] });
+  sync({ tab: "World", rows: [{ header: "Surface" }, { more: true }, { label: "Strength", number: "0.000", point: true }] });
   sync({ tab: "Inspector", of: "Idle -> Walk", rows: [{ typed: "" }, { label: "Position", xyz: ["0", "2", "-4"], point: true }, { header: "Settings", point: true }, { header: "Conditions", list: true }, { menu: "Walking", is: "true" }, { item: "Rig|Idle", chosen: true }, { plus: true, point: true }] });
   for (const [wrong, message] of [
     [{ tab: "Modifiers" }, /panel needs a tab and a list of rows/],
@@ -953,6 +955,7 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [change(0, { header: "Mirror", point: true }), /rows\[0\]\.point must be one of: menu, cage/],
     [change(6, { header: "Data", inside: true, point: "menu" }), /rows\[6\]\.point has nothing to point at/],
     [{ tab: "Data", rows: [{ header: "Lens", tick: true, point: true }] }, /panel\.kind must be one of: camera, light, armature/],
+    [{ tab: "World", kind: "light", rows: [{ label: "Strength", number: "0.000", point: true }] }, /and only the Data tab has it/],
     [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, and only the Data tab has it/],
     [{ tab: "Data", kind: "camera", rows: [{ header: "Lens", point: "menu" }] }, /rows\[0\]\.point has nothing to point at/],
     [change(3, { more: true }), /rows\[2\] is there twice in a row/],

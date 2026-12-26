@@ -264,6 +264,7 @@ def baked_stone(**settings):
 
 PREVIEW = "s4"  # the step that goes to Shading, where Material Preview shows the wood
 WIRED = "s16"  # the step that puts the picture on the stool
+SOLID = ("s18", "s19", "s20")  # UV Editing and then Layout, which are in Solid view and leave pictures out
 
 
 def build_shapes():
@@ -309,7 +310,7 @@ def export_shapes(path, lesson):
     ids, on_map = [step["id"] for step in lesson["steps"]], 0
     for step in lesson["steps"]:
         at = ids.index(step["id"])
-        wanted = "baked" if at >= ids.index(WIRED) else "nodes" if at >= ids.index(PREVIEW) else "grey"
+        wanted = "grey" if step["id"] in SOLID or at < ids.index(PREVIEW) else "baked" if at >= ids.index(WIRED) else "nodes"
         if step["model"] != wanted:
             common.fail(f"step {step['id']} shows {step['model']}, and the stool is at {wanted}")
     # The file that the learner has: nothing in its meshes is selected.
@@ -476,7 +477,36 @@ def prove_facts():
     stool.active_material.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1
     node = bake(stool, "Metal")
     proofs.append(expect("the mean color of a bake with Metallic at 1", set(common.colors_of(common.pixels_of(node.image))), {"#000000"}))
+    proofs += [prove_way_back(), *(facts.grey_in_solid_view(workspace, build_starter()[0].active_material) for workspace in ("UV Editing", "Layout"))]
     return proofs
+
+
+def prove_way_back():
+    """A bake over a picture that was saved: Ctrl + Z leaves the new colors, and Image > Reload brings the old ones."""
+    expect = facts.expect
+
+    def colors():
+        return common.colors_of(common.pixels_of(bpy.data.images["Stool baked"]))
+
+    with tempfile.TemporaryDirectory() as folder:
+        stool, node = follow_steps(folder)
+        old = colors()
+        # The wood of the stool in another color, baked into the same picture.
+        tree = stool.active_material.node_tree
+        tree.nodes["Color Ramp"].color_ramp.elements[1].color = (0, 0.2, 1, 1)
+        tree.links.new(tree.nodes["Color Ramp"].outputs["Color"], tree.nodes["Principled BSDF"].inputs["Base Color"])
+        tree.nodes.active = node
+        bpy.ops.ed.undo_push(message="Before")
+        press_bake(stool)
+        bpy.ops.ed.undo_push(message="Bake")
+        new = colors()
+        expect("Ctrl + Z", bpy.ops.ed.undo(), {"FINISHED"})
+        expect("the bake changed the picture, and Ctrl + Z leaves it so", (new != old, colors() == new), (True, True))
+        image = bpy.data.images["Stool baked"]
+        with bpy.context.temp_override(edit_image=image):
+            bpy.ops.image.reload()
+        expect("Image > Reload brings the saved picture back", colors() == old, True)
+    return "a bake stays after Ctrl + Z, and Image > Reload brings the saved picture back"
 
 
 def main():

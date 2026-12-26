@@ -170,7 +170,8 @@ def build_starter():
 
 # The steps. The shape of the shield after each one that changes how it looks.
 
-SHAPE_AFTER = {"s7": "wood", "s13": "iron", "s15": "red", "s19": "stroke", "s20": "cross"}
+# Layout is in Solid view, which leaves the picture out: s23 shows the shield as it was, and s24 goes to Material Preview.
+SHAPE_AFTER = {"s7c": "wood", "s13": "iron", "s15": "red", "s19": "stroke", "s20": "cross", "s23": "bare", "s24": "cross"}
 
 
 def in_paint():
@@ -184,7 +185,7 @@ def follow_steps(seen=lambda step, shield, canvas: None):
     canvas = Canvas(shield, SIZE, WOOD)
     if (common.pixels_of(image) != canvas.pixels).any():
         common.fail("the new picture of the paint slot has another color than the one typed")
-    seen("s7", shield, canvas)
+    seen("s7c", shield, canvas)
     # 1, L over the rim, L over the boss and a click with the Fill tool.
     in_paint()
     shield.data.use_paint_mask = True
@@ -273,7 +274,7 @@ def export_shapes(path, lesson):
     count = common.assert_shape_matches(build, "cross", shield.data) + common.assert_shape_matches(build, "banner", banner.data)
     return build, [
         f"shapes cross and banner equal Blender's: {count} faces",
-        f"steps {', '.join(SHAPE_AFTER)} show the colors that the picture has then",
+        f"steps {', '.join(SHAPE_AFTER)} show the shield as it looks then",
         f"two exports of {path.name} are the same {len(written)} bytes",
     ]
 
@@ -434,10 +435,13 @@ def prove_facts():
     proofs.append("L selects the whole rim, the whole boss or the whole board")
     bpy.ops.object.mode_set(mode="OBJECT")
 
+    proofs.append(expect("Shift + middle mouse button, for the banner at the right of the shield", keys.on("3D View", "MIDDLEMOUSE", shift=True), ["view3d.move"]))
+
     shield = follow_steps()
     image = bpy.data.images["Shield paint"]
     proofs.append(expect("the picture after Save All Images", (bool(image.packed_file), image.is_dirty, image.filepath), (True, False, "")))
     proofs.append(expect("the shield, which had no material, has", [node.bl_label for node in shield.active_material.node_tree.nodes if node.bl_idname == "ShaderNodeTexImage"], ["Image Texture"]))
+    proofs.append(facts.grey_in_solid_view("Layout", shield.active_material))
     return proofs
 
 

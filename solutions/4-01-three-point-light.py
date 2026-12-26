@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+import panels  # noqa: E402
 import studio  # noqa: E402
 
 LESSON_ID = "4-01-three-point-light"
@@ -187,6 +188,31 @@ def prove_checks(lesson):
     return proofs
 
 
+def prove_panels(lesson) -> str:
+    """The Properties editor in the steps is what Blender has after them, with the lamp of the step clicked."""
+
+    def clicked(name, scene):
+        def build():
+            scene()
+            facts.click(bpy.data.objects[name])
+
+        return build
+
+    return panels.assert_panels(
+        lesson,
+        {
+            "s5": STAGES["start"],
+            "s8": clicked("Key", RENDERS["key_down"]),
+            "s10": clicked("Key", STAGES["key_small"]),
+            "s11": clicked("Key", STAGES["key"]),
+            "s14": clicked("Fill", STAGES["fill"]),
+            "s17": clicked("Rim", STAGES["lit"]),
+            "s18": clicked("Key", RENDERS["key_warm"]),
+            "s19": clicked("Fill", RENDERS["final"]),
+        },
+    )
+
+
 def prove_facts():
     """The keys, menus and defaults that the text names."""
     keys = facts.Keys()
@@ -218,6 +244,6 @@ studio.write_lesson_files(
     LESSON_ID,
     starter,
     lambda path: studio.export_studio(path, STAGES, GROUPS, PAINTS),
-    lambda lesson: [assert_text(lesson), *prove_checks(lesson), *prove_facts()],
+    lambda lesson: [assert_text(lesson), prove_panels(lesson), *prove_checks(lesson), *prove_facts()],
     RENDERS,
 )

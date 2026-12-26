@@ -669,6 +669,34 @@ class ObjectsTests(unittest.TestCase):
         rows = panels.rows_of("Output")
         self.assertEqual(rows[:4], [{"header": "Format"}, {"label": "Resolution X", "number": "1920 px"}, {"label": "Y", "number": "1080 px"}, {"label": "%", "number": "100%"}])
 
+    def test_reads_the_rows_of_a_light_of_the_world_and_of_the_render(self):
+        bpy.ops.object.light_add(type="AREA")
+        lamp = bpy.context.object.data
+        lamp.energy, lamp.temperature, lamp.use_temperature = 150, 4000, True
+        rows = panels.rows_of("Data")
+        self.assertIn({"label": "Type", "buttons": ["Point", "Sun", "Spot", "Area"], "on": ["Area"]}, rows)
+        self.assertIn({"label": "Temperature", "tick": True, "number": "4000 K"}, rows)
+        self.assertIn({"label": "Power", "number": "150.000"}, rows)
+        self.assertIn({"label": "Size", "number": "1 m"}, rows)
+        step = {"panel": {"tab": "Data", "kind": "camera", "rows": [{"more": True}]}}
+        self.refuses("Data tab of a camera, and in Blender the active object is a light", panels.assert_panel, step)
+
+        scene = bpy.context.scene
+        scene.world = bpy.data.worlds.new("Night")
+        scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0
+        rows = panels.rows_of("World")
+        at = rows.index({"header": "Surface"})
+        self.assertEqual([row.get("label") for row in rows[at + 1 : at + 4]], ["Surface", "Color", "Strength"])
+        self.assertEqual(rows[at + 3], {"label": "Strength", "number": "0.000"})
+
+        self.assertEqual(panels.rows_of("Render")[:2], [{"label": "Render Engine", "menu": "EEVEE"}, {"header": "Sampling"}])
+        scene.render.engine, scene.cycles.samples = "CYCLES", 128
+        rows = panels.rows_of("Render")
+        self.assertEqual(rows[:2], [{"label": "Render Engine", "menu": "Cycles"}, {"label": "Device", "menu": "CPU"}])
+        at = rows.index({"header": "Render", "inside": True})
+        self.assertIn({"label": "Max Samples", "number": "128"}, rows[at:])
+        self.assertIn({"header": "Denoise", "inside": True, "closed": True, "tick": True}, rows[at:])
+
     def test_proves_what_a_step_selects(self):
         names = add_cubes()
         self.assertIn("[]", common.assert_objects_selected({"id": "s1"}, names))

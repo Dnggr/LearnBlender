@@ -8,6 +8,8 @@ Blender draws no panel without a window. Three things take the place of that:
 - The panels of the older modifiers are drawn in C++. Their rows are copied into `DRAWN_IN_C` from the source of
   5.2.6 (source/blender/modifiers/intern/MOD_mirror.cc, MOD_subsurf.cc and MOD_shrinkwrap.cc).
 
+The Surface of a world is a list of the inputs of its nodes, drawn in C++ too: `template_node_view`.
+
 Every value is read from the property that the row belongs to.
 """
 
@@ -69,7 +71,11 @@ def number_text(prop, value: float) -> str:
         "LENGTH": (" m", value),
         "ROTATION": ("°", degrees(value)),
         "CAMERA": (" mm", value),
+        "COLOR_TEMPERATURE": (" K", value),
+        "TIME_ABSOLUTE": (" s", value),
     }[prop.unit]
+    if prop.unit == "TIME_ABSOLUTE" and value >= 60:
+        common.fail(f"{prop.name} is {value}: Blender shows minutes, which are not worked out here")
     if sign:
         # A number with a unit has fewer places when it is large, and no zeros at its end.
         whole = floor(log10(abs(amount))) + 1 if abs(amount) > 1e-9 else 0
@@ -116,6 +122,8 @@ class Layout:
     def _add(self, label: str | None, **part):
         """One control: a row of its own, or more of the row that it stands in."""
         line = next((layout for layout in self._around() if layout._across), None)
+        while line and line._outer and line._outer._across:
+            line = line._outer  # a row in a row goes on in the same line
         if line and line._now is not None:
             if label:
                 part["name"] = label
@@ -141,6 +149,10 @@ class Layout:
         label = prop.name if text is None else text
         if icon != "NONE" and not label:
             return  # only a small icon at the end of a row
+        if prop.type == "ENUM" and not expand:
+            # Not from the list in `prop`: it is empty when a script makes it, as for the render engines.
+            self._add(label, menu=bpy.types.UILayout.enum_item_name(owner, name, value))
+            return
         self.value(label, prop, value, *(_choices(owner, name) if prop.type == "ENUM" else ()), expand=expand, toggle=toggle)
 
     def value(self, label, prop, value, names=(), chosen=(), expand=False, toggle=False):
@@ -156,6 +168,8 @@ class Layout:
             self._add(label, object=value.name if value else "")
         elif prop.type == "STRING":
             self._add(label, text=value)
+        elif prop.subtype == "COLOR":
+            self._add(label, other="color")
         elif getattr(prop, "is_array", False):
             for index, (letter, part) in enumerate(zip("XYZ", value)):
                 self._add(f"{label} {letter}" if index == 0 else letter, number=number_text(prop, part))
@@ -173,6 +187,17 @@ class Layout:
     def prop_search(self, owner, name, _place, collection, text=None, **_rest):
         label = owner.bl_rna.properties[name].name if text is None else text
         self._add(label, **{"bone" if collection == "bones" else "text": getattr(owner, name)})
+
+    def template_node_view(self, _tree, _node, socket):
+        """The node that a socket is connected to, and its inputs, as `ui_node_draw_input` in node_templates.cc draws them."""
+        self._add(socket.name, other="node")
+        node = socket.links[0].from_node if socket.is_linked else None
+        if not node or node.bl_idname != "ShaderNodeBackground" or any(put.is_linked for put in node.inputs):
+            self._add(None, other="rows that are not known here")
+            return
+        for put in node.inputs:
+            if not put.is_unavailable:
+                self.value(put.name, put.bl_rna.properties["default_value"], put.default_value)
 
     def header(self, title, inside=False, closed=False, tick=None):
         self.rows.append({"header": title, **({"inside": True} if inside else {}), **({"closed": True} if closed else {}), **({} if tick is None else {"tick": tick})})
@@ -277,9 +302,13 @@ def _scripted(tab, open_panels, rows):
     bones = data.edit_bones if obj and obj.type == "ARMATURE" and obj.mode == "EDIT" else None
     seen = _Seen(
         scene=scene,
+        workspace=bpy.context.workspace,
+        preferences=bpy.context.preferences,
         engine=scene.render.engine,
+        world=scene.world,
         object=obj,
         camera=data if obj and obj.type == "CAMERA" else None,
+        light=data if obj and obj.type == "LIGHT" else None,
         armature=data if obj and obj.type == "ARMATURE" else None,
         edit_bone=bones.active if bones else None,
         bone=data.bones.active if obj and obj.type == "ARMATURE" and not bones else None,
@@ -295,7 +324,7 @@ def _scripted(tab, open_panels, rows):
                 continue
             options = getattr(panel, "bl_options", set())
             if "HIDE_HEADER" in options:
-                rows.append({"other": panel.__name__})
+                _draw(panel, seen, rows)
                 continue
             closed = panel.bl_label not in open_panels if "DEFAULT_CLOSED" in options else False
             head = []

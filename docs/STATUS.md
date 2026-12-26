@@ -71,14 +71,14 @@ Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 
 
 Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 
-- [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
-- [x] Lesson 3-05, texture painting: a shield, 23 steps
-- [x] Lesson 3-06, baking: a stool, 20 steps
+- [x] Lesson 3-04, image textures: bricks on a wall, 21 steps
+- [x] Lesson 3-05, texture painting: a shield, 27 steps
+- [x] Lesson 3-06, baking: a stool, 22 steps
 - [x] Lesson 3-07, normal maps: an iron door and a carved stone, 32 steps, 7 checks
 - [x] Lesson 3-08, the level 3 project: a textured brazier and crate, 11 steps, 18 checks
-- [x] Lesson 4-01, three-point lighting, 20 steps, 17 checks
+- [x] Lesson 4-01, three-point lighting, 22 steps, 17 checks
 - [x] Lesson 4-02, the camera, 14 steps, 8 checks
-- [x] Lesson 4-03, EEVEE and Cycles, 14 steps, 10 checks
+- [x] Lesson 4-03, EEVEE and Cycles, 17 steps, 10 checks
 - [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 12 steps, 22 checks
 - [x] Lesson 5-01, sculpt brushes: a head from clay, 24 steps, 9 checks
 - [x] Lesson 5-02, Remesh: a duck from six parts, 20 steps, 6 checks
@@ -113,7 +113,7 @@ Viewer:
 - [x] The camera of a step can turn and slide (`turn`, `pan`): 1-01 shows orbiting and panning and does not only describe them
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
-- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 4-02, 5-04 and level 6. Not yet where 4-01 sets a light
+- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 4-01, 4-02, 4-03, 5-04 and level 6
 - [x] Unity's Animator window under the model, with states, arrows and parameters (`animator`): in 8-04, steps 2 to 12. Unity's Inspector as a panel: in all of level 8
 - [x] The UV Editor at the left of the 3D view, with the map, the selection and the picture (`uv`), in every step in the UV Editing workspace: in 3-03, 3-04, 3-06, 3-07 and 3-08. The crate of 3-03 stays closed as in Blender and folds open only while Unwrap plays, with its sides filled from both sides
 - [x] A step can show Blender's Timeline or Graph Editor under the model (`timeline`): keyframes, selection, holds, playhead, Start and End, with a ring round what to use. In all steps of 7-01 to 7-08 but one, and the clip plays in the same strip
@@ -322,7 +322,7 @@ Lesson 3-05, texture painting. No real brush stroke was ever made: a script has 
 Lesson 3-06, baking:
 
 - [ ] The Shading workspace shows the picture at the bottom left after the bake
-- [ ] New on the Image Texture node; the white outline; the progress bar; how long the bake takes on a PC
+- [ ] New Image on the Image Texture node; the white outline; the progress bar; how long the bake takes on a PC
 - [ ] Image > Save As in the UV Editing workspace
 
 Lesson 3-07, normal maps. The bakes, the messages and the selections are Blender's own, the clicks are not:
@@ -344,6 +344,7 @@ Lesson 4-01, three-point lighting. The numbers and the light are proved by rende
 - [ ] After Load starter file, Numpad 0 looks through the camera; the lamps show their line and their square
 - [ ] Shift + T over the brazier turns the selected lamp to the place of the click, and the click ends it
 - [ ] The Data tab is a green lamp for a light; Temperature has a tick box, and Color is called Tint after that
+- [ ] The World tab and the Data tab look like the pictures in the steps, and the field Power has no W behind the number
 - [ ] The camera icon in the Outliner's funnel, as the last mistake says
 
 Lesson 4-02, the camera:
@@ -357,6 +358,7 @@ Lesson 4-02, the camera:
 Lesson 4-03, EEVEE and Cycles:
 
 - [ ] The top of the render window shows the samples; how long 128 samples take on a PC with and without a graphics card
+- [ ] The Render tab looks like the pictures in the steps: Render and Denoise are under Sampling, and Transparent is a part of Film with Cycles
 - [ ] Cycles Render Devices in the Preferences, and Device after that. The machine used here has no graphics card
 - [ ] Shift + Alt + S over the render opens the file window with .png and RGBA chosen; Send to site gets 10 of 10
 
