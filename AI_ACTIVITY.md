@@ -704,3 +704,4 @@ Tested:
 - The seven lessons of level 5 were played a second time. In 5-05 a step told the learner to click a face that is hidden in a pit, and now it looks from above first. Many smaller places say what a beginner sees and why it is right.
 - A color code in a lesson shows its color and is copied with one click, so nobody types six signs by hand.
 - A push no longer deploys the site: `web/vercel.json` turns that off for every branch. The owner wants the code in `main`, but the site not live yet.
+- Nine lessons of levels 3 and 4 were played a second time. A render that does not fit its window needs Home, and the lessons say so. After Show me, the Blearn tab says to leave out the first Tab of a hint, because Blender is in Edit Mode already.

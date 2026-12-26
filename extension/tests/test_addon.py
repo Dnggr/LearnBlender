@@ -167,6 +167,24 @@ class AddonTests(unittest.TestCase):
         bpy.ops.blearn.check()
         self.assertEqual(told(), [])
 
+    def test_in_edit_mode_the_panel_says_to_leave_out_the_tab_of_the_hint(self):
+        bpy.context.window_manager.blearn_lesson = "3-02-material-slots"
+        bpy.context.view_layer.objects.active = scenes.make_bench(name="Hammer")
+
+        def told():
+            layout = LayoutRecorder()
+            ui._draw_results(layout, results, 9999)
+            return sum(text == ui._IN_EDIT_MODE for text, _icon in layout.labels)
+
+        bpy.ops.blearn.check()
+        results = ui.current_results(bpy.context)
+        self.assertEqual(told(), 0)
+        bpy.ops.object.mode_set(mode="EDIT")
+        hints = {result["hint"] for result in results if not result["ok"]}
+        self.assertEqual(told(), sum("Tab for Edit Mode" in hint for hint in hints))
+        self.assertGreater(told(), 0)
+        bpy.ops.object.mode_set(mode="OBJECT")
+
     def test_no_text_is_cut_in_a_narrow_sidebar(self):
         scenes.make_bench(legs=3)
         bpy.ops.blearn.check()

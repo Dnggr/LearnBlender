@@ -182,7 +182,7 @@
     },
     {
       "id": "s11",
-      "text": "Turn on lines that help you place things. Click the camera, and in its Data tab open Viewport Display and then Composition Guides. Tick Thirds. The lines split the picture into nine parts. Important things look good on a line, or right in the middle. The lines are never in the render.",
+      "text": "Turn on lines that help you place things. Click the camera, and in its Data tab open Viewport Display and, further down, Composition Guides. Tick Thirds. The lines split the picture into nine parts. Important things look good on a line, or right in the middle. The lines are never in the render.",
       "menu": "Data tab > Viewport Display > Composition Guides",
       "model": "portrait",
       "mode": "object",
@@ -252,7 +252,7 @@
     },
     {
       "id": "s14",
-      "text": "Render the picture and look at it as a whole. Is the model the first thing you see? Is there air on all sides? Press Esc to close the window.",
+      "text": "Render the picture. Move the mouse over it and press Home to see it as a whole. Is the model the first thing you see? Is there air on all sides? Press Esc to close the window.",
       "key": "F12",
       "menu": "Render > Render Image",
       "model": "portrait",
@@ -419,7 +419,7 @@
       "label": "The whole brazier is on the picture and fills at least half of it",
       "name": "Brazier",
       "fills": [0.5, 0.92],
-      "hint": "Look through the camera with Numpad 0. To go closer or further away, change Location Y. If the brazier is too high or too low in the picture, change Rotation X by a few degrees. If it is too far to one side, change Rotation Z."
+      "hint": "Look through the camera with Numpad 0. To go closer, bring Location X and Y nearer to 0. If the brazier is too high in the picture, make Rotation X higher. If it is too far to the left, make Rotation Z higher. For the opposite, make them lower."
     },
     {
       "rule": "camera_clear",

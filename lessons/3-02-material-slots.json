@@ -298,7 +298,7 @@
     },
     {
       "id": "s20",
-      "text": "Move the mouse over the viewport and press Alt + A. Nothing is highlighted now, and you see the result: two iron bands round a wooden crate.",
+      "text": "Move the mouse over the viewport and press Alt + A. Nothing is highlighted now, and you see the result: two iron bands round a wooden crate. The iron looks darker than the gray you chose, because metal mirrors what is around it.",
       "key": "Alt + A",
       "model": "banded",
       "mode": "edit",

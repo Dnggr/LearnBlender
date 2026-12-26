@@ -137,7 +137,7 @@
     },
     {
       "id": "s13",
-      "text": "Press U and choose Reset, near the bottom of the menu. Reset puts the whole picture on every face. You see bricks, but they are wrong. The front is twice as wide as it is high, so its bricks are far too long. On the narrow end they are squeezed.",
+      "text": "Press U and choose Reset, at the bottom of the menu. Reset puts the whole picture on every face. You see bricks, but they are wrong. The front is twice as wide as it is high, so its bricks are far too long. On the narrow end they are squeezed.",
       "key": "U",
       "menu": "UV > Reset",
       "model": "fitted",
@@ -505,7 +505,7 @@
       "fix": "The second crate is called Crate.001, and the check looks for Crate. Look at the list of names at the top right of the window. Double-click Crate there, type Old crate and press Enter. Then double-click Crate.001, type Crate and press Enter."
     }
   ],
-  "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. Click it first, so that your work goes on the crate.\n- Give it a new material of its own and put the picture crate.png on it.\n- Every side of the crate shows the whole picture, once and from edge to edge.\n- Wood is dull, so set Roughness to 0.7 or more.\n- Choose File > External Data > Pack Resources again, so that this picture is in the file too.\nThis picture is not like the bricks: it shows one whole side of a crate, with its frame. You know two rows of the U menu now. Which one does that?",
+  "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. Click it first, so that your work goes on the crate.\n- Give it a new material of its own and put the picture crate.png on it.\n- Every side of the crate shows the whole picture, once and from edge to edge.\n- Wood is dull, so set Roughness to 0.7 or more.\n- Choose File > External Data > Pack Resources again, so that this picture is in the file too.\nThis picture is not like the bricks: it shows one whole side of a crate, with its frame. You know two rows of the U menu now. Which one always does that?",
   "exerciseModel": "crate",
   "starter": "starter.blend",
   "exerciseContinues": true,
@@ -559,7 +559,7 @@
       "rule": "uv_whole_picture",
       "label": "Every side shows the whole picture once",
       "name": "Crate",
-      "hint": "With the mouse over the viewport, press Tab for Edit Mode and A to select all. Press U and choose the row that puts the whole picture on every face. It is called Reset, near the bottom of the menu."
+      "hint": "With the mouse over the viewport, press Tab for Edit Mode and A to select all. Press U and choose the row that puts the whole picture on every face. It is called Reset, at the bottom of the menu."
     },
     {
       "rule": "material_setting",

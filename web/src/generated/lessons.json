@@ -26352,7 +26352,7 @@
       },
       {
         "id": "s20",
-        "text": "Move the mouse over the viewport and press Alt + A. Nothing is highlighted now, and you see the result: two iron bands round a wooden crate.",
+        "text": "Move the mouse over the viewport and press Alt + A. Nothing is highlighted now, and you see the result: two iron bands round a wooden crate. The iron looks darker than the gray you chose, because metal mirrors what is around it.",
         "key": "Alt + A",
         "model": "banded",
         "mode": "edit",
@@ -28551,7 +28551,7 @@
       },
       {
         "id": "s16",
-        "text": "Move the mouse over the left half and press Home. You see the whole flat map in its square. It is called a UV map. U and V are only names: U says how far to the right a corner lies, and V how far up. The letters X, Y and Z were already taken.",
+        "text": "Move the mouse over the left half and press Home. You see the whole flat map in its square. One of its squares may be gray, which is fine. The map is called a UV map. U and V are only names: U says how far to the right a corner lies, and V how far up. The letters X, Y and Z were already taken.",
         "key": "Home",
         "menu": "View > Frame All",
         "model": "unwrapped",
@@ -28667,7 +28667,7 @@
       },
       {
         "id": "s23",
-        "text": "Press U and choose Unwrap Angle Based. Now the map has two pieces. A piece of a UV map is called an island. Blender turned the large island a little, so that both have more room. An island comes loose only when seams run all the way round it.",
+        "text": "Press U and choose Unwrap Angle Based. Now the map has two pieces. A piece of a UV map is called an island. Blender turned the large island, so that both have more room. An island comes loose only when seams run all the way round it.",
         "key": "U",
         "menu": "UV > Unwrap Angle Based",
         "model": "apart",
@@ -29604,7 +29604,7 @@
         "rule": "uv_stretch",
         "label": "Nothing is stretched",
         "name": "Barrel",
-        "hint": "Was the barrel scaled? In Object Mode, press Ctrl + A and choose Scale. Then look at the seams in Edit Mode. The upper rim and the lower rim must be red all the way round, and one upright line must be red from rim to rim. Without that line the side can't open. Mark what is missing with Ctrl + E. Press A, then U, and choose Unwrap Angle Based."
+        "hint": "Click the barrel, go to UV Editing and look at the seams. The upper rim and the lower rim must be red all the way round, and one upright line must be red from rim to rim. Without that line the side can't open. Mark what is missing with Ctrl + E. Press A, then U, and choose Unwrap Angle Based. If all three are red, the barrel may have been scaled: in Object Mode, press Ctrl + A, choose Scale and unwrap again."
       },
       {
         "rule": "uv_no_overlap",
@@ -29869,7 +29869,7 @@
       },
       {
         "id": "s13",
-        "text": "Press U and choose Reset, near the bottom of the menu. Reset puts the whole picture on every face. You see bricks, but they are wrong. The front is twice as wide as it is high, so its bricks are far too long. On the narrow end they are squeezed.",
+        "text": "Press U and choose Reset, at the bottom of the menu. Reset puts the whole picture on every face. You see bricks, but they are wrong. The front is twice as wide as it is high, so its bricks are far too long. On the narrow end they are squeezed.",
         "key": "U",
         "menu": "UV > Reset",
         "model": "fitted",
@@ -30668,7 +30668,7 @@
         "fix": "The second crate is called Crate.001, and the check looks for Crate. Look at the list of names at the top right of the window. Double-click Crate there, type Old crate and press Enter. Then double-click Crate.001, type Crate and press Enter."
       }
     ],
-    "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. Click it first, so that your work goes on the crate.\n- Give it a new material of its own and put the picture crate.png on it.\n- Every side of the crate shows the whole picture, once and from edge to edge.\n- Wood is dull, so set Roughness to 0.7 or more.\n- Choose File > External Data > Pack Resources again, so that this picture is in the file too.\nThis picture is not like the bricks: it shows one whole side of a crate, with its frame. You know two rows of the U menu now. Which one does that?",
+    "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. Click it first, so that your work goes on the crate.\n- Give it a new material of its own and put the picture crate.png on it.\n- Every side of the crate shows the whole picture, once and from edge to edge.\n- Wood is dull, so set Roughness to 0.7 or more.\n- Choose File > External Data > Pack Resources again, so that this picture is in the file too.\nThis picture is not like the bricks: it shows one whole side of a crate, with its frame. You know two rows of the U menu now. Which one always does that?",
     "exerciseModel": "crate",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -30726,7 +30726,7 @@
         "rule": "uv_whole_picture",
         "label": "Every side shows the whole picture once",
         "name": "Crate",
-        "hint": "With the mouse over the viewport, press Tab for Edit Mode and A to select all. Press U and choose the row that puts the whole picture on every face. It is called Reset, near the bottom of the menu."
+        "hint": "With the mouse over the viewport, press Tab for Edit Mode and A to select all. Press U and choose the row that puts the whole picture on every face. It is called Reset, at the bottom of the menu."
       },
       {
         "rule": "material_setting",
@@ -32474,7 +32474,7 @@
       },
       {
         "id": "s10",
-        "text": "Below it, open Sampling, then Render, if they are closed. Click the middle of the number beside Max Samples, type 16 and press Enter. Blender would look at every pixel up to 4096 times. For plain colors, 16 is enough, and it is much faster.",
+        "text": "Below it, open Sampling, then Render, if they are closed. There are two rows called Max Samples. You need the one under Render, with 4096. Click the middle of that number, type 16 and press Enter. Blender would look at every pixel up to 4096 times. For plain colors, 16 is enough, and it is much faster.",
         "menu": "Render tab > Sampling > Render > Max Samples",
         "model": "nodes",
         "mode": "object",
@@ -32668,7 +32668,7 @@
       },
       {
         "id": "s11",
-        "text": "Scroll down in the Render tab and click Bake to open that part. Click the field beside Bake Type and choose Diffuse. Diffuse is the color of a surface.",
+        "text": "Scroll down in the Render tab and click Bake to open that part. Scroll on, until you see its rows. Click the field beside Bake Type and choose Diffuse. Diffuse is the color of a surface.",
         "menu": "Render tab > Bake > Bake Type > Diffuse",
         "model": "nodes",
         "mode": "object",
@@ -33907,7 +33907,7 @@
       },
       {
         "id": "s22",
-        "text": "Press Ctrl + S to save the Blender file too. Now go on to Your turn and bake the stone.",
+        "text": "Press Ctrl + S to save the Blender file too. Now go on to Your turn and bake the stone. You don't see it? Turn the mouse wheel toward you.",
         "key": "Ctrl + S",
         "menu": "File > Save",
         "model": "baked",
@@ -34210,7 +34210,7 @@
           "#6E7261",
           "#707463"
         ],
-        "hint": "Is the picture all black, or has it other colors? Drag from Color on the Color Ramp to Base Color. Click the title of the Image Texture node. In the Render tab, open Bake and choose Diffuse. Under Influence, tick only Color. Set Metallic to 0. Press Bake. Only then, drag from Color on the Image Texture to Base Color. If you changed the UV map or the colors of the stone, load the starter file again."
+        "hint": "Is the picture all black, or has it other colors? Go to Shading. Drag from Color on the Color Ramp to Base Color. Click the title of the Image Texture node. In the Render tab, open Bake and choose Diffuse. Under Influence, tick only Color. Set Metallic to 0. Press Bake. Only then, drag from Color on the Image Texture to Base Color. If you changed the UV map or the colors of the stone, load the starter file again."
       },
       {
         "rule": "image_own",
@@ -34308,7 +34308,7 @@
       },
       {
         "id": "s3",
-        "text": "Find the Outliner, the list of names at the top right of the window. Click Door high in it. You use the list in this lesson, because in the viewport you can't click a box that is inside another model.",
+        "text": "Find the Outliner, the list of names at the top right of the window. Click Door high in it. You use the list here, because you can't click a box that is inside another model. Then move the mouse over the viewport and press the period key on the numpad, to see the door up close. No numpad? Choose View > Frame Selected.",
         "key": "Left Click",
         "model": "gray",
         "mode": "object",
@@ -34473,7 +34473,7 @@
       },
       {
         "id": "s9b",
-        "text": "Move the mouse over the Shader Editor below and press Home. It shows the material of the box.",
+        "text": "Move the mouse over the Shader Editor below and press Home. It shows the material of the box. Turn the mouse wheel toward you a few notches, because you need room for two more nodes.",
         "key": "Home",
         "menu": "View > Frame All",
         "model": "iron",
@@ -35024,7 +35024,7 @@
       },
       {
         "id": "s15",
-        "text": "Below it, open Sampling, then Render, if they are closed. Click the middle of the number beside Max Samples, type 16 and press Enter. That is enough for a clean normal map.",
+        "text": "Below it, open Sampling, then Render, if they are closed. There are two rows called Max Samples. You need the one under Render, with 4096. Click the middle of that number, type 16 and press Enter. That is enough for a clean normal map.",
         "menu": "Render tab > Sampling > Render > Max Samples",
         "model": "iron",
         "mode": "object",
@@ -35154,7 +35154,7 @@
       },
       {
         "id": "s16",
-        "text": "Scroll down in the Render tab and click Bake to open that part. Click the field beside Bake Type and choose Normal.",
+        "text": "Scroll down in the Render tab and click Bake to open that part. Scroll on, until you see its rows. Click the field beside Bake Type and choose Normal.",
         "menu": "Render tab > Bake > Bake Type > Normal",
         "model": "iron",
         "mode": "object",
@@ -37115,7 +37115,7 @@
         "fix": "The new stone is called Stone low.001, and the check looks for Stone low. Click Stone low in the Outliner and press Delete with the mouse over the viewport. Do the same with Stone high. Then double-click Stone low.001, type Stone low and press Enter."
       }
     ],
-    "exercise": "Now carve the stone, without step-by-step help. In Layout, find both stones in the Outliner.\nStone high has a frame, a star and four round knobs. Stone low is a plain box with 6 faces, inside the other one.\n- Give Stone low a normal map with all these details, 1024 by 1024 pixels.\n- The picture has a name of its own, and it goes into the material of Stone low.\n- Do not change the shape of the box, and leave its color as it is.\n- Save the picture at the end.\nClick Layout at the top before you check.",
+    "exercise": "Now carve the stone, without step-by-step help. In Layout, find both stones in the Outliner. Scroll down in that list if you don't see them.\nStone high has a frame, a star and four round knobs. Stone low is a plain box with 6 faces, inside the other one.\n- Give Stone low a normal map with all these details, 1024 by 1024 pixels.\n- The picture has a name of its own, and it goes into the material of Stone low.\n- Do not change the shape of the box, and leave its color as it is.\n- Save the picture at the end.\nClick Layout at the top before you check.",
     "exerciseModel": "stone",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -40960,7 +40960,7 @@
       },
       {
         "id": "s20",
-        "text": "Make a real render of what the camera sees. It opens in a window of its own. Press Esc to close that window.",
+        "text": "Make a real render of what the camera sees. It opens in a window of its own. You see only a part of the picture? Move the mouse over it and press Home. Press Esc to close that window.",
         "key": "F12",
         "menu": "Render > Render Image",
         "model": "lit",
@@ -41702,7 +41702,7 @@
       },
       {
         "id": "s11",
-        "text": "Turn on lines that help you place things. Click the camera, and in its Data tab open Viewport Display and then Composition Guides. Tick Thirds. The lines split the picture into nine parts. Important things look good on a line, or right in the middle. The lines are never in the render.",
+        "text": "Turn on lines that help you place things. Click the camera, and in its Data tab open Viewport Display and, further down, Composition Guides. Tick Thirds. The lines split the picture into nine parts. Important things look good on a line, or right in the middle. The lines are never in the render.",
         "menu": "Data tab > Viewport Display > Composition Guides",
         "model": "portrait",
         "mode": "object",
@@ -41815,7 +41815,7 @@
       },
       {
         "id": "s14",
-        "text": "Render the picture and look at it as a whole. Is the model the first thing you see? Is there air on all sides? Press Esc to close the window.",
+        "text": "Render the picture. Move the mouse over it and press Home to see it as a whole. Is the model the first thing you see? Is there air on all sides? Press Esc to close the window.",
         "key": "F12",
         "menu": "Render > Render Image",
         "model": "portrait",
@@ -42048,7 +42048,7 @@
           0.5,
           0.92
         ],
-        "hint": "Look through the camera with Numpad 0. To go closer or further away, change Location Y. If the brazier is too high or too low in the picture, change Rotation X by a few degrees. If it is too far to one side, change Rotation Z."
+        "hint": "Look through the camera with Numpad 0. To go closer, bring Location X and Y nearer to 0. If the brazier is too high in the picture, make Rotation X higher. If it is too far to the left, make Rotation Z higher. For the opposite, make them lower."
       },
       {
         "rule": "camera_clear",
@@ -42429,7 +42429,7 @@
       },
       {
         "id": "s10",
-        "text": "EEVEE can do more, too. In the Render tab, set:\n- Render Engine: EEVEE\n- Raytracing: tick it\nNow the embers light the bowl a little. EEVEE only knows what is on the picture, so the light is weaker and less right than with Cycles. But it is there at once.",
+        "text": "EEVEE can do more, too. In the Render tab, set:\n- Render Engine: EEVEE\n- Raytracing: tick it\nLook closely: the iron right behind the embers has a faint red glow now. EEVEE only knows what is on the picture, so the light is weaker and less right than with Cycles. But it is there at once.",
         "menu": "Render tab > Raytracing",
         "model": "start",
         "mode": "object",
@@ -42959,7 +42959,7 @@
       },
       {
         "id": "s5b",
-        "text": "Look through the camera with Numpad 0. Then press Z and choose Rendered. The coals already light the inside of the bowl, without any lamp. Stuck? Lesson 4-03.",
+        "text": "Look through the camera with Numpad 0. Then press Z and choose Rendered. The coals already light the inside of the bowl, without any lamp. All the rest is still black. That is right. Stuck? Lesson 4-03.",
         "key": "Numpad 0, Z",
         "menu": "View > Cameras > Active Camera",
         "model": "camera",
@@ -43209,7 +43209,7 @@
       },
       {
         "id": "s10",
-        "text": "A new trick for the end. In the Render tab, open Color Management. Choose Medium High Contrast beside Look. Dark parts get darker, and the colors get stronger. It works on the finished picture, so you don't wait for it.",
+        "text": "A new trick for the end. In the Render tab, scroll to the bottom and open Color Management. Scroll again to see its rows. Choose Medium High Contrast beside Look. Dark parts get darker, and the colors get stronger. It works on the finished picture, so you don't wait for it.",
         "menu": "Render tab > Color Management > Look",
         "model": "lit",
         "mode": "object",
@@ -43324,7 +43324,7 @@
       },
       {
         "id": "s12b",
-        "text": "Press F12 and wait for the render. In its window, press Shift + Alt + S. Go to the folder of the Blender file and save the picture as a .png. This is the first picture of your portfolio. Stuck? Lesson 4-03.",
+        "text": "Press F12 and wait for the render. Press Home to see all of it. In its window, press Shift + Alt + S. Go to the folder of the Blender file and save the picture as a .png. This is the first picture of your portfolio. Stuck? Lesson 4-03.",
         "key": "F12, Shift + Alt + S",
         "menu": "Image > Save As",
         "model": "lit",
@@ -43675,7 +43675,7 @@
         "on": "Brazier",
         "at_least": 0.03,
         "at_most": 0.6,
-        "hint": "Click Fill in the Outliner and set Power in the Data tab. If both lamps are as far away, a quarter of the Power of the key is good."
+        "hint": "First turn both lamps to the brazier. Then click Fill in the Outliner and set Power in the Data tab. If both lamps are as far away, a quarter of the Power of the key is good."
       },
       {
         "rule": "light_exists",

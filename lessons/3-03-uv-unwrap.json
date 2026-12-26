@@ -167,7 +167,7 @@
     },
     {
       "id": "s16",
-      "text": "Move the mouse over the left half and press Home. You see the whole flat map in its square. It is called a UV map. U and V are only names: U says how far to the right a corner lies, and V how far up. The letters X, Y and Z were already taken.",
+      "text": "Move the mouse over the left half and press Home. You see the whole flat map in its square. One of its squares may be gray, which is fine. The map is called a UV map. U and V are only names: U says how far to the right a corner lies, and V how far up. The letters X, Y and Z were already taken.",
       "key": "Home",
       "menu": "View > Frame All",
       "model": "unwrapped",
@@ -240,7 +240,7 @@
     },
     {
       "id": "s23",
-      "text": "Press U and choose Unwrap Angle Based. Now the map has two pieces. A piece of a UV map is called an island. Blender turned the large island a little, so that both have more room. An island comes loose only when seams run all the way round it.",
+      "text": "Press U and choose Unwrap Angle Based. Now the map has two pieces. A piece of a UV map is called an island. Blender turned the large island, so that both have more room. An island comes loose only when seams run all the way round it.",
       "key": "U",
       "menu": "UV > Unwrap Angle Based",
       "model": "apart",
@@ -721,7 +721,7 @@
       "rule": "uv_stretch",
       "label": "Nothing is stretched",
       "name": "Barrel",
-      "hint": "Was the barrel scaled? In Object Mode, press Ctrl + A and choose Scale. Then look at the seams in Edit Mode. The upper rim and the lower rim must be red all the way round, and one upright line must be red from rim to rim. Without that line the side can't open. Mark what is missing with Ctrl + E. Press A, then U, and choose Unwrap Angle Based."
+      "hint": "Click the barrel, go to UV Editing and look at the seams. The upper rim and the lower rim must be red all the way round, and one upright line must be red from rim to rim. Without that line the side can't open. Mark what is missing with Ctrl + E. Press A, then U, and choose Unwrap Angle Based. If all three are red, the barrel may have been scaled: in Object Mode, press Ctrl + A, choose Scale and unwrap again."
     },
     {
       "rule": "uv_no_overlap",

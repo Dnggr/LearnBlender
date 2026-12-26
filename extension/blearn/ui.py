@@ -226,6 +226,10 @@ class BLEARN_PT_lesson(bpy.types.Panel):
             _draw_results(layout.box(), results, _room(context))
 
 
+_TAB_TO_EDIT = re.compile(r"Tab (?:for|to enter) Edit Mode|press Tab,? (?:and )?then")
+_IN_EDIT_MODE = "You are in Edit Mode already, so leave out the first Tab"
+
+
 def _draw_results(layout, results: list[dict], room: float):
     """One entry for each check, first those that fail: a long list goes on under the edge of the window. Blender cuts a label that is too long, so the text is broken into lines of `room` pixels."""
     said = set()
@@ -252,6 +256,12 @@ def _draw_results(layout, results: list[dict], room: float):
                 column.label(text=first, icon="RESTRICT_SELECT_OFF")
                 for line in rest:
                     column.label(text=line, icon="BLANK1")
+        # In Edit Mode, Tab would leave it, and the number keys after it would hide things.
+        if bpy.context.mode.startswith("EDIT") and _TAB_TO_EDIT.search(hint):
+            first, *rest = _wrap(_IN_EDIT_MODE, room)
+            column.label(text=first, icon="EDITMODE_HLT")
+            for line in rest:
+                column.label(text=line, icon="BLANK1")
         for line in _wrap(hint, room):
             column.label(text=line, icon="BLANK1")
 
