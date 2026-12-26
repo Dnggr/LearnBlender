@@ -216,6 +216,14 @@ class AddonTests(unittest.TestCase):
             bpy.context.selected_objects, [bpy.data.objects["Slab.001"]]
         )
 
+    def test_many_objects_are_only_counted(self):
+        def added(*new):
+            return ui._added_message(["House", "Box A", "Box B"], [SimpleNamespace(name=name) for name in new])
+
+        self.assertEqual(added("House", "Box A", "Box B"), "Added 3 objects")
+        self.assertEqual(added("House", "Box A.001", "Box B"), 'Added 3 objects (the name "Box A" was already taken)')
+        self.assertEqual(added("House.001", "Box A.001", "Box B"), 'Added 3 objects (2 names were already taken, such as "House")')
+
     def test_load_starter_warns_about_the_default_cube(self):
         blearn.unregister()
         bpy.ops.wm.read_factory_settings(use_empty=False)  # Blender's own new file

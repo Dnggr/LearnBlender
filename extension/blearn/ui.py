@@ -118,6 +118,11 @@ class BLEARN_OT_load_starter(bpy.types.Operator):
 
 def _added_message(names: list[str], objects) -> str:
     """Say what was added. Blender renames an object whose name is taken."""
+    if len(names) > 2:
+        # The bar at the bottom cuts a long text in the middle, and that is where the warning begins.
+        taken = [name for name, obj in zip(names, objects, strict=True) if obj.name != name]
+        note = f' ({len(taken)} names were already taken, such as "{taken[0]}")' if len(taken) > 1 else f' (the name "{taken[0]}" was already taken)' if taken else ""
+        return f"Added {len(names)} objects{note}"
     parts = []
     for name, obj in zip(names, objects, strict=True):
         renamed = f' (the name "{name}" was already taken)' if obj.name != name else ""
