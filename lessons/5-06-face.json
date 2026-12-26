@@ -633,7 +633,7 @@
       "rule": "no_holes",
       "label": "The surface is closed",
       "name": "Ogre",
-      "hint": "In Edit Mode, press Alt + A, then use Select > Select All by Trait > Non Manifold. Fill a hole with F. If there are double faces, press A, then M and By Distance."
+      "hint": "In Edit Mode, press 2 for edge select and Alt + A. Choose Select > Select All by Trait > Non Manifold. Fill a hole with F. If there are double faces, press A, then M and By Distance."
     },
     {
       "rule": "faces_outward",

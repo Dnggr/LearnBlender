@@ -46700,7 +46700,7 @@
       },
       {
         "id": "s3",
-        "text": "Four fingers need four columns. Put the mouse over the long upper edge and press Ctrl + R. Turn the mouse wheel until you see three lines. Click, then right-click, so that the lines stay in even places.",
+        "text": "Press Numpad . or choose View > Frame Selected to come close.\nFour fingers need four columns. Put the mouse over the long upper edge and press Ctrl + R. Turn the mouse wheel until you see three lines. Click, then right-click, so that the lines stay in even places.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "columns",
@@ -46724,7 +46724,7 @@
       },
       {
         "id": "s5",
-        "text": "Press 3 for face select. Turn the view until you look down on the top. Click the first of the four faces there. Hold Shift and click the other three.",
+        "text": "Press 3 for face select. Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front.\nThen turn the view only a little, until you see the top. Click the first of the four faces there. Hold Shift and click the other three.",
         "key": "3",
         "model": "cuts",
         "mode": "edit",
@@ -46738,7 +46738,7 @@
       },
       {
         "id": "s6",
-        "text": "Press I. If the four faces share one border, press I once more, so that each gets its own. Type 0.02 and press Enter.\nThe borders become the skin between the fingers.",
+        "text": "Press I. Move the mouse a little. If the four faces share one border, press I once more, so that each gets its own. Type 0.02 and press Enter.\nThe borders become the skin between the fingers.",
         "key": "I, I",
         "menu": "Face > Inset Faces",
         "model": "inset",
@@ -46805,7 +46805,7 @@
       },
       {
         "id": "s11",
-        "text": "Look down on the tips. Click the tip of the little finger. Press G, then Z, type -0.12 and press Enter.",
+        "text": "Zoom out and look down on the tips. Click the tip of the little finger. Press G, then Z, type -0.12 and press Enter.",
         "key": "G, Z",
         "menu": "Mesh > Transform > Move",
         "model": "tip_low",
@@ -46933,7 +46933,7 @@
       },
       {
         "id": "s21",
-        "text": "A wrist is thinner than a palm. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom.\nClick one of the four faces on the lower side. Hold Shift and click the other three.",
+        "text": "A wrist is thinner than a palm. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom.\nClick one of the four faces on the lower side. Hold Shift and click the other three. The faces on the right belong to the thumb.",
         "key": "Ctrl + Numpad 7",
         "menu": "View > Viewpoint > Bottom",
         "model": "thumb",
@@ -47208,8 +47208,8 @@
         "fix": "The pivot point is still Median Point. Press the period key on the main keyboard, not the numpad, and choose Individual Origins. Set it back to Median Point later."
       },
       {
-        "problem": "A finger has a dark line round its lower end, or it moves away from nothing.",
-        "fix": "You pressed E and then Esc. The new faces are still there, on top of the old ones. Press Ctrl + Z, or press M and choose By Distance."
+        "problem": "A finger has a dark line round one end, or a face comes loose when you move it.",
+        "fix": "You pressed E and then Esc. The new faces are still there, on top of the old ones. Press Ctrl + Z. Too late for that? Press A, then M, and choose By Distance."
       },
       {
         "problem": "The thumb grows straight to the side.",
@@ -47294,13 +47294,19 @@
         "rule": "no_holes",
         "label": "The surface is closed",
         "name": "Glove",
-        "hint": "In Edit Mode, press Alt + A, then use Select > Select All by Trait > Non Manifold. Fill a hole with F. If there are double faces, press A, then M and By Distance."
+        "hint": "In Edit Mode, press 2 for edge select and Alt + A. Choose Select > Select All by Trait > Non Manifold. Fill a hole with F. If there are double faces, press A, then M and By Distance."
       },
       {
         "rule": "faces_outward",
         "label": "The faces point outward",
         "name": "Glove",
         "hint": "In Edit Mode, press A and then Shift + N."
+      },
+      {
+        "rule": "no_doubled_vertices",
+        "label": "No double points",
+        "name": "Glove",
+        "hint": "They come from E and then Esc. In Edit Mode, press A, then M, and choose By Distance."
       }
     ],
     "hints": [
@@ -48209,7 +48215,7 @@
         "rule": "no_holes",
         "label": "The surface is closed",
         "name": "Ogre",
-        "hint": "In Edit Mode, press Alt + A, then use Select > Select All by Trait > Non Manifold. Fill a hole with F. If there are double faces, press A, then M and By Distance."
+        "hint": "In Edit Mode, press 2 for edge select and Alt + A. Choose Select > Select All by Trait > Non Manifold. Fill a hole with F. If there are double faces, press A, then M and By Distance."
       },
       {
         "rule": "faces_outward",
