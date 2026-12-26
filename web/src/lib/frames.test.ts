@@ -109,10 +109,10 @@ describe("frames", () => {
   });
 
   it("ghostForStep is the goal until the last step that shows it, and nothing after that", () => {
-    const uv = getLesson("3-03-uv-unwrap")!; // the goal is the open map, and the crate closes again after it
-    const ghosts = uv.steps.map(({ id }) => ghostForStep(uv, id));
-    expect(ghosts.slice(0, 24)).toEqual(Array(24).fill("apart"));
-    expect(ghosts.slice(24)).toEqual(Array(uv.steps.length - 24).fill(null));
+    const mirror = getLesson("2-07-mirror")!; // the goal has its modifier, and the last steps apply that
+    const ghosts = mirror.steps.map(({ id }) => ghostForStep(mirror, id));
+    expect(ghosts.slice(0, 21)).toEqual(Array(21).fill(mirror.goal.model));
+    expect(ghosts.slice(21)).toEqual(Array(mirror.steps.length - 21).fill(null));
     expect(lesson.steps.map(({ id }) => ghostForStep(lesson, id))).toEqual(lesson.steps.map(() => "table"));
     // Here the goal goes away in a step and comes back, so the dashes show what is missing.
     const yard = getLesson("1-04-collections")!;

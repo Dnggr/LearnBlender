@@ -71,6 +71,12 @@ describe("canShow", () => {
     expect(asks({ timeline: made({ ...tab, closeup: ["wheels"] }, extrude) })).toBe(false);
   });
 
+  it("is false for a UV map or a picture in the UV Editor that the build does not have", () => {
+    const whole: Build = { ...build, uvs: { map: [] }, images: { wood: { size: 1, colors: [], pixels: "" } } };
+    const can = (uv: Frame["uv"]) => canShow(whole, { frame: { ...frame, uv }, ghost: null });
+    expect([can({}), can({ map: "map", image: "wood" }), can({ map: "cross" }), can({ image: "bricks" })]).toEqual([true, true, false, false]);
+  });
+
   it("is false for red faces that the build does not have", () => {
     expect(asks({ frame: { ...frame, inwards: ["feet"] } })).toBe(true);
     for (const name of ["rim", "wheels"]) expect(asks({ frame: { ...frame, inwards: [name] } }), name).toBe(false);

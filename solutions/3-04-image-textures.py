@@ -80,6 +80,7 @@ def new_material(obj):
     tree = material.node_tree
     node = tree.nodes.new("ShaderNodeTexImage")
     tree.links.new(node.outputs["Color"], shader_of(obj).inputs["Base Color"])
+    tree.nodes.active = node  # as the list of Base Color does
     return node
 
 
@@ -215,11 +216,15 @@ def export_shapes(path, lesson):
         now = SHAPE_AFTER.get(step["id"], now or "bare")
         if step["model"] != now:
             common.fail(f"step {step['id']} shows {step['model']}, and the wall is at {now}")
+    wall = follow_steps()
+    bpy.ops.object.mode_set(mode="EDIT")
+    on_map = common.assert_uv(build, next(step for step in lesson["steps"] if step["id"] == "s18"), wall, "step s18")
     wall, crate = build_starter()
     count = common.assert_shape_matches(build, "bricks", wall.data) + common.assert_shape_matches(build, "crate", crate.data)
     return build, [
         f"shapes bricks and crate equal Blender's: {count} faces",
         f"steps {', '.join(SHAPE_AFTER)} show the material and the UV map that the wall has in Blender then",
+        f"step s18 shows the UV map of the {on_map} faces, the selection and the picture that Blender has",
         f"two exports of {path.name} are the same {len(written)} bytes",
     ]
 

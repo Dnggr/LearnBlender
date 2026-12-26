@@ -1139,3 +1139,35 @@ test("what is wrong with a clip is reported", () => {
     assert.match(movingProblems(lesson, build).join(" / "), expected, name);
   }
 });
+
+test("validateLesson checks what the UV Editor shows", () => {
+  const steps = (change) => {
+    const [first, ...rest] = realLesson().steps;
+    return validateLesson({ ...realLesson(), steps: [{ ...first, ...change }, ...rest] });
+  };
+  assert.deepEqual([{}, { map: "cross" }, { map: "cross", image: "grid", stretch: true }].flatMap((uv) => steps({ uv, seconds: 5 })), []);
+  for (const [uv, message] of [
+    ["cross", /uv must be an object/],
+    [{ map: 1 }, /uv\.map must be a name/],
+    [{ stretch: true }, /uv\.stretch must be true, together with a map/],
+    [{ map: "cross", islands: 2 }, /uv has a islands/],
+  ]) {
+    assert.match(steps({ uv }).join(), message);
+  }
+  assert.match(steps({ seconds: 0 }).join(), /seconds must be a number above 0/);
+  const lesson = realLesson();
+  lesson.hotspots.find((hotspot) => hotspot.make).make[0].uv = [];
+  assert.match(validateLesson(lesson).join(), /make\[0\]\.uv must be an object/);
+});
+
+test("validateLessonBuild wants the map and the picture of the UV Editor in the build, and a mode that has one", () => {
+  const build = { ...realBuild(), uvs: { cross: [] }, images: { grid: {} } };
+  const problems = (change) => {
+    const [first, ...rest] = realLesson().steps;
+    return validateLessonBuild({ ...realLesson(), steps: [{ ...first, ...change }, ...rest] }, build);
+  };
+  assert.deepEqual(problems({ uv: { map: "cross", image: "grid" } }), []);
+  assert.match(problems({ uv: { map: "islands" } }).join(), /uv\.map names "islands", which the uvs of build\.json do not have/);
+  assert.match(problems({ uv: { image: "wood" } }).join(), /uv\.image names "wood", which the images of build\.json do not have/);
+  assert.match(problems({ mode: "paint", uv: {} }).join(), /uv has no meaning in Texture Paint/);
+});

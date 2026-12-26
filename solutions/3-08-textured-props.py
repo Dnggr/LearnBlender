@@ -340,10 +340,17 @@ def export_shapes(path, lesson):
     steps = {step["id"]: step for step in lesson["steps"]}
     names = {"brazier": "Brazier", "crate": "Crate"}
 
-    def selected(step, *_models):
+    def selected(step, *models, **_rest):
         # In Edit Mode and in Texture Paint, the picture says something else.
         if steps[step]["mode"] == "object" and step != "s1":
             proofs.append(common.assert_objects_selected(steps[step], names, f"step {step}"))
+        if "uv" in steps[step]:
+            obj = models[list(names).index(steps[step]["active"])]
+            facts.click(obj)
+            bpy.ops.object.mode_set(mode="EDIT")
+            count = common.assert_uv(build, steps[step], obj, f"step {step}")
+            proofs.append(f"step {step} shows the UV Editor as Blender has it, with {count} faces")
+            bpy.ops.object.mode_set(mode="OBJECT")
 
     follow_steps(selected)
     facts.load_starter(lesson)

@@ -306,16 +306,24 @@ def export_shapes(path, lesson):
     if len(written) > MAX_BUILD_BYTES:
         common.fail(f"{path.name} is {len(written)} bytes, the limit is {MAX_BUILD_BYTES}")
     build = json.loads(written)
-    ids = [step["id"] for step in lesson["steps"]]
+    ids, on_map = [step["id"] for step in lesson["steps"]], 0
     for step in lesson["steps"]:
         at = ids.index(step["id"])
         wanted = "baked" if at >= ids.index(WIRED) else "nodes" if at >= ids.index(PREVIEW) else "grey"
         if step["model"] != wanted:
             common.fail(f"step {step['id']} shows {step['model']}, and the stool is at {wanted}")
+    # The file that the learner has: nothing in its meshes is selected.
+    stool = next(obj for obj in facts.load_starter(lesson) if obj.name == "Stool")
+    bake(stool, "Stool baked")
+    facts.click(stool)
+    bpy.ops.object.mode_set(mode="EDIT")
+    for step in lesson["steps"]:
+        on_map = common.assert_uv(build, step, stool, f"step {step['id']}") or on_map
     stool, stone = build_starter()
     count = common.assert_shape_matches(build, "baked", stool.data) + common.assert_shape_matches(build, "milestone", stone.data)
     return build, [
         f"shapes baked and milestone equal Blender's: {count} faces",
+        f"the steps in UV Editing show the UV map of the {on_map} faces, the selection and the picture that Blender has",
         f"two exports of {path.name} are the same {len(written)} bytes",
     ]
 

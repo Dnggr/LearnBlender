@@ -5,12 +5,14 @@ Every assert_* function ends the run with exit code 1 and a readable report.
 
 import base64
 import json
+import math
 import re
 import struct
 import sys
 import zlib
 from pathlib import Path
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
@@ -910,6 +912,128 @@ def assert_nodes(step: dict, material, what: str = "it") -> int:
     if sorted(said["wires"]) != found["wires"]:
         fail(f"{what} shows the wires\n  {sorted(said['wires'])}\nand Blender has\n  {found['wires']}")
     return len(plain)
+
+
+def _flags(bm, matrix) -> list[set]:
+    """What is selected in a bmesh: its corners, edges and faces, each by position."""
+    return [
+        {_face_corners(matrix @ vert.co for vert in getattr(item, "verts", [item])) for item in items if item.select}
+        for items in (bm.verts, bm.edges, bm.faces)
+    ]
+
+
+def _angles(points) -> list[float]:
+    """The angle at each corner of a face, in degrees."""
+    count = len(points)
+    return [math.degrees((points[i - 1] - points[i]).angle(points[(i + 1) % count] - points[i])) for i in range(count)]
+
+
+def assert_uv(build: dict, step: dict, obj, what: str = "it") -> int:
+    """A step with `uv` must show the UV map, the selection and the picture that Blender's UV Editor has now.
+
+    `obj` is the edited object, or the selected one in Object Mode. Returns how many faces the map shows.
+
+    The page draws the faces that are not selected too. Blender does so only while UV Sync Selection is on, as in a new
+    file. A script can't read which picture the editor opens by itself, or the colors of UV Stretch. So this compares
+    what they come from: the active Image Texture node, and the angles of the faces.
+    """
+    said = step.get("uv")
+    if said is None:
+        return 0
+    editing = obj.mode == "EDIT"
+    if step["mode"] != ("edit" if editing else "object"):
+        fail(f"{what} is in {step['mode']} mode, and in Blender {obj.name} is in {obj.mode}")
+    tools = bpy.context.scene.tool_settings
+    if editing and not tools.use_uv_select_sync:
+        fail(f"{what} shows the UV Editor, which leaves out what is not selected while UV Sync Selection is off")
+    # What is on the corners of a mesh in Edit Mode can only be read from a copy.
+    obj.update_from_editmode()
+    mesh, matrix = obj.data.copy(), obj.matrix_world
+
+    # The picture. In Edit Mode the editor opens the one of the active node, and in Object Mode it keeps what it has.
+    nodes = obj.active_material.node_tree.nodes if obj.active_material else []
+    # `show_texture` stays on the last texture node that was active, also while another kind of node is.
+    image = next((node.image for node in nodes if node.type == "TEX_IMAGE" and node.show_texture), None)
+    name = said.get("image")
+    if name is None and editing and image is not None:
+        fail(f"{what} has no picture in the UV Editor, and Blender opens {image.name} there")
+    if name is not None:
+        shown = build["images"][name]
+        if image is None or picture_of(pixels_of(image), shown["size"]) != shown:
+            fail(f"{what} has the picture {name} in the UV Editor, and the active node has {image and image.name}")
+
+    if ("map" in said) != bool(mesh.uv_layers):
+        fail(f"{what} shows {'a' if 'map' in said else 'no'} UV map, and {obj.name} has {len(mesh.uv_layers)}")
+    flat = build["shapes"][step["model"]]
+    points = [Vector(flat[start : start + 3]) for start in range(0, len(flat), 3)]
+
+    if "map" in said:
+        layer = mesh.uv_layers.active.data
+        theirs = {
+            _face_corners(matrix @ mesh.vertices[vertex].co for vertex in face.vertices): {
+                _face_corners([matrix @ mesh.vertices[mesh.loops[loop].vertex_index].co]): Vector(layer[loop].uv) for loop in face.loop_indices
+            }
+            for face in mesh.polygons
+        }
+        numbers = _object_faces(build, step)
+        mine = {_face_corners(points[vertex] for vertex in build["faces"][number]): number for number in numbers}
+        mine = {corners: number for corners, number in mine.items() if len(corners) > 2}  # what is folded away does not show
+        if set(mine) != set(theirs):
+            fail(f"{what} shows a UV map of {len(mine)} faces that are not the {len(theirs)} of {obj.name}")
+        for corners, number in mine.items():
+            places = build["uvs"][said["map"]][number]
+            for vertex, place in zip(build["faces"][number], zip(places[::2], places[1::2])):
+                at = theirs[corners][_face_corners([points[vertex]])]
+                if (Vector(place) - at).length > 2e-3:
+                    fail(f"{what} has a corner of the face {corners} at {place} on the UV map, and Blender has it at {tuple(at)}")
+        if said.get("stretch"):
+            for face in mesh.polygons:
+                solid = _angles([matrix @ mesh.vertices[vertex].co for vertex in face.vertices])
+                laid = _angles([layer[loop].uv for loop in face.loop_indices])
+                if max(abs(a - b) for a, b in zip(solid, laid)) > 1:
+                    fail(f"{what} says that nothing is stretched, and face {face.index} has the angles {laid} for {solid}")
+    if editing:
+        _assert_uv_selection(build, step, mesh, matrix, points, what)
+    count = len(mesh.polygons) if "map" in said else 0
+    bpy.data.meshes.remove(mesh)
+    return count
+
+
+def _object_faces(build: dict, step: dict) -> list[int]:
+    """The faces of a build that are the edited object, or in Object Mode the selected ones. All of them for a build of one object."""
+    names = [step["active"]] if step["mode"] == "edit" and "active" in step else step.get("select", [])
+    if not build.get("objects") or (step["mode"] == "edit" and "active" not in step):
+        return list(range(len(build["faces"])))
+    groups = [group for name in names for group in build.get("objectGroups", {}).get(name, [name])]
+    return [face for group in groups for face in build["groups"][group]]
+
+
+def _assert_uv_selection(build: dict, step: dict, mesh, matrix, points: list, what: str):
+    """The groups that a step selects, once Blender has them as the selection, must select what is selected in `mesh`."""
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bm.select_mode = {mode for mode, on in zip(("VERT", "EDGE", "FACE"), bpy.context.scene.tool_settings.mesh_select_mode) if on}
+    found = _flags(bm, matrix)
+    wanted = set()
+    for name in step.get("select", []):
+        if name in build["groups"]:
+            wanted |= {_face_corners(points[vertex] for vertex in build["faces"][face]) for face in build["groups"][name]}
+        elif name in build.get("edgeGroups", {}):
+            wanted |= {_face_corners(points[vertex] for vertex in edge) for edge in build["edgeGroups"][name]}
+        else:
+            wanted |= {_face_corners([points[vertex]]) for vertex in build["vertexGroups"][name]}
+    for items in (bm.faces, bm.edges, bm.verts):
+        for item in items:
+            item.select = False
+    for items in (bm.verts, bm.edges, bm.faces):
+        for item in items:
+            if _face_corners(matrix @ vert.co for vert in getattr(item, "verts", [item])) in wanted:
+                item.select_set(True)
+    bm.select_flush_mode()
+    mine = _flags(bm, matrix)
+    bm.free()
+    if mine != found:
+        fail(f"{what} selects {step.get('select', [])}, which is {[len(part) for part in mine]} corners, edges and faces, and Blender has {[len(part) for part in found]}")
 
 
 def _selected(mesh) -> list[int]:

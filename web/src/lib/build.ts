@@ -318,16 +318,24 @@ export function mixPositions(a: Positions, b: Positions, t: number, out: Float32
   return out;
 }
 
+/** The shapes that `between` names on the way from one shape to another, in either direction. */
+function stopsBetween(build: Build, from: string, to: string): string[] | undefined {
+  const stopsOf = (a: string, b: string) => {
+    const ways = build.between && Object.hasOwn(build.between, a) ? build.between[a] : {};
+    return Object.hasOwn(ways, b) ? ways[b] : undefined;
+  };
+  return stopsOf(from, to) ?? stopsOf(to, from)?.toReversed();
+}
+
+/** Whether a blend passes through other shapes, as a part that folds or bends does. */
+export const passesThrough = (build: Build, from: string, to: string): boolean => stopsBetween(build, from, to) !== undefined;
+
 /**
  * The positions part way (`mix`, 0 to 1) from one shape to another, through the shapes that `between` names. A part that
  * turns keeps its size on the way, see `turnsBetween`. All other points go straight.
  */
 export function blendShapes(build: Build, from: string, to: string, mix: number): Float32Array {
-  const stopsOf = (a: string, b: string) => {
-    const ways = build.between && Object.hasOwn(build.between, a) ? build.between[a] : {};
-    return Object.hasOwn(ways, b) ? ways[b] : undefined;
-  };
-  const stops = [from, ...(stopsOf(from, to) ?? stopsOf(to, from)?.toReversed() ?? []), to];
+  const stops = [from, ...(stopsBetween(build, from, to) ?? []), to];
   const at = Math.min(1, Math.max(0, mix)) * (stops.length - 1);
   const index = Math.min(stops.length - 2, Math.floor(at));
   const [start, end] = [stops[index], stops[index + 1]].map((name) => shapePositions(build, name));
