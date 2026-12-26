@@ -280,8 +280,8 @@ describe("restFrame", () => {
   it("is what the part's animation ends with, so the picture does not go back to the step under the part's text", () => {
     const crates = getLesson("1-02-move-rotate-scale")!;
     const small = buildTimeline(crates, crates.hotspots.find((h) => h.id === "small")!)!;
-    // Step 17 has the red crate selected, and the part is about the yellow one.
-    const step = frameForStep(crates, "s17");
+    // Step 19 has the red crate selected, and the part is about the yellow one.
+    const step = frameForStep(crates, "s19");
     expect(step).toMatchObject({ model: "dragged", select: ["red"], active: "red" });
     expect(restFrame(small, step)).toMatchObject({ model: "small", mode: "object", select: ["yellow"], active: "yellow" });
     expect(restFrame(leg, frameForStep(lesson, "s10"))).toBe(leg.actions[4].to);

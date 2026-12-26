@@ -9,6 +9,7 @@ Run it with `node scripts/run-blender.mjs solutions/1-02-move-rotate-scale.py`, 
 """
 
 import json
+import re
 import sys
 import tempfile
 import time
@@ -22,6 +23,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+from replay import Replay  # noqa: E402
 
 LESSON_ID = "1-02-move-rotate-scale"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -41,7 +43,7 @@ ROUND = ((-1, -1), (1, -1), (1, 1), (-1, 1))  # the corners of a crate, counterc
 FIRST_VIEW = Matrix.Rotation(1.1549, 3, "Z") @ Matrix.Rotation(1.1088, 3, "X")
 # Where the mouse may take a crate that follows it, and where a pull on the green arrow may end.
 LOOSE, PULLED = (0.4, 0.9, 0.35), 0.4
-LAST_STEP = 20
+LAST_STEP = 22
 
 
 def expect(what, found, wanted):
@@ -207,22 +209,22 @@ def follow(last):
     crates = build_starter()
     if last >= 6:
         click(YELLOW)
-    # Steps 7 and 8 start a move and cancel it, which changes nothing.
-    if last >= 9:
+    # Steps 7 and 8 start a move and cancel it, and step 10 takes back the lift of step 9. Both change nothing.
+    if last == 9 or last >= 11:
         press_g(1, "Z")
-    if last >= 10:
-        press_g(-2, "Y")
-    if last >= 11:
-        press_r(30, "Z")
     if last >= 12:
-        press_s(0.5)
+        press_g(-2, "Y")
+    if last >= 13:
+        press_r(30, "Z")
     if last >= 14:
+        press_s(0.5)
+    if last >= 16:
         apply(scale=True)
-    if last >= 15:
-        click(RED)
     if last >= 17:
+        click(RED)
+    if last >= 19:
         press_g(PULLED, "Y")
-    if last >= 18:
+    if last >= 20:
         item_tab(RED, location=(None, -1.5, None))
     return crates
 
@@ -291,10 +293,10 @@ MODELS = {
     "start": lambda: follow(4),
     "loose": loose,
     "lifted": lambda: follow(9),
-    "over": lambda: follow(10),
-    "turned": lambda: follow(11),
-    "small": lambda: follow(14),
-    "dragged": lambda: follow(17),
+    "over": lambda: follow(12),
+    "turned": lambda: follow(13),
+    "small": lambda: follow(16),
+    "dragged": lambda: follow(19),
     "stack": lambda: follow(LAST_STEP),
     "red_dragged": lambda: red_alone(placed=False),
     "red_placed": lambda: red_alone(placed=True),
@@ -405,25 +407,25 @@ def prove_facts():
     facts.append(expect("selected after step 6", [obj.name for obj in bpy.context.selected_objects], [YELLOW]))
     follow(9)
     facts.append(expect("the yellow crate after step 9 reaches", reach(YELLOW), [(-0.5, 0.5), (1.5, 2.5), (1, 2)]))
-    follow(10)
-    facts.append(expect("the yellow crate after step 10 reaches", reach(YELLOW), [(-0.5, 0.5), (-0.5, 0.5), (1, 2)]))
-    follow(11)
-    facts.append(expect("the yellow crate is flat after step 11", is_flat(YELLOW), True))
     follow(12)
-    facts.append(expect("Item tab after step 12", shown(YELLOW), ((0, 0, 1), level, half, half)))
+    facts.append(expect("the yellow crate after step 12 reaches", reach(YELLOW), [(-0.5, 0.5), (-0.5, 0.5), (1, 2)]))
+    follow(13)
+    facts.append(expect("the yellow crate is flat after step 13", is_flat(YELLOW), True))
+    follow(14)
+    facts.append(expect("Item tab after step 14", shown(YELLOW), ((0, 0, 1), level, half, half)))
     facts.append(expect("  and the crate stands at", reach(YELLOW)[2], (1, 1.5)))
     before = [rounded(get(YELLOW).matrix_world @ vert.co) for vert in get(YELLOW).data.vertices]
     apply(scale=True)
-    facts.append(expect("Item tab after step 14", shown(YELLOW), ((0, 0, 1), level, one, half)))
+    facts.append(expect("Item tab after step 16", shown(YELLOW), ((0, 0, 1), level, one, half)))
     after = [rounded(get(YELLOW).matrix_world @ vert.co) for vert in get(YELLOW).data.vertices]
     facts.append(expect("  and the crate looks the same", after == before, True))
-    follow(17)
-    facts.append(expect("the red crate after step 17 stands at", rounded(get(RED).location), (0, -1.6, 0)))
+    follow(19)
+    facts.append(expect("the red crate after step 19 stands at", rounded(get(RED).location), (0, -1.6, 0)))
     follow(LAST_STEP)
-    facts.append(expect("the red crate after step 18 ends at Y", reach(RED)[1][1], -1))
+    facts.append(expect("the red crate after step 20 ends at Y", reach(RED)[1][1], -1))
     facts.append(expect("  and the blue crate starts at Y", reach(BLUE)[1][0], -0.5))
 
-    # Step 14: how much is cut off an edge by a bevel of 0.02 m, with and without the scale applied.
+    # Step 16, why Scale should be 1: how much is cut off an edge by a bevel of 0.02 m, with and without the scale applied.
     for applied, wanted in ((False, 0.01), (True, 0.02)):
         build_starter()
         click(YELLOW)
@@ -458,11 +460,11 @@ def prove_facts():
     press_s(0.5)
     facts.append(expect("S, 0.5 twice makes it", rounded(get(YELLOW).dimensions), (0.25,) * 3))
     for what, options in (("Location", {"location": True}), ("All Transforms", dict.fromkeys(("location", "rotation", "scale"), True))):
-        follow(12)
+        follow(14)
         apply(**options)
         facts.append(expect(f"the origin after Ctrl + A > {what}", rounded(get(YELLOW).location), (0, 0, 0)))
     for what, options in (("Scale", {"scale": True}), ("Rotation", {"rotation": True}), ("Rotation & Scale", {"rotation": True, "scale": True})):
-        follow(12)
+        follow(14)
         apply(**options)
         facts.append(expect(f"the origin after Ctrl + A > {what}", rounded(get(YELLOW).location), (0, 0, 1)))
     build_starter()
@@ -558,7 +560,9 @@ def prove_screen():
     space = bpy.types.SpaceView3D.bl_rna.properties
     expect("the name of show_region_ui", space["show_region_ui"].name, "Sidebar")
     after(source(space_topbar.TOPBAR_MT_file_new), '"wm.read_homefile", text="General"')
-    proofs.append("menus: Object > Delete, Transform > Move, Rotate and Scale, Apply > Scale, View > Sidebar, Frame Selected and Frame All, File > New > General")
+    after(source(space_topbar.TOPBAR_MT_edit), '"ed.undo"')
+    expect("the name of the Edit menu", space_topbar.TOPBAR_MT_edit.bl_label, "Edit")
+    proofs.append("menus: Edit > Undo, Object > Delete, Transform > Move, Rotate and Scale, Apply > Scale, View > Sidebar, Frame Selected and Frame All, File > New > General")
     proofs.append(expect("the names in the Item tab", [bpy.types.Object.bl_rna.properties[key].name for key in ("location", "scale", "dimensions")], ["Location", "Scale", "Dimensions"]))
 
     def label(item):
@@ -680,6 +684,25 @@ def prove_selection(lesson, starter):
             common.assert_objects_selected(shown, GROUPS, f"action {number} of {hotspot['id']}")
             actions += 1
     return [f"{len(lesson['steps'])} steps and {actions} actions select what is selected in Blender"]
+
+
+def prove_texts(lesson, build):
+    """Types what the texts say, one step after the other, and compares each picture. Returns a summary line."""
+    build_starter()
+    replay = Replay(lesson, build)
+    replay.step(6, lambda: click(YELLOW))
+    # A window stores these moments by itself.
+    bpy.ops.ed.undo_push(message="Click")
+    replay.step(9)
+    bpy.ops.ed.undo_push(message="Lift")
+    replay.step(10, bpy.ops.ed.undo)
+    expect("Ctrl + Z leaves selected", [obj.name for obj in bpy.context.selected_objects], [YELLOW])
+    # In step 12 the top of the blue crate and the underside of the yellow one lie in one place.
+    replay.step(11).step(12, doubled=True).step(13).step(14)
+    replay.step(16, lambda: apply(scale=True)).step(17, lambda: click(RED)).step(19, lambda: press_g(PULLED, "Y"))
+    typed = float(re.search(r"Location Y .*?Type (-?[\d.]+\d)", replay.steps["s20"]["text"])[1])
+    replay.step(20, lambda: item_tab(RED, location=(None, typed, None)))
+    return replay.line()
 
 
 def passes(lesson, what):
@@ -1170,6 +1193,7 @@ def main():
         *prove_facts(),
         *prove_starter(starter),
         *prove_selection(lesson, starter),
+        prove_texts(lesson, json.loads(build_file.read_text(encoding="utf-8"))),
         *prove_checks(lesson, starter),
         *prove_fixes(lesson),
         time_checks(lesson),

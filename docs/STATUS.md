@@ -204,6 +204,7 @@ Lesson 1-02, move, rotate and scale:
 
 - [ ] Clicking beside the welcome picture closes it; the cube can then be clicked and deleted
 - [ ] Load starter file: three crates, all outlined, the blue one lighter
+- [ ] Ctrl + Z in step 10 brings the lifted crate back, and it is still selected
 - [ ] R, Z, 30, Enter shows Rotation Z as 30° and the crate stays flat
 - [ ] Typing -2 and 0.5 during G and S works as written
 - [ ] One click in the middle of Location Y lets you type; -1.5 and Enter moves the red crate
