@@ -75,7 +75,7 @@ def export(path):
 
 def starter():
     common.reset_scene()
-    rigging.finished()
+    rigging.with_names(rigging.finished()[1])
     return [bpy.data.objects[name] for name in ("Fighter", "Rig")]
 
 
@@ -136,9 +136,40 @@ def prove_facts(_lesson):
         facts.expect("the constraints in the menu", [item.name for item in bpy.types.Constraint.bl_rna.properties["type"].enum_items if item.identifier in ("DAMPED_TRACK", "COPY_ROTATION", "LIMIT_ROTATION")], ["Copy Rotation", "Limit Rotation", "Damped Track"]),
         facts.expect("Track Axis at the start", bpy.types.DampedTrackConstraint.bl_rna.properties["track_axis"].name, "Track Axis"),
     ]
-    rigging.turn(rig, "Lower Leg.L", "X", -60)
+    lines += [
+        facts.expect("the row in Armature > Parent", facts.menu_rows("VIEW3D_MT_edit_armature_parent"), ["Make", "Clear"]),
+        facts.expect("Alt + R in Pose Mode", keys.on("Pose", "R", alt=True), ["pose.rot_clear"]),
+    ]
+
+    def knee(*turns, limited=True, owner="LOCAL"):
+        """R, X and a number on the left knee, one after the other, with the limit after the first when it has one."""
+        common.reset_scene()
+        rig = scene(aim=ASIDE, knees=("Lower Leg.L",) if limited else ())
+        if limited:
+            rig.pose.bones["Lower Leg.L"].constraints[0].owner_space = owner
+        rigging.on_bone(rig, "Lower Leg.L")
+        bone = rig.pose.bones["Lower Leg.L"]
+        for bone_ in rig.pose.bones:
+            bone_.select = bone_ == bone
+        for degrees in turns:
+            bpy.ops.transform.rotate(value=math.radians(degrees), orient_axis="X", orient_type="GLOBAL", constraint_axis=(True, False, False))
+            bpy.context.view_layer.update()
+        turned = bone.parent.matrix.inverted() @ bone.matrix
+        rest = bone.parent.bone.matrix_local.inverted() @ bone.bone.matrix_local
+        return round(math.degrees((rest.inverted() @ turned).to_euler().x)) + 0
+
+    lines += [
+        facts.expect("the knee after R, X, -60 without a limit", knee(-60, limited=False), -60),
+        facts.expect("the knee after R, X, 75 / -100 / 75 with the limit", [knee(75), knee(75, -100), knee(75, -100, 75)], [75, 0, 75]),
+        facts.expect("the leg turns away in World Space", abs(knee(owner="WORLD")) > 45, True),
+    ]
+    common.reset_scene()
+    rig = scene(aim=ASIDE, turns=[("Lower Leg.L", "X", -60)])
+    limit(rig, "Lower Leg.L", *KNEE)
+    rigging.on_bone(rig, "Lower Leg.L")
     bpy.context.view_layer.update()
-    lines.append(facts.expect("a knee turned by -60 stays straight", abs(angle(rig.pose.bones["Lower Leg.L"])) < 0.5, True))
+    bone = rig.pose.bones["Lower Leg.L"]
+    lines.append(facts.expect("the turn that the limit hides", (round(angle(bone)), round(math.degrees(bone.matrix_basis.to_euler().x))), (0, -60)))
     return lines
 
 
@@ -152,11 +183,18 @@ def prove_panels(lesson):
 
         return build
 
+    def limit_added():
+        common.reset_scene()
+        rig = scene(aim=ASIDE)
+        rigging.constrain(rig, "LIMIT_ROTATION", "Lower Leg.L", owner_space="LOCAL")
+        rigging.on_bone(rig, "Lower Leg.L")
+
     return panels.assert_panels(lesson, {
-        "s3": at(rigging.LOOK, "EDIT", track=None),
-        "s5": at("Head"),
-        "s8": at("Lower Leg.L", **LEFT_KNEE),
-        "s10": at("Chest", **LEFT_KNEE, back=True),
+        "s7": at(rigging.LOOK, "EDIT", track=None),
+        "s10": at("Head"),
+        "s15": limit_added,
+        "s16": at("Lower Leg.L", **LEFT_KNEE),
+        "s21": at("Chest", **LEFT_KNEE, back=True),
     })
 
 

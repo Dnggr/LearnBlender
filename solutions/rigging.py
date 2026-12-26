@@ -309,6 +309,16 @@ def constrain(rig, kind: str, owner: str, target: str | None = None, **settings)
     return made
 
 
+def with_names(rig):
+    """The rig as a starter that is about its bones: each shows its name, and none is selected yet."""
+    rig.data.show_names = True
+    facts.click(rig)
+    for mode, select in (("POSE", bpy.ops.pose.select_all), ("EDIT", bpy.ops.armature.select_all)):
+        bpy.ops.object.mode_set(mode=mode)
+        select(action="DESELECT")
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
 def on_bone(rig, name: str, mode: str = "POSE"):
     """A click on a bone, in Pose Mode or in Edit Mode. The Bone tabs show the active one."""
     facts.click(rig)
