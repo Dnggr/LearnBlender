@@ -433,6 +433,16 @@ The site draws meshes only. `solutions/9-03-curves.py` shows a curve with what i
 - `movedFaces` in `web/src/lib/build.ts` gives one arrow for more than 24 faces that go the same way.
 - The Unity steps were written without Unity. Unity's manual says that a name with `_LOD0`, `_LOD1` and so on makes a LOD Group (`importing-lod-meshes`) and that a convex Mesh Collider has 255 triangles at most (`class-MeshCollider`).
 
+## A whole arena: 9-08
+
+- `solutions/arena.py` builds the scene in stages, one or more for each step, from the pieces of `solutions/ruins.py` and `solutions/ground.py`. The solution script takes the models of the page, the mistakes and the other arenas from the same stages.
+- `extension/blearn/arena_rules.py` asks what a game asks, not what the plan looks like: does every piece stand on something (`arena_stands`), is the middle flat and free (`arena_free`), is it closed far enough round (`arena_closed`), and can a fighter walk in from the edge of the ground (`arena_way`, a search over cells of 0.25 m with steps of 0.3 m at most). They measure the shown meshes in the world and know no names but `Ground`, `Stone`, `Rope` and the collection `Ruins`.
+- The figure in the middle is never in its own way: `_is_fighter` leaves it out, also when it is the rigged fighter of level 5.
+- `arena_fbx` compares the triangles of every piece in `arena.fbx` with those shown in Blender. That the copies come back at their places, and that linked copies are stored as one mesh, is proven once by `prove_export` in the solution script and is not a check.
+- `OTHERS` in the solution script are six very different arenas that must pass: a ring, a narrow yard, a fort on a hill, a pit, a kit and picture of one's own, and the plan with the rigged fighter. Try a new limit on all of them first.
+- The models of the page are lighter than the scene, to keep `build.json` below 120 kB: fewer stones, a simple front of the tower and fewer cuts in the rope. The renders and the starter show the real pieces.
+- The stones come from a vertex group that starts 5.8 m from the center. So they stay out of the free 4 m with every seed.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
