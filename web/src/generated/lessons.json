@@ -5645,9 +5645,9 @@
     "starter": "starter.blend",
     "checks": [
       {
-        "rule": "objects_exist",
+        "rule": "objects_named",
         "label": "The six objects of the starter file are there",
-        "names": [
+        "wanted": [
           "Red Crate",
           "Red Barrel",
           "Blue Crate",
@@ -5716,7 +5716,7 @@
         "hint": "In the Outliner, a collection that is inside another one has its line under that one, a little further to the right. Press the left mouse button on the name of the collection that is inside. Keep the button down, move the mouse onto the first line, Scene Collection, and let go. Do this for each collection that is named."
       },
       {
-        "rule": "collections_shown",
+        "rule": "all_shown",
         "label": "Nothing in the three collections is hidden",
         "collections": [
           "Red",
@@ -8246,7 +8246,7 @@
         "fix": "It goes into the collection that you clicked last in the Outliner. Click the object, move the mouse over the 3D viewport, press M and click the right collection."
       }
     ],
-    "exercise": "Build the stack in your own file. If you built along with the plan, compare your stack with this list. Big Crate: a cube of 1.5 m, on the grid. Crate: a cube of 1 m, on the grid, flat against any side of the Big Crate. Small Crate: a cube of 0.5 m, on the middle of the Crate and turned 30 degrees. Barrel 1, Barrel 2 and Top Barrel: cylinders with 12 sides, a radius of 0.4 m and a depth of 1 m. Barrel 1 and Barrel 2 stand on the grid, and each touches a side of the Big Crate. The Top Barrel stands on the middle of the Big Crate. Use exactly these names, apply every scale, and make copies with Shift + D. Put the crates in a collection named Crates and the barrels in one named Barrels. The stack may stand anywhere on the grid. Nothing else may be in the scene, except the camera and the light. Save the file. Then move the mouse over the 3D viewport, press N, click the Blearn tab, pick this lesson and press Check my work. If something is wrong, repair the first line that is not right and check again. Press Send to site when every check passes. This project has no starter file.",
+    "exercise": "Build the stack in your own file. If you built along with the plan, compare your stack with this list. Big Crate: a cube of 1.5 m, on the grid. Crate: a cube of 1 m, on the grid, flat against any side of the Big Crate. Small Crate: a cube of 0.5 m, on the middle of the Crate and turned 30 degrees. Barrel 1, Barrel 2 and Top Barrel: cylinders with 12 sides, a radius of 0.4 m and a depth of 1 m. Barrel 1 and Barrel 2 stand on the grid, and each touches a side of the Big Crate. The Top Barrel stands on the middle of the Big Crate. Use exactly these names, apply every scale, and make copies with Shift + D. Put the crates in a collection named Crates and the barrels in one named Barrels. No object may be a child of another object. The stack may stand anywhere on the grid. Nothing else may be in the scene, except the camera and the light. Save the file. Then move the mouse over the 3D viewport, press N, click the Blearn tab, pick this lesson and press Check my work. If something is wrong, repair the first line that is not right and check again. Press Send to site when every check passes. This project has no starter file.",
     "exerciseModel": "pile",
     "checks": [
       {
@@ -8390,26 +8390,39 @@
         "hint": "If one of the two is not a part of the stack, click its name in the Outliner and press Delete. If both belong to it, give them these places in the Item tab. Click the Big Crate, type 0 three times under Rotation and read its Location. Barrel 1: X 0.4 lower and Y 1.15 lower. Barrel 2: X 0.4 higher and Y 1.15 lower. Crate: X 1.25 higher, the same Y, and 0 three times under Rotation. If you moved the Crate, bring the Small Crate back onto it: the same X and Y as the Crate."
       },
       {
-        "rule": "sorted_into",
+        "rule": "collection_holds",
         "label": "The collection Crates holds the three crates, and nothing else",
         "names": [
           "Big Crate",
           "Crate",
           "Small Crate"
         ],
-        "into": "Crates",
+        "collection": "Crates",
         "hint": "Do this for Big Crate, Crate and Small Crate, one after another. Click the name in the Outliner, move the mouse over the 3D viewport and press M. If the menu has Crates, click it. If not, click New Collection, click the Name field, press Ctrl + A, type Crates, press Enter and click Create. If the line above says that something does not belong there, click that object, press M over the 3D viewport and click Scene Collection."
       },
       {
-        "rule": "sorted_into",
+        "rule": "collection_holds",
         "label": "The collection Barrels holds the three barrels, and nothing else",
         "names": [
           "Barrel 1",
           "Barrel 2",
           "Top Barrel"
         ],
-        "into": "Barrels",
+        "collection": "Barrels",
         "hint": "Do this for Barrel 1, Barrel 2 and Top Barrel, one after another. Click the name in the Outliner, move the mouse over the 3D viewport and press M. If the menu has Barrels, click it. If not, click New Collection, click the Name field, press Ctrl + A, type Barrels, press Enter and click Create. If the line above says that something does not belong there, click that object, press M over the 3D viewport and click Scene Collection."
+      },
+      {
+        "rule": "no_parents",
+        "label": "No object is a child of another object",
+        "names": [
+          "Big Crate",
+          "Crate",
+          "Small Crate",
+          "Barrel 1",
+          "Barrel 2",
+          "Top Barrel"
+        ],
+        "hint": "This happens when you drop a name on another object in the Outliner. Click the object that the line above names first. Move the mouse over the 3D viewport, press Alt + P and click Clear and Keep Transformation. Do this for each object that is named, and check again."
       },
       {
         "rule": "all_shown",
@@ -8422,7 +8435,7 @@
           "Barrel 2",
           "Top Barrel"
         ],
-        "hint": "Find the object that the line above names in the Outliner. At the right end of its line is an eye. If the eye is closed, click it. Look at the line of its collection too. If the box there has no tick, click the box. If the eye there is closed, click the eye."
+        "hint": "Find the line that the message above names in the Outliner, an object or a collection, and look at its right end. If the box has no tick, click the box. If the eye is closed, click the eye. Then check again, because the message names one thing at a time."
       },
       {
         "rule": "nothing_else",
@@ -48470,7 +48483,7 @@
           1,
           31
         ],
-        "least": 0.015,
+        "least": 0.01,
         "hint": "At frame 31, click Hips and press G, Z, -0.04 and Enter. Then press I."
       },
       {

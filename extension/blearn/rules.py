@@ -40,6 +40,8 @@ def object_exists(context, name: str, mesh: bool = False, shown: bool = False) -
     if mesh and obj.type != "MESH":
         return False, not_a_mesh(context, name)
     if shown and not obj.visible_get(view_layer=context.view_layer):
+        if not obj.hide_get(view_layer=context.view_layer):
+            return False, _why_hidden(context, name)
         return False, f'"{name}" is there, but it is hidden. In Object Mode, press Alt + H with the mouse over the model'
     return OK
 
@@ -611,6 +613,8 @@ def narrow_rings(
             widths = _widths(levels)
             bulging = bulging or max(widths[0], widths[-1]) < SAME_WIDTH * max(widths)
             middles = [sum(points[:own], Vector((0.0, 0.0))) / own for points, own in levels]
+            # A cut on one side of a line gives it more points there, and that is not a move. The outline stays.
+            outlines = [_middle_of_outline(points[:own], middle) for (points, own), middle in zip(levels, middles)]
             widest = _thickness(levels[widths.index(max(widths))][0])
             for ring in _narrow_runs(widths, at_most):
                 if min(widths[number] for number in ring) <= SHUT_WIDTH * max(widths):
@@ -621,10 +625,13 @@ def narrow_rings(
                     _thickness(levels[number][0]) / (widest * widths[number]) for number in ring
                 ) < FLAT / max(widths):
                     flat = True
-                elif (
-                    sum((middles[number] for number in ring), Vector((0.0, 0.0))) / len(ring)
-                    - (middles[ring[0] - 1] + middles[ring[-1] + 1]) / 2
-                ).length > ASIDE * min(widths[ring[0] - 1], widths[ring[-1] + 1]):
+                elif all(
+                    (
+                        sum((centers[number] for number in ring), Vector((0.0, 0.0))) / len(ring)
+                        - (centers[ring[0] - 1] + centers[ring[-1] + 1]) / 2
+                    ).length > ASIDE * min(widths[ring[0] - 1], widths[ring[-1] + 1])
+                    for centers in (middles, outlines)
+                ):
                     aside = True
                 else:
                     found += 1
@@ -786,9 +793,9 @@ def corners_in_place(context, name: str, places: list, tolerance: float = 0.002)
     corners that a cut adds are fine.
 
     Measured in the mesh, so moving, turning and resizing the object change nothing. See
-    `_fits`: a mesh that was moved, resized along its axes or turned, as Apply does it, still
-    passes. One that was turned and also resized along one axis only does not. A part added outside that box makes the rule fail. Vertices in one place count as one,
-    and vertices without a face are ignored. `tolerance` is in the units of `places`.
+    `_fits`: a mesh that was moved, resized and turned, as Apply does it, still passes. One that
+    was slanted, as moving one side does it, does not. A part added outside the model makes the
+    rule fail. Vertices in one place count as one, and vertices without a face are ignored. `tolerance` is in the units of `places`.
     """
     with _open_mesh(context, name) as (_obj, bm, failure):
         if failure:
@@ -804,7 +811,8 @@ def _fits(found: list, places: list, tolerance: float = 0.002):
 
     First the places are fitted to the box round the points, so a mesh that was moved or resized
     along its axes fits. Then they are turned: the two places that are furthest apart are laid on
-    each two points that are as far apart, and a third place says how to turn round that line.
+    each two points that are as far apart, and a third place says how to turn round that line. At
+    last come the ways that turn it and also resize it along one axis. See `_fits_stretched`.
     """
     if not found:
         return
@@ -827,6 +835,26 @@ def _fits(found: list, places: list, tolerance: float = 0.002):
     # Comparing all points with each other takes too long for a large mesh.
     if len(found) > 2000:
         return
+    turns = _fits_turned(found, wanted, tolerance)
+    fit = next((fit for fit in turns if all(tree.find(fit(place))[2] <= 2 * tolerance * fit.scale for place in wanted)), None)
+    if fit:
+        yield fit
+        return
+    yield from _fits_stretched(found, wanted, tree, tolerance)
+
+
+class _Turned:
+    """A way to place a point that turns it, resizes it evenly and moves it."""
+
+    def __init__(self, turn, scale: float, start: Vector, origin: Vector):
+        self.matrix, self.scale, self.start, self.origin = turn * scale, scale, start.copy(), origin.copy()
+
+    def __call__(self, place) -> Vector:
+        return self.start + self.matrix @ (Vector(place) - self.origin)
+
+
+def _fits_turned(found: list, wanted: list, tolerance: float, mirrored: bool = False):
+    """The ways to turn `wanted` so that three far apart places of it lie on points of `found`. The rest may not."""
     spots = numpy.array([tuple(point) for point in wanted])
     points = numpy.array([tuple(point) for point in found])
     apart = numpy.linalg.norm(spots[:, None] - spots[None], axis=2)
@@ -841,21 +869,91 @@ def _fits(found: list, places: list, tolerance: float = 0.002):
     frame = _frame(wanted[a], wanted[b], wanted[c])
     if frame is None:
         return
+    if mirrored:
+        frame.col[2] = -frame.col[2]
     for first, second in numpy.argwhere(between >= between.max() - reach):
+        # The three points may each be a little off, so what they place may be further off.
         near = (numpy.abs(between[first] - apart[a, c] * scale) <= 2 * reach) & (numpy.abs(between[second] - apart[b, c] * scale) <= 2 * reach)
         for third in numpy.flatnonzero(near):
             other = _frame(found[first], found[second], found[third])
-            if other is None:
-                continue
-            turn = other @ frame.transposed() * scale
+            if other is not None:
+                yield _Turned(other @ frame.transposed(), scale, found[first], wanted[a])
 
-            def turned(place, turn=turn, start=found[first].copy(), origin=wanted[a]):
-                return start + turn @ (Vector(place) - origin)
 
-            # The three points may each be a little off, so what they place may be further off.
-            if all(tree.find(turned(place))[2] <= 2 * reach for place in wanted):
-                yield turned
+def _fits_stretched(found: list, wanted: list, tree, tolerance: float):
+    """The ways to turn `wanted` and resize it along one axis or more, before or after the turn, that lay it on `found`.
+
+    Both clouds are first pressed into a shape that is equally wide on all sides, which leaves
+    only a turn between them. How wide they are is measured on the solid round each, so more
+    points on the same surface change nothing. So `wanted` must have the outer corners of the
+    model, or nothing is found.
+    """
+    round_wanted, round_found = _evened(wanted), _evened(found)
+    if round_wanted is None or round_found is None:
+        return
+    (from_middle, press), (to_middle, press_found) = round_wanted, round_found
+    even_wanted = [press @ (point - from_middle) for point in wanted]
+    even_found = [press_found @ (point - to_middle) for point in found]
+    spread = max(press.to_scale())
+    for mirrored in (False, True):
+        for turned in _fits_turned(even_found, even_wanted, min(tolerance * spread, 0.05), mirrored):
+            # From the rough way to the closest one: which place goes to which point is known now.
+            back = press_found.inverted()
+            nearest = [tree.find(to_middle + back @ turned(place)) for place in even_wanted]
+            before = numpy.array([(*point, 1.0) for point in wanted])
+            after = numpy.array([tuple(point) for point, _index, _distance in nearest])
+            solved = numpy.linalg.lstsq(before, after, rcond=None)[0].transpose()
+            matrix = Matrix([tuple(float(value) for value in row[:3]) for row in solved])
+            start = Vector([float(row[3]) for row in solved])
+            if not any(_is_square_to_itself(way) for way in (matrix, matrix.transposed())):
+                continue  # slanted
+
+            def stretched(place, matrix=matrix, start=start):
+                return start + matrix @ Vector(place)
+
+            # The smallest stretch, or a moved corner would hide in the direction that was pulled most.
+            smallest = float(numpy.linalg.svd(solved[:, :3], compute_uv=False).min())
+            if all(tree.find(stretched(place))[2] <= tolerance * smallest for place in wanted):
+                yield stretched
                 return
+
+
+def _is_square_to_itself(matrix) -> bool:
+    """Whether the three columns stand square to each other, so that nothing is slanted."""
+    ways = [column.normalized() for column in matrix.col]
+    return all(abs(one.dot(other)) < 0.01 for one, other in itertools.combinations(ways, 2))
+
+
+def _evened(points: list):
+    """The middle of the solid round some points, and what makes that solid equally wide on all sides, or None when it is flat."""
+    bm = bmesh.new()
+    try:
+        for point in points:
+            bm.verts.new(point)
+        if len(bm.verts) < 4:
+            return None
+        bmesh.ops.convex_hull(bm, input=bm.verts[:])
+        inside = sum(points, Vector()) / len(points)
+        corners = [[numpy.array(vert.co - inside) for vert in face.verts] for face in bm.faces if len(face.verts) == 3]
+    finally:
+        bm.free()
+    volume, middle, spread = 0.0, numpy.zeros(3), numpy.zeros((3, 3))
+    for a, b, c in corners:
+        share = abs(float(numpy.dot(a, numpy.cross(b, c)))) / 6
+        total = a + b + c
+        volume += share
+        middle += share * total / 4
+        spread += share * (sum(numpy.outer(corner, corner) for corner in (a, b, c)) + numpy.outer(total, total)) / 20
+    size = max((point - inside).length for point in points)
+    if volume <= 1e-6 * size**3:
+        return None
+    middle /= volume
+    spread = spread / volume - numpy.outer(middle, middle)
+    sizes, ways = numpy.linalg.eigh(spread)
+    if sizes.min() <= 0:
+        return None
+    press = Matrix([tuple(float(value) for value in row) for row in (ways / numpy.sqrt(sizes)) @ ways.transpose()])
+    return inside + Vector([float(value) for value in middle]), press
 
 
 def _frame(a, b, c):
@@ -1059,6 +1157,13 @@ def not_a_mesh(context, name: str) -> str:
     return f'"{name}" is {_KINDS.get(obj.type, "another kind of object")}, not a mesh'
 
 
+def no_place(obj) -> str | None:
+    """Why nothing about an object can be measured, or None. A place of a million kilometers was typed by mistake."""
+    if all(abs(value) < 1e9 for row in obj.matrix_world for value in row):
+        return None
+    return f'"{obj.name}" is much too far away to measure it. Press Alt + G in Object Mode'
+
+
 @contextmanager
 def _open_mesh(context, name: str):
     """Yield (obj, bm, None) for a mesh with faces, else (None, None, failure).
@@ -1070,6 +1175,10 @@ def _open_mesh(context, name: str):
         yield None, None, (False, problem)
         return
     obj = context.scene.objects[name]
+    problem = no_place(obj)
+    if problem:
+        yield None, None, (False, problem)
+        return
 
     # Ask the mesh, not obj.mode: a linked duplicate may be the one in Edit Mode.
     editing = obj.data.is_editmode
@@ -1427,6 +1536,13 @@ def _crosses_itself(corners: list[Vector], margin: float = 0.001) -> bool:
     return False
 
 
+def _no_modifiers_now(context, shown) -> str | None:
+    """Why Blender works out no modifiers for an object that has some, or None. It does so for one that is switched off in the viewport."""
+    if shown.is_evaluated or not any(modifier.show_viewport for modifier in shown.modifiers):
+        return None
+    return f"{_why_hidden(context, shown.name)}. So its modifiers do nothing now"
+
+
 @contextmanager
 def _open_result(context, name: str):
     """Like _open_mesh, but for the mesh as the object's modifiers make it, the way it is shown.
@@ -1441,6 +1557,10 @@ def _open_result(context, name: str):
         return
     obj = context.scene.objects[name]
     shown = obj.evaluated_get(context.evaluated_depsgraph_get())
+    problem = _no_modifiers_now(context, shown)
+    if problem:
+        yield None, None, (False, problem)
+        return
     bm = bmesh.new()
     try:
         bm.from_mesh(shown.to_mesh())
@@ -1779,7 +1899,8 @@ def _faces_inward(points: list[Vector], faces: dict) -> int:
 
 
 # A ring that is further out of the middle than this share of its neighbours' width was moved.
-ASIDE = 0.2
+# S leaves it exactly in the middle, and from about here on the eye sees that it is not.
+ASIDE = 0.05
 # A level with at most this share of the widest one's width counts as squeezed shut.
 SHUT_WIDTH = 0.05
 # A ring is squeezed flat when it is this much thinner than it is wide, compared with the widest level.
@@ -1917,6 +2038,17 @@ def _widths(levels: list[tuple[list[Vector], int]]) -> list[float]:
         middle = sum(points[:own], Vector((0.0, 0.0))) / own
         widths.append(max((point - middle).length for point in points))
     return widths
+
+
+def _middle_of_outline(points: list[Vector], otherwise: Vector) -> Vector:
+    """The middle of the area inside the outline of some flat points, or `otherwise` when they have none."""
+    corners = [points[number] for number in convex_hull_2d(points)] if len(points) > 2 else []
+    middle, area = Vector((0.0, 0.0)), 0.0
+    for one, other in zip(corners, corners[1:] + corners[:1]):
+        share = (one - otherwise).cross(other - otherwise)
+        middle += share * (one + other + otherwise) / 3
+        area += share
+    return middle / area if abs(area) > 1e-12 else otherwise
 
 
 def _thickness(points: list[Vector]) -> float:
@@ -3494,6 +3626,10 @@ def _shown_mesh(context, name: str, weld: float | None = None):
         return
     obj = context.scene.objects[name]
     shown = obj.evaluated_get(context.evaluated_depsgraph_get())
+    problem = _no_modifiers_now(context, shown)
+    if problem:
+        yield None, None, (False, problem)
+        return
     bm = bmesh.new()
     try:
         bm.from_mesh(shown.to_mesh())
@@ -3655,20 +3791,10 @@ def _is_brown(color: tuple) -> bool:
     """Red, less green and even less blue: from a reddish brown to the colour of light wood. A bright orange is none."""
     red, green, blue = color
     return 0.06 <= red - blue <= 0.68 and 0.12 <= (green - blue) / (red - blue) <= 0.85 and red > green
-# Collections, for lesson 1-04. These look at the collections of the scene, which are the
+
+
+# Collections, for lesson 1-04 and the project of level 1. These look at the collections of the scene, which are the
 # ones the Outliner lists, and never at the shape of an object.
-
-
-def objects_exist(context, names: list[str]) -> Result:
-    """Every one of these objects must be in the scene, as a starter file with several objects leaves them."""
-    missing = [name for name in names if context.scene.objects.get(name) is None]
-    if not missing:
-        return OK
-    if len(missing) == 1:
-        text = f'No object named "{missing[0]}" in this scene'
-        near = _near_name(context, missing[0])
-        return False, f"{text}. {near}" if near else text
-    return False, f"{len(missing)} objects are missing: {_listed(missing)}"
 
 
 def collection_exists(context, collection: str) -> Result:
@@ -3726,30 +3852,53 @@ def collections_apart(context, collections: list[str]) -> Result:
     return (False, ". ".join(inside)) if inside else OK
 
 
-def collections_shown(context, collections: list[str]) -> Result:
-    """These collections and the objects in them must show in the 3D viewport.
+def all_shown(context, names: list[str] = (), collections: list[str] = ()) -> Result:
+    """These objects, and these collections with the objects in them, must show in the 3D viewport.
 
     It names the first thing that hides one: a tick box without its tick, a closed eye, on the
     collection, on one it is inside or on an object, or a collection that is off in all viewports.
     """
-    for name in collections:
-        problem = no_collection(context, name)
+    for problem in (*(not_a_mesh(context, name) for name in names), *(no_collection(context, name) for name in collections)):
         if problem:
             return False, problem
+    for name in names:
+        if not context.scene.objects[name].visible_get(view_layer=context.view_layer):
+            return False, _why_hidden(context, name)
     for name in collections:
-        lines = _layer_lines(context.view_layer.layer_collection, name)
-        for line in reversed(lines):
-            own = line.collection.name
-            # A tick is the collection's own: one inside a collection without a tick can still have its tick.
-            problem = _hidden_line(line, with_tick=own == name)
-            if problem:
-                return False, problem if own == name else f'"{name}" is inside "{own}", and {problem}'
-        for obj in lines[-1].collection.objects:
-            if obj.hide_get(view_layer=context.view_layer):
-                return False, f'"{obj.name}" is hidden: the eye on its line is closed'
-            if obj.hide_viewport:
-                return False, f'"{obj.name}" is hidden: the screen on its line, Disable in Viewports, is off'
+        problem = _hidden_collection(context, name)
+        for obj in _scene_collections(context)[name][0].objects:
+            problem = problem or _hidden_object(context, obj)
+        if problem:
+            return False, problem
     return OK
+
+
+def _why_hidden(context, name: str) -> str:
+    """Say what hides an object that doesn't show in the 3D viewport: its own line of the Outliner, or a collection."""
+    homes = [home for home, (place, _parents) in _scene_collections(context).items() if name in place.objects]
+    why = _hidden_object(context, context.scene.objects[name]) or next(filter(None, (_hidden_collection(context, home) for home in homes)), "")
+    # An eye or a tick of a collection is named with the first object that it hides.
+    return why if why.startswith(f'"{name}"') else f'"{name}" is hidden' + (f". {why}" if why else "")
+
+
+def _hidden_object(context, obj) -> str:
+    """Say what is switched off on the object's own line of the Outliner, or ""."""
+    if obj.hide_get(view_layer=context.view_layer):
+        return f'"{obj.name}" is hidden: the eye on its line is closed'
+    if obj.hide_viewport:
+        return f'"{obj.name}" is hidden: the screen on its line, Disable in Viewports, is off'
+    return ""
+
+
+def _hidden_collection(context, name: str) -> str:
+    """Say what hides this collection of the scene: its own line of the Outliner or one it is inside. "" when nothing does."""
+    for line in reversed(_layer_lines(context.view_layer.layer_collection, name)):
+        own = line.collection.name
+        # A tick is the collection's own: one inside a collection without a tick can still have its tick.
+        problem = _hidden_line(line, with_tick=own == name)
+        if problem:
+            return problem if own == name else f'"{name}" is inside "{own}", and {problem}'
+    return ""
 
 
 def no_parents(context, names: list[str]) -> Result:
@@ -3767,11 +3916,10 @@ def no_parents(context, names: list[str]) -> Result:
 
 
 RULES |= {
-    "objects_exist": objects_exist,
     "collection_exists": collection_exists,
     "collection_holds": collection_holds,
     "collections_apart": collections_apart,
-    "collections_shown": collections_shown,
+    "all_shown": all_shown,
     "no_parents": no_parents,
 }
 
@@ -3859,7 +4007,7 @@ def objects_named(context, wanted: list[str]) -> Result:
     if not problems:
         return OK
     first, *others = problems
-    return False, problems[first] + (f". Also missing: {_quoted(others)}" if others else "")
+    return False, problems[first] + (f". Also missing: {_listed(others)}" if others else "")
 
 
 def each(context, names: list[str], check: str, **arguments) -> Result:
@@ -3908,63 +4056,11 @@ def stands_on_grid(context, name: str, tolerance: float = 0.01) -> Result:
     return False, f'The underside of "{name}" is {abs(box.low):.2f} m {level} the grid'
 
 
-def sorted_into(context, names: list[str], into: str) -> Result:
-    """The collection named `into` must hold exactly these objects, and they may be in no other collection.
-
-    Only what is directly in it counts. Where the collection itself hangs does not matter.
-    """
-    for name in names:
-        problem = not_a_mesh(context, name)
-        if problem:
-            return False, problem
-    top = context.scene.collection
-    places = {top.name: top, **{found.name: found for found in top.children_recursive}}
-    if into not in places:
-        near = next((name for name in places if "".join(name.split()).lower() == into.lower()), None)
-        missing = f'No collection named "{into}" in this scene'
-        return False, missing + (f'. There is one named "{near}"' if near else "")
-    problems = []
-    for name in names:
-        homes = [place for place, found in places.items() if name in found.objects]
-        others = [place for place in homes if place != into]
-        if into not in homes:
-            problems.append(f'"{name}" is in {_quoted(others)} and not in "{into}"')
-        elif others:
-            problems.append(f'"{name}" is in "{into}" and also in {_quoted(others)}')
-    problems += [
-        f'"{obj.name}" is in "{into}" and does not belong there' for obj in places[into].objects if obj.name not in names
-    ]
-    if not problems:
-        return OK
-    more = len(problems) - 2
-    return False, ". ".join(problems[:2]) + (f". And {more} more" if more > 0 else "")
-
-
-def all_shown(context, names: list[str]) -> Result:
-    """None of these objects may be hidden, whether by its own eye or by its collection."""
-    for name in names:
-        problem = not_a_mesh(context, name)
-        if problem:
-            return False, problem
-    hidden = [name for name in names if not context.scene.objects[name].visible_get(view_layer=context.view_layer)]
-    if not hidden:
-        return OK
-    return False, f"{_quoted(hidden)} {'is' if len(hidden) == 1 else 'are'} hidden"
-
-
-def _quoted(names: list[str]) -> str:
-    """Names in quotes, as "A", "B" and "C"."""
-    quoted = [f'"{name}"' for name in names]
-    return " and ".join([", ".join(quoted[:-1]), quoted[-1]] if len(quoted) > 1 else quoted)
-
-
 RULES |= {
     "objects_named": objects_named,
     "each": each,
     "own_meshes": own_meshes,
     "stands_on_grid": stands_on_grid,
-    "sorted_into": sorted_into,
-    "all_shown": all_shown,
 }
 
 
@@ -3989,12 +4085,17 @@ def _open_shown(context, name: str):
             yield opened
         return
     shown = obj.evaluated_get(context.evaluated_depsgraph_get())
+    problem = _no_modifiers_now(context, shown)
+    if problem:
+        yield None, None, (False, problem)
+        return
     bm = bmesh.new()
     try:
         bm.from_mesh(shown.to_mesh())
         shown.to_mesh_clear()
-        if len(bm.faces) == 0:
-            yield None, None, (False, f'"{name}" has no faces')
+        problem = no_place(obj)
+        if problem or len(bm.faces) == 0:
+            yield None, None, (False, problem or f'"{name}" has no faces')
         else:
             yield obj, bm, None
     finally:
@@ -5368,7 +5469,7 @@ def only_lights(context, lights: list[str], world: float = 0.02) -> Result:
     """No other light may shine, and the world may be at most this bright."""
     others = sorted(obj.name for obj in context.scene.objects if obj.type == "LIGHT" and obj.name not in lights and _shines(context, obj))
     if others:
-        return False, f"{_quoted(others[:3])} {'shines' if len(others) == 1 else 'shine'} too. Delete {'it' if len(others) == 1 else 'them'}"
+        return False, f"{_listed(others[:3])} {'shines' if len(others) == 1 else 'shine'} too. Delete {'it' if len(others) == 1 else 'them'}"
     found = _world_brightness(context.scene.world)
     if found is None:
         return False, "The world has more than a plain color, so its light can't be measured"
@@ -5709,10 +5810,24 @@ def _world_tree(obj, bm) -> tuple[BVHTree, Vector, Vector]:
     return tree, low, high
 
 
+def _middle_across(obj, low: Vector, high: Vector) -> Vector:
+    """The middle of a model from left to right and from front to back.
+
+    It is the origin, where Symmetry and Mirror have their mirror. The middle of the box moves when one ear is missing.
+    An origin far from there is not in the model at all: it was moved, or the location was applied. Then the box counts.
+    """
+    middle = obj.matrix_world.translation.copy()
+    for axis in range(2):
+        center = (low[axis] + high[axis]) / 2
+        if abs(middle[axis] - center) > (high[axis] - low[axis]) / 4:
+            middle[axis] = center
+    return middle
+
+
 def relief(context, name: str, kind: str, across: list[float], up: list[float], by: float, reach: float = 0.15, look: str = "front") -> Result:
     """Somewhere in a part of the model there must be a bump or a dent.
 
-    `look` is the side it is seen from: "front", "back", "right" or "left". `across` is measured from the origin of
+    `look` is the side it is seen from: "front", "back", "right" or "left". `across` is measured from the middle of
     the object and `up` from its lowest point, both in shares of its height. A bump rises over the places `reach` to
     its left and right. A dent lies under the places `reach` above and below it, so a ball has no dent anywhere.
     `by` is how far, as a share of the height too.
@@ -5726,8 +5841,7 @@ def relief(context, name: str, kind: str, across: list[float], up: list[float], 
     if height < 1e-6:
         return False, f'"{name}" is flat'
     eye, right = _LOOKS[look]
-    # From the origin, where Symmetry has its mirror. The middle of the box moves when one ear is missing.
-    middle = obj.matrix_world.translation.copy()
+    middle = _middle_across(obj, low, high)
 
     def depth(over, above) -> float | None:
         """How far towards the eye the surface lies there, or None beside the model."""
@@ -5747,7 +5861,7 @@ def relief(context, name: str, kind: str, across: list[float], up: list[float], 
             best = found if best is None else max(best, found)
     if best is None:
         return False, f'"{name}" has no surface there'
-    if best >= by:
+    if best >= by - 0.0005:
         return OK
     found = "nothing sticks out" if kind == "bump" else "nothing is pressed in"
     if best > 0.2 * by:
@@ -5763,15 +5877,22 @@ def _percent(share: float) -> str:
 def symmetric(context, name: str, within: float = 0.01, share: float = 0.98) -> Result:
     """The left half must be a mirror image of the right half, across the X axis of the object.
 
-    `within` is how far apart the two sides may be, as a share of the largest size. `share` of the points must fit.
+    The mirror is at the origin, or in the middle of the mesh when the origin is somewhere else. `within` is how far
+    apart the two sides may be, as a share of the largest size. `share` of the points must fit.
     """
     with _open_shown(context, name) as (_obj, bm, failure):
         if failure:
             return failure
         tree = BVHTree.FromBMesh(bm)
         points = [vert.co.copy() for vert in bm.verts]
-    size = max(max(point[axis] for point in points) - min(point[axis] for point in points) for axis in range(3))
-    off = sum(1 for point in points if (tree.find_nearest(Vector((-point.x, point.y, point.z)))[3] or 0) > within * size)
+    low, high = ([pick(point[axis] for point in points) for axis in range(3)] for pick in (min, max))
+    size = max(end - start for start, end in zip(low, high))
+
+    def alone(ends: float) -> int:
+        """How many points have no partner when both ends of the model add up to this along X."""
+        return sum((tree.find_nearest(Vector((ends - point.x, point.y, point.z)))[3] or 0) > within * size for point in points)
+
+    off = min(alone(0), alone(low[0] + high[0]))
     if off <= (1 - share) * len(points):
         return OK
     return False, f"{100 * off / len(points):.0f}% of the points have no partner on the other side"
@@ -5920,7 +6041,8 @@ def faces_off(context, name: str, target: str) -> Result:
                 return False, f'"{name}" has no faces'
             skin, _low, _high = _world_tree(under, sculpt)
             turn = obj.matrix_world.inverted_safe().transposed().to_3x3()
-            sign = -1 if obj.matrix_world.determinant() < 0 else 1
+            # A negative scale turns the corners of the sculpt round, and with them the side its faces look to.
+            sign = -1 if under.matrix_world.determinant() < 0 else 1
             wrong = total = 0
             for face in bm.faces:
                 normal = skin.find_nearest(obj.matrix_world @ face.calc_center_median())[1]
@@ -5967,7 +6089,7 @@ def faces_between(context, name: str, at_least: int, at_most: int) -> Result:
 def rings_round(context, name: str, across: list[float], up: list[float], count: int) -> Result:
     """Seen from the front, closed rings of faces must run round a place, as they do round an eye or a mouth.
 
-    `across` is measured from the origin of the object and `up` from its lowest point, in shares of its height. What
+    `across` is measured from the middle of the object and `up` from its lowest point, in shares of its height. What
     lies in the rings may be one face or a row of them. A plain grid has no such ring: there the four faces beside a
     face do not touch each other along an edge.
     """
@@ -5980,7 +6102,7 @@ def rings_round(context, name: str, across: list[float], up: list[float], count:
         height = high.z - low.z
         if height < 1e-6:
             return False, f'"{name}" is flat'
-        middle = obj.matrix_world.translation.x
+        middle = _middle_across(obj, low, high).x
         found = set()
         for one in range(5):
             for two in range(5):

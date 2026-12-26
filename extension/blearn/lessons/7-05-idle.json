@@ -197,7 +197,7 @@
       "action": "Idle",
       "bone": "Hips",
       "frames": [1, 31],
-      "least": 0.015,
+      "least": 0.01,
       "hint": "At frame 31, click Hips and press G, Z, -0.04 and Enter. Then press I."
     },
     {

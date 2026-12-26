@@ -152,6 +152,49 @@ class FbxRuleTests(unittest.TestCase):
         bpy.context.view_layer.update()
         self.check("pivot_below", 'The origin of "Chest" is 0.30 m from its middle along X', name="Chest")
 
+    def test_edit_mode_shows_the_mesh_of_now(self):
+        obj = chest()
+        self.save()
+        self.export(**CLEAN)
+        twin = obj.copy()
+        bpy.context.scene.collection.objects.link(twin)
+        twin.location.x = 5
+        # The one in Edit Mode may be the object itself, or a linked duplicate of it.
+        for edited in (obj, twin):
+            bpy.context.view_layer.objects.active = edited
+            bpy.ops.object.mode_set(mode="EDIT")
+            before = [tuple(vert.co) for vert in obj.data.vertices]
+            bpy.ops.mesh.select_all(action="SELECT")
+            bpy.ops.transform.rotate(value=3.14159265, orient_axis="Z")
+            bpy.ops.transform.translate(value=(0, 0, 0.5))
+            self.check("looks_front", 'The faces with "Lock" look to the back, seen with Numpad 1', name="Chest", material="Lock")
+            self.check("pivot_below", 'The origin of "Chest" is 0.50 m below its underside', name="Chest")
+            self.check("fbx_same_size", file="prop.fbx", name="Chest")
+            bpy.ops.transform.resize(value=(2, 2, 2))
+            self.check("fbx_same_size", '"Chest" is 0.9 m long in "prop.fbx", and 1.8 m now. Export it again', file="prop.fbx", name="Chest")
+            # A check only reads: the mesh outside of Edit Mode is still the old one.
+            self.assertEqual([tuple(vert.co) for vert in obj.data.vertices], before)
+            bpy.ops.transform.resize(value=(0.5, 0.5, 0.5))
+            bpy.ops.transform.translate(value=(0, 0, -0.5))
+            bpy.ops.transform.rotate(value=3.14159265, orient_axis="Z")
+            bpy.ops.object.mode_set(mode="OBJECT")
+
+    def test_odd_meshes(self):
+        self.save()
+        mesh = bpy.data.meshes.new("Chest")
+        obj = bpy.data.objects.new("Chest", mesh)
+        bpy.context.scene.collection.objects.link(obj)
+        bpy.context.view_layer.update()
+        self.check("pivot_below", '"Chest" has no faces', name="Chest")
+        self.check("looks_front", '"Chest" has no faces', name="Chest", material="Lock")
+
+    def test_clips_at_another_frame_rate(self):
+        fighter()
+        bpy.context.scene.render.fps = 30
+        self.save()
+        self.export(**RIGGED)
+        self.check("fbx_clips", file="prop.fbx", rig="Rig", actions=["Idle", "Walk"])
+
     def test_the_front(self):
         obj = chest()
         self.check("looks_front", name="Chest", material="Lock")

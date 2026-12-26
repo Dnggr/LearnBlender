@@ -639,3 +639,4 @@ Tested:
 - Lesson 1-01 now shows orbiting, zooming and panning: the camera of a step can turn and slide.
 - The modifier and constraint steps of 2-07, 2-08, 2-09, 5-04, 6-04 and 6-05 now show the panel of the Properties editor.
 - 6-04 and 6-05 were read again as a beginner. The old text bent the knee to 15 degrees and not 75, and left the knee pole on its parent. Both have one action a step now, and Blender runs those actions in the solution scripts.
+- The checkers were tried with odd and damaged scenes. No check ends in an error any more, right work that failed now passes (a typed 10 degrees, a rig beside the middle, Euler rotation, a scale that was not applied), and weights that are missing are found. 1-04 and 1-06 share their rules. 1-06 also asks that no object is a child of another.

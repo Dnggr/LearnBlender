@@ -4,6 +4,7 @@ The file is read again with the parser of Blender's own FBX add-on, so these rul
 learner clicked in the export window. The file must be in the folder of the open .blend.
 """
 
+import itertools
 import os
 from functools import lru_cache
 
@@ -147,19 +148,33 @@ def fbx_straight(context, file: str) -> Result:
     return OK
 
 
+def _box(context, name: str) -> tuple[Vector, Vector, Result | None]:
+    """The lowest and the highest corner of a mesh along its own axes, as big as in the world, and why there is none.
+
+    Not `obj.dimensions`, which is out of date in Edit Mode.
+    """
+    with rules._open_shown(context, name) as (obj, bm, failure):
+        if failure:
+            return None, None, failure
+        size = obj.matrix_world.to_scale()
+        places = [vert.co * size for vert in bm.verts]
+        low, high = (Vector([pick(place[axis] for place in places) for axis in range(3)]) for pick in (min, max))
+        return low, high, None
+
+
 def fbx_same_size(context, file: str, name: str, tolerance: float = 0.02) -> Result:
     """The object is as big in the file as it is now. If not, it was changed after the export."""
     found, problem = _file(context, file)
     if problem:
         return problem
-    obj = context.scene.objects.get(name)
-    if obj is None:
-        return False, rules.not_a_mesh(context, name)
+    low, high, problem = _box(context, name)
+    if problem:
+        return problem
     thing = found.objects.get(name)
     if thing is None or thing["size"] is None:
         return False, f'"{name}" is not in "{file}"'
     # Sorted, because the axes in the file are others.
-    there, here = sorted(thing["size"]), sorted(obj.dimensions)
+    there, here = sorted(thing["size"]), sorted(high - low)
     if all(abs(one - other) <= max(tolerance * other, 0.001) for one, other in zip(there, here)):
         return OK
     return False, f'"{name}" is {_plain(there[-1])} m long in "{file}", and {_plain(here[-1])} m now. Export it again'
@@ -214,38 +229,37 @@ def fbx_clips(context, file: str, rig: str, actions: list[str]) -> Result:
 
 def pivot_below(context, name: str, tolerance: float = 0.02) -> Result:
     """The object is at the middle of the world, and its origin is at the middle of its underside. A game puts it there."""
-    missing = rules.not_a_mesh(context, name)
-    if missing:
-        return False, missing
+    low, high, problem = _box(context, name)
+    if problem:
+        return problem
     obj = context.scene.objects[name]
     if obj.location.length > 0.001:
         x, y, z = obj.location
         return False, f'"{name}" is at ({x:.2f}, {y:.2f}, {z:.2f}), needs (0, 0, 0)'
-    corners = [obj.matrix_world.to_3x3() @ Vector(corner) for corner in obj.bound_box]
-    low = min(corner.z for corner in corners)
-    big = max(obj.dimensions)
-    if abs(low) > tolerance * big:
-        return False, f'The origin of "{name}" is {abs(low):.2f} m {"above" if low < 0 else "below"} its underside'
+    turn = obj.matrix_world.to_quaternion()
+    corners = [turn @ Vector(corner) for corner in itertools.product(*zip(low, high))]
+    bottom = min(corner.z for corner in corners)
+    size = high - low
+    big = max(size)
+    if abs(bottom) > tolerance * big:
+        return False, f'The origin of "{name}" is {abs(bottom):.2f} m {"above" if bottom < 0 else "below"} its underside'
     for axis, side in ((0, "X"), (1, "Y")):
         middle = (min(corner[axis] for corner in corners) + max(corner[axis] for corner in corners)) / 2
-        if abs(middle) > max(tolerance * big, 0.05 * obj.dimensions[axis]):
+        if abs(middle) > max(tolerance * big, 0.05 * size[axis]):
             return False, f'The origin of "{name}" is {abs(middle):.2f} m from its middle along {side}'
     return OK
 
 
 def looks_front(context, name: str, material: str) -> Result:
     """The faces with this material must look to the front, against the Y axis. Unity makes that its forward."""
-    missing = rules.not_a_mesh(context, name)
-    if missing:
-        return False, missing
-    obj = context.scene.objects[name]
-    slots = [number for number, slot in enumerate(obj.material_slots) if slot.material and slot.material.name == material]
-    if obj.mode == "EDIT":
-        obj.update_from_editmode()
-    faces = [face for face in obj.data.polygons if face.material_index in slots]
-    if not faces:
-        return False, f'No face of "{name}" has a material named "{material}"'
-    way = obj.matrix_world.to_3x3().inverted_safe().transposed() @ sum((face.normal * face.area for face in faces), Vector())
+    with rules._open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        slots = [number for number, slot in enumerate(obj.material_slots) if slot.material and slot.material.name == material]
+        faces = [rules._area_normal([vert.co for vert in face.verts]) for face in bm.faces if face.material_index in slots]
+        if not faces:
+            return False, f'No face of "{name}" has a material named "{material}"'
+        way = obj.matrix_world.to_3x3().inverted_safe().transposed() @ sum(faces, Vector())
     sides = {"to the front": (0, -1, 0), "to the back": (0, 1, 0), "to the right": (1, 0, 0), "to the left": (-1, 0, 0), "up": (0, 0, 1), "down": (0, 0, -1)}
     if way.length < 1e-6:
         return False, f'The faces with "{material}" look in opposite directions'
