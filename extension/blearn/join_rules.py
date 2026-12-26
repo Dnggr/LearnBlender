@@ -7,6 +7,7 @@ wrist and looks how far what is past the other one is from it in size, in direct
 from math import cos, radians
 
 from mathutils import Matrix, Vector
+from mathutils.kdtree import KDTree
 
 from . import rules
 from .places import Fault, mesh_at, objects_at
@@ -63,7 +64,11 @@ def hand_like_other(context, name: str, wrist: list, side: str = "right") -> Res
         arm = [point for point in other.values() if (point - wrist).dot(way) <= BRIDGE]
         other = {vert: point for vert, point in other.items() if (point - wrist).dot(way) > BRIDGE}
         # Both arms are alike, so what is not on the other arm is the hand. It is found where it hangs down or stands up too.
-        own = {vert: point for vert, point in own.items() if all((point - place).length > SAME for place in arm)}
+        tree = KDTree(len(arm))
+        for number, place in enumerate(arm):
+            tree.insert(place, number)
+        tree.balance()
+        own = {vert: point for vert, point in own.items() if not arm or tree.find(point)[2] > SAME}
         if len(own) < LEAST_POINTS:
             return Fault(f'There is no hand on the {side} arm of "{name}"', objects_at(obj))
         long, along, thumb = _hand(list(own.values()), wrist)

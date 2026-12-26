@@ -135,3 +135,17 @@ class UnwrapRuleTests(unittest.TestCase):
         start = time.perf_counter()
         self.all_pass()
         self.assertLess(time.perf_counter() - start, 40)
+
+    def test_a_large_mesh_after_reset_is_fast(self):
+        """Reset lays every face on the whole picture, so each point has all other faces beside it."""
+        bpy.data.objects.remove(self.pair)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=20)
+        self.pair = bpy.context.object
+        self.pair.name = NAME
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.reset()
+        bpy.ops.object.mode_set(mode="OBJECT")
+        start = time.perf_counter()
+        self.check("uv_margin", "nearly touch")
+        self.assertLess(time.perf_counter() - start, 5)

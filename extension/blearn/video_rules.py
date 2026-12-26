@@ -9,9 +9,10 @@ import math
 import os
 from functools import lru_cache
 
+import numpy
 from mathutils import Euler, Matrix, Quaternion, Vector
 
-from . import rules
+from . import node_rules, rules
 from .animation_rules import ROTATIONS, _Animation
 from .places import Fault, objects_at
 from .rules import OK, Result
@@ -300,7 +301,9 @@ def turntable_sees(context, name: str, least: float, most: float = 1.0, without:
     if missing:
         beside = f'"{missing.name}"' if missing.hide_render else "its collection"
         return Fault(f'"{missing.name}" is not in the render, so the video does not show it. In the Outliner, click the camera icon beside {beside}, and render again', objects_at(missing))
-    parts = {body: _points(context, body), **{thing: _points(context, thing) for thing in things}}
+    parts = {part: _points(context, part) for part in (body, *things)}
+    # As arrays, because each point of a sculpt is looked at in each frame.
+    places = {part: numpy.array(points) for part, points in parts.items()}
     rig = body.parent if body.parent and body.parent.type == "ARMATURE" else None
     hands = _Hands(rig) if rig else None
     frame_of = table.camera.data.view_frame(scene=scene)
@@ -313,18 +316,18 @@ def turntable_sees(context, name: str, least: float, most: float = 1.0, without:
     for frame in table.frames()[::by]:
         to_camera = table.eye.at(frame).normalized().inverted_safe()
         model = table.moved(frame)
-        for part, points in parts.items():
+        for part, points in places.items():
             own = hands.moved(part, frame, scene.frame_current) if hands and part is not body else None
             matrix = to_camera @ model @ (own or Matrix())
-            seen = [matrix @ point for point in points]
-            if any(point.z >= -1e-4 for point in seen):
+            seen = node_rules._world(matrix, points)
+            if seen[:, 2].max() >= -1e-4:
                 return Fault(f'In frame {frame} "{part.name}" is beside or behind the camera', camera_at)
-            spots = [((point.x * (1 if flat else depth / -point.z) - left) / (right - left), (point.y * (1 if flat else depth / -point.z) - low) / (top - low)) for point in seen]
-            for values in zip(*spots):
-                if min(values) < -0.002 or max(values) > 1.002:
-                    return Fault(f'In frame {frame} "{part.name}" is cut off at the edge of the picture', camera_at)
+            spots = (seen[:, :2] * (1 if flat else -depth / seen[:, 2:]) - (left, low)) / (right - left, top - low)
+            least_at, most_at = spots.min(axis=0), spots.max(axis=0)
+            if least_at.min() < -0.002 or most_at.max() > 1.002:
+                return Fault(f'In frame {frame} "{part.name}" is cut off at the edge of the picture', camera_at)
             if part is body:
-                shares[frame] = max(max(values) - min(values) for values in zip(*spots))
+                shares[frame] = float((most_at - least_at).max())
     small = min(shares, key=shares.get)
     if not least - 0.005 <= shares[small]:
         return Fault(f'In frame {small} "{name}" fills only {shares[small] * 100:.0f}% of the picture, needs {least * 100:.0f}% or more. Move the camera closer', camera_at)

@@ -7,6 +7,7 @@ learner did to the picture.
 
 import itertools
 import re
+from bisect import bisect_left, bisect_right
 from math import cos, radians
 
 from mathutils import Vector
@@ -180,13 +181,12 @@ def reference_locked(context, front: str, side: str) -> Result:
 
 
 def _crossings(flat: dict, axis: int, levels: list) -> dict:
-    """For each level along one axis, the lowest and the highest place on the other, each with the edge that is there."""
+    """For each level along one axis, from low to high, the lowest and the highest place on the other, each with the edge that is there."""
     found = {}
     for edge, (one, two) in flat.items():
         low, high = sorted((one[axis], two[axis]))
-        for number, level in enumerate(levels):
-            if not low <= level <= high:
-                continue
+        for number in range(bisect_left(levels, low), bisect_right(levels, high)):
+            level = levels[number]
             part = 0.5 if high - low < 1e-9 else (level - one[axis]) / (two[axis] - one[axis])
             spots = (one[1 - axis], two[1 - axis]) if high - low < 1e-9 else (one[1 - axis] + (two[1 - axis] - one[1 - axis]) * part,)
             for spot in spots:

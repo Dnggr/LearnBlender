@@ -2,6 +2,7 @@
 
 import os
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -145,6 +146,23 @@ class TextureExportRuleTests(unittest.TestCase):
         before = len(bpy.data.images)
         self.colors()
         self.assertEqual(len(bpy.data.images), before)
+
+    def test_a_face_without_an_area(self):
+        self.write(IRON, IRON)
+        board = bpy.data.objects["Board"]
+        for vert in board.data.vertices:
+            vert.co.y = 0
+        self.check("picture_colors", "", parts={"iron": {"at": [[-0.5, 0, 0]], "colors": ["#CCCCE6"]}})
+
+    def test_a_large_model_is_fast(self):
+        self.write(IRON, WOOD)
+        bpy.data.objects.remove(bpy.data.objects["Board"])
+        bpy.ops.mesh.primitive_grid_add(x_subdivisions=250, y_subdivisions=250, size=1)
+        bpy.context.object.name = "Board"
+        parts = {"iron": {"at": [[-0.4 + number / 400, 0.2, 0] for number in range(120)], "colors": ["#CCCCE6"]}}
+        start = time.perf_counter()
+        self.check("picture_colors", "", parts=parts)
+        self.assertLess(time.perf_counter() - start, 3)
 
     def test_edit_mode(self):
         self.write(IRON, WOOD)

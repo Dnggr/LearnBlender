@@ -2,12 +2,13 @@
 
 import math
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 import scenes
 from blearn import checker, video_rules
@@ -191,6 +192,20 @@ class VideoRuleTests(unittest.TestCase):
         self.check("turntable_sees", name="Model", least=0.4)
         self.edit()
         self.check("turntable_sees", name="Model", least=0.4)
+
+    def test_a_dense_model_is_fast(self):
+        """Each point is looked at in each of 48 frames."""
+        self.hang()
+        mesh = bpy.data.meshes.new("Dense")
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Diagonal((1, 0.6, 1.5, 1)))
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=110, use_grid_fill=True)
+        bm.to_mesh(mesh)
+        bm.free()
+        self.model.data = mesh
+        start = time.perf_counter()
+        self.check("turntable_sees", name="Model", least=0.4)
+        self.assertLess(time.perf_counter() - start, 1.5)
 
     def test_too_small_and_too_near(self):
         self.hang()
