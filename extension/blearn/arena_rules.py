@@ -14,6 +14,7 @@ from mathutils.bvhtree import BVHTree
 
 from . import fbx_rules, kit_rules, node_rules, palette_rules, rules
 from .places import Fault, objects_at
+from .press import kept
 from .rules import OK, Result
 
 DOWN = Vector((0, 0, -1))
@@ -71,6 +72,7 @@ def _is_fighter(obj) -> bool:
     return False
 
 
+@kept
 def _thing(context, obj) -> _Thing | None:
     """What is shown of a mesh or a curve, in the world. None when it has no faces."""
     shown = obj.evaluated_get(context.evaluated_depsgraph_get())
@@ -98,19 +100,22 @@ def _shown(context) -> list:
     return [obj for obj in context.scene.objects if obj.type in {"MESH", "CURVE"} and obj.visible_get(view_layer=context.view_layer) and not obj.hide_render and not rules.no_place(obj)]
 
 
+@kept
 def _things(context, ground: str) -> list[_Thing]:
     """Everything with faces that stands on the ground, without the ground and the fighter."""
     found = [_thing(context, obj) for obj in _shown(context) if obj.name != ground and not _is_fighter(obj)]
     return [thing for thing in found if thing]
 
 
+@kept
 def _ground(context, name: str) -> tuple[_Ground | None, Result | None]:
     with node_rules._open_scatter(context, name) as (scatter, failure):
         if failure:
             return None, failure
         if not scatter.ground:
             return None, (False, f'There is no surface to walk on in "{name}"')
-        low, high = _box(scatter.ground.points)
+        places = scatter.ground.points
+        low, high = Vector(places.min(axis=0)), Vector(places.max(axis=0))
         ground = _Ground(scatter.obj, scatter.tree, low, high, [piece.points for piece in scatter.copies])
     if min(ground.high.x - ground.low.x, ground.high.y - ground.low.y) < 4:
         return None, Fault(f'"{name}" is too small: {ground.high.x - ground.low.x:.1f} x {ground.high.y - ground.low.y:.1f} m', objects_at(ground.obj))
@@ -170,6 +175,7 @@ def _disk(radius: float, step: float = 0.4) -> list[tuple]:
     return inside + [(radius * math.cos(turn * math.pi / 32), radius * math.sin(turn * math.pi / 32)) for turn in range(64)]
 
 
+@kept
 def _open_scene(context, ground: str) -> tuple[_Scene | None, Result | None]:
     found, failure = _ground(context, ground)
     if failure:

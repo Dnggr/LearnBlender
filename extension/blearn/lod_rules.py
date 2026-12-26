@@ -6,8 +6,9 @@ import bmesh
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-from . import rules
+from . import arrays, rules
 from .places import Fault, mesh_at, objects_at
+from .press import kept
 from .rules import OK, Result
 
 
@@ -90,14 +91,12 @@ def _own(obj):
     return matrix
 
 
+@kept
 def _own_tree(obj, bm):
-    bm.verts.index_update()
-    matrix = _own(obj)
-    points = [matrix @ vert.co for vert in bm.verts]
-    tree = BVHTree.FromPolygons(points, [[vert.index for vert in face.verts] for face in bm.faces])
-    used = [points[vert.index] for vert in bm.verts if vert.link_faces]
-    low, high = (Vector([pick(point[axis] for point in used) for axis in range(3)]) for pick in (min, max))
-    return tree, low, high
+    mesh = arrays.of(bm)
+    points = arrays.moved(_own(obj), mesh.points)
+    used = points[mesh.used]
+    return rules._tree_of(points, mesh.corners, mesh.count), Vector(used.min(axis=0)), Vector(used.max(axis=0))
 
 
 # A shape with less room than this share of its size cubed has no inside.

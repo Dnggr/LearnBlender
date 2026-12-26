@@ -22,7 +22,9 @@ from mathutils.geometry import barycentric_transform, box_fit_2d, closest_point_
 from mathutils.kdtree import KDTree
 from mathutils.bvhtree import BVHTree
 
+from . import arrays
 from .places import Fault, Place, mesh_at, objects_at, place_of, together
+from .press import kept, kept_open
 
 # (ok, detail). detail is "" when ok, else one sentence for the user. A `Fault` is one too, and
 # knows where the problem is, for the button Show me. See places.py.
@@ -785,21 +787,16 @@ def no_doubled_vertices(context, name: str, distance: float = 0.0001, modifiers:
     with (_open_shown if modifiers else _open_mesh)(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        tree = KDTree(len(bm.verts))
-        for number, vert in enumerate(bm.verts):
-            tree.insert(vert.co, number)
-        tree.balance()
-        limit = distance * 0.99
-        doubled = []
-        for vert in bm.verts:
-            nearest = tree.find_n(vert.co, 2)
-            if len(nearest) == 2 and nearest[1][2] < limit:
-                doubled.append(vert)
+        places = arrays.of(bm).points
+        close = arrays.close_together(places, distance)
+        tree = arrays.tree_of(places, close)
+        nearest = {number: tree.find_n(places[number], 2) for number in close.tolist()}
+        doubled = [number for number, near in nearest.items() if len(near) == 2 and near[1][2] < distance * 0.99]
         if not doubled:
             return OK
         return Fault(
             "Some points lie on top of each other, so there are more than you see",
-            mesh_at(obj, bm, doubled, modifiers),
+            mesh_at(obj, bm, arrays.picked(bm.verts, doubled), modifiers),
         )
 
 
@@ -815,14 +812,12 @@ def faces_outward(context, name: str, modifiers: bool = False) -> Result:
     with (_open_shown if modifiers else _open_mesh)(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        points, faces = _welded(obj, bm)
-        if obj.matrix_world.determinant() < 0:
-            faces = {face: ring[::-1] for face, ring in faces.items()}
-        wrong = _faces_inward(points, faces)
-        if not wrong:
+        skin = arrays.surface(obj, bm)
+        wrong = _faces_inward(skin, mirrored=obj.matrix_world.determinant() < 0)
+        if not wrong.any():
             return OK
-        place = mesh_at(obj, bm, wrong, modifiers)
-        if len(wrong) == len(faces):
+        place = mesh_at(obj, bm, arrays.picked(bm.faces, skin.faces[wrong]), modifiers)
+        if wrong.all():
             return Fault("All faces look inward, so the model is inside out", place)
         return Fault("Some faces look inward, with their back to the outside", place)
 
@@ -836,56 +831,55 @@ def no_holes(context, name: str, modifiers: bool = False) -> Result:
     with (_open_shown if modifiers else _open_mesh)(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        points, faces = _welded(obj, bm)
-        beside_edges = _faces_beside(faces)
-        rim = [edge for edge, beside in beside_edges.items() if len(beside) == 1]
-        if rim:
+        skin = arrays.surface(obj, bm)
+        sides = arrays.sides(skin)
+        rim = sides.ends[sides.count == 1]
+        if len(rim):
             place = mesh_at(obj, bm, _edges_at(obj, bm, rim), modifiers)
             return Fault("The surface has a hole or a gap in it", place)
-        crowded = [edge for edge, beside in beside_edges.items() if len(beside) > 2]
-        if crowded:
+        crowded = sides.ends[sides.count > 2]
+        if len(crowded):
             return Fault(
                 "More than two faces meet at some edges, "
                 "so a face probably lies inside the model or on top of another one",
                 mesh_at(obj, bm, _edges_at(obj, bm, crowded), modifiers),
             )
-        hidden = _hidden_part(points, faces, beside_edges)
-        if hidden:
-            return Fault("A separate part lies hidden inside the model", mesh_at(obj, bm, hidden, modifiers))
+        hidden = _hidden_part(skin, sides)
+        if len(hidden):
+            return Fault("A separate part lies hidden inside the model", mesh_at(obj, bm, arrays.picked(bm.faces, hidden), modifiers))
         return OK
 
 
-def _hidden_part(points: list[Vector], faces: dict, beside_edges: dict) -> list:
-    """The faces of each closed part of a mesh that lies wholly inside another one."""
-    neighbours = {face: [] for face in faces}
-    for beside in beside_edges.values():
-        for face, _up in beside:
-            neighbours[face] += [other for other, _other_up in beside]
-    left, parts = set(faces), []
-    while left:
-        stack = [left.pop()]
-        part = []
-        while stack:
-            face = stack.pop()
-            part.append(face)
-            new = left.intersection(neighbours[face])
-            left -= new
-            stack += new
-        parts.append(part)
-    if len(parts) == 1 or len(parts) > 50:
+def _hidden_part(skin: arrays.Surface, sides: arrays.Sides) -> list[int]:
+    """The faces of each closed part of a mesh that lies wholly inside another one. Every edge has two faces here."""
+    owner = skin.owner
+    piece = arrays.pieces(len(skin.faces), *owner[sides.pairs].T)
+    parts = [numpy.flatnonzero(piece == number) for number in numpy.unique(piece)] if len(numpy.unique(piece)) <= 50 else []
+    if len(parts) < 2:
         return []
-    corners = [{number for face in part for number in faces[face]} for part in parts]
-    trees = [BVHTree.FromPolygons(points, [faces[face] for face in part]) for part in parts]
-    return [
-        face
-        for index, inner in enumerate(corners)
-        if any(
-            all(_is_inside(points[number], tree) for number in inner)
-            for outer, tree in enumerate(trees)
-            if index != outer
-        )
-        for face in parts[index]
-    ]
+    corners = [numpy.unique(skin.corners[numpy.isin(owner, part)]) for part in parts]
+    boxes = [(skin.points[own].min(axis=0), skin.points[own].max(axis=0)) for own in corners]
+
+    @functools.cache
+    def tree(index: int) -> BVHTree:
+        return _tree_of(skin.points, skin.corners[numpy.isin(owner, parts[index])], skin.count[parts[index]])
+
+    def holds(outer: int, inner: int) -> bool:
+        (low, high), (inner_low, inner_high) = boxes[outer], boxes[inner]
+        if inner == outer or (inner_low < low).any() or (inner_high > high).any():
+            return False
+        # When their surfaces don't touch, all of the part is inside or none of it.
+        some = corners[inner] if tree(outer).overlap(tree(inner)) else corners[inner][:1]
+        return all(_is_inside(Vector(point), tree(outer)) for point in skin.points[some].tolist())
+
+    inside = [skin.faces[part] for index, part in enumerate(parts) if any(holds(outer, index) for outer in range(len(parts)))]
+    return numpy.concatenate(inside).tolist() if inside else []
+
+
+def _tree_of(points, corners, count) -> BVHTree:
+    """The tree of faces that are given as in `arrays.Mesh`."""
+    numbers, ends = corners.tolist(), numpy.cumsum(count).tolist()
+    return BVHTree.FromPolygons(points.tolist(), [numbers[start:end] for start, end in zip([0, *ends], ends)])
 
 
 def no_loose_parts(context, name: str, modifiers: bool = False) -> Result:
@@ -1304,7 +1298,7 @@ def no_place(obj) -> str | None:
     return f'"{obj.name}" is much too far away to measure it. Press Alt + G in Object Mode'
 
 
-@contextmanager
+@kept_open
 def _open_mesh(context, name: str):
     """Yield (obj, bm, None) for a mesh with faces, else (None, None, failure).
 
@@ -1819,40 +1813,23 @@ def _welded(obj, bm) -> tuple[list[Vector], dict]:
     Returns the points, and for each face the numbers of its points in order. A
     face without area, or with fewer than three points, is left out. Everything
     has the size and direction it has in the world, measured from the object's
-    origin. Vertices without a face are ignored.
+    origin. Vertices without a face are ignored. A rule for sculpts uses
+    `arrays.surface`, which is the same as arrays.
     """
-    points, place = _spots(obj, bm)
-    faces = {}
-    for face in bm.faces:
-        numbers = [place[vert] for vert in face.verts]
-        ring = [number for i, number in enumerate(numbers) if number != numbers[i - 1]]
-        if len(set(ring)) >= 3 and _area_normal([points[number] for number in ring]).length > 1e-8:
-            faces[face] = ring
-    return points, faces
+    skin = arrays.surface(obj, bm)
+    numbers, ends = skin.corners.tolist(), (skin.first + skin.count).tolist()
+    rings = [numbers[start:end] for start, end in zip([0, *ends], ends)]
+    return [Vector(point) for point in skin.points.tolist()], dict(zip(arrays.picked(bm.faces, skin.faces), rings))
 
 
-def _spots(obj, bm) -> tuple[list[Vector], dict]:
-    """The points of `_welded`, and the number of its point for each vertex that has a face."""
-    verts = [vert for vert in bm.verts if vert.link_faces]
-    turned = obj.matrix_world.to_3x3()
-    points = [turned @ vert.co for vert in verts]
-    tree = KDTree(len(verts))
-    for number, point in enumerate(points):
-        tree.insert(point, number)
-    tree.balance()
-    place = {}
-    for number, vert in enumerate(verts):
-        if vert not in place:
-            for _co, near, _distance in tree.find_range(points[number], _SAME_PLACE):
-                place.setdefault(verts[near], number)
-    return points, place
+
 
 
 def _edges_at(obj, bm, ends: Iterable[tuple[int, int]]) -> list:
     """The edges of a mesh between these pairs of points of `_welded`, the lower number first."""
-    ends = set(ends)
-    _points, place = _spots(obj, bm)
-    return [edge for edge in bm.edges if edge.link_faces and tuple(sorted(place[vert] for vert in edge.verts)) in ends]
+    ends = {tuple(pair) for pair in numpy.asarray(ends).tolist()}
+    pairs = numpy.sort(arrays.surface(obj, bm).spot[arrays.edges(bm)], axis=1).tolist()
+    return [edge for edge, pair in zip(bm.edges, pairs) if tuple(pair) in ends and edge.link_faces]
 
 
 def _face_normals(obj, faces: dict) -> dict:
@@ -2008,51 +1985,30 @@ def _faces_beside(faces: dict) -> dict:
     return beside
 
 
-def _faces_inward(points: list[Vector], faces: dict) -> list:
-    """The faces of `_welded` that have their front on the inside.
+def _faces_inward(skin: arrays.Surface, mirrored: bool) -> numpy.ndarray:
+    """Which faces of a surface have their front on the inside. `mirrored` turns all of them round.
 
     Two faces that agree on what is outside run along their shared edge in opposite
     directions. That sorts each part into two sides, and its volume tells which one is
     right. A part that is open or flat has no inside, so there the larger side is right.
     Where more than two faces meet, the parts are judged apart, as open ones.
     """
-    neighbours = {face: [] for face in faces}
-    open_faces = set()
-    for beside in _faces_beside(faces).values():
-        if len(beside) != 2:
-            open_faces.update(face for face, _up in beside)
-        if len(beside) == 2:
-            (one, up), (other, other_up) = beside
-            neighbours[one].append((other, up == other_up))
-            neighbours[other].append((one, up == other_up))
+    size, owner, sides = len(skin.faces), skin.owner, arrays.sides(skin)
+    pairs = sides.pairs[owner[sides.pairs[:, 0]] != owner[sides.pairs[:, 1]]]
+    one, other = owner[pairs].T
+    turned = arrays.two_sides(size, one, other, sides.up[pairs[:, 0]] == sides.up[pairs[:, 1]])
+    piece = arrays.pieces(size, one, other)
+    closed = numpy.bincount(piece[owner], sides.count[sides.edge] != 2, size) == 0
 
-    wrong = []
-    turned = {}
-    for start in faces:
-        if start in turned:
-            continue
-        turned[start] = False
-        part = [start]
-        for face in part:  # grows while it is read
-            for other, disagrees in neighbours[face]:
-                if other not in turned:
-                    turned[other] = turned[face] != disagrees
-                    part.append(other)
-        sides = [[face for face in part if turned[face] == side] for side in (True, False)]
-        volume = area = 0.0
-        if open_faces.isdisjoint(part):
-            corners = [[points[number] for number in faces[face]] for face in part]
-            normals = [
-                -normal if turned[face] else normal
-                for face, normal in zip(part, map(_area_normal, corners))
-            ]
-            volume = _volume(corners, normals)
-            area = sum(normal.length for normal in normals)
-        if abs(volume) <= 1e-4 * area**1.5:
-            wrong += min(sides, key=len)
-        else:
-            wrong += sides[0] if volume > 0 else sides[1]
-    return wrong
+    points = skin.points.astype(float)
+    middle = arrays.total(piece[owner], points[skin.corners], size) / numpy.maximum(numpy.bincount(piece[owner], minlength=size), 1)[:, None]
+    outward = (skin.normals * (points[skin.corners[skin.first]] - middle[piece])).sum(axis=1)
+    volume = numpy.bincount(piece, numpy.where(turned == mirrored, outward, -outward), size) / 3
+    area = numpy.bincount(piece, skin.areas, size)
+    some, all_of_it = numpy.bincount(piece, turned, size), numpy.bincount(piece, minlength=size)
+    # Whether the turned faces of a part are the wrong ones.
+    wrong = numpy.where(closed & (abs(volume) > 1e-4 * area**1.5), volume > 0, 2 * some <= all_of_it)
+    return turned == wrong[piece]
 
 
 # A ring that is further out of the middle than this share of its neighbours' width was moved.
@@ -2439,21 +2395,21 @@ _FIXED_REASONS = {
 }
 
 
+@kept
 def _material_areas(obj, bm) -> dict:
     """The area that each material covers, in the object's own space. None stands for no material."""
-    slots = [slot.material for slot in obj.material_slots]
-    areas = {}
-    for face in bm.faces:
-        # A number past the last slot shows the last one.
-        material = slots[min(face.material_index, len(slots) - 1)] if slots else None
-        areas[material] = areas.get(material, 0.0) + face.calc_area()
-    return areas
+    slots = [slot.material for slot in obj.material_slots] or [None]
+    # A number past the last slot shows the last one.
+    number = numpy.minimum([face.material_index for face in bm.faces], len(slots) - 1)
+    areas, found = numpy.bincount(number, arrays.areas(bm)), {}
+    for slot in number[numpy.sort(numpy.unique(number, return_index=True)[1])].tolist():
+        found[slots[slot]] = found.get(slots[slot], 0.0) + float(areas[slot])
+    return found
 
 
 def _surface(obj, bm) -> tuple:
     """The node tree of the object's main material and the shaders that reach its surface, or why there are none."""
-    areas = _material_areas(obj, bm)
-    areas.pop(None, None)
+    areas = {material: area for material, area in _material_areas(obj, bm).items() if material}
     if not areas:
         return None, [], f'"{obj.name}" has no material on its faces, so there is nothing to look at yet'
     tree, shaders, problem = _shaders_of(max(areas, key=areas.get))
@@ -4275,7 +4231,7 @@ RULES |= {
 # faces_outward and no_loose_parts do the same.
 
 
-@contextmanager
+@kept_open
 def _open_shown(context, name: str):
     """Like _open_mesh, but for the mesh as the object's modifiers make it, with nothing merged.
 
@@ -4308,6 +4264,7 @@ def _open_shown(context, name: str):
         bm.free()
 
 
+@kept
 def _in_world(obj, bm) -> dict:
     """The place in the world of every vertex that a face uses."""
     return {vert: obj.matrix_world @ vert.co for vert in bm.verts if vert.link_faces}
@@ -4331,19 +4288,17 @@ def stands_on_ground(context, name: str, tolerance: float = 0.01) -> Result:
     with _open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        at = _in_world(obj, bm)
-        lowest = min(point.z for point in at.values())
+        mesh, at = arrays.of(bm), arrays.world(obj, bm)
+        points = at[mesh.used]
+        lowest = float(points[:, 2].min())
         # The small extra keeps a rounding error from failing a height exactly at the limit.
         if abs(lowest) > tolerance + 1e-5:
             side = "above" if lowest > 0 else "below"
             return False, f"The lowest point is {abs(lowest):.3f} m {side} the grid"
-        middle, total = Vector((0.0, 0.0, 0.0)), 0.0
-        for face in bm.faces:
-            corners = [at[vert] for vert in face.verts]
-            area = _area_normal(corners).length
-            middle += area * sum(corners, Vector((0.0, 0.0, 0.0))) / len(corners)
-            total += area
-        base = _hull([point for point in at.values() if point.z - lowest <= tolerance])
+        areas = numpy.linalg.norm(arrays.normals(at, mesh.corners, mesh.first, mesh.count), axis=1)
+        middles = numpy.add.reduceat(at[mesh.corners].astype(float), mesh.first) / mesh.count[:, None]
+        middle, total = Vector(areas @ middles), areas.sum()
+        base = _hull([Vector(point) for point in points[points[:, 2].astype(float) - lowest <= tolerance].tolist()])
         # A square centimetre is still a point to stand on.
         if base and _outline_area(base) > 1e-4 and total > 0:
             spot = (middle / total).to_2d()
@@ -4364,7 +4319,8 @@ def height_and_width(
     with _open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        _low, size = _box(list(_in_world(obj, bm).values()))
+        points = arrays.world(obj, bm)[arrays.of(bm).used]
+        size = Vector(points.max(axis=0)) - Vector(points.min(axis=0))
         for what, found, (least, most) in (
             ("high", size.z, height),
             ("wide", min(size.x, size.y), width),
@@ -4500,34 +4456,18 @@ def one_piece(context, name: str) -> Result:
     with _open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        points, faces = _welded(obj, bm)
-        beside = {}
-        for ring in faces.values():
-            for number in ring:
-                beside.setdefault(number, set()).update(ring)
-        remaining, pieces = set(beside), []
-        while remaining:
-            stack = [remaining.pop()]
-            piece = set(stack)
-            while stack:
-                near = beside[stack.pop()] & remaining
-                remaining -= near
-                piece |= near
-                stack.extend(near)
-            pieces.append(piece)
-        if len(pieces) == 1:
+        skin = arrays.surface(obj, bm)
+        piece = arrays.pieces(len(skin.points), skin.corners, skin.corners[skin.following])[skin.corners[skin.first]]
+        count = len(numpy.unique(piece))
+        if count == 1:
             return OK
-        if not pieces:
+        if count == 0:
             return False, "It is so small or so flat that no face is left to look at"
-
-        def surface(piece):
-            return sum(_area_normal([points[number] for number in ring]).length for ring in faces.values() if ring[0] in piece)
-
         # The largest piece is the model, and the others have to be joined to it.
-        model = max(pieces, key=surface)
+        model = numpy.bincount(piece, skin.areas).argmax()
         return Fault(
-            f"It is made of {len(pieces)} separate pieces that are not joined",
-            mesh_at(obj, bm, [face for face, ring in faces.items() if ring[0] not in model], shown=True),
+            f"It is made of {count} separate pieces that are not joined",
+            mesh_at(obj, bm, arrays.picked(bm.faces, skin.faces[piece != model]), shown=True),
         )
 
 
@@ -4778,19 +4718,23 @@ def uv_seams(context, name: str, at_most: int, whole_ends: bool = False) -> Resu
     with _open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
             return failure
-        if not any(edge.seam for edge in bm.edges):
+        seams = numpy.array([edge.seam for edge in bm.edges])
+        if not seams.any():
             return False, f'No edge of "{name}" is marked as a seam'
-        joined = _joined_edges(bm, uvs)
-        cut_elsewhere = [edge for edge in bm.edges if len(edge.link_faces) == 2 and not edge.seam and edge not in joined]
-        pieces = _uv_pieces(bm, joined)
-        by_seams = _uv_pieces(bm, {edge for edge in bm.edges if len(edge.link_faces) == 2 and not edge.seam})
-        if cut_elsewhere or len(pieces) != len(by_seams):
+        mesh = arrays.of(bm)
+        sides = arrays.sides(mesh)
+        # The edges with two faces, and whether they are cut.
+        between = arrays.edge_numbers(bm)[sides.edge[sides.pairs[:, 0]]]
+        cut_elsewhere = between[~seams[between] & ~_uv_joined(bm, uvs)]
+        pieces = arrays.split(_uv_piece(bm, uvs))
+        by_seams = numpy.unique(arrays.pieces(len(bm.faces), *mesh.owner[sides.pairs[~seams[between]]].T))
+        if len(cut_elsewhere) or len(pieces) != len(by_seams):
             return Fault(
                 "The UV map does not follow the seams. The seams changed after Unwrap, "
                 "or something else than Unwrap made the UV map",
-                mesh_at(obj, bm, cut_elsewhere),
+                mesh_at(obj, bm, arrays.picked(bm.edges, cut_elsewhere)),
             )
-        cut_ends = _cut_ends(bm, pieces) if whole_ends else None
+        cut_ends = _cut_ends(bm, [arrays.picked(bm.faces, piece) for piece in pieces]) if whole_ends else None
         if cut_ends:
             return Fault(f'A seam runs across a flat end of "{name}" and cuts it into pieces', mesh_at(obj, bm, cut_ends))
         if len(pieces) > at_most:
@@ -4807,14 +4751,13 @@ def uv_area(context, name: str, at_least: float = 0.1) -> Result:
     with _open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
             return failure
-        areas = {face: abs(_uv_face_area(corners)) for face, corners in uvs.items()}
-        total = sum(areas.values())
+        total = float(abs(_uv_areas(bm, uvs)).sum())
         if total < 1e-9:
             return False, "All faces lie on one point or one line in the UV map"
         empty = _without_room(bm, uvs)
-        if empty:
-            faces = "1 face has" if len(empty) == 1 else f"{len(empty)} of {len(areas)} faces have"
-            return Fault(f"{faces} no room in the UV map", mesh_at(obj, bm, empty))
+        if empty.any():
+            faces = "1 face has" if empty.sum() == 1 else f"{empty.sum()} of {len(empty)} faces have"
+            return Fault(f"{faces} no room in the UV map", mesh_at(obj, bm, arrays.picked(bm.faces, empty)))
         if total < at_least:
             share = f"only {total:.0%}" if total >= 0.01 else "less than 1%"
             return False, f"The pieces cover {share} of the square, so a picture on the model would be a blur"
@@ -4834,16 +4777,16 @@ def uv_stretch(context, name: str, at_most: float = 1.5) -> Result:
         if failure:
             return failure
         stretched = _stretched_faces(bm, uvs, obj.matrix_world, at_most)
-        if not stretched:
+        if not stretched.any():
             return OK
         scale = obj.matrix_world.to_scale()
-        if max(map(abs, scale)) > 1.001 * min(map(abs, scale)) and not _stretched_faces(bm, uvs, Matrix(), at_most):
+        if max(map(abs, scale)) > 1.001 * min(map(abs, scale)) and not _stretched_faces(bm, uvs, Matrix(), at_most).any():
             return Fault(
                 "The object was scaled in one direction and its scale is not applied, "
                 "so a picture would be stretched with it",
                 objects_at(obj),
             )
-        return Fault(f"A picture would be stretched on {len(stretched)} of {len(uvs)} faces", mesh_at(obj, bm, stretched))
+        return Fault(f"A picture would be stretched on {stretched.sum()} of {len(stretched)} faces", mesh_at(obj, bm, arrays.picked(bm.faces, stretched)))
 
 
 def uv_no_overlap(context, name: str, share: float = 0.02) -> Result:
@@ -4851,16 +4794,10 @@ def uv_no_overlap(context, name: str, share: float = 0.02) -> Result:
     with _open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
             return failure
-        triangles = []
-        for face, corners in _uv_triangles(bm, uvs):
-            area = _cross(corners[1] - corners[0], corners[2] - corners[0]) / 2
-            if abs(area) > 1e-10:
-                points = [(point.x, point.y) for point in (corners if area > 0 else corners[::-1])]
-                triangles.append((face, points, abs(area)))
-        overlapping = _overlapping(triangles, share)
+        overlapping = _overlapping(bm, uvs, share)
         if not overlapping:
             return OK
-        return Fault("Some faces lie on top of each other in the UV map", mesh_at(obj, bm, overlapping))
+        return Fault("Some faces lie on top of each other in the UV map", mesh_at(obj, bm, arrays.picked(bm.faces, overlapping)))
 
 
 def uv_inside(context, name: str, tolerance: float = 0.002) -> Result:
@@ -4869,10 +4806,10 @@ def uv_inside(context, name: str, tolerance: float = 0.002) -> Result:
         if failure:
             return failure
         low, high = -tolerance, 1 + tolerance
-        outside = [face for face, corners in uvs.items() if not all(low <= value <= high for point in corners for value in point)]
-        if not outside:
+        outside = ((uvs.flat < low) | (uvs.flat > high)).any(axis=1)
+        if not outside.any():
             return OK
-        return Fault("A part of the UV map lies outside the square", mesh_at(obj, bm, outside))
+        return Fault("A part of the UV map lies outside the square", mesh_at(obj, bm, arrays.picked(bm.faces, numpy.unique(arrays.of(bm).owner[outside]))))
 
 
 RULES |= {
@@ -4885,7 +4822,28 @@ RULES |= {
 }
 
 
-@contextmanager
+class _Uvs:
+    """The places of the corners of each face in a UV map: `uvs[face]` for one face, `flat` for all, in the order of `arrays.of(bm).corners`."""
+
+    def __init__(self, bm, layer):
+        self.bm, self.layer = bm, layer
+
+    def __getitem__(self, face) -> list[Vector]:
+        return [loop[self.layer].uv.copy() for loop in face.loops]
+
+    def __len__(self) -> int:
+        return len(self.bm.faces)
+
+    def items(self):
+        return ((face, self[face]) for face in self.bm.faces)
+
+    @functools.cached_property
+    def flat(self) -> numpy.ndarray:
+        values = itertools.chain.from_iterable(loop[self.layer].uv for face in self.bm.faces for loop in face.loops)
+        return numpy.fromiter(values, numpy.float32).reshape(-1, 2).astype(float)
+
+
+@kept_open
 def _open_uvs(context, name: str, use: str = ""):
     """As _open_mesh, with the places of each face's corners in the UV map: (obj, bm, uvs, failure).
 
@@ -4902,7 +4860,7 @@ def _open_uvs(context, name: str, use: str = ""):
         if failure or layer is None:
             yield None, None, None, failure or (False, f'"{name}" has no UV map yet')
         else:
-            yield obj, bm, {face: [loop[layer].uv.copy() for loop in face.loops] for face in bm.faces}, None
+            yield obj, bm, _Uvs(bm, layer), None
 
 
 def _map_in_render(obj, bm, use: str) -> str:
@@ -4948,17 +4906,41 @@ def _says_which_map(use: str):
     return around
 
 
-def _cross(a, b) -> float:
-    return a.x * b.y - a.y * b.x
 
 
-def _uv_face_area(corners: list) -> float:
-    """The area of a face in the UV map. Below 0 when it is mirrored."""
-    return sum(_cross(a - corners[0], b - corners[0]) for a, b in zip(corners[1:], corners[2:])) / 2
+
+@kept
+def _uv_areas(bm, uvs: _Uvs) -> numpy.ndarray:
+    """The area of each face in the UV map. Below 0 when it is mirrored."""
+    mesh = arrays.of(bm)
+    points = numpy.pad(uvs.flat, ((0, 0), (0, 1)))
+    return arrays.normals(points, numpy.arange(len(points)), mesh.first, mesh.count)[:, 2]
+
+
+@kept
+def _uv_joined(bm, uvs: _Uvs) -> numpy.ndarray:
+    """Whether the two faces of each edge are joined in the UV map too, for `arrays.sides(...).pairs`: both ends are in the same places."""
+    mesh = arrays.of(bm)
+    sides, following = arrays.sides(mesh), mesh.following
+    one, other = sides.pairs.T
+    # Two faces that agree on what is outside run along their edge in opposite directions.
+    along = sides.up[one] == sides.up[other]
+    ends = (one, numpy.where(along, other, following[other])), (following[one], numpy.where(along, following[other], other))
+    return numpy.all([numpy.linalg.norm(uvs.flat[here] - uvs.flat[there], axis=1) <= 2e-5 for here, there in ends], axis=0)
+
+
+@kept
+def _uv_piece(bm, uvs: _Uvs) -> numpy.ndarray:
+    """For each face the piece of the UV map that it is in, as `arrays.pieces` gives it."""
+    mesh = arrays.of(bm)
+    return arrays.pieces(len(mesh.count), *mesh.owner[arrays.sides(mesh).pairs[_uv_joined(bm, uvs)]].T)
 
 
 def _joined_edges(bm, uvs: dict, same: float = 2e-5) -> set:
-    """The edges between two faces that are joined in the UV map too: both ends are in the same places."""
+    """The edges between two faces that are joined in the UV map too: both ends are in the same places.
+
+    `uvs` is a plain dict here. The solutions of 3-03 and 10-03 count pieces with it.
+    """
     at = {(face, vert): uv for face, corners in uvs.items() for vert, uv in zip(face.verts, corners)}
     joined = set()
     for edge in bm.edges:
@@ -5010,84 +4992,129 @@ def _cut_ends(bm, pieces: list[list]) -> list:
     return cut
 
 
-def _without_room(bm, uvs: dict) -> set:
-    """The faces that are a point, a line or far smaller than the others in the UV map. Faces without an area have no size to compare."""
-    scales = {}
-    for face, corners in uvs.items():
-        area = face.calc_area()
-        if area > 1e-12:
-            scales[face] = math.sqrt(abs(_uv_face_area(corners)) / area)
-    largest = max(scales.values(), default=0.0)
-    return {face for face, scale in scales.items() if scale <= 0.05 * largest}
+@kept
+def _without_room(bm, uvs: _Uvs) -> numpy.ndarray:
+    """Which faces are a point, a line or far smaller than the others in the UV map. Faces without an area have no size to compare."""
+    areas = arrays.areas(bm)
+    sized = areas > 1e-12
+    scales = numpy.sqrt(abs(_uv_areas(bm, uvs)) / numpy.where(sized, areas, 1))
+    return sized & (scales <= 0.05 * scales[sized].max(initial=0))
 
 
-def _uv_triangles(bm, uvs: dict):
-    """Every triangle that Blender splits the faces into: its face and its three places in the UV map."""
-    at = {loop: uv for face, corners in uvs.items() for loop, uv in zip(face.loops, corners)}
-    for loops in bm.calc_loop_triangles():
-        yield loops[0].face, [at[loop] for loop in loops]
 
 
-def _stretched_faces(bm, uvs: dict, matrix, at_most: float) -> set:
-    """The faces on which a line gets more than `at_most` times longer or shorter than in the rest of the piece."""
-    empty = _without_room(bm, uvs)
-    measured, sizes = [], {}
-    for number, piece in enumerate(_uv_pieces(bm, _joined_edges(bm, uvs))):
-        size = sizes[number] = [0.0, 0.0]
-        for face in piece:
-            found = None if face in empty else _lengthening([matrix @ vert.co for vert in face.verts], uvs[face])
-            if found:
-                longest, shortest, area = found
-                measured.append((face, number, longest, shortest))
-                size[0] += area
-                size[1] += area * longest * shortest
-    scales = {number: math.sqrt(flat / area) for number, (area, flat) in sizes.items() if area}
-    return {
-        face
-        for face, number, longest, shortest in measured
-        if longest > at_most * scales[number] or shortest * at_most < scales[number]
-    }
+
+def _stretched_faces(bm, uvs: _Uvs, matrix, at_most: float) -> numpy.ndarray:
+    """On which faces a line gets more than `at_most` times longer or shorter than in the rest of the piece."""
+    longest, shortest, area = _lengthening(bm, uvs, matrix)
+    measured, piece = ~numpy.isnan(longest) & ~_without_room(bm, uvs), _uv_piece(bm, uvs)
+    solid, flat = (numpy.bincount(piece[measured], sizes[measured], len(piece)) for sizes in (area, area * longest * shortest))
+    scale = numpy.sqrt(flat / numpy.where(solid > 0, solid, 1))[piece]
+    return measured & ((longest > at_most * scale) | (shortest * at_most < scale))
 
 
-def _lengthening(corners: list, flat: list) -> tuple | None:
-    """How many times longer lines on a face are in the UV map, where they get longest and where shortest, and its area.
+def _lengthening(bm, uvs: _Uvs, matrix) -> tuple:
+    """How many times longer lines on each face are in the UV map, where they get longest and where shortest, and its area.
 
-    None for a face without a shape to compare. The best even stretch from the face to its corners in
+    NaN for a face without a shape to compare. The best even stretch from the face to its corners in
     the UV map stands for all of it, so a round end with twelve corners is not judged by its slivers.
     """
-    normal = _area_normal(corners)
-    area = normal.length
-    longest_side = max(corners, key=lambda corner: (corner - corners[0]).length_squared) - corners[0]
-    if area <= 1e-3 * longest_side.length_squared:
-        return None
-    across = longest_side.normalized()
-    up = normal.normalized().cross(across)
-    middle, flat_middle = sum(corners, Vector((0, 0, 0))) / len(corners), sum(flat, Vector((0, 0))) / len(flat)
-    xx = xy = yy = xu = xv = yu = yv = 0.0
-    for corner, place in zip(corners, flat):
-        out, (u, v) = corner - middle, place - flat_middle
-        x, y = out.dot(across), out.dot(up)
-        xx, xy, yy = xx + x * x, xy + x * y, yy + y * y
-        xu, xv, yu, yv = xu + x * u, xv + x * v, yu + y * u, yv + y * v
-    whole = xx * yy - xy * xy
-    if whole <= 0:
-        return None
-    # Where one metre along each of the face's own two axes ends up in the UV map.
-    a, b = (xu * yy - yu * xy) / whole, (xv * yy - yv * xy) / whole
-    c, d = (yu * xx - xu * xy) / whole, (yv * xx - xv * xy) / whole
-    e, f, g = a * a + b * b, a * c + b * d, c * c + d * d
-    spread = math.hypot((e - g) / 2, f)
-    return math.sqrt((e + g) / 2 + spread), math.sqrt(max(0.0, (e + g) / 2 - spread)), area
+    mesh = arrays.of(bm)
+    size, owner = len(mesh.count), mesh.owner
+    points = arrays.moved(matrix, mesh.points).astype(float)
+    normals = arrays.normals(points, mesh.corners, mesh.first, mesh.count)
+    area = numpy.linalg.norm(normals, axis=1)
+    corners = points[mesh.corners]
+    from_first = corners - corners[mesh.first][owner]
+    lengths = (from_first**2).sum(axis=1)
+    longest_side = numpy.maximum.reduceat(lengths, mesh.first)
+    known = area > 1e-3 * longest_side
+    # The first corner of each face that is furthest from where the face begins.
+    ends = numpy.flatnonzero(lengths == longest_side[owner])
+    ends = ends[numpy.unique(owner[ends], return_index=True)[1]]
+    with numpy.errstate(all="ignore"):
+        across = from_first[ends] / numpy.sqrt(longest_side)[:, None]
+        up = numpy.cross(normals / area[:, None], across)
+        out, flat = (places - (arrays.total(owner, places, size) / mesh.count[:, None])[owner] for places in (corners, uvs.flat))
+        x, y = ((out * way[owner]).sum(axis=1) for way in (across, up))
+        u, v = flat.T
+        xx, xy, yy, xu, xv, yu, yv = (numpy.bincount(owner, one * other, size) for one, other in ((x, x), (x, y), (y, y), (x, u), (x, v), (y, u), (y, v)))
+        whole = xx * yy - xy * xy
+        known &= whole > 0
+        # Where one metre along each of the face's own two axes ends up in the UV map.
+        a, b = (xu * yy - yu * xy) / whole, (xv * yy - yv * xy) / whole
+        c, d = (yu * xx - xu * xy) / whole, (yv * xx - xv * xy) / whole
+        e, f, g = a * a + b * b, a * c + b * d, c * c + d * d
+        spread = numpy.hypot((e - g) / 2, f)
+        longest, shortest = numpy.sqrt((e + g) / 2 + spread), numpy.sqrt(numpy.maximum(0, (e + g) / 2 - spread))
+    return numpy.where(known, longest, numpy.nan), numpy.where(known, shortest, numpy.nan), area
 
 
-def _overlapping(triangles: list, share: float) -> set:
-    """The faces with a triangle that lies on one of another face. Each one is its face, its corners and its area.
+# With more pairs of triangles to look at than this, most of them lie on one pile.
+_MOST_PAIRS = 30_000_000
 
-    The triangles go into the cells of a grid, so only the ones in the same cell are compared. Of a pile of a
-    thousand, each is compared with one only: a face that was found needs no second partner.
+
+def _overlapping(bm, uvs: _Uvs, share: float, without=None) -> list[int]:
+    """The numbers of the faces with a triangle that lies on one of another face in the UV map. `without` says which faces are left out.
+
+    The triangles go into the cells of a grid, so only the ones in the same cell are compared.
     """
-    if not triangles:
-        return set()
+    corners, face = arrays.triangles(bm)
+    points = uvs.flat[corners]
+    (ax, ay), (bx, by) = ((points[:, end] - points[:, 0]).T for end in (1, 2))
+    area = (ax * by - ay * bx) / 2
+    points[area < 0] = points[area < 0, ::-1]
+    kept_ones = (abs(area) > 1e-10) & (True if without is None else ~without[face])
+    points, face, area = points[kept_ones], face[kept_ones], abs(area[kept_ones])
+    if not len(face):
+        return []
+    low, high = points.min(axis=1), points.max(axis=1)
+    # Large ones in small cells would lie in all of them.
+    whole = (high.max(axis=0) - low.min(axis=0)).max()
+    cell = max(whole / math.sqrt(len(face)), (high - low).max(axis=1).mean(), 1e-9)
+    first, last = (((ends - low.min(axis=0)) / cell).astype(int) for ends in (low, high))
+    wide, tall = (last - first + 1).T
+    number = numpy.repeat(numpy.arange(len(face)), wide * tall)
+    step = numpy.arange(len(number)) - numpy.repeat(numpy.cumsum(wide * tall) - wide * tall, wide * tall)
+    place = (first[number, 0] + step % wide[number]) * (last[:, 1].max() + 1) + first[number, 1] + step // wide[number]
+    order = numpy.argsort(place, kind="stable")
+    place, number = place[order], number[order]
+    inside = numpy.unique(place, return_counts=True)[1]
+    if (inside * (inside - 1) // 2).sum() > _MOST_PAIRS:
+        return list(_overlapping_on_a_pile(list(zip(face.tolist(), points.tolist(), area.tolist())), share))
+    found = set()
+    of_face, (left, below), (right, above) = face[number], low[number].T.copy(), high[number].T.copy()
+    for further in range(1, inside.max()):
+        # Each triangle in a cell and the one that is so many places further in the same cell. Boxes that don't meet are apart.
+        near = (place[further:] == place[:-further]) & (of_face[further:] != of_face[:-further])
+        for start, end in ((left, right), (below, above)):
+            near &= (start[further:] < end[:-further]) & (start[:-further] < end[further:])
+        near = numpy.flatnonzero(near)
+        one, other = _not_kept_apart(points, number[near + further], number[near])
+        for pair in zip(one.tolist(), other.tolist()):
+            its, others = ((int(face[number]), points[number].tolist(), float(area[number])) for number in pair)
+            if not found.issuperset((its[0], others[0])) and _lie_on_each_other(its, others, share):
+                found |= {its[0], others[0]}
+    return sorted(found)
+
+
+def _not_kept_apart(points, one, other) -> tuple:
+    """The pairs of triangles that no side of one of them keeps apart. Neighbours in a piece always have such a side."""
+    for corner in range(3):
+        for turn in range(2):
+            polygon, against = (points[one], points[other]) if turn else (points[other], points[one])
+            start, end = polygon[:, corner, None], polygon[:, (corner + 1) % 3, None]
+            way, reach = end - start, against - start
+            meets = (way[..., 0] * reach[..., 1] - way[..., 1] * reach[..., 0] > 1e-9).any(axis=1)
+            one, other = one[meets], other[meets]
+    return one, other
+
+
+def _overlapping_on_a_pile(triangles: list, share: float) -> set:
+    """The same for triangles that lie in heaps, one after the other. Each one is its face, its corners and its area.
+
+    Of a pile of a thousand, each is compared with one only: a face that was found needs no second partner.
+    """
     points = [point for _face, corners, _area in triangles for point in corners]
     low = [min(point[axis] for point in points) for axis in (0, 1)]
     size = max(max(point[axis] for point in points) - low[axis] for axis in (0, 1))
@@ -5117,7 +5144,7 @@ def _overlapping(triangles: list, share: float) -> set:
 
 def _lie_on_each_other(one: tuple, other: tuple, share: float) -> bool:
     (face, corners, area), (other_face, clip, other_area) = one, other
-    if face is other_face:
+    if face == other_face:
         return False
     # Two triangles that a side of one keeps apart. Neighbours in a piece always have such a side.
     for polygon, against in ((corners, clip), (clip, corners)):
@@ -5179,7 +5206,7 @@ def uv_whole_picture(context, name: str, tolerance: float = 0.01) -> Result:
         if not wrong:
             return OK
         where, place = f"{len(wrong)} of {len(uvs)} sides", mesh_at(obj, bm, wrong)
-        areas = [abs(_uv_face_area(corners)) for corners in wrong.values()]
+        areas = [area for face, area in zip(bm.faces, abs(_uv_areas(bm, uvs)).tolist()) if face in wrong]
         if all(area < 1e-6 for area in areas):
             return Fault(f"{where} show only one color of the picture", place)
         if all(area < 1 - tolerance for area in areas):
@@ -5599,16 +5626,13 @@ def _colors_on(image, bm, uvs: dict, points: int = 4000):
     values = values.reshape(height, width, image.channels)
     if image.is_float:
         values = numpy.where(values <= 0.0031308, values * 12.92, 1.055 * numpy.maximum(values, 0) ** (1 / 2.4) - 0.055)
-    solid, flat = [], []
-    for loops in bm.calc_loop_triangles():
-        a, b, c = (loop.vert.co for loop in loops)
-        solid.append((b - a).cross(c - a).length)
-        corners = uvs[loops[0].face]
-        at = {loop: uv for loop, uv in zip(loops[0].face.loops, corners)}
-        flat.append([tuple(at[loop]) for loop in loops])
-    share = numpy.cumsum(solid) / sum(solid)
+    # Some faces of a mesh bring their own triangles: see `_Some` in paint_rules.py.
+    corners = bm.triangles if hasattr(bm, "triangles") else arrays.triangles(bm)[0]
+    mesh, count = arrays.of(uvs.bm), len(corners)
+    solid = numpy.linalg.norm(arrays.normals(mesh.points, mesh.corners[corners].ravel(), numpy.arange(count) * 3, numpy.full(count, 3)), axis=1)
+    share = numpy.cumsum(solid) / solid.sum()
     steps = (numpy.arange(points) + 0.5) / points
-    chosen = numpy.array(flat)[numpy.minimum(numpy.searchsorted(share, steps), len(flat) - 1)]
+    chosen = uvs.flat[corners[numpy.minimum(numpy.searchsorted(share, steps), count - 1)]]
     # Two rows of numbers that fill the square evenly and are the same on every run.
     one, two = (numpy.arange(points) * 0.7548776662) % 1, (numpy.arange(points) * 0.5698402910) % 1
     over = one + two > 1
@@ -6289,12 +6313,17 @@ _LOOKS = {
 }
 
 
+@kept
 def _world_tree(obj, bm) -> tuple[BVHTree, Vector, Vector]:
     """The surface of a mesh in the world, with the lowest and the highest corner of its box."""
-    points = [obj.matrix_world @ vert.co for vert in bm.verts]
-    tree = BVHTree.FromPolygons(points, [[vert.index for vert in face.verts] for face in bm.faces])
-    low, high = (Vector([pick(point[axis] for point in points) for axis in range(3)]) for pick in (min, max))
-    return tree, low, high
+    mesh, points = arrays.of(bm), arrays.world(obj, bm)
+    return _tree_of(points, mesh.corners, mesh.count), *_world_box(obj, bm)
+
+
+def _world_box(obj, bm) -> tuple[Vector, Vector]:
+    """The lowest and the highest corner of the box around a mesh in the world."""
+    points = arrays.world(obj, bm)
+    return Vector(points.min(axis=0)), Vector(points.max(axis=0))
 
 
 def _middle_across(obj, low: Vector, high: Vector) -> Vector:
@@ -6375,12 +6404,11 @@ def _part_seen(context, name: str, across: list[float], up: list[float], look: s
         # The large faces that reach into this part, and the small ones whose middle is in it.
         steps = [step / 12 for step in range(13)]
         found = {seen(across[0] + (across[1] - across[0]) * one, up[0] + (up[1] - up[0]) * two) for one in steps for two in steps}
-        for number, face in enumerate(bm.faces):
-            center = obj.matrix_world @ face.calc_center_median()
-            over, above = (center - middle).dot(right) / height, (center.z - low.z) / height
-            if across[0] <= over <= across[1] and up[0] <= above <= up[1] and seen(over, above) == number:
-                found.add(number)
-        return mesh_at(obj, bm, [face for number, face in enumerate(bm.faces) if number in found], shown=True)
+        centers = arrays.moved(obj.matrix_world, arrays.middles(bm)).astype(float)
+        over, above = (centers - middle) @ right / height, (centers[:, 2] - low.z) / height
+        there = numpy.flatnonzero((across[0] <= over) & (over <= across[1]) & (up[0] <= above) & (above <= up[1]))
+        found |= {number for number in there.tolist() if seen(over[number], above[number]) == number}
+        return mesh_at(obj, bm, arrays.picked(bm.faces, sorted(found - {None})), shown=True)
 
 
 def _percent(share: float) -> str:
@@ -6396,25 +6424,28 @@ def symmetric(context, name: str, within: float = 0.01, share: float = 0.98) -> 
     with _open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure
+        mesh = arrays.of(bm)
         tree = BVHTree.FromBMesh(bm)
-        points = {vert: vert.co.copy() for vert in bm.verts}
-        low, high = ([pick(point[axis] for point in points.values()) for axis in range(3)] for pick in (min, max))
-        size = max(end - start for start, end in zip(low, high))
+        low, high = mesh.points.min(axis=0).tolist(), mesh.points.max(axis=0).tolist()
+        far = within * max(end - start for start, end in zip(low, high))
+        # To look no further than needed is many times as fast.
+        reach = far * 1.001 + 1e-9
 
-        def alone(ends: float) -> list:
+        def alone(ends: float) -> list[int]:
             """The points that have no partner when both ends of the model add up to this along X."""
-            return [
-                vert
-                for vert, point in points.items()
-                if (tree.find_nearest(Vector((ends - point.x, point.y, point.z)))[3] or 0) > within * size
-            ]
+            mirrored = mesh.points.astype(float) * (-1, 1, 1) + (ends, 0, 0)
+            left = numpy.flatnonzero(~arrays.surely_near(mirrored, mesh.points[mesh.used], far))
+            found = ((number, tree.find_nearest(point, reach)[3]) for number, point in zip(left.tolist(), mirrored[left].tolist()))
+            return [number for number, distance in found if distance is None or distance > far]
 
-        off = min(alone(0), alone(low[0] + high[0]), key=len)
-        if len(off) <= (1 - share) * len(points):
+        off = alone(0)
+        if len(off) > (1 - share) * len(mesh.points):
+            off = min(off, alone(low[0] + high[0]), key=len)
+        if len(off) <= (1 - share) * len(mesh.points):
             return OK
         return Fault(
-            f"{100 * len(off) / len(points):.0f}% of the points have no partner on the other side",
-            mesh_at(obj, bm, off, shown=True),
+            f"{100 * len(off) / len(mesh.points):.0f}% of the points have no partner on the other side",
+            mesh_at(obj, bm, arrays.picked(bm.verts, off), shown=True),
         )
 
 
@@ -6423,7 +6454,7 @@ def proportion(context, name: str, of: str, to: str, at_least: float, at_most: f
     with _open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        _tree, low, high = _world_tree(obj, bm)
+        low, high = _world_box(obj, bm)
     words = {"x": "wide", "y": "deep", "z": "high"}
     one, other = ((high - low)["xyz".index(axis)] for axis in (of, to))
     if other < 1e-6:
@@ -6446,11 +6477,13 @@ def even_faces(context, name: str, size: float) -> Result:
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        length = {edge: (obj.matrix_world.to_3x3() @ (edge.verts[1].co - edge.verts[0].co)).length for edge in bm.edges}
-        lengths = sorted(length.values())
+        one, other = arrays.edges(bm).T
+        places = arrays.of(bm).points
+        length = numpy.linalg.norm(arrays.moved(obj.matrix_world.to_3x3(), places[other] - places[one]).astype(float), axis=1)
+        lengths = numpy.sort(length).tolist()
         middle, long = lengths[len(lengths) // 2], lengths[len(lengths) * 9 // 10]
-        place = mesh_at(obj, bm, [edge for edge in bm.edges if length[edge] > 2 * middle]) if long > 2 * middle else None
-        _tree, low, high = _world_tree(obj, bm)
+        place = mesh_at(obj, bm, arrays.picked(bm.edges, length > 2 * middle)) if long > 2 * middle else None
+        low, high = _world_box(obj, bm)
     largest = max(high - low)
     if largest < 1e-6 or middle < 1e-9:
         return False, f'"{name}" has faces without a size'
@@ -6484,21 +6517,20 @@ def parts_at(context, name: str, up: float, count: int, at_least: float = 0.0, a
     with _open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        points = {vert: obj.matrix_world @ vert.co for vert in bm.verts}
-        cuts, there = [], []
-        lowest, highest = (pick(point.z for point in points.values()) for pick in (min, max))
+        mesh, points = arrays.of(bm), arrays.world(obj, bm)
+        lowest, highest = float(points[:, 2].min()), float(points[:, 2].max())
         height = highest - lowest
         if height < 1e-6:
             return False, f'"{name}" is flat'
         # A little off a round share, so that the cut goes through no level row of points.
         level = lowest + (up + 1e-5) * height
-        for face in bm.faces:
-            corners = [points[vert] for vert in face.verts]
-            cut = [a.lerp(b, (level - a.z) / (b.z - a.z)) for a, b in zip(corners, corners[1:] + corners[:1]) if (a.z > level) != (b.z > level)]
-            if cut:
-                cuts.append(cut)
-                there.append(face)
-        place = mesh_at(obj, bm, there, shown=True)
+        over = numpy.add.reduceat(points[mesh.corners, 2].astype(float) > level, mesh.first, dtype=int)
+        there = numpy.flatnonzero((over > 0) & (over < mesh.count))
+        cuts = []
+        for start, size in zip(mesh.first[there].tolist(), mesh.count[there].tolist()):
+            corners = [Vector(point) for point in points[mesh.corners[start : start + size]].tolist()]
+            cuts.append([a.lerp(b, (level - a.z) / (b.z - a.z)) for a, b in zip(corners, corners[1:] + corners[:1]) if (a.z > level) != (b.z > level)])
+        place = mesh_at(obj, bm, arrays.picked(bm.faces, there), shown=True)
     parts = _side_by_side(cuts, Vector((1, 0, 0)), 0.005 * height)
     where = "Just above the floor" if up < 0.06 else f"At {100 * up:.0f}% of its height"
     if len(parts) != count:
@@ -6553,7 +6585,7 @@ def hugs(context, name: str, target: str, within: float, covers: float) -> Resul
             skin, _low, _high = _world_tree(under, sculpt)
             light, _low, _high = _world_tree(obj, bm)
             off = {vert: skin.find_nearest(obj.matrix_world @ vert.co)[3] for vert in bm.verts}
-            clay = [under.matrix_world @ vert.co for vert in sculpt.verts]
+            clay = arrays.world(under, sculpt).tolist()
         far = max(off.values())
         place = mesh_at(obj, bm, [vert for vert, distance in off.items() if distance > within + 1e-5], shown=True)
     if far > within + 1e-5:
@@ -6602,15 +6634,15 @@ def rings_between(context, name: str, low: float, high: float, count: int) -> Re
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        levels = {vert: (obj.matrix_world @ vert.co).z for vert in bm.verts if vert.link_faces}
-        lowest, highest = min(levels.values()), max(levels.values())
+        mesh, levels = arrays.of(bm), arrays.world(obj, bm)[:, 2].astype(float)
+        lowest, highest = float(levels[mesh.used].min()), float(levels[mesh.used].max())
         height = highest - lowest
         start, middle, end = (lowest + share * height for share in (low, (low + high) / 2 + 1e-5, high))
         # Two triangles are one side of the tube.
-        sides = sum((len(face.verts) - 2) / 2 for face in bm.faces if any(levels[vert] > middle for vert in face.verts) and any(levels[vert] <= middle for vert in face.verts))
-        found = sum(1 for level in levels.values() if start <= level <= end)
-        reach = {face: [levels[vert] for vert in face.verts] for face in bm.faces}
-        place = mesh_at(obj, bm, [face for face, at in reach.items() if min(at) < end and max(at) > start])
+        bottom, top = (pick.reduceat(levels[mesh.corners], mesh.first) for pick in (numpy.minimum, numpy.maximum))
+        sides = float((mesh.count[(top > middle) & (bottom <= middle)] - 2).sum()) / 2
+        found = int((mesh.used & (start <= levels) & (levels <= end)).sum())
+        place = mesh_at(obj, bm, arrays.picked(bm.faces, (bottom < end) & (top > start)))
     if sides == 0:
         return False, f'"{name}" is flat'
     rings = round(found / sides)

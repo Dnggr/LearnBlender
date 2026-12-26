@@ -1,12 +1,15 @@
 """The rules of lesson 10-03: the UV map of a whole character, in which two mirrored parts may share one place."""
 
+from collections import Counter
 from math import ceil, sqrt
 
+import numpy
 from mathutils import Vector
 from mathutils.kdtree import KDTree
 
-from . import rules
+from . import arrays, rules
 from .places import Fault, mesh_at
+from .press import kept
 from .rules import OK, Result
 
 # How far the mirrored twin of a face may be from where it should be, in meters.
@@ -22,15 +25,9 @@ def uv_shared_only_by_twins(context, name: str, share: float = 0.02) -> Result:
     with rules._open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
             return failure
-        hidden = {face for piece in _doubles(bm, uvs) for face in piece}
-        triangles = []
-        for face, corners in rules._uv_triangles(bm, uvs):
-            area = rules._cross(corners[1] - corners[0], corners[2] - corners[0]) / 2
-            if face not in hidden and abs(area) > 1e-10:
-                triangles.append((face, [(point.x, point.y) for point in (corners if area > 0 else corners[::-1])], abs(area)))
-        overlapping = rules._overlapping(triangles, share)
+        overlapping = rules._overlapping(bm, uvs, share, without=_doubles(bm, uvs))
         if overlapping:
-            return Fault(f"{_faces(len(overlapping), len(uvs))} on top of other faces in the UV map", mesh_at(obj, bm, overlapping))
+            return Fault(f"{_faces(len(overlapping), len(uvs))} on top of other faces in the UV map", mesh_at(obj, bm, arrays.picked(bm.faces, overlapping)))
         return OK
 
 
@@ -43,21 +40,19 @@ def uv_even_density(context, name: str, smallest: float = 0.7, largest: float = 
     with rules._open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
             return failure
-        scales, empty = [], rules._without_room(bm, uvs)
-        for piece in ([face for face in piece if face not in empty] for piece in _pieces(bm, uvs)):
-            solid = sum(rules._area_normal([obj.matrix_world @ vert.co for vert in face.verts]).length for face in piece)
-            flat = sum(abs(rules._uv_face_area(uvs[face])) for face in piece)
-            if solid > 1e-9:
-                scales.append((sqrt(flat / solid), piece, solid))
+        mesh, piece, shown = arrays.of(bm), rules._uv_piece(bm, uvs), ~rules._without_room(bm, uvs)
+        areas = numpy.linalg.norm(arrays.normals(arrays.world(obj, bm), mesh.corners, mesh.first, mesh.count), axis=1)
+        solid, flat = (numpy.bincount(piece[shown], sizes[shown], len(piece)) for sizes in (areas, abs(rules._uv_areas(bm, uvs))))
+        scales = {number: sqrt(flat[number] / solid[number]) for number in numpy.flatnonzero(solid > 1e-9).tolist()}
         if not scales:
             return False, "Every face is only a point in the UV map"
-        usual = _middle([(scale, solid) for scale, _piece, solid in scales])
-        small = [piece for scale, piece, _solid in scales if scale < smallest * usual]
-        large = [piece for scale, piece, _solid in scales if scale > largest * usual]
+        usual = _middle([(scale, float(solid[number])) for number, scale in scales.items()])
+        small = [number for number, scale in scales.items() if scale < smallest * usual]
+        large = [number for number, scale in scales.items() if scale > largest * usual]
         for wrong, how in ((small, "small"), (large, "large")):
             if wrong:
                 what = "1 piece is" if len(wrong) == 1 else f"{len(wrong)} pieces are"
-                return Fault(f"{what} too {how} in the UV map, compared with the rest of the model", mesh_at(obj, bm, [face for piece in wrong for face in piece]))
+                return Fault(f"{what} too {how} in the UV map, compared with the rest of the model", mesh_at(obj, bm, arrays.picked(bm.faces, numpy.isin(piece, wrong) & shown)))
         return OK
 
 
@@ -69,27 +64,24 @@ def uv_margin(context, name: str, at_least: float = 0.002) -> Result:
     with rules._open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
             return failure
-        hidden = rules._without_room(bm, uvs).union(*_doubles(bm, uvs))
-        joined = rules._joined_edges(bm, uvs)
-        cells, lines, step = {}, {}, at_least / 2
-        near, owner = set(), {face: number for number, piece in enumerate(rules._uv_pieces(bm, joined)) for face in piece}
-        for face, corners in uvs.items():
-            if face in hidden:
+        mesh, piece_of = arrays.of(bm), rules._uv_piece(bm, uvs).tolist()
+        cells, lines, step, near = {}, {}, at_least / 2, set()
+        # The sides of faces that lie on the edge of a piece.
+        rim = ~(rules._without_room(bm, uvs) | _doubles(bm, uvs))[mesh.owner]
+        rim[arrays.sides(mesh).pairs[rules._uv_joined(bm, uvs)]] = False
+        for face, start, end in zip(mesh.owner[rim].tolist(), uvs.flat[rim].tolist(), uvs.flat[mesh.following[rim]].tolist()):
+            start, end = Vector(start), Vector(end)
+            # Reset lays the faces on one pile. A line that is there already is not measured again.
+            line = frozenset((round(at.x, 6), round(at.y, 6)) for at in (start, end))
+            first = lines.setdefault(line, face)
+            if first != face:
+                if piece_of[first] != piece_of[face]:
+                    near |= {first, face}
                 continue
-            for edge, start, end in zip((loop.edge for loop in face.loops), corners, (*corners[1:], corners[0])):
-                if edge in joined:
-                    continue
-                # Reset lays the faces on one pile. A line that is there already is not measured again.
-                line = frozenset((round(at.x, 6), round(at.y, 6)) for at in (start, end))
-                first = lines.setdefault(line, face)
-                if first is not face:
-                    if owner[first] != owner[face]:
-                        near |= {first, face}
-                    continue
-                count = min(2000, max(1, ceil((end - start).length / step)))
-                for part in range(count):
-                    at = start.lerp(end, part / count)
-                    cells.setdefault((int(at.x // at_least), int(at.y // at_least)), []).append((at, owner[face], face))
+            count = min(2000, max(1, ceil((end - start).length / step)))
+            for part in range(count):
+                at = start.lerp(end, part / count)
+                cells.setdefault((int(at.x // at_least), int(at.y // at_least)), []).append((at, piece_of[face], face))
         for (column, row), points in cells.items():
             points = [point for point in points if point[2] not in near]  # one neighbor is enough
             if not points:
@@ -101,12 +93,11 @@ def uv_margin(context, name: str, at_least: float = 0.002) -> Result:
                 if face not in near and any(piece != its_piece and (at - other).length < 0.9 * at_least for other, its_piece, _its_face in around):
                     near.add(face)
         if near:
-            return Fault("Two pieces of the UV map nearly touch, so the color of one would show on the edge of the other", mesh_at(obj, bm, near))
+            return Fault("Two pieces of the UV map nearly touch, so the color of one would show on the edge of the other", mesh_at(obj, bm, arrays.picked(bm.faces, sorted(near))))
         return OK
 
 
-def _pieces(bm, uvs: dict) -> list[list]:
-    return rules._uv_pieces(bm, rules._joined_edges(bm, uvs))
+
 
 
 def _faces(count: int, of: int) -> str:
@@ -123,42 +114,42 @@ def _middle(found: list) -> float:
     return max(value for value, _weight in found)
 
 
-def _doubles(bm, uvs: dict) -> list[list]:
-    """The pieces that lie on the piece that is their mirror image from left to right, each face on its twin. One of each two."""
-    faces = list(bm.faces)
-    middles = {face: face.calc_center_median() for face in faces}
-    tree = KDTree(len(faces))
-    for number, face in enumerate(faces):
-        tree.insert(middles[face], number)
-    tree.balance()
-
-    def twin(face):
-        _middle, number, off = tree.find((-middles[face].x, middles[face].y, middles[face].z))
-        return faces[number] if off <= TWIN else None
-
-    pieces = _pieces(bm, uvs)
-    owner = {face: number for number, piece in enumerate(pieces) for face in piece}
-    found, taken = [], set()
-    for number, piece in enumerate(pieces):
-        if number in taken:
+@kept
+def _doubles(bm, uvs) -> numpy.ndarray:
+    """Which faces are in a piece that lies on the piece that is its mirror image from left to right, each face on its twin. One of each two."""
+    piece_of, middles = rules._uv_piece(bm, uvs), arrays.middles(bm)
+    pieces = {int(piece[0]): piece for piece in arrays.split(piece_of)}
+    sizes = Counter(len(piece) for piece in pieces.values())
+    found, taken = numpy.zeros(len(piece_of), dtype=bool), set()
+    if len(sizes) == len(pieces):
+        return found
+    tree = arrays.tree_of(middles, numpy.arange(len(middles)))
+    corners = arrays.of(bm)
+    flat = arrays.total(corners.owner, uvs.flat, len(piece_of)) / corners.count[:, None]
+    room = 0.25 * numpy.sqrt(abs(rules._uv_areas(bm, uvs))) + 1e-6
+    for number, piece in pieces.items():
+        if number in taken or sizes[len(piece)] < 2:
             continue
-        twins = {face: twin(face) for face in piece}
-        others = {owner.get(other) for other in twins.values()}
-        if None in others or len(others) != 1:
+        twins = _twins(tree, middles[piece])
+        other = int(piece_of[twins[0]]) if twins else number
+        if other == number or other in taken or len(pieces[other]) != len(piece) or (piece_of[twins] != other).any():
             continue
-        other = others.pop()
-        if other == number or other in taken or len(pieces[other]) != len(piece):
-            continue
-        if all(_lies_on(uvs[face], uvs[its]) for face, its in twins.items()):
-            found.append(pieces[other])
+        # The middles of two faces are closer in the UV map than a quarter of the size of the face.
+        if (numpy.linalg.norm(flat[piece] - flat[twins], axis=1) <= room[piece]).all():
+            found[pieces[other]] = True
             taken |= {number, other}
     return found
 
 
-def _lies_on(corners: list, others: list) -> bool:
-    """The middles of two faces are closer in the UV map than a quarter of the size of the face."""
-    middle, other = (sum(places, Vector((0, 0))) / len(places) for places in (corners, others))
-    return (middle - other).length <= 0.25 * sqrt(abs(rules._uv_face_area(corners))) + 1e-6
+def _twins(tree: KDTree, middles) -> list[int]:
+    """The face at the mirrored place of each of these middles of faces, or nothing when one has none."""
+    twins = []
+    for x, y, z in middles.tolist():
+        _middle, number, off = tree.find((-x, y, z))
+        if off > TWIN:
+            return []
+        twins.append(number)
+    return twins
 
 
 UNWRAP_RULES = {"uv_shared_only_by_twins": uv_shared_only_by_twins, "uv_even_density": uv_even_density, "uv_margin": uv_margin}

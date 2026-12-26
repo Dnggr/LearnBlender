@@ -14,7 +14,8 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import barycentric_transform, closest_point_on_tri
 
-from . import rules
+from . import arrays, rules
+from .press import kept
 from .rules import OK, Result
 
 # How far a number may be from the one that is asked for.
@@ -100,18 +101,25 @@ def _names_the_copy(rule):
     return judge
 
 
+@kept
+def _tree(bm) -> BVHTree:
+    bm.faces.index_update()
+    return BVHTree.FromBMesh(bm)
+
+
 def _numbers_at(picture: _Picture, bm, uvs: dict, points: list):
     """Red, green, blue and alpha at each of these points of the surface: the mean of 3 by 3 pixels."""
     width, height = picture.size
-    bm.faces.index_update()
-    tree, points = BVHTree.FromBMesh(bm), [Vector(point) for point in points]
+    tree, points = _tree(bm), [Vector(point) for point in points]
     nearest = [tree.find_nearest(point)[2] for point in points]
-    triangles = {number: [] for number in nearest}
-    for loops in bm.calc_loop_triangles():
-        face = loops[0].face
-        if face.index in triangles:
-            corners = dict(zip(face.loops, uvs[face]))
-            triangles[face.index].append(([loop.vert.co for loop in loops], [corners[loop].to_3d() for loop in loops]))
+    mesh, (corners, face) = arrays.of(bm), arrays.triangles(bm)
+    triangles = {
+        number: [
+            ([Vector(place) for place in mesh.points[mesh.corners[three]].tolist()], [Vector((*place, 0)) for place in uvs.flat[three].tolist()])
+            for three in corners[numpy.searchsorted(face, number) : numpy.searchsorted(face, number, "right")]
+        ]
+        for number in set(nearest)
+    }
     found = []
     for point, number in zip(points, nearest):
         solid, flat = min(triangles[number], key=lambda one: (closest_point_on_tri(point, *one[0]) - point).length_squared)
@@ -133,8 +141,8 @@ def _parts(context, name: str, picture: _Picture, parts: dict) -> tuple[dict, Re
     with rules._open_uvs(context, name) as (_obj, bm, uvs, failure):
         if failure:
             return {}, failure
-        places = [vert.co for vert in bm.verts if vert.link_faces]
-        low, high = (Vector([pick(place[axis] for place in places) for axis in range(3)]) for pick in (min, max))
+        mesh = arrays.of(bm)
+        low, high = (Vector(pick(mesh.points[mesh.used], axis=0)) for pick in (numpy.min, numpy.max))
         foot = Vector(((low.x + high.x) / 2, (low.y + high.y) / 2, low.z))
         return {part: _numbers_at(picture, bm, uvs, [foot + Vector(point) for point in wanted["at"]]) for part, wanted in parts.items()}, None
 
