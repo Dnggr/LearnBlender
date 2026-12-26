@@ -677,8 +677,16 @@ class OddSceneTests(ShowMeCase):
         for mode, told in (("OBJECT", False), ("EDIT", False), ("SCULPT", True)):
             with self.subTest(mode):
                 bpy.ops.object.mode_set(mode=mode)
-                self.press(NGONS)
-                self.assertEqual("Ctrl + Z brings you back to Sculpt Mode" in self.message, told, self.message)
+                with mock.patch.object(show_me, "_keep_step", wraps=show_me._keep_step) as step:
+                    self.press(NGONS)
+                self.assertEqual("Ctrl + Z twice brings you back to Sculpt Mode" in self.message, told, self.message)
+                # Tried in a window: without this step, Ctrl + Z ends in Object Mode and then takes strokes away.
+                self.assertEqual(step.call_count, int(told))
+        obj.scale.x = 2
+        bpy.ops.object.mode_set(mode="OBJECT")
+        bpy.ops.object.mode_set(mode="SCULPT")
+        self.press(CRATE)
+        self.assertIn("Ctrl + Z brings you back to Sculpt Mode", self.message)
 
     def test_what_was_just_done_in_edit_mode_counts(self):
         obj = scenes.make_box()
