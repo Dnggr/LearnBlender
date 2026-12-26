@@ -531,7 +531,7 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - `fbx_has_clips` lets more clips through as long as they move bones. An export from a file with a turntable gets the turn of the camera as a clip, and that fails. `fbx_same_body` compares the body without its pose, because the file holds the rest pose.
 - `stands_in_arena` looks down from the feet and round in 36 directions. Names and sizes of the arena don't matter.
 - What was tried in Blender for the order of the plan: unwrapping a bound body keeps its weights. Binding again keeps the map and the paint, and replaces all weights. A joined part has no weights. Append brings only the clip that the rig plays.
-- `arena.blend` is a download of a step, the ruins of 9-08 with the palette packed. The solution script writes it before the shapes, because it empties the folder first.
+- `arena.blend` is a download of a step, the ruins of 9-08 with the palette packed. Only the page has it; the add-on ships the starter alone. The solution script writes it before the shapes, because it empties the folder first.
 - The body in `build.json` wears two pictures of 512 pixels. `export_rig` knows no pictures, so the solution script adds them in between.
 
 ## Renders

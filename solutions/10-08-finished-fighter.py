@@ -15,24 +15,22 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import acting  # noqa: E402
-import animating  # noqa: E402
-import arena  # noqa: E402
-import common  # noqa: E402
-import facts  # noqa: E402
-import fighter  # noqa: E402
-import painted_fighter as paint  # noqa: E402
-import rigging  # noqa: E402
-import shipping  # noqa: E402
-import studio  # noqa: E402
-import unwrapping  # noqa: E402
-from brushing import runs_of  # noqa: E402
-from painting import Canvas  # noqa: E402
+import acting
+import arena
+import common
+import facts
+import fighter
+import painted_fighter as paint
+import rigging
+import shipping
+import studio
+import unwrapping
+from brushing import runs_of
+from painting import Canvas
 
 LESSON_ID = "10-08-finished-fighter"
 painting_lesson, film, hit = (arena.lesson(name) for name in ("10-04-paint-character", "10-06-video", "10-07-the-hit"))
 clips = hit.clips_lesson.clips
-STONE_FLOOR = 0.2
 
 # --- The fighter --------------------------------------------------------------------------------------------------------
 
@@ -111,7 +109,7 @@ def brute():
 
 
 def small(by=0.5):
-    """A goblin of 0.9 m: everything is half as large, and all scales are applied."""
+    """A goblin half as tall as the others. All scales are applied."""
     ready(colors=lambda pixels: pixels[:, :, [1, 0, 2]])
     rig, size = bpy.data.objects["Rig"], Matrix.Scale(by, 4)
     for name in ("Fighter", "Sword", "Shield"):
@@ -378,8 +376,8 @@ def prove_checks(lesson) -> list:
                 bpy.context.scene.render.image_settings.media_type = "VIDEO"
             bpy.ops.wm.save_as_mainfile(filepath=str(here / "work.blend"))
 
-        body = lambda: bpy.data.objects["Fighter"]  # noqa: E731
-        rig = lambda: bpy.data.objects["Rig"]  # noqa: E731
+        body = lambda: bpy.data.objects["Fighter"]
+        rig = lambda: bpy.data.objects["Rig"]
 
         # Right results.
         answer(by_the_plan)
@@ -729,7 +727,7 @@ def scratch_folder():
 def prove_text(lesson) -> list:
     """The numbers that the plan tells the learner to type are the ones that made the pictures."""
     steps = {step["id"]: step["text"] for step in lesson["steps"]}
-    show = lambda number: f"{number:g}"  # noqa: E731
+    show = lambda number: f"{number:g}"
     studio.said(steps["s15"], show(FLOOR))
     studio.said(steps["s16"], str(STRONGEST), str(TURN), *map(show, (*CAMERA, *CAMERA_TURN, LENS)))
     studio.said(steps["s17"], SKY[1:], str(SKY_STRENGTH), *map(show, (*KEY, *KEY_TURN, KEY_POWER)), KEY_COLOR[1:], ", ".join(map(str, RIM_TURN)), str(RIM), RIM_COLOR[1:])

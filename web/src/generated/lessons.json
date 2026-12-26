@@ -86648,7 +86648,14 @@
         "text": "Make one picture of 2048 by 2048 pixels and fill each part with its flat color. Then give the body one material, Fighter, with this picture.\nSave at once: in the left half, choose Image > Save As and put it beside fighter.blend. The paint is not inside the .blend.\nDone: one material, one picture. Stuck? Lesson 10-04.",
         "menu": "Texture Paint > Image > Save As",
         "model": "base",
-        "mode": "paint"
+        "mode": "paint",
+        "closeup": [
+          "shirt",
+          "skin",
+          "fire",
+          "trousers",
+          "leather"
+        ]
       },
       {
         "id": "s7",
@@ -86656,7 +86663,14 @@
         "key": "Ctrl + S",
         "menu": "File > Save",
         "model": "painted",
-        "mode": "paint"
+        "mode": "paint",
+        "closeup": [
+          "shirt",
+          "skin",
+          "fire",
+          "trousers",
+          "leather"
+        ]
       },
       {
         "id": "s8",
@@ -86796,7 +86810,7 @@
       },
       {
         "id": "s17",
-        "text": "Light it as in lesson 4-01:\n- World: Strength 0.6, Color 8FB2DA\n- Area: Location -3.4, -2, 3.2, Rotation 64, 0, -60, Power 260 W, Color FFEBD6\n- Sun: Rotation 60, 0, 160, Strength 7, Color FFB070\nThe sun stands behind the gate.\nDone: a bright edge parts it from the wall.",
+        "text": "Light it as in lesson 4-01:\n- World: Strength 0.6, Color 8FB2DA\n- Area: Location -3.4, -2, 3.2, Rotation 64, 0, -60, Power 260, Color FFEBD6\n- Sun: Rotation 60, 0, 160, Strength 7, Color FFB070\nThe sun stands behind the gate.\nDone: a bright edge parts it from the wall.",
         "key": "Shift + A",
         "menu": "Add > Light",
         "model": "blow",
@@ -86808,7 +86822,7 @@
       },
       {
         "id": "s18",
-        "text": "In the Render tab, choose Cycles, Max Samples 128 and Look Medium High Contrast. Press F12. Save the picture as portrait.png beside show.blend.\nDone: make it as small as a stamp. Can you still tell who is fighting? If not, change pose, camera or light. This picture is worth three tries. Stuck? Lesson 4-04.",
+        "text": "In the Render tab, choose Cycles, at Render Max Samples 128, and Look Medium High Contrast. Press F12. Save the picture as portrait.png beside show.blend.\nDone: make it as small as a stamp. Can you still tell who is fighting? If not, change pose, camera or light. This picture is worth three tries. Stuck? Lesson 4-04.",
         "key": "F12",
         "menu": "Render > Render Image",
         "model": "blow",
@@ -86876,41 +86890,6 @@
         "step": "s6"
       },
       {
-        "id": "face",
-        "label": "Face",
-        "at": [
-          0,
-          -0.15,
-          1.54
-        ],
-        "models": [
-          "guard",
-          "point"
-        ],
-        "faces": [
-          "skin"
-        ],
-        "how": "Watch the face while a clip plays. If it bends, its points follow Neck or Chest too. Paint the head stiff with the bone Head.",
-        "step": "s9"
-      },
-      {
-        "id": "blade",
-        "label": "Weapon",
-        "at": [
-          0.1,
-          -1.43,
-          1.36
-        ],
-        "models": [
-          "blow"
-        ],
-        "faces": [
-          "sword"
-        ],
-        "how": "The weapon points out of the body and into free space. So it stays clear in the outline. In front of the chest, nobody would see it.",
-        "step": "s16"
-      },
-      {
         "id": "shirt",
         "label": "Paint",
         "at": [
@@ -86945,6 +86924,24 @@
         "step": "s8"
       },
       {
+        "id": "face",
+        "label": "Face",
+        "at": [
+          0,
+          -0.15,
+          1.54
+        ],
+        "models": [
+          "guard",
+          "point"
+        ],
+        "faces": [
+          "skin"
+        ],
+        "how": "Watch the face while a clip plays. If it bends, its points follow Neck or Chest too. Paint the head stiff with the bone Head.",
+        "step": "s9"
+      },
+      {
         "id": "point",
         "label": "Hit Point",
         "at": [
@@ -86960,6 +86957,23 @@
         ],
         "how": "The game asks this point if the enemy is near. It hangs on the weapon. So it needs no clip of its own.",
         "step": "s11"
+      },
+      {
+        "id": "blade",
+        "label": "Weapon",
+        "at": [
+          0.1,
+          -1.43,
+          1.36
+        ],
+        "models": [
+          "blow"
+        ],
+        "faces": [
+          "sword"
+        ],
+        "how": "The weapon points out of the body and into free space. So it stays clear in the outline. In front of the chest, nobody would see it.",
+        "step": "s16"
       }
     ],
     "mistakes": [
@@ -86988,7 +87002,7 @@
         "fix": "The camera goes through your wall. Move it closer and make Focal Length smaller, such as 24 mm. Or take away one wall that nobody will miss."
       }
     ],
-    "exercise": "This time there is no model to copy. Finish your own fighter. Broad, small, a robot, a skeleton with a hammer: each of them can pass. Nobody judges its looks. Open show.blend and press Check my work. It looks at this:\n- Fighter is one mesh, 0.5 to 4 m tall, with Scale 1 and 8,000 triangles or fewer. No face looks inward.\n- Its map lies in the square. Pieces share a place only as left and right twins.\n- It has one material with one picture, saved beside the file. In each third of its height, its main color is there in a lighter or darker tone too.\n- Every point follows Rig, with 4 bones or fewer, and at least 10 bones move a part.\n- Idle, Walk, Attack and Hit are there and fit together.\n- Hit Point is in the weapon, and the marker Attack is in the clip.\n- fighter.fbx has the fighter as it is now, and Attack hits in it.\n- Ground is under its feet, and walls, pillars or hills close a third of the way around it.\n- Beside the file are a rendered .png, 1280 pixels or more along its longer side, and an .mp4 with the attack in a full turn.\nLook back for a moment. You began with a gray cube that you were afraid to touch. Now you can model a figure, give it bones, make it move, paint it, light it, film it and put it into a game. You also find your own mistakes, and that is worth more than any key. Hands, faces and cloth will still take you years, as they take everybody. So what next? Something small that only you want to see: an enemy for this fighter, a weapon from your own story, a room that you remember. Finish it, also when it is not perfect. Then begin the next one.",
+    "exercise": "This time there is no model to copy. Finish your own fighter. Broad, small, a robot, a skeleton with a hammer: each of them can pass. Nobody judges its looks. Open show.blend and press Check my work. It looks at this:\n- Fighter is one mesh, 0.5 to 4 m tall, with Scale 1 and 8,000 triangles or fewer. No face looks inward.\n- Its map lies in the square. Pieces share a place only as left and right twins.\n- It has one material with one picture, saved beside the file. In each third of its height, its main color is there in a lighter or darker tone too.\n- Every point follows Rig, with 4 bones or fewer, and at least 10 bones move a part.\n- Idle, Walk, Attack and Hit are there. Idle and Walk are loops. Attack and Hit begin and end in the first pose of Idle.\n- Hit Point is in the weapon, and the marker Attack is in the clip.\n- fighter.fbx has the fighter as it is now, and Attack hits in it.\n- Ground is under its feet, and walls, pillars or hills close a third of the way around it.\n- A rendered .png lies beside the file, 1280 pixels or more along its longer side.\n- An .mp4 lies there too, 4 to 10 seconds long and 960 pixels wide or more. The camera goes around once at an even speed, nothing is in front of the fighter, and it plays Attack.\nLook back for a moment. You began with a gray cube. Now you can model a figure, give it bones, make it move, paint it, light it, film it and put it into a game. You also find your own mistakes, and that is worth more than any key. Hands, faces and cloth will still take you years, as they take everybody. So what next? Something small that only you want to see: an enemy for this fighter, a weapon from your own story, a room that you remember. Finish it, also when it is not perfect. Then begin the next one.",
     "exerciseModel": "guard",
     "exerciseRender": {
       "file": "own.webp",

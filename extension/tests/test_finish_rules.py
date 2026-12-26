@@ -8,7 +8,6 @@ from pathlib import Path
 import bmesh
 import bpy
 import numpy as np
-
 import scenes
 from blearn import checker, finish_rules
 
