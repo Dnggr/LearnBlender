@@ -393,6 +393,8 @@ def prove_checks(lesson) -> list:
             near = {"place": (0, -3, 1.2), "tilt": 80} if build is small else {}
             answer(build, **near)
             good(f"{build.__name__}: {build.__doc__.split('.')[0].lower()}")
+        answer(lambda: small(0.3), place=(0, -2.2, 0.9), tilt=80, lens=35)
+        good("a goblin that is 60 cm tall, with a short reach")
         answer(after=lambda: facts.click(rig()), video="reel.mp4", picture=(1080, 1350))
         good("an upright picture, and another name for the video")
         answer(after=lambda: rename_place())
@@ -426,9 +428,9 @@ def prove_checks(lesson) -> list:
         answer(before=lambda: pile_up(body()))
         bad("two pieces of the map on each other", on_map)
         answer(before=lambda: loosen(body(), 1.55))
-        bad("a new head without weights", bound)
+        bad("a new head without weights", bound, shipped)
         answer(before=lambda: [group for group in body().vertex_groups if body().vertex_groups.remove(group)])
-        bad("no weights at all", bound)
+        bad("no weights at all", bound, shipped)
         answer(before=lambda: setattr(bpy.data.actions["Hit"], "name", "Ouch"))
         bad("no clip named Hit", acts, shipped)
         answer(before=lambda: bpy.data.actions.remove(bpy.data.actions["Walk"]))
@@ -443,6 +445,10 @@ def prove_checks(lesson) -> list:
         bad("Empty off in the export", shipped)
         answer(after=lambda: export_again())
         bad("exported from the show file, with the turn of the camera", shipped)
+        answer(before=lambda: setattr(body().modifiers["Armature"], "object", None), after=lambda: setattr(body().modifiers["Armature"], "object", rig()))
+        bad("exported before the body was bound", shipped)
+        answer(after=lambda: other_map(body()))
+        bad("a new map after the export", shipped)
         answer(after=lambda: longer(body()))
         bad("the body changed after the export", shipped)
         answer(after=lambda: setattr(rig(), "location", (0, 0, 0.35)))
@@ -552,6 +558,12 @@ def longer(obj):
     for vert in obj.data.vertices:
         if vert.co.z > 1.75:
             vert.co.z += 0.12
+
+
+def other_map(obj):
+    """The same pieces on the other side of the square. The paint would have to move along."""
+    for corner in obj.data.uv_layers.active.data:
+        corner.uv.x = 1 - corner.uv.x
 
 
 def dense(obj):

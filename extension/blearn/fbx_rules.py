@@ -55,9 +55,12 @@ class _File:
                     "size": None,
                     "triangles": None,
                     "faces": {},
+                    "map": None,
+                    "loose": None,
                     "alone": thing.props[0] not in above,
                 }
         shapes = {thing.props[0]: thing for thing in things if thing.id == b"Geometry"}
+        held = _held(things, parts[b"Connections"].elems)
         colors = {thing.props[0]: _name(thing) for thing in things if thing.id == b"Material"}
         # The slots of an object, in the order of the lines that connect them.
         slots = {}
@@ -71,6 +74,8 @@ class _File:
                 thing["size"] = self._size(shapes[child], thing["scale"])
                 thing["triangles"] = _triangles(shapes[child])
                 thing["faces"] = _faces(shapes[child], slots.get(parent, []), thing["turn"])
+                thing["map"] = _map(shapes[child])
+                thing["loose"] = len(_part(shapes[child], b"Vertices")) // 3 - len(held.get(child, ()))
         self.clips = {_name(thing): _settings(thing).get("LocalStop", [0])[0] / SECOND for thing in things if thing.id == b"AnimationStack"}
 
     def _size(self, shape, scale) -> list[float]:
@@ -105,6 +110,28 @@ def _faces(shape, slots: list[str], turn: list[float]) -> dict[str, Vector]:
             ways[slots[number]] = ways.get(slots[number], Vector()) + Vector((x, -z, y))
         corners, face = [], face + 1
     return ways
+
+
+def _held(things, links) -> dict[int, set[int]]:
+    """For each mesh, the points that follow a bone. A cluster holds those of one bone, and a skin holds the clusters of a mesh."""
+    clusters = {thing.props[0]: thing for thing in things if thing.id == b"Deformer" and thing.props[2] == b"Cluster"}
+    above = {link.props[1]: link.props[2] for link in links}
+    held = {}
+    for number, cluster in clusters.items():
+        points = next((part.props[0] for part in cluster.elems if part.id == b"Indexes"), ())
+        held.setdefault(above.get(above.get(number)), set()).update(points)
+    return held
+
+
+def _map(shape) -> list[tuple[float, float]] | None:
+    """The place of each corner of each face in the first UV map, or None without a map."""
+    layer = next((part for part in shape.elems if part.id == b"LayerElementUV"), None)
+    if layer is None:
+        return None
+    places = _part(layer, b"UV")
+    if not any(part.id == b"UVIndex" for part in layer.elems):
+        return list(zip(places[::2], places[1::2]))
+    return [(places[2 * number], places[2 * number + 1]) if number >= 0 else (0.0, 0.0) for number in _part(layer, b"UVIndex")]
 
 
 def _part(thing, name: bytes):
