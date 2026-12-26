@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones.",
+      "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones, and each bone shows its name.",
       "model": "rest",
       "mode": "object",
       "select": ["fighter", "rig"],
@@ -21,7 +21,36 @@
     },
     {
       "id": "s2",
-      "text": "Click a bone and press Ctrl + Tab for Pose Mode. Press Numpad 3 to look from the side. Click Foot.L. Press R, then X, -35 and Enter. The toe goes up, but the heel stays behind. The sole bends like rubber. A boot should be stiff.",
+      "text": "Click a bone and press Ctrl + Tab for Pose Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.",
+      "key": "Ctrl + Tab, Numpad 1",
+      "model": "rest",
+      "mode": "pose",
+      "select": [],
+      "view": "front"
+    },
+    {
+      "id": "s3",
+      "text": "Click Foot.L, on the right side of the picture. Do this from the front, because from the side one foot hides the other.",
+      "key": "Left Click",
+      "model": "rest",
+      "mode": "pose",
+      "select": ["foot_l", "foot_l_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s4",
+      "text": "Press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right. Turn the mouse wheel until the boot is large.",
+      "key": "Numpad 3",
+      "menu": "View > Viewpoint > Right",
+      "model": "rest",
+      "mode": "pose",
+      "select": ["foot_l", "foot_l_tip"],
+      "view": "right",
+      "closeup": ["foot_l", "lower_leg_l"]
+    },
+    {
+      "id": "s5",
+      "text": "Press R, then X, type -35 and press Enter. The toe goes up, but the heel stays behind. The sole bends like rubber. A boot should be stiff.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
       "model": "toe",
@@ -31,18 +60,40 @@
       "closeup": ["foot_l", "lower_leg_l"]
     },
     {
-      "id": "s3",
-      "text": "Press Alt + R to turn the foot back. Now you want to see why. Press Ctrl + Tab for Object Mode. Click a bone first. Then hold Shift and click the body. This time the body comes last. Press Ctrl + Tab and choose Weight Paint in the ring of modes.",
-      "key": "Ctrl + Tab",
-      "model": "map",
-      "mode": "weight",
-      "select": [],
+      "id": "s6",
+      "text": "Press Alt + R to turn the foot back. Now you want to see why the heel stayed behind.",
+      "key": "Alt + R",
+      "menu": "Pose > Clear Transform > Rotation",
+      "model": "rest",
+      "mode": "pose",
+      "select": ["foot_l", "foot_l_tip"],
       "view": "right",
       "closeup": ["foot_l", "lower_leg_l"]
     },
     {
-      "id": "s4",
-      "text": "Hold Alt and click Foot.L. The body shows the weights of this bone in colors. Red is 1: the point follows only this bone. Blue is 0: not at all. The toe is red, but the heel is yellow and green. Its other half follows Lower Leg.L.",
+      "id": "s7",
+      "text": "Press Ctrl + Tab for Object Mode. Click a bone first. Then hold Shift and click the body. This time the body comes last.",
+      "key": "Ctrl + Tab, Shift + Left Click",
+      "model": "rest",
+      "mode": "object",
+      "select": ["fighter", "rig"],
+      "active": "fighter",
+      "view": "right",
+      "closeup": ["foot_l", "lower_leg_l"]
+    },
+    {
+      "id": "s8",
+      "text": "Press Ctrl + Tab. The body is active now, so this opens a ring of modes. Choose Weight Paint. The body turns blue here.",
+      "key": "Ctrl + Tab",
+      "model": "blue",
+      "mode": "weight",
+      "select": ["foot_l", "foot_l_tip"],
+      "view": "right",
+      "closeup": ["foot_l", "lower_leg_l"]
+    },
+    {
+      "id": "s9",
+      "text": "The body shows the weights of one bone in colors. Hold Alt and click Foot.L to see those of this foot. Red is 1: the point follows only this bone. Blue is 0: not at all. The toe is red, but the heel is yellow and green. Its other half follows Lower Leg.L.",
       "key": "Alt + Left Click",
       "model": "map",
       "mode": "weight",
@@ -51,8 +102,10 @@
       "closeup": ["foot_l", "lower_leg_l"]
     },
     {
-      "id": "s5",
-      "text": "Two settings first. Press N and open the Tool tab. Under Options, turn on Auto Normalize. Then the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less. Then turn on the X beside the butterfly at the top right. Now the right boot gets the same paint for Foot.R.",
+      "id": "s10",
+      "text": "Two settings first. Press N and open the Tool tab. Open Options there and turn on Auto Normalize. Then the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less.",
+      "key": "N",
+      "menu": "View > Sidebar",
       "model": "map",
       "mode": "weight",
       "select": ["foot_l", "foot_l_tip"],
@@ -60,9 +113,27 @@
       "closeup": ["foot_l", "lower_leg_l"]
     },
     {
-      "id": "s6",
-      "text": "At the top of the viewport, set Weight to 1 and Strength to 1. Paint until the toe and all of the sole are red. The color change at the ankle may stay. The brush paints only what you see, so turn the view for the back and the sole. F changes the size of the brush.",
+      "id": "s11",
+      "text": "Turn on the X beside the butterfly at the top right of the viewport. Now the right boot gets the same paint for Foot.R.",
+      "model": "map",
+      "mode": "weight",
+      "select": ["foot_l", "foot_l_tip"],
+      "view": "right",
+      "closeup": ["foot_l", "lower_leg_l"]
+    },
+    {
+      "id": "s12",
+      "text": "At the top of the viewport, set Weight to 1 and Strength to 1. Press F, move the mouse and click to change the size of the brush. Make it about as large as the boot is high.",
       "key": "F",
+      "model": "map",
+      "mode": "weight",
+      "select": ["foot_l", "foot_l_tip"],
+      "view": "right",
+      "closeup": ["foot_l", "lower_leg_l"]
+    },
+    {
+      "id": "s13",
+      "text": "Paint until the toe and all of the sole are red. The color change at the ankle may stay. The brush paints only what you see, so turn the view for the other side, the back and the sole.",
       "model": "red",
       "mode": "weight",
       "select": ["foot_l", "foot_l_tip"],
@@ -70,8 +141,8 @@
       "closeup": ["foot_l", "lower_leg_l"]
     },
     {
-      "id": "s7",
-      "text": "Test it without leaving this mode. Foot.L is still selected, so press R, then X, -35 and Enter. Now the whole boot turns as one hard piece, and the bend is at the ankle. Press Alt + R to turn it back.",
+      "id": "s14",
+      "text": "Test it without leaving this mode. Foot.L is still selected. Press Numpad 3. Press R, then X, type -35 and press Enter. Now the whole boot turns as one hard piece, and the bend is at the ankle.",
       "key": "R, X",
       "model": "stiff",
       "mode": "weight",
@@ -80,27 +151,45 @@
       "closeup": ["foot_l", "lower_leg_l"]
     },
     {
-      "id": "s8",
-      "text": "Not everything has to be red. Hold Alt and click Lower Leg.L. The shin is red, and at the knee the color goes over yellow and green to blue. This soft ring is what makes a joint bend round. To soften a hard border, hold Shift while you paint: that blurs.",
+      "id": "s15",
+      "text": "Press Alt + R to turn the foot back.",
+      "key": "Alt + R",
+      "model": "red",
+      "mode": "weight",
+      "select": ["foot_l", "foot_l_tip"],
+      "view": "right",
+      "closeup": ["foot_l", "lower_leg_l"]
+    },
+    {
+      "id": "s16",
+      "text": "Not everything has to be red. Press Numpad 1. Hold Alt and click Lower Leg.L. The shin is red, and at the knee the color goes over yellow and green to blue. This soft ring is what makes a joint bend round.",
       "key": "Alt + Left Click",
-      "model": "knee",
+      "model": "shin",
       "mode": "weight",
       "select": ["lower_leg_l", "lower_leg_l_tip"],
       "view": "front"
     },
     {
-      "id": "s9",
-      "text": "Unity uses at most four bones for each point by default. Some points here have five or six. In the header, open Weights and choose Limit Total. In the panel at the lower left, Limit is 4. The smallest weights are gone now. Nobody sees a difference, but the game gets what it needs.",
+      "id": "s17",
+      "text": "Unity uses at most four bones for each point by default. Some points here have five or six. In the header, open Weights and choose Limit Total. In the panel at the lower left, check that Subset is All Groups and Limit is 4.",
       "menu": "Weights > Limit Total",
+      "model": "limited",
+      "mode": "weight",
+      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s18",
+      "text": "The smallest weights are gone now. Nobody sees a difference, but the weights of these points don't add up to 1 any more. Open Weights again and choose Normalize All. In the panel at the lower left, choose All Groups for Subset and turn off Lock Active, so that no bone keeps a wrong number.",
+      "menu": "Weights > Normalize All",
       "model": "knee",
       "mode": "weight",
       "select": ["lower_leg_l", "lower_leg_l_tip"],
       "view": "front"
     },
     {
-      "id": "s10",
-      "text": "After you remove weights, the rest does not add up to 1 any more. Choose Weights > Normalize All. In the panel at the lower left, turn off Lock Active, so that no bone keeps a wrong number. Do these two at the end, each time: first Limit Total, then Normalize All.",
-      "menu": "Weights > Normalize All",
+      "id": "s19",
+      "text": "Do these two at the end, each time you painted: first Limit Total, then Normalize All. Then the weights are clean, and a game can use them.",
       "model": "knee",
       "mode": "weight",
       "select": ["lower_leg_l", "lower_leg_l_tip"],
@@ -112,7 +201,7 @@
       "id": "boot",
       "label": "Boot",
       "at": [0.1106, -0.068, 0.0868],
-      "models": ["rest", "map", "red"],
+      "models": ["rest", "blue", "map", "red", "shin", "limited", "knee"],
       "faces": ["foot_l"],
       "make": [
         {
@@ -141,7 +230,7 @@
         }
       ],
       "how": "There is an exact way for hard pieces too. In Edit Mode, select the points of the boot. In the green Data tab, under Vertex Groups, click Foot.L. Set Weight to 1, turn on Auto Normalize and press Assign. Do the same with the other boot and Foot.R.",
-      "step": "s6"
+      "step": "s13"
     },
     {
       "id": "sole",
@@ -151,25 +240,25 @@
       "faces": ["foot_l"],
       "how": "Always test weights with a pose. A big turn shows each mistake at once. If a point stays behind, look which other bone has color there.",
       "key": "R, X",
-      "step": "s2"
+      "step": "s5"
     },
     {
       "id": "knee",
       "label": "Knee",
       "at": [0.09, -0.0387, 0.3587],
-      "models": ["knee", "rest", "map", "red"],
+      "models": ["shin", "limited", "knee", "rest", "map", "red"],
       "faces": ["lower_leg_l"],
-      "how": "A joint needs a soft change over two or three rings of points. That is why you made three rings at each joint in lesson 5-03. With only one ring, no paint can make the bend round.",
-      "step": "s8"
+      "how": "A joint needs a soft change over two or three rings of points. That is why you made three rings at the knee in lesson 5-07. With only one ring, no paint can make the bend round. To soften a hard border, hold Shift while you paint: that blurs.",
+      "step": "s16"
     },
     {
       "id": "body",
       "label": "Body",
       "at": [0.0475, -0.115, 1.2575],
-      "models": ["rest", "map", "red", "knee"],
+      "models": ["rest", "blue", "map", "red", "shin", "limited", "knee"],
       "faces": ["shirt"],
       "how": "In Weight Paint, blue is not a problem. It says only that the selected bone does nothing here. Look for the wrong colors: green on the other leg, or yellow on a hard piece.",
-      "step": "s10"
+      "step": "s18"
     }
   ],
   "mistakes": [
@@ -252,7 +341,7 @@
   ],
   "hints": [
     "The colors always belong to the selected bone. Hold Alt and click Flame first, and look how far its color goes down over the face. That is what must go away.",
-    "You don't have to paint Flame blue. Select Head, set Weight to 1, turn on Auto Normalize, and paint the face red. What Head gets, Flame, Neck and the shoulders lose.",
+    "You don't have to paint Flame blue. Hold Alt and click Head. Set Weight to 1, turn on Auto Normalize under N > Tool > Options, and paint the face red. What Head gets, Flame, Neck and the shoulders lose.",
     "For the exact way, select the body in Object Mode and press Tab. Press Alt + Z, then Numpad 1. Drag a box around the points from the mouth to the last row below the flame. In the green Data tab, click Head under Vertex Groups, set Weight to 1, turn on Auto Normalize and press Assign."
   ],
   "cards": [

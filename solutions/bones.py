@@ -185,15 +185,18 @@ class Walk:
     `stages` makes the scene of each shape, as `export_rig` gets them. `objects` maps a group of the page to the name of
     a mesh, the body first. `roots` are the bones that the page draws with a ball at the root too. `new` maps
     the name that Blender gives a new bone to the one that the page draws it as from the start.
+    `weights` maps a shape to the bone whose weights it shows.
     """
 
-    def __init__(self, lesson: dict, stages: dict, objects: dict, rig="Rig", roots=(rigging.HIPS, *rigging.LOOSE, *rigging.HANDLES), new=None):
-        self.lesson, self.objects, self.rig, self.roots, self.new = lesson, objects, rig, roots, new or {}
-        self.pictures = {}
+    def __init__(self, lesson: dict, stages: dict, objects: dict, rig="Rig", roots=(rigging.HIPS, *rigging.LOOSE, *rigging.HANDLES), new=None, weights=None):
+        self.lesson, self.objects, self.rig, self.roots, self.new, self.weights = lesson, objects, rig, roots, new or {}, weights or {}
+        self.pictures, self.colors = {}, {}
         for shape in dict.fromkeys(step["model"] for step in lesson["steps"]):
             common.reset_scene()
             stages[shape]()
             self.pictures[shape] = _picture(list(objects.values()), rig)
+            if shape in self.weights:
+                self.colors[shape] = rigging._weights(bpy.data.objects[next(iter(objects.values()))], self.weights[shape])
         self.at, self.wrong, self.off = 0, [], 0.0
         common.reset_scene()
 
@@ -215,6 +218,12 @@ class Walk:
             self._compare(step, "active", names.get(active.name) if active and active.select_get() else None, step.get("active"))
         else:
             self._compare(step, "select", self._bones(armature), sorted(step.get("select", [])))
+        if mode == "weight":
+            # Weight Paint colors the body for the active group of points.
+            body, shown = bpy.context.object, self.colors[step["model"]]
+            self._compare(step, "bone of the colors", body.vertex_groups.active.name, self.weights[step["model"]])
+            seen = rigging._weights(body, body.vertex_groups.active.name)
+            self._compare(step, "colors", [point for point in range(len(body.data.vertices)) if abs(seen.get(point, 0) - shown.get(point, 0)) > 0.001], [])
         panels.assert_panel(step, f"step {step['id']}")
         editing = mode == "edit"
         if editing:
