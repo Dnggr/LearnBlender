@@ -262,7 +262,7 @@
     },
     {
       "id": "s21",
-      "text": "The foot still tips with the shin. Press Numpad 3. Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. The sole is level now.\nTarget and Owner stay in World Space here, because both bones lie in the same direction.",
+      "text": "The foot still tips with the lower leg. Press Numpad 3. Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. The sole is level now.\nTarget and Owner stay in World Space here, because both bones lie in the same direction.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "flat",

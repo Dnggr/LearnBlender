@@ -6,7 +6,7 @@ Blearn is a free site that teaches Blender 5.2, from the first cube to an animat
 
 ## The course
 
-All 63 lessons are written. Each one has steps with a 3D model that shows how every part is made, an exercise that the extension checks, three hints, common mistakes and review cards. The page Review asks the cards of passed lessons again, each just before you would forget it.
+68 lessons are written, and three more of level 10 follow. Each one has steps with a 3D model that shows how every part is made, an exercise that the extension checks, three hints, common mistakes and review cards. The page Review asks the cards of passed lessons again, each just before you would forget it.
 
 | Level | Subject | Lessons |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ All 63 lessons are written. Each one has steps with a 3D model that shows how ev
 | 7 | Animation | 8 |
 | 8 | Into Unity | 4 |
 | 9 | Build a world | 8 |
+| 10 | Your fighter, finished | 5 of 8 |
 
 The site is made for a PC with a mouse, because Blender is.
 

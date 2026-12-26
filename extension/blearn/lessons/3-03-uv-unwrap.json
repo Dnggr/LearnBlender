@@ -167,7 +167,7 @@
     },
     {
       "id": "s16",
-      "text": "Move the mouse over the left half and press Home. You see the whole flat map in its square. One of its squares may be gray, which is fine. The map is called a UV map. U and V are only names: U says how far to the right a corner lies, and V how far up. The letters X, Y and Z were already taken.",
+      "text": "Move the mouse over the left half and press Home. You see the whole flat map in its square. One of its squares may be gray, which is fine. The map is called a UV map. U says how far to the right a corner lies, and V how far up, because X, Y and Z were already taken.",
       "key": "Home",
       "menu": "View > Frame All",
       "model": "unwrapped",

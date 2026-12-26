@@ -30,7 +30,7 @@
     },
     {
       "id": "s3",
-      "text": "Find the Outliner, the list of names at the top right of the window. Click Door high in it. You use the list here, because you can't click a box that is inside another model. Then move the mouse over the viewport and press the period key on the numpad, to see the door up close. No numpad? Choose View > Frame Selected.",
+      "text": "In the Outliner, the list of names at the top right, click Door high. You can't click a box that is inside another model. Then move the mouse over the viewport and press the period key on the numpad, to see the door up close. No numpad? Choose View > Frame Selected.",
       "key": "Left Click",
       "model": "gray",
       "mode": "object",

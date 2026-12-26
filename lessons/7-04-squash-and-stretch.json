@@ -25,7 +25,7 @@
     },
     {
       "id": "s2",
-      "text": "A crouch tells the player that a jump comes. Go to frame 7: click the middle of the number to the left of Start, type 7 and press Enter. Hold the mouse over the viewport. Press S, then Z, 0.7 and Enter. Its origin is at the bottom, so its feet stay on the floor. But it looks too small now.",
+      "text": "A crouch tells the player that a jump comes. Go to frame 7: click the middle of the number to the left of Start, type 7 and press Enter. Hold the mouse over the viewport. Press S, then Z, 0.7 and Enter. Its feet stay on the floor, because the origin is there. But it looks too small now.",
       "key": "S, Z",
       "menu": "Object > Transform > Scale",
       "model": "low",

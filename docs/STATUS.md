@@ -6,7 +6,7 @@ The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are 
 
 ## What works
 
-Lessons: all 63 lessons of the 9 levels in `PLAN.md`. Each has steps with a 3D model, an exercise with checks, three hints, common mistakes and review cards.
+Lessons: all 63 lessons of levels 1 to 9 in `PLAN.md`, and 10-01, 10-02, 10-03, 10-06 and 10-07 of level 10. Each has steps with a 3D model, an exercise with checks, three hints, common mistakes and review cards.
 
 - [x] Every step gives one action, or a short list of them, in about 60 words or fewer. "Your turn" is a list too
 - [x] A script in `solutions/` does each lesson in Blender 5.2.6, proves that the numbers in the text give the picture, and passes every check
@@ -90,7 +90,17 @@ Left there:
 - [ ] A PC with a graphics card: choosing it in the Preferences, and GPU Compute (4-03)
 - [ ] The checks of 5-02 to 5-07 are kind on purpose: a cactus with long spikes and a small difference between left and right pass. The exercises do not forbid them. Look whether that is too kind
 
-Everything in Unity: level 8, steps 19 to 22 of lesson 9-07, and the end of 9-08. No Unity was available here, so these screens come from its manual:
+Everything in Unity: level 8, steps 19 to 22 of lesson 9-07, the end of 9-08, and steps 12 to 20 of 10-07. No Unity was available here, so these screens come from its manual:
+
+Lesson 10-07, the attack hits:
+
+- [ ] A new fighter.fbx over the old one keeps the clip settings, the Animator and the fighter in the scene
+- [ ] Hit Point is in the Hierarchy window, with its arrows on the blade, and the red ball of Fighter Hit is around the blade
+- [ ] The green lines of the Capsule Collider fit the body
+- [ ] The enemy is hit when the sword comes forward, once for each blow, also when a second blow follows at once
+- [ ] After the third blow the enemy falls on its back and lies on the floor
+- [ ] Hit Frame 24 looks clearly too late
+- [ ] In the exercise, Rig|Heavy may be missing from the clips of an old import until you add it with the plus. The lesson says so in its mistakes
 
 Lesson 9-07, far models:
 

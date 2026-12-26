@@ -159,7 +159,7 @@
     },
     {
       "id": "s8",
-      "text": "Do you want more turns? After a full turn the coin stands as before, so you can't see how many it made. Only the numbers say it. Drag the playhead to frame 49. Open the Item tab in the sidebar of the viewport. N over the viewport opens and closes this sidebar. Under Rotation, Z is 360. That is one full turn.",
+      "text": "After a full turn the coin stands as before, so you can't see how many it made. Only the numbers say it. Drag the playhead to frame 49. Open the Item tab in the sidebar of the viewport. N over the viewport opens and closes this sidebar. Under Rotation, Z is 360. That is one full turn.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "low",

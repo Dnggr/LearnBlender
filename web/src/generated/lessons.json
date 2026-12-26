@@ -28564,7 +28564,7 @@
       },
       {
         "id": "s16",
-        "text": "Move the mouse over the left half and press Home. You see the whole flat map in its square. One of its squares may be gray, which is fine. The map is called a UV map. U and V are only names: U says how far to the right a corner lies, and V how far up. The letters X, Y and Z were already taken.",
+        "text": "Move the mouse over the left half and press Home. You see the whole flat map in its square. One of its squares may be gray, which is fine. The map is called a UV map. U says how far to the right a corner lies, and V how far up, because X, Y and Z were already taken.",
         "key": "Home",
         "menu": "View > Frame All",
         "model": "unwrapped",
@@ -34337,7 +34337,7 @@
       },
       {
         "id": "s3",
-        "text": "Find the Outliner, the list of names at the top right of the window. Click Door high in it. You use the list here, because you can't click a box that is inside another model. Then move the mouse over the viewport and press the period key on the numpad, to see the door up close. No numpad? Choose View > Frame Selected.",
+        "text": "In the Outliner, the list of names at the top right, click Door high. You can't click a box that is inside another model. Then move the mouse over the viewport and press the period key on the numpad, to see the door up close. No numpad? Choose View > Frame Selected.",
         "key": "Left Click",
         "model": "gray",
         "mode": "object",
@@ -53303,7 +53303,7 @@
       },
       {
         "id": "s21",
-        "text": "The foot still tips with the shin. Press Numpad 3. Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. The sole is level now.\nTarget and Owner stay in World Space here, because both bones lie in the same direction.",
+        "text": "The foot still tips with the lower leg. Press Numpad 3. Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. The sole is level now.\nTarget and Owner stay in World Space here, because both bones lie in the same direction.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "flat",
@@ -55122,7 +55122,7 @@
       },
       {
         "id": "s18",
-        "text": "Click a bone, but not at the same spot as before. Hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint. Press Numpad 3.\n- Turn on Auto Normalize and the X at the top right.\n- Hold Alt and click Head. Paint the face red.\n- Hold Alt and click Foot.L, twice if you get the handle. Paint the boot red below the ankle.\nStuck? Lesson 6-03.",
+        "text": "Click a bone at another spot than before. Hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint. Press Numpad 3.\n- Turn on Auto Normalize and X at the top right.\n- Hold Alt and click Head. Paint the face red.\n- Hold Alt and click Foot.L, twice if you hit the handle. Paint the boot red below the ankle.\nStuck? Lesson 6-03.",
         "key": "Ctrl + Tab",
         "model": "red",
         "mode": "weight",
@@ -57387,7 +57387,7 @@
       },
       {
         "id": "s8",
-        "text": "Do you want more turns? After a full turn the coin stands as before, so you can't see how many it made. Only the numbers say it. Drag the playhead to frame 49. Open the Item tab in the sidebar of the viewport. N over the viewport opens and closes this sidebar. Under Rotation, Z is 360. That is one full turn.",
+        "text": "After a full turn the coin stands as before, so you can't see how many it made. Only the numbers say it. Drag the playhead to frame 49. Open the Item tab in the sidebar of the viewport. N over the viewport opens and closes this sidebar. Under Rotation, Z is 360. That is one full turn.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "low",
@@ -58286,7 +58286,7 @@
       },
       {
         "id": "s2",
-        "text": "A crouch tells the player that a jump comes. Go to frame 7: click the middle of the number to the left of Start, type 7 and press Enter. Hold the mouse over the viewport. Press S, then Z, 0.7 and Enter. Its origin is at the bottom, so its feet stay on the floor. But it looks too small now.",
+        "text": "A crouch tells the player that a jump comes. Go to frame 7: click the middle of the number to the left of Start, type 7 and press Enter. Hold the mouse over the viewport. Press S, then Z, 0.7 and Enter. Its feet stay on the floor, because the origin is there. But it looks too small now.",
         "key": "S, Z",
         "menu": "Object > Transform > Scale",
         "model": "low",
