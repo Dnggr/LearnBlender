@@ -500,7 +500,7 @@
       "fix": "It goes into the collection that you clicked last in the Outliner. Click the object, move the mouse over the 3D viewport, press M and click the right collection."
     }
   ],
-  "exercise": "Build the stack in your own file. If you built along with the plan, compare your stack with this list. Big Crate: a cube of 1.5 m, on the grid. Crate: a cube of 1 m, on the grid, flat against any side of the Big Crate. Small Crate: a cube of 0.5 m, on the middle of the Crate and turned 30 degrees. Barrel 1, Barrel 2 and Top Barrel: cylinders with 12 sides, a radius of 0.4 m and a depth of 1 m. Barrel 1 and Barrel 2 stand on the grid, and each touches a side of the Big Crate. The Top Barrel stands on the middle of the Big Crate. Use exactly these names, apply every scale, and make copies with Shift + D. Put the crates in a collection named Crates and the barrels in one named Barrels. The stack may stand anywhere on the grid. Nothing else may be in the scene, except the camera and the light. Then move the mouse over the 3D viewport, press N, click the Blearn tab, pick this lesson and press Check my work. If something is wrong, repair the first line that is not right and check again. Press Send to site when every check passes. This project has no starter file.",
+  "exercise": "Build the stack in your own file. If you built along with the plan, compare your stack with this list. Big Crate: a cube of 1.5 m, on the grid. Crate: a cube of 1 m, on the grid, flat against any side of the Big Crate. Small Crate: a cube of 0.5 m, on the middle of the Crate and turned 30 degrees. Barrel 1, Barrel 2 and Top Barrel: cylinders with 12 sides, a radius of 0.4 m and a depth of 1 m. Barrel 1 and Barrel 2 stand on the grid, and each touches a side of the Big Crate. The Top Barrel stands on the middle of the Big Crate. Use exactly these names, apply every scale, and make copies with Shift + D. Put the crates in a collection named Crates and the barrels in one named Barrels. The stack may stand anywhere on the grid. Nothing else may be in the scene, except the camera and the light. Save the file. Then move the mouse over the 3D viewport, press N, click the Blearn tab, pick this lesson and press Check my work. If something is wrong, repair the first line that is not right and check again. Press Send to site when every check passes. This project has no starter file.",
   "exerciseModel": "pile",
   "checks": [
     {
@@ -679,6 +679,11 @@
         "Top Barrel"
       ],
       "hint": "Only the six objects of the stack belong here. Click the name of the other object in the Outliner and press Delete, with the mouse still over the Outliner. A hidden object is still in the file, so delete it too. The camera and the light can stay."
+    },
+    {
+      "rule": "file_saved",
+      "label": "The stack is saved in a file",
+      "hint": "Move the mouse over the 3D viewport and press Ctrl + S. In the Blender File View window, click a folder that you will find again. Click the name field at the bottom, press Ctrl + A, type stack.blend and press Enter. Then click Save Blender File."
     }
   ],
   "hints": [

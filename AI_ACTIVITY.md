@@ -619,3 +619,9 @@ Tested:
 - Two new checks: is the normal map wired in the right way, and does the picture really hold the details of the stone. Eight wrong ways to bake were tried in Blender, and each one fails.
 - Found on the way: if you choose Non-Color after the bake, Blender throws the picture away. The lesson says so.
 - Lesson 3-06 showed Object Mode in UV Editing. Blender is in Edit Mode there, and now the page is too.
+
+## 2026-12-26: Checks that let wrong work pass
+
+- Pillar (2-02): a ring that is turned, a thin oval, and wider lines above and below no longer pass.
+- Saving (1-05): a cylinder saved in the first file before it had its name no longer passes.
+- Level 1 project (1-06): the stack must be saved in a file. The text asked for it, but nothing checked it.

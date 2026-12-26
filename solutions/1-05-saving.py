@@ -700,8 +700,9 @@ def hint_mend_first(second):
     """INSIDE: open stack.blend, delete the barrel, name the cube, Ctrl + S, open the second version again."""
     folder = Path(bpy.data.filepath).parent
     open_file("stack.blend", folder)
-    if "Barrel" in bpy.context.scene.objects:
-        delete("Barrel")
+    for barrel in ("Barrel", "Cylinder"):
+        if barrel in bpy.context.scene.objects:
+            delete(barrel)
     if "Crate" not in bpy.context.scene.objects:
         click("Cube")
         rename("Crate")
@@ -827,6 +828,19 @@ def prove_checks(lesson):
     fails("only stack1.blend", {BESIDE: NOT_BESIDE.format("Documents"), INSIDE: NOT_BESIDE.format("Documents")})
     hint_make_first()
     passes("  then the first version made as the hint says")
+
+    # The first version saved with the barrel in it, before the barrel had its name.
+    empty_folder()
+    new_file()
+    click("Cube")
+    rename("Crate")
+    add_cylinder(location=(0, 0, 2))
+    save_as("stack.blend")
+    rename("Barrel")
+    save_incremental()
+    fails("the cylinder saved into stack.blend before it had its name", {INSIDE: HAS_BARREL.replace("Barrel", "Cylinder")})
+    hint_mend_first("stack1.blend")
+    passes("  then the cylinder deleted in stack.blend")
 
     # 5. The versions swapped.
     empty_folder()

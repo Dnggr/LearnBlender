@@ -489,6 +489,7 @@
       "name": "Pillar",
       "count": 1,
       "at_most": 0.75,
+      "ends_widest": true,
       "hint": "If the ring is only a little narrower, select all of it again and scale it in further. If not, start the shape again. Is the selection still following the mouse? Then press Esc first. Press Ctrl + Z until the post is straight again. In Edit Mode, press 3 for face select. Pick the middle ring, not the one under the cap. Hold Alt and click one of its upright lines, about halfway up the ring. The whole ring must be highlighted, all the way round, and nothing else. Press S, then Shift + Z, type 0.5 and press Enter. A number above 1 makes the ring wider, and 0 squeezes it shut. Ctrl + Z can also take back the name, so look at it again before you check."
     }
   ],

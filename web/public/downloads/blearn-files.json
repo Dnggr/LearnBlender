@@ -12,10 +12,10 @@
     "lessons/1-02-move-rotate-scale.json": "fc0c5a8233a989059a362a4417fd43ebdc7fb95d990aa6bfe8ad6048aa714721",
     "lessons/1-03-add-objects.json": "ea25224cd00919d8a97bf514bca0dac28c51bffa8441e3855cbc2b0133ddee41",
     "lessons/1-04-collections.json": "18e3914505add525726c94f57f8b736d9607e21a424d90b554fcb8291da1e0c7",
-    "lessons/1-05-saving.json": "69c79dbbbb89a8b68d48664a1e74beead636ef73e29cd976d959b2f99c2f02b1",
-    "lessons/1-06-crate-barrel-stack.json": "03106dc91cc35dc5ba273c4fbe55bfc56ae2bf44ec0076abb9b7c1f655809eba",
+    "lessons/1-05-saving.json": "39d63b2386e231041496896028cc26779b2445a9147e9a08859db5a0434903cf",
+    "lessons/1-06-crate-barrel-stack.json": "6401e761fa2d365022cf897fd79dd831af706e87b717a8dae6360c393edf10a3",
     "lessons/2-01-edit-mode.json": "277c8380892cc4f47fa45e92e33e364c643ccbd5ab71fde023bcd6aa23927b30",
-    "lessons/2-02-select-loops.json": "d6fa10046c8447d21f4ffdda3acccf5259233e56411df9231dfeb72513cf5e4c",
+    "lessons/2-02-select-loops.json": "4a30b2023327a1990d0996911e663c08744aaf29b5f136a90cb6bc4b6eeaa59b",
     "lessons/2-03-extrude.json": "e625d6fabbf0620ccb06c1f3f97d240a5611bc0d277992fc302cef044031274d",
     "lessons/2-04-inset.json": "14d922e23e42a9a1421381d1f653cb31e8b0346c493da0398866dce8cf3cd9d3",
     "lessons/2-05-loop-cut.json": "9696acc5c76c8e2c5ea347d2ce44ab80194b42df1cfdeb423d6289de3616ef57",
@@ -113,7 +113,7 @@
     "lessons/assets/8-04-fighter-in-unity/starter.blend": "4eb67aebae3aec37ee631f030633fa1df6630be63a93a09ec7bf3e1eee2368c0",
     "result_link.py": "a5e468079c5a0ec06b83ab6f5419b9972bff3b5e977e757c20e70149176ff3dc",
     "rig_rules.py": "279e57ef628830cd25032b926bbe18a5dbf6932d23ceac56ad8e11b47e28c313",
-    "rules.py": "20021dd45b9b10efd42a097e4ab03c48b09af1de89e77e463976fbfe90147fb6",
+    "rules.py": "d69ce678e9f0c1e080811ac17c8d159fe4a302192932b5e4ce9b3328cbbd1abf",
     "ui.py": "e3ceb9544c2481c8bf29c11e12021a216e82c1cfcab99158d37e113cdb31fcb0"
   }
 }

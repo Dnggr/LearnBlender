@@ -136,10 +136,10 @@ Lesson screen and viewer:
 
 Checkers, wrong results that still pass:
 
-- [ ] Select loops: the lines above and below widened instead; a ring twisted 60 or 90 degrees; a thin oval; a narrow ring moved less than a fifth of its neighbors' width
+- [ ] Select loops: a narrow ring moved less than a fifth of its neighbors' width
 - [ ] Move, rotate, scale: a tilt under half a degree; a gap up to 2 cm
-- [ ] Level 1 project: faces turned inward; a parented crate; nothing checks that the file was saved
-- [ ] Saving: a cylinder saved into `stack.blend` before it was named; any file name that starts with "stack"
+- [ ] Level 1 project: faces turned inward; a parented crate
+- [ ] Saving: any file name that starts with "stack"
 - [ ] Collections: an object also linked into a collection outside the scene
 - [ ] Look around: a lucky guess of the box (1 in 4)
 

@@ -559,7 +559,7 @@ def no_sharp_edges(
             )
         return OK
 def narrow_rings(
-    context, name: str, count: int, at_most: float = 0.9, tolerance: float = 0.01
+    context, name: str, count: int, at_most: float = 0.9, tolerance: float = 0.01, ends_widest: bool = False
 ) -> Result:
     """Count the rings round the object that are narrower than what is above and below them.
 
@@ -577,13 +577,17 @@ def narrow_rings(
     Widths can't tell a ring that was scaled with -0.5 from one scaled with 0.5: its
     points are as far from the middle, on the other side. The faces above and below
     it then cross in the middle. So an edge that crosses over fails the whole model.
+    A ring that was turned more than an eighth of the way round fails it too.
+
+    With `ends_widest` no level may be wider than the top and the bottom. Without it, a
+    ring also counts when the lines above and below it were made wider instead.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
         if any(not edge.link_faces and all(vert.link_faces for vert in edge.verts) for edge in bm.edges):
             return False, "Some faces were deleted and only their edges are left. Press Ctrl + Z until they are back"
-        profiles, crossed = _profiles(obj, bm, tolerance)
+        profiles, crossed, twisted = _profiles(obj, bm, tolerance)
         if profiles is None:
             return False, (
                 "Some points are not level with the points next to them, so the rings can't "
@@ -596,10 +600,16 @@ def narrow_rings(
                 "the number does that, as in -0.5. Press Ctrl + Z until the pinch is gone, "
                 "then scale the ring with a number between 0 and 1"
             )
+        if twisted:
+            return False, (
+                "A ring was turned, so the faces above and below it are twisted. "
+                "Press Ctrl + Z until they are straight again, and scale the ring without turning it"
+            )
         found = lines = 0
-        shut = flat = aside = False
+        shut = flat = aside = bulging = False
         for levels in profiles:
             widths = _widths(levels)
+            bulging = bulging or max(widths[0], widths[-1]) < SAME_WIDTH * max(widths)
             middles = [sum(points[:own], Vector((0.0, 0.0))) / own for points, own in levels]
             widest = _thickness(levels[widths.index(max(widths))][0])
             for ring in _narrow_runs(widths, at_most):
@@ -607,7 +617,9 @@ def narrow_rings(
                     shut = True
                 elif len(ring) == 1:
                     lines += 1
-                elif min(_thickness(levels[number][0]) for number in ring) < SHUT_WIDTH * widest:
+                elif min(
+                    _thickness(levels[number][0]) / (widest * widths[number]) for number in ring
+                ) < FLAT / max(widths):
                     flat = True
                 elif (
                     sum((middles[number] for number in ring), Vector((0.0, 0.0))) / len(ring)
@@ -617,6 +629,11 @@ def narrow_rings(
                 else:
                     found += 1
         if found == count:
+            if ends_widest and bulging:
+                return False, (
+                    "A line round the model is wider than the top and the bottom. "
+                    "Press Ctrl + Z until it is as wide as before, then make a ring narrower instead"
+                )
             return OK
         if found:
             rings = "1 narrow ring" if found == 1 else f"{found} narrow rings"
@@ -632,7 +649,7 @@ def narrow_rings(
             )
         if flat:
             return False, (
-                "A ring is squeezed flat from two sides, so it is almost as thin as a sheet. "
+                "A ring is squeezed flat from two sides, so it is much thinner one way than the other. "
                 "Press Ctrl + Z until it is round again"
             )
         if lines > 1:
@@ -1765,17 +1782,21 @@ def _faces_inward(points: list[Vector], faces: dict) -> int:
 ASIDE = 0.2
 # A level with at most this share of the widest one's width counts as squeezed shut.
 SHUT_WIDTH = 0.05
+# A ring is squeezed flat when it is this much thinner than it is wide, compared with the widest level.
+FLAT = 0.35
 # A level with more than this share of another one's width looks as wide as that one.
 SAME_WIDTH = 0.99
 # An edge crosses over when it ends more than a third of a turn round its level from where
 # it starts on its own. The diagonal of a square post's side goes a quarter of a turn.
 CROSSED_OVER = -0.5
+# A ring is turned when even the straightest edge to it goes further round than this, an eighth of a turn.
+TURNED_RING = math.radians(46)
 
 
 def _profiles(
     obj, bm, tolerance: float
-) -> tuple[list[list[tuple[list[Vector], int]]] | None, bool]:
-    """The levels of each separate part of the mesh, from the lowest up, and whether an edge crosses over.
+) -> tuple[list[list[tuple[list[Vector], int]]] | None, bool, bool]:
+    """The levels of each separate part of the mesh, from the lowest up, whether an edge crosses over, and whether a level is turned.
 
     A level is the vertices of a part that are at one height along the object's own
     Z axis, within `tolerance`, or within 1% of the part's size when the part is so
@@ -1806,7 +1827,7 @@ def _profiles(
     at = {vert: matrix @ vert.co for vert in bm.verts if vert.link_faces}
     seen = set()
     profiles = []
-    crossed = False
+    crossed = twisted = False
     for part in _groups(set(at)):
         places = frozenset(tuple(at[vert]) for vert in part)
         if places in seen:
@@ -1840,7 +1861,7 @@ def _profiles(
                     else:
                         beside += 1
                 if beside < 2 and len(level) > 1:
-                    return None, False
+                    return None, False, False
                 if not above:
                     ends.append(vert)
                 if not below:
@@ -1854,6 +1875,7 @@ def _profiles(
         level_of = {vert: number for number, level in enumerate(levels) for vert in level}
         reach = [[at[vert] for vert in level] for level in levels]
         middles = [sum(points, Vector()).to_2d() / len(points) for points in reach]
+        straightest = {}
         for number, level in enumerate(levels):
             for vert in level:
                 for other in higher[vert]:
@@ -1864,13 +1886,16 @@ def _profiles(
                     # A point in the middle of its level, such as a tip, is on no side.
                     if min(out.length, to.length) > 1e-6 * size:
                         crossed = crossed or out.dot(to) < CROSSED_OVER * out.length * to.length
+                        pair = number, level_of[other]
+                        straightest[pair] = min(straightest.get(pair, math.pi), out.angle(to))
                     for passed in range(number + 1, level_of[other]):
                         height = reach[passed][0].z
                         reach[passed].append(low.lerp(high, (height - low.z) / (high.z - low.z)))
+        twisted = twisted or max(straightest.values(), default=0) > TURNED_RING
         profiles.append(
             [([p.to_2d() for p in points], len(level)) for level, points in zip(levels, reach)]
         )
-    return profiles, crossed
+    return profiles, crossed, twisted
 
 
 def _without_rotation(obj) -> Matrix:

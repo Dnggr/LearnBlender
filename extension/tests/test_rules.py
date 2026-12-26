@@ -2381,13 +2381,21 @@ UNEVEN = (
     "Some points are not level with the points next to them, so the rings can't be measured. "
     "Press Ctrl + Z until the lines round the model are level again"
 )
+TWISTED = (
+    "A ring was turned, so the faces above and below it are twisted. "
+    "Press Ctrl + Z until they are straight again, and scale the ring without turning it"
+)
+BULGING = (
+    "A line round the model is wider than the top and the bottom. "
+    "Press Ctrl + Z until it is as wide as before, then make a ring narrower instead"
+)
 TURNED = (
     "A ring is turned inside out. Its points went through the middle to the other side, so the "
     "model is pinched above and below the ring. A minus sign before the number does that, as in "
     "-0.5. Press Ctrl + Z until the pinch is gone, then scale the ring with a number between 0 and 1"
 )
 FLAT = (
-    "A ring is squeezed flat from two sides, so it is almost as thin as a sheet. "
+    "A ring is squeezed flat from two sides, so it is much thinner one way than the other. "
     "Press Ctrl + Z until it is round again"
 )
 WAIST = {2: 0.5, 3: 0.5}
@@ -2842,6 +2850,26 @@ class NarrowRingTests(unittest.TestCase):
                 self.turn_the_ring(scenes.make_post(WAIST), lambda place: turn @ place)
                 self.assertEqual(self.rings(), (True, ""))
 
+    def test_ring_turned_too_far(self):
+        for degrees in (60, 90, -90, 110):
+            for sides in (4, 12):
+                with self.subTest(degrees=degrees, sides=sides):
+                    scenes.reset()
+                    turn = Matrix.Rotation(math.radians(degrees), 2)
+                    self.turn_the_ring(scenes.make_post(WAIST, sides=sides), lambda place: turn @ place)
+                    self.assertEqual(self.rings(), (False, TWISTED))
+
+    def test_lines_above_and_below_made_wider_instead(self):
+        for sides in (4, 12):
+            with self.subTest(sides=sides):
+                scenes.reset()
+                scenes.make_post({1: 1.5, 4: 1.5}, sides=sides)
+                self.assertEqual(self.rings(at_most=0.75), (True, ""))
+                self.assertEqual(self.rings(at_most=0.75, ends_widest=True), (False, BULGING))
+                scenes.reset()
+                scenes.make_post(WAIST, sides=sides)
+                self.assertEqual(self.rings(at_most=0.75, ends_widest=True), (True, ""))
+
     def test_post_cut_into_triangles_ok(self):
         # The new edges run to the next upright line, a quarter of the way round a square post.
         for sides in (4, 12):
@@ -2860,6 +2888,13 @@ class NarrowRingTests(unittest.TestCase):
                     post = scenes.make_post(WAIST, rotation_z=turn, scale=(-2, 1.5, 1.2))
                     self.turn_the_ring(post, lambda place: (place.x * times, place.y))
                     self.assertEqual(self.rings(), (False, FLAT))
+
+    def test_thin_oval_ring(self):
+        for turn in TURNS:
+            with self.subTest(turn):
+                scenes.reset()
+                self.turn_the_ring(scenes.make_post(WAIST, rotation_z=turn), lambda place: (place.x * 0.3, place.y))
+                self.assertEqual(self.rings(), (False, FLAT))
 
     def test_oval_ring_ok(self):
         self.turn_the_ring(scenes.make_post(WAIST), lambda place: (place.x * 0.5, place.y))

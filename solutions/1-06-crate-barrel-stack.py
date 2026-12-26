@@ -277,6 +277,14 @@ def sort_the_pile():
         press_m(title)
 
 
+# Where the learner's file goes. The script removes the folder when it ends.
+SAVED = tempfile.TemporaryDirectory()
+
+
+def save_the_stack():
+    bpy.ops.wm.save_as_mainfile(filepath=str(Path(SAVED.name) / "stack.blend"))
+
+
 def pile():
     """The whole stack, sorted: the end of the plan."""
     build("pile")
@@ -290,6 +298,7 @@ def follow(number):
         click(SMALL)
     if number == 8:
         sort_the_pile()
+        save_the_stack()
     return objects
 
 
@@ -596,6 +605,8 @@ def follow_hint(rule, detail, check, called, tries):
         for name in quoted:
             get(name).hide_set(False)  # the Outliner deletes a hidden object too, and the viewport does not
         delete(*quoted)
+    elif rule == "file_saved":
+        save_the_stack()
     else:
         common.fail(f"no hint is known for {rule}")
 
@@ -652,16 +663,19 @@ def prove_checks(lesson):
         make()
         if change:
             change()
+        save_the_stack()
         update()
         failed = [f"{r['label']}: {r['detail']}" for r in common.run_checks(bpy.context, lesson) if not r["ok"]]
         if failed:
             wrong.append(f"{what} should pass, and fails: {failed}")
         proofs.append(f"passes: {what}")
 
-    def fails(what, wanted, change, make=pile, called=None):
+    def fails(what, wanted, change, make=pile, called=None, saved=True):
         """`wanted` is a piece of what each failed check says, in order."""
         make()
         change()
+        if saved:
+            save_the_stack()
         update()
         results = common.run_checks(bpy.context, lesson)
         failed = [r["detail"] for r in results if not r["ok"]]
@@ -813,6 +827,7 @@ def prove_checks(lesson):
     fails("a grey cube left beside the stack", ['"Cube" does not belong here'], lambda: (add_cube(2, (6, 0, 1)), press_m("Collection")))
     fails("a hidden cube", ['"Cube" (hidden)'], lambda: (
         add_cube(2, (6, 0, 1)), press_m("Collection"), get("Cube").hide_set(True)))
+    fails("a stack that was never saved", ["never saved"], lambda: None, saved=False)
     if wrong:
         common.fail("\n".join(wrong))
     return proofs

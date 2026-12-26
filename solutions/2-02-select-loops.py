@@ -71,8 +71,16 @@ TURNED = (
     "-0.5. Press Ctrl + Z until the pinch is gone, then scale the ring with a number between 0 and 1"
 )
 FLAT = (
-    "A ring is squeezed flat from two sides, so it is almost as thin as a sheet. "
+    "A ring is squeezed flat from two sides, so it is much thinner one way than the other. "
     "Press Ctrl + Z until it is round again"
+)
+TWISTED = (
+    "A ring was turned, so the faces above and below it are twisted. "
+    "Press Ctrl + Z until they are straight again, and scale the ring without turning it"
+)
+BULGING = (
+    "A line round the model is wider than the top and the bottom. "
+    "Press Ctrl + Z until it is as wide as before, then make a ring narrower instead"
 )
 SHUT = "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
 UNEVEN = (
@@ -1013,6 +1021,29 @@ def wrong_flat(obj):
     scale(0, "X")
 
 
+def wrong_oval(obj):
+    """The ring scaled as asked, then S, X and 0.3."""
+    make_waist(obj)
+    scale(0.3, "X")
+
+
+def wrong_turned(obj, degrees):
+    """The ring scaled as asked, then R, Z and a number."""
+    make_waist(obj)
+    remember("Select")
+    with in_viewport():
+        bpy.ops.transform.rotate(value=math.radians(degrees), orient_axis="Z")
+    remember("Rotate")
+
+
+def wrong_lines_wider(obj):
+    """The lines above and below the ring made wider, in edge select."""
+    edit(obj, "EDGE")
+    alt_click(flat_edge(obj, 1))
+    alt_click(flat_edge(obj, 4), add=True)
+    scale(1.5, "Shift + Z")
+
+
 def waist(times=WAIST, lock="Shift + Z", ring=MIDDLE_RING):
     return lambda obj: make_waist(obj, times, lock, ring)
 
@@ -1044,6 +1075,10 @@ WRONG = {
     "ring scaled with -1": (waist(-1), TURNED),
     "ring scaled with -0.04": (waist(-0.04), TURNED),
     "ring scaled with 0.5, then with X and 0": (wrong_flat, FLAT),
+    "ring scaled with 0.5, then with X and 0.3": (wrong_oval, FLAT),
+    "ring turned 60 degrees": (lambda obj: wrong_turned(obj, 60), TWISTED),
+    "ring turned 90 degrees": (lambda obj: wrong_turned(obj, 90), TWISTED),
+    "the lines above and below the ring made wider": (wrong_lines_wider, BULGING),
     "ring scaled with Z instead of Shift + Z": (waist(WAIST, "Z"), NO_RING),
     "ring scaled with X instead of Shift + Z": (waist(WAIST, "X"), LOPSIDED),
     "top ring scaled": (waist(ring=TOP_RING), AT_AN_END),

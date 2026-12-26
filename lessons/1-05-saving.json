@@ -370,8 +370,8 @@
       "label": "stack.blend has the crate and not the barrel",
       "file": "stack.blend",
       "has": ["Crate"],
-      "lacks": ["Barrel"],
-      "hint": "Open the first version: click File, then Open Recent, then stack.blend. If a barrel is in it, click the barrel and press Delete. If the cube has another name than Crate, click the cube, press F2, type Crate and press Enter. Press Ctrl + S. Then click File, then Open Recent, and open your second version again. Press Check my work."
+      "lacks": ["Barrel", "Cylinder"],
+      "hint": "Open the first version: click File, then Open Recent, then stack.blend. If a barrel is in it, also one that is still named Cylinder, click the barrel and press Delete. If the cube has another name than Crate, click the cube, press F2, type Crate and press Enter. Press Ctrl + S. Then click File, then Open Recent, and open your second version again. Press Check my work."
     },
     {
       "rule": "object_exists",
