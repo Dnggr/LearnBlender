@@ -683,19 +683,29 @@ class OddSceneTests(ShowMeCase):
     def test_says_how_to_get_back_to_the_brushes(self):
         obj, _ = self.bad_crate()
         bpy.context.view_layer.objects.active = obj
-        for mode, told in (("OBJECT", False), ("EDIT", False), ("SCULPT", True)):
+        for mode, told in (("OBJECT", ""), ("EDIT", ""), ("SCULPT", "Sculpt Mode"), ("TEXTURE_PAINT", "Texture Paint"), ("WEIGHT_PAINT", "Weight Paint"), ("VERTEX_PAINT", "Vertex Paint")):
             with self.subTest(mode):
                 bpy.ops.object.mode_set(mode=mode)
-                with mock.patch.object(show_me, "_keep_step", wraps=show_me._keep_step) as step:
-                    self.press(NGONS)
-                self.assertEqual("Ctrl + Z twice brings you back to Sculpt Mode" in self.message, told, self.message)
-                # Tried in a window: without this step, Ctrl + Z ends in Object Mode and then takes strokes away.
-                self.assertEqual(step.call_count, int(told))
-        obj.scale.x = 2
-        bpy.ops.object.mode_set(mode="OBJECT")
-        bpy.ops.object.mode_set(mode="SCULPT")
-        self.press(CRATE)
-        self.assertIn("Ctrl + Z brings you back to Sculpt Mode", self.message)
+                self.press(NGONS)
+                self.assertEqual("Ctrl + Z twice brings you back to" in self.message, bool(told), self.message)
+                self.assertIn(told, self.message)
+
+    def test_ctrl_z_leads_back_to_the_brushes(self):
+        """As often as the message says, also when no step before kept the mode of the brush: then it ended in Object Mode, and once more took a stroke."""
+        for mode in ("SCULPT", "TEXTURE_PAINT", "WEIGHT_PAINT", "VERTEX_PAINT"):
+            for check, times in ((NGONS, 2), (CRATE, 1)):
+                with self.subTest(mode, times=times):
+                    scenes.reset()
+                    obj, _ = self.bad_crate()
+                    obj.scale.x = 2
+                    bpy.context.view_layer.objects.active = obj
+                    bpy.ops.ed.undo_push(message="The last thing that the learner did in Object Mode")
+                    bpy.ops.object.mode_set(mode=mode)  # from a script, this keeps no step
+                    self.press(check)
+                    self.assertIn("Ctrl + Z twice brings" if times == 2 else "Ctrl + Z brings", self.message)
+                    for _ in range(times):
+                        bpy.ops.ed.undo()
+                    self.assertEqual(bpy.context.object.mode, mode)
 
     def test_what_was_just_done_in_edit_mode_counts(self):
         obj = scenes.make_box()

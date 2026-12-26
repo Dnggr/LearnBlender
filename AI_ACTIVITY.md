@@ -726,3 +726,4 @@ Tested:
 - Lessons 10-03 and 10-05 were played by somebody who had not written them. 10-05 has 21 steps in place of 25. A picture that was made a second time and got a number in its name is now named by the check.
 - Lesson 10-04 paints the whole fighter in one picture of 2048 pixels. Two agents had each made a short form for pictures on the site; there is one now, `runs`, which can lie over an earlier picture.
 - The panel of the extension stays English in a translated Blender, and lesson 1-01 says how to set Blender to English, because the lessons use the English names.
+- Lesson 10-04 was played: body strokes now go right through the model, so front, sides and back are painted at once. Show me says the right number of Ctrl + Z after painting.

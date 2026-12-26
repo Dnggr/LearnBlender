@@ -511,7 +511,7 @@ On the site the camera is drawn at twice its size and the lamps are left out, be
 
 ## The painted fighter: 10-04
 
-`solutions/painted_fighter.py` has the colors and every stroke, in the order of the steps, as points in a view with a radius in meters. `solutions/brushing.py` puts them on the picture. Blender's own `paint.image_paint` crashes without a window, so it works out what Paint Hard, Paint Soft and Fill leave behind: the falloff, the Strength, the paint mask, the mirrored side and what the view hides. The same strokes with a mouse in 5.2.6 gave a picture that differs by 1 of 255 on average.
+`solutions/painted_fighter.py` has the colors and every stroke, in the order of the steps, as points in a view with a radius in meters. `solutions/brushing.py` puts them on the picture. Blender's own `paint.image_paint` crashes without a window, so it works out what Paint Hard, Paint Soft and Fill leave behind: the falloff, the Strength, the paint mask, the mirrored side and what the view hides. The same strokes with a mouse in 5.2.6 gave a picture that differs by 1 of 255 on average; that was measured before the body strokes went through the model. The view `through` is from the front without Occlude, Backface Culling and Normal Falloff, so one stroke reaches the front, the sides and the back.
 
 The pictures on the site have 512 pixels a side. For that, an image in build.json has `runs` in place of `pixels`, and may have `over`, an earlier image that shows through where nothing was painted. A shape whose paints are all such pictures shows no edges outside Edit Mode, because they would hide the strokes (`linelessFaces`). `runs_of` in brushing.py writes them.
 

@@ -1,4 +1,4 @@
-"""The painted fighter of lesson 10-04: his colors, and every stroke that the lesson asks for, in its order.
+"""The painted fighter of lesson 10-04: its colors, and every stroke that the lesson asks for, in its order.
 
 `paint(obj, size)` gives the finished picture. Later lessons can take it from here.
 """
@@ -12,7 +12,8 @@ LEATHER, LEATHER_DARK, LEATHER_LIGHT = "#6B3F28", "#2E1A13", "#B4763F"
 SKIN, SKIN_DARK, SKIN_LIGHT = "#D79A6E", "#9A5A3C", "#F2C091"
 FIRE, FIRE_DARK, FIRE_LIGHT = "#EE6A1C", "#B5310F", "#FFC23A"
 EYES, GOLD, CLOTH = "#FFD24A", "#F2B53C", "#E8DAB8"
-BOTH = ("front", "back")
+# The body gets each stroke right through, the sign and the head only where the view shows them.
+THROUGH = "through"
 ROUND = ("front", "back", "right")
 
 
@@ -31,54 +32,43 @@ def base(brush: Brush, parts: dict, only=("Trousers", "Leather", "Skin", "Fire",
         brush.fill(colors[name], parts[name])
 
 
-def shirt_dark(brush, parts, views=BOTH):
+def shirt_dark(brush, parts):
     shirt = parts["Shirt"]
-    for view in views:
-        brush.stroke(view, [(0.46, 1.12), (0.24, 1.27), (0.17, 1.18), (0.16, 1.06), (0.21, 0.93), (0, 0.93)], 0.08, SHIRT_DARK, shirt)
-    if "back" in views:
-        brush.stroke("right", [(0, 0.93), (0, 1.25)], 0.13, SHIRT_DARK, shirt)
+    brush.stroke(THROUGH, [(0.46, 1.12), (0.24, 1.27), (0.17, 1.18), (0.16, 1.06), (0.21, 0.93), (0, 0.93)], 0.08, SHIRT_DARK, shirt)
 
 
-def shirt_light(brush, parts, views=BOTH):
-    for view in views:
-        brush.stroke(view, [(0, 1.42), (0.24, 1.42), (0.4, 1.29)], 0.06, SHIRT_LIGHT, parts["Shirt"])
+def shirt_light(brush, parts):
+    brush.stroke(THROUGH, [(0, 1.42), (0.24, 1.42), (0.4, 1.29)], 0.06, SHIRT_LIGHT, parts["Shirt"])
 
 
-def shirt_folds(brush, parts, views=BOTH):
-    for view in views:
-        for points in ([(0.18, 1.26), (0.13, 1.235), (0.08, 1.235)], [(0.16, 1.1), (0.11, 1.085), (0.06, 1.095)]):
-            brush.stroke(view, points, 0.012, SHIRT_DARK, parts["Shirt"])
+def shirt_folds(brush, parts):
+    for points in ([(0.18, 1.26), (0.13, 1.235), (0.08, 1.235)], [(0.16, 1.1), (0.11, 1.085), (0.06, 1.095)]):
+        brush.stroke(THROUGH, points, 0.012, SHIRT_DARK, parts["Shirt"])
 
 
-def trousers_dark(brush, parts, views=BOTH):
-    for view in views:
-        for points in ([(0.02, 0.9), (0.025, 0.5), (0.03, 0.16)], [(0, 0.9), (0.2, 0.9)], [(0.02, 0.17), (0.17, 0.17)]):
-            brush.stroke(view, points, 0.06, TROUSERS_DARK, parts["Trousers"])
+def trousers_dark(brush, parts):
+    for points in ([(0.02, 0.9), (0.025, 0.5), (0.03, 0.16)], [(0, 0.9), (0.2, 0.9)], [(0.02, 0.17), (0.17, 0.17)]):
+        brush.stroke(THROUGH, points, 0.06, TROUSERS_DARK, parts["Trousers"])
 
 
-def trousers_light(brush, parts, views=BOTH):
-    for view in views:
-        for points in ([(0.11, 0.8), (0.105, 0.55)], [(0.105, 0.42), (0.1, 0.28)]):
-            brush.stroke(view, points, 0.04, TROUSERS_LIGHT, parts["Trousers"])
+def trousers_light(brush, parts):
+    for points in ([(0.11, 0.8), (0.105, 0.55)], [(0.105, 0.42), (0.1, 0.28)]):
+        brush.stroke(THROUGH, points, 0.04, TROUSERS_LIGHT, parts["Trousers"])
 
 
-def trousers_folds(brush, parts, views=BOTH):
-    for view in views:
-        for points in ([(0.04, 0.505), (0.08, 0.48), (0.13, 0.485)], [(0.15, 0.465), (0.1, 0.445), (0.06, 0.45)], [(0.04, 0.25), (0.08, 0.225), (0.12, 0.23)]):
-            brush.stroke(view, points, 0.012, TROUSERS_DARK, parts["Trousers"])
+def trousers_folds(brush, parts):
+    for points in ([(0.04, 0.505), (0.08, 0.48), (0.13, 0.485)], [(0.15, 0.465), (0.1, 0.445), (0.06, 0.45)], [(0.04, 0.25), (0.08, 0.225), (0.12, 0.23)]):
+        brush.stroke(THROUGH, points, 0.012, TROUSERS_DARK, parts["Trousers"])
 
 
-def belt(brush, parts, views=ROUND):
-    for view in views:
-        brush.stroke(view, [(-0.25, 0.985), (0.25, 0.985)], 0.028, LEATHER_DARK, parts["Shirt"], soft=False)
+def belt(brush, parts):
+    brush.stroke(THROUGH, [(-0.25, 0.985), (0.25, 0.985)], 0.028, LEATHER_DARK, parts["Shirt"], soft=False)
 
 
-def gold(brush, parts, views=ROUND):
+def gold(brush, parts):
     shirt = parts["Shirt"]
-    for view in views:
-        brush.stroke(view, [(-0.25, 0.927), (0.25, 0.927)], 0.008, GOLD, shirt, soft=False)
-        if view != "right":
-            brush.stroke(view, [(0.427, 1.29), (0.34, 1.19)], 0.012, GOLD, shirt, soft=False)
+    brush.stroke(THROUGH, [(-0.25, 0.927), (0.25, 0.927)], 0.008, GOLD, shirt, soft=False)
+    brush.stroke(THROUGH, [(0.427, 1.29), (0.34, 1.19)], 0.012, GOLD, shirt, soft=False)
 
 
 def buckle(brush, parts):
@@ -95,30 +85,24 @@ def flame(brush, parts):
     brush.stroke("front", [(0, 1.24), (0, 1.27)], 0.016, SHIRT, shirt, soft=False)
 
 
-def arms(brush, parts, views=BOTH):
+def arms(brush, parts):
     skin = parts["Skin"]
-    for view in views:
-        brush.stroke(view, [(0.42, 1.12), (0.68, 0.92)], 0.07, SKIN_DARK, skin)
-    for view in views:
-        for number in range(3):
-            x, z = 0.5 + 0.055 * number, 1.23 - 0.046 * number
-            brush.stroke(view, [(x - 0.05, z - 0.06), (x + 0.05, z + 0.06)], 0.018, CLOTH, skin, soft=False)
+    brush.stroke(THROUGH, [(0.42, 1.12), (0.68, 0.92)], 0.07, SKIN_DARK, skin)
+    for number in range(3):
+        x, z = 0.5 + 0.055 * number, 1.23 - 0.046 * number
+        brush.stroke(THROUGH, [(x - 0.05, z - 0.06), (x + 0.05, z + 0.06)], 0.018, CLOTH, skin, soft=False)
 
 
-def soles(brush, parts, views=ROUND):
-    for view in views:
-        brush.stroke(view, [(-0.3, 0.015), (0.3, 0.015)], 0.028, LEATHER_DARK, parts["Leather"], soft=False)
+def soles(brush, parts):
+    brush.stroke(THROUGH, [(-0.3, 0.015), (0.3, 0.015)], 0.028, LEATHER_DARK, parts["Leather"], soft=False)
 
 
-def worn(brush, parts, views=ROUND):
+def worn(brush, parts):
     leather = parts["Leather"]
-    for view in views:
-        brush.stroke(view, [(-0.3, 0.15), (0.3, 0.15)], 0.012, LEATHER_LIGHT, leather)
-    brush.stroke("front", [(0.04, 0.1), (0.17, 0.1)], 0.02, LEATHER_LIGHT, leather)
-    for view in views:
-        if view != "right":
-            brush.stroke(view, [(0.62, 1.0), (0.7, 1.1)], 0.016, LEATHER_LIGHT, leather)
-            brush.stroke(view, [(0.72, 1.08), (0.79, 1.0)], 0.03, LEATHER_LIGHT, leather)
+    brush.stroke(THROUGH, [(-0.3, 0.15), (0.3, 0.15)], 0.012, LEATHER_LIGHT, leather)
+    brush.stroke(THROUGH, [(0.04, 0.1), (0.17, 0.1)], 0.02, LEATHER_LIGHT, leather)
+    brush.stroke(THROUGH, [(0.62, 1.0), (0.7, 1.1)], 0.016, LEATHER_LIGHT, leather)
+    brush.stroke(THROUGH, [(0.72, 1.08), (0.79, 1.0)], 0.03, LEATHER_LIGHT, leather)
 
 
 def back_hair(brush):
@@ -167,22 +151,12 @@ def head(brush):
         strokes(brush)
 
 
-def shirt_front(brush, parts):
-    for strokes in (shirt_dark, shirt_light, shirt_folds):
-        strokes(brush, parts, ("front",))
-
-
-def shirt_back(brush, parts):
-    for strokes in (shirt_dark, shirt_light, shirt_folds):
-        strokes(brush, parts, ("back",))
-
-
-BODY = (shirt_front, shirt_back, trousers_dark, trousers_light, trousers_folds, belt, gold, buckle, flame, arms, soles, worn)
+BODY = (shirt_dark, shirt_light, shirt_folds, trousers_dark, trousers_light, trousers_folds, belt, gold, arms, soles, worn, flame, buckle)
 
 
 def start(obj, size: int = 2048) -> Brush:
-    """New, with the color of the shirt."""
-    return Brush(obj, size, SHIRT)
+    """New, with the color of the shirt. The steps switch Normal Falloff off and leave it so."""
+    return Brush(obj, size, SHIRT, falloff=False)
 
 
 def paint(obj, size: int = 2048, body=True, with_head=True):

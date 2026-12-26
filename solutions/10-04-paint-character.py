@@ -37,22 +37,21 @@ SMALL = 512
 FINISH = {"metallic": 0, "roughness": 0.8}
 # Which strokes lead to which shape, in the order of the steps.
 STAGES = {
-    "shirt_dark": [lambda brush, parts: paint.shirt_dark(brush, parts, ("front",))],
-    "shirt_light": [lambda brush, parts: paint.shirt_light(brush, parts, ("front",))],
-    "shirt_folds": [lambda brush, parts: paint.shirt_folds(brush, parts, ("front",))],
-    "shirt_back": [paint.shirt_back],
+    "shirt_dark": [paint.shirt_dark],
+    "shirt_light": [paint.shirt_light],
+    "shirt_folds": [paint.shirt_folds],
     "trousers_dark": [paint.trousers_dark],
     "trousers_done": [paint.trousers_light, paint.trousers_folds],
-    "belt": [paint.belt],
-    "gold": [paint.gold, paint.buckle, paint.flame],
+    "belt": [paint.belt, paint.gold],
     "arms": [paint.arms],
-    "body": [paint.soles, paint.worn],
+    "leather": [paint.soles, paint.worn],
+    "body": [paint.flame, paint.buckle],
     "done": [lambda brush, _parts: paint.head(brush)],
 }
 # The step after which the fighter looks like this. The exercise does the last one.
 SHAPE_AFTER = {
-    "s5": "red", "s11": "trousers", "s12": "base", "s14": "shirt_dark", "s15": "shirt_light", "s16": "shirt_folds", "s17": "shirt_back",
-    "s18": "trousers_dark", "s19": "trousers_done", "s20": "belt", "s21": "gold", "s22": "arms", "s23": "body",
+    "s5": "red", "s11": "trousers", "s12": "base", "s15": "shirt_dark", "s16": "shirt_light", "s17": "shirt_folds",
+    "s18": "trousers_dark", "s19": "trousers_done", "s20": "belt", "s21": "arms", "s22": "leather", "s23": "body",
 }  # fmt: skip
 
 
@@ -155,7 +154,7 @@ class Work:
         self.folder = Path(tempfile.mkdtemp(prefix="blearn-"))
 
     def fighter(self, pixels=None, shape="done", materials=1, file="Fighter paint.png", save=True, blend=True, size=SIZE):
-        """He as he is after the exercise, or what the arguments make of him."""
+        """The fighter as it is after the exercise, or what the arguments make of it."""
         for old in self.folder.rglob("*.*"):
             old.unlink()
         obj = load()
@@ -210,7 +209,7 @@ def prove_steps(lesson):
     if real != build["paints"]["done"]["shirt"]:
         common.fail(f"the material of the fighter is {real}, and the site shows {build['paints']['done']['shirt']}")
     count = common.assert_shape_matches(build, "done", obj.data)
-    return [f"steps {', '.join(SHAPE_AFTER)} show the fighter as he looks then", f"shape done equals Blender's: {count} faces", panel.done()]
+    return [f"steps {', '.join(SHAPE_AFTER)} show the fighter as it looks then", f"shape done equals Blender's: {count} faces", panel.done()]
 
 
 def prove_checks(lesson):
@@ -248,8 +247,10 @@ def prove_checks(lesson):
         good("with a band round the head")
         fighter(blue_one(at["done"].finish()))
         good("a second color scheme: blue and gray")
-        fighter(blue_one(at["done"].finish(), dark=True))
+        fighter(at["done"].finish() // 3 * 2)
         good("a dark one, a third darker")
+        fighter(at["done"].finish() // 2)
+        good("a gloomy one, half as bright")
         obj, _image = fighter()
         obj.location, obj.rotation_euler, obj.scale = (3, 1, 0), (0, 0, 1), (2, 2, 2)
         good("the fighter moved, turned and made larger as a whole")
@@ -260,6 +261,8 @@ def prove_checks(lesson):
         bad("the steps, and the head not painted", head)
         fighter(shape="base")
         bad("only the flat colors", body, head)
+        fighter(at["base"].finish() // 2)
+        bad("only flat colors, half as bright", body, head)
         fighter(with_head(paint.head, start="base"))
         bad("only the head painted", body)
         fighter(with_head(paint.eyes))
@@ -300,7 +303,7 @@ def prove_checks(lesson):
         change = obj.data.uv_layers.active.data
         for loop in change:
             loop.uv.x += 0.5
-        bad("the map moved after painting", "He still has", *moved_fails(lesson))
+        bad("the map moved after painting", "It still has", *moved_fails(lesson))
         obj, _image = fighter()
         unwrapping.edit(obj)
         select_and_delete(obj)
@@ -320,9 +323,9 @@ def helmet(brush):
         brush.stroke(view, [(-0.15, 1.7), (0.15, 1.7)], 0.02, "#30A0A0", soft=False)
 
 
-def blue_one(pixels, dark=False):
-    """Every color turned: red clothes get blue. Or a third darker."""
-    return (pixels[:, :, ::-1] // 3 * 2) if dark else pixels[:, :, ::-1]
+def blue_one(pixels):
+    """Every color turned: red clothes get blue."""
+    return pixels[:, :, ::-1]
 
 
 def started_black(pixels):
@@ -351,9 +354,9 @@ def prove_facts(lesson):
     keys, expect = facts.Keys(), facts.expect
     said = {step["id"]: step["text"] for step in lesson["steps"]}
     for step, *words in (
-        ("s5", "A33324", "2048"), ("s11", paint.TROUSERS[1:]), ("s12", *(color[1:] for color in (paint.LEATHER, paint.SKIN, paint.FIRE, paint.EYES))), ("s14", paint.SHIRT_DARK[1:]),
-        ("s15", paint.SHIRT_LIGHT[1:]), ("s18", paint.TROUSERS_DARK[1:]), ("s19", paint.TROUSERS_LIGHT[1:], paint.TROUSERS_DARK[1:]), ("s20", paint.LEATHER_DARK[1:]),
-        ("s21", paint.GOLD[1:], paint.LEATHER_DARK[1:]), ("s22", paint.SKIN_DARK[1:], paint.CLOTH[1:]), ("s23", paint.LEATHER_DARK[1:], paint.LEATHER_LIGHT[1:]),
+        ("s5", "A33324", "2048"), ("s11", paint.TROUSERS[1:]), ("s12", *(color[1:] for color in (paint.LEATHER, paint.SKIN, paint.FIRE, paint.EYES))), ("s15", paint.SHIRT_DARK[1:]),
+        ("s16", paint.SHIRT_LIGHT[1:]), ("s18", paint.TROUSERS_DARK[1:]), ("s19", paint.TROUSERS_LIGHT[1:], paint.TROUSERS_DARK[1:]), ("s20", paint.LEATHER_DARK[1:], paint.GOLD[1:]),
+        ("s21", paint.SKIN_DARK[1:], paint.CLOTH[1:]), ("s22", paint.LEATHER_DARK[1:], paint.LEATHER_LIGHT[1:]), ("s23", paint.GOLD[1:], paint.LEATHER_DARK[1:]),
     ):  # fmt: skip
         studio.said(said[step], *words)
     studio.said(lesson["hints"][2], *(color[1:] for color in (paint.LEATHER_DARK, paint.FIRE_DARK, paint.FIRE_LIGHT, paint.SKIN_DARK)))
@@ -366,7 +369,7 @@ def prove_facts(lesson):
 
 
 def portrait():
-    """Two of him in one picture: from the front and from the back."""
+    """Two fighters in one picture: from the front and from the back."""
     obj = load()
     image = bpy.data.images.new("Fighter paint", SIZE, SIZE)
     put(image, brushes()["done"].finish())

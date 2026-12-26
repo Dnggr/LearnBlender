@@ -53,6 +53,8 @@ def show(context, check: dict) -> tuple[str, str, bool]:
     # The Tab key does not lead back to these.
     before = next((_BRUSHES[obj.mode] for obj in modes if obj.mode in _BRUSHES), None)
     if modes:
+        if before:
+            _keep_step(f"Before Show me, in {before}")
         _leave_modes(context, modes)
         # Only now does the mesh itself have what was done in Edit Mode or Sculpt Mode, in this order.
         place, problem = _look(context, check)
@@ -68,7 +70,7 @@ def show(context, check: dict) -> tuple[str, str, bool]:
     elif place.kind != "OBJECT":
         hidden = place.hidden
         if before:
-            _keep_step(before)
+            _keep_step(f"Leave {before}")
         _select_parts(context, shown[0], place)
     else:
         hidden = len(place.objects) - len(shown)
@@ -133,9 +135,14 @@ def _leave_modes(context, objects: list):
             bpy.ops.object.mode_set(mode="OBJECT")
 
 
-def _keep_step(mode: str):
-    """A step for Ctrl + Z between a brush and Edit Mode. Without it, Ctrl + Z does not switch the brush on again, and pressed once more it takes strokes away."""
-    bpy.ops.ed.undo_push(message=f"Leave {mode}")
+def _keep_step(message: str):
+    """A step for Ctrl + Z, for the way back to a brush.
+
+    The first one keeps the mode of the brush: strokes don't, and neither may the step before them. The second one stands
+    between the brush and Edit Mode, because Ctrl + Z there only leaves Edit Mode. Without both, it depends on what the
+    learner did before whether Ctrl + Z ends in Object Mode, and pressed once more it takes strokes away.
+    """
+    bpy.ops.ed.undo_push(message=message)
 
 
 def _select_parts(context, obj, place: Place):
