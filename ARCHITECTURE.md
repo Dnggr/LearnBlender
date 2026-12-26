@@ -364,6 +364,17 @@ Blender coordinates, in meters:
 - `steps[].panel` with the tab `Inspector` is Unity's Inspector. `of` is its top line. It has some rows more: `typed` (a field with text), `item` (a line of a list, `chosen` or not), `plus` (under a list), `xyz` (the three numbers of a line under Transform, which `assert_transforms` compares with the text), a second menu `is`, and `list` on the title of a list. The clips in it are compared with the exported file, and the numbers of the script with the script.
 - Unity itself was never run for these lessons. The names in its windows come from Unity's manual, and so do the look of the Animator window, the order of the rows in the Inspector, and every `more`. That Has Exit Time is off for a new arrow from Any State is from Unity's C# source (`AddAnyStateTransition`).
 
+## Curves (9-03)
+
+The site draws meshes only. `solutions/9-03-curves.py` shows a curve with what is already there:
+
+- The line is a tube of 1.5 mm in `byModifier`. Its rings are Blender's own, from the evaluated curve with a very small Depth, and their middles are compared with the points of the line. With Depth it is the real bar, compared face by face with what Blender makes.
+- The points and handles are thin faces in `cage`, so they show only in Edit Mode. A handle has a length only in the shapes in which Blender shows it, which is while its point is selected.
+- `cageInFront: true` in `build.json` draws the lines and points of the cage over everything in Edit Mode, as Blender does with a curve. It has no effect in Object Mode.
+- The panel pictures have `kind: "curve"` for the Data tab.
+
+`extension/blearn/curve_rules.py` measures a curve as the mesh that Blender makes of it. So a curve, a path, the converted mesh and a modeled tube all pass.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

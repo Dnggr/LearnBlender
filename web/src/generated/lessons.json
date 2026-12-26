@@ -65383,7 +65383,7 @@
       },
       {
         "id": "s3",
-        "text": "Hold the mouse over the viewport and press Shift + A. Choose Curve > Bézier. A thin orange line lies on the floor, half of it in the wall. It is no mesh: it has no faces, and a game would not show it.",
+        "text": "Hold the mouse over the viewport and press Shift + A. Choose Curve > Bézier. A thin orange line lies on the floor. The wall and a post hide most of it. It is no mesh: it has no faces, and a game would not show it.",
         "key": "Shift + A",
         "menu": "Add > Curve > Bézier",
         "model": "added",
@@ -65593,7 +65593,7 @@
       },
       {
         "id": "s15",
-        "text": "Press Tab for Object Mode. In the Properties editor click the tab Data, the green curve. In the panel Shape, click the middle of the number beside Resolution Preview U. Blender may cut off that name. Type 6 and press Enter. Each stretch between two points now has 6 straight pieces and not 12.",
+        "text": "Press Tab for Object Mode. In the Properties editor click the tab Data, the green curve. In the panel Shape, click the middle of the first number. It is Resolution Preview U, and Blender cuts off its name. Type 6 and press Enter. Each stretch between two points now has 6 straight pieces and not 12.",
         "key": "Tab",
         "model": "line",
         "mode": "object",
@@ -65631,7 +65631,7 @@
       },
       {
         "id": "s16",
-        "text": "Scroll down in the same tab. Click Geometry to open it. In it, under Bevel, set these:\n- Depth: 0.01\n- Resolution: 1\n- Fill Caps: click its box\nThe line is a bar now. Depth is half of its thickness, so it is 2 cm thick. Fill Caps closes its two ends.",
+        "text": "In the same tab, click Geometry to open it and scroll down. Under Bevel, set these:\n- Depth: 0.01\n- Resolution: 1\n- Fill Caps: click its box\nThe line is a bar now. Depth is half of its thickness, so it is 2 cm thick. Fill Caps closes its two ends.",
         "model": "thick",
         "mode": "object",
         "select": [
@@ -66256,7 +66256,7 @@
       },
       {
         "problem": "You can't see the handles.",
-        "fix": "Blender shows only those of selected points. Click the point. If they still don't show, open the menu Viewport Overlays at the top right of the viewport and look at Handles: it must not be None."
+        "fix": "Blender shows only those of selected points. Click the point. If they still don't show, find the button with a square and four dots at the top right of the viewport. Click the small arrow beside it. Handles must be Selected."
       },
       {
         "problem": "The bar is thin at one end, or twisted.",
