@@ -64,13 +64,19 @@ class LightTests(unittest.TestCase):
         self.assertEqual(rules.light_exists(bpy.context, THING), (False, '"Thing" is a mesh, not a light'))
 
     def test_hidden_light(self):
-        for hide in ("hide_render", "hide_viewport"):
-            setattr(self.key, hide, True)
-            update()
-            self.assertEqual(rules.light_exists(bpy.context, "Key"), (False, '"Key" is hidden, so it gives no light'))
-            setattr(self.key, hide, False)
+        self.key.hide_viewport = True
+        update()
+        self.assertEqual(rules.light_exists(bpy.context, "Key"), (False, '"Key" is hidden, so it gives no light'))
+        self.key.hide_viewport = False
         self.key.hide_set(True)
         self.assertFalse(rules.light_exists(bpy.context, "Key")[0])
+
+    def test_a_light_off_in_the_render(self):
+        # Its eye is open, so "hidden" would send the learner to the wrong icon.
+        self.key.hide_render = True
+        update()
+        self.assertEqual(rules.light_exists(bpy.context, "Key"),
+                         (False, '"Key" is off in the render. Click the small camera on its line in the Outliner'))
 
     def test_a_light_without_a_size(self):
         self.key.scale = (0, 0, 0)

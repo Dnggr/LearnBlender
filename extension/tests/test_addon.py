@@ -352,6 +352,11 @@ class AddonTests(unittest.TestCase):
                 self.assertIsNone(ui.current_results(bpy.context))
                 self.assertFalse(bpy.ops.blearn.send_to_site.poll())
 
+    def test_a_new_file_keeps_the_lesson(self):
+        # An exercise says "start a new Blender file, load a fresh starter": it must be the same lesson.
+        bpy.ops.wm.read_homefile()
+        self.assertEqual(bpy.context.window_manager.blearn_lesson, LESSON_ID)
+
     def test_unregister_removes_the_file_load_handler(self):
         handlers = bpy.app.handlers.load_post
         self.assertEqual(handlers[:].count(ui._on_file_load), 1)
@@ -401,11 +406,11 @@ class AddonTests(unittest.TestCase):
         checks = lessons.get_lesson(LESSON_ID)["checks"]
         self.assertEqual(
             [icon for text, icon in labels if text in {c["label"] for c in checks}],
-            ["CHECKMARK"] * 3 + ["ERROR", "CHECKMARK", "CHECKMARK"],
+            ["ERROR"] + ["CHECKMARK"] * 5,  # a failed check never hides under the edge of the window
         )
         failed = texts.index("Rests on 4 feet of equal length")
         self.assertEqual(
-            " ".join(text for text in texts[failed + 1 : texts.index(checks[4]["label"])] if text),
+            " ".join(text for text in texts[failed + 1 : texts.index(checks[0]["label"])] if text),
             f"Rests on 3 places, needs 4 {checks[3]['hint']}",
         )
 
@@ -416,6 +421,14 @@ class AddonTests(unittest.TestCase):
             self.assertEqual(" ".join(lines), text)
             for line in lines:
                 self.assertFalse(line.startswith("+") or line.endswith("+"), lines)
+
+    def test_a_size_stays_on_one_line(self):
+        text = "The gap is too wide (0.05 m), it needs 0.01 m or less. The lamp has 160 W."
+        for room in range(60, 400, 7):
+            lines = ui._wrap(text, room)
+            self.assertEqual(" ".join(lines), text)
+            for line in lines:
+                self.assertFalse(line.split()[0].rstrip("),.") in ("m", "W"), lines)
 
     def test_an_empty_text_takes_no_line(self):
         self.assertEqual(ui._wrap("", 200), [])

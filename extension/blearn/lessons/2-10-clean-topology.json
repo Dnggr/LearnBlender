@@ -166,7 +166,7 @@
     },
     {
       "id": "s15",
-      "text": "A third red face, a narrow one under the rim, is on the far side of the stand. This picture is turned to show it. In Blender, don't turn the view. Only move the mouse back over the stand, so that the panel closes.",
+      "text": "A third red face, a narrow one under the rim, is on the far side of the stand. This picture is turned to show it. In Blender, don't turn the view. Press Esc to close the panel, and move the mouse back over the stand.",
       "model": "broken",
       "mode": "edit",
       "selectMode": "face",
@@ -204,7 +204,7 @@
     },
     {
       "id": "s18",
-      "text": "Open the same panel again with the small arrow at the top right of the viewport. Click Face Orientation to switch it off. Then move the mouse back over the stand.",
+      "text": "Open the same panel again with the small arrow at the top right of the viewport. Click Face Orientation to switch it off. Press Esc to close the panel, and move the mouse back over the stand.",
       "menu": "Viewport Overlays > Face Orientation",
       "model": "broken",
       "mode": "edit",
@@ -485,7 +485,7 @@
       "fix": "Either the points were merged before, or nothing was selected. Put the mouse over the model and press A to select everything. Then press M and choose By Distance again. If it still says 0, no doubles are left and you can go on."
     },
     {
-      "problem": "You pressed M and a menu about collections opened.",
+      "problem": "You pressed M and a menu called Move to Collection opened.",
       "fix": "You are in Object Mode, where M moves whole objects between collections. Press Esc to close the menu. Press Tab to enter Edit Mode, press A to select everything and press M again."
     },
     {
@@ -494,7 +494,7 @@
     },
     {
       "problem": "By Distance took corners away that should have stayed, and the model looks crumpled.",
-      "fix": "Merge Distance is too large, so points that belong apart were merged. Press Ctrl + Z once. Press M, choose By Distance and look at the panel called Merge by Distance at the bottom left of the viewport. Double-click the Merge Distance field there, type 0.0001 and press Enter."
+      "fix": "Merge Distance is too large, so points that belong apart were merged. Press Ctrl + Z once. Press M, choose By Distance and look at the panel called Merge by Distance at the bottom left of the viewport. Click the middle of the number beside Merge Distance, type 0.0001 and press Enter."
     },
     {
       "problem": "You pressed Shift + N, and some faces are still red.",
@@ -525,7 +525,7 @@
       "fix": "That is a loose part. A tool or a delete often leaves one behind. Press A to select everything and choose Mesh > Clean Up > Delete Loose. It removes only points and edges that no face uses."
     }
   ],
-  "exercise": "Now repair the bowl, without step-by-step help. It still stands beside your stand, so click it in Object Mode.\nIt has the same three kinds of fault, in other places:\n- double points\n- faces that look inwards\n- a face with more than four corners\nRepair all three. Look inside the bowl too: you can turn the view in Blender again, with the middle mouse button.\nDon't delete or move any part of the bowl. If you resize it in Object Mode, apply the scale. Name the object Bowl.",
+  "exercise": "Now repair the bowl, without step-by-step help. It still stands to the right of your stand, just out of view. Zoom out with the mouse wheel until you see it, and click it in Object Mode.\nIt has the same three kinds of fault, in other places:\n- double points\n- faces that look inwards\n- a face with more than four corners\nRepair all three. Look inside the bowl too: you can turn the view in Blender again, with the middle mouse button.\nDon't delete or move any part of the bowl. If you resize it in Object Mode, apply the scale. Name the object Bowl.",
   "exerciseModel": "bowl",
   "starter": "starter.blend",
   "exerciseContinues": true,

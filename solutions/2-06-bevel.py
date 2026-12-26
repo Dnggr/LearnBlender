@@ -914,7 +914,7 @@ def prove_steps(lesson):
     lines.step(10, click_at("edge", *edges)).step(11)
     segments = int(lines.says(12, r"Segments: (\d)"))
     lines.step(12, lambda: again(lines.says(11, r"type ([\d.]+)"), segments)).step(13)
-    lines.step(14, lambda: again(lines.says(14, r"Width field, type ([\d.]+) and"), segments)).step(15).step(16)
+    lines.step(14, lambda: again(lines.says(14, r"beside Width, type ([\d.]+) and"), segments)).step(15).step(16)
     return lines.all_after(2).line()
 
 

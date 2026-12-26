@@ -20,6 +20,8 @@ EXT_VERSION = tomllib.loads(_MANIFEST.read_text(encoding="utf-8"))["version"]
 
 # The last Check. Memory only, so nothing is saved into the user's file.
 _last_results: dict | None = None
+# The lesson the learner picked. Blender forgets it when a file is opened or started new.
+_picked_lesson: str | None = None
 
 
 def current_results(context) -> list[dict] | None:
@@ -35,14 +37,19 @@ def _set_last_results(value: dict | None):
 
 
 def _on_lesson_change(window_manager, _context):
+    global _picked_lesson
+    _picked_lesson = window_manager.blearn_lesson
     if _last_results and _last_results["lesson_id"] != window_manager.blearn_lesson:
         _set_last_results(None)
 
 
 @persistent  # without this, Blender drops the handler when a file is opened
 def _on_file_load(*_args):
-    """Results describe the file they were checked in, not the one just opened."""
+    """Keep the lesson. Results describe the file they were checked in, not the one just opened."""
     _set_last_results(None)
+    window_manager = bpy.context.window_manager
+    if _picked_lesson and window_manager.blearn_lesson != _picked_lesson:
+        window_manager.blearn_lesson = _picked_lesson
 
 
 def _selected_lesson(context) -> dict | None:
@@ -219,9 +226,9 @@ class BLEARN_PT_lesson(bpy.types.Panel):
 
 
 def _draw_results(layout, results: list[dict], room: float):
-    """One entry for each check. Blender cuts a label that is too long, so the text is broken into lines of `room` pixels."""
+    """One entry for each check, first those that fail: a long list goes on under the edge of the window. Blender cuts a label that is too long, so the text is broken into lines of `room` pixels."""
     said = set()
-    for number, result in enumerate(results):
+    for number, result in sorted(enumerate(results), key=lambda entry: entry[1]["ok"]):
         column = layout.column(align=True)
         first, *rest = _wrap(result["label"], room)
         row = column.row(align=True)
@@ -252,10 +259,10 @@ def _room(context) -> float:
 
 
 def _wrap(text: str, room: float) -> list[str]:
-    """Break a text into lines that fit, at the spaces, but not within a key combination such as Ctrl + Z."""
+    """Break a text into lines that fit, at the spaces, but not within a key combination such as Ctrl + Z or a size such as 0.05 m."""
     blf.size(0, 11)  # the size of Blender's own labels
     lines = []
-    for word in re.findall(r"\S+(?:\s+\+\s+\S+)*", text):
+    for word in re.findall(r"\S*\d (?:mm|cm|m|W|px)\b\S*|\S+(?:\s+\+\s+\S+)*", text):
         if lines and blf.dimensions(0, f"{lines[-1]} {word}")[0] <= room:
             lines[-1] += f" {word}"
         else:
@@ -302,8 +309,10 @@ def register():
 
 
 def unregister():
+    global _picked_lesson
     if _on_file_load in bpy.app.handlers.load_post:
         bpy.app.handlers.load_post.remove(_on_file_load)
     del bpy.types.WindowManager.blearn_lesson
     _unregister_classes()
     _set_last_results(None)
+    _picked_lesson = None

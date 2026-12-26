@@ -173,11 +173,20 @@ def _viewport(context) -> tuple:
     return area.spaces.active, area, next((region for region in area.regions if region.type == "WINDOW"), None)
 
 
+def _eye(context, space):
+    """The camera that a viewport in camera view looks through."""
+    return space.camera if space.use_local_camera else context.scene.camera
+
+
 def _bring_into_view(context, obj, place: Place) -> bool:
     """Move the view to what is selected. Returns whether the model covers all of it."""
     space, area, region = _viewport(context)
+    if region is None:
+        return False
     # With Lock Camera to View it would move the camera of the learner.
-    if region is None or (space.region_3d.view_perspective == "CAMERA" and space.lock_camera):
+    # Who looks through this very camera sees best there what is wrong with it. From behind a low camera
+    # the view would even end up under the floor.
+    if space.region_3d.view_perspective == "CAMERA" and (space.lock_camera or obj == _eye(context, space)):
         return False
     if place.kind in _PARTS:
         return _look_at_parts(space, obj, place)

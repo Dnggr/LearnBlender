@@ -81,27 +81,15 @@ For the owner to decide:
 
 Background mode cannot show these. Each takes a few minutes.
 
-Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and lessons 1-01 to 1-06, 2-01 to 2-05, 5-01 to 5-07 and 6-01 to 6-07. All their exercises pass. What did not match was corrected.
+Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and lessons 1-01 to 2-11, 4-01 to 4-04, 5-01 to 5-07 and 6-01 to 6-07. All their exercises pass. What did not match was corrected.
 
 Left there:
 
 - [ ] A touchpad, and a mouse without a wheel button (Emulate 3 Button Mouse)
 - [ ] Windows and macOS: the window with folders in 1-01 and 1-05, and keys that macOS keeps for itself
 - [ ] Auto Save after a real crash (1-05)
+- [ ] A PC with a graphics card: choosing it in the Preferences, and GPU Compute (4-03)
 - [ ] The checks of 5-02 to 5-07 are kind: a cactus with clearly long spikes, a dwarf whose feet overlap and a small difference between left and right all pass. Look whether that is too kind
-
-Lesson 2-10, clean topology:
-
-- [ ] Step 2: both models appear, both selected, the bowl to the right of the stand
-- [ ] Step 4: Numpad . frames the stand without turning the view
-- [ ] Step 11: M opens "Merge" with By Distance last; the status bar says "Removed 6 vertices"
-- [ ] Steps 13 and 14: the arrow right of the two circles opens "Viewport Overlays"; with Face Orientation on, two faces are red and the good faces are not blue
-- [ ] Step 15: moving the mouse off "Viewport Overlays" closes it
-- [ ] Step 17: no red left on the stand after A, Shift + N
-- [ ] Steps 20 to 22: the "Select Faces by Sides" panel; Greater Than leaves only the top
-- [ ] Steps 24 to 26: the leftmost and rightmost corners are easy to pick, and J cuts the top
-- [ ] What the M menu in Object Mode is called (the text says "a menu about collections")
-- [ ] The exercise by the last hint gives 8 of 8, and the long hints are readable in the panel
 
 Lesson 3-01, shader nodes:
 
@@ -111,59 +99,6 @@ Lesson 3-01, shader nodes:
 - [ ] A node dropped on a wire lights it up and lands with Factor in and Color out
 - [ ] Double-clicking the name in the material slot list renames it
 - [ ] How Material Preview really looks at each step
-
-Lesson 1-01, look around:
-
-- [ ] The splash closes on a click beside it; the Blearn tab is visible and 1-01 is preselected
-- [ ] Dragging the gizmo orbits; clicking the red X ball gives the Right view; "Front Orthographic" shows at the top left
-- [ ] A drag orbit returns from orthographic to perspective; wheel directions; touchpad gestures
-- [ ] The Install from Disk window (steps 5 to 7): folders in the list on the left, a click only marks the file, the button is at the bottom right; the white cross is visible in Solid shading; Quad View makes the check say so
-
-Lesson 1-04, collections:
-
-- [ ] The M menu: title "Move to Collection", New Collection, the Name field and the "Create" button
-- [ ] Dragging a name onto a collection moves it; onto an object parents it
-- [ ] The eye and the tick box, and their order at the right end of the line
-- [ ] Step 6: a click on the arrow of Collection folds the names away and leaves everything selected
-- [ ] Step 12: Enter in the Name field keeps the box open, and Create closes it
-- [ ] Right-click on a collection > Select Objects; whether the red barrel stays selected after the drag (step 17 assumes it does)
-
-Lesson 1-05, saving. The first point decides whether the exercise can pass at all:
-
-- [ ] After Ctrl + S, pressing N, the Blearn tab and Check my work gives "Every change is saved"
-- [ ] The title bar: "(Unsaved)", then the file name, then the star on a change
-- [ ] Blender File View: the name field shows `untitled.blend`; whether Enter alone saves; the field turns red for an existing name
-- [ ] The funnel's tick box shows `.blend1` files; Quit shows Save / Don't Save / Cancel
-- [ ] Recover > Last Session brings the third crate back after Don't Save
-- [ ] The exercise by the third hint gives 8 of 8
-
-Lesson 1-06, the level 1 project:
-
-- [ ] S 0.75 on the gray cube; Shift + D then Enter; typing in the Item tab; the M > New Collection box
-- [ ] How the longer hints fit in the narrow panel; the pile built from the third hint gives 20 of 20
-
-Lessons 2-01 to 2-11, going close:
-
-- [ ] Four notches of the wheel away from you in 2-01 leave the finished crystal in the view; six toward you in 2-11 leave the whole brazier in it. A script proves both for a viewport of 1574 x 954 pixels; a touchpad and a smaller window are not tried
-
-Lesson 2-08, array:
-
-- [ ] Add Modifier > Generate > Array adds the modifier in one click, with the panel as described (5.2 has a new Array and "Array (Legacy)")
-- [ ] The Offset Method buttons and the Shape field; the Merge tick box on the closed panel title
-- [ ] Ctrl + A applies with the mouse over the panel; the period key on the numpad frames the fence
-- [ ] The Check button on a column built by hand
-
-Lesson 2-09, subdivision:
-
-- [ ] The Modifiers tab is a wrench; the panel shows "Levels Viewport" with "Render" under it
-- [ ] Ctrl + 1 and Ctrl + 2 work only with the mouse over the viewport
-- [ ] The loop cut preview is yellow and follows the mouse; a right click leaves the cut in the middle
-- [ ] X over a modifier panel removes it; the cage shows as lines round the smooth shape in Edit Mode
-
-Lesson 2-11, the level 2 project:
-
-- [ ] The Add Cylinder panel fields; Alt + Click and Shift + Alt + Click on the loops; picking corners for J inside the bowl
-- [ ] The whole plan done by hand gives 15 of 15
 
 Lesson 3-02, material slots:
 
@@ -215,34 +150,6 @@ Lesson 3-08, the level 3 project:
 - [ ] From the front, a click between the ends of the right one of the two lines on the stem takes that line and not a ring
 - [ ] The paint in Texture Paint looks the same before and after Metallic is 1, and Material Preview in Layout shows the metal
 - [ ] UV Editing opens Crate baked in the left half after the bake, and the picture icon there has Brazier paint
-
-Lesson 4-01, three-point lighting. The numbers and the light are proved by renders, the clicks are not:
-
-- [ ] After Load starter file, Numpad 0 looks through the camera; the lamps show their line and their square
-- [ ] Shift + T over the brazier turns the selected lamp to the place of the click, and the click ends it
-- [ ] The Data tab is a green lamp for a light; Temperature has a tick box, and Color is called Tint after that
-- [ ] The World tab and the Data tab look like the pictures in the steps, and the field Power has no W behind the number
-- [ ] The camera icon in the Outliner's funnel, as the last mistake says
-
-Lesson 4-02, the camera:
-
-- [ ] The Data tab and the Output tab look like the pictures in steps 8 to 13, with px behind the resolution
-- [ ] A new camera looks the way the viewport looks, and Numpad 0 goes into it without Ctrl + Numpad 0
-- [ ] Camera to View under Lock in the View tab; orbiting then moves the camera
-- [ ] Composition Guides are inside Viewport Display; Thirds shows its lines in the camera view
-- [ ] The Focus on Object field lets you pick Brazier; F-Stop is under Aperture
-
-Lesson 4-03, EEVEE and Cycles:
-
-- [ ] The top of the render window shows the samples; how long 128 samples take on a PC with and without a graphics card
-- [ ] The Render tab looks like the pictures in the steps: Render and Denoise are under Sampling, and Transparent is a part of Film with Cycles
-- [ ] Cycles Render Devices in the Preferences, and Device after that. The machine used here has no graphics card
-- [ ] Shift + Alt + S over the render opens the file window with .png and RGBA chosen; Send to site gets 10 of 10
-
-Lesson 4-04, the level 4 project:
-
-- [ ] The whole plan done by hand gives 22 of 22
-- [ ] The same with the brazier of lesson 3-08 in place of the starter's
 
 Lesson 7-01, keyframes:
 
@@ -346,5 +253,3 @@ Lesson 8-04, project: the fighter in Unity:
 - [ ] FighterMove.cs has no error in Unity 6
 - [ ] W, A, S, D, Space and H do what the lesson says
 - [ ] The feet do not slide at Speed 1.2
-
-Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

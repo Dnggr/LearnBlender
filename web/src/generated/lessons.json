@@ -14207,7 +14207,7 @@
       },
       {
         "id": "s14",
-        "text": "In that panel, double-click the Width field, type 0.1 and press Enter. The round edge gets twice as wide, without a new bevel.",
+        "text": "In that panel, click the middle of the number beside Width, type 0.1 and press Enter. The round edge gets twice as wide, without a new bevel.",
         "menu": "Bevel panel > Width",
         "model": "seat",
         "mode": "edit",
@@ -14857,7 +14857,7 @@
       },
       {
         "problem": "You pressed Ctrl + Z while the bevel was still running, and since then your round bevels come out flat.",
-        "fix": "A running bevel has its own keys, and there Z switches Profile Type to Custom, with or without Ctrl. Blender remembers that for your next bevels, until you start a new file. Make a bevel and keep it with Enter. Open the Bevel panel at the bottom left of the viewport, scroll to its end and click Superellipse. Next time, first end the running tool with Esc or Enter, and only then press Ctrl + Z."
+        "fix": "A running bevel has its own keys, and there Z switches Profile Type to Custom, with or without Ctrl. Blender remembers that for your next bevels, until you start a new file. Make a bevel and keep it with Enter. Open the Bevel panel at the bottom left of the viewport and scroll down to Profile Type. Click Superellipse. Next time, first end the running tool with Esc or Enter, and only then press Ctrl + Z."
       },
       {
         "problem": "The bevel is wider on one side of the edge than on the other.",
@@ -16308,7 +16308,7 @@
       },
       {
         "id": "s3",
-        "text": "Move the mouse back over the viewport. Click the drum, the round model, and press Delete. You only need the section now. You get a new drum when you load the starter file again in Your turn.",
+        "text": "Both models look small. Move the mouse back over the viewport and press the period key on the numpad (View > Frame Selected) to see them from close by. Then click the drum, the round one, and press Delete. You only need the section now. In Your turn you load a new drum.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "section",
@@ -16372,7 +16372,7 @@
       },
       {
         "id": "s7",
-        "text": "Click Add Modifier, go to Generate and click Array, the first entry. Don't take Array (Legacy), which is the older kind. Three sections stand in a row now, and the last ones reach out of the view. The first one is your mesh. The modifier makes the two others as copies.",
+        "text": "Click Add Modifier, go to Generate and click Array, the first entry. Not Array (Legacy), the older kind. Three sections stand in a row now, partly outside the view. The first one is your mesh, the others are copies. Leave the colored arrows and rings alone. Dragging them changes the row.",
         "menu": "Add Modifier > Generate > Array",
         "model": "three",
         "mode": "object",
@@ -16435,7 +16435,7 @@
       },
       {
         "id": "s9",
-        "text": "In the Array panel, find Offset with the numbers X, Y and Z. Each copy moves by X times the length of your section. Double-click the 1 of X, type 1.5 and press Enter. Now gaps open between the sections.",
+        "text": "In the Array panel, find Offset with the numbers X, Y and Z. Each copy moves by X times the length of your section. Click the middle of the 1 beside X, type 1.5 and press Enter. Now gaps open between the sections.",
         "menu": "Array panel > Offset",
         "model": "apart",
         "mode": "object",
@@ -16492,7 +16492,7 @@
       },
       {
         "id": "s10",
-        "text": "Just above those numbers, click the button Offset. The numbers are called Translation now, and they count in meters. X says 1 m, so each copy starts 1 m after the one before it. Your section is 0.5 m long, so the gaps are 0.5 m wide.",
+        "text": "Just above those numbers are three buttons. Their names may be cut off. Click the one in the middle, Offset. The numbers are called Translation now, and they count in meters. X says 1 m, so each copy starts 1 m after the one before it. Your section is 0.5 m long, so the gaps are 0.5 m wide.",
         "menu": "Array panel > Offset",
         "model": "metres",
         "mode": "object",
@@ -16549,7 +16549,7 @@
       },
       {
         "id": "s11",
-        "text": "Double-click the number of X under Translation, type 0.5 and press Enter. That is exactly the length of a section, so the sections touch again.",
+        "text": "Click the middle of the number beside Translation X, type 0.5 and press Enter. That is exactly the length of a section, so the sections touch again.",
         "menu": "Array panel > Translation",
         "model": "three",
         "mode": "object",
@@ -16606,7 +16606,7 @@
       },
       {
         "id": "s12",
-        "text": "Now make the fence longer. Double-click the number beside Count, type 5 and press Enter. Count is the number of sections in the row, with your own. The fence is now 2.5 m long.",
+        "text": "Now make the fence longer. Click the middle of the number beside Count, type 5 and press Enter. Count is the number of sections in the row, with your own. The fence is now 2.5 m long.",
         "menu": "Array panel > Count",
         "model": "five",
         "mode": "object",
@@ -16713,7 +16713,7 @@
       },
       {
         "id": "s16",
-        "text": "The top of your section has three faces. Click the square one in the middle. Is it too small to hit? Roll the mouse wheel away from you to go closer.",
+        "text": "Press A to select your whole section, then the period key on the numpad (View > Frame Selected). Now only your own section fills the view, and the colored rings are out of the way. Its top has three faces. Click the square one in the middle.",
         "key": "Left Click",
         "model": "five",
         "mode": "edit",
@@ -16748,7 +16748,7 @@
       },
       {
         "id": "s18",
-        "text": "Press Tab to go back to Object Mode. The fence looks like one model, but it is not joined yet. Where two sections meet, each one has its own points, and they lie in the same place.",
+        "text": "Press Tab to go back to Object Mode, then the period key on the numpad to see the whole fence. It looks like one model, but it is not joined yet. Where two sections meet, each one has its own points, and they lie in the same place.",
         "key": "Tab",
         "model": "posts",
         "mode": "object",
@@ -17392,6 +17392,10 @@
     ],
     "mistakes": [
       {
+        "problem": "You typed 5 beside Count and now there are 35 sections, or another number came out wrong.",
+        "fix": "You clicked the number twice. The first click selects the old number, the second lets go of it, and then you type behind it. Click the middle of the number once, type the right number and press Enter."
+      },
+      {
         "problem": "The Array panel looks different. It has Fit Type and a box called Relative Offset.",
         "fix": "You chose Array (Legacy), the older kind. Put the mouse over its panel and press X to remove it. Then choose Add Modifier > Generate > Array, the first entry in that menu."
       },
@@ -17401,7 +17405,7 @@
       },
       {
         "problem": "The copies push into each other, or there are gaps between them.",
-        "fix": "In the Array panel, click Relative in the row of three buttons. Under Offset, set the number for the direction of the row to 1 and the two others to 0. Each copy then moves by exactly one length of your piece."
+        "fix": "In the Array panel, click Relative, the first of the three buttons. Under Offset, set the number for the direction of the row to 1 and the two others to 0. Each copy then moves by exactly one length of your piece."
       },
       {
         "problem": "You typed the length of your piece under Translation, and there are still gaps or overlaps.",
@@ -17436,7 +17440,7 @@
         "fix": "In Object Mode, click the old column and press Delete. Then click the new one, press F2 and name it Column."
       }
     ],
-    "exercise": "Now build a column for the arena, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete. Load the starter file. This time click the section and press Delete, then click the drum.\nThe drum is one piece of a column. It is open at the top and at the bottom, because the next drum joins on there.\n- Use an Array modifier to stand 4 drums on top of each other, yours and three copies.\n- Each drum stands exactly on the one below it, with no gap and no overlap.\n- The column is one piece.\n- Don't change the drum itself, and don't make copies by hand.\n- Leave the Array modifier on and don't apply it, because the checker looks at it.\n- Name the object Column.\nThe top and the bottom of the column stay open, and that is fine here.",
+    "exercise": "Now build a column for the arena, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete. Load the starter file. Both models look small, so move the mouse back over the viewport and press the period key on the numpad. This time click the section and press Delete, then click the drum.\nThe drum is one piece of a column. It is open at the top and at the bottom, because the next drum joins on there.\n- Use an Array modifier to stand 4 drums on top of each other, yours and three copies.\n- Each drum stands exactly on the one below it, with no gap and no overlap.\n- The column is one piece.\n- Don't change the drum itself, and don't make copies by hand.\n- Leave the Array modifier on and don't apply it, because the checker looks at it.\n- Name the object Column.\nThe top and the bottom of the column stay open, and that is fine here.",
     "exerciseModel": "column",
     "starter": "starter.blend",
     "checks": [
@@ -17609,14 +17613,14 @@
         "label": "Has one Array modifier, switched on, with Count 4",
         "name": "Column",
         "count": 4,
-        "hint": "If the line above talks about Count, double-click the number beside Count in the Array panel, type 4 and press Enter. If you applied the modifier, press Ctrl + Z until its panel is back. If that is too far back, start a new file, load the starter file again and add the modifier to the new drum. If you never added one, or made the copies by hand, delete the copies, click the drum, click the wrench in the Properties editor and choose Add Modifier > Generate > Array. For anything else, do what the line above says."
+        "hint": "If the line above talks about Count, click the middle of the number beside Count in the Array panel, type 4 and press Enter. If you applied the modifier, press Ctrl + Z until its panel is back. If that is too far back, start a new file, load the starter file again and add the modifier to the new drum. If you never added one, or made the copies by hand, delete the copies, click the drum, click the wrench in the Properties editor and choose Add Modifier > Generate > Array. For anything else, do what the line above says."
       },
       {
         "rule": "array_in_a_row",
         "label": "Each drum stands exactly on the one below it",
         "name": "Column",
         "axis": "Z",
-        "hint": "If the check above this one fails, fix that first. Then look at the row of three buttons in the Array panel and click Relative. Under Offset, double-click the number of X, type 0 and press Enter. Set Y to 0 in the same way, and Z to 1. Each copy then moves straight up by exactly one drum, whatever size the drum has."
+        "hint": "If the check above this one fails, fix that first. Then click Relative in the Array panel, the first of the three buttons. Click the middle of the number beside Offset X, type 0 and press Enter. Set Y to 0 in the same way, and Z to 1. Each copy then moves straight up by exactly one drum, whatever size the drum has."
       },
       {
         "rule": "array_one_piece",
@@ -17634,7 +17638,7 @@
     "hints": [
       "A column is one drum repeated upwards. The modifier makes the copies, so you only say how many there are and where each one goes. Up is Z.",
       "Add the Array modifier to the drum and set Count to 4. A new array moves each copy along X, so the drums stand side by side at first. Move them along Z instead: X must be 0, and Z must be exactly one drum. Then tick Merge, so the drums become one piece.",
-      "Click the drum. Click the wrench in the Properties editor and choose Add Modifier > Generate > Array. Double-click the number beside Count, type 4 and press Enter. Under Offset, double-click the number of X, type 0 and press Enter. Double-click the number of Z, type 1 and press Enter. Tick the box in front of Merge, near the bottom of the panel. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected) to see the whole column. Press F2, type Column and press Enter. Don't apply the modifier."
+      "Click the drum. Click the wrench in the Properties editor and choose Add Modifier > Generate > Array. Click the middle of the number beside Count, type 4 and press Enter. Click the middle of the number beside Offset X, type 0 and press Enter. Set Z to 1 in the same way. Tick the box in front of Merge, near the bottom of the panel. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected) to see the whole column. Press F2, type Column and press Enter. Don't apply the modifier."
     ],
     "cards": [
       {
@@ -18306,7 +18310,7 @@
       },
       {
         "problem": "You set Levels Viewport to 5 or 6, and Blender became slow.",
-        "fix": "Each level makes four times as many faces. Level 6 makes more than four thousand faces of each face of yours. In the Subdivision panel, double-click the number beside Levels Viewport, type 2 and press Enter. If you changed Render too, set it to 2 the same way."
+        "fix": "Each level makes four times as many faces. Level 6 makes more than four thousand faces of each face of yours. In the Subdivision panel, click the middle of the number beside Levels Viewport, type 2 and press Enter. If you changed Render too, set it to 2 the same way."
       },
       {
         "problem": "You chose Shade Smooth, but the model has no Subdivision Surface modifier, or its level is 0. The flat sides look stained, with dark and light smears across them.",
@@ -18314,7 +18318,7 @@
       },
       {
         "problem": "You pressed Ctrl + 3. Levels Viewport is now 3, but Render is still 2.",
-        "fix": "A finished picture would be rougher than what you see while you work. Press Ctrl + 2 with the mouse over the model to go back to 2. If you really want 3, double-click the number beside Render, type 3 and press Enter, so that both are the same."
+        "fix": "A finished picture would be rougher than what you see while you work. Press Ctrl + 2 with the mouse over the model to go back to 2. If you really want 3, click the middle of the number beside Render, type 3 and press Enter, so that both are the same."
       },
       {
         "problem": "The yellow line of Ctrl + R runs along the block, from end to end, and not round it.",
@@ -18355,7 +18359,7 @@
         "rule": "subdivision_modifier",
         "label": "Has one Subdivision Surface modifier, switched on, with Levels Viewport 2 or 3 and Render the same",
         "name": "Stone",
-        "hint": "Click the wrench in the Properties editor to see the modifier. If there is no Subdivision panel, press Tab until you are in Object Mode, put the mouse over the stone and press Ctrl + 2 on the number row. For anything else, do what the line above says. To change a number in the panel, double-click it, type the new number and press Enter."
+        "hint": "Click the wrench in the Properties editor to see the modifier. If there is no Subdivision panel, press Tab until you are in Object Mode, put the mouse over the stone and press Ctrl + 2 on the number row. For anything else, do what the line above says. To change a number in the panel, click the middle of it, type the new number and press Enter."
       },
       {
         "rule": "faces_at_most",
@@ -18692,7 +18696,7 @@
       },
       {
         "id": "s15",
-        "text": "A third red face, a narrow one under the rim, is on the far side of the stand. This picture is turned to show it. In Blender, don't turn the view. Only move the mouse back over the stand, so that the panel closes.",
+        "text": "A third red face, a narrow one under the rim, is on the far side of the stand. This picture is turned to show it. In Blender, don't turn the view. Press Esc to close the panel, and move the mouse back over the stand.",
         "model": "broken",
         "mode": "edit",
         "selectMode": "face",
@@ -18763,7 +18767,7 @@
       },
       {
         "id": "s18",
-        "text": "Open the same panel again with the small arrow at the top right of the viewport. Click Face Orientation to switch it off. Then move the mouse back over the stand.",
+        "text": "Open the same panel again with the small arrow at the top right of the viewport. Click Face Orientation to switch it off. Press Esc to close the panel, and move the mouse back over the stand.",
         "menu": "Viewport Overlays > Face Orientation",
         "model": "broken",
         "mode": "edit",
@@ -19594,7 +19598,7 @@
         "fix": "Either the points were merged before, or nothing was selected. Put the mouse over the model and press A to select everything. Then press M and choose By Distance again. If it still says 0, no doubles are left and you can go on."
       },
       {
-        "problem": "You pressed M and a menu about collections opened.",
+        "problem": "You pressed M and a menu called Move to Collection opened.",
         "fix": "You are in Object Mode, where M moves whole objects between collections. Press Esc to close the menu. Press Tab to enter Edit Mode, press A to select everything and press M again."
       },
       {
@@ -19603,7 +19607,7 @@
       },
       {
         "problem": "By Distance took corners away that should have stayed, and the model looks crumpled.",
-        "fix": "Merge Distance is too large, so points that belong apart were merged. Press Ctrl + Z once. Press M, choose By Distance and look at the panel called Merge by Distance at the bottom left of the viewport. Double-click the Merge Distance field there, type 0.0001 and press Enter."
+        "fix": "Merge Distance is too large, so points that belong apart were merged. Press Ctrl + Z once. Press M, choose By Distance and look at the panel called Merge by Distance at the bottom left of the viewport. Click the middle of the number beside Merge Distance, type 0.0001 and press Enter."
       },
       {
         "problem": "You pressed Shift + N, and some faces are still red.",
@@ -19634,7 +19638,7 @@
         "fix": "That is a loose part. A tool or a delete often leaves one behind. Press A to select everything and choose Mesh > Clean Up > Delete Loose. It removes only points and edges that no face uses."
       }
     ],
-    "exercise": "Now repair the bowl, without step-by-step help. It still stands beside your stand, so click it in Object Mode.\nIt has the same three kinds of fault, in other places:\n- double points\n- faces that look inwards\n- a face with more than four corners\nRepair all three. Look inside the bowl too: you can turn the view in Blender again, with the middle mouse button.\nDon't delete or move any part of the bowl. If you resize it in Object Mode, apply the scale. Name the object Bowl.",
+    "exercise": "Now repair the bowl, without step-by-step help. It still stands to the right of your stand, just out of view. Zoom out with the mouse wheel until you see it, and click it in Object Mode.\nIt has the same three kinds of fault, in other places:\n- double points\n- faces that look inwards\n- a face with more than four corners\nRepair all three. Look inside the bowl too: you can turn the view in Blender again, with the middle mouse button.\nDon't delete or move any part of the bowl. If you resize it in Object Mode, apply the scale. Name the object Bowl.",
     "exerciseModel": "bowl",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -20045,7 +20049,7 @@
       },
       {
         "id": "s9",
-        "text": "Cut the stem into three parts. Put the mouse over an upright edge of the stem and make a loop cut with 2 cuts. End it with a right click, so that the cuts stay even. Stuck? Lesson 2-05, loop cut.",
+        "text": "Cut the stem into three parts. Put the mouse over an upright edge of the stem and make a loop cut with 2 cuts. Click once, then right-click, so that the cuts stay even. Stuck? Lesson 2-05, loop cut.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "cuts",
@@ -40602,7 +40606,7 @@
         "active": "key",
         "render": {
           "file": "key_down.webp",
-          "label": "A pool of light on the floor at the left. The brazier is almost black"
+          "label": "Light on the floor at the left and a little on the brazier. The paper behind it is almost black"
         },
         "panel": {
           "tab": "Data",
@@ -40634,7 +40638,7 @@
       },
       {
         "id": "s9",
-        "text": "Turn the lamp to the brazier. In the Item tab, set:\n- Rotation: X 55, Y 0, Z -45\nOne side of the brazier is light now and one is black. That difference shows its shape. Press Numpad 0 to see the lamp itself. The line on it shows where it points. Press Numpad 0 again to go back.",
+        "text": "Turn the lamp to the brazier. In the Item tab, set:\n- Rotation: X 55, Y 0, Z -45\nOne side of the brazier is brighter now, and one stays black. That difference shows its shape. Press Numpad 0 to see the lamp itself. The line on it shows where it points. Press Numpad 0 again to go back.",
         "menu": "View > Sidebar > Item",
         "model": "key",
         "mode": "object",
@@ -40865,7 +40869,7 @@
       },
       {
         "id": "s18",
-        "text": "Now add some color. Click Key in the Outliner. In the Data tab, tick Temperature and set it to 4000. That is a warm light, like a lamp in a room. A lower number is more orange.",
+        "text": "Now add some color. Click Key in the Outliner. Can't see it? Roll the mouse wheel over the Outliner. In the Data tab, tick Temperature and set it to 4000. That is a warm light, like a lamp in a room. A lower number is more orange.",
         "menu": "Data tab > Light > Temperature",
         "model": "lit",
         "mode": "object",
@@ -41192,7 +41196,7 @@
       },
       {
         "problem": "F12 shows a black picture, but the viewport is fine.",
-        "fix": "A lamp can be off for renders only. In the Outliner, look for a small camera icon with a cross on the line of the lamp and click it. If there are no camera icons, open the funnel at the top right of the Outliner and click the camera there."
+        "fix": "A lamp can be off for renders only. In the Outliner, every line has a small camera at the right. If the camera of the lamp is only an outline, click it to fill it. If there are no cameras, click the small arrow to the right of the search field of the Outliner. Then click the camera at the top of that menu."
       }
     ],
     "exercise": "Now make it night. Go on in the same file, with the same three lamps and their names.\n- Key is the moon: it stands on the right side of the camera, and it is cold and blue.\n- Fill is a fire: it stands on the left, it is warm, and it is much weaker than the moon.\n- Rim stays behind the brazier.\nIf the file is gone, make a new one, delete everything, load the starter file and set the Strength of the world to 0. Then add the three lamps again, as in the steps.",
@@ -41250,7 +41254,7 @@
         "label": "The key light points at the brazier",
         "light": "Key",
         "on": "Brazier",
-        "hint": "Click Key in the Outliner. In the Item tab, set Rotation X to 55, Y to 0 and Z to 45. Or press Shift + T with the mouse over the brazier and click it."
+        "hint": "Click Key in the Outliner. In the Item tab, set Rotation X to 55, Y to 0 and Z to 45. Or put the mouse beside the brazier, press Shift + T, move the mouse onto the brazier and click."
       },
       {
         "rule": "light_bright",
@@ -41300,7 +41304,7 @@
         "label": "The fill light points at the brazier",
         "light": "Fill",
         "on": "Brazier",
-        "hint": "Click Fill in the Outliner. In the Item tab, set Rotation X to 75, Y to 0 and Z to -50. Or press Shift + T with the mouse over the brazier and click it."
+        "hint": "Click Fill in the Outliner. In the Item tab, set Rotation X to 75, Y to 0 and Z to -50. Or put the mouse beside the brazier, press Shift + T, move the mouse onto the brazier and click."
       },
       {
         "rule": "light_weaker",
@@ -41488,7 +41492,7 @@
       },
       {
         "id": "s2",
-        "text": "Add a camera. It appears in the middle of the floor and looks in the same direction as you do now. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
+        "text": "Add a camera. It appears in the middle of the floor and looks in the same direction as you do now. You see only an orange dot, because the foot of the brazier hides the camera.",
         "key": "Shift + A",
         "menu": "Add > Camera",
         "model": "new",
@@ -41512,7 +41516,7 @@
       },
       {
         "id": "s4",
-        "text": "The camera is still selected. In the Item tab, set:\n- Location: X 2, Y -3.6, Z 1.8\nNow it stands in front of the brazier, a bit to the right and higher.",
+        "text": "The camera is still selected. In the Item tab, set:\n- Location: X 2, Y -3.6, Z 1.8\nNow it stands in front of the brazier, a bit to the right and higher. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
         "key": "N",
         "menu": "View > Sidebar > Item",
         "model": "placed",
@@ -41551,9 +41555,9 @@
       },
       {
         "id": "s7",
-        "text": "You can also fly the camera by hand. In the sidebar, click the View tab. Under Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you.",
+        "text": "You can also fly the camera by hand. In the sidebar, click the View tab. Under View Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you.",
         "key": "N",
-        "menu": "View > Sidebar > View > Lock",
+        "menu": "View > Sidebar > View > View Lock",
         "model": "aimed",
         "mode": "object",
         "select": [
@@ -42507,7 +42511,7 @@
       },
       {
         "id": "s13",
-        "text": "Now the background is black. In the Render tab, open Film and tick Transparent. Press F12. Small gray squares show where the picture is empty. In a shop or a game, you see the page behind it there.",
+        "text": "A render would be black there now. In the Render tab, open Film and tick Transparent. Press F12. Small gray squares show where the picture is empty. In a shop or a game, you see the page behind it there.",
         "key": "F12",
         "menu": "Render > Render Image",
         "model": "start",
@@ -42621,8 +42625,8 @@
         "fix": "There are two parts under Sampling. Viewport is for the 3D view, and Render is for F12. For the picture you save, only Render counts."
       },
       {
-        "problem": "Device is gray, so you can't choose GPU Compute.",
-        "fix": "First choose your card in Edit > Preferences > System, under Cycles Render Devices. If it is not in the list, update the driver of the card. Or stay with CPU."
+        "problem": "You chose GPU Compute, and Device turned gray.",
+        "fix": "Blender knows no graphics card, so it still renders with the processor. Choose your card in Edit > Preferences > System, under Cycles Render Devices. If it is not in the list, update the driver of the card. Or set Device back to CPU."
       },
       {
         "problem": "The saved picture has a black background.",
@@ -43556,7 +43560,7 @@
         "fix": "The percentage under Resolution is still at 50 from the test. Set it to 100, press F12 and save again."
       }
     ],
-    "exercise": "Now make a picture of your own. You can change the one you made with the plan. Choose another mood first: an evening sun, a cold morning, a blacksmith's shop.\nThese things must be true:\n- The brazier is the subject: all of it is on the picture, it is sharp, and nothing stands in front of it.\n- The lens is 50 to 135 mm.\n- Three lamps named Key, Fill and Rim light it, and no other lamp does.\n- The picture is 1080 x 1350, made with Cycles and Denoise.\n- It is saved as a .png beside the Blender file.\nThe rest is up to you: the angle, the colors, how dark it is, and what else stands there.\nDo you want to show the brazier you painted in lesson 3-08? Open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and keep yours. Delete one of the two crates, too.",
+    "exercise": "Now make a picture of your own. You can change the one you made with the plan. Choose another mood first: an evening sun, a cold morning, a blacksmith's shop.\nThese things must be true:\n- The brazier is the subject: all of it is on the picture, it is sharp, and nothing stands in front of it.\n- The lens is 50 to 135 mm.\n- Three lamps named Key, Fill and Rim light it, and no other lamp does.\n- The picture is 1080 x 1350, made with Cycles and Denoise.\n- It is saved as a .png beside the Blender file.\nThe rest is up to you: the angle, the colors, how dark it is, and what else stands there.\nDo you want to show the brazier you painted in lesson 3-08? Open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and keep yours. Delete your old Crate too, and keep Crate.001: it stands in the right place for the picture.",
     "exerciseModel": "own",
     "exerciseRender": {
       "file": "own.webp",
@@ -43635,7 +43639,7 @@
         "label": "The key light points at the brazier",
         "light": "Key",
         "on": "Brazier",
-        "hint": "Click Key in the Outliner. With the mouse over the brazier, press Shift + T and click the brazier."
+        "hint": "Click Key in the Outliner. Put the mouse beside the brazier, press Shift + T, move the mouse onto the brazier and click."
       },
       {
         "rule": "light_bright",
@@ -43657,7 +43661,7 @@
         "label": "The fill light points at the brazier",
         "light": "Fill",
         "on": "Brazier",
-        "hint": "Click Fill in the Outliner. With the mouse over the brazier, press Shift + T and click the brazier."
+        "hint": "Click Fill in the Outliner. Put the mouse beside the brazier, press Shift + T, move the mouse onto the brazier and click."
       },
       {
         "rule": "light_weaker",
@@ -43696,7 +43700,7 @@
         "label": "The rim light points at the brazier",
         "light": "Rim",
         "on": "Brazier",
-        "hint": "Click Rim in the Outliner. With the mouse over the brazier, press Shift + T and click the brazier."
+        "hint": "Click Rim in the Outliner. Put the mouse beside the brazier, press Shift + T, move the mouse onto the brazier and click."
       },
       {
         "rule": "only_lights",
@@ -43766,7 +43770,7 @@
     "hints": [
       "Say in one sentence what the picture is about. Then go in this order: camera, key, fill, rim, blur. Look at the picture after each one, and don't start the next before you like it.",
       "The mood comes from the key light most of all. A low, warm and small lamp is an evening sun. A high, cold and large lamp is a gray morning. If you move the camera to the other side, the lamps must move too, because left, right and behind are as the camera sees them.",
-      "For an evening sun, start from the plan. Camera: Location -2.6, -3.7 and 1.1, then Rotation 84, 0 and -35. Key: Location 1.8, -2.4 and 1.6, Power 160 W, Size 0.4 m, Temperature 2800. Fill: Location -2.4, -2 and 2, Power 20 W, Temperature 10000. Rim: Location 0.6, 2.4 and 2.6, Power 160 W, Temperature 6500. Turn each lamp to the brazier: click it in the Outliner, press Shift + T with the mouse over the brazier and click the brazier. Then save, render and save the picture."
+      "For an evening sun, start from the plan. Camera: Location -2.6, -3.7 and 1.1, then Rotation 84, 0 and -35. Key: Location 1.8, -2.4 and 1.6, Power 160 W, Size 0.4 m, Temperature 2800. Fill: Location -2.4, -2 and 2, Power 20 W, Temperature 10000. Rim: Location 0.6, 2.4 and 2.6, Power 160 W, Temperature 6500. Turn each lamp to the brazier: click it in the Outliner, put the mouse beside the brazier, press Shift + T, move the mouse onto the brazier and click. Then save, render and save the picture."
     ],
     "cards": [
       {

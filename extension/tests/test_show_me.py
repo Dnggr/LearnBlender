@@ -838,6 +838,25 @@ class ViewportTests(ShowMeCase):
             bpy.context.space_data.lock_camera = False
         self.assertEqual(tuple(eye.location), (0, 0, 0))
 
+    def test_who_looks_through_the_camera_stays_there(self):
+        eye = scenes.add_object("Eye", bpy.data.cameras.new("Eye"))
+        eye.location, eye.rotation_euler = (0, -2, 0.2), (math.radians(100), 0, 0)
+        bpy.context.scene.camera = eye
+        bpy.context.view_layer.update()
+        check = {"rule": "camera_raised", "name": NAME, "at_least": 40, "at_most": 60}
+        with in_viewport("UI"):
+            view().view_perspective = "CAMERA"
+            self.press(check)
+            self.assert_objects("Eye")
+            self.assertEqual(view().view_perspective, "CAMERA")
+            # From anywhere else the view goes to the camera, and to any other thing also from there.
+            self.press(NGONS)
+            self.assertEqual(view().view_perspective, "PERSP")
+            bpy.ops.object.mode_set(mode="OBJECT")
+            view().view_location = (50, 50, 50)
+            self.press(check)
+        self.assertLess((view().view_location - eye.location).length, 2)
+
     def test_local_view(self):
         other = scenes.make_box(name="Other")
         bpy.context.view_layer.objects.active = other

@@ -961,7 +961,7 @@ def prove_steps(lesson):
     lines.step(3, lambda: delete_object(drum)).step(4, lambda: select_only(section)).step(5).step(6)
     lines.step(7, lambda: add_array(section)).step(8).step(9, typed(9, "Offset", vector=True))
     lines.step(10, lambda: set_fields(section, Offset_Method="Offset")).step(11, typed(11, "Translation", vector=True))
-    lines.step(12, typed(12, "Count")).step(13).step(14).step(15).step(16, lambda: choose(post_top)).step(17).step(18)
+    lines.step(12, typed(12, "Count")).step(13).step(14).step(15).step(16, after=lambda: choose(post_top)).step(17).step(18)
     lines.step(19, lambda: set_fields(section, Merge=True)).step(20, lambda: apply_array(section)).step(21)
     return lines.step(22, fill).step(23).step(24).all_after(2).line()
 
