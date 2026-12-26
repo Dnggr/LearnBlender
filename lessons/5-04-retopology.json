@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "A sculpt looks good, but a game can't use it. This arm alone has over a thousand faces, and they run in all directions. So you lay a new, light mesh over it. That is called retopology. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the arm, and beside it a leg for Your turn.",
+      "text": "A sculpt looks good, but a game can't use it: this arm has over a thousand faces. So you lay a new, light mesh over it. That is called retopology.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the arm, and a leg for Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "clay",
@@ -22,7 +22,7 @@
     },
     {
       "id": "s2",
-      "text": "In Object Mode, press Shift + A, then choose Mesh and Circle. The panel Add Circle appears at the bottom left. Click its name if it is closed. Set Vertices to 8, Radius to 0.11 and Location Z to 0.7. Eight points are enough for an arm in a game.",
+      "text": "In Object Mode, press Shift + A, then choose Mesh and Circle. In the panel Add Circle at the bottom left, set:\n- Vertices to 8\n- Radius to 0.11\n- Location Z to 0.7\nIs the panel closed? Click its name. Eight points are enough for an arm in a game.",
       "key": "Shift + A",
       "menu": "Add > Mesh > Circle",
       "model": "circle",
@@ -64,7 +64,7 @@
     },
     {
       "id": "s6",
-      "text": "Set Snap Mode to Above Surface and Offset to 0.012 m. Now the circle stays just above the arm, so the clay does not hide it.",
+      "text": "The circle must stay just above the arm, so that the clay does not hide it:\n- Set Snap Mode to Above Surface.\n- Set Offset to 0.012 m.",
       "model": "snug",
       "mode": "object",
       "active": "arm_mesh",
@@ -74,7 +74,7 @@
     },
     {
       "id": "s7",
-      "text": "Press Tab for Edit Mode. Press 1 for vertex select, then A to select the circle. In face select, the next steps would make no faces.",
+      "text": "Get the circle ready:\n- Press Tab for Edit Mode.\n- Press 1 for vertex select. In face select, the next steps would make no faces.\n- Press A to select the circle.",
       "key": "Tab, 1, A",
       "model": "snug",
       "mode": "edit",
@@ -96,7 +96,7 @@
     },
     {
       "id": "s9",
-      "text": "Move the mouse over the viewport. Press E, then Z, type -0.12 and press Enter. A band of eight faces lies on the arm. Each has four corners. The new ring at its lower end is selected.",
+      "text": "Move the mouse over the viewport. Press E, then Z, type -0.12 and press Enter. A band of eight faces lies on the arm. The new ring at its lower end is selected.",
       "key": "E, Z",
       "menu": "Mesh > Extrude > Extrude Edges",
       "model": "two",
@@ -108,7 +108,7 @@
     },
     {
       "id": "s10",
-      "text": "Press E, then Z, type -0.13 and press Enter. The arm is thinner here, so press S, type 0.8 and press Enter. The modifier does the exact fit. You only have to be near. Where nothing bends, long faces are fine.",
+      "text": "Make the next ring. The arm is thinner there:\n- Press E, Z, -0.13 and Enter.\n- Press S, 0.8 and Enter.\nThe modifier does the exact fit. You only have to be near.",
       "key": "E, Z, S",
       "menu": "Mesh > Extrude > Extrude Edges",
       "model": "three",
@@ -132,7 +132,7 @@
     },
     {
       "id": "s12",
-      "text": "Press E, then Z, type -0.03 and press Enter. Press E, then Z, type -0.03 and press Enter once more. With only one ring, the elbow would get flat like a bent straw.",
+      "text": "Make the other two rings of the elbow:\n- Press E, Z, -0.03 and Enter.\n- Press E, Z, -0.03 and Enter once more.\nWith only one ring, the elbow would get flat like a bent straw.",
       "key": "E, Z",
       "menu": "Mesh > Extrude > Extrude Edges",
       "model": "elbow",
@@ -156,7 +156,7 @@
     },
     {
       "id": "s14",
-      "text": "Press E, then Z, type -0.14 and press Enter. Press S, type 0.6 and press Enter. This is the wrist. The arm is ready: 56 faces in place of more than a thousand.",
+      "text": "Now the wrist:\n- Press E, Z, -0.14 and Enter.\n- Press S, 0.6 and Enter.\nThe arm is ready: 56 faces in place of more than a thousand.",
       "key": "E, Z, S",
       "menu": "Mesh > Extrude > Extrude Edges",
       "model": "arm",
@@ -168,7 +168,7 @@
     },
     {
       "id": "s15",
-      "text": "Press Alt + A to select nothing. Turn the view and look for bad places. A ring must lie across the arm, like a bracelet. Clay that looks through the middle of a long face does no harm, because only the points must fit.",
+      "text": "Press Alt + A to select nothing. Turn the view and look for bad places. A ring must lie across the arm, like a bracelet. Clay that looks through the middle of a long face does no harm.",
       "key": "Alt + A",
       "model": "arm",
       "mode": "edit",
