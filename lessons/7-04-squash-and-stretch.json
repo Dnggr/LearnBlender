@@ -271,6 +271,17 @@
       "step": "s3"
     },
     {
+      "id": "small",
+      "label": "Too small",
+      "at": [0.2825, -0.4894, 0.28],
+      "models": ["low"],
+      "faces": ["slime"],
+      "how": "It is lower and not wider, so it lost almost a third of its size. A soft body does not do that.",
+      "key": "S, Z",
+      "menu": "Object > Transform > Scale",
+      "step": "s2"
+    },
+    {
       "id": "long",
       "label": "Long body",
       "at": [0.4404, -0.2543, 0.5],

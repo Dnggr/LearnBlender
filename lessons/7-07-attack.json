@@ -239,7 +239,7 @@
       "id": "foot",
       "label": "Front foot",
       "at": [0.1546, -0.6686, 0.097],
-      "models": ["strike_legs", "strike_body", "strike_arm", "strike"],
+      "models": ["strike_legs", "strike_body", "strike_arm", "strike", "follow_body"],
       "faces": ["leather"],
       "how": "The whole body goes into the blow. A fighter that stands still and waves an arm hurts nobody.",
       "key": "G, Y",

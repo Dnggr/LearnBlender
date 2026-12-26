@@ -232,6 +232,15 @@
   ],
   "hotspots": [
     {
+      "id": "guard",
+      "label": "Guard",
+      "at": [-0.0752, -0.0858, 1.1045],
+      "models": ["guard"],
+      "faces": ["shirt"],
+      "how": "This is the first pose of the Idle. A new clip begins only when the rig plays nothing, so the Idle must go from the rig first.",
+      "step": "s2"
+    },
+    {
       "id": "heel",
       "label": "Heel",
       "at": [0.1472, -0.4724, 0.1856],
@@ -317,6 +326,17 @@
       "step": "s16"
     },
     {
+      "id": "knee_right",
+      "label": "Bent right knee",
+      "at": [-0.1235, -0.3142, 0.5054],
+      "models": ["other_down"],
+      "faces": ["trousers"],
+      "how": "The same pose as at frame 4, for the other leg. The weight falls on the right leg now.",
+      "key": "Shift + Ctrl + V",
+      "menu": "Pose > Paste Pose Flipped",
+      "step": "s19"
+    },
+    {
       "id": "push",
       "label": "Hips",
       "at": [-0.0582, -0.3127, 0.6628],
@@ -341,8 +361,8 @@
     {
       "id": "boot",
       "label": "Boot",
-      "at": [0.1472, -0.1964, 0.097],
-      "models": ["rest"],
+      "at": [-0.1472, -0.1964, 0.097],
+      "models": ["rest", "front_foot"],
       "faces": ["leather"],
       "how": "You will move only the handles Foot IK.L and Foot IK.R. The legs follow.",
       "step": "s3"
