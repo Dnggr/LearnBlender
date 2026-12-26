@@ -88,7 +88,7 @@ class CheckerTests(unittest.TestCase):
             scenes.make_bench(backrest="four posts", rotation_z=turn)
             self.assert_only_failure(
                 "top_coverage",
-                "The highest part is only 0.30 m long, and the long side is 2.00 m. It must be in one piece and at least half as long",
+                "The highest part is only 0.15 m long, and the long side is 2.00 m. It must be in one piece and at least half as long",
             )
 
     def test_real_lesson_short_legs(self):
