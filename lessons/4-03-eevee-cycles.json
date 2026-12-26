@@ -67,7 +67,7 @@
     },
     {
       "id": "s4",
-      "text": "Why? Open the Render tab in the Properties editor. Its icon looks like the back of a camera. The field Render Engine says EEVEE. An engine is the part of Blender that turns a scene into a picture. EEVEE works like a game engine: it is very fast, but it takes short cuts. One of them: a glowing surface gives no light to the things around it.",
+      "text": "Why? Open the Render tab in the Properties editor. Its icon is the back of a camera. Render Engine says EEVEE. An engine is the part of Blender that turns a scene into a picture. EEVEE works like a game engine: very fast, but with short cuts. In it, a glowing surface gives no light to the things around it.",
       "menu": "Render tab > Render Engine",
       "model": "start",
       "mode": "object",
@@ -105,7 +105,7 @@
     },
     {
       "id": "s6",
-      "text": "Each ray that goes through a point of the picture is one sample. More samples make less grain and take more time. A new file allows 4096 samples for a render, and that can take very long. In the Render tab, find the part Render under Sampling. Set Max Samples to 128. The view does not change: this number only counts when you render with F12.",
+      "text": "Each ray that goes through a point of the picture is one sample. More samples make less grain and take more time. A new file allows 4096, and that can take very long. In the Render tab, under Sampling > Render, set Max Samples to 128. The view does not change: this number only counts when you render with F12.",
       "menu": "Render tab > Sampling > Render > Max Samples",
       "model": "start",
       "mode": "object",
@@ -208,7 +208,7 @@
     },
     {
       "id": "s10",
-      "text": "EEVEE can do more, too. Set Render Engine back to EEVEE. In the Render tab, tick Raytracing. Now the embers light the bowl a little. EEVEE only knows what is on the picture, so the light is weaker and less right than with Cycles. But it is there at once.",
+      "text": "EEVEE can do more, too. In the Render tab, set:\n- Render Engine: EEVEE\n- Raytracing: tick it\nNow the embers light the bowl a little. EEVEE only knows what is on the picture, so the light is weaker and less right than with Cycles. But it is there at once.",
       "menu": "Render tab > Raytracing",
       "model": "start",
       "mode": "object",
@@ -248,7 +248,18 @@
       "text": "A shop wants its props without a background. Click Backdrop in the Outliner. Click the Object tab, the orange square, and open Visibility. Beside Show In, take the tick away from Renders. The backdrop stays in the viewport, but a render leaves it out.",
       "menu": "Object tab > Visibility > Renders",
       "model": "start",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Object",
+        "point": true,
+        "rows": [
+          { "header": "Visibility" },
+          { "more": true },
+          { "label": "Show In", "tick": true, "name": "Viewports" },
+          { "tick": false, "name": "Renders", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s13",

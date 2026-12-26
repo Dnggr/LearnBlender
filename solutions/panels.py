@@ -165,9 +165,9 @@ class Layout:
         if line:
             line._now = row
 
-    def prop(self, owner, name, text=None, icon="NONE", expand=False, toggle=False, icon_only=False, **_rest):
+    def prop(self, owner, name, text=None, icon="NONE", expand=False, toggle=False, icon_only=False, invert_checkbox=False, **_rest):
         prop = owner.bl_rna.properties[name]
-        value = getattr(owner, name)
+        value = not getattr(owner, name) if invert_checkbox else getattr(owner, name)
         label = prop.name if text is None else text
         if icon_only or (icon != "NONE" and not label):
             return  # only a small icon at the end of a row
@@ -494,6 +494,7 @@ def _scripted(tab, open_panels, rows):
         material_slot=obj.material_slots[obj.active_material_index] if obj and obj.material_slots else None,
         mesh=data if obj and obj.type == "MESH" else None,
     )
+    seen.path_resolve = lambda path: getattr(seen, path)  # how Custom Properties finds what it is about
     panels = sorted((panel for panel in bpy.types.Panel.__subclasses__() if getattr(panel, "bl_space_type", "") == "PROPERTIES"), key=_place)
 
     def shows(panel):
