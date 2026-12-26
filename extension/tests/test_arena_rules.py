@@ -2,6 +2,7 @@
 
 import math
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -352,6 +353,17 @@ class ArenaRuleTests(unittest.TestCase):
         # The model of the stone counts too, and so does each copy.
         self.check("arena_triangles", at_most=1004 + tube + 21 * 12)
         self.check("arena_triangles", f'The scene has {1004 + tube + 252} triangles, needs {1003 + tube + 252} or fewer. "Ground" alone has 1040', {GROUND}, at_most=1003 + tube + 252)
+
+    def test_a_huge_sculpt_is_fast(self):
+        """What has more faces than MOST counts as its box, so its points are not read one by one."""
+        arena()
+        bm = bmesh.new()
+        bmesh.ops.create_grid(bm, x_segments=1200, y_segments=1200, size=0.5)
+        scenes._placed(bm, "Sculpt", (1, 1, 1))
+        bpy.context.view_layer.update()
+        start = time.perf_counter()
+        self.check("arena_free", '"Sculpt" stands in the middle', {"Sculpt"}, modes=("OBJECT",), ground=GROUND, radius=4)
+        self.assertLess(time.perf_counter() - start, 1.5)
 
     def test_fbx(self):
         arena()

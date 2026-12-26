@@ -1,6 +1,7 @@
 """Tests of the rule about a hand that was joined to an arm."""
 
 import math
+import time
 import unittest
 
 import bmesh
@@ -105,6 +106,21 @@ class JoinRuleTests(unittest.TestCase):
         obj = body(twist=math.pi)
         place = self.check("The thumb of the right hand is at the back")
         self.assertTrue(all(obj.data.vertices[number].co.x < -0.6 for number in place.parts))
+
+
+    def test_a_dense_body_is_fast(self):
+        """Every point of one hand was compared with every point of the other arm."""
+        obj = body(cuts=20)
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        for side in (1, -1):
+            made = bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Translation((0.53 * side, 0, 1.1)) @ Matrix.Diagonal((0.12, 0.08, 0.08, 1)))
+            bmesh.ops.subdivide_edges(bm, edges=list({edge for vert in made["verts"] for edge in vert.link_edges}), cuts=60, use_grid_fill=True)
+        bm.to_mesh(obj.data)
+        bm.free()
+        start = time.perf_counter()
+        self.check()
+        self.assertLess(time.perf_counter() - start, 5)
 
 
 if __name__ == "__main__":

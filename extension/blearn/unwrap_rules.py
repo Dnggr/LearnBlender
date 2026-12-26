@@ -3,6 +3,7 @@
 from math import ceil, sqrt
 
 from mathutils import Vector
+from mathutils.kdtree import KDTree
 
 from . import rules
 from .places import Fault, mesh_at
@@ -70,7 +71,7 @@ def uv_margin(context, name: str, at_least: float = 0.002) -> Result:
             return failure
         hidden = rules._without_room(bm, uvs).union(*_doubles(bm, uvs))
         joined = rules._joined_edges(bm, uvs)
-        cells, step = {}, at_least / 2
+        cells, lines, step = {}, {}, at_least / 2
         near, owner = set(), {face: number for number, piece in enumerate(rules._uv_pieces(bm, joined)) for face in piece}
         for face, corners in uvs.items():
             if face in hidden:
@@ -78,18 +79,27 @@ def uv_margin(context, name: str, at_least: float = 0.002) -> Result:
             for edge, start, end in zip((loop.edge for loop in face.loops), corners, (*corners[1:], corners[0])):
                 if edge in joined:
                     continue
+                # Reset lays the faces on one pile. A line that is there already is not measured again.
+                line = frozenset((round(at.x, 6), round(at.y, 6)) for at in (start, end))
+                first = lines.setdefault(line, face)
+                if first is not face:
+                    if owner[first] != owner[face]:
+                        near |= {first, face}
+                    continue
                 count = min(2000, max(1, ceil((end - start).length / step)))
                 for part in range(count):
                     at = start.lerp(end, part / count)
                     cells.setdefault((int(at.x // at_least), int(at.y // at_least)), []).append((at, owner[face], face))
         for (column, row), points in cells.items():
-            around = [point for across, up in ((0, 0), (0, 1), (1, -1), (1, 0), (1, 1)) for point in cells.get((column + across, row + up), ())]
+            points = [point for point in points if point[2] not in near]  # one neighbor is enough
+            if not points:
+                continue
+            around = [point for across in (-1, 0, 1) for up in (-1, 0, 1) for point in cells.get((column + across, row + up), ())]
             if len({piece for _at, piece, _face in around}) < 2:
                 continue
             for at, piece, face in points:
-                for other, its_piece, its_face in around:
-                    if piece != its_piece and (at - other).length < 0.9 * at_least:
-                        near |= {face, its_face}
+                if face not in near and any(piece != its_piece and (at - other).length < 0.9 * at_least for other, its_piece, _its_face in around):
+                    near.add(face)
         if near:
             return Fault("Two pieces of the UV map nearly touch, so the color of one would show on the edge of the other", mesh_at(obj, bm, near))
         return OK
@@ -115,17 +125,16 @@ def _middle(found: list) -> float:
 
 def _doubles(bm, uvs: dict) -> list[list]:
     """The pieces that lie on the piece that is their mirror image from left to right, each face on its twin. One of each two."""
-    middles = {face: face.calc_center_median() for face in bm.faces}
-    by_place = {}
-    for face, middle in middles.items():
-        by_place.setdefault(tuple(round(value / TWIN) for value in middle), []).append(face)
+    faces = list(bm.faces)
+    middles = {face: face.calc_center_median() for face in faces}
+    tree = KDTree(len(faces))
+    for number, face in enumerate(faces):
+        tree.insert(middles[face], number)
+    tree.balance()
 
     def twin(face):
-        wanted = Vector((-middles[face].x, middles[face].y, middles[face].z))
-        cell = [round(value / TWIN) for value in wanted]
-        around = [(cell[0] + x, cell[1] + y, cell[2] + z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1)]
-        near = [other for place in around for other in by_place.get(place, ()) if (middles[other] - wanted).length <= TWIN]
-        return min(near, key=lambda other: (middles[other] - wanted).length, default=None)
+        _middle, number, off = tree.find((-middles[face].x, middles[face].y, middles[face].z))
+        return faces[number] if off <= TWIN else None
 
     pieces = _pieces(bm, uvs)
     owner = {face: number for number, piece in enumerate(pieces) for face in piece}

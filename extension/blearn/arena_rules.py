@@ -78,14 +78,19 @@ def _thing(context, obj) -> _Thing | None:
     if mesh is None or not mesh.polygons:
         return None
     try:
+        if len(mesh.polygons) > MOST:
+            places = node_rules._world(obj.matrix_world, node_rules._places(mesh))
+            return _as_box(obj, Vector(places.min(axis=0)), Vector(places.max(axis=0)))
         points = [obj.matrix_world @ vert.co for vert in mesh.vertices]
         faces = [tuple(face.vertices) for face in mesh.polygons]
     finally:
         shown.to_mesh_clear()
-    low, high = _box([points[number] for face in faces for number in face] if len(faces) <= MOST else points)
-    if len(faces) > MOST:
-        points = [Vector((x, y, z)) for z in (low.z, high.z) for x, y in ((low.x, low.y), (high.x, low.y), (high.x, high.y), (low.x, high.y))]
-        faces = [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+    return _Thing(obj, points, faces, BVHTree.FromPolygons(points, faces), *_box([points[number] for face in faces for number in face]))
+
+
+def _as_box(obj, low: Vector, high: Vector) -> _Thing:
+    points = [Vector((x, y, z)) for z in (low.z, high.z) for x, y in ((low.x, low.y), (high.x, low.y), (high.x, high.y), (low.x, high.y))]
+    faces = [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
     return _Thing(obj, points, faces, BVHTree.FromPolygons(points, faces), low, high)
 
 

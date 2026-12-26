@@ -5960,7 +5960,12 @@ def camera_active(context, camera: str | None = None) -> Result:
 
 def _active_camera(context) -> tuple:
     ok, detail = camera_active(context)
-    return (context.scene.camera, "") if ok else (None, detail)
+    if not ok:
+        return None, detail
+    camera = context.scene.camera
+    if min(map(abs, camera.matrix_world.to_scale())) < 1e-6:
+        return None, f'"{camera.name}" is flat, because a Scale is 0. Set it to 1'
+    return camera, ""
 
 
 def camera_lens(context, at_least: float, at_most: float) -> Result:

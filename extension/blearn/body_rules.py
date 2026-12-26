@@ -33,14 +33,19 @@ def sticks_out_both(context, name: str, by: float) -> Result:
     return Fault(f"Nothing sticks out clearly to {where}, seen with Numpad 1", objects_at(obj))
 
 
-def _points(obj, bm):
-    """The points of a mesh in the world, and more along its edges, for a box has none between its ends."""
-    for vert in bm.verts:
-        yield obj.matrix_world @ vert.co
+def _points(obj, bm) -> list[Vector]:
+    """The points of a mesh in the world, and more along its long edges, for a box has none between its ends."""
+    places = rules._in_world(obj, bm)
+    points = list(places.values())
+    # A sculpt has a million edges, and none of them is longer than this.
+    short = 0.01 * max(max(point[axis] for point in points) - min(point[axis] for point in points) for axis in range(3))
     for edge in bm.edges:
-        one, other = (obj.matrix_world @ vert.co for vert in edge.verts)
-        for step in range(1, 8):
-            yield one.lerp(other, step / 8)
+        if not edge.link_faces:
+            continue
+        one, other = (places[vert] for vert in edge.verts)
+        if (other - one).length > short:
+            points += [one.lerp(other, step / 8) for step in range(1, 8)]
+    return points
 
 
 def feet_to_front(context, name: str) -> Result:
@@ -48,7 +53,7 @@ def feet_to_front(context, name: str) -> Result:
     with rules._open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        points = list(_points(obj, bm))
+        points = _points(obj, bm)
     low, high = (pick(point.z for point in points) for pick in (min, max))
     height = high - low
     if height < 1e-6:

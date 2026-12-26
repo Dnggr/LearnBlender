@@ -1,6 +1,7 @@
 """Tests of the rules about reference pictures and a model that fits their outline."""
 
 import math
+import time
 import unittest
 
 import bmesh
@@ -215,6 +216,19 @@ class ReferenceRuleTests(unittest.TestCase):
         self.vase = vase([(0.2, 0), (0.25, 0.25), (0.3, 0.5), (0.2, 0.75), (0.1, 1)])
         self.vase.modifiers.new("Weld", "WELD")
         self.fits()
+
+    def test_a_dense_model_is_fast(self):
+        """Each edge was held against each of 80 rows and 80 columns."""
+        bm = bmesh.new()
+        bm.from_mesh(self.vase.data)
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=120, use_grid_fill=True)
+        bm.to_mesh(self.vase.data)
+        bm.free()
+        bpy.context.view_layer.update()
+        start = time.perf_counter()
+        for view in FILES:
+            self.fits(view=view)
+        self.assertLess(time.perf_counter() - start, 2.5)
 
     def test_half_a_model_with_a_mirror(self):
         bm = bmesh.new()

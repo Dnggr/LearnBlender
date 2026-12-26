@@ -11,6 +11,7 @@ from functools import lru_cache, wraps
 import bpy
 import numpy
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 from mathutils.geometry import barycentric_transform, closest_point_on_tri
 
 from . import rules
@@ -45,7 +46,7 @@ class _Picture:
         target[:] = self.values.reshape(-1)
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=1)  # one of 4096 pixels takes 256 MB, for as long as Blender is open
 def _read(path: str, _changed: int, _bytes: int) -> _Picture:
     return _Picture(path)
 
@@ -102,14 +103,22 @@ def _names_the_copy(rule):
 def _numbers_at(picture: _Picture, bm, uvs: dict, points: list):
     """Red, green, blue and alpha at each of these points of the surface: the mean of 3 by 3 pixels."""
     width, height = picture.size
-    triangles = []
+    bm.faces.index_update()
+    tree, points = BVHTree.FromBMesh(bm), [Vector(point) for point in points]
+    nearest = [tree.find_nearest(point)[2] for point in points]
+    triangles = {number: [] for number in nearest}
     for loops in bm.calc_loop_triangles():
-        corners = dict(zip(loops[0].face.loops, uvs[loops[0].face]))
-        triangles.append(([loop.vert.co for loop in loops], [corners[loop].to_3d() for loop in loops]))
+        face = loops[0].face
+        if face.index in triangles:
+            corners = dict(zip(face.loops, uvs[face]))
+            triangles[face.index].append(([loop.vert.co for loop in loops], [corners[loop].to_3d() for loop in loops]))
     found = []
-    for point in map(Vector, points):
-        solid, flat = min(triangles, key=lambda one: (closest_point_on_tri(point, *one[0]) - point).length_squared)
-        place = barycentric_transform(closest_point_on_tri(point, *solid), *solid, *flat)
+    for point, number in zip(points, nearest):
+        solid, flat = min(triangles[number], key=lambda one: (closest_point_on_tri(point, *one[0]) - point).length_squared)
+        if (solid[1] - solid[0]).cross(solid[2] - solid[0]).length > 1e-12:
+            place = barycentric_transform(closest_point_on_tri(point, *solid), *solid, *flat)
+        else:  # Extrude and a right click leave faces without an area
+            place = min(zip(solid, flat), key=lambda corner: (corner[0] - point).length_squared)[1]
         column, row = int((place.x % 1) * width), int((place.y % 1) * height)
         near = numpy.ix_([(row + step) % height for step in (-1, 0, 1)], [(column + step) % width for step in (-1, 0, 1)])
         found.append(picture.values[near].mean(axis=(0, 1)))

@@ -727,3 +727,4 @@ Tested:
 - Lesson 10-04 paints the whole fighter in one picture of 2048 pixels. Two agents had each made a short form for pictures on the site; there is one now, `runs`, which can lie over an earlier picture.
 - The panel of the extension stays English in a translated Blender, and lesson 1-01 says how to set Blender to English, because the lessons use the English names.
 - Lesson 10-04 was played: body strokes now go right through the model, so front, sides and back are painted at once. Show me says the right number of Ctrl + Z after painting.
+- A review of the code since the last push to main: a check that hung on an unwrapped model, two that ended in an error, and slow checks on models with many faces are repaired.
