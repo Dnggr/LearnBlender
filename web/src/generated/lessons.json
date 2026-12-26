@@ -53483,7 +53483,7 @@
       },
       {
         "problem": "After Symmetrize, the left leg has lost its rules.",
-        "fix": "The empty right side was copied over your work. Press Ctrl + Z. Select only bones of the left side, with a box around the left leg, and choose Symmetrize again."
+        "fix": "The empty right side was copied over your work. Press Ctrl + Z until you are in Pose Mode again, because in Edit Mode it brings back no rules. Press Tab. Drag a box around the left leg only and choose Symmetrize again."
       },
       {
         "problem": "The knee shakes or jumps in a pose.",
@@ -53546,6 +53546,16 @@
         "source": "Foot IK.R",
         "space": "WORLD",
         "hint": "Click Foot IK.R, hold Shift and click Foot.R. Press Shift + Ctrl + C and choose Copy Rotation. Leave Target and Owner in World Space."
+      },
+      {
+        "rule": "bones_in_place",
+        "label": "Both legs still hang on the hips",
+        "rig": "Rig",
+        "bones": [
+          "Upper Leg.L",
+          "Upper Leg.R"
+        ],
+        "hint": "You moved the leg and not its pole or its handle. In Pose Mode, click that upper leg and press Alt + G. Then click the small pole in front of the knee. If you get the wrong bone, click again."
       },
       {
         "rule": "bone_moved",
@@ -55062,7 +55072,7 @@
       },
       {
         "id": "s19",
-        "text": "Clean the weights:\n- Choose Weights > Limit Total with All Groups and 4.\n- Choose Weights > Normalize All. In the panel in the bottom left corner, turn off Lock Active. Leave Subset at Deform Pose Bones.",
+        "text": "The shield hides the heel. Turn the view and paint the back and the sole of the boot red too.\nThen clean the weights:\n- Choose Weights > Limit Total with All Groups and 4.\n- Choose Weights > Normalize All. In the panel in the bottom left corner, turn off Lock Active. Leave Subset at Deform Pose Bones.",
         "menu": "Weights > Limit Total",
         "model": "red",
         "mode": "weight",
@@ -55456,11 +55466,11 @@
       },
       {
         "problem": "The sword jumps away when you hang it on the hand.",
-        "fix": "The rig was not in the rest pose, or the sword hung on something before. Press Alt + P and choose Clear and Keep Transformation, press A, Alt + G and Alt + R in Pose Mode, and hang it again."
+        "fix": "It hung on a bone before, so it goes back to its old place. Press Ctrl + Z. In Object Mode, click the sword, press Alt + P and choose Clear and Keep Transformation. Then hang it on the hand again."
       },
       {
-        "problem": "Only half of your own fighter follows the bones.",
-        "fix": "The Mirror modifier is still on it. Press Ctrl + Z to a time before you bound it. In Object Mode, open the menu of the modifier and choose Apply."
+        "problem": "The body is bound already, and the Mirror modifier is still on it.",
+        "fix": "You don't have to bind it again. In Object Mode, click the body. In the tab with the blue wrench, open the menu of the Mirror modifier and choose Apply. The right side gets the same weights as the left."
       }
     ],
     "exercise": "Now rig your own fighter from lesson 5-07. If you have none, use the one from the steps.\nOpen your file and save it under a new name. Apply the Mirror modifier and the scale. Load the starter file for the sword and the shield, and delete its fighter: click Fighter.001 in the Outliner and press Delete. The joints are in other places than in the steps, so look for each one.\nThese things must be true:\n- All bones have the names from the steps. Without a flame you need no bone Flame.\n- Both legs have IK, and the face looks at Look.\n- The boots are stiff, and the weights are clean.\n- The sword hangs on Hand.R, and the shield on Lower Arm.L.\n- The fighter has a stance of your own: the hips are at least 5 cm lower, and at least five bones are turned by 10 degrees or more.\nKeep the file for level 7.",
@@ -55479,7 +55489,7 @@
         "types": [
           "ARMATURE"
         ],
-        "hint": "In Object Mode, open the tab with the blue wrench. Open the menu of the Mirror modifier with the small arrow and choose Apply. Do it before you bind the body."
+        "hint": "In Object Mode, open the tab with the blue wrench. Open the menu of the Mirror modifier with the small arrow and choose Apply. You can do it after you bound the body too."
       },
       {
         "rule": "armature_exists",
@@ -55721,6 +55731,16 @@
         ],
         "degrees": 5,
         "hint": "Head needs a Damped Track with the bone Look as its target. If the top of the head points at it, change Track Axis to -Z in the Bone Constraints tab. If the back of the head points at it, press A and Shift + N in Edit Mode and choose Global +Y Axis."
+      },
+      {
+        "rule": "bones_in_place",
+        "label": "Both legs still hang on the hips",
+        "rig": "Rig",
+        "bones": [
+          "Upper Leg.L",
+          "Upper Leg.R"
+        ],
+        "hint": "You moved the leg and not its pole or its handle. In Pose Mode, click that upper leg and press Alt + G. Then click the small pole in front of the knee. If you get the wrong bone, click again."
       },
       {
         "rule": "bone_moved",

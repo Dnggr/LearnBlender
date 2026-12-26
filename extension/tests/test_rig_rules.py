@@ -473,6 +473,22 @@ class RigRuleTests(unittest.TestCase):
         bpy.context.view_layer.update()
         self.check("bone_moved", '"Hips" is moved by 0.00 m', **down)
 
+    def test_not_moved_off_the_body(self):
+        obj = rig()
+        legs = {"rig": RIG, "bones": ["Leg.L", "Leg.R"]}
+        self.assertFalse(obj.data.bones["Leg.L"].use_connect)
+        self.check("bones_in_place", **legs)
+        obj.pose.bones["Hips"].location.y = -0.15  # the legs go with the hips
+        obj.pose.bones["Leg.R"].rotation_quaternion = (0.9, 0.4, 0, 0)
+        obj.pose.bones["Leg.R"].location.x = 0.01
+        bpy.context.view_layer.update()
+        self.check("bones_in_place", **legs)
+        obj.pose.bones["Leg.L"].location.x = 0.15
+        bpy.context.view_layer.update()
+        self.check("bones_in_place", '"Leg.L" was moved by 0.15 m, away from the body', **legs)
+        obj.pose.bones["Leg.R"].location.x = 0.2
+        self.check("bones_in_place", '"Leg.L", "Leg.R" were moved by 0.20 m, away from the body', **legs)
+
     def test_one_in_front_of_the_other(self):
         obj = rig()
         feet = {"rig": RIG, "bones": ["Leg.L", "Leg.R"], "least": 0.2}

@@ -118,6 +118,8 @@ def prove_checks(lesson):
     bad("a scale that was not applied", "The scale", "Every bone")
     exercise(lambda rig: bpy.data.objects["Fighter"].modifiers.new("Mirror", "MIRROR"))
     bad("the Mirror is still there", "The body is whole")
+    exercise(lambda rig: setattr(rig.pose.bones["Upper Leg.L"].location, "x", 0.15))
+    bad("the thigh was moved and not its pole", "Both legs")
     exercise(stiff=False)
     bad("boots with the automatic weights", "The left boot", "The right boot")
     exercise(clean=False)

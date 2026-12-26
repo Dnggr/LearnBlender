@@ -403,7 +403,7 @@
     },
     {
       "problem": "After Symmetrize, the left leg has lost its rules.",
-      "fix": "The empty right side was copied over your work. Press Ctrl + Z. Select only bones of the left side, with a box around the left leg, and choose Symmetrize again."
+      "fix": "The empty right side was copied over your work. Press Ctrl + Z until you are in Pose Mode again, because in Edit Mode it brings back no rules. Press Tab. Drag a box around the left leg only and choose Symmetrize again."
     },
     {
       "problem": "The knee shakes or jumps in a pose.",
@@ -461,6 +461,13 @@
       "source": "Foot IK.R",
       "space": "WORLD",
       "hint": "Click Foot IK.R, hold Shift and click Foot.R. Press Shift + Ctrl + C and choose Copy Rotation. Leave Target and Owner in World Space."
+    },
+    {
+      "rule": "bones_in_place",
+      "label": "Both legs still hang on the hips",
+      "rig": "Rig",
+      "bones": ["Upper Leg.L", "Upper Leg.R"],
+      "hint": "You moved the leg and not its pole or its handle. In Pose Mode, click that upper leg and press Alt + G. Then click the small pole in front of the knee. If you get the wrong bone, click again."
     },
     {
       "rule": "bone_moved",

@@ -112,6 +112,8 @@ def prove_checks(lesson):
     bad("a foot too far away", "The left leg")
     exercise(lambda rig: rig.pose.bones["Foot.R"].constraints.remove(rig.pose.bones["Foot.R"].constraints[0]))
     bad("the right foot copies nothing", "The right foot")
+    exercise(lambda rig: setattr(rig.pose.bones["Upper Leg.L"].location, "x", 0.15))
+    bad("the thigh was moved and not its pole", "Both legs")
     exercise(lambda rig: setattr(rig.data.bones["Foot IK.R"], "use_deform", True))
     bad("a control that deforms", "The four controls")
     return proofs
