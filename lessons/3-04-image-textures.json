@@ -210,7 +210,7 @@
     },
     {
       "id": "grey",
-      "label": "No material yet",
+      "label": "Plain box",
       "at": [0, -0.1, 0.5],
       "also": [
         [-0.7, -0.1, 0.5],
