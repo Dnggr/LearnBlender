@@ -49,8 +49,10 @@ def _hint(context, check: dict, checks: list[dict]) -> str:
     and its detail already says so. The checks in ABOUT_A_NAME are about that.
     """
     if no_file_to_judge(context, check):
-        # The same for a check about a file that is not there to look at.
-        return ""
+        # The same for a check about a file that is not there to look at. But a lesson that has no
+        # check of its own for a saved file says in the hint of file_beside to save it first.
+        has_own = any(other["rule"] == "file_saved" for other in checks)
+        return "" if check["rule"] != "file_beside" or has_own else check.get("hint", "")
     if nothing_to_judge(context, check) or no_fbx_to_judge(context, check):
         return ""
     if check["rule"] not in ABOUT_A_NAME:

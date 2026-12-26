@@ -107,7 +107,11 @@ def _frames(curves) -> list[float]:
 
 
 def _numbers(frames: list, most: int = 6) -> str:
-    return ", ".join(f"{frame:g}" for frame in frames[:most]) + (" ..." if len(frames) > most else "")
+    """As 1, 25 and 49, or 1, 2, 3 ... for a long list."""
+    named = [f"{frame:g}" for frame in frames[:most]]
+    if len(frames) > most:
+        return f"{', '.join(named)} ..."
+    return " and ".join(filter(None, (", ".join(named[:-1]), named[-1])))
 
 
 def frame_range(context, start: int, end: int) -> Result:

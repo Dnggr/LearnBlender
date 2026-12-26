@@ -47,7 +47,7 @@ class AnimationRuleTests(unittest.TestCase):
         self.check("keys_at", '"Platform" has no keyframes yet', object=NAME, frames=[1])
         key(obj, 1, location=(0, 0, 0))
         key(obj, 24, location=(3, 0, 0))
-        self.check("keys_at", '"Platform" has no keyframe at frame 25. It has them at 1, 24', object=NAME, frames=[1, 25])
+        self.check("keys_at", '"Platform" has no keyframe at frame 25. It has them at 1 and 24', object=NAME, frames=[1, 25])
         self.check("keys_at", '"Platform" has no Rotation keyframe at frame 1', object=NAME, frames=[1], channel="rotation_euler")
         key(obj, 25, rotation_euler=(0, 0, 1))
         self.check("keys_at", object=NAME, frames=[1, 25])
@@ -167,7 +167,7 @@ class AnimationRuleTests(unittest.TestCase):
         self.check("soft_ends", "It starts or stops hard at frame 49", **ends)
         for curve in curves(obj):
             curve.keyframe_points[0].interpolation = "LINEAR"
-        self.check("soft_ends", "It starts or stops hard at frame 1, 49", **ends)
+        self.check("soft_ends", "It starts or stops hard at frame 1 and 49", **ends)
 
     def test_squash(self):
         obj = platform()
@@ -205,7 +205,7 @@ class AnimationRuleTests(unittest.TestCase):
         self.check("jump", "It is 0.00 m above the floor at frame 17, needs 1 m or more", **hop)
         for frame, height in ((1, 0), (10, 0), (17, 1.5), (24, 0), (37, 0)):
             key(obj, frame, location=(0, 0, height))
-        self.check("jump", "It is slow at the floor at frame 10, 24, as if it were in water", **hop)
+        self.check("jump", "It is slow at the floor at frame 10 and 24, as if it were in water", **hop)
         curve = next(curve for curve in curves(obj) if curve.data_path == "location" and curve.array_index == 2)
         curve.keyframe_points[1].handle_right_type = "VECTOR"
         curve.update()
@@ -236,10 +236,10 @@ class AnimationRuleTests(unittest.TestCase):
         still = {"object": "Rig", "bones": ["Arm", "Leg"], "first": 1, "last": 49}
         apart = {"object": "Rig", "lead": "Leg", "least": 1, "first": 1, "last": 49}
         self.check("holds_still", **still)
-        self.check("own_time", '0 bones move at other frames than "Leg", needs 1 or more. "Leg" has keyframes at 1, 49', **apart)
+        self.check("own_time", '0 bones move at other frames than "Leg", needs 1 or more. "Leg" has keyframes at 1 and 49', **apart)
         # A keyframe that changes nothing is no movement.
         arm.keyframe_insert("rotation_quaternion", frame=20)
-        self.check("own_time", '0 bones move at other frames than "Leg", needs 1 or more. "Leg" has keyframes at 1, 49', **apart)
+        self.check("own_time", '0 bones move at other frames than "Leg", needs 1 or more. "Leg" has keyframes at 1 and 49', **apart)
         arm.rotation_quaternion = (0.9, 0.1, 0, 0)
         arm.keyframe_insert("rotation_quaternion", frame=20)
         self.check("own_time", **apart)

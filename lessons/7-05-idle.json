@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. Here is the fighter from the last lesson, in its guard. Click the rig and press Ctrl + Tab for Pose Mode. In the header of the Timeline, set End to 48. That is a loop of two seconds.",
+      "text": "In a new file, delete the gray cube. Load the starter file: your fighter, in its guard. Press the period key on the numpad (View > Frame Selected). Click the rig and press Ctrl + Tab for Pose Mode. In the header of the Timeline, set End to 48. It is a loop of two seconds.",
       "key": "Ctrl + Tab",
       "model": "stance",
       "mode": "pose",
@@ -50,7 +50,7 @@
     },
     {
       "id": "s4",
-      "text": "Double-click the name RigAction, type Idle and press Enter. Then click the small shield beside it. That is Fake User. Without it, Blender throws the clip away when nothing plays it.",
+      "text": "Click the name RigAction, type Idle and press Enter. Then click the small shield beside it. That is Fake User. Without it, Blender throws the clip away when nothing plays it.",
       "model": "stance",
       "mode": "pose",
       "select": ["rig"],
@@ -66,11 +66,12 @@
     },
     {
       "id": "s5",
-      "text": "Go to frame 25, in the middle. The fighter breathes out. The feet stay, because their handles hold them.\n- Click Hips. Press G, Z, -0.04 and Enter.\n- Click Chest. Press R, X, 5 and Enter.",
+      "text": "Go to frame 25, in the middle. The fighter breathes out. The handles hold the feet.\nPress Numpad 1 (View > Viewpoint > Front). From there you can click each bone.\n- Click Hips, the lowest bone of the back. Press G, Z, -0.04 and Enter.\n- Click Chest. Press R, X, 5 and Enter.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
       "model": "breath_body",
       "mode": "pose",
+      "view": "front",
       "select": ["chest"],
       "timeline": { "frame": 25, "start": 1, "end": 48, "keys": [1], "selected": [1], "point": ["playhead"] }
     },
@@ -81,24 +82,27 @@
       "menu": "Pose > Transform > Rotate",
       "model": "low",
       "mode": "pose",
+      "view": "front",
       "select": ["rig"],
       "timeline": { "frame": 25, "start": 1, "end": 48, "keys": [1, 25], "selected": [25] }
     },
     {
       "id": "s7",
-      "text": "Close the loop. Hold the mouse over the viewport and press A, because the Timeline shows only the keyframes of selected bones. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 48 and press Enter.",
+      "text": "Close the loop. Drag the line above the Timeline up, until you see the diamonds. Press A over the viewport, because the Timeline shows only the keyframes of selected bones. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 48 and press Enter.",
       "key": "A, Shift + D",
       "model": "low",
       "mode": "pose",
+      "view": "front",
       "select": ["rig"],
       "timeline": { "frame": 25, "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [49], "point": [1] }
     },
     {
       "id": "s8",
-      "text": "Press Space. The fighter breathes, but all parts turn back at the same time. It looks like a machine.",
+      "text": "Press Space. The fighter breathes, but all parts turn back at the same time. It looks like a machine. Press Space again to stop.",
       "key": "Space",
       "model": "stance",
       "mode": "pose",
+      "view": "front",
       "select": ["rig"],
       "clip": "breath",
       "timeline": { "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [49] }
@@ -110,6 +114,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "stance",
       "mode": "pose",
+      "view": "front",
       "select": ["flame"],
       "clip": "fire",
       "timeline": { "start": 1, "end": 48, "keys": [1, 13, 25, 37, 49], "selected": [37], "point": ["playhead"] }
@@ -121,6 +126,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "stance",
       "mode": "pose",
+      "view": "front",
       "select": ["hand_r"],
       "clip": "idle",
       "timeline": { "start": 1, "end": 48, "keys": [1, 25, 31, 49], "selected": [31], "holds": [[1, 25]], "point": ["playhead"] }
@@ -131,6 +137,7 @@
       "menu": "View > Channels",
       "model": "stance",
       "mode": "pose",
+      "view": "front",
       "select": ["hips", "flame", "hand_r"],
       "clip": "idle",
       "timeline": {
@@ -146,9 +153,10 @@
     },
     {
       "id": "s12",
-      "text": "Drag the top edge of the Timeline up. Click the small arrow in front of Summary. Each bone has its own line now. The diamonds are not all under each other, and that is why it looks alive. Save the file.",
+      "text": "Drag the top edge of the Timeline up. Click the small arrow in front of Summary, then the one in front of Idle. Each bone has its own line now. The diamonds are not all under each other, and that is why it looks alive. Save the file.",
       "model": "stance",
       "mode": "pose",
+      "view": "front",
       "select": ["hips", "flame", "hand_r"],
       "clip": "idle",
       "timeline": {
@@ -159,7 +167,7 @@
         "rows": [
           { "name": "Summary", "depth": 0, "open": true, "keys": [1, 13, 25, 31, 37, 49], "selected": [31], "point": "arrow" },
           { "name": "Rig", "depth": 1, "open": true, "keys": [1, 13, 25, 31, 37, 49], "selected": [31] },
-          { "name": "Idle", "depth": 2, "open": true, "keys": [1, 13, 25, 31, 37, 49], "selected": [31] },
+          { "name": "Idle", "depth": 2, "open": true, "keys": [1, 13, 25, 31, 37, 49], "selected": [31], "point": "arrow" },
           { "name": "Hips", "depth": 3, "open": false, "keys": [1, 25, 49] },
           { "name": "Flame", "depth": 3, "open": false, "keys": [1, 13, 25, 37, 49] },
           { "name": "Hand.R", "depth": 3, "open": false, "keys": [1, 25, 31, 49], "selected": [31], "holds": [[1, 25]] }
@@ -202,7 +210,7 @@
       "at": [0.0673, -0.0424, 1.6976],
       "models": ["stance"],
       "faces": ["fire"],
-      "how": "It leans left at frame 13 and right at frame 37. The body has no keyframes there. This is called overlap.",
+      "how": "It leans to the fighter's left at frame 13 and to its right at frame 37. The body has no keyframes there. This is called overlap.",
       "key": "R, Y",
       "menu": "Pose > Transform > Rotate",
       "step": "s9"

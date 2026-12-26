@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube and load the starter file. Click the chest and press N. In Blender and in Unity, 1 is one meter. The gray box is 1.8 meters high, as tall as your fighter. The chest is 1.8 meters long and over a meter high. Nobody could look into it.",
+      "text": "In a new file, delete the gray cube and load the starter file. Click the chest and open the tab Item in the sidebar, which N opens and closes. In Blender and in Unity, 1 is one meter. The gray box is as tall as your fighter, 1.8 meters. The chest is 1.8 meters long. That is far too big.",
       "key": "N",
       "model": "start",
       "mode": "object",
@@ -92,7 +92,7 @@
     },
     {
       "id": "s7",
-      "text": "In Blender, Z is up. In Unity, Y is up. By default, Blender turns the object by -90 degrees to make up for it. Tick Apply Transform, and Blender turns the model itself.",
+      "text": "In Blender, Z is up. In Unity, Y is up. By default, Blender turns the object by -90 degrees to make up for it. Roll the mouse wheel down over the settings. Tick Apply Transform, and Blender turns the model itself.",
       "menu": "Transform > Apply Transform",
       "model": "front",
       "mode": "object",
@@ -134,7 +134,7 @@
     },
     {
       "id": "s9",
-      "text": "You need these settings for every prop. At the top of the settings is the menu Operator Presets. Click the plus beside it, give the name Unity Prop and click OK. From now on you only choose Unity Prop in that menu.",
+      "text": "You need these settings for every prop. Roll the mouse wheel up to the menu Operator Presets, at the top of the settings. Click the plus beside it, give the name Unity Prop and click OK. From now on you only choose Unity Prop in that menu.",
       "menu": "Operator Presets",
       "model": "front",
       "mode": "object",
@@ -150,7 +150,7 @@
     },
     {
       "id": "s10",
-      "text": "Type chest.fbx as the name and click Export FBX. When you choose the preset for the next prop, check the folder and the name again. A preset keeps those of the old file too.",
+      "text": "Check the name at the bottom: it must be chest.fbx. Then click Export FBX. A preset keeps only the settings. The folder and the name come from your .blend, so save the .blend of the next prop first.",
       "model": "front",
       "mode": "object",
       "select": ["chest"],
@@ -355,7 +355,7 @@
   "hints": [
     "Start with a cube for the post. Scale it, and in Edit Mode add a second cube with Shift + A for the board. So both are one object from the start.",
     "Give the whole signpost a material first. Then select the front face of the board, add a second material, name it Front and click Assign.",
-    "If you saved the preset Unity Prop in this lesson, choose it in Operator Presets first. Selected Objects is in it too. Then check the folder and type the name signpost.fbx, because a preset also keeps those of the old file."
+    "If you saved the preset Unity Prop in this lesson, choose it in Operator Presets first. Selected Objects is in it too. Then check the folder and the name: it must be signpost.fbx."
   ],
   "cards": [
     {

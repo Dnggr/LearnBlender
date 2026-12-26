@@ -129,7 +129,7 @@ def follow(rig, text: str, before_x=lambda: None) -> set:
         "frame": r"(?:go to|playhead to) frame (\d+)", "end": r"set End to (\d+)", "mode": r"Ctrl \+ Tab", "rig": "click the rig", "x": r"the X beside the name \w+",
         "bone": rf"(?:hold Shift,? and )?click (?:{one}(?:, | and ))*{one}", "typed": r"\b([GR]), ([XYZ]), (-?[\d.]+) and Enter", "clear": r"Alt \+ ([GR])", "all": r"press A\b",
         "paste": r"Shift \+ Ctrl \+ V", "copy": r"Ctrl \+ C", "save": r"\b(?:press|then|and) I\b", "diamond": r"diamond at frame (\d+)", "double": r"Shift \+ D[.,]? type (\d+)",
-        "name": r"double-click [^.]*type (\w+) and press Enter", "shield": "click the (?:small )?shield", "choose": r"choose (Walk|Attack|Idle|RigAction)\b", "purge": "Purge Unused Data",
+        "name": r"click [^.]*\bname\b[^.]*type (\w+) and press Enter", "shield": "click the (?:small )?shield", "choose": r"choose (Walk|Attack|Idle|RigAction)\b", "purge": "Purge Unused Data",
         "tab": "Object tab", "arrow": "open the panel Animation|click the small arrow in front of its name", "list": r"the icon on the left of the name \w+|open the list with the clips",
     }
     read = "|".join(f"(?P<{name}>{form})" for name, form in known.items())

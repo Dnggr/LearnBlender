@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a fire crystal and its pedestal. The strip at the bottom of the window is the Timeline. Each number there is one frame, and a frame is one picture. Blender shows 24 of them in a second.",
+      "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. You get a fire crystal and its pedestal. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected) to come close. The strip at the bottom is the Timeline. Drag the line above it up a bit.",
       "model": "rest",
       "mode": "object",
       "select": ["crystal", "pedestal"],
@@ -23,16 +23,16 @@
     },
     {
       "id": "s2",
-      "text": "First, say how long the animation is. In the Timeline, at the right, there are two fields: Start 1 and End 250. Double-click End, type 48 and press Enter. Now two seconds play, and then they start again. A game loves such a short loop.",
+      "text": "Each number in the Timeline is a frame, and a frame is one picture. Blender shows 24 in a second. At the right are Start and End. Click the middle of the number beside End, type 48 and press Enter. That is two seconds. In the Timeline, choose View > Frame Scene Range. Now the 48 frames fill the strip.",
       "model": "rest",
       "mode": "object",
       "select": ["crystal", "pedestal"],
       "active": "crystal",
-      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [], "point": ["end"] }
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [], "point": ["end", "view"] }
     },
     {
       "id": "s3",
-      "text": "Click the crystal. Hold the mouse over the viewport and press Shift + Left Arrow. The playhead jumps to frame 1. It is the line with the number in the Timeline. Now press I. A small diamond appears at frame 1. This is a keyframe. It says: at this time, the crystal is here.",
+      "text": "Click the crystal. Hold the mouse over the viewport and press Shift + Left Arrow. The playhead jumps to frame 1. It is the line with the number in the Timeline. Now press I. A small diamond appears at frame 1, half hidden behind the playhead. This is a keyframe. It says: at this time, the crystal is here.",
       "key": "I",
       "menu": "Object > Animation > Insert Keyframe",
       "model": "rest",
@@ -43,7 +43,7 @@
     },
     {
       "id": "s4",
-      "text": "One second later is frame 25. Drag the playhead there. You can also double-click the number field to the left of Start, type 25 and press Enter.",
+      "text": "One second later is frame 25. Drag the playhead there, by the number at its top. You can also click the middle of the number to the left of Start, type 25 and press Enter. Now you see the whole diamond at frame 1.",
       "model": "rest",
       "mode": "object",
       "select": ["crystal"],
@@ -126,7 +126,7 @@
     },
     {
       "id": "s12",
-      "text": "Press N and open the Item tab. The fields have a color now:\n- Yellow means: there is a keyframe on this frame.\n- Green means: this moves, but the keyframes are on other frames.\n- Orange means: you changed it and did not save it with I.\nPress Space and watch your work.",
+      "text": "Open the Item tab in the sidebar. N opens and closes the sidebar. The fields have a color now:\n- Yellow means: there is a keyframe on this frame.\n- Green means: the keyframes are on other frames. Drag the playhead to see it.\n- Orange means: you changed it and did not save it with I.\nPress Space and watch.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "rest",
@@ -197,7 +197,7 @@
   "exerciseModel": "platform",
   "exerciseClip": "ride",
   "exerciseFromNothing": true,
-  "exercise": "Every platform game has one: a platform that goes to the other side and comes back. Start with a new file.\n- The platform is a flat cube with the name Platform.\n- Frame 1: it is on one side.\n- Frame 49, two seconds later: it is at least 3 m further, on the other side.\n- Frame 97: it is back where it began.\n- End is set so that the loop has no double picture.\nThe two blocks beside it are only for the look.",
+  "exercise": "Every platform game has one: a platform that goes to the other side and comes back. Start with a new file. In it the Timeline is low again and the sidebar is closed.\n- The platform is a flat cube with the name Platform.\n- Frame 1: it is on one side.\n- Frame 49, two seconds later: it is at least 3 m further, on the other side.\n- Frame 97: it is back where it began.\n- End is set so that the loop has no double picture.\nThe two blocks beside it are only for the look.",
   "mistakes": [
     {
       "problem": "You moved the object, and after a change of the frame it is back at its old place.",
@@ -205,7 +205,7 @@
     },
     {
       "problem": "You press I and no diamond appears.",
-      "fix": "The mouse must be over the viewport, and the object must be selected. The Timeline shows only the keyframes of what is selected."
+      "fix": "The mouse must be over the viewport, and the object must be selected. The Timeline shows only the keyframes of what is selected. The playhead hides a diamond on its own frame, so drag it away. If the Timeline is too low, it cuts the diamonds off: drag the line above it up."
     },
     {
       "problem": "The diamond is on the wrong frame.",
@@ -243,7 +243,7 @@
       "object": "Platform",
       "first": 1,
       "last": 97,
-      "hint": "At frame 97 the platform needs the same place, turn and size as at frame 1. Go to frame 97, press G, then X, -3 and Enter, and press I."
+      "hint": "At frame 97 the platform needs the same place, turn and size as at frame 1. Go to frame 1 and read the numbers in the Item tab. Go to frame 97 and type the same numbers there. Then press I over the viewport."
     },
     {
       "rule": "frame_range",

@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get a treasure chest, and its lid moves already. Set End to 96 in the Timeline. Hold the mouse over the viewport and press Space. The lid opens in two whole seconds, like a heavy gate.",
+      "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. You get a treasure chest. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected). Set End to 96 in the Timeline. Press Space over the viewport. The lid opens in two seconds, like a heavy gate.",
       "key": "Space",
       "model": "closed",
       "mode": "object",
@@ -25,7 +25,7 @@
     },
     {
       "id": "s2",
-      "text": "Give the Timeline more room: drag the line between it and the viewport up. Click the lid. Its two diamonds show in the Timeline.",
+      "text": "Press Space again to stop. Give the Timeline more room: drag the line between it and the viewport up. In its menu, choose View > Frame Scene Range, so that the 96 frames fill it. Click the lid. Its two diamonds show in the Timeline.",
       "model": "closed",
       "mode": "object",
       "select": ["lid"],
@@ -57,7 +57,7 @@
     },
     {
       "id": "s5",
-      "text": "Now the way back. Drag the playhead to frame 19. Press R, then X, 20 and Enter. Press I. Play it. Six frames are only a quarter of a second, but you feel that the lid is heavy. This is called an overshoot.",
+      "text": "Now the way back. Drag the playhead to frame 19. With the mouse over the viewport press R, then X, 20 and Enter. Press I. Play it. Six frames are only a quarter of a second, but you feel that the lid is heavy. This is called an overshoot.",
       "key": "R, X, I",
       "menu": "Object > Transform > Rotate",
       "model": "closed",
@@ -267,7 +267,7 @@
   ],
   "hints": [
     "You need only two poses: down and up. All the rest are copies of them with Shift + D.",
-    "Frame 1: the spikes are in the floor, press I. Frame 28: press G, Z, 1, Enter, then I. Now you have both poses.",
+    "The grid is the floor. Frame 1: press G, Z, -1, Enter, so that the cone is under the grid. Press I. Frame 28: press G, Z, 1, Enter, then I. Now you have both poses.",
     "Click the diamond at 1, press Shift + D and type 24. Click the one at 1 again, press Shift + D and type 75. Click the one at 28, press Shift + D and type 24. Set End to 75."
   ],
   "selfCheck": [

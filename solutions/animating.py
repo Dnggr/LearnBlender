@@ -375,11 +375,12 @@ def _jumps() -> list[int]:
     return found
 
 
-def rows_of(graph: bool) -> list[dict]:
+def rows_of(graph: bool, unfolded: bool) -> list[dict]:
     """The lines of the list at the left. The Timeline has it after a tick at Channels, and the Graph Editor from the start.
 
-    The names, which of them are folded and which curves are hidden come from Blender. That an object and its action are
-    not folded is what Blender starts with (`EXPANDED_OBJC` and `EXPANDED_ACTC` in ED_anim_api.hh); no script can read it.
+    The names, which of them are folded and which curves are hidden come from Blender. No script can read whether an action
+    is folded. In a window of Blender 5.2.6 its object is open at first and the action itself is folded, in both editors.
+    `unfolded` says that the learner has clicked its arrow.
     """
     if not graph:
         window = bpy.context.window_manager.windows[0]
@@ -393,7 +394,10 @@ def rows_of(graph: bool) -> list[dict]:
         curves = [curve for curve in shown_curves() if curve.id_data == obj.animation_data.action] if curves_of(obj) else []
         if not curves:
             continue
-        rows += [{"name": name, "depth": depth, "open": True, **({} if graph else row_of(curves))} for depth, name in enumerate((obj.name, obj.animation_data.action.name), 0 if graph else 1)]
+        lines = ((obj.name, True), (obj.animation_data.action.name, unfolded))
+        rows += [{"name": name, "depth": depth, "open": opened, **({} if graph else row_of(curves))} for depth, (name, opened) in enumerate(lines, 0 if graph else 1)]
+        if not unfolded:
+            continue
         for group in dict.fromkeys(curve.group for curve in curves):
             own = [curve for curve in curves if curve.group == group]
             opened = group.show_expanded_graph if graph else group.show_expanded
@@ -403,6 +407,12 @@ def rows_of(graph: bool) -> list[dict]:
                 row = {"name": f"{axis} {CHANNEL_NAMES[curve.data_path]}", "depth": 3 if graph else 4, "axis": axis.lower()}
                 rows.append({**row, **({"hidden": True} if curve.hide else {"lit": True} if curve.select else {}), **({} if graph else row_of([curve]))})
     return rows
+
+
+def _action_row(step: dict) -> dict:
+    """The line of the action in the list of a step, or nothing when the step shows none."""
+    depth = 1 if step.get("graph") else 2
+    return next((row for row in step.get("timeline", {}).get("rows", []) if row["depth"] == depth), {})
 
 
 def timeline_of(step: dict) -> dict:
@@ -418,7 +428,7 @@ def timeline_of(step: dict) -> dict:
             uneven = {_frame(point.co.x) for point in curve.keyframe_points if point.select_control_point != (_frame(point.co.x) in found.get("selected", []))}
             if uneven:
                 common.fail(f"the keyframes at {uneven} are selected in one curve and not in another, which the page can't show")
-        return {**found, "rows": rows_of(True)}
+        return {**found, "rows": rows_of(True, _action_row(step).get("open", False))}
     window = bpy.context.window_manager.windows[0]
     space = next(area for area in window.screen.areas if area.type == "DOPESHEET_EDITOR").spaces.active
     if (space.mode, scene.show_keys_from_selected_only) != ("TIMELINE", True):
@@ -428,7 +438,7 @@ def timeline_of(step: dict) -> dict:
     row = row_of(shown_curves())
     if row["keys"] != _jumps():
         common.fail(f"the keyframes are {row['keys']}, and Up Arrow goes to {_jumps()}")
-    found = {"start": scene.frame_start, "end": scene.frame_end, **row, **({"rows": rows_of(False)} if listed else {})}
+    found = {"start": scene.frame_start, "end": scene.frame_end, **row, **({"rows": rows_of(False, _action_row(step).get("open", False))} if listed else {})}
     # While a clip plays, the playhead is where that is.
     return found if step.get("clip") else {"frame": scene.frame_current, **found}
 
@@ -440,7 +450,7 @@ class Following:
         """`parts` maps the groups of the build to objects, and for a rig `meshes` are the names of its first ones. With one of these, the model of a step must be what stands in the scene at the frame of its playhead."""
         self.steps = {step["id"]: step for step in lesson["steps"]}
         self.build = json.loads((common.repo_root() / "lessons/assets" / lesson["id"] / "build.json").read_text())
-        self.parts, self.meshes, self.seen = parts, meshes, []
+        self.parts, self.meshes, self.seen, self.unfolded = parts, meshes, [], False
         facts.load_starter(lesson)
 
     def at(self, name: str):
@@ -449,6 +459,10 @@ class Following:
         said = step["timeline"]
         if not step.get("graph") and not step.get("clip"):
             self._same_shape(name, step)
+        action = _action_row(step)
+        self.unfolded |= action.get("point") == "arrow"
+        if action.get("open") and not self.unfolded:
+            common.fail(f"{name} shows what is under {action['name']}, and Blender folds that line until its arrow is clicked, which no step does")
         found = timeline_of(step)
         plain = {key: value for key, value in said.items() if key != "point"}
         if "rows" in plain:

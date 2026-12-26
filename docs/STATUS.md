@@ -81,7 +81,7 @@ For the owner to decide:
 
 Background mode cannot show these. Each takes a few minutes.
 
-Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and levels 1 to 6. All their exercises pass. What did not match was corrected.
+Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and all 55 lessons, up to the export to Unity. All their exercises pass. What did not match was corrected.
 
 Left there:
 
@@ -91,94 +91,28 @@ Left there:
 - [ ] A PC with a graphics card: choosing it in the Preferences, and GPU Compute (4-03)
 - [ ] The checks of 5-02 to 5-07 are kind: a cactus with clearly long spikes, a dwarf whose feet overlap and a small difference between left and right all pass. Look whether that is too kind
 
-Lesson 7-01, keyframes:
-
-- [ ] The current frame, Start and End are in the Timeline under the viewport
-- [ ] The Timeline looks as in the pictures: one line, orange for selected diamonds, a dark part before Start and after End
-- [ ] I over the viewport makes a diamond for the selected object, without a menu
-- [ ] The fields in the Item tab are yellow, green and orange as step 12 says
-- [ ] A platform made by hand passes 4 of 4
-
-Lesson 7-02, timing:
-
-- [ ] A click on a diamond in the Timeline selects only that one
-- [ ] G and a number over the Timeline move a diamond by that many frames, and Shift + D copies it
-- [ ] A bar joins the two diamonds of a hold
-- [ ] S over the Timeline changes the time around the playhead
-- [ ] A trap made by hand passes 6 of 6
-
-Lesson 7-03, Graph Editor:
-
-- [ ] Ctrl + Tab over the Timeline shows the Graph Editor with the list at the left
-- [ ] The arrow in front of Object Transforms opens the list, and Shift + H hides the other curves
-- [ ] V > Vector at frame 1 and 49 gives the sharp corners of the picture
-- [ ] In the Item tab at frame 49, Rotation Z is 360. With 720 and I the coin makes two turns
-- [ ] A saw made by hand passes 7 of 7
-
-Lesson 7-04, squash and stretch:
-
-- [ ] Alt + S, then S, Z and S, Shift + Z give the poses of the pictures
-- [ ] Shift + D and 14 over the Timeline copies the pose at frame 10 to frame 24
-- [ ] Vector at frame 10 and 24 makes the jump fast at the floor
-- [ ] A pumpkin made by hand passes 8 of 8
-
-Lesson 7-05, idle:
-
-- [ ] The Object tab in Pose Mode has the panel Animation. It is closed, and has the name of the clip and the shield
-- [ ] The panel Animation looks as on the page: a button with a list, the name, the shield, a sign for a copy and X, and under it the same row for the slot Rig without a shield
-- [ ] The Timeline shows only the diamonds of the selected bones
-- [ ] View > Channels in the Timeline opens the list at the left, and after the arrow at Summary it has the lines Rig, Idle, Hips, Flame and Hand.R, as in the picture
-- [ ] Only Flame gets keyframes at 13 and 37 when only Flame is selected
-- [ ] The fighter from lesson 6-07 passes 7 of 7 with an idle made by hand
-
-Lesson 7-06, walk:
-
-- [ ] The X beside the name Idle ends that clip, and Idle stays in the list
-- [ ] Shift + Ctrl + V over the viewport flips the pose, with all bones selected
-- [ ] The bones named in the steps can be clicked in the side view
-- [ ] A walk made by hand on the own fighter passes 10 of 10
-
-Lesson 7-07, attack:
-
-- [ ] After Load starter file, the list of actions has Idle and Walk
-- [ ] The X beside the name Idle leaves the fighter in its guard
-- [ ] The panel Animation has the name RigAction after the first I with no clip
-- [ ] The sword goes no strange way between frame 9 and 12
-- [ ] A blow made by hand passes 10 of 10
-
-Lesson 7-08, project:
-
-- [ ] The icon beside the name Idle opens a list with four clips, each with an F in front of its name
-- [ ] Purge Unused Data opens a small window, and removes RigAction after its shield is off
-- [ ] A file with four own clips passes 12 of 12
+Everything in Unity. No Unity was available here, so these screens come from its manual:
 
 Lesson 8-01, FBX export:
 
-- [ ] The export window shows Selected Objects on its right side, and the panels Include and Transform are open there
 - [ ] Unity Hub: sign in, the tab Installs with Install Editor, a Unity 6 with LTS behind its number, and the free plan Personal
 - [ ] Unity Hub: the tab Projects, New project, the template Universal 3D (some versions may call it 3D (URP)), a name, Create project
 - [ ] A new project opens with a scene that has only a camera, a light and settings: Hierarchy on the left, Scene in the middle, Inspector on the right, Project at the bottom
 - [ ] brazier.fbx, dragged from Assets into the Hierarchy window, has Position 0, 0, 0, and F over the Scene window shows it
 - [ ] The brazier stands on the grid in Unity
 - [ ] Unity shows about -90 and 100 in Transform
-- [ ] Your own brazier passes 6 of 6
 
 Lesson 8-02, Scale and axes:
 
-- [ ] Operator Presets is at the top of the export settings as a menu with a plus and a minus. The plus asks for a name, with the button OK, and the menu keeps its title after that
-- [ ] After a preset is chosen, the name and the folder are those of the old file
 - [ ] In Unity the chest has Rotation 0, 0, 0 and Scale 1, 1, 1
 - [ ] The blue arrow comes out of the lock
-- [ ] The signpost passes 9 of 9
 
 Lesson 8-03, Animation clips:
 
-- [ ] Object Types, Only Deform Bones, Add Leaf Bones and All Actions are where the pictures of the steps show them. Object Types has six buttons under each other
 - [ ] Unity shows the four clips with names such as Rig|Idle
 - [ ] The tabs Rig and Animation in the Inspector have the rows that steps 10 to 12 show, in that order
 - [ ] Loop Time makes Idle and Walk go on
 - [ ] No arm or leg is twisted in Unity
-- [ ] Your own fighter passes 6 of 6
 
 Lesson 8-04, project: the fighter in Unity:
 
