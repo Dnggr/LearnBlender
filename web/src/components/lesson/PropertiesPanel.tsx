@@ -24,7 +24,7 @@ const DATA: Record<NonNullable<PanelPicture["kind"]>, React.ReactNode> = {
   empty: <path d="M6 2v8.5h8M6 10.5L2.5 14" />,
   curve: <path d="M3.2 12.6C3.2 5.5 12.8 12 12.8 4.2M2.2 11.6h2v2h-2zM11.8 2.4h2v2h-2z" />,
   // an empty that shows a picture, as a reference picture does
-  empty: <path d="M2.5 3h11v10h-11zM2.5 11l3.2-3.6 2.6 2.8 1.9-1.7 3.3 3.2M10.4 5.8v.1" />,
+  image: <path d="M2.5 3h11v10h-11zM2.5 11l3.2-3.6 2.6 2.8 1.9-1.7 3.3 3.2M10.4 5.8v.1" />,
   mesh: <path d="M8 3.5L2.8 12.5h10.4zM8 2.2v2.6M1.6 12.5h2.6M11.8 12.5h2.6" />,
 };
 const OBJECT = <path d="M3 3h10v10H3z" />;

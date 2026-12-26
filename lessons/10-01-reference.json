@@ -49,7 +49,7 @@
       "view": "front",
       "panel": {
         "tab": "Data",
-        "kind": "empty",
+        "kind": "image",
         "point": true,
         "rows": [
           { "header": "Empty" },
