@@ -11,6 +11,7 @@ Lessons: all 55 lessons of the 8 levels in `PLAN.md`. Each has steps with a 3D m
 - [x] Every step gives one action, or a short list of them, in about 60 words or fewer. "Your turn" is a list too
 - [x] A script in `solutions/` does each lesson in Blender 5.2.6, proves that the numbers in the text give the picture, and passes every check
 - [x] Each step was looked at in a browser, its picture against its text
+- [x] Every lesson was played with real clicks in a Blender 5.2.6 window. All 49 links to Blender's manual open
 
 Site:
 
@@ -56,7 +57,6 @@ Checkers, looked at and left as they are on purpose:
 Other:
 
 - [ ] Resources page: three links were never opened by a person (Blender download, Blender demo files, Kenney); Blender Stack Exchange is not listed
-- [ ] No manual link was ever opened: `docs.blender.org` refuses automated fetches
 
 ## To do
 
@@ -64,7 +64,7 @@ Nothing of the plan is left to build. New lessons are the owner's choice.
 
 Checks nobody has done:
 
-- [ ] A person follows each lesson by hand in a real Blender window; see "Check by hand" below
+- [ ] A person who is new to Blender follows the lessons. All 55 were played with real clicks in a real Blender window, but by an AI on Linux, in a window of one size. A learner may stumble elsewhere
 - [ ] Level 8 in Unity. No lesson was tried in Unity: the names of its windows and buttons were compared with Unity's manual for 2022.3 and 6.2 (Make Transition and Install Editor in the Hub only with search results, and some versions of Unity 6 may group menus differently), and FighterMove.cs was only run with stand-ins for Unity's classes
 - [ ] Safari, Firefox and a screen reader
 
