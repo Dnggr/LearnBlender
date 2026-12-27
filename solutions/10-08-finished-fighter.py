@@ -9,6 +9,7 @@ import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
@@ -106,6 +107,52 @@ def brute():
     rig = bpy.data.objects["Rig"]
     acting.attack(rig, hit.OWN_BLOW, name="Heavy")
     play(rig, "Attack")
+
+
+def lent():
+    """The painted body of lesson 10-04 on the rig of the broad fighter, bound with automatic weights."""
+    brute()
+    rig, own = bpy.data.objects["Rig"], bpy.data.objects["Fighter"]
+    own.name = "Own"
+    bpy.data.objects.remove(own)
+    bpy.data.images.remove(bpy.data.images["Fighter paint"])
+    body = rigging.add_body()
+    wear_map(body)
+    wear_picture(body, half(_PAINTED["painted"]))
+    rig.data.pose_position = "REST"
+    rigging.bind(body, rig)
+    rigging.clean_weights(body, rig)
+    rig.data.pose_position = "POSE"
+    play(rig, "Attack")
+
+
+def hands_as_objects():
+    """The broad fighter whose hands are two things of their own, which hang on the bones."""
+    brute()
+    rig, body = bpy.data.objects["Rig"], bpy.data.objects["Fighter"]
+    rig.data.pose_position = "REST"
+    wrist = rig.data.bones["Hand.L"].head_local.x
+    for side, sign in (("L", 1), ("R", -1)):
+        hand = body.copy()
+        hand.data, hand.name = body.data.copy(), f"Glove.{side}"
+        bpy.context.scene.collection.objects.link(hand)
+        hand.modifiers.clear()
+        hand.vertex_groups.clear()
+        without(hand, lambda at, sign=sign: at.x * sign < wrist)
+        hand.parent = None
+        bpy.context.view_layer.update()
+        rigging.hang(hand, rig, f"Hand.{side}")
+    without(body, lambda at: abs(at.x) > wrist)
+    rig.data.pose_position = "POSE"
+    play(rig, "Attack")
+
+
+def without(obj, test):
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bmesh.ops.delete(bm, geom=[face for face in bm.faces if test(face.calc_center_median())], context="FACES")
+    bm.to_mesh(obj.data)
+    bm.free()
 
 
 def small(by=0.5):
@@ -393,6 +440,8 @@ def prove_checks(lesson) -> list:
             near = {"place": (0, -3, 1.2), "tilt": 80} if build is small else {}
             answer(build, **near)
             good(f"{build.__name__}: {build.__doc__.split('.')[0].lower()}")
+        answer(hands_as_objects)
+        good("hands that are objects of their own, so that the bones for them stick out of the body")
         answer(lambda: small(0.3), place=(0, -2.2, 0.9), tilt=80, lens=35)
         good("a goblin that is 60 cm tall, with a short reach")
         answer(after=lambda: facts.click(rig()), video="reel.mp4", picture=(1080, 1350))
@@ -431,6 +480,8 @@ def prove_checks(lesson) -> list:
         bad("a new head without weights", bound, shipped)
         answer(before=lambda: [group for group in body().vertex_groups if body().vertex_groups.remove(group)])
         bad("no weights at all", bound, shipped)
+        answer(lent)
+        bad("the painted body of lesson 10-04 on the rig of the broad fighter", bound)
         answer(before=lambda: setattr(bpy.data.actions["Hit"], "name", "Ouch"))
         bad("no clip named Hit", acts, shipped)
         answer(before=lambda: bpy.data.actions.remove(bpy.data.actions["Walk"]))

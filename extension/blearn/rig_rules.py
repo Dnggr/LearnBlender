@@ -183,6 +183,35 @@ def bones_inside(context, rig: str, name: str, bones: list[str] | None = None, w
     return Fault(f'{_listed(outside)} {"reaches" if len(outside) == 1 else "reach"} out of "{name}"', bones_at(context.scene.objects[rig], outside))
 
 
+def arms_in_given_body(context, rig: str, name: str, places: list, arms: list[str], share: float = 0.03) -> Result:
+    """A body that the course hands out must not hang on the rig of a fighter with other proportions.
+
+    `places` are corners of that body, and any other body passes: hands may hang there as objects, float or be
+    missing, and then bones that stick out are right. In the known body, a bone of `arms` is wrong when its left and
+    its right twin both reach out of it by more than `share` of its height. One alone can hold a weapon.
+    """
+    found, problem = _bones(context, rig)
+    if problem:
+        return problem
+    body, problem = _body(context, name)
+    if problem:
+        return problem
+    tree, heights = BVHTree.FromPolygons(*body), [point.z for point in body[0]]
+    limit = share * (max(heights) - min(heights))
+    far = {}
+    for arm in arms:
+        twins = [found.get(f"{arm}.{side}") for side in "LR"]
+        if all(bone and bone.deforms for bone in twins):
+            out = [max(0 if rules._is_inside(end, tree) else tree.find_nearest(end)[3] for end in (bone.head, bone.tail)) for bone in twins]
+            if min(out) > limit:
+                far |= {bone.name: by for bone, by in zip(twins, out)}
+    if not far or not rules.corners_in_place(context, name, places)[0]:
+        return OK
+    # The pair that sticks out most says enough.
+    worst = sorted(sorted(far, key=far.get, reverse=True)[:2])
+    return Fault(f'"{worst[0]}" and "{worst[1]}" stick {max(far.values()) * 100:.0f} cm out of "{name}". This body does not fit this rig', bones_at(context.scene.objects[rig], worst))
+
+
 def bone_ends(context, rig: str, name: str, ends: dict[str, list[float]]) -> Result:
     """The tip of each bone must be at a height of the mesh: from and to, as a part of its height from 0 to 1.
 
@@ -644,6 +673,7 @@ RIG_RULES = {
     "bones_mirrored": bones_mirrored,
     "bones_inside": bones_inside,
     "bone_ends": bone_ends,
+    "arms_in_given_body": arms_in_given_body,
     "follows_rig": follows_rig,
     "hangs_on_bone": hangs_on_bone,
     "bones_posed": bones_posed,
