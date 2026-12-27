@@ -14,6 +14,13 @@ function savedMessage(saved: Recorded): string {
   return "The lesson is ticked off, and its cards are waiting for you on the page Review.";
 }
 
+/** The result in one line, for a screen reader: the browser goes to the part after `#`, so none begins to read by itself. */
+export function resultInWords(verdict: Verdict): string {
+  if (verdict.kind === "passed") return `Lesson passed. All ${verdict.total} checks passed.`;
+  if (verdict.kind === "failed") return `Not there yet. ${verdict.passed} of ${verdict.total} checks passed.`;
+  return "Result not saved.";
+}
+
 /** Reads the result in the address after `#`, shows it, and saves it if it is a pass. */
 export default function ResultApp({ lessons }: { lessons: ResultLesson[] }) {
   const [result, setResult] = useState<{ verdict: Verdict; saved: Recorded | null } | null>(null);
@@ -27,9 +34,17 @@ export default function ResultApp({ lessons }: { lessons: ResultLesson[] }) {
     return () => window.removeEventListener("hashchange", read);
   }, [lessons]);
 
-  if (!result) return <p className="text-muted">Reading your result…</p>;
-  const { verdict, saved } = result;
+  return (
+    <>
+      {result ? <Result lessons={lessons} {...result} /> : <p className="text-muted">Reading your result…</p>}
+      <p role="status" className="sr-only">
+        {result && resultInWords(result.verdict)}
+      </p>
+    </>
+  );
+}
 
+function Result({ lessons, verdict, saved }: { lessons: ResultLesson[]; verdict: Verdict; saved: Recorded | null }) {
   switch (verdict.kind) {
     case "passed":
       return (

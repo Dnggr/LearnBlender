@@ -12,6 +12,7 @@ import { exerciseName, type Hotspot, type Lesson } from "@/lib/lessons";
 import { loadStep, saveStep } from "@/lib/lessonStep";
 import { hasTapped, saveTapped } from "@/lib/tapped";
 import { renderOf, renderUrl } from "@/lib/renders";
+import { keyInWords, stepInWords } from "@/lib/spoken";
 import { boundsOf } from "@/lib/nodes";
 import { buildTimeline, restFrame, stepChange, type Timeline } from "@/lib/timeline";
 import AnimatorStrip from "./lesson/AnimatorStrip";
@@ -46,6 +47,8 @@ export default function LessonView({ lesson, nextId }: { lesson: Lesson; nextId?
   /** whether to say that the numbers can be tapped: until one was */
   const [cue, setCue] = useState(false);
   const [listOpen, setListOpen] = useState(false);
+  /** whether the learner just went to the screen on show from another one */
+  const [moved, setMoved] = useState(false);
   const [hintsShown, setHintsShown] = useState(0);
   /** the lesson's model, when the viewer has a picture of it; an animation waits for that */
   const [build, setBuild] = useState<Build | null>(null);
@@ -91,6 +94,7 @@ export default function LessonView({ lesson, nextId }: { lesson: Lesson; nextId?
   });
   /** whether an animation of the open part is on the picture; then a tap on that plays and pauses */
   const playing = open !== null && timeline !== null && player.status !== "done";
+  const action = timeline?.actions[player.index];
   /** whether the numbers are on the model: there is a picture, and nothing plays on it */
   const numbersShown = ready && (timeline === null || player.status === "done");
 
@@ -111,6 +115,7 @@ export default function LessonView({ lesson, nextId }: { lesson: Lesson; nextId?
   // Come back to the screen of this entry of the history, or else to the one from last time.
   const comeBack = useEffectEvent(() => {
     setCue(!hasTapped());
+    setMoved(false);
     const index = screenAt(screens, placeHere() ?? loadStep(lesson.id, screens.map(placeOf)));
     history.replaceState(entryAt(index), "");
     show(index);
@@ -123,10 +128,14 @@ export default function LessonView({ lesson, nextId }: { lesson: Lesson; nextId?
     const fromBar = bar.current!.contains(focused);
     // Safari gives a tapped button no focus, so then there is none to lose. The list gives its focus back by itself.
     const hadFocus = focused !== document.body && !focused.closest("dialog");
-    flushSync(() => show(index));
+    flushSync(() => {
+      setMoved(true);
+      show(index);
+    });
     wentAt.current = performance.now();
     saveStep(lesson.id, placeOf(screens[index]));
     text.current!.scrollTop = 0;
+    window.scrollTo(0, 0); // only a very small window scrolls
     // Back, or Next at the last screen, may be gone. What took its place gets the focus.
     if (hadFocus && document.activeElement === document.body) (fromBar ? bar.current!.querySelector<HTMLElement>("[data-forward]") : text.current)!.focus();
   };
@@ -171,7 +180,10 @@ export default function LessonView({ lesson, nextId }: { lesson: Lesson; nextId?
   /** Goes back to the step. The button that had the focus goes, and then the part's number gets it, as it does from the part's text. */
   const closePart = () => {
     const hadFocus = document.activeElement !== document.body;
-    flushSync(() => setOpen(null));
+    flushSync(() => {
+      setOpen(null);
+      setMoved(false); // the text of the step was said before the part was opened
+    });
     text.current!.scrollTop = 0;
     if (!hadFocus || (document.activeElement !== document.body && document.activeElement !== text.current)) return;
     ((part && document.getElementById(dotId(part.id))) ?? text.current!).focus({ preventScroll: true });
@@ -211,7 +223,7 @@ export default function LessonView({ lesson, nextId }: { lesson: Lesson; nextId?
             so the picture stays as high when the line under it goes. It gets lower only when the text would have no room. */}
         <div className="contents beside:flex beside:min-w-0 beside:flex-1 beside:flex-col md:flex md:min-w-0 md:flex-1 md:flex-col">
           {/* The same share on every screen, so the model keeps its size and place. */}
-          <div className={`flex min-h-0 min-w-0 shrink ${layout ? "basis-[62%]" : "basis-[42%]"} beside:flex-1 md:flex-1`}>
+          <div className={`flex min-h-0 min-w-0 shrink ${layout ? "basis-[62%]" : "basis-[42%]"} beside:flex-1 md:flex-1 low:h-44 low:flex-none`}>
             {/* As the UV Editing workspace has them: the UV Editor at the left, the 3D viewport at the right. */}
             {stepFrame.uv && (build ? <UvEditor build={build} lesson={lesson} look={uvLook} timeline={timeline} player={player} calm={calm} hidden={frame.uv === undefined} /> : <div className="flex-1 border-r-2 border-gap" />)}
             <Viewport
@@ -259,10 +271,6 @@ export default function LessonView({ lesson, nextId }: { lesson: Lesson; nextId?
           )}
         </div>
         <div className="flex min-h-56 min-w-0 flex-1 flex-col bg-panel beside:min-h-0 beside:flex-[0_0_50%] md:min-h-0 md:flex-[0_0_20rem] lg:flex-[0_0_26rem]">
-          {/* Said once for each screen and each action. */}
-          <p role="status" className="sr-only">
-            {!part ? label : playing ? `${part.label}, ${player.index + 1} of ${timeline.actions.length}: ${timeline.actions[player.index].text}` : `${part.label}. ${part.how}`}
-          </p>
           <div ref={text} role="region" aria-label={part ? "How to make this part" : label} tabIndex={0} className="min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:-outline-offset-2">
             <div className="mx-auto w-full max-w-2xl px-4 pt-3 lg:px-6 lg:pt-6">
               {part ? (
@@ -330,6 +338,17 @@ export default function LessonView({ lesson, nextId }: { lesson: Lesson; nextId?
         }}
         onClose={() => setListOpen(false)}
       />
+      {/* Said once for each screen and each action. The focus stays on Next, so what the step asks for is said too. It is
+          the last thing on the page, so that nobody who reads from top to bottom comes across the text twice in a row. */}
+      <p role="status" className="sr-only">
+        {!part
+          ? moved && step
+            ? `${label}. ${stepInWords(step)}`
+            : label
+          : playing
+            ? `${part.label}, ${player.index + 1} of ${timeline.actions.length}: ${[action!.text, action!.keys.map(keyInWords).join(", then ")].filter(Boolean).join(" ")}`
+            : `${part.label}. ${part.how}`}
+      </p>
     </main>
   );
 }

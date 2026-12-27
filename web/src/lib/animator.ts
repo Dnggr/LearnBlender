@@ -1,5 +1,6 @@
 import type { Box } from "./nodes";
 import type { AnimatorArrow, AnimatorPicture, Lesson } from "./lessons";
+import { USED } from "./spoken";
 
 // The sizes of the drawn Animator window. Where its boxes lie is the page's own: in Unity they are where the learner drops them.
 export const LIST_WIDTH = 160;
@@ -51,14 +52,20 @@ export function animatorBounds(lesson: Lesson): Box | null {
 }
 
 /** What the picture shows, in words. */
-export function animatorInWords({ states, parameters, arrows = [] }: AnimatorPicture): string {
+export function animatorInWords({ states, parameters, arrows = [], point = [] }: AnimatorPicture): string {
   const reason = ({ when, is, exit }: AnimatorArrow) => [exit && "at the end of the clip", when && `when ${when} is ${is ?? "set"}`].filter(Boolean).join(" and ");
+  const used = [
+    ...point.map((what) => (what === "Any State" ? what : what === "plus" ? "The plus" : `The tab ${what}`)),
+    ...[...states, ...(parameters ?? [])].filter((one) => one.point).map(({ name }) => name),
+    ...arrows.filter((arrow) => arrow.point).map(({ from, to }) => `The arrow from ${from} to ${to}`),
+  ];
   return [
     "The Animator window",
     states.length === 0 ? "No states yet" : `The default state is ${states[0].name}`,
     states.length > 1 && `More states: ${states.slice(1).map(({ name }) => name).join(", ")}`,
     ...arrows.map((arrow) => `An arrow from ${arrow.from} to ${arrow.to}, ${reason(arrow)}`),
     parameters && (parameters.length === 0 ? "No parameters" : `Parameters: ${parameters.map(({ name, kind }) => `${name}, a ${kind}`).join("; ")}`),
+    ...used.map((what) => `${what} is ${USED}`),
   ]
     .filter(Boolean)
     .join(". ")

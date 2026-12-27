@@ -23,6 +23,8 @@ const along = (part: string | number) => `calc(${THUMB} + (100% - 2 * ${THUMB}) 
 export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
   const track = useRef<HTMLDivElement>(null);
   const slider = useRef<HTMLInputElement>(null);
+  /** the time on show, in seconds */
+  const now = useRef(0);
   const { duration, actions } = timeline;
   const { subscribe, seek, index } = player;
   const running = isRunning(player);
@@ -50,15 +52,17 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
   useLayoutEffect(
     () =>
       subscribe((seconds) => {
-        slider.current!.value = String(seconds);
+        now.current = seconds;
+        // A screen reader speaks at each new value, so its own slider stands still while it plays. The drawing moves.
+        if (!running) slider.current!.value = String(seconds);
         track.current!.style.setProperty("--at", String(seconds / duration));
       }),
-    [subscribe, duration],
+    [subscribe, duration, running],
   );
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     // With less motion the bar stands at the end of an action, so the way to the others counts from its start.
-    const from = calm ? actions[index].start : Number(e.currentTarget.value);
+    const from = calm ? actions[index].start : now.current;
     const [back, forward] = [neighbourTime(timeline, from, -1), neighbourTime(timeline, from, 1)];
     const targets: Record<string, number> = {
       ArrowLeft: back,
@@ -101,7 +105,8 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
           defaultValue={0}
           aria-label="How it is made"
           aria-valuetext={`Action ${index + 1} of ${actions.length}: ${actions[index].text}`}
-          onPointerDown={() => {
+          onPointerDown={(e) => {
+            e.currentTarget.value = String(now.current);
             held.current = true;
           }}
           onChange={(e) => seek(Number(e.currentTarget.value), held.current)}

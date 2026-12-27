@@ -33,6 +33,8 @@ describe("the picture of the nodes", () => {
 
   it("says in words what is wired and what is not", () => {
     expect(nodesInWords(picture)).toBe("The nodes in the Shader Editor. Color of Color Ramp to Base Color of Principled BSDF. Noise Texture without a wire.");
+    // The blue ring is a color, and nothing else says what to click.
+    expect(nodesInWords({ ...picture, point: [["Color Ramp"], ["Principled BSDF", "Base Color"]] })).toMatch(/wire\. Color Ramp is used in this step\. Base Color of Principled BSDF.* is used in this step\.$/);
   });
 
   it("draws the Geometry Node Editor: a row with a dot on both sides, three numbers under one name, and wires that share an input", () => {

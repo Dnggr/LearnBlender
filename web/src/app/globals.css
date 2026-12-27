@@ -2,6 +2,8 @@
 
 /* A phone on its side: too low for text under the picture, so it goes beside it. */
 @custom-variant beside (@media (width >= 35rem) and (width < 48rem) and (height < 30rem));
+/* A narrow window that is also low, as with the page at 400%: a lesson has no room for its picture, text and buttons at once, so the page scrolls. */
+@custom-variant low (@media (width < 35rem) and (height < 28rem));
 
 /*
  * Blender's grays. Orange (`select`) means selected and blue (`accent`) means the control you are on.
@@ -102,6 +104,13 @@ button,
   }
   :focus:not(:focus-visible) {
     outline: none;
+  }
+}
+
+/* The tab bar of a small window lies over the page. What gets the focus stays clear of it. */
+@media (width < 48rem) {
+  html {
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
   }
 }
 

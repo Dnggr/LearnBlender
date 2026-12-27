@@ -96,7 +96,7 @@ export default function SiteNav({ active, children, tabs = true }: { active?: st
       {tabs && (
         <nav
           aria-label="Main"
-          className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-gap bg-head pb-[env(safe-area-inset-bottom)] md:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-gap bg-head pb-[env(safe-area-inset-bottom)] md:hidden low:static low:overflow-clip"
         >
           <ul className="grid grid-cols-6">
             {LINKS.map((l) => {

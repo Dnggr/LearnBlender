@@ -24,6 +24,7 @@ describe("the picture of the Animator window", () => {
       "The Animator window. The default state is Idle. More states: Walk, Attack. An arrow from Idle to Walk, when Walking is false. An arrow from Walk to Idle, at the end of the clip. An arrow from Any State to Attack, when Attack is set. Parameters: Walking, a Bool; Attack, a Trigger.",
     );
     expect(animatorInWords({ states: [] })).toBe("The Animator window. No states yet.");
+    expect(animatorInWords({ states: [{ name: "Idle", point: true }], point: ["plus"] })).toBe("The Animator window. The default state is Idle. The plus is used in this step. Idle is used in this step.");
   });
 
   it("has the same size in every step of a lesson, with every box in it and none over another", () => {

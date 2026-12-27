@@ -1,4 +1,5 @@
 import type { PanelPicture, PanelRow } from "@/lib/lessons";
+import { BEFORE, captionInWords, EXPORT, panelInWords } from "@/lib/spoken";
 import { DOTS } from "./NodeStrip";
 
 /** The picture on a tab, on a square of 16. */
@@ -56,12 +57,9 @@ const ringOnTop = (row: PanelRow, what: string) => (pointsAt(row, what) ? "relat
 
 function Box({ on }: { on: boolean }) {
   return (
-    <>
-      <span aria-hidden className="grid size-4 shrink-0 place-items-center rounded-[3px] bg-field">
-        {on && <Mark><path d="M3.5 8.2l3 3 6-6.4" strokeWidth="1.8" /></Mark>}
-      </span>
-      <span className="sr-only">{on ? "on" : "off"}</span>
-    </>
+    <span className="grid size-4 shrink-0 place-items-center rounded-[3px] bg-field">
+      {on && <Mark><path d="M3.5 8.2l3 3 6-6.4" strokeWidth="1.8" /></Mark>}
+    </span>
   );
 }
 
@@ -79,7 +77,7 @@ function Header({ row, tools }: { row: PanelRow; tools: boolean }) {
         </span>
       )}
       {tools && !row.inside && (
-        <span aria-hidden className="ml-auto flex items-center gap-1.5 text-muted">
+        <span className="ml-auto flex items-center gap-1.5 text-muted">
           {pointsAt(row, "cage") && <span className={`text-fg ${ring(true)}`}><Mark>{CAGE}</Mark></span>}
           …
           <span className={pointsAt(row, "menu") ? `text-fg ${ring(true)}` : ""}><Mark>{DOWN}</Mark></span>
@@ -101,19 +99,18 @@ function Controls({ row }: { row: PanelRow }) {
       {/* The numbers of a row that goes on in the next one stand under each other. */}
       {row.tick === undefined && row.number !== undefined && row.name && <span className="w-4 shrink-0" />}
       {row.name && <span className={row.number === undefined ? "" : "w-7 shrink-0 text-muted"}>{row.name}</span>}
-      {row.warning && <span className="text-muted"><Mark>{WARNING}</Mark><span className="sr-only">Warning</span></span>}
+      {row.warning && <span className="text-muted"><Mark>{WARNING}</Mark></span>}
       {row.buttons?.map((name) => {
         const on = row.on?.includes(name);
         return (
           <span key={name} className={`h-5 min-w-0 flex-auto truncate rounded-[3px] px-1 text-center ${row.stacked ? "leading-5" : ""} ${on ? ON : "bg-field"} ${ringOnTop(row, name)}`}>
             {name}
-            {on && <span className="sr-only"> is on</span>}
           </span>
         );
       })}
       {row.number !== undefined && <span className={`${FIELD} justify-center`}>{row.number}</span>}
       {row.menu !== undefined && <span className={`${FIELD} justify-between`}><span className="truncate">{row.menu}</span><Mark>{DOWN}</Mark></span>}
-      {row.plus && <span className={ring(pointsAt(row, "plus"))}><Mark>{PLUS}</Mark><span className="sr-only">Add</span></span>}
+      {row.plus && <span className={ring(pointsAt(row, "plus"))}><Mark>{PLUS}</Mark></span>}
       {row.plus && <span className="text-muted"><Mark>{MINUS}</Mark></span>}
       {row.is !== undefined && <span className={`${FIELD} justify-between`}><span className="truncate">{row.is}</span><Mark>{DOWN}</Mark></span>}
       {row.typed !== undefined && <span className={FIELD}><span className="truncate">{row.typed}</span></span>}
@@ -123,10 +120,10 @@ function Controls({ row }: { row: PanelRow }) {
           <span className={FIELD}>{number}</span>
         </span>
       ))}
-      {row.color !== undefined && <span className="h-5 min-w-0 flex-1 rounded-[3px]" style={{ background: row.color }}><span className="sr-only">{row.color}</span></span>}
+      {row.color !== undefined && <span className="h-5 min-w-0 flex-1 rounded-[3px]" style={{ background: row.color }} />}
       {row.node !== undefined && <span className={FIELD}><span className="truncate">{row.node}</span></span>}
-      {row.object !== undefined && <span className={FIELD}><Mark>{OBJECT}</Mark><span className="truncate">{row.object || <span className="sr-only">empty</span>}</span></span>}
-      {row.bone !== undefined && <span className={FIELD}><Mark>{TABS.Bone}</Mark><span className="truncate">{row.bone || <span className="sr-only">empty</span>}</span></span>}
+      {row.object !== undefined && <span className={FIELD}><Mark>{OBJECT}</Mark><span className="truncate">{row.object}</span></span>}
+      {row.bone !== undefined && <span className={FIELD}><Mark>{TABS.Bone}</Mark><span className="truncate">{row.bone}</span></span>}
     </>
   );
 }
@@ -137,7 +134,7 @@ const partRing = (on: boolean) => (on ? "relative z-1 rounded-[3px] ring-2 ring-
 /** The material on a ball. An empty slot has only the sign for a material. */
 function Ball({ color }: { color?: string }) {
   if (!color) return <span className="text-muted"><Mark>{TABS.Material}</Mark></span>;
-  return <span aria-hidden className="mx-0.5 size-3 shrink-0 rounded-full" style={{ background: `radial-gradient(circle at 35% 30%, #fff6, transparent 45%), ${color}` }} />;
+  return <span className="mx-0.5 size-3 shrink-0 rounded-full" style={{ background: `radial-gradient(circle at 35% 30%, #fff6, transparent 45%), ${color}` }} />;
 }
 
 /** The slots of an object. Blender leaves room for 3, and for 5 when there are more than one. A longer list has a scroll bar. */
@@ -149,20 +146,19 @@ function Slots({ row }: { row: PanelRow }) {
   return (
     <div className="flex gap-1.5 px-3 py-0.5">
       <div className="relative min-w-0 flex-1 rounded-[3px] bg-field p-0.5" style={{ height: room * 20 + 4 }}>
-        {slots.length > room && <span aria-hidden className="absolute right-0.5 w-1 rounded-full bg-white/30" style={{ height: `${(room / slots.length) * 100 - 4}%`, top: `${(first / slots.length) * 100 + 2}%` }} />}
+        {slots.length > room && <span className="absolute right-0.5 w-1 rounded-full bg-white/30" style={{ height: `${(room / slots.length) * 100 - 4}%`, top: `${(first / slots.length) * 100 + 2}%` }} />}
         {slots.map((slot, i) => (
           <div key={i} className={`${i < first || i >= first + room ? "hidden" : "flex"} h-5 items-center gap-1.5 rounded-[2px] px-1 ${i === row.chosen ? "bg-white/20 text-white" : ""}`}>
             <Ball color={slot.color} />
-            {slot.name ? <span className={`truncate px-0.5 ${partRing(pointsAt(row, slot.name))}`}>{slot.name}</span> : <span className="sr-only">empty slot</span>}
-            {i === row.chosen && <span className="sr-only">, selected</span>}
+            {slot.name && <span className={`truncate px-0.5 ${partRing(pointsAt(row, slot.name))}`}>{slot.name}</span>}
           </div>
         ))}
       </div>
       <div className="flex flex-col gap-0.5 text-muted">
-        <span className={pointsAt(row, "plus") ? `text-fg ${partRing(true)}` : ""}><Mark>{PLUS}</Mark><span className="sr-only">Add</span></span>
-        <span className={pointsAt(row, "minus") ? `text-fg ${partRing(true)}` : ""}><Mark>{MINUS}</Mark><span className="sr-only">Remove</span></span>
-        <span aria-hidden><Mark>{DOWN}</Mark></span>
-        {slots.length > 1 && <span aria-hidden><Mark>{UP}</Mark><Mark>{DOWN}</Mark></span>}
+        <span className={pointsAt(row, "plus") ? `text-fg ${partRing(true)}` : ""}><Mark>{PLUS}</Mark></span>
+        <span className={pointsAt(row, "minus") ? `text-fg ${partRing(true)}` : ""}><Mark>{MINUS}</Mark></span>
+        <span><Mark>{DOWN}</Mark></span>
+        {slots.length > 1 && <span><Mark>{UP}</Mark><Mark>{DOWN}</Mark></span>}
       </div>
     </div>
   );
@@ -177,7 +173,7 @@ function Material({ row }: { row: PanelRow }) {
       {row.material ? (
         <>
           <span className={`${part} min-w-0 flex-1 px-1.5 ${partRing(pointsAt(row, "name"))}`}><span className="truncate">{row.material}</span></span>
-          {row.users && <span className={`${part} px-2 ${partRing(pointsAt(row, "users"))}`}>{row.users}<span className="sr-only"> users</span></span>}
+          {row.users && <span className={`${part} px-2 ${partRing(pointsAt(row, "users"))}`}>{row.users}</span>}
           <span className={part}><Mark>{SHIELD}</Mark></span>
           <span className={part}><Mark>{COPY}</Mark></span>
           <span className={`${part} rounded-r-[3px]`}><Mark>{CROSS}</Mark></span>
@@ -210,7 +206,6 @@ function ActionRow({ row }: { row: PanelRow }) {
       {row.shield !== undefined && (
         <span className={`${part} ${row.shield ? ON : "bg-field"} ${ringOnTop(row, "shield")}`}>
           <Mark>{SHIELD}{row.shield && <path d="M5.8 7.8l1.7 1.7 3-3.2" />}</Mark>
-          <span className="sr-only">Fake User is {row.shield ? "on" : "off"}</span>
         </span>
       )}
       {name && <span className={`${part} bg-field`}><Mark>{COPY}</Mark></span>}
@@ -222,20 +217,19 @@ function ActionRow({ row }: { row: PanelRow }) {
 /** The dot of an input in a material has the color of what goes in. */
 function Dot({ row }: { row: PanelRow }) {
   const color = row.label === "Surface" ? DOTS.shader : row.number === undefined ? DOTS.color : DOTS.value;
-  return <span aria-hidden className={`grid size-4 shrink-0 place-items-center ${partRing(pointsAt(row, "dot"))}`}><span className="size-2 rounded-full" style={{ background: color }} /></span>;
+  return <span className={`grid size-4 shrink-0 place-items-center ${partRing(pointsAt(row, "dot"))}`}><span className="size-2 rounded-full" style={{ background: color }} /></span>;
 }
 
 function Row({ row, tools, unity, dots }: { row: PanelRow; tools: boolean; unity: boolean; dots: boolean }) {
   if (row.slots) return <Slots row={row} />;
   if (row.material !== undefined) return <Material row={row} />;
-  if (row.more) return <div className="h-4 text-center leading-3 text-muted"><span aria-hidden>…</span><span className="sr-only">More rows that this step does not need</span></div>;
+  if (row.more) return <div className="h-4 text-center leading-3 text-muted">…</div>;
   if (row.header) return <Header row={row} tools={tools} />;
   if (row.button) return <div className="px-3 py-0.5"><div className={`h-5 rounded-[3px] bg-field text-center ${ring(pointsAt(row, true))}`}>{row.button}</div></div>;
   if (row.item) {
     return (
       <div className={`mx-3 flex h-6 items-center px-1.5 ${row.chosen ? "bg-white/15" : "bg-white/[0.03]"}`}>
         <span className={`px-0.5 ${ring(pointsAt(row, true))}`}>{row.item}</span>
-        {row.chosen && <span className="sr-only">, selected</span>}
       </div>
     );
   }
@@ -243,7 +237,7 @@ function Row({ row, tools, unity, dots }: { row: PanelRow; tools: boolean; unity
   if (row.plus && row.menu === undefined) {
     return (
       <div className="mr-3 flex h-6 items-center justify-end gap-2">
-        <span className={ring(pointsAt(row, true))}><Mark>{PLUS}</Mark><span className="sr-only">Add</span></span>
+        <span className={ring(pointsAt(row, true))}><Mark>{PLUS}</Mark></span>
         <span className="text-muted"><Mark>{MINUS}</Mark></span>
       </div>
     );
@@ -270,17 +264,26 @@ export default function PropertiesPanel({ panel }: { panel: PanelPicture }) {
   const unity = panel.tab === "Inspector";
   const tools = panel.tab === "Modifiers" || panel.tab === "Bone Constraints";
   return (
-    <figure className="mt-4 overflow-hidden rounded-sm bg-card text-sm">
-      <figcaption className="flex items-center gap-2 bg-head px-3 py-1 text-muted">
-        {panel.tab === "Export FBX" ? "Right side of the export window" : !unity && "Properties"}
-        <span className={`flex items-center gap-1.5 px-1 text-fg ${ring(panel.point === true)}`}>
-          <Mark>{panel.tab === "Data" ? DATA[panel.kind!] : TABS[panel.tab]}</Mark>
-          {panel.tab}
+    <figure className="relative mt-4 overflow-hidden rounded-sm bg-card text-sm">
+      <figcaption>
+        <span className="sr-only">{captionInWords(panel)}</span>
+        <span aria-hidden className="flex items-center gap-2 bg-head px-3 py-1 text-muted">
+          {panel.tab === "Export FBX" ? EXPORT : !unity && "Properties"}
+          <span className={`flex items-center gap-1.5 px-1 text-fg ${ring(panel.point === true)}`}>
+            <Mark>{panel.tab === "Data" ? DATA[panel.kind!] : TABS[panel.tab]}</Mark>
+            {panel.tab}
+          </span>
+          {panel.of && <span className="truncate">{panel.of}</span>}
+          {panel.before && <span className="ml-auto">{BEFORE}</span>}
         </span>
-        {panel.of && <span className="truncate">{panel.of}</span>}
-        {panel.before && <span className="ml-auto">before this step</span>}
       </figcaption>
-      <div className="py-1">
+      <ul className="sr-only">
+        {panelInWords(panel).map((line, i) => (
+          <li key={i}>{line}</li>
+        ))}
+      </ul>
+      {/* The drawing is for the eyes: read out, it is a heap of loose words. */}
+      <div aria-hidden className="py-1">
         {panel.rows.map((row, i) => (
           <Row key={i} row={row} tools={tools} unity={unity} dots={panel.tab === "Material"} />
         ))}

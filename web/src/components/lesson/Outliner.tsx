@@ -1,4 +1,5 @@
 import type { OutlinerRow } from "@/lib/lessons";
+import { USED } from "@/lib/spoken";
 
 /** The drawing in front of a name, on a square of 16. */
 const KINDS: Record<OutlinerRow["kind"], React.ReactNode> = {
@@ -31,7 +32,7 @@ export const ring = (on: boolean) => (on ? "rounded-[3px] ring-2 ring-accent-tex
  * and `unticked`: that is because of a tick that is gone. Then the eye and the camera do nothing, and Blender grays them.
  */
 function Row({ row, hasMore, off, unticked }: { row: OutlinerRow; hasMore: boolean; off: boolean; unticked: boolean }) {
-  const states = [row.kind, row.active ? "selected last" : row.selected && "selected", row.folded && "folded", row.hidden === "eye" && "eye closed", row.hidden === "tick" && "no tick"];
+  const states = [row.kind, row.active ? "selected last" : row.selected && "selected", row.folded && "folded", row.hidden === "eye" && "eye closed", row.hidden === "tick" && "no tick", row.point && `its ${row.point} is ${USED}`];
   return (
     <li className={`flex h-6 items-center gap-1.5 pr-2 even:bg-white/[0.03] ${row.active ? "bg-white/[0.13]!" : row.selected ? "bg-white/10!" : ""}`} style={{ paddingLeft: `${0.5 + row.depth * 1.1}rem` }}>
       <span className={ring(row.point === "arrow")}>

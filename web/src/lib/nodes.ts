@@ -1,4 +1,5 @@
 import type { Lesson, MaterialNode, NodePicture, NodeRow } from "./lessons";
+import { USED } from "./spoken";
 
 // The sizes of a drawn node, in the units that `at` counts in.
 export const NODE_WIDTH = 150;
@@ -66,9 +67,14 @@ export function ringAt(picture: NodePicture, [name, what]: [string, string?]): B
 export const stopX = (position: number, left: number) => left + 8 + position * (NODE_WIDTH - 16);
 
 /** What the picture shows, in words. */
-export function nodesInWords({ nodes, wires, path }: NodePicture): string {
+export function nodesInWords(picture: NodePicture): string {
+  const { nodes, wires, path, point = [] } = picture;
+  const used = point.map(([name, what]) => {
+    const value = find(picture, name).rows.find((row) => row.name === what)?.value;
+    return `${what === undefined ? name : `${what} of ${name}`}${value === undefined ? "" : `, ${value},`} is ${USED}`;
+  });
   const loose = nodes.filter(({ name }) => !wires.some(([from, , to]) => from === name || to === name)).map(({ name }) => `${name} without a wire`);
-  return [path ? `The nodes in the Geometry Node Editor, in ${path.join(" > ")}` : "The nodes in the Shader Editor", ...wires.map(([from, output, to, input]) => `${output} of ${from} to ${input} of ${to}`), ...loose].join(". ") + ".";
+  return [path ? `The nodes in the Geometry Node Editor, in ${path.join(" > ")}` : "The nodes in the Shader Editor", ...wires.map(([from, output, to, input]) => `${output} of ${from} to ${input} of ${to}`), ...loose, ...used].join(". ") + ".";
 }
 
 /** The wires that end at the same input lie beside each other there, in the order of the picture. This is how far one is from the middle. */

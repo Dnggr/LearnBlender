@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/learn/[lesson]">)
 export default function LessonPage({ params }: PageProps<"/learn/[lesson]">) {
   return (
     // As tall as the window: the picture stays where it is, and the text scrolls inside. A lesson has its own bars.
-    <div className="flex h-dvh flex-col overflow-clip">
+    <div className="flex h-dvh flex-col overflow-clip low:h-auto low:overflow-visible">
       <Suspense fallback={<main className="area area-wide pt-8 text-muted">Loading the lesson…</main>}>
         <LessonFromParams params={params} />
       </Suspense>
