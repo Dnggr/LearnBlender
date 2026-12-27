@@ -757,6 +757,8 @@ The search field above the list (`SearchField.tsx`, `web/src/lib/search.ts`) fin
 
 `/keys` lists the keys that come back in many lessons, with the lesson that teaches each one. The list is `web/src/lib/keyList.ts`, written by hand. Its test opens the lesson and looks for the key, so a key can't point to a lesson that no longer has it. Add a key there when a lesson teaches one that the learner will need again.
 
+`/modifiers` does the same for all modifiers of Blender 5.2, from `web/src/lib/modifierList.ts`. A row leads to its lesson, or to the manual when no lesson teaches it. `extension/tests/test_modifier_page.py` compares the names with Blender. When a new lesson teaches a modifier, change its row from `other` to `taught`. Both pages share the button Keys in the navigation.
+
 In its search field, typed keys ("g", "ctrl+b") find only the rows with those keys, and other words are looked for in the texts (`findKeys`). `also` holds the names that Blender uses and the row does not, such as "undo".
 
 ## The free resources page
