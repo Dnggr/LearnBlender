@@ -279,6 +279,98 @@ class FbxRuleTests(unittest.TestCase):
         rig.pose.bones["Chest"].rotation_quaternion.y = 0
         self.check("fbx_clips", **both)
 
+    BOTH = {"file": "prop.fbx", "rig": "Rig", "actions": ["Idle", "Walk"]}
+
+    def walks(self, change, detail="", **options):
+        """Export the clips after `change` was made to the rig and the curves of its walk, and check them at once."""
+        scenes.reset()
+        rig = fighter()
+        self.swing(rig, move=(0, 0.2, -0.2, 0))
+        change(rig, bpy.data.actions["Walk"].layers[0].strips[0].channelbags[0].fcurves)
+        bpy.context.view_layer.update()
+        self.save()
+        self.export(**RIGGED | options)
+        self.check("fbx_clips", detail, **self.BOTH)
+        return rig
+
+    def test_clips_that_were_just_exported(self):
+        """Whatever is done to a rig or a clip, the file is up to date right after the export."""
+
+        def slid(to, stretch=1):
+            def change(_rig, curves):
+                for curve in curves:
+                    for key in curve.keyframe_points:
+                        key.co.x = key.co.x * stretch + to
+                    curve.update()
+
+            return change
+
+        def size(bone, values, inherit="FULL"):
+            def change(rig, _curves):
+                rig.data.bones["Chest"].inherit_scale = inherit
+                for frame, value in zip((1, 5, 9, 13), values):
+                    rig.pose.bones[bone].scale = value
+                    rig.pose.bones[bone].keyframe_insert("scale", frame=frame)
+
+            return change
+
+        def under(by):
+            def change(rig, _curves):
+                rig.parent = bpy.data.objects.new("Root", None)
+                bpy.context.scene.collection.objects.link(rig.parent)
+                rig.parent.scale = (by,) * 3
+
+            return change
+
+        def muted(_rig, curves):
+            for curve in curves:
+                curve.mute = "Chest" in curve.data_path
+
+        def pulled(rig, _curves):
+            bpy.context.view_layer.objects.active = rig
+            bpy.ops.object.mode_set(mode="EDIT")
+            head = rig.data.edit_bones.new("Head")
+            head.head, head.tail, head.parent = (0, 0, 2), (0, 0.1, 2.5), rig.data.edit_bones["Chest"]
+            bpy.ops.object.mode_set(mode="OBJECT")
+            rig.pose.bones["Look"].location = (1, 1, 0)
+            pull = rig.pose.bones["Head"].constraints.new("IK")
+            pull.target, pull.subtarget, pull.chain_count, pull.use_tail = rig, "Look", 1, False
+
+        def driven(rig, _curves):
+            rig.driver_add('pose.bones["Chest"].rotation_quaternion', 1).driver.expression = "0.5"
+
+        def strip(rig, _curves):
+            strip = rig.animation_data.nla_tracks.new().strips.new("Walk", 1, bpy.data.actions["Walk"])
+            strip.use_reverse = True
+            rig.animation_data.action = bpy.data.actions["Idle"]
+
+        squashed, gone = ((1, 1, 1), (1.3, 0.6, 1.3), (0.7, 1.6, 0.7), (1, 1, 1)), ((1, 1, 1), (1, 1, 1), (0, 0, 0), (0, 0, 0))
+        for name, change in {
+            "ends between two frames": slid(0, 1.05), "starts between two frames": slid(0.5), "from frame 0": slid(-1), "from below 0": slid(-8), "from below 0, between two frames": slid(-7.3), "a scaled parent": under(0.1),
+            "a bone that is scaled to nothing": size("Chest", gone), "a parent that is scaled to nothing": size("Hips", gone),
+            "a mirrored bone": size("Chest", ((1, 1, 1), (-1, 1, 1), (1, 1, 1), (1, 1, 1))),
+            "a squashed parent": size("Hips", squashed), "a squashed parent whose scale is not taken over": size("Hips", squashed, "NONE"),
+            "muted curves": muted, "IK without Use Tail": pulled, "a driver on top of keyframes": driven, "a strip that runs backward": strip,
+        }.items():
+            with self.subTest(name):
+                self.walks(change)
+        with self.subTest("a small movement far away, which the export leaves out"):
+            self.walks(lambda rig, _curves: self.swing(rig, move=(0, 8, 8.012, 8)))
+        for step in (0.7, 2, 3):
+            with self.subTest(step=step):
+                self.walks(slid(0), bake_anim_step=step)
+        with self.subTest("units of a centimeter"):
+            self.walks(lambda _rig, _curves: setattr(bpy.context.scene.unit_settings, "scale_length", 0.01))
+        # A change after the export is still seen in a file with fewer keyframes.
+        self.swing(self.walks(slid(0), bake_anim_step=2), angles=(0, 60, -40, 0), move=(0, 0.2, -0.2, 0))
+        self.check("fbx_clips", 'In "Walk", the bone "Chest" moves in another way now than in "prop.fbx". Export it again', **self.BOTH)
+
+    def test_an_export_of_the_rest_position(self):
+        self.walks(
+            lambda rig, _curves: setattr(rig.data, "pose_position", "REST"),
+            '"Rig" shows its rest position, and then the export leaves out how it moves. Click Pose Position in the Data tab of the Properties editor and export again',
+        )
+
     def test_a_shape_that_was_changed_after_the_export(self):
         obj = chest()
         self.save()

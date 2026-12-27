@@ -24,6 +24,8 @@ SIDES = {"to the front": (0, -1, 0), "to the back": (0, 1, 0), "to the right": (
 FACING = 0.985
 # A point or a bone that is this far from where it was, in meters, or turned by this much, is a change you see.
 MOVED, TURNED = 0.005, radians(2)
+# Blender leaves out a keyframe that is this close to the one before, as a part of its value. It is Simplify in the export window.
+LEFT_OUT = 0.002
 # How many moments of a clip are compared at most. The first and the last are always among them.
 MOMENTS = 40
 
@@ -395,13 +397,15 @@ def fbx_clips(context, file: str, rig: str, actions: list[str]) -> Result:
 
 def _followed(obj) -> list:
     """The bones whose own keyframes say all about how they move from the bone above, which is what the file holds."""
-    pulled = set()
+    driven = [driver.data_path for driver in obj.animation_data.drivers] if obj.animation_data else []
+    pulled = {bone.name for bone in obj.pose.bones if any(path.startswith(f'pose.bones["{bone.name}"].') for path in driven)}
     for bone in obj.pose.bones:
         for constraint in bone.constraints:
             pulled.add(bone.name)
             if constraint.type in ("IK", "SPLINE_IK"):
-                # It also moves the bones above. A length of 0 means all of them.
-                pulled.update(above.name for above in bone.parent_recursive[: constraint.chain_count - 1 if constraint.chain_count else None])
+                # It also moves the bones above. A length of 0 means all of them, and without Use Tail the first one is the parent.
+                above = constraint.chain_count - getattr(constraint, "use_tail", True) if constraint.chain_count else None
+                pulled.update(bone.name for bone in bone.parent_recursive[:above])
     return [
         bone
         for bone in obj.pose.bones
@@ -422,6 +426,30 @@ def _poses(curves: dict, bone, path: str, frames) -> np.ndarray | None:
     return np.array(values, dtype=float)
 
 
+def _unclear(bone, curves: dict, frames) -> bool:
+    """Whether the scale of a bone or of one above it changes how it is turned in the file: one of 0 or less, or one it does not take over in full."""
+    for part in (bone, *bone.parent_recursive):
+        keyed = curves.get(f'pose.bones["{part.name}"].scale', {})
+        sizes = [keyed[axis].evaluate(frame) if axis in keyed else part.scale[axis] for axis in range(3) for frame in frames]
+        if min(sizes) < 1e-4 or (part != bone and bone.bone.inherit_scale != "FULL" and max(abs(size - 1) for size in sizes) > 1e-4):
+            return True
+    return False
+
+
+def _moments(moves: dict, frames: float, seconds: float) -> np.ndarray:
+    """The frames of a clip to compare, counted from its first. The file holds nothing between its keyframes, which are one Sampling Rate apart."""
+    if frames <= 0 or seconds <= 0:
+        return np.zeros(1)
+    curves = [curve for channels in moves.values() for three in channels.values() for curve in three]
+    # A bone that stays still can have a keyframe at each end only.
+    gaps = [np.diff(times).min() for times, values in curves if len(times) > 1 and np.ptp(values) > 1e-6]
+    step = round(min(gaps) * frames / seconds, 3) if gaps else 1
+    # Blender can leave out the last frame of a clip that starts below 0.
+    last = max(times[-1] for times, _values in curves) * frames / seconds
+    all_of_them = np.arange(0, last + 1e-4, max(step, 0.01))
+    return all_of_them[np.unique(np.linspace(0, len(all_of_them) - 1, min(MOMENTS, len(all_of_them))).round().astype(int))]
+
+
 def _same_moves(context, found: _File, file: str, rig: str, actions: list[str]) -> Result:
     """Do the bones move in the file as they do now?
 
@@ -432,20 +460,27 @@ def _same_moves(context, found: _File, file: str, rig: str, actions: list[str]) 
     obj = context.scene.objects.get(rig)
     if obj is None or obj.type != "ARMATURE" or rig not in found.objects:
         return OK
-    there_size, here_size = found.objects[rig]["scale"][0] * found.unit / 100, obj.matrix_world.to_scale()[0]
-    seen = {}
+    # In the file, the place of a bone is in the units of the rig too, whatever scale the rig has there.
+    size = obj.matrix_world.to_scale()[0]
+    seen, bones = {}, _followed(obj)
     for name in actions:
-        key = next((key for key in found.moves if key.removeprefix(f"{rig}|") == name), None)
+        # A clip without the name of the rig comes from a strip of the NLA editor, which can be cut, faded or turned round.
+        key = f"{rig}|{name}"
         animation, problem = animation_rules._animation(context, rig, name)
-        if key is None or problem:
+        if key not in found.moves or problem:
             continue
         first, last = context.blend_data.actions[name].frame_range
-        # Whole frames after the first, because the file holds nothing between them.
-        after = np.unique(np.linspace(0, last - first, min(MOMENTS, max(2, round(last - first) + 1))).round())
+        if first < 0 and first % 1:
+            continue  # Blender exports the wrong moments of such a clip, and a new export changes nothing
+        after = _moments(found.moves[key], last - first, found.clips[key])
         by_path = {}
         for curve in animation.curves:
+            if curve.mute:
+                continue
             by_path.setdefault(curve.data_path, {})[curve.array_index] = curve
-        for bone in _followed(obj):
+        for bone in bones:
+            if _unclear(bone, by_path, first + after):
+                continue
             turning = {"QUATERNION": "rotation_quaternion", "AXIS_ANGLE": "rotation_axis_angle"}.get(bone.rotation_mode, "rotation_euler")
             for channel, path in (("Lcl Rotation", turning), ("Lcl Translation", "location")):
                 held = found.moves[key].get(bone.name, {}).get(channel)
@@ -456,23 +491,29 @@ def _same_moves(context, found: _File, file: str, rig: str, actions: list[str]) 
                 now = _poses(by_path.get(f'pose.bones["{bone.name}"].{path}', {}), bone, path, first + after)
                 if now is None:
                     continue
-                start = min(times[0] for times, _values in held)
-                there = np.stack([np.interp(start + after * found.clips[key] / max(last - first, 1), times, values) for times, values in held], axis=1)
+                at = after * found.clips[key] / max(last - first, 1)
+                there = np.stack([np.interp(at, times, values) for times, values in held], axis=1)
+                gone = np.stack([np.abs(times[:, None] - at).min(axis=0) > 1e-3 for times, _values in held], axis=1)
+                loose = (LEFT_OUT * np.abs(there) * gone).sum(axis=1)
                 if channel == "Lcl Rotation":
                     there = np.array([Euler([radians(angle) for angle in angles]).to_quaternion() for angles in there])
+                    loose = np.radians(loose)
                 else:
-                    now, there = now * here_size, there * there_size
-                seen.setdefault((bone.name, channel), []).append((name, now, there))
+                    now, there, loose = now * size, there * size, loose * abs(size)
+                seen.setdefault((bone.name, channel), []).append((name, now, there, loose))
     # Inside one clip first, because a change there says for sure which clip it is.
     for alone in (True, False):
         for (bone, channel), clips in seen.items():
-            of_clip = np.repeat(np.arange(len(clips)), [len(now) for _name, now, _there in clips])
+            of_clip = np.repeat(np.arange(len(clips)), [len(now) for _name, now, _there, _loose in clips])
             now, there = (_apart(np.concatenate([clip[side] for clip in clips]), channel) for side in (1, 2))
-            wrong = np.abs(now - there) > (TURNED if channel == "Lcl Rotation" else MOVED)
+            loose = np.concatenate([clip[3] for clip in clips])
+            wrong = np.abs(now - there) > (TURNED if channel == "Lcl Rotation" else MOVED) + loose[:, None] + loose[None, :]
             if alone:
                 wrong &= of_clip[:, None] == of_clip[None, :]
             if wrong.any():
                 name = clips[of_clip[wrong.sum(axis=1).argmax()]][0]
+                if obj.data.pose_position == "REST":
+                    return False, f'"{rig}" shows its rest position, and then the export leaves out how it moves. Click Pose Position in the Data tab of the Properties editor and export again'
                 return False, f'In "{name}", the bone "{bone}" moves in another way now than in "{file}". Export it again'
     return OK
 
