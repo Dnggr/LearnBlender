@@ -1,6 +1,7 @@
 import type { PanelPicture, PanelRow } from "@/lib/lessons";
 import { BEFORE, captionInWords, EXPORT, panelInWords } from "@/lib/spoken";
 import { DOTS } from "./NodeStrip";
+import { CLOSED_EYE, EYE } from "./Outliner";
 
 /** The picture on a tab, on a square of 16. */
 const TABS: Record<Exclude<PanelPicture["tab"], "Data">, React.ReactNode> = {
@@ -26,6 +27,8 @@ const DATA: Record<NonNullable<PanelPicture["kind"]>, React.ReactNode> = {
   curve: <path d="M3.2 12.6C3.2 5.5 12.8 12 12.8 4.2M2.2 11.6h2v2h-2zM11.8 2.4h2v2h-2z" />,
   // an empty that shows a picture, as a reference picture does
   image: <path d="M2.5 3h11v10h-11zM2.5 11l3.2-3.6 2.6 2.8 1.9-1.7 3.3 3.2M10.4 5.8v.1" />,
+  // a pencil line with a point at each end
+  greasepencil: <path d="M2.4 11.6h2v2h-2zM4.4 12.6c4.6 0 5-2.6 2.2-3.6S5.4 3.6 9 4.4s1 4.8 3 4.2M11.6 2.4h2v2h-2z" />,
   mesh: <path d="M8 3.5L2.8 12.5h10.4zM8 2.2v2.6M1.6 12.5h2.6M11.8 12.5h2.6" />,
 };
 const OBJECT = <path d="M3 3h10v10H3z" />;
@@ -164,6 +167,31 @@ function Slots({ row }: { row: PanelRow }) {
   );
 }
 
+/** The layers of a drawing: the upper ones lie in front. Behind each name, Blender has more signs than the eye. */
+function Layers({ row }: { row: PanelRow }) {
+  const button = (part: string, sign: React.ReactNode) => <span className={pointsAt(row, part) ? `text-fg ${partRing(true)}` : ""}><Mark>{sign}</Mark></span>;
+  return (
+    <div className="flex gap-1.5 px-3 py-0.5">
+      <div className="min-w-0 flex-1 rounded-[3px] bg-field p-0.5" style={{ height: 104 }}>
+        {row.layers?.map(({ name, hidden }, i) => (
+          <div key={name} className={`flex h-5 items-center gap-1.5 rounded-[2px] px-1 ${i === row.chosen ? "bg-white/20 text-white" : hidden ? "text-muted" : ""}`}>
+            <span className={`truncate px-0.5 ${partRing(pointsAt(row, name))}`}>{name}</span>
+            <span className="ml-auto text-muted">…</span>
+            <span className={partRing(pointsAt(row, `the eye of ${name}`))}><Mark>{hidden ? CLOSED_EYE : EYE}</Mark></span>
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-col gap-0.5 text-muted">
+        {button("plus", PLUS)}
+        {button("minus", MINUS)}
+        <span><Mark>{DOWN}</Mark></span>
+        {button("up", UP)}
+        {button("down", DOWN)}
+      </div>
+    </div>
+  );
+}
+
 /** The material of the chosen slot: a button with a list, the name, how many use it, and small buttons. */
 function Material({ row }: { row: PanelRow }) {
   const part = "flex h-5 shrink-0 items-center bg-field px-0.5";
@@ -222,6 +250,7 @@ function Dot({ row }: { row: PanelRow }) {
 
 function Row({ row, tools, unity, dots }: { row: PanelRow; tools: boolean; unity: boolean; dots: boolean }) {
   if (row.slots) return <Slots row={row} />;
+  if (row.layers) return <Layers row={row} />;
   if (row.material !== undefined) return <Material row={row} />;
   if (row.more) return <div className="h-4 text-center leading-3 text-muted">…</div>;
   if (row.header) return <Header row={row} tools={tools} />;

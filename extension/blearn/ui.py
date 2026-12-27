@@ -233,6 +233,7 @@ class BLEARN_OT_send_to_site(bpy.types.Operator):
 LEVELS = (
     "First steps", "Modeling", "Materials and textures", "Light and render", "Sculpt and character",
     "Rigging", "Animation", "Into Unity", "Build a world", "Your fighter, finished",
+    "More modifiers", "Physics", "Grease Pencil",
 )  # fmt: skip
 
 

@@ -26,16 +26,16 @@ const MAX_ACTIONS = 5;
 /** What a shape or a group of faces in a build.json can be called. */
 const isShapeName = (value) => isText(value) && /^[a-z0-9_]+$/.test(value);
 /** The modes a step or an action can be in. */
-const MODES = ["object", "edit", "paint", "sculpt", "pose", "weight", "unity"];
+const MODES = ["object", "edit", "paint", "sculpt", "draw", "pose", "weight", "unity"];
 /** The modes in which a brush works and nothing is selected. */
-const BRUSH_MODES = ["paint", "sculpt"];
+const BRUSH_MODES = ["paint", "sculpt", "draw"];
 /** Not a mode of Blender: the learner works in Unity, where the site shows nothing as selected. */
 const UNITY = "unity";
 /** The modes in which a step has nothing to select. */
 const BARE_MODES = [...BRUSH_MODES, UNITY];
 /** The modes that need a rig. In them, and in Edit Mode of a build with a rig, a step selects bones. */
 const RIG_MODES = ["pose", "weight"];
-const MODE_NAMES = { object: "Object Mode", edit: "Edit Mode", paint: "Texture Paint", sculpt: "Sculpt Mode", pose: "Pose Mode", weight: "Weight Paint", unity: "Unity" };
+const MODE_NAMES = { object: "Object Mode", edit: "Edit Mode", paint: "Texture Paint", sculpt: "Sculpt Mode", draw: "Draw Mode", pose: "Pose Mode", weight: "Weight Paint", unity: "Unity" };
 /** What a click can select in Edit Mode. */
 const SELECT_MODES = ["vertex", "edge", "face"];
 /** The maps of a build.json that name groups, with the select modes that can hold what is in them. */
@@ -172,7 +172,7 @@ function animatorProblems({ animator: picture, mode, nodes, timeline }, where) {
 
 const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector", "Render", "World", "Object", "Export FBX", "Material"];
 /** Blender gives the Data tab another picture for each kind of object. */
-const DATA_KINDS = ["camera", "light", "armature", "mesh", "curve", "empty", "image"];
+const DATA_KINDS = ["camera", "light", "armature", "mesh", "curve", "empty", "image", "greasepencil"];
 /** What a row of a panel can hold, and what may stand beside it. */
 const PANEL_ROWS = {
   header: ["inside", "closed", "tick", "list"],
@@ -189,6 +189,7 @@ const PANEL_ROWS = {
   item: ["chosen"],
   plus: [],
   slots: ["chosen"],
+  layers: ["chosen"],
   material: ["users"],
   color: ["label"],
   node: ["label"],
@@ -206,6 +207,7 @@ const TABS_WITH = {
   action: ["Object"],
   slot: ["Object"],
   slots: ["Material"],
+  layers: ["Data"],
   material: ["Material"],
 };
 
@@ -227,6 +229,14 @@ function materialRow(row, line) {
   }
   if (row.slots.length ? !(Number.isInteger(row.chosen) && row.slots[row.chosen]) : row.chosen !== undefined) problems.push(`${line}.chosen must be the place of one of the slots, counted from 0`);
   return { problems, points: ["plus", "minus", ...row.slots.map((slot) => slot.name).filter(Boolean)] };
+}
+
+/** The same for the list of layers of a drawing. Its rings are its small buttons, the name of a layer, and the eye of one. */
+function layersRow(row, line) {
+  if (row.layers === undefined) return { problems: [] };
+  if (!Array.isArray(row.layers) || !row.layers.length || !row.layers.every((layer) => isText(layer?.name) && [undefined, true].includes(layer.hidden))) return { problems: [`${line}.layers must be a list, and each needs a name and may be hidden`], points: [] };
+  const problems = Number.isInteger(row.chosen) && row.layers[row.chosen] ? [] : [`${line}.chosen must be the place of one of the layers, counted from 0`];
+  return { problems, points: ["plus", "minus", "up", "down", ...row.layers.flatMap(({ name }) => [name, `the eye of ${name}`])] };
 }
 
 /** What can have a ring in a row of a panel. */
@@ -262,13 +272,14 @@ function panelProblems(panel, where) {
     // These fields can be empty.
     for (const key of ["object", "bone", "typed", "action"]) if (row[key] !== undefined && typeof row[key] !== "string") problems.push(`${line}.${key} must be text`);
     const material = materialRow(row, line);
-    problems.push(...material.problems);
-    for (const key of ["more", "inside", "closed", "list", "chosen", "plus", "stacked", "warning"]) if (!(key === "chosen" && kind === "slots") && row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
+    const layers = layersRow(row, line);
+    problems.push(...material.problems, ...layers.problems);
+    for (const key of ["more", "inside", "closed", "list", "chosen", "plus", "stacked", "warning"]) if (!(key === "chosen" && ["slots", "layers"].includes(kind)) && row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
     if (row.xyz !== undefined && !(Array.isArray(row.xyz) && row.xyz.length === 3 && row.xyz.every(isText))) problems.push(`${line}.xyz must be three numbers, each as text`);
     if (row.tick !== undefined && typeof row.tick !== "boolean") problems.push(`${line}.tick must be true or false`);
     if (kind === "buttons" && !(Array.isArray(row.buttons) && row.buttons.every(isText) && Array.isArray(row.on) && row.on.every((name) => row.buttons.includes(name)))) problems.push(`${line} needs a list of buttons, and a list of those that are on`);
     if (kind === "action" && typeof row.shield !== (row.action ? "boolean" : "undefined")) problems.push(`${line}.shield must be true or false, and left out when there is no action`);
-    const points = material.points ?? pointsOf(kind, row, panel.tab);
+    const points = material.points ?? layers.points ?? pointsOf(kind, row, panel.tab);
     const pointed = [row.point].flat();
     if (row.point !== undefined && !(pointed.length > 0 && pointed.every((point) => points.includes(point)))) problems.push(`${line}.point ${points.length ? `must be one of: ${points.join(", ")}` : "has nothing to point at"}`);
     if (kind === "more" && panel.rows[index + 1]?.more) problems.push(`${line} is there twice in a row`);

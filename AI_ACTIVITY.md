@@ -748,3 +748,4 @@ Tested:
 - The first visit to a lesson no longer freezes: the 3D view prepared patterns that most lessons don't have.
 - The 3D view now gets ready beside the page, so the page can be used at once and the first animation does not stutter.
 - The owner wants the site online: a push to `main` now deploys it, and the extension sends results to its address.
+- Level 13 has begun: lesson 13-01 teaches drawing with Grease Pencil (an emblem with layers, ink and colors), and lesson 13-02 teaches a drawing that moves (a sword slash in six drawings). The extension checks both, and the lesson page can show the layer list and Draw Mode.

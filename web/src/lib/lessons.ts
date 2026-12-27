@@ -155,7 +155,9 @@ export interface PanelRow {
   more?: true;
   /** the list of material slots, with the plus and the minus beside it; an empty slot has an empty name */
   slots?: { name: string; color?: string }[];
-  /** with `slots`: which of them is chosen, counted from 0 */
+  /** the list of layers of a drawing, from the top, with its small buttons beside it */
+  layers?: { name: string; hidden?: true }[];
+  /** with `slots` and `layers`: which of them is chosen, counted from 0 */
   chosen?: true | number;
   /** the material of the chosen slot; empty when it has none, and then Blender has the button New */
   material?: string;
@@ -165,7 +167,7 @@ export interface PanelRow {
   color?: string;
   /** the node that an input of a material is connected to */
   node?: string;
-  /** what the learner uses in the step, or a list of that: the control of the row, or the name of one of its `buttons`; in a title "arrow", and in that of a modifier "menu" or "cage", its On Cage button; in an action "list", "name", "shield" or "X"; behind a menu "plus"; in `slots` "plus", "minus" or a name; in a `material` "name", "users" or "New"; before a color or a node "dot" */
+  /** what the learner uses in the step, or a list of that: the control of the row, or the name of one of its `buttons`; in a title "arrow", and in that of a modifier "menu" or "cage", its On Cage button; in an action "list", "name", "shield" or "X"; behind a menu "plus"; in `slots` "plus", "minus" or a name; in `layers` also "up", "down" and "the eye of Sketch"; in a `material` "name", "users" or "New"; before a color or a node "dot" */
   point?: true | string | string[];
 }
 
@@ -176,7 +178,7 @@ export interface PanelPicture {
   /** what the Inspector is about, as its top line says it */
   of?: string;
   /** for the Data tab: what the active object is, which gives the tab its picture */
-  kind?: "camera" | "light" | "armature" | "mesh" | "curve" | "empty" | "image";
+  kind?: "camera" | "light" | "armature" | "mesh" | "curve" | "empty" | "image" | "greasepencil";
   /** the learner clicks the tab itself in the step */
   point?: true;
   /** the step takes away what the learner clicks, so the panel is shown as it was before */

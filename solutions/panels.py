@@ -84,6 +84,15 @@ DRAWN_IN_C = {
         lambda out, mod: out.prop(mod, "use_multi_modifier"),
         lambda out, mod: out.ticks("Bind To", mod, use_vertex_groups="Vertex Groups", use_bone_envelopes="Bone Envelopes"),
     ),
+    # As it is with Influence open. The curve itself is left out.
+    "GREASE_PENCIL_THICKNESS": (
+        lambda out, mod: out.prop(mod, "use_uniform_thickness"),
+        lambda out, mod: out.prop(mod, "thickness_factor"),
+        lambda out, mod: out.header("Influence", inside=True),
+        lambda out, mod: out._add(None, other="filters"),
+        lambda out, mod: out.prop(mod, "use_custom_curve", text="Custom Curve"),
+        lambda out, mod: out._add(None, other="curve"),
+    ),
 }
 # The panels inside Principled BSDF, each with its first input. All start closed. Python can't read them, so they are copied
 # from node_shader_bsdf_principled.cc.
@@ -297,11 +306,17 @@ class Layout:
         The icon before a name is a small render of the material on a ball (`icon_from_rnaptr` in interface_icons.cc). The page
         gives it the Base Color, and an empty slot the plain icon.
         """
-        if kind != "MATERIAL_UL_matslots":
+        if kind not in ("MATERIAL_UL_matslots", "GPENCIL_UL_matslots"):
             self._add(None, other="template_list")
             return
         slots = [{"name": slot.material.name, **_ball(slot.material)} if slot.material else {"name": ""} for slot in owner.material_slots]
         self.rows.append({"slots": slots, **({"chosen": owner.active_material_index} if slots else {})})
+
+    def template_grease_pencil_layer_tree(self):
+        """The layers of a drawing, the last one on top, as interface_template_grease_pencil_layer_tree.cc draws them. A folder is not known here."""
+        data = bpy.context.object.data
+        names = [layer.name for layer in reversed(data.layers)]
+        self.rows.append({"layers": [{"name": layer.name, **({"hidden": True} if layer.hide else {})} for layer in reversed(data.layers)], "chosen": names.index(data.layers.active.name)})
 
     def template_ID(self, owner, name, **_operators):
         """The material of the chosen slot, as `template_ID` in interface_template_id.cc draws it.
@@ -405,7 +420,12 @@ class _Seen(SimpleNamespace):
 
 
 def _ball(material) -> dict:
-    """The color of the ball before the name of a material. It has none when the color comes from a node."""
+    """The color of the ball before the name of a material. It has none when the color comes from a node.
+
+    The ball of a material for Grease Pencil shows both of its colors. It has room for one here, that of the fill.
+    """
+    if material.grease_pencil:
+        return {"color": common.hex_of(material.grease_pencil.fill_color)}
     shader = next((node for node in material.node_tree.nodes if node.bl_idname == "ShaderNodeBsdfPrincipled"), None)
     color = shader.inputs["Base Color"] if shader else None
     return {"color": common.hex_of(color.default_value)} if color and not color.is_linked else {}
@@ -536,6 +556,7 @@ def _scripted(tab, open_panels, rows):
         material_slot=obj.material_slots[obj.active_material_index] if obj and obj.material_slots else None,
         mesh=data if obj and obj.type == "MESH" else None,
         curve=data if obj and obj.type == "CURVE" else None,
+        grease_pencil=data if obj and obj.type == "GREASEPENCIL" else None,
     )
     seen.path_resolve = lambda path: getattr(seen, path)  # how Custom Properties finds what it is about
     panels = sorted((panel for panel in bpy.types.Panel.__subclasses__() if getattr(panel, "bl_space_type", "") == "PROPERTIES"), key=_place)
