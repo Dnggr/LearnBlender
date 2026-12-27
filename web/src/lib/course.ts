@@ -19,7 +19,7 @@ export const LEVELS: Level[] = [
   { number: 8, name: "Into Unity", learn: "FBX export, scale and axes, animation clips and the Animator." },
   { number: 9, name: "Build a world", learn: "Modular pieces, Boolean, curves, hills, Geometry Nodes, one color picture for all, and light models for far away." },
   { number: 10, name: "Your fighter, finished", learn: "Model from drawings, join a head and hands, unwrap and paint a character, painted materials in Unity, a video, and an attack that hits." },
-  { number: 11, name: "More modifiers", learn: "Modifiers that build or bend a model for you, such as Solidify for armor with a real thickness and Lattice for a crooked tower." },
+  { number: 11, name: "More modifiers", learn: "Modifiers that build or bend a model for you, such as Solidify for armor with a real thickness, Lattice for a crooked tower and Simple Deform for a twisted post." },
 ];
 
 type Placed = Pick<Lesson, "id" | "level" | "order">;

@@ -554,6 +554,12 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - `model_bent`, `bend_soft` and `foot_flat` cut the shown model at 9 heights. The middles of the cuts are the line that must bend.
 - Lattice > Make Regular puts the points 1 unit apart. With 5 rows and a scale of 8 the cage is 32 m high, so no text sends people there.
 
+## Twist, bend and taper: 11-03
+
+- `solutions/recording.py` does the steps in Blender with the numbers from their texts, and keeps the evaluated meshes as the shapes. An object whose mesh changes gets a second layer of faces, unless the later mesh is the earlier one with more loops. The other lessons that build with a modifier can use it as it is.
+- The loop cut happens while the twist is on, and Blender shows the twist in Edit Mode too. So the shape `cut` has the twisted post in `byModifier` and the plain one in `cage`.
+- The rules that start with `limb` measure something long that stands on the floor. A cut lies where the way from the foot along the edges is the same share of the way from the foot to the tip. So it goes straight across, also where the inside of a bend is shorter. The angle comes from 80% of the way and is scaled up.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

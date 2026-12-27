@@ -917,6 +917,7 @@ WITH_A_PLACE = {
     "shaded", "bones_used", "stands_in_arena",
     "wall_thick", "wall_even", "wall_single", "wall_outside", "wall_around",
     "lattice_bound", "lattice_fits", "loops_for_bend", "model_bent", "bend_soft", "foot_flat",
+    "limb_slim", "limb_tapers", "limb_bends", "limb_smooth",
 }  # fmt: skip
 # What such a rule says when the thing that it is about is not there, so that there is nothing to select.
 NOTHING_THERE = (
