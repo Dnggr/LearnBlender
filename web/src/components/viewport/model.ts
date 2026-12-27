@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { blendShapes, cageFaces, drawnFaces, edgeLines, edgeSides, faceNormal, groupFaces, linelessFaces, modifierFaces, movedEdges, passesThrough, placeOf, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, wireFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
 import { editedFaces, marksParts, objectFaces, objectOutlines, objectSides, picksObjects } from "../../lib/objects";
-import { alike, facePaints, mixNumbers, paintNumbers, placeIn, uvAt, type Paint } from "../../lib/paint";
+import { alike, facePaints, hasPatterns, mixNumbers, paintNumbers, placeIn, uvAt, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
 import { BONE_MODES, isBlue } from "../../lib/rig";
 import { jointsOf, selectedParts, type Joints } from "../../lib/selection";
@@ -408,9 +408,10 @@ export function createModel(pixelRatio: number, bones = false) {
     setBuild(next: Build | null) {
       const painted = Boolean(next?.paints);
       // The pictures belong to one build, so a build with any gets a material of its own.
-      if (painted !== "PAINTED" in faces.material.defines || next?.images || "PICTURES" in faces.material.defines) {
+      const patterns = hasPatterns(next);
+      if (painted !== "PAINTED" in faces.material.defines || patterns !== "PATTERNS" in faces.material.defines || next?.images || "PICTURES" in faces.material.defines) {
         faces.material.dispose();
-        faces.material = faceMaterial(painted, pictureTexture(next?.images));
+        faces.material = faceMaterial(painted, pictureTexture(next?.images), patterns);
       }
       coats.clear();
       rounds.clear();

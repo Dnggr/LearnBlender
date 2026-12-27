@@ -158,6 +158,10 @@ export function facePaints(build: Build, shape: string): (Paint | null)[] {
   return paints;
 }
 
+/** Whether any paint of a build is a noise or a wave. */
+export const hasPatterns = (build: Build | null): boolean =>
+  Object.values(build?.paints ?? {}).some((paints) => Object.values(paints).some(({ pattern }) => pattern !== undefined));
+
 /** What the shader does with a paint. The numbers are the ones it compares with. */
 export const KIND = { gray: 0, color: 1, noise: 2, noiseRamp: 3, waveRamp: 4, image: 5 };
 /** A wave without a Color Ramp shows its values as they are, from black to white. */

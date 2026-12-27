@@ -58,6 +58,8 @@ npm run dev
 
 Then open http://localhost:3000.
 
+`npm run dev` is for working on the site: it prepares each page when you open it for the first time, so that takes a moment. To use the site at full speed, run `npm run build` once and then `npm start` instead.
+
 To check exercises, install the extension in Blender 5.2. Download the zip from the Extension page, or take it from `web/public/downloads/`. In Blender, open Edit > Preferences > Get Extensions. Click the small arrow at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Blearn tab.
 
 ## Commands

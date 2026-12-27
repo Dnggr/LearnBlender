@@ -102,22 +102,32 @@ const PATTERN_GLSL = /* glsl */ `
     return 0.982 * mix(bottom, top, t.z);
   }
 
-  /* Three layers of it, each twice as fine and half as strong, from 0 to 1. */
-  float clouds(vec3 p) {
-    return 0.5 * (perlin(p) + 0.5 * perlin(2.0 * p) + 0.25 * perlin(4.0 * p)) / 1.75 + 0.5;
+  /*
+   * Three layers of it, each twice as fine and half as strong, from 0 to 1. With 3 channels it is the Color of a Noise
+   * Texture: the clouds from three different places. It is one loop, because a graphics card copies a function to
+   * every place that calls it, and with some hundred copies the page stood still for seconds until they were compiled.
+   */
+  vec3 clouds(vec3 p, int channels) {
+    vec3 sum = vec3(0.0);
+    for (int i = 0; i < 9; i++) {
+      int channel = i / 3;
+      if (channel >= channels) break;
+      vec3 from = channel == 0 ? p : channel == 1 ? p + vec3(165.445278, 162.768214, 193.408404) : p + vec3(155.580915, 177.154631, 138.140035);
+      float fine = float(1 << (i - 3 * channel));
+      sum[channel] += perlin(fine * from) / fine;
+    }
+    return 0.5 * sum / 1.75 + 0.5;
   }
 
-  /* The Color of a Noise Texture: its clouds three times, from different places. */
-  vec3 noiseColor(vec3 p) {
-    return vec3(clouds(p), clouds(p + vec3(165.445278, 162.768214, 193.408404)), clouds(p + vec3(155.580915, 177.154631, 138.140035)));
-  }
-
-  /* A Wave Texture with bands of the Sine profile along an axis. */
-  float wave(vec3 p, float distortion, float axis) {
-    p = (p + 0.000001) * 0.999999;
-    float n = 20.0 * (axis < 0.5 ? p.x : axis < 1.5 ? p.y : p.z);
-    if (distortion != 0.0) n += distortion * (clouds(p) * 2.0 - 1.0);
-    return 0.5 + 0.5 * sin(n - 1.5707963);
+  /* A Noise Texture, its brightness for a Color Ramp, or a Wave Texture with bands of the Sine profile along an axis. */
+  vec3 patternAt(float kind, vec3 p, float distortion, float axis) {
+    bool isWave = kind > 3.5;
+    if (isWave) p = (p + 0.000001) * 0.999999;
+    vec3 noise = clouds(p, isWave ? (distortion != 0.0 ? 1 : 0) : 3);
+    if (kind < 2.5) return noise;
+    if (!isWave) return vec3(dot(noise, vec3(0.2126, 0.7152, 0.0722)));
+    float n = 20.0 * (axis < 0.5 ? p.x : axis < 1.5 ? p.y : p.z) + distortion * (noise.x * 2.0 - 1.0);
+    return vec3(0.5 + 0.5 * sin(n - 1.5707963));
   }
 `;
 
@@ -134,7 +144,9 @@ const PATTERN_GLSL = /* glsl */ `
  * A normal map turns the direction that a point faces, and with it everything above. The shape stays as it is.
  */
 const PAINT_GLSL = /* glsl */ `
-  ${PATTERN_GLSL}
+  #ifdef PATTERNS
+    ${PATTERN_GLSL}
+  #endif
   #ifdef PICTURES
     uniform sampler2DArray pictures;
   #endif
@@ -152,10 +164,13 @@ const PAINT_GLSL = /* glsl */ `
       // The texture gives amounts of light, and starts again outside the square, as an Image Texture does.
       if (kind > 4.5) return texture(pictures, vec3(place.xy, floor(pattern.y + 0.5))).rgb;
     #endif
-    vec3 p = place * pattern.y;
-    if (kind < 2.5) return noiseColor(p);
-    float value = kind < 3.5 ? dot(noiseColor(p), vec3(0.2126, 0.7152, 0.0722)) : wave(p, bands.x, bands.y);
-    return mix(first.rgb, second.rgb, clamp((value - pattern.z) / max(pattern.w - pattern.z, 0.00001), 0.0, 1.0));
+    #ifdef PATTERNS
+      vec3 value = patternAt(kind, place * pattern.y, bands.x, bands.y);
+      if (kind < 2.5) return value;
+      return mix(first.rgb, second.rgb, clamp((value.x - pattern.z) / max(pattern.w - pattern.z, 0.00001), 0.0, 1.0));
+    #else
+      return first.rgb;
+    #endif
   }
 
   #ifdef PICTURES
@@ -207,12 +222,13 @@ const paintOf = (side: string) => `painted(${PAINT_PARTS.map(([name]) => `v${cap
 /**
  * Flat faces: #9ea0ac facing the light, #62636b facing away from it. The light sits up and to the left of the camera.
  * `painted` is for a build with paints: its faces have the look of their paint, or the same gray without one.
- * `pictures` holds the images of those paints, and is freed with the material.
+ * `pictures` holds the images of those paints, and is freed with the material. `patterns` is for a build with a noise or
+ * a wave: they take a graphics card long to compile, so the others go without.
  */
-export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture | null = null) => {
+export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture | null = null, patterns = false) => {
   const material = new THREE.ShaderMaterial({
     uniforms: { opacity: { value: 1 }, blend: { value: 0 }, mark: { value: 0 }, pick: { value: new THREE.Color().setStyle(COLOR.select, THREE.LinearSRGBColorSpace) }, weighted: { value: 0 }, ...(pictures && { pictures: { value: pictures } }) },
-    defines: { ...(painted && { PAINTED: "" }), ...(pictures && { PICTURES: "" }) },
+    defines: { ...(painted && { PAINTED: "" }), ...(pictures && { PICTURES: "" }), ...(patterns && { PATTERNS: "" }) },
     // Moved back a little, so the edges on them stay clean.
     polygonOffset: true,
     polygonOffsetFactor: 1,

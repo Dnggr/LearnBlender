@@ -369,6 +369,16 @@ describe("createModel", () => {
       expect(corner(model, "selected")).toEqual([[0], [1]]);
     });
 
+    it("compiles the noise and the waves only for a build that has any, because they take long", () => {
+      const model = modelOf(build);
+      expect(material(model).defines).toHaveProperty("PATTERNS");
+      const flat = parseBuild({ ...plain, paints: { iron: { "*": { color: "#808080", metallic: 1, roughness: 0.4 } } } });
+      model.setBuild(flat);
+      expect(material(model).defines).toEqual({ PAINTED: "" });
+      model.setBuild(build);
+      expect(material(model).defines).toHaveProperty("PATTERNS");
+    });
+
     it("leaves a build without paints as it was: the old shader, and no numbers for paints", () => {
       const before = modelOf(parseBuild(plain));
       before.show(look("iron"));
