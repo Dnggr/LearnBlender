@@ -89797,6 +89797,1068 @@
     ]
   },
   {
+    "id": "11-03-simple-deform",
+    "level": 11,
+    "order": 3,
+    "title": "Simple Deform: twist, bend and taper",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/deform/simple_deform.html",
+    "why": "A twisted fence post, a round arch or a curved horn is slow work by hand. Simple Deform makes each of them from a straight block with one number. Change the number, and the model changes with it.",
+    "goal": {
+      "model": "gate",
+      "caption": "An iron gate from two straight blocks: posts that twist and get thinner, and a bar that bends to a half circle."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The picture here already shows the two bars. You load them in step 2.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "model": "start",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. You get an upright iron post and a long bar on the floor behind it. Press N again to close the sidebar.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "start",
+        "mode": "object",
+        "active": "bar",
+        "select": [
+          "post",
+          "bar"
+        ]
+      },
+      {
+        "id": "s3",
+        "text": "Click the post, the upright one. Press Numpad 1 for the front view and then the period key on the numpad. No numpad? Choose View > Viewpoint > Front, then View > Frame Selected.\nThe post is a plain block with points only at its two ends.",
+        "key": "Numpad 1",
+        "menu": "View > Viewpoint > Front",
+        "model": "start",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s4",
+        "text": "In the Properties editor, click the blue wrench, the tab Modifiers. Choose Add Modifier > Deform > Simple Deform. It starts as a Twist by 45°. The post is pulled out of shape, because it twists around the wrong axis.",
+        "menu": "Add Modifier > Deform > Simple Deform",
+        "model": "askew",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "SimpleDeform"
+            },
+            {
+              "buttons": [
+                "Twist",
+                "Bend",
+                "Taper",
+                "Stretch"
+              ],
+              "on": [
+                "Twist"
+              ]
+            },
+            {
+              "label": "Angle",
+              "number": "45°"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "X"
+              ]
+            },
+            {
+              "header": "Restrictions",
+              "inside": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "text": "At Axis, click Z. The axis is the line that the model turns around. A post turns around the line that goes up through it, and that is Z. These are the model's own axes, so they turn with it.",
+        "menu": "Simple Deform panel > Axis",
+        "model": "quarter",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "SimpleDeform"
+            },
+            {
+              "buttons": [
+                "Twist",
+                "Bend",
+                "Taper",
+                "Stretch"
+              ],
+              "on": [
+                "Twist"
+              ]
+            },
+            {
+              "label": "Angle",
+              "number": "45°"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "Z"
+              ],
+              "point": "Z"
+            },
+            {
+              "header": "Restrictions",
+              "inside": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s6",
+        "text": "Now a full turn. Click the middle of the number beside Angle, type 360 and press Enter. The post looks straight again. The top has turned once around and is back in its old place. Between the two ends there are no points, so nothing shows the turn.",
+        "menu": "Simple Deform panel > Angle",
+        "model": "turned",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "SimpleDeform"
+            },
+            {
+              "buttons": [
+                "Twist",
+                "Bend",
+                "Taper",
+                "Stretch"
+              ],
+              "on": [
+                "Twist"
+              ]
+            },
+            {
+              "label": "Angle",
+              "number": "360°",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "Z"
+              ]
+            },
+            {
+              "header": "Restrictions",
+              "inside": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s7",
+        "text": "Give the post some loops. Move the mouse over it and press Tab. Hold the mouse over a long upright edge and press Ctrl + R. Type 15 and press Enter, then right-click so that the loops stay in place. Stuck? Lesson 2-05.",
+        "key": "Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "model": "cut",
+        "mode": "edit",
+        "active": "post",
+        "selectMode": "vertex",
+        "select": [
+          "post_loops"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s8",
+        "text": "Press Tab for Object Mode. There is the twisted post. Each loop turns a little further than the one below it, here by 22.5°. With fewer loops the twist gets rough, and with far too many the game has more to draw.",
+        "key": "Tab",
+        "menu": "Mode menu > Object Mode",
+        "model": "twisted",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s9",
+        "text": "A smith leaves the ends square. Open Restrictions with its small arrow. At Limits, type 0.25 in the upper field and 0.75 in the lower one. The whole turn is now in the middle half, and that is too much for these loops. Set Angle to 180.",
+        "menu": "Simple Deform panel > Restrictions > Limits",
+        "model": "square",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "SimpleDeform"
+            },
+            {
+              "buttons": [
+                "Twist",
+                "Bend",
+                "Taper",
+                "Stretch"
+              ],
+              "on": [
+                "Twist"
+              ]
+            },
+            {
+              "label": "Angle",
+              "number": "180°"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "Z"
+              ]
+            },
+            {
+              "header": "Restrictions",
+              "inside": true
+            },
+            {
+              "label": "Limits",
+              "number": "0.25",
+              "point": true
+            },
+            {
+              "number": "0.75",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s10",
+        "text": "Add a second one: Add Modifier > Deform > Simple Deform. In the new panel, the lower one, click Taper and then Z at Axis. At Factor, type -0.3 and press Enter. The top is 30% thinner now. The foot keeps its size, because the origin is there.",
+        "menu": "Simple Deform panel > Taper",
+        "model": "tapered",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "SimpleDeform"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "SimpleDeform.001"
+            },
+            {
+              "buttons": [
+                "Twist",
+                "Bend",
+                "Taper",
+                "Stretch"
+              ],
+              "on": [
+                "Taper"
+              ],
+              "point": "Taper"
+            },
+            {
+              "label": "Factor",
+              "number": "-0.300"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "Z"
+              ]
+            },
+            {
+              "header": "Restrictions",
+              "inside": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s11",
+        "text": "Click Stretch in the lower panel to see the fourth kind. The post gets shorter and its lower part thicker, as if it were soft. With a factor above 0 it gets longer and thinner. That is good for a rubber ball, but not for iron.",
+        "menu": "Simple Deform panel > Stretch",
+        "model": "stretched",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "SimpleDeform"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "SimpleDeform.001"
+            },
+            {
+              "buttons": [
+                "Twist",
+                "Bend",
+                "Taper",
+                "Stretch"
+              ],
+              "on": [
+                "Stretch"
+              ],
+              "point": "Stretch"
+            },
+            {
+              "label": "Factor",
+              "number": "-0.300"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "Z"
+              ]
+            },
+            {
+              "header": "Restrictions",
+              "inside": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "text": "Click Taper again, because iron does not stretch. Now the bar. Click Bar in the Outliner at the top right. Move the mouse over the viewport, press Numpad 7 for the top view and then the period key on the numpad. No numpad? Choose View > Viewpoint > Top, then View > Frame Selected.",
+        "key": "Numpad 7",
+        "menu": "View > Viewpoint > Top",
+        "model": "tapered",
+        "mode": "object",
+        "active": "bar",
+        "select": [
+          "bar"
+        ],
+        "view": "top"
+      },
+      {
+        "id": "s13",
+        "text": "A bend needs loops too. Press Tab. Hold the mouse over a long edge of the bar and press Ctrl + R. Type 15 and press Enter, then right-click. Press Tab again for Object Mode.",
+        "key": "Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "model": "long",
+        "mode": "object",
+        "active": "bar",
+        "select": [
+          "bar"
+        ],
+        "view": "top"
+      },
+      {
+        "id": "s14",
+        "text": "Choose Add Modifier > Deform > Simple Deform. Click Bend, and at Axis click Z. At Angle, type 180 and press Enter. The bar makes a half circle, but it swings far away from its place. Bend starts at the origin, the orange dot, and that is at the left end.",
+        "menu": "Simple Deform panel > Bend",
+        "model": "swung",
+        "mode": "object",
+        "active": "bar",
+        "select": [
+          "bar"
+        ],
+        "view": "top",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "SimpleDeform"
+            },
+            {
+              "buttons": [
+                "Twist",
+                "Bend",
+                "Taper",
+                "Stretch"
+              ],
+              "on": [
+                "Bend"
+              ],
+              "point": "Bend"
+            },
+            {
+              "label": "Angle",
+              "number": "180°"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "Z"
+              ]
+            },
+            {
+              "header": "Restrictions",
+              "inside": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s15",
+        "text": "Move the mouse over the viewport. Choose Object > Set Origin > Origin to Geometry. The origin jumps to the middle of the bar, and now both halves bend by the same amount. Always look at the origin first when a Simple Deform goes wrong.",
+        "menu": "Object > Set Origin > Origin to Geometry",
+        "model": "even",
+        "mode": "object",
+        "active": "bar",
+        "select": [
+          "bar"
+        ],
+        "view": "top"
+      },
+      {
+        "id": "s16",
+        "text": "The arch still lies on its side. Press Numpad 1 for the front view. Press R, then X, type -90 and press Enter. Now its two ends point down. The bend turns with the bar, because it uses the bar's own axes.",
+        "key": "R, X",
+        "menu": "Object > Transform > Rotate",
+        "model": "upright",
+        "mode": "object",
+        "active": "bar",
+        "select": [
+          "bar"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s17",
+        "text": "Click the orange square, the tab Object. At Location, type 0 beside X, 0 beside Y and 3 beside Z. Press Home over the viewport to see all of it. The arch is 1 m high and the post 2 m, so its left end now stands on the post.",
+        "menu": "Object tab > Transform > Location",
+        "model": "placed",
+        "mode": "object",
+        "active": "bar",
+        "select": [
+          "bar"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Object",
+          "point": true,
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "label": "Location X",
+              "number": "0 m",
+              "point": true
+            },
+            {
+              "name": "Y",
+              "number": "0 m",
+              "point": true
+            },
+            {
+              "name": "Z",
+              "number": "3 m",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s18",
+        "text": "Click the post. Press Shift + D, then X, type 2 and press Enter. The copy has both modifiers too, with numbers of its own. The gate is done.",
+        "key": "Shift + D, X",
+        "menu": "Object > Duplicate Objects",
+        "model": "gate",
+        "mode": "object",
+        "active": "post2",
+        "select": [
+          "post2"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s19",
+        "text": "Look at the two panels of the new post. Blender works from top to bottom: first the twist, then the taper. With a bend the order matters even more. Taper first and bend last, or the taper works on a post that is no longer straight.",
+        "menu": "Modifiers tab",
+        "model": "gate",
+        "mode": "object",
+        "active": "post2",
+        "select": [
+          "post2"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "SimpleDeform"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "SimpleDeform.001"
+            },
+            {
+              "buttons": [
+                "Twist",
+                "Bend",
+                "Taper",
+                "Stretch"
+              ],
+              "on": [
+                "Taper"
+              ],
+              "point": "Taper"
+            },
+            {
+              "label": "Factor",
+              "number": "-0.300"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "Z"
+              ]
+            },
+            {
+              "header": "Restrictions",
+              "inside": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s20",
+        "text": "Choose File > Save As and save it as gate.blend. Keep the modifiers while you still try numbers. The FBX export builds them in, so Unity gets the finished shape. A post has 132 triangles, the arch as many. For a gate far away, use fewer loops.",
+        "key": "Ctrl + S",
+        "menu": "File > Save As",
+        "model": "gate",
+        "mode": "object",
+        "active": "post2",
+        "select": [
+          "post2"
+        ],
+        "view": "front"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "ends",
+        "label": "Points only at the ends",
+        "at": [
+          -1,
+          -0.1,
+          1
+        ],
+        "models": [
+          "start",
+          "turned"
+        ],
+        "how": "A plain block has 8 points, all at its two ends. That is right for a straight post. A twist or a bend happens between the ends, and there it needs points.",
+        "step": "s3"
+      },
+      {
+        "id": "axis",
+        "label": "Wrong axis",
+        "at": [
+          -1.05,
+          -0.1,
+          1
+        ],
+        "models": [
+          "askew"
+        ],
+        "how": "Around X, one side of the post turns up and the other down. If a Simple Deform gives you a strange shape, try the other two axes first. It costs one click each.",
+        "step": "s4"
+      },
+      {
+        "id": "twist",
+        "label": "Twist",
+        "at": [
+          -1,
+          -0.1,
+          1
+        ],
+        "models": [
+          "twisted",
+          "square",
+          "tapered",
+          "gate"
+        ],
+        "from": "s6",
+        "make": [
+          {
+            "text": "Move the mouse over the post and press Tab.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "active": "post",
+            "selectMode": "vertex",
+            "select": [],
+            "view": "front"
+          },
+          {
+            "text": "Hold the mouse over an upright edge and press Ctrl + R. Type 15 and press Enter. Then right-click.",
+            "keys": [
+              "Ctrl + R",
+              "15",
+              "Enter",
+              "Right Click"
+            ],
+            "model": "cut",
+            "select": [
+              "post_loops"
+            ]
+          },
+          {
+            "text": "Press Tab. The post is twisted.",
+            "keys": [
+              "Tab"
+            ],
+            "model": "twisted",
+            "mode": "object",
+            "active": "post",
+            "select": [
+              "post"
+            ],
+            "main": true
+          }
+        ],
+        "key": "Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "how": "The angle is how far one end turns against the other. 360° is one full turn, and a minus sign turns it the other way. A blade of a drill or a candle works the same way.",
+        "step": "s8"
+      },
+      {
+        "id": "foot",
+        "label": "Square foot",
+        "at": [
+          -1,
+          -0.1,
+          0.3
+        ],
+        "models": [
+          "square",
+          "tapered",
+          "gate"
+        ],
+        "menu": "Simple Deform panel > Restrictions > Limits",
+        "how": "Limits say between which heights the modifier works, from 0 at one end to 1 at the other. What is above the upper limit turns along in one piece, so the head is square again.",
+        "step": "s9"
+      },
+      {
+        "id": "still",
+        "label": "The foot stays",
+        "at": [
+          -1,
+          -0.1,
+          0.02
+        ],
+        "models": [
+          "quarter",
+          "cut",
+          "twisted"
+        ],
+        "menu": "Simple Deform panel > Axis",
+        "how": "Twist starts at one end and grows on the way to the other. The foot stays as it is, and the top turns by the whole angle.",
+        "step": "s5"
+      },
+      {
+        "id": "head",
+        "label": "Thin top",
+        "at": [
+          -1,
+          -0.07,
+          1.9
+        ],
+        "models": [
+          "tapered",
+          "gate"
+        ],
+        "from": "s9",
+        "make": [
+          {
+            "text": "Choose Add Modifier > Deform > Simple Deform. In the lower panel, click Taper, and Z at Axis. Then type -0.3 at Factor.",
+            "keys": [
+              "-0.3",
+              "Enter"
+            ],
+            "model": "tapered",
+            "main": true
+          }
+        ],
+        "menu": "Simple Deform panel > Taper",
+        "how": "Taper by -0.3 takes 30% away at the far end. By -1 the top becomes a point. The size at the origin does not change, so the foot is still 0.2 m wide.",
+        "step": "s10"
+      },
+      {
+        "id": "belly",
+        "label": "Stretch",
+        "at": [
+          -1,
+          -0.12,
+          0.35
+        ],
+        "models": [
+          "stretched"
+        ],
+        "menu": "Simple Deform panel > Stretch",
+        "how": "What gets shorter must go somewhere, so it gets thicker. Animators call this squash and stretch. A ball that hits the floor looks soft because of it.",
+        "step": "s11"
+      },
+      {
+        "id": "middle",
+        "label": "Middle of the bar",
+        "at": [
+          -0.03,
+          1.4,
+          0.14
+        ],
+        "models": [
+          "tapered",
+          "long",
+          "even"
+        ],
+        "menu": "Object > Set Origin > Origin to Geometry",
+        "how": "The best place for the origin of an arch. Both ends then bend by the same amount, and the middle stays where it is. It is also the highest point of the arch, so you can place it by its height.",
+        "step": "s15"
+      },
+      {
+        "id": "ends_down",
+        "label": "Ends point down",
+        "at": [
+          -0.03,
+          1.33,
+          0.07
+        ],
+        "models": [
+          "upright"
+        ],
+        "key": "R, X",
+        "menu": "Object > Transform > Rotate",
+        "how": "The bar was bent in the flat plane of the floor. The turn by -90° around X puts it up. With 90 instead of -90 the ends point up, like a U.",
+        "step": "s16"
+      },
+      {
+        "id": "swing",
+        "label": "It bends from its end",
+        "at": [
+          -1.6,
+          1.4,
+          0.14
+        ],
+        "models": [
+          "swung"
+        ],
+        "how": "The origin is the place that stays where it is, and all the rest bends away from it. With the origin at one end, only the other end swings.",
+        "step": "s14"
+      },
+      {
+        "id": "arch",
+        "label": "Bend",
+        "at": [
+          0,
+          -0.07,
+          3
+        ],
+        "models": [
+          "placed",
+          "gate"
+        ],
+        "from": "s14",
+        "make": [
+          {
+            "text": "Choose Object > Set Origin > Origin to Geometry.",
+            "keys": [
+              "Click"
+            ],
+            "model": "even",
+            "view": "top"
+          },
+          {
+            "text": "Press R, then X, type -90 and press Enter.",
+            "keys": [
+              "R",
+              "X",
+              "-90",
+              "Enter"
+            ],
+            "model": "upright",
+            "view": "front",
+            "main": true
+          }
+        ],
+        "menu": "Simple Deform panel > Bend",
+        "how": "180° makes a half circle and 360° a ring. The length of the bar stays the same. Bar length divided by 3.14 is the radius of a half circle, so 3.14 m gives 1 m.",
+        "step": "s15"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "You change the angle, and the model stays straight.",
+        "fix": "It has no loops between its ends. Press Tab, hold the mouse over a long edge and press Ctrl + R. Add about 12 loops for a bend, and more for a full twist."
+      },
+      {
+        "problem": "The model is skewed or lies in a strange plane.",
+        "fix": "The axis is wrong. Try X, Y and Z at Axis. For Bend it is never the long axis of the model, but one that goes across it."
+      },
+      {
+        "problem": "The model flies away from its place when you bend it.",
+        "fix": "Its origin is not where you want the bend to start. Choose Object > Set Origin. Origin to Geometry puts it in the middle. For a horn that keeps its foot in place, put it at the foot."
+      },
+      {
+        "problem": "The bend looks squashed, or thicker on one side.",
+        "fix": "The scale is not 1. Press Ctrl + A with the mouse over the viewport and choose Scale. After that the angle works as it should."
+      },
+      {
+        "problem": "You turned the model, and it bends in another direction than you think.",
+        "fix": "Simple Deform uses the axes of the model, not those of the world. Think of how the model stood before you turned it."
+      }
+    ],
+    "exercise": "Now build the curved horn of a beast, without step-by-step help. Start a new Blender file.\n- Horn starts as a straight, slim shape. It is at least 3 times as long as its foot is thick, and its scale is 1.\n- It has enough loops for a soft bend.\n- It gets thinner and ends in a thin tip.\n- It bends to one side, by 45 to 200 degrees.\n- Its foot stays flat on the floor.",
+    "exerciseModel": "horn",
+    "exerciseFromNothing": true,
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "Your model is named Horn",
+        "name": "Horn",
+        "mesh": true,
+        "hint": "In Object Mode, click the horn. Move the mouse over the viewport, press F2, type Horn and press Enter."
+      },
+      {
+        "rule": "scale_applied",
+        "label": "Its scale is 1",
+        "name": "Horn",
+        "hint": "Click the horn in Object Mode, press Ctrl + A with the mouse over the viewport and choose Scale."
+      },
+      {
+        "rule": "limb_slim",
+        "label": "It is long: at least 3 times as long as its foot is thick",
+        "name": "Horn",
+        "times": 3,
+        "hint": "Make the straight shape taller or thinner before you bend it. A cylinder that is 0.3 m wide and 1.2 m high fits."
+      },
+      {
+        "rule": "limb_smooth",
+        "label": "It has enough loops for a soft bend",
+        "name": "Horn",
+        "parts": 6,
+        "hint": "Press Tab, hold the mouse over an upright edge and press Ctrl + R. Type 11, press Enter and right-click. If there are enough loops already, put the Bend panel under the Taper panel, or bend it less."
+      },
+      {
+        "rule": "limb_tapers",
+        "label": "It ends in a thin tip",
+        "name": "Horn",
+        "share": 0.5,
+        "hint": "Add a Simple Deform with Taper, Z at Axis and -0.8 at Factor. If the foot gets thin too, the origin is not at the foot. The Taper panel must be above the Bend panel."
+      },
+      {
+        "rule": "limb_bends",
+        "label": "It bends to one side by 45 to 200 degrees",
+        "name": "Horn",
+        "low": 45,
+        "high": 200,
+        "hint": "Add a Simple Deform with Bend, 100 at Angle, and X or Y at Axis. If it has no loops, it stays straight."
+      },
+      {
+        "rule": "foot_flat",
+        "label": "Its foot stands flat on the floor",
+        "name": "Horn",
+        "hint": "The origin must be at the foot, or the bend tips the foot over. Put the 3D cursor in the middle of the foot, then choose Object > Set Origin > Origin to 3D Cursor. The lowest points are at Z 0."
+      },
+      {
+        "rule": "no_intersecting_faces",
+        "label": "No faces pass through each other",
+        "name": "Horn",
+        "modifiers": true,
+        "hint": "The factor of Taper must not be below -1, or the tip turns inside out. If the horn runs into itself, make the angle of the bend smaller."
+      },
+      {
+        "rule": "triangles_at_most",
+        "label": "It is light: at most 1000 triangles",
+        "name": "Horn",
+        "count": 1000,
+        "hint": "8 to 12 sides and 11 loops are enough. Remove a Subdivision Surface modifier or some of the loops."
+      }
+    ],
+    "hints": [
+      "You need the same modifier twice, each time with another button. Think about where the origin must be, so that the foot keeps its size and its place.",
+      "Start with a slim cylinder with few sides, and give it about 11 loops. Put its origin at the middle of its foot. Add a Simple Deform with Taper around Z, and under it one with Bend around Y.",
+      "Click the gray cube and press Delete. Press Shift + A and choose Mesh > Cylinder. In the small panel at the bottom left, set Vertices 8, Radius 0.15, Depth 1.2 and Location Z 0.6. Press F2 and type Horn. Press Tab, then Ctrl + R over an upright edge, type 11, press Enter and right-click. Press Tab. Choose Object > Set Origin > Origin to 3D Cursor. Add Simple Deform: Taper, Axis Z, Factor -0.8. Add another: Bend, Axis Y, Angle 100."
+    ],
+    "cards": [
+      {
+        "q": "What can Simple Deform do?",
+        "a": "Twist, Bend, Taper and Stretch, each with one number"
+      },
+      {
+        "q": "Simple Deform changes nothing, or the bend is rough. Why?",
+        "a": "There are too few loops between the ends. Add some with Ctrl + R."
+      },
+      {
+        "q": "Around which axis do you twist an upright post?",
+        "a": "Z, the line that goes up through it"
+      },
+      {
+        "q": "What does the origin do for a bend or a taper?",
+        "a": "The model stays as it is at the origin and changes away from it"
+      },
+      {
+        "q": "Keep the ends of a twisted post square",
+        "a": "Simple Deform panel > Restrictions > Limits, for example 0.25 and 0.75"
+      },
+      {
+        "q": "Taper and bend one model. In which order?",
+        "a": "Taper first, bend last. Blender works from the top panel to the lowest one."
+      },
+      {
+        "q": "Whose axes does Simple Deform use?",
+        "a": "The model's own. When you turn the model, the bend turns with it."
+      }
+    ]
+  },
+  {
     "id": "12-01-rigid-body",
     "level": 12,
     "order": 1,

@@ -315,5 +315,76 @@ class LatticeRuleTests(unittest.TestCase):
         self.check("foot_flat", '"Tower" is flat')
 
 
+class Limb(unittest.TestCase):
+    """A horn that a Taper and a Bend make of a cylinder."""
+
+    def setUp(self):
+        self.build()
+
+    def build(self, sides=8, tall=1.2, cuts=11, taper=-0.8, bend=100):
+        scenes.reset()
+        bm = bmesh.new()
+        rings = [[bm.verts.new((0.15 * math.cos(k * math.tau / sides), 0.15 * math.sin(k * math.tau / sides), tall * level / (cuts + 1))) for k in range(sides)] for level in range(cuts + 2)]
+        bm.faces.new(rings[0][::-1])
+        bm.faces.new(rings[-1])
+        for below, above in zip(rings, rings[1:]):
+            for k in range(sides):
+                bm.faces.new((below[k], below[(k + 1) % sides], above[(k + 1) % sides], above[k]))
+        self.obj = scenes._placed(bm, "Horn", (0, 0, 0))
+        for method, axis, amount in (("TAPER", "Z", taper), ("BEND", "Y", math.radians(bend))):
+            if amount:
+                modifier = self.obj.modifiers.new("SimpleDeform", "SIMPLE_DEFORM")
+                modifier.deform_method, modifier.deform_axis = method, axis
+                setattr(modifier, "angle" if method == "BEND" else "factor", amount)
+
+    def check(self, rule, start="", **more):
+        bpy.context.view_layer.update()
+        ok, detail = checker._run_check(bpy.context, {"rule": rule, "label": "", "hint": "", "name": "Horn", **more})
+        self.assertEqual(ok, not start, detail)
+        self.assertTrue(detail.startswith(start), detail)
+
+    def test_good(self):
+        for change in (lambda: None, lambda: setattr(self.obj, "location", (3, 0, 0)), lambda: self.build(bend=60), lambda: self.build(bend=170, tall=2, cuts=20), lambda: self.build(sides=4)):
+            change()
+            self.check("limb_slim")
+            self.check("limb_smooth")
+            self.check("limb_tapers")
+            self.check("limb_bends", low=45, high=200)
+
+    def test_the_bend_is_measured(self):
+        for bend in (30, 60, 100, 150, 180):
+            self.build(bend=bend, tall=2, cuts=19)
+            self.check("limb_bends", low=bend - 8, high=bend + 8)
+
+    def test_bad(self):
+        self.check("limb_slim", '"Horn" is only', times=6)
+        self.build(bend=0)
+        self.check("limb_bends", '"Horn" is still straight', low=45, high=200)
+        self.build(taper=0)
+        self.check("limb_tapers", "The tip of")
+        self.build(taper=0.8, bend=0)
+        self.check("limb_tapers", '"Horn" gets thicker')
+        self.build(cuts=1, bend=0)
+        self.check("limb_smooth", 'A part of "Horn" is 50%')
+        self.build(bend=250, tall=2)
+        self.check("limb_bends", '"Horn" bends by', low=45, high=200)
+
+    def test_odd_meshes_are_no_error(self):
+        for vert in self.obj.data.vertices:
+            vert.co.z = 0
+        self.obj.modifiers.clear()
+        for rule, more in (("limb_slim", {}), ("limb_smooth", {}), ("limb_tapers", {}), ("limb_bends", {"low": 45, "high": 200})):
+            self.check(rule, '"Horn" is flat', **more)
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1)
+        bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Translation((3, 0, 3)))
+        bm.to_mesh(self.obj.data)
+        self.obj.data.update()
+        self.check("limb_slim", '"Horn" has parts that are not joined')
+        self.obj.data.clear_geometry()
+        for rule in ("limb_slim", "limb_smooth", "limb_tapers"):
+            self.assertFalse(checker._run_check(bpy.context, {"rule": rule, "label": "", "hint": "", "name": "Horn"})[0])
+
+
 if __name__ == "__main__":
     unittest.main()

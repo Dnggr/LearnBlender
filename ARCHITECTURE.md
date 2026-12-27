@@ -600,6 +600,12 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - In `moved` of build.json a cloth has three numbers for each point: how far it is from the point before it, in millimeters. A part that a shape does not have is folded to one point, with three numbers in all. `Show.write(path, bends=True)` writes every shape but the first one this way. `common.shape_of` reads it back.
 - `Show.rims` names edges that a step selects. A row `group` in the picture of a panel is the field for a vertex group.
 
+## Twist, bend and taper: 11-03
+
+- `solutions/recording.py` does the steps in Blender with the numbers from their texts, and keeps the evaluated meshes as the shapes. An object whose mesh changes gets a second layer of faces, unless the later mesh is the earlier one with more loops. The other lessons that build with a modifier can use it as it is.
+- The loop cut happens while the twist is on, and Blender shows the twist in Edit Mode too. So the shape `cut` has the twisted post in `byModifier` and the plain one in `cage`.
+- The rules that start with `limb` measure something long that stands on the floor. A cut lies where the way from the foot along the edges is the same share of the way from the foot to the tip. So it goes straight across, also where the inside of a bend is shorter. The angle comes from 80% of the way and is scaled up.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
