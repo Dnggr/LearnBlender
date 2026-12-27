@@ -738,3 +738,4 @@ Tested:
 - The painted fighter of 10-04 can be carried onto the rig in the last project, own walls and gates into the arena project, and 4-02 teaches how to set the camera to the view.
 - Lessons 10-04 and 10-08 were replayed word for word: all checks pass, and the check of fighter.fbx now asks for a new export when the body changed its shape.
 - The last project was played with the body painted in 10-04, from the first stage to 12 of 12 checks. Its text now protects the painted file from being overwritten.
+- The model of lesson 10-01 is written in the same order each time, so running its script leaves no changed file. Lesson 7-08 names a way to look from the side without a numpad.

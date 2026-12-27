@@ -154,7 +154,7 @@
     },
     {
       "id": "s8",
-      "text": "A hit gives no warning. Go to frame 4. Press Numpad 3 to look from the side.\n- Click Hips. Press G, Y, 0.14 and Enter.\n- Click Spine. Press R, X, -12 and Enter.\n- Click Chest. Press R, X, -20 and Enter, then R, Z, -10 and Enter.\n- Click Flame, if your fighter has one. Press R, X, -45 and Enter.",
+      "text": "A hit gives no warning. Go to frame 4 and look from the side (Numpad 3, or click the red X at the top right).\n- Click Hips. Press G, Y, 0.14 and Enter.\n- Click Spine. Press R, X, -12 and Enter.\n- Click Chest. Press R, X, -20 and Enter, then R, Z, -10 and Enter.\n- Click Flame, if your fighter has one. Press R, X, -45 and Enter.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
       "model": "hit_body",

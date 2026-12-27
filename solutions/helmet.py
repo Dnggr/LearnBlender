@@ -177,7 +177,20 @@ def helmet(name="Helmet"):
 
     rims = [Vector(spot) for spot, home, other in zip(stages["eye_rims"], stages["crest"], origin) if other is None and home[2] < 0.19 and home[1] < 0 and abs(home[2] - spot[2]) > 0.001]
     grow(push, "helmet")
+    in_order(obj)
     return obj, stages, origin
+
+
+def in_order(obj):
+    """Extrude makes its new faces in another order each time. Sorted by their points, the file stays the same."""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.verts.index_update()
+    for number, face in enumerate(sorted(bm.faces, key=lambda face: sorted(vert.index for vert in face.verts))):
+        face.index = number
+    bm.faces.sort()
+    bm.to_mesh(obj.data)
+    bm.free()
 
 
 def crest_pair(spot) -> int:
