@@ -548,6 +548,8 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - The film rules (`pencil_frames`, `pencil_timing`, `pencil_grows`, `pencil_gone`, `pencil_thickness`, `pencil_at`) go through the keyframes of all layers. A copied drawing counts only after a change, and a drawing holds until the next keyframe or the end of the scene.
 - Line Art runs in the bpy build too, so the pictures and the ribbons of 13-03 come from the real modifier. For the site its lines are thinned out: a point goes when the line without it is less than 8 mm away, and lines under 3.5 cm are left out. They stand 1.2 cm nearer to the camera than the edge they follow.
 - The `lineart_` rules look at all Line Art modifiers of a drawing that are on in the viewport and in the render. `lineart_width` measures the evaluated strokes on the picture, as a share of its height, so another camera, resolution or a Thickness modifier counts too. A drawing with no active camera has no lines.
+- In a Workbench render a drawing always lies over the models, also when it stands behind them and the Depth pass is on (5.2.6). In the viewport it is hidden as it should be. So 13-04 tells the learner to keep the speed lines away from the fighter, and `rays()` in its solution does so.
+- The rules for the comic panel (`speed_lines`, `panel_frame`) measure strokes on the picture of the active camera, not in meters. A drawing is empty before its first keyframe and Blender refuses to draw there, so both say so and name Shift + I. `other_moment` compares some bones with the turns of the pose in the steps: when the clip Attack changes, the solution script of 13-04 fails until `seen` in the lesson is right again.
 
 ## Renders
 
