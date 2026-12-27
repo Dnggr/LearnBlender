@@ -84,6 +84,15 @@ DRAWN_IN_C = {
         lambda out, mod: out.prop(mod, "use_multi_modifier"),
         lambda out, mod: out.ticks("Bind To", mod, use_vertex_groups="Vertex Groups", use_bone_envelopes="Bone Envelopes"),
     ),
+    # As it is with Influence open. The curve itself is left out.
+    "GREASE_PENCIL_THICKNESS": (
+        lambda out, mod: out.prop(mod, "use_uniform_thickness"),
+        lambda out, mod: out.prop(mod, "thickness_factor"),
+        lambda out, mod: out.header("Influence", inside=True),
+        lambda out, mod: out._add(None, other="filters"),
+        lambda out, mod: out.prop(mod, "use_custom_curve", text="Custom Curve"),
+        lambda out, mod: out._add(None, other="curve"),
+    ),
 }
 # The panels inside Principled BSDF, each with its first input. All start closed. Python can't read them, so they are copied
 # from node_shader_bsdf_principled.cc.

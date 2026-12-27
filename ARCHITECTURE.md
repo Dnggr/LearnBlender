@@ -543,6 +543,9 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - On the site a line is a ribbon with two points for each place, and an area is one face. They come from the evaluated strokes. In Blender all lie in one plane, here each layer stands 3 mm before the last. A stroke that is not there yet is one point, with few digits, because most of a build is such points.
 - `pencil_rules.py` reads `layer.get_frame_at(frame)` of the data, so the frame of the scene never changes. It takes medians for thickness and strength, and leaves out lines under 5 cm and areas under 10 square cm: slips of the hand. `pencil_fill_inside` measures how much of the edge of the colors is near ink. A Fill that stops at a narrow place leaves a short seam, so 30% may be off.
 - A panel can have `layers`, the list of the Data tab of a drawing, with the front one first. Its `point` is `plus`, `minus`, `up`, `down`, a name or `the eye of Sketch`.
+- In 13-02 each keyframe of a drawing is one shape, and a clip jumps from shape to shape without blending. Slash, onion skin and the hit of the exercise share the same ribbons, with fewer sections in the far part of a line, so that the file stays under 80 kB. `clay` and `clay_groups` hide the lines between the sections, which are no edges in Blender.
+- The Timelines of 13-02 are read from the scene of each step (`timeline_now` in the solution script), and the script fails if the lesson shows another one.
+- The film rules (`pencil_frames`, `pencil_timing`, `pencil_grows`, `pencil_gone`, `pencil_thickness`, `pencil_at`) go through the keyframes of all layers. A copied drawing counts only after a change, and a drawing holds until the next keyframe or the end of the scene.
 
 ## Renders
 

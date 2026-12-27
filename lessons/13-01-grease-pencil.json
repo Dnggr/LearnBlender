@@ -97,7 +97,7 @@
     },
     {
       "id": "s8",
-      "text": "For a ring, hold the mouse button on the square at the left, the tool Box, until a list opens. Move to Circle and let go. Hold Alt and drag from the middle of the banner toward a lower corner. While dragging, hold Shift too, and it gets round. When it is nearly as wide as the banner, let go and press Enter.",
+      "text": "For a ring, hold the mouse button on the square at the left until a list opens. Move to Circle and let go. Hold Alt and drag from the middle of the banner toward a lower corner. While dragging, hold Shift too, and it gets round. When it is nearly as wide as the banner, let go and press Enter.",
       "key": "Alt",
       "model": "ring",
       "mode": "draw",

@@ -22,5 +22,5 @@ test("the model on the page belongs to the lesson it names, and has parts that p
 test("the goal of the course has the picture of the last lesson", () => {
   const html = renderToStaticMarkup(<Home />);
   expect(html).toContain('src="/lessons/10-08-finished-fighter/final.webp"');
-  expect(text).toContain("72 lessons in 13 levels");
+  expect(text).toContain("73 lessons in 13 levels");
 });

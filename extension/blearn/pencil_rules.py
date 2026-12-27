@@ -23,6 +23,13 @@ SMALL = 0.001
 OTHER_COLOR = 0.12
 
 
+class Shown(NamedTuple):
+    """What a drawing shows from one keyframe to the next one."""
+
+    first: int
+    lines: list
+
+
 class Line(NamedTuple):
     """One stroke, in the world."""
 
@@ -277,13 +284,15 @@ def pencil_fill_inside(context, name: str, layer: str, lines: str, reach: float 
     return OK
 
 
-def pencil_flat(context, name: str, layers: list) -> Result:
-    """All lines of the layers must lie in one plane that faces the front view."""
+def pencil_flat(context, name: str, layers: list | None = None) -> Result:
+    """All lines of the layers must lie in one plane that faces the front view. Without `layers`, all lines in all frames."""
     obj, problem = _drawing(context, name)
     if problem:
         return problem
     points = []
-    for layer in layers:
+    if layers is None:
+        points = [line.points for shown in _film(obj) for line in shown.lines]
+    for layer in layers or ():
         _obj, lines, problem = _now(context, name, layer)
         if problem:
             return problem
@@ -332,6 +341,174 @@ def pencil_over(context, name: str, other: str, layers: list, cover: float = 0.5
     return OK
 
 
+def _same(one: list[Line], other: list[Line]) -> bool:
+    """Whether two pictures are the same one, such as a copy that nobody has changed yet."""
+    return len(one) == len(other) and all(a.points.shape == b.points.shape and numpy.abs(a.points - b.points).max() < 0.005 for a, b in zip(one, other))
+
+
+@kept
+def _film(obj) -> list[Shown]:
+    """What the drawing shows over time, all layers with an open eye together. Two equal pictures in a row are one."""
+    layers = [layer for layer in obj.data.layers if not (layer.hide or layer.parent_group and layer.parent_group.hide)]
+    film = []
+    for frame in sorted({key.frame_number for layer in layers for key in layer.frames}):
+        lines = _ink([line for layer in layers for line in _lines(obj, layer, frame)])
+        if not film or not _same(film[-1].lines, lines):
+            film.append(Shown(frame, lines))
+    return film
+
+
+def _twins(obj, film: list[Shown]) -> list[tuple[int, int]]:
+    """The keyframes that show the same lines as the one before them."""
+    begins = {shown.first for shown in film}
+    frames = sorted({key.frame_number for layer in obj.data.layers if not layer.hide for key in layer.frames})
+    return [(max(first for first in begins if first <= frame), frame) for frame in frames if frame not in begins and frame > film[0].first]
+
+
+def _drawn(film: list[Shown]) -> list[Shown]:
+    return [shown for shown in film if shown.lines]
+
+
+def _size(shown: Shown) -> float:
+    points = numpy.concatenate([line.points for line in shown.lines])
+    return float(numpy.linalg.norm(numpy.ptp(points, axis=0)))
+
+
+def _filmed(context, name: str):
+    """(object, its film, None), or (None, None, what is wrong)."""
+    obj, problem = _drawing(context, name)
+    if problem:
+        return None, None, problem
+    film = _film(obj)
+    if not _drawn(film):
+        return None, None, Fault("There is nothing drawn yet", objects_at(obj))
+    return obj, film, None
+
+
+def pencil_frames(context, name: str, at_least: int, lines: int = 1) -> Result:
+    """There must be this many different drawings on the Timeline, and one of them needs this many lines."""
+    obj, film, problem = _filmed(context, name)
+    if problem:
+        return problem
+    here = objects_at(obj)
+    different = []
+    copies = []
+    for shown in _drawn(film):
+        twin = next((other for other in different if _same(other.lines, shown.lines)), None)
+        if twin:
+            copies.append((twin.first, shown.first))
+        else:
+            different.append(shown)
+    if len(different) < at_least:
+        only = f"There {'is' if len(different) == 1 else 'are'} {len(different)} different {'drawing' if len(different) == 1 else 'drawings'}, and {at_least} are needed"
+        # Without a new keyframe, all lines go into the drawing that is there.
+        copies += _twins(obj, film)
+        more = f". Frames {copies[0][0]} and {copies[0][1]} show the same one, so change the lines in one of them" if copies else ". Go to a later frame and press Shift + I before you draw the next one"
+        return Fault(only + more, here)
+    most = max(len(shown.lines) for shown in different)
+    if most < lines:
+        return Fault(f"Your fullest drawing has {most} {'line' if most == 1 else 'lines'}, and one of them needs {lines} or more", here)
+    return OK
+
+
+def pencil_timing(context, name: str, high: int) -> Result:
+    """No drawing may stand longer than `high` frames."""
+    obj, film, problem = _filmed(context, name)
+    if problem:
+        return problem
+    ends = [shown.first for shown in film[1:]] + [context.scene.frame_end + 1]
+    for shown, end in zip(film, ends):
+        if shown.lines and end - shown.first > high:
+            more = "Move the next diamond closer" if shown is not film[-1] else "In a later frame, press Shift + I for an empty drawing"
+            return Fault(f"The drawing of frame {shown.first} stands for {end - shown.first} frames, and {high} is the most. {more}", objects_at(obj))
+    return OK
+
+
+def pencil_grows(context, name: str, times: float) -> Result:
+    """The largest drawing must be `times` as large as the first one."""
+    obj, film, problem = _filmed(context, name)
+    if problem:
+        return problem
+    here = objects_at(obj)
+    drawn = _drawn(film)
+    sizes = [_size(shown) for shown in drawn]
+    largest = max(sizes)
+    if largest < times * sizes[0]:
+        return Fault(f"It does not grow enough: the drawing of frame {drawn[0].first} is {sizes[0]:.2f} m large, and the largest one {largest:.2f} m. Begin smaller, or draw the later ones larger", here)
+    return OK
+
+
+def pencil_gone(context, name: str, rest: int) -> Result:
+    """The last keyframe must be empty, and the scene must end at most `rest` frames after it."""
+    obj, film, problem = _filmed(context, name)
+    if problem:
+        return problem
+    here = objects_at(obj)
+    scene = context.scene
+    if film[-1].lines:
+        return Fault(f"The drawing of frame {film[-1].first} never goes away. In a later frame, press Shift + I and draw nothing", here)
+    first, last = _drawn(film)[0].first, film[-1].first
+    if scene.frame_start > first:
+        return Fault(f"The loop starts in frame {scene.frame_start}, and your first drawing is in frame {first}. Set Start to {first}", here)
+    if scene.frame_end < last:
+        return Fault(f"The loop ends in frame {scene.frame_end}, before the empty drawing in frame {last}. Set End to {last + 2}", here)
+    if scene.frame_end - last > rest:
+        return Fault(f"After the last drawing the loop runs on for {scene.frame_end - last} frames. Set End to {last + 6} or so", here)
+    return OK
+
+
+def pencil_thickness(context, name: str) -> Result:
+    """A Thickness modifier must be on and change the lines."""
+    obj, problem = _drawing(context, name)
+    if problem:
+        return problem
+    here = objects_at(obj)
+    found = [modifier for modifier in obj.modifiers if modifier.type == "GREASE_PENCIL_THICKNESS"]
+    if not found:
+        return Fault("The drawing has no modifier Thickness", here)
+    modifier = found[-1]
+    if not (modifier.show_viewport and modifier.show_render):
+        return Fault("The modifier Thickness is turned off. Click the small screen and the camera at its top", here)
+    for shown in found:
+        path = f'modifiers["{shown.name}"].thickness_factor'
+        moves = any(abs(key.co.y - 1) > 0.05 for curve in _curves(obj) if curve.data_path == path for key in curve.keyframe_points)
+        curve = shown.use_custom_curve and any(point.location[1] < 0.98 for point in shown.custom_curve.curves[0].points)
+        if moves or curve or shown.use_uniform_thickness or abs(shown.thickness_factor - 1) > 0.05:
+            return OK
+    return Fault("The modifier Thickness is there and changes nothing. Set Thickness Factor to 3, or open Influence and tick Custom Curve", here)
+
+
+def _curves(obj) -> list:
+    data = obj.animation_data
+    if not (data and data.action and data.action_slot):
+        return []
+    bags = [strip.channelbag(data.action_slot) for layer in data.action.layers for strip in layer.strips]
+    return [curve for bag in bags if bag for curve in bag.fcurves]
+
+
+def pencil_at(context, name: str, other: str, reach: float) -> Result:
+    """Seen from the front, the middle of the largest drawing must be at most `reach` meters away from an object, and in front of it."""
+    obj, film, problem = _filmed(context, name)
+    if problem:
+        return problem
+    target = context.scene.objects.get(other)
+    if target is None or target.type != "MESH" or not len(target.data.vertices):
+        return False, f'There is no "{other}" in this scene. Load the starter file again'
+    if problem := rules.no_place(target):
+        return Fault(problem, objects_at(target))
+    here = objects_at(obj)
+    points = numpy.concatenate([line.points for line in max(_drawn(film), key=_size).lines])
+    middle = (points.min(axis=0) + points.max(axis=0)) / 2
+    corners = numpy.array([target.matrix_world @ vert.co for vert in target.data.vertices])
+    low, high = corners.min(axis=0), corners.max(axis=0)
+    away = float(numpy.linalg.norm(numpy.maximum(0, numpy.maximum(low - middle, middle - high))[[0, 2]]))
+    if away > reach:
+        return Fault(f"The drawing is {away:.1f} m away from the {other.lower()}. In Object Mode, click it, press G and move it there", here)
+    if points[:, 1].max() > low[1] + 0.001:
+        return Fault(f"The drawing is in or behind the {other.lower()}, so you can't see all of it. In Object Mode, press G, then Y, and move it to the front", here)
+    return OK
+
+
 PENCIL_RULES = {
     "pencil_object": pencil_object,
     "pencil_layers": pencil_layers,
@@ -340,5 +517,11 @@ PENCIL_RULES = {
     "pencil_fill_inside": pencil_fill_inside,
     "pencil_flat": pencil_flat,
     "pencil_over": pencil_over,
+    "pencil_frames": pencil_frames,
+    "pencil_timing": pencil_timing,
+    "pencil_grows": pencil_grows,
+    "pencil_gone": pencil_gone,
+    "pencil_thickness": pencil_thickness,
+    "pencil_at": pencil_at,
 }
 rules.RULES |= PENCIL_RULES

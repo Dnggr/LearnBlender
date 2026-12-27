@@ -206,6 +206,104 @@ class PencilRuleTests(unittest.TestCase):
             for check in checks:
                 self.ask(**check)
 
+    def film(self, *sizes, first=1, step=2, name="Emblem"):
+        """A drawing with a circle of each size, two frames apart. 0 is an empty drawing."""
+        obj = drawing(name, layers=("Layer",))
+        layer = obj.data.layers["Layer"]
+        for number, size in enumerate(sizes):
+            frame = first + step * number
+            if frame != 1:
+                layer.frames.new(frame)
+            if size:
+                stroke(obj, "Layer", circle(radius=size), frame=frame)
+        bpy.context.scene.frame_start, bpy.context.scene.frame_end = 1, first + step * len(sizes)
+        return obj
+
+    def test_several_drawings(self):
+        self.bad("No object named", "pencil_frames", at_least=3)
+        obj = drawing(layers=("Layer",))
+        self.bad("nothing drawn", "pencil_frames", at_least=3)
+        bpy.data.objects.remove(obj)
+        obj = self.film(0.1, 0.2, 0.3, 0)
+        self.good("pencil_frames", at_least=3)
+        self.bad("3 different drawings, and 4 are needed. Go to a later frame", "pencil_frames", at_least=4)
+        self.bad("fullest drawing has 1 line,", "pencil_frames", at_least=3, lines=2)
+        # A copy on a later frame is not a new drawing until it is changed.
+        obj.data.layers[0].frames.copy(5, 9)
+        self.bad("Frames 5 and 9 show the same one", "pencil_frames", at_least=4)
+        stroke(obj, "Layer", circle(z=2), frame=9)
+        self.good("pencil_frames", at_least=4, lines=2)
+        # A hidden layer does not count.
+        obj.data.layers[0].hide = True
+        self.bad("nothing drawn", "pencil_frames", at_least=1)
+
+    def test_the_timing(self):
+        self.film(0.1, 0.2, 0.3, 0)
+        self.good("pencil_timing", high=2)
+        self.bad("frame 1 stands for 2 frames, and 1 is the most", "pencil_timing", high=1)
+        obj = bpy.data.objects["Emblem"]
+        obj.data.layers[0].frames.move(7, 12)
+        self.bad("frame 5 stands for 7 frames", "pencil_timing", high=4)
+        obj.data.layers[0].frames.remove(12)
+        bpy.context.scene.frame_end = 30
+        self.bad("press Shift + I for an empty drawing", "pencil_timing", high=4)
+        # A second diamond with the same picture does not cut the time in two.
+        obj.data.layers[0].frames.copy(5, 8)
+        obj.data.layers[0].frames.new(10)
+        self.bad("frame 5 stands for 5 frames", "pencil_timing", high=4)
+
+    def test_it_grows_and_goes(self):
+        obj = self.film(0.1, 0.12)
+        self.bad("does not grow enough", "pencil_grows", times=1.5)
+        self.bad("never goes away", "pencil_gone", rest=10)
+        obj.data.layers[0].frames.new(5)
+        self.good("pencil_gone", rest=10)
+        for start, end, words in ((2, 6, "Set Start to 1"), (1, 4, "Set End to 7"), (1, 16, "runs on for 11 frames")):
+            bpy.context.scene.frame_start, bpy.context.scene.frame_end = start, end
+            self.bad(words, "pencil_gone", rest=10)
+        stroke(obj, "Layer", circle(radius=0.4), frame=3)
+        self.good("pencil_grows", times=1.5)
+
+    def test_flat_in_all_frames(self):
+        obj = self.film(0.1, 0.2, 0)
+        bpy.context.scene.frame_set(5)
+        self.good("pencil_flat")
+        stroke(obj, "Layer", circle(y=0.3), frame=3)
+        self.bad("30 cm deep", "pencil_flat")
+
+    def test_the_thickness(self):
+        obj = self.film(0.1)
+        self.bad("no modifier", "pencil_thickness")
+        thick = obj.modifiers.new("Thickness", "GREASE_PENCIL_THICKNESS")
+        self.bad("changes nothing", "pencil_thickness")
+        thick.use_custom_curve = True
+        self.good("pencil_thickness")
+        thick.use_custom_curve = False
+        thick.keyframe_insert("thickness_factor", frame=1)
+        self.bad("changes nothing", "pencil_thickness")
+        thick.thickness_factor = 3
+        thick.keyframe_insert("thickness_factor", frame=5)
+        bpy.context.scene.frame_set(2)
+        bpy.context.scene.frame_set(1)
+        self.good("pencil_thickness")
+        thick.show_viewport = False
+        self.bad("turned off", "pencil_thickness")
+
+    def test_the_place(self):
+        obj = self.film(0.1, 0.3, 0)
+        self.bad('no "Post"', "pencil_at", other="Post", reach=0.3)
+        mesh = bpy.data.meshes.new("Post")
+        mesh.from_pydata([(x, y, z) for x in (-0.1, 0.1) for y in (0.1, 0.3) for z in (0, 1.5)], [], [])
+        bpy.context.scene.collection.objects.link(bpy.data.objects.new("Post", mesh))
+        bpy.context.view_layer.update()
+        self.good("pencil_at", other="Post", reach=0.3)
+        obj.location.x = 1
+        bpy.context.view_layer.update()
+        self.bad("0.9 m away from the post", "pencil_at", other="Post", reach=0.3)
+        obj.location = (0, 0.2, 0)
+        bpy.context.view_layer.update()
+        self.bad("in or behind the post", "pencil_at", other="Post", reach=0.3)
+
     def test_advice_stays_for_a_drawing(self):
         check = {"rule": "pencil_lines", "layer": "Ink", "at_least": 1, "low": 0.02, "high": 0.08, "label": "Lines", "hint": "Draw."}
         drawing()

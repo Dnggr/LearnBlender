@@ -87884,7 +87884,7 @@
       },
       {
         "id": "s8",
-        "text": "For a ring, hold the mouse button on the square at the left, the tool Box, until a list opens. Move to Circle and let go. Hold Alt and drag from the middle of the banner toward a lower corner. While dragging, hold Shift too, and it gets round. When it is nearly as wide as the banner, let go and press Enter.",
+        "text": "For a ring, hold the mouse button on the square at the left until a list opens. Move to Circle and let go. Hold Alt and drag from the middle of the banner toward a lower corner. While dragging, hold Shift too, and it gets round. When it is nearly as wide as the banner, let go and press Enter.",
         "key": "Alt",
         "model": "ring",
         "mode": "draw",
@@ -88639,6 +88639,1190 @@
       {
         "q": "How do you take a drawing into Unity?",
         "a": "As a picture or as a mesh. Unity can't read Grease Pencil"
+      }
+    ]
+  },
+  {
+    "id": "13-02-drawn-animation",
+    "level": 13,
+    "order": 2,
+    "title": "A drawing that moves",
+    "manual": "https://docs.blender.org/manual/en/5.2/grease_pencil/animation/introduction.html",
+    "why": "A slash, a spark, a puff of dust: many effects in games are six small drawings that flash by. You draw them right over your animation. Unity can't read Grease Pencil. It gets them as pictures, one for each frame.",
+    "goal": {
+      "model": "loop",
+      "clip": "slash",
+      "caption": "A slash in six drawings: it grows fast, stands for a moment and breaks up."
+    },
+    "starter": "starter.blend",
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new file, delete the gray cube. Pick this lesson in the Blearn tab and load its starter. Make room for the Timeline:\n- Drag the line above it up a bit.\n- Click the middle of the number beside End, type 20 and press Enter.\n- In the Timeline, choose View > Frame Scene Range.",
+        "model": "start",
+        "mode": "object",
+        "select": [
+          "sword",
+          "post"
+        ],
+        "active": "post",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1,
+            5
+          ],
+          "selected": [
+            1,
+            5
+          ],
+          "point": [
+            "end",
+            "view"
+          ]
+        }
+      },
+      {
+        "id": "s2",
+        "text": "Click the sword. Hold the mouse over the viewport and press 1, then the period key, both on the numpad. No numpad? View > Viewpoint > Front, then View > Frame Selected. Turn the wheel back by five clicks. Press Space: the sword strikes, again and again. Press Space once more, then Shift + Left Arrow for frame 1.",
+        "key": "Space",
+        "menu": "View > Viewpoint > Front",
+        "model": "sword",
+        "mode": "object",
+        "clip": "swing",
+        "view": "front",
+        "select": [
+          "sword"
+        ],
+        "active": "sword",
+        "timeline": {
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1,
+            5
+          ],
+          "selected": [
+            1,
+            5
+          ]
+        }
+      },
+      {
+        "id": "s3",
+        "text": "A fast blow is hard to see. So games draw a bright trail behind the blade, a slash. You draw it by hand: six drawings, one after another. With the mouse over the viewport, press Shift + A and choose Grease Pencil > Blank. Press F2, type Slash and press Enter.",
+        "key": "Shift + A",
+        "menu": "Add > Grease Pencil > Blank",
+        "model": "sword",
+        "mode": "object",
+        "view": "front",
+        "select": [
+          "drawing"
+        ],
+        "active": "drawing",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "s4",
+        "text": "At the top left of the viewport, change Object Mode to Draw Mode. At the top, in the middle, are Origin and View. Click this View and choose Front (X-Z). Now all lines lie flat on one upright sheet. You know both from the last lesson.",
+        "menu": "Drawing Plane > Front (X-Z)",
+        "model": "sword",
+        "mode": "draw",
+        "view": "front",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "text": "Open the red Material tab. The line is black, and light must be bright. Under Stroke, click the black field Base Color. Click the field Hex, type BFE6FF and press Enter. Click outside to close the window with the colors.",
+        "model": "sword",
+        "mode": "draw",
+        "view": "front",
+        "panel": {
+          "tab": "Material",
+          "point": true,
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Black",
+                  "color": "#000000"
+                }
+              ],
+              "chosen": 0
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Stroke",
+              "inside": true
+            },
+            {
+              "label": "Line Type",
+              "menu": "Line"
+            },
+            {
+              "label": "Style",
+              "menu": "Solid"
+            },
+            {
+              "label": "Base Color",
+              "color": "#BFE6FF",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "s6",
+        "text": "Drawing 1. The sword has just begun, so the trail is short. Take the tool Brush at the left. Begin a hand to the left of the tip and a bit lower, and draw a short arc to the tip. Always draw from the tail to the sword. You will need that direction later.",
+        "model": "first",
+        "mode": "draw",
+        "view": "front",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "s7",
+        "text": "One more help. At the top right of the viewport, click the small curly line beside the two circles. Tick Onion Skin. Click an empty place to close that window. From now on you see the drawing before this one in green, as through thin paper. It is only a help for you: no render shows it.",
+        "menu": "Overlays > Onion Skin",
+        "model": "first",
+        "mode": "draw",
+        "view": "front",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "s8",
+        "text": "Press Right Arrow two times. You are in frame 3. The sword has moved, and your line still stands: a drawing stays until the next one comes. With the mouse over the viewport, press Shift + I. That is a new, empty drawing. The old one is green now.",
+        "key": "Right Arrow, Shift + I",
+        "menu": "Draw > Animation > Insert Blank Keyframe (Active Layer)",
+        "model": "empty",
+        "mode": "draw",
+        "view": "front",
+        "timeline": {
+          "frame": 3,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1,
+            3
+          ],
+          "holds": [
+            [
+              1,
+              3
+            ]
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s9",
+        "text": "Drawing 2. Begin where the green line begins, and draw one long arc to the tip of the sword, in one go. A bit crooked is fine: it stands for less than a tenth of a second. Not good at all? Ctrl + Z, and once more.",
+        "model": "second",
+        "mode": "draw",
+        "view": "front",
+        "timeline": {
+          "frame": 3,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1,
+            3
+          ],
+          "holds": [
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s10",
+        "text": "Drawing 3 is the largest. Press Right Arrow two times and then Shift + I. Draw from the start of the green line over the top and down to the tip. Did you forget Shift + I? Then the new line is in the old drawing too. Press Ctrl + Z and begin again with Shift + I.",
+        "key": "Right Arrow, Shift + I",
+        "model": "third",
+        "mode": "draw",
+        "view": "front",
+        "timeline": {
+          "frame": 5,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1,
+            3,
+            5
+          ],
+          "holds": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s11",
+        "text": "From here on the slash fades, and you draw nothing new. Press Tab for Edit Mode. The line has points. With the mouse over the viewport, press A, then Ctrl + C. Press Right Arrow two times, then Shift + I and Ctrl + V. The same line is now in frame 7 too.",
+        "key": "Ctrl + C, Ctrl + V",
+        "menu": "Grease Pencil > Copy",
+        "model": "third",
+        "mode": "edit",
+        "view": "front",
+        "timeline": {
+          "frame": 7,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "holds": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "text": "Drawing 4: the tail goes first. Click an empty place, so that no point is orange. With the tool Select Box, drag a box over the left part of the arc, a bit past the top. Press X and choose Points. You see in green what is gone.",
+        "key": "X",
+        "menu": "Grease Pencil > Delete > Points",
+        "model": "fourth",
+        "mode": "edit",
+        "view": "front",
+        "timeline": {
+          "frame": 7,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "holds": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              5,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s13",
+        "text": "Drawing 5. There is a faster copy. Press Tab for Draw Mode. In the Timeline, click the diamond of frame 7. Press Shift + D, type 2 and press Enter. Hold the mouse over the viewport and press Right Arrow two times. Take the tool Erase and rub two gaps into the line.",
+        "key": "Shift + D",
+        "model": "fifth",
+        "mode": "draw",
+        "view": "front",
+        "timeline": {
+          "frame": 9,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "selected": [
+            9
+          ],
+          "holds": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              7,
+              9
+            ]
+          ],
+          "point": [
+            7
+          ]
+        }
+      },
+      {
+        "id": "s14",
+        "text": "Drawing 6. Do the same again: click the diamond of frame 9, press Shift + D, type 2, press Enter. Go two frames on, with the mouse over the viewport. Rub away more, until only three short bits are left.",
+        "key": "Shift + D",
+        "model": "sixth",
+        "mode": "draw",
+        "view": "front",
+        "timeline": {
+          "frame": 11,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "selected": [
+            11
+          ],
+          "holds": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "point": [
+            9
+          ]
+        }
+      },
+      {
+        "id": "s15",
+        "text": "The end is an empty drawing. Go two frames on, to frame 13, and press Shift + I. Draw nothing. Without this keyframe, the last bits would hang in the air until the end of the loop.",
+        "key": "Shift + I",
+        "model": "gone",
+        "mode": "draw",
+        "view": "front",
+        "timeline": {
+          "frame": 13,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13
+          ],
+          "selected": [
+            11
+          ],
+          "holds": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              11,
+              13
+            ]
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s16",
+        "text": "Press Space. All drawings stand for two frames, and the big one is gone too soon. Stop with Space. In the Timeline, drag a box over the last four diamonds, from 7 to 13. Press G, type 1 and press Enter. Now drawing 3 stands for three frames. Press Space again: the blow is stronger.",
+        "key": "G",
+        "model": "first",
+        "mode": "draw",
+        "clip": "timed",
+        "view": "front",
+        "timeline": {
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1,
+            3,
+            5,
+            8,
+            10,
+            12,
+            14
+          ],
+          "selected": [
+            8,
+            10,
+            12,
+            14
+          ],
+          "holds": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ]
+          ],
+          "point": [
+            8,
+            10,
+            12,
+            14
+          ]
+        }
+      },
+      {
+        "id": "s17",
+        "text": "Stop and go to frame 5. Open the tab with the blue wrench. Click Add Modifier, then Deform > Thickness.\n- Click the middle of the number beside Thickness Factor, type 3 and press Enter.\n- Open Influence and tick Custom Curve.\nThe curve goes from 0 to 1, so each line begins thin and ends thick.",
+        "menu": "Add Modifier > Deform > Thickness",
+        "model": "thick",
+        "mode": "draw",
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "header": "Thickness"
+            },
+            {
+              "tick": false,
+              "name": "Uniform Thickness"
+            },
+            {
+              "label": "Thickness Factor",
+              "number": "3.000",
+              "point": true
+            },
+            {
+              "header": "Influence",
+              "inside": true,
+              "point": "arrow"
+            },
+            {
+              "more": true
+            },
+            {
+              "tick": true,
+              "name": "Custom Curve",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "timeline": {
+          "frame": 5,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1,
+            3,
+            5,
+            8,
+            10,
+            12,
+            14
+          ],
+          "selected": [
+            8,
+            10,
+            12,
+            14
+          ],
+          "holds": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ]
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s18",
+        "text": "The slash also gets thinner while it fades. Hold the mouse over the number of Thickness Factor and press I: it turns yellow. Go to frame 12. Type 1 as Thickness Factor and press Enter. Press I over it again. Blender works out the frames between.",
+        "key": "I",
+        "model": "thin",
+        "mode": "draw",
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "header": "Thickness"
+            },
+            {
+              "tick": false,
+              "name": "Uniform Thickness"
+            },
+            {
+              "label": "Thickness Factor",
+              "number": "1.000",
+              "point": true
+            },
+            {
+              "header": "Influence",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "tick": true,
+              "name": "Custom Curve"
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "timeline": {
+          "frame": 12,
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1,
+            3,
+            5,
+            8,
+            10,
+            12,
+            14
+          ],
+          "selected": [
+            8,
+            10,
+            12,
+            14
+          ],
+          "holds": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ]
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s19",
+        "text": "Change Draw Mode to Object Mode, press Shift + Left Arrow and then Space. Look at it for a while: the loop shows each mistake ten times. Too slow, too short? Move a diamond or draw one picture again. For a game, you render the frames as pictures with a clear background. Save your file.",
+        "key": "Space",
+        "menu": "Draw Mode > Object Mode",
+        "model": "loop",
+        "mode": "object",
+        "clip": "slash",
+        "view": "front",
+        "select": [
+          "drawing"
+        ],
+        "active": "drawing",
+        "timeline": {
+          "start": 1,
+          "end": 20,
+          "keys": [
+            1,
+            3,
+            5,
+            8,
+            10,
+            12,
+            14
+          ],
+          "selected": [
+            8,
+            10,
+            12,
+            14
+          ],
+          "holds": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ]
+          ]
+        }
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "sword",
+        "label": "Sword",
+        "at": [
+          0,
+          0.075,
+          1
+        ],
+        "models": [
+          "sword",
+          "first",
+          "empty",
+          "second",
+          "third",
+          "fourth",
+          "fifth",
+          "sixth",
+          "gone",
+          "thick",
+          "thin",
+          "loop"
+        ],
+        "faces": [
+          "steel",
+          "guard",
+          "grip"
+        ],
+        "how": "An ordinary mesh with two keyframes on its rotation. It is there so that you know where the slash must go.",
+        "key": "I",
+        "step": "s2"
+      },
+      {
+        "id": "post",
+        "label": "Post",
+        "at": [
+          3.2,
+          0.153,
+          1.2
+        ],
+        "models": [
+          "start"
+        ],
+        "faces": [
+          "wood",
+          "straw"
+        ],
+        "how": "This one is for Your turn.",
+        "step": "s1"
+      },
+      {
+        "id": "trail",
+        "label": "Short trail",
+        "at": [
+          -0.95,
+          -0.003,
+          2.055
+        ],
+        "models": [
+          "first",
+          "loop"
+        ],
+        "faces": [
+          "slash"
+        ],
+        "from": "s3",
+        "make": [
+          {
+            "text": "In Draw Mode, take the tool Brush. Draw a short arc that ends at the tip of the sword.",
+            "model": "first",
+            "mode": "draw",
+            "select": [],
+            "view": "front",
+            "main": true
+          }
+        ],
+        "how": "The trail shows where the blade was a moment ago. So it ends at the tip, and it begins where the sword came from.",
+        "step": "s6"
+      },
+      {
+        "id": "before",
+        "label": "The drawing before",
+        "at": [
+          -0.95,
+          0.003,
+          2.055
+        ],
+        "models": [
+          "empty"
+        ],
+        "faces": [
+          "skin"
+        ],
+        "how": "Onion skinning shows it in green. You can't change it from here, and it is in no render.",
+        "step": "s7"
+      },
+      {
+        "id": "arc",
+        "label": "The full slash",
+        "at": [
+          0.71,
+          -0.003,
+          2.23
+        ],
+        "models": [
+          "third",
+          "thick"
+        ],
+        "faces": [
+          "slash"
+        ],
+        "from": "s3",
+        "make": [
+          {
+            "text": "In frame 1, draw a short arc to the tip of the sword.",
+            "model": "first",
+            "mode": "draw",
+            "select": [],
+            "view": "front"
+          },
+          {
+            "text": "Go to frame 3, press Shift + I and draw a longer arc.",
+            "keys": [
+              "Shift",
+              "I"
+            ],
+            "model": "second"
+          },
+          {
+            "text": "Go to frame 5, press Shift + I and draw the whole way.",
+            "keys": [
+              "Shift",
+              "I"
+            ],
+            "model": "third",
+            "main": true
+          }
+        ],
+        "how": "Three drawings in four frames. Your eye puts them together to one fast movement.",
+        "key": "Shift + I",
+        "step": "s10"
+      },
+      {
+        "id": "head",
+        "label": "What is left of the arc",
+        "at": [
+          1.334,
+          -0.003,
+          1.486
+        ],
+        "models": [
+          "fourth"
+        ],
+        "faces": [
+          "slash"
+        ],
+        "from": "s3",
+        "make": [
+          {
+            "text": "In Draw Mode, draw the arcs in frame 1, 3 and 5.",
+            "model": "third",
+            "mode": "draw",
+            "select": [],
+            "view": "front"
+          },
+          {
+            "text": "In Edit Mode, press A and Ctrl + C.",
+            "keys": [
+              "Ctrl",
+              "C"
+            ],
+            "model": "third",
+            "mode": "edit"
+          },
+          {
+            "text": "Go to frame 7, press Shift + I, then Ctrl + V.",
+            "keys": [
+              "Ctrl",
+              "V"
+            ],
+            "model": "third"
+          },
+          {
+            "text": "Drag a box over the left part, press X and choose Points.",
+            "keys": [
+              "X"
+            ],
+            "model": "fourth",
+            "main": true
+          }
+        ],
+        "how": "The tail is the oldest part of the slash, so it goes first. The line is the same one as before, only shorter.",
+        "key": "Ctrl + V",
+        "step": "s12"
+      },
+      {
+        "id": "pieces",
+        "label": "Pieces",
+        "at": [
+          1.334,
+          -0.003,
+          1.486
+        ],
+        "also": [
+          [
+            0.814,
+            -0.003,
+            2.163
+          ],
+          [
+            1.372,
+            -0.003,
+            0.632
+          ]
+        ],
+        "models": [
+          "fifth"
+        ],
+        "faces": [
+          "slash"
+        ],
+        "from": "s3",
+        "make": [
+          {
+            "text": "In Draw Mode, draw the arcs in frame 1, 3 and 5.",
+            "model": "third",
+            "mode": "draw",
+            "select": [],
+            "view": "front"
+          },
+          {
+            "text": "Copy the line to frame 7 in Edit Mode and delete its tail.",
+            "model": "fourth",
+            "mode": "edit"
+          },
+          {
+            "text": "In the Timeline, copy the last diamond with Shift + D and go to its frame.",
+            "keys": [
+              "Shift",
+              "D"
+            ],
+            "model": "fourth",
+            "mode": "draw",
+            "select": []
+          },
+          {
+            "text": "Take the tool Erase and rub two gaps into the line.",
+            "model": "fifth",
+            "main": true
+          }
+        ],
+        "how": "The eraser cuts a line in two. Each piece is a line of its own now, and later each gets its own thin and thick end.",
+        "key": "Shift + D",
+        "step": "s13"
+      },
+      {
+        "id": "tip",
+        "label": "Thick end",
+        "at": [
+          1.351,
+          -0.003,
+          0.561
+        ],
+        "models": [
+          "thick"
+        ],
+        "faces": [
+          "slash"
+        ],
+        "how": "The Custom Curve is 0 where the line begins and 1 where it ends. That is why you always draw from the tail to the sword.",
+        "step": "s17"
+      }
+    ],
+    "exerciseModel": "hit",
+    "exerciseClip": "hit",
+    "exerciseContinues": true,
+    "exercise": "Draw the hit: a burst of lines at the straw of the post.\nIn Object Mode, go to frame 1. Click the post. On the numpad, press 1 and then the period key. Then add a new Grease Pencil > Blank.\n- Its name is Hit.\n- It has 5 different drawings or more, and one of them has 5 lines or more.\n- No drawing stands longer than 4 frames.\n- It begins small and grows to at least the double size.\n- After that comes an empty drawing, and at most 10 frames later the loop ends.\n- A Thickness modifier changes its lines.",
+    "mistakes": [
+      {
+        "problem": "All your lines are in one picture, and nothing moves.",
+        "fix": "You drew without a new keyframe. In each new frame, press Shift + I first and then draw. You can press Ctrl + Z until the lines are gone."
+      },
+      {
+        "problem": "In the new frame, the sword has not moved.",
+        "fix": "The mouse was over the wrong editor, or you pressed an arrow key only once. The number beside Start shows where you are. Hold the mouse over the viewport and press Right Arrow."
+      },
+      {
+        "problem": "You see no green line.",
+        "fix": "Is Onion Skin ticked? In the first drawing there is none, because nothing comes before it. And a new line can lie exactly over the green one."
+      },
+      {
+        "problem": "The slash is thick at the tail and thin at the sword.",
+        "fix": "You drew from the sword to the tail. In Edit Mode, press A and choose Stroke > Switch Direction. Do that in each drawing where it is wrong."
+      },
+      {
+        "problem": "Press G in the Timeline, and only one diamond moves.",
+        "fix": "The box did not touch all of them. Press Ctrl + Z, then drag a box from an empty place left above frame 7 to the right, past frame 13."
+      },
+      {
+        "problem": "You rub with Erase, and the lines of the drawing before are gone too.",
+        "fix": "You are still in the old frame. Press Ctrl + Z, go to the new diamond with Right Arrow, and rub there."
+      }
+    ],
+    "checks": [
+      {
+        "rule": "pencil_object",
+        "label": "There is a drawing named Hit",
+        "name": "Hit",
+        "hint": "In Object Mode, press Shift + A and choose Grease Pencil > Blank. Press F2, type Hit and press Enter."
+      },
+      {
+        "rule": "pencil_frames",
+        "label": "It has 5 different drawings or more, one with 5 lines",
+        "name": "Hit",
+        "at_least": 5,
+        "lines": 5,
+        "hint": "In Draw Mode, go two frames on, press Shift + I and draw the next picture. A copied diamond counts once you have changed its lines."
+      },
+      {
+        "rule": "pencil_timing",
+        "label": "No drawing stands longer than 4 frames",
+        "name": "Hit",
+        "high": 4,
+        "hint": "Click a diamond in the Timeline and move it with G. The way to the next diamond is the time that a drawing stands."
+      },
+      {
+        "rule": "pencil_grows",
+        "label": "It begins small and grows",
+        "name": "Hit",
+        "times": 2,
+        "hint": "In frame 1, draw only a small star with short lines. In the largest drawing, the lines reach at least two times as far."
+      },
+      {
+        "rule": "pencil_gone",
+        "label": "It ends empty, and the loop ends soon after",
+        "name": "Hit",
+        "rest": 10,
+        "hint": "Two frames after the last drawing, press Shift + I and draw nothing. Then look at Start and End at the top of the Timeline."
+      },
+      {
+        "rule": "pencil_thickness",
+        "label": "A Thickness modifier changes the lines",
+        "name": "Hit",
+        "hint": "Click the drawing and open the tab with the blue wrench. Choose Add Modifier > Deform > Thickness, and set Thickness Factor to 2 or tick Custom Curve under Influence."
+      },
+      {
+        "rule": "pencil_flat",
+        "label": "All drawings are flat",
+        "name": "Hit",
+        "hint": "In Draw Mode, set the Drawing Plane at the top to Front (X-Z). It stands behind Origin. Lines that are already there do not change, so draw them again."
+      },
+      {
+        "rule": "pencil_at",
+        "label": "It is at the straw of the post",
+        "name": "Hit",
+        "other": "Post",
+        "reach": 0.3,
+        "hint": "In Object Mode, click the drawing. Look from the front with 1 on the numpad, or View > Viewpoint > Front, and move it with G."
+      }
+    ],
+    "hints": [
+      "Begin with the largest drawing in your head: lines in all directions, like the rays of the sun. The first drawings are smaller, and in the later ones the middle is empty.",
+      "The fast way: draw frame 1, 3 and 5 by hand, each with Shift + I first. Then copy the diamond of frame 5 with Shift + D and rub away the middle.",
+      "Frame 1: six very short lines in a star. Frame 3: six longer ones. Frame 5: the longest, about as wide as the post is thick, times three. Frame 8: a copy, the inner half rubbed away. Frame 10: a copy of that, only the tips are left. Frame 12: Shift + I and nothing else. Then the modifier Thickness with a factor of 2."
+    ],
+    "selfCheck": [
+      {
+        "ask": "Do you feel the blow, when you look at the loop without thinking?",
+        "fix": "Let the largest drawing stand one frame longer, and the first one shorter."
+      },
+      {
+        "ask": "Does it go fast at the start and slowly at the end?",
+        "fix": "The first diamonds can stand one or two frames apart, the last ones three."
+      },
+      {
+        "ask": "Are the lines clear from far away? Turn the mouse wheel back.",
+        "fix": "Set a higher Thickness Factor, or draw fewer lines."
+      },
+      {
+        "ask": "Do the lines all come from one point?",
+        "fix": "Turn on Onion Skin and aim at the middle of the green star."
+      }
+    ],
+    "cards": [
+      {
+        "q": "How do you begin a new, empty drawing in a later frame?",
+        "a": "Go to the frame and press Shift + I over the viewport"
+      },
+      {
+        "q": "How long does a drawing stand?",
+        "a": "Until the next keyframe. The last one stands to the end, so add an empty one"
+      },
+      {
+        "q": "What does Onion Skin show?",
+        "a": "The drawing before in green and the next one in blue, only as a help"
+      },
+      {
+        "q": "How do you copy a whole drawing in the Timeline?",
+        "a": "Click its diamond, Shift + D, the number of frames, Enter"
+      },
+      {
+        "q": "How do you bring lines into another frame?",
+        "a": "Edit Mode: A, Ctrl + C, go there, Shift + I, Ctrl + V"
+      },
+      {
+        "q": "Which modifier makes lines thicker or thin at one end?",
+        "a": "Deform > Thickness, with Thickness Factor and Custom Curve"
+      },
+      {
+        "q": "How does a drawn effect get into Unity?",
+        "a": "As pictures, one for each frame. Unity can't read Grease Pencil"
       }
     ]
   }
