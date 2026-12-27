@@ -759,3 +759,4 @@ Tested:
 - Lesson 11-04 teaches Screw and Skin: the thread of a big bolt and a dead tree, both from a few lines.
 - Lesson 12-05, the project of level 12, is written: the siege, in which a wall breaks, a flag flies and a fire burns in one night picture.
 - Lesson 11-06, the project of level 11, is written: a lantern on a crooked post, with six modifiers. All 86 lessons in 13 levels exist. README, STATUS and PLAN say so.
+- On the page Lessons, numbers such as 12-02 stay on one line. Lesson 13-03 has the name of its tool, Line Art, in its title.

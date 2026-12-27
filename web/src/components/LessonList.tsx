@@ -84,7 +84,7 @@ function Row({ lesson, state }: { lesson: LessonRow; state: "unknown" | "passed"
         {state === "open" && <span className="size-2.5 rounded-full border border-muted" />}
         {next && <Icon.Play width={16} height={16} />}
       </span>
-      <span className={`w-10 shrink-0 ${next ? "" : "text-muted"}`}>{lesson.number}</span>
+      <span className={`w-11 shrink-0 whitespace-nowrap ${next ? "" : "text-muted"}`}>{lesson.number}</span>
       <span className="min-w-0 flex-1">{lesson.title}</span>
       {state === "passed" && <span className="shrink-0 text-sm text-good max-sm:sr-only">Passed</span>}
       {state === "open" && <span className="sr-only">Not passed yet</span>}

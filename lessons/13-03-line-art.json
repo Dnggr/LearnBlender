@@ -2,7 +2,7 @@
   "id": "13-03-line-art",
   "level": 13,
   "order": 3,
-  "title": "Comic lines by themselves",
+  "title": "Line Art: comic lines by themselves",
   "manual": "https://docs.blender.org/manual/en/5.2/grease_pencil/modifiers/generate/line_art.html",
   "why": "To draw an outline round a fighter by hand takes an hour, and after a new pose you begin again. The modifier Line Art looks at your model through the camera and draws all lines for you, in a moment.",
   "goal": {
