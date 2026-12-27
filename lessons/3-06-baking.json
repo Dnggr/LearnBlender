@@ -42,7 +42,7 @@
     },
     {
       "id": "s5",
-      "text": "Move the mouse over the Shader Editor below and press Home. You know these nodes from lesson 3-01: a Wave Texture, a Color Ramp and Principled BSDF. Blender works out the wood again and again while you look at it. A game can't do that, because it does not know Blender's nodes. It needs a picture.",
+      "text": "Move the mouse over the Shader Editor below and press Home. You know nodes like these from lesson 3-01. Wave Texture is the one that draws stripes. Blender works out the wood again and again while you look at it. A game can't do that, because it does not know Blender's nodes. It needs a picture.",
       "key": "Home",
       "menu": "View > Frame All",
       "model": "nodes",

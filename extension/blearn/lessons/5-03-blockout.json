@@ -550,7 +550,7 @@
     },
     {
       "problem": "The mirrored leg sticks in the first one, or it is on the wrong side.",
-      "fix": "The origin is not in the middle. You moved the object in Object Mode. Press Tab, then Alt + G, and move the parts in Edit Mode."
+      "fix": "The origin is not in the middle. You moved the object in Object Mode. Press Alt + G there, which puts it back in the middle. Then press Tab and move the parts in Edit Mode."
     },
     {
       "problem": "The left half of the body is gone, or only the left half is there.",

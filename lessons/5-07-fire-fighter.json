@@ -4,7 +4,7 @@
   "order": 7,
   "title": "Project: a low-poly fire fighter",
   "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/mesh/extrude.html",
-  "why": "This is the character that you rig in level 6 and animate in level 7. It is light enough for a phone, and it has rings at every joint. When you can build one fighter like this, you can build a whole game full of them.",
+  "why": "This is the character that you rig in level 6, which means you give it bones, and animate in level 7. It is light enough for a phone, and it has rings at every joint. When you can build one fighter like this, you can build a whole game full of them.",
   "goal": {
     "model": "finished",
     "caption": "A fire fighter of 696 triangles. It all grew out of one cube."
@@ -28,7 +28,7 @@
     },
     {
       "id": "s3",
-      "text": "Cut the front into a grid:\n- Press Numpad 1. Put the mouse over the upper edge and press Ctrl + R. Make 3 lines with the mouse wheel. Click, then right-click.\n- Do the same over an upright edge, with 3 lines too.\nStuck? Lesson 5-05, a hand from one cube.",
+      "text": "Cut the front into a grid:\n- Press Numpad 1 (View > Viewpoint > Front). Put the mouse over the upper edge and press Ctrl + R. Make 3 lines with the mouse wheel. Click, then right-click.\n- Do the same over an upright edge, with 3 lines too.\nStuck? Lesson 5-05, a hand from one cube.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
       "model": "rows",
@@ -48,7 +48,7 @@
     },
     {
       "id": "s5",
-      "text": "The mirror makes the left half later. So select it:\n- Press 3 for face select.\n- Press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.\n- Press Alt + Z for X-ray, so that you see and select through the block.\n- Drag a box over the left half.",
+      "text": "The mirror makes the left half later. So select it:\n- Press 3 for face select.\n- Press Numpad 1 to look from the front.\n- Press Alt + Z for X-ray, so that you see and select through the block.\n- Drag a box over the left half.",
       "key": "3, Numpad 1, Alt + Z",
       "model": "cuts",
       "mode": "edit",
@@ -113,7 +113,7 @@
     },
     {
       "id": "s10",
-      "text": "Press Numpad 7 to look from above. The front is at the bottom now. Drag a box over the three points at the bottom right. Hold Shift and drag a box over the three points at the top right. Press S, then Y, type 0.7 and press Enter. The chest is round now.",
+      "text": "Press Numpad 7 (View > Viewpoint > Top) to look from above. The front is at the bottom now. Drag a box over the three points at the bottom right. Hold Shift and drag a box over the three points at the top right. Press S, then Y, type 0.7 and press Enter. The chest is round now.",
       "key": "Numpad 7, S, Y",
       "menu": "Mesh > Transform > Scale",
       "model": "torso",
@@ -513,7 +513,7 @@
     },
     {
       "id": "s39",
-      "text": "Move the mouse over the viewport and press Tab for Object Mode. At the top right, click the small arrow beside the two circles. In the panel Viewport Overlays, tick Statistics. Press Esc to close the panel. The fighter has 696 triangles. That is little, even for a phone.",
+      "text": "Move the mouse over the viewport and press Tab for Object Mode. At the top right, click the small arrow beside the two circles. In the panel Viewport Overlays, tick Statistics. Press Esc to close the panel. A graphics card draws triangles, two for each face with four corners. The fighter has 696. That is little, even for a phone.",
       "key": "Tab",
       "menu": "Viewport Overlays > Statistics",
       "model": "finished",

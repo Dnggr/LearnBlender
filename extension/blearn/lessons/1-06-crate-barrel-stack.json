@@ -23,7 +23,7 @@
     },
     {
       "id": "s2",
-      "text": "Build from the bottom up: the Big Crate first. Make the gray cube 1.5 m wide, deep and high. Half of it is under the grid, so lift it by 0.75 m. Apply the scale and name it. Do this with every object: size, place, scale, name. Stuck? Lesson 1-02 shows how to move and scale.",
+      "text": "Start at the bottom, with the Big Crate. Make the gray cube 1.5 m wide, deep and high. Half of it is under the grid, so lift it by 0.75 m. Apply the scale and name it. Do this with every object: size, place, scale, name. Stuck? Lesson 1-02 for moving and scaling, lesson 1-03 for the name.",
       "model": "big",
       "mode": "object",
       "select": [

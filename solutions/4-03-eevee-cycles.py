@@ -22,6 +22,7 @@ SAMPLES = 128
 SHOP_POWER = 150
 # The lamps of the starter are weak, so the glow of the embers shows.
 WEAK = 0.25
+GLOW = 14.0
 
 PAINTS = {"brazier": "#8A8F98", "embers": "#FF5A1E", "camera": "#4A4D55", "key": "#F2C078", "fill": "#7FA8E8", "rim": "#F2F2F2"}
 
@@ -31,7 +32,7 @@ def starter():
     brazier = studio.add_brazier()
     shader = bpy.data.materials["Embers"].node_tree.nodes["Principled BSDF"]
     shader.inputs["Emission Color"].default_value = (1.0, 0.15, 0.02, 1.0)
-    shader.inputs["Emission Strength"].default_value = 14.0
+    shader.inputs["Emission Strength"].default_value = GLOW
     lamps = studio.add_three_lamps()
     for lamp in lamps:
         lamp.data.energy *= WEAK
@@ -93,7 +94,7 @@ RENDERS = {
 
 def assert_text(lesson) -> str:
     text = " ".join(step["text"] for step in lesson["steps"])
-    studio.said(text, "set Strength to 0", f"Resolution X and Y to {SIDE}", f"Max Samples to {SAMPLES}")
+    studio.said(text, "set Strength to 0", f"Resolution X and Y to {SIDE}", f"Max Samples to {SAMPLES}", f"Here it is {GLOW:g}.")
     frames = next(check for check in lesson["checks"] if check["rule"] == "camera_frames")
     studio.said(frames["hint"], f"Location to {PLACE[0]}, {PLACE[1]} and {PLACE[2]}", f"Rotation to {TURN[0]}, {TURN[1]} and {TURN[2]}", f"{LENS:g} mm")
     studio.said(lesson["hints"][2], f"Resolution X and Y to {SHOP_SIDE}", f"Max Samples to {SAMPLES}", f"Power of Key to {SHOP_POWER} W")
@@ -171,6 +172,12 @@ def prove_panels(lesson) -> str:
         scene("CYCLES", SAMPLES)
         bpy.context.scene.cycles.device = "GPU"
 
+    def embers_open():
+        scene()
+        brazier = bpy.data.objects["Brazier"]
+        facts.click(brazier)
+        brazier.active_material_index = brazier.material_slots.find("Embers")
+
     def backdrop_hidden():
         scene("CYCLES", SAMPLES)
         backdrop = bpy.data.objects["Backdrop"]
@@ -182,6 +189,7 @@ def prove_panels(lesson) -> str:
         {
             "s1b": scene,
             "s2": scene,
+            "s2b": embers_open,
             "s4": scene,
             "s5": lambda: scene("CYCLES"),
             "s6": lambda: scene("CYCLES", SAMPLES),

@@ -5995,8 +5995,8 @@
         "a": "Right-click its name in the Outliner, then Select Objects"
       },
       {
-        "q": "You drop a name on another object in the Outliner. What happens?",
-        "a": "It goes into the collection of that object. If you hold Shift, it becomes a child of that object. Take that back with Alt + P, Clear and Keep Transformation."
+        "q": "You hold Shift and drop a name on another object in the Outliner. What happens?",
+        "a": "It becomes a child of that object and moves with it. Take that back with Alt + P, Clear and Keep Transformation."
       },
       {
         "q": "Into which collection does a new object go?",
@@ -7255,7 +7255,7 @@
       },
       {
         "q": "What is in a .blend file?",
-        "a": "The whole scene: every object, the camera, the light, and how the window is arranged"
+        "a": "The whole scene: every object with its name and its place, the camera and the light"
       },
       {
         "q": "Save under a new name and go on working in the new file",
@@ -7324,7 +7324,7 @@
       },
       {
         "id": "s2",
-        "text": "Build from the bottom up: the Big Crate first. Make the gray cube 1.5 m wide, deep and high. Half of it is under the grid, so lift it by 0.75 m. Apply the scale and name it. Do this with every object: size, place, scale, name. Stuck? Lesson 1-02 shows how to move and scale.",
+        "text": "Start at the bottom, with the Big Crate. Make the gray cube 1.5 m wide, deep and high. Half of it is under the grid, so lift it by 0.75 m. Apply the scale and name it. Do this with every object: size, place, scale, name. Stuck? Lesson 1-02 for moving and scaling, lesson 1-03 for the name.",
         "model": "big",
         "mode": "object",
         "select": [
@@ -14212,7 +14212,7 @@
       },
       {
         "id": "s13",
-        "text": "At the bottom left of the viewport is a small panel called Bevel. If you only see its name, click the arrow beside it. The panel changes the last thing you did, for as long as you do nothing else. F9 opens the same settings at the mouse.",
+        "text": "At the bottom left of the viewport is a small panel called Bevel. If you only see its name, click the name. The panel changes the last thing you did, for as long as you do nothing else. F9 opens the same settings at the mouse.",
         "key": "F9",
         "menu": "Edit > Adjust Last Operation",
         "model": "rounded",
@@ -18843,7 +18843,7 @@
       },
       {
         "id": "s21",
-        "text": "At the bottom left of the viewport is a small panel called Select Faces by Sides. If you only see its name, click the arrow beside it. F9 opens the same settings at the mouse.",
+        "text": "At the bottom left of the viewport is a small panel called Select Faces by Sides. If you only see its name, click the name. F9 opens the same settings at the mouse.",
         "key": "F9",
         "menu": "Edit > Adjust Last Operation",
         "model": "broken",
@@ -20103,7 +20103,7 @@
       },
       {
         "id": "s12",
-        "text": "The floor of the bowl still has eight corners. In vertex select, press Numpad 7 to look down into it. Select a corner and the third corner after it, and press J. Four corners are left over. Join the first and the last of those with J too. Stuck? Lesson 2-10, clean topology.",
+        "text": "The floor of the bowl still has eight corners. In vertex select, press Numpad 7 (View > Viewpoint > Top) to look into it. Select a corner and the third corner after it, and press J. Four corners are left over. Join the first and the last of those with J too. Stuck? Lesson 2-10, clean topology.",
         "key": "J",
         "menu": "Vertex > Connect Vertex Path",
         "model": "floor",
@@ -21120,7 +21120,7 @@
         "fix": "You don't need one here, because a cylinder is already the same on all sides. If you want to add something to one side and have it on the other too, you can use a Mirror modifier as in lesson 2-07. You may leave it on or apply it."
       }
     ],
-    "exercise": "Now make this brazier your own. You can keep the one you built with the plan and change it, or start again in a new file and shape it your way.\nThese things must be true:\n- It stands on the grid, 0.8 to 1.5 m high and 0.6 to 1.2 m wide.\n- It has a foot, a slim stem and a bowl that is open at the top and at least 0.1 m deep.\n- It is one piece with 500 faces or fewer, so that a game can show many of them. A Subdivision Surface goes over that fast, as you saw in lesson 2-09.\n- The mesh is clean, as in lesson 2-10. A Mirror modifier may stay on.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Brazier.\nThe rest is up to you: how many sides it has, round or square, bevels, rings on the stem, or points that rise from the rim.\nSave the file, because you can use this brazier again in level 3.",
+    "exercise": "Now make this brazier your own. You can keep the one you built with the plan and change it, or start again in a new file and shape it your way.\nThese things must be true:\n- It stands on the grid, 0.8 to 1.5 m high and 0.6 to 1.2 m wide.\n- It has a foot, a slim stem and a bowl that is open at the top and at least 0.1 m deep.\n- It is one piece with 500 faces or fewer, so that a game can show many of them. A Subdivision Surface goes over that fast, as you saw in lesson 2-09.\n- The mesh is clean, as in lesson 2-10. A Mirror modifier may stay on.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Brazier.\nThe rest is up to you: how many sides it has, round or square, bevels, rings on the stem, or points that rise from the rim.\nSave the file with Ctrl + S, because you can use this brazier again in level 3.",
     "exerciseModel": "brazier",
     "checks": [
       {
@@ -29910,7 +29910,7 @@
       },
       {
         "id": "s15",
-        "text": "At the bottom left of the viewport is a small panel, Cube Projection. Is it closed? Click the arrow beside its name. Click the middle of the number beside Cube Size, type 1 and press Enter. One picture now covers 1 meter of the wall, which is what it shows. Blender took 2, because the wall is 2 meters long.",
+        "text": "At the bottom left of the viewport is a small panel, Cube Projection. Is it closed? Click its name. Click the middle of the number beside Cube Size, type 1 and press Enter. One picture now covers 1 meter of the wall, which is what it shows. Blender took 2, because the wall is 2 meters long.",
         "key": "Left Click",
         "menu": "Cube Projection > Cube Size",
         "model": "bricks",
@@ -30003,7 +30003,7 @@
       },
       {
         "id": "s20",
-        "text": "Your Blender file does not hold the picture. It only knows in which folder the picture is. If you clean up Downloads, the wall loses its bricks and turns pink. Choose File > External Data > Pack Resources. Now the picture is inside the Blender file. Save the file, and go on to Your turn.",
+        "text": "Your Blender file does not hold the picture. It only knows in which folder the picture is. If you clean up Downloads, the wall loses its bricks and turns pink. Choose File > External Data > Pack Resources. Now the picture is inside the Blender file. Press Ctrl + S to save the file, and go on to Your turn.",
         "menu": "File > External Data > Pack Resources",
         "model": "done",
         "mode": "object"
@@ -31724,7 +31724,7 @@
       },
       {
         "id": "s5",
-        "text": "Move the mouse over the Shader Editor below and press Home. You know these nodes from lesson 3-01: a Wave Texture, a Color Ramp and Principled BSDF. Blender works out the wood again and again while you look at it. A game can't do that, because it does not know Blender's nodes. It needs a picture.",
+        "text": "Move the mouse over the Shader Editor below and press Home. You know nodes like these from lesson 3-01. Wave Texture is the one that draws stripes. Blender works out the wood again and again while you look at it. A game can't do that, because it does not know Blender's nodes. It needs a picture.",
         "key": "Home",
         "menu": "View > Frame All",
         "model": "nodes",
@@ -40457,7 +40457,7 @@
     ],
     "selfCheck": [
       {
-        "ask": "Can you tell metal, wood and coals apart at a glance?",
+        "ask": "Can you tell metal, wood and embers apart at a glance?",
         "fix": "Make them differ more in how light they are. Turn your picture to gray in your head: the three must still be different."
       },
       {
@@ -40476,7 +40476,7 @@
     "hints": [
       "Finish one model before you start the other one. For each, the order is the same: seams, unwrap, color, save the picture. Never unwrap again after you painted or baked.",
       "Brazier: one upright seam and a ring wherever the shape changes direction, then unwrap. Make a slot for Base Color in Texture Paint, and fill two parts with a second color. Add a second material for the inside of the bowl. Crate: seams as on a cardboard box, then unwrap. Paint it, or make wood from nodes and bake it. Save each picture with Image > Save As.",
-      "Go through the plan again, stage by stage, with the numbers it gives. The list after Check my work says which model still needs something, and the line below it says what to press."
+      "Brazier: in UV Editing, press 2 and Numpad 1. Alt-click the right one of the two upright lines in the middle of the stem. Shift + Alt + Click the lower and the upper end of the stem and both edges of the rim. Mark the seam. Do the same around the floor of the bowl and around the underside: press 3, select its three faces, then Select > Select Loops > Boundary of Selected. Unwrap, and make a slot for Base Color with 70757D. Fill the foot and the rim with A8703A. Assign a second material to the floor of the bowl. Crate: mark the four upright corner edges and three edges of the underside, unwrap, make wood from nodes and bake it with Diffuse and only Color. Then connect the picture. Save both pictures with Image > Save As."
     ],
     "cards": [
       {
@@ -40543,7 +40543,7 @@
       },
       {
         "id": "s3",
-        "text": "Look through the camera. What you see inside the frame is what a render shows. Press the same key again to go back out.",
+        "text": "Look through the camera. What you see inside the frame is what a render shows. A render is the finished picture that Blender makes. Press the same key again to go back out. No numpad? Choose View > Cameras > Active Camera.",
         "key": "Numpad 0",
         "menu": "View > Cameras > Active Camera",
         "model": "start",
@@ -40622,8 +40622,7 @@
       },
       {
         "id": "s7",
-        "text": "The key light is the main light. It belongs in front of the model, to the left, and higher than the model. In the Item tab, set:\n- Location: X -2, Y -2, Z 2.5\nThe lamp points straight down, and it is still very weak.",
-        "key": "N",
+        "text": "The key light is the main light. It belongs in front of the model, to the left, and higher than the model. Click the Item tab in the sidebar and set:\n- Location: X -2, Y -2, Z 2.5\nThe lamp points straight down, and it is still very weak.",
         "menu": "View > Sidebar > Item",
         "model": "key_placed",
         "mode": "object",
@@ -41222,7 +41221,7 @@
       },
       {
         "problem": "You see no light at all, only gray models.",
-        "fix": "The viewport is in Solid mode, which never shows your lamps. Press Z and choose Rendered."
+        "fix": "You are in Solid view, which never shows your lamps. Press Z and choose Rendered."
       },
       {
         "problem": "The numbers of the lamp are right, but the light comes from another place.",
@@ -41542,7 +41541,7 @@
       },
       {
         "id": "s3",
-        "text": "Look through it. It is the only camera here, so it is also the active camera: the one that renders. The picture shows nothing useful yet, because the camera stands inside the brazier. Press the same key again to leave it.",
+        "text": "Look through it. It is the only camera here, so it is also the active camera: the one that renders. The picture shows nothing useful yet, because the camera stands inside the brazier. Press the same key again to leave it. No numpad? Choose View > Cameras > Active Camera.",
         "key": "Numpad 0",
         "menu": "View > Cameras > Active Camera",
         "model": "new",
@@ -41554,8 +41553,7 @@
       },
       {
         "id": "s4",
-        "text": "The camera is still selected. In the Item tab, set:\n- Location: X 2, Y -3.6, Z 1.8\nNow it stands in front of the brazier, a bit to the right and higher. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
-        "key": "N",
+        "text": "The camera is still selected. Click the Item tab in the sidebar and set:\n- Location: X 2, Y -3.6, Z 1.8\nNow it stands in front of the brazier, a bit to the right and higher. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
         "menu": "View > Sidebar > Item",
         "model": "placed",
         "mode": "object",
@@ -41594,7 +41592,6 @@
       {
         "id": "s7",
         "text": "You can also fly the camera by hand. In the sidebar, click the View tab. Under View Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you.",
-        "key": "N",
         "menu": "View > Sidebar > View > View Lock",
         "model": "aimed",
         "mode": "object",
@@ -42236,8 +42233,68 @@
         }
       },
       {
+        "id": "s2b",
+        "text": "What makes embers glow? Click the brazier. In the Material tab, click the row Embers and open Emission further down. Color is the color of the glow, and Strength says how bright it is. Here it is 14. A new material has 0 and does not glow. You can make the embers of your own brazier glow in this way.",
+        "menu": "Material tab > Emission",
+        "model": "start",
+        "mode": "object",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Iron",
+                  "color": "#6B7078"
+                },
+                {
+                  "name": "Bronze",
+                  "color": "#B0763C"
+                },
+                {
+                  "name": "Embers",
+                  "color": "#D9481C"
+                }
+              ],
+              "chosen": 2,
+              "point": "Embers"
+            },
+            {
+              "material": "Embers"
+            },
+            {
+              "header": "Preview",
+              "closed": true
+            },
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Emission",
+              "inside": true
+            },
+            {
+              "label": "Color",
+              "color": "#FF6C27",
+              "point": true
+            },
+            {
+              "label": "Strength",
+              "number": "14.000",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
         "id": "s3",
-        "text": "Press Numpad 0 to look through the camera. Then press Z and choose Rendered. Look into the bowl. The embers are bright, but the iron right beside them is dark. A real fire would light it.",
+        "text": "Press Numpad 0 to look through the camera. No numpad? Choose View > Cameras > Active Camera. Then press Z and choose Rendered. Look into the bowl. The embers are bright, but the iron right beside them is dark. A real fire would light it.",
         "key": "Numpad 0, Z",
         "menu": "Z > Rendered",
         "model": "start",
@@ -42759,6 +42816,10 @@
     ],
     "cards": [
       {
+        "q": "Which two settings make a material glow?",
+        "a": "Color and Strength under Emission, in the Material tab. With a Strength of 0 nothing glows."
+      },
+      {
         "q": "Which engine is fast and works like a game engine?",
         "a": "EEVEE"
       },
@@ -42812,13 +42873,13 @@
       "caption": "A brazier at night, ready for a portfolio.",
       "render": {
         "file": "final.webp",
-        "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+        "label": "A brazier full of glowing embers at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
       }
     },
     "steps": [
       {
         "id": "s1",
-        "text": "Each screen is one stage of the plan, with the lesson to go back to. In a new file, press A and then Delete. Pick this lesson in the Blearn tab and load its starter file. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp.",
+        "text": "Each screen is one stage of the plan, with the lesson to go back to. In a new file, press A and then Delete. Pick this lesson in the Blearn tab and load its starter file. You get the brazier and the crate from level 3, with glowing embers, and a dark backdrop. There is no camera and no lamp.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "start",
@@ -42849,13 +42910,13 @@
       },
       {
         "id": "s2",
-        "text": "First decide what the picture is about, before you place anything. Here it is the fire: a brazier at night. So the coals are the brightest and the warmest thing. All other light is weak and cold, like the moon. Say it in one sentence for each picture you make. Then every choice after it is easy.",
+        "text": "First decide what the picture is about, before you place anything. Here it is the fire: a brazier at night. So the embers are the brightest and the warmest thing. All other light is weak and cold, like the moon. Say it in one sentence for each picture you make. Then every choice after it is easy.",
         "model": "start",
         "mode": "object"
       },
       {
         "id": "s3",
-        "text": "Add a camera. In the Item tab, set:\n- Location: X 2.2, Y -3.8, Z 2.2\n- Rotation: X 72, Y 0, Z 30\nThe camera is high enough to see the coals in the bowl. Stuck? Lesson 4-02.",
+        "text": "Add a camera. In the Item tab, set:\n- Location: X 2.2, Y -3.8, Z 2.2\n- Rotation: X 72, Y 0, Z 30\nThe camera is high enough to see the embers in the bowl. Stuck? Lesson 4-02.",
         "key": "Shift + A",
         "menu": "Add > Camera",
         "model": "aimed",
@@ -42993,14 +43054,14 @@
       },
       {
         "id": "s5b",
-        "text": "Look through the camera with Numpad 0. Then press Z and choose Rendered. The coals already light the inside of the bowl, without any lamp. All the rest is still black. That is right. Stuck? Lesson 4-03.",
+        "text": "Look through the camera with Numpad 0. Then press Z and choose Rendered. The embers already light the inside of the bowl, without any lamp. All the rest is still black. That is right. Stuck? Lesson 4-03.",
         "key": "Numpad 0, Z",
         "menu": "View > Cameras > Active Camera",
         "model": "camera",
         "mode": "object",
         "render": {
           "file": "fire.webp",
-          "label": "A black picture. Only the coals glow, and they light the bowl from inside"
+          "label": "A black picture. Only the embers glow, and they light the bowl from inside"
         }
       },
       {
@@ -43249,7 +43310,7 @@
         "mode": "object",
         "render": {
           "file": "final.webp",
-          "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+          "label": "A brazier full of glowing embers at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
         },
         "panel": {
           "tab": "Render",
@@ -43293,7 +43354,7 @@
         "mode": "object",
         "render": {
           "file": "final.webp",
-          "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+          "label": "A brazier full of glowing embers at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
         },
         "panel": {
           "tab": "Output",
@@ -43329,7 +43390,7 @@
         "mode": "object",
         "render": {
           "file": "final.webp",
-          "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+          "label": "A brazier full of glowing embers at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
         },
         "panel": {
           "tab": "Output",
@@ -43365,14 +43426,14 @@
         "mode": "object",
         "render": {
           "file": "final.webp",
-          "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+          "label": "A brazier full of glowing embers at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
         }
       }
     ],
     "hotspots": [
       {
         "id": "coals",
-        "label": "Coals",
+        "label": "Embers",
         "at": [
           -0.1199,
           0.0256,
@@ -43392,7 +43453,7 @@
         "faces": [
           "embers"
         ],
-        "how": "The coals are the reason for the whole picture. Their material glows in some places and is black in others, so they look hot and not like a lamp. In Cycles they light the bowl. Keep them the brightest thing in the picture.",
+        "how": "The embers are the reason for the whole picture. Their material glows in some places and is black in others, so they look hot and not like a lamp. In Cycles they light the bowl. Keep them the brightest thing in the picture.",
         "menu": "Material tab > Emission",
         "step": "s2"
       },
@@ -43433,7 +43494,7 @@
             "main": true
           }
         ],
-        "how": "It is just high enough to look into the bowl. A lower camera would hide the coals, and then the picture has no subject.",
+        "how": "It is just high enough to look into the bowl. A lower camera would hide the embers, and then the picture has no subject.",
         "key": "Shift + A",
         "menu": "Add > Camera",
         "step": "s3"
@@ -43586,7 +43647,7 @@
         "fix": "Too many things are bright. Turn off all lamps with the eye in the Outliner. Then turn them on one after another, and make each only as strong as it must be. The subject stays the brightest."
       },
       {
-        "problem": "The coals are white and not orange.",
+        "problem": "The embers are white and not orange.",
         "fix": "They are too bright for the picture. Click the brazier. In the Material tab, choose Embers and set the Strength under Emission lower."
       },
       {
@@ -43602,7 +43663,7 @@
         "fix": "The percentage under Resolution is still at 50 from the test. Set it to 100, press F12 and save again."
       }
     ],
-    "exercise": "Now make a picture of your own. You can change the one you made with the plan. Choose another mood first: an evening sun, a cold morning, a blacksmith's shop.\nThese things must be true:\n- The brazier is the subject: all of it is on the picture, it is sharp, and nothing stands in front of it.\n- The lens is 50 to 135 mm.\n- Three lamps named Key, Fill and Rim light it, and no other lamp does.\n- The picture is 1080 x 1350, made with Cycles and Denoise.\n- It is saved as a .png beside the Blender file.\nThe rest is up to you: the angle, the colors, how dark it is, and what else stands there.\nDo you want to show the brazier you painted in lesson 3-08? Open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and keep yours. Delete your old Crate too, and keep Crate.001: it stands in the right place for the picture.",
+    "exercise": "Now make a picture of your own. You can change the one you made with the plan. Choose another mood first: an evening sun, a cold morning, a blacksmith's shop.\nThese things must be true:\n- The brazier is the subject: all of it is on the picture, it is sharp, and nothing stands in front of it.\n- The lens is 50 to 135 mm.\n- Three lamps named Key, Fill and Rim light it, and no other lamp does.\n- The picture is 1080 x 1350, made with Cycles and Denoise.\n- It is saved as a .png beside the Blender file.\nThe rest is up to you: the angle, the colors, how dark it is, and what else stands there.\nDo you want to show the brazier you painted in lesson 3-08? Open that file and load the starter file there. Delete the new brazier, which is called Brazier.001. Delete your old Crate, and also the light and the camera of your file. Crate.001 stays, because it stands in the right place for the picture. Your embers do not glow yet: click your brazier, and in the Material tab click the row Embers. Open Emission, set Color to D9481C and Strength to 0.5. With much more, they turn white.",
     "exerciseModel": "own",
     "exerciseRender": {
       "file": "own.webp",
@@ -43752,7 +43813,7 @@
           "Fill",
           "Rim"
         ],
-        "hint": "Click other lamps in the Outliner and press Delete. In the World tab, the red globe, set Strength under Surface to 0. The glow of the coals does not count as a lamp."
+        "hint": "Click other lamps in the Outliner and press Delete. In the World tab, the red globe, set Strength under Surface to 0. The glow of the embers does not count as a lamp."
       },
       {
         "rule": "render_engine",
@@ -45842,7 +45903,7 @@
       },
       {
         "problem": "The mirrored leg sticks in the first one, or it is on the wrong side.",
-        "fix": "The origin is not in the middle. You moved the object in Object Mode. Press Tab, then Alt + G, and move the parts in Edit Mode."
+        "fix": "The origin is not in the middle. You moved the object in Object Mode. Press Alt + G there, which puts it back in the middle. Then press Tab and move the parts in Edit Mode."
       },
       {
         "problem": "The left half of the body is gone, or only the left half is there.",
@@ -48361,7 +48422,7 @@
     "order": 7,
     "title": "Project: a low-poly fire fighter",
     "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/mesh/extrude.html",
-    "why": "This is the character that you rig in level 6 and animate in level 7. It is light enough for a phone, and it has rings at every joint. When you can build one fighter like this, you can build a whole game full of them.",
+    "why": "This is the character that you rig in level 6, which means you give it bones, and animate in level 7. It is light enough for a phone, and it has rings at every joint. When you can build one fighter like this, you can build a whole game full of them.",
     "goal": {
       "model": "finished",
       "caption": "A fire fighter of 696 triangles. It all grew out of one cube."
@@ -48418,7 +48479,7 @@
       },
       {
         "id": "s3",
-        "text": "Cut the front into a grid:\n- Press Numpad 1. Put the mouse over the upper edge and press Ctrl + R. Make 3 lines with the mouse wheel. Click, then right-click.\n- Do the same over an upright edge, with 3 lines too.\nStuck? Lesson 5-05, a hand from one cube.",
+        "text": "Cut the front into a grid:\n- Press Numpad 1 (View > Viewpoint > Front). Put the mouse over the upper edge and press Ctrl + R. Make 3 lines with the mouse wheel. Click, then right-click.\n- Do the same over an upright edge, with 3 lines too.\nStuck? Lesson 5-05, a hand from one cube.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "rows",
@@ -48442,7 +48503,7 @@
       },
       {
         "id": "s5",
-        "text": "The mirror makes the left half later. So select it:\n- Press 3 for face select.\n- Press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.\n- Press Alt + Z for X-ray, so that you see and select through the block.\n- Drag a box over the left half.",
+        "text": "The mirror makes the left half later. So select it:\n- Press 3 for face select.\n- Press Numpad 1 to look from the front.\n- Press Alt + Z for X-ray, so that you see and select through the block.\n- Drag a box over the left half.",
         "key": "3, Numpad 1, Alt + Z",
         "model": "cuts",
         "mode": "edit",
@@ -48568,7 +48629,7 @@
       },
       {
         "id": "s10",
-        "text": "Press Numpad 7 to look from above. The front is at the bottom now. Drag a box over the three points at the bottom right. Hold Shift and drag a box over the three points at the top right. Press S, then Y, type 0.7 and press Enter. The chest is round now.",
+        "text": "Press Numpad 7 (View > Viewpoint > Top) to look from above. The front is at the bottom now. Drag a box over the three points at the bottom right. Hold Shift and drag a box over the three points at the top right. Press S, then Y, type 0.7 and press Enter. The chest is round now.",
         "key": "Numpad 7, S, Y",
         "menu": "Mesh > Transform > Scale",
         "model": "torso",
@@ -49371,7 +49432,7 @@
       },
       {
         "id": "s39",
-        "text": "Move the mouse over the viewport and press Tab for Object Mode. At the top right, click the small arrow beside the two circles. In the panel Viewport Overlays, tick Statistics. Press Esc to close the panel. The fighter has 696 triangles. That is little, even for a phone.",
+        "text": "Move the mouse over the viewport and press Tab for Object Mode. At the top right, click the small arrow beside the two circles. In the panel Viewport Overlays, tick Statistics. Press Esc to close the panel. A graphics card draws triangles, two for each face with four corners. The fighter has 696. That is little, even for a phone.",
         "key": "Tab",
         "menu": "Viewport Overlays > Statistics",
         "model": "finished",

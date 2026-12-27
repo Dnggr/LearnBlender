@@ -54,8 +54,29 @@
       }
     },
     {
+      "id": "s2b",
+      "text": "What makes embers glow? Click the brazier. In the Material tab, click the row Embers and open Emission further down. Color is the color of the glow, and Strength says how bright it is. Here it is 14. A new material has 0 and does not glow. You can make the embers of your own brazier glow in this way.",
+      "menu": "Material tab > Emission",
+      "model": "start",
+      "mode": "object",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Iron", "color": "#6B7078" }, { "name": "Bronze", "color": "#B0763C" }, { "name": "Embers", "color": "#D9481C" }], "chosen": 2, "point": "Embers" },
+          { "material": "Embers" },
+          { "header": "Preview", "closed": true },
+          { "header": "Surface" },
+          { "more": true },
+          { "header": "Emission", "inside": true },
+          { "label": "Color", "color": "#FF6C27", "point": true },
+          { "label": "Strength", "number": "14.000", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
       "id": "s3",
-      "text": "Press Numpad 0 to look through the camera. Then press Z and choose Rendered. Look into the bowl. The embers are bright, but the iron right beside them is dark. A real fire would light it.",
+      "text": "Press Numpad 0 to look through the camera. No numpad? Choose View > Cameras > Active Camera. Then press Z and choose Rendered. Look into the bowl. The embers are bright, but the iron right beside them is dark. A real fire would light it.",
       "key": "Numpad 0, Z",
       "menu": "Z > Rendered",
       "model": "start",
@@ -434,6 +455,10 @@
     "Make a new file, press A and then Delete. Load the starter file. In the World tab, set Strength to 0. In the Render tab, set Render Engine to Cycles. Under Sampling > Render, set Max Samples to 128 and leave Denoise on. Under Film, tick Transparent. In the Output tab, set Resolution X and Y to 1200. Click Backdrop, and in the Object tab under Visibility take the tick away from Renders. Click Key, and in the Data tab set the Power of Key to 150 W. Press Ctrl + S and save the file. Press F12 and wait. In the window with the render, press Shift + Alt + S, go to the same folder and click Save As Image."
   ],
   "cards": [
+    {
+      "q": "Which two settings make a material glow?",
+      "a": "Color and Strength under Emission, in the Material tab. With a Strength of 0 nothing glows."
+    },
     {
       "q": "Which engine is fast and works like a game engine?",
       "a": "EEVEE"

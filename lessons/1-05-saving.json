@@ -445,7 +445,7 @@
     },
     {
       "q": "What is in a .blend file?",
-      "a": "The whole scene: every object, the camera, the light, and how the window is arranged"
+      "a": "The whole scene: every object with its name and its place, the camera and the light"
     },
     {
       "q": "Save under a new name and go on working in the new file",

@@ -1172,7 +1172,7 @@
     }
   ],
   "selfCheck": [
-    { "ask": "Can you tell metal, wood and coals apart at a glance?", "fix": "Make them differ more in how light they are. Turn your picture to gray in your head: the three must still be different." },
+    { "ask": "Can you tell metal, wood and embers apart at a glance?", "fix": "Make them differ more in how light they are. Turn your picture to gray in your head: the three must still be different." },
     { "ask": "Is there more wear on the edges than in the middle?", "fix": "Paint light scratches along the edges and dark dirt in the corners. Things wear where hands and floors touch them." },
     { "ask": "Do the brazier and the crate belong to the same world?", "fix": "Give both the same kind of dirt and the same kind of colors. A clean crate beside a rusty brazier looks borrowed." },
     { "ask": "Is the surface free of seams that you can see?", "fix": "Turn the model until you see the cut, and paint across it. Or move the seam to the back." }
@@ -1180,7 +1180,7 @@
   "hints": [
     "Finish one model before you start the other one. For each, the order is the same: seams, unwrap, color, save the picture. Never unwrap again after you painted or baked.",
     "Brazier: one upright seam and a ring wherever the shape changes direction, then unwrap. Make a slot for Base Color in Texture Paint, and fill two parts with a second color. Add a second material for the inside of the bowl. Crate: seams as on a cardboard box, then unwrap. Paint it, or make wood from nodes and bake it. Save each picture with Image > Save As.",
-    "Go through the plan again, stage by stage, with the numbers it gives. The list after Check my work says which model still needs something, and the line below it says what to press."
+    "Brazier: in UV Editing, press 2 and Numpad 1. Alt-click the right one of the two upright lines in the middle of the stem. Shift + Alt + Click the lower and the upper end of the stem and both edges of the rim. Mark the seam. Do the same around the floor of the bowl and around the underside: press 3, select its three faces, then Select > Select Loops > Boundary of Selected. Unwrap, and make a slot for Base Color with 70757D. Fill the foot and the rim with A8703A. Assign a second material to the floor of the bowl. Crate: mark the four upright corner edges and three edges of the underside, unwrap, make wood from nodes and bake it with Diffuse and only Color. Then connect the picture. Save both pictures with Image > Save As."
   ],
   "cards": [
     {
