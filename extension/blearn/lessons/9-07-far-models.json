@@ -243,7 +243,7 @@
     },
     {
       "id": "s17",
-      "text": "In the panel Transform, use the settings from lesson 8-02. Set Apply Scalings to FBX All. Tick Apply Transform.",
+      "text": "The rest is as in lesson 8-02. Choose your preset Unity Prop in the menu Operator Presets, at the top. No preset? Go to the panel Transform. Set Apply Scalings to FBX All. Tick Apply Transform.",
       "menu": "Transform > Apply Scalings > FBX All",
       "model": "together",
       "mode": "object",
@@ -555,7 +555,7 @@
       "fix": "The copies were not in one place. In Blender, select all of them, press Alt + G and export again."
     }
   ],
-  "exercise": "Now make the broken pillar ready for far away. In Object Mode, select the four rocks and press H first, so that they are not in your way.\n- Pillar_LOD0 is the pillar itself, unchanged.\n- Pillar_LOD1 has at most 60% of its triangles, and Pillar_LOD2 at most 25%.\n- Both keep the outline of the pillar.\n- Pillar_Collider is convex and goes around the pillar.\n- All four stand at 0, 0, 0.\n- Export only these four as pillar.fbx into the folder of your .blend. Blender suggests rock.fbx, so type the new name.\nThen bring the pillar into Unity and go through the list below.",
+  "exercise": "Now make the broken pillar ready for far away. In Object Mode, select the four rocks and press H first, so that they are not in your way.\n- Pillar_LOD0 is the pillar itself, unchanged.\n- Pillar_LOD1 has at most 60% of its triangles, and Pillar_LOD2 at most 25%.\n- Both keep the outline of the pillar.\n- Pillar_Collider is convex and goes around the pillar.\n- All four stand at 0, 0, 0.\n- Export only these four as pillar.fbx into the folder of your .blend. Blender suggests rock.fbx, so type the new name.\nThen bring the pillar into Unity, set its Position X to 3 and Z to 4, so that it stands beside the rock, and go through the list below.",
   "exerciseModel": "pillar",
   "starter": "starter.blend",
   "exerciseContinues": true,

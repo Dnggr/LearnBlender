@@ -111,7 +111,7 @@
     },
     {
       "id": "s13",
-      "text": "How steep may a hill be? In Unity, a Character Controller walks up to 45 degrees when you change nothing. Your hill is 4 m high and 10 m wide, and has about 31 degrees at its steepest place. Remember: Proportional Size should be at least one and a half times the height.",
+      "text": "How steep may a hill be? In Unity, the part that moves a player is called Character Controller. It walks up to 45 degrees when you change nothing. Your hill is 4 m high and 10 m wide, and has about 31 degrees at its steepest place. So Proportional Size should be at least one and a half times the height.",
       "model": "hill",
       "mode": "edit",
       "selectMode": "vertex",

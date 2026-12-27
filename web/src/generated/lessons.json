@@ -54678,7 +54678,7 @@
       },
       {
         "id": "s2",
-        "text": "First an armature:\n- Move the mouse back over the fighter and press Shift + C.\n- Press the period key on the numpad to bring it close.\n- Press Shift + A and click Armature. If a small menu opens there, choose Single Bone.\n- Press F2 and name it Rig.\nStuck? Lesson 6-01.",
+        "text": "First an armature:\n- Move the mouse back over the fighter and press Shift + C.\n- Press the period key on the numpad (View > Frame Selected) to bring it close.\n- Press Shift + A and click Armature. If a small menu opens there, choose Single Bone.\n- Press F2 and name it Rig.\nStuck? Lesson 6-01.",
         "key": "Shift + A",
         "menu": "Add > Armature",
         "model": "one",
@@ -62423,7 +62423,7 @@
     ],
     "exerciseModel": "own",
     "exerciseClip": "answer",
-    "exercise": "Finish the clips of your own fighter. Open your file from lesson 7-07 and save it under a new name. If you have none, load the starter file again in a new file.\n- The file has exactly four clips: Idle, Walk, Attack and Hit, each with Fake User.\n- Each begins at frame 1. How long they are is your choice.\n- Idle and Walk are loops.\n- Attack and Hit begin and end in the first pose of the Idle.\n- In Hit, the chest turns at least 15 degrees until frame 4.\nIf you copied the clips of the lessons, change at least one so that it fits your fighter: a heavy one is slow, a small one is quick.\nKeep the file for level 8.",
+    "exercise": "Finish the clips of your own fighter. Open your file from lesson 7-07 and save it under a new name. If you have none, load the starter file again in a new file.\n- The file has exactly four clips: Idle, Walk, Attack and Hit, each with Fake User.\n- Each begins at frame 1. How long they are is your choice.\n- Idle and Walk are loops.\n- Attack and Hit begin and end in the first pose of the Idle.\n- In Hit, the chest turns at least 15 degrees until frame 4.\nIf you copied the clips of the lessons, change at least one so that it fits your fighter: a heavy one is slow, a small one is quick.\nKeep the file for levels 8 and 10.",
     "mistakes": [
       {
         "problem": "RigAction is still in the list after the cleaning.",
@@ -62783,7 +62783,7 @@
       },
       {
         "id": "s13",
-        "text": "Open the tab Projects and click New project. Choose the template Universal 3D. If there is a button Download template, click it first. Type a name, for example Arena, and click Create project. The first start takes some minutes. Keep this project for all of level 8.",
+        "text": "Open the tab Projects and click New project. Choose the template Universal 3D. If there is a button Download template, click it first. Type a name, for example Arena, and click Create project. The first start takes some minutes. Keep this project, because levels 8, 9 and 10 all use it.",
         "model": "ready",
         "mode": "object",
         "select": [
@@ -65931,7 +65931,7 @@
           "up",
           "side"
         ],
-        "how": "A cube that you add in Blender is 2 m along each side. That is the grid of this kit, so length and height are right from the start. Choose the grid before the first piece. A fighter is about 1.8 m tall, so a wall of 2 m hides him, and two on top of each other look like a castle.",
+        "how": "A cube that you add in Blender is 2 m along each side. That is the grid of this kit, so length and height are right from the start. Choose the grid before the first piece. A fighter is about 1.8 m tall, so a wall of 2 m hides it, and two on top of each other look like a castle.",
         "step": "s1"
       },
       {
@@ -69025,7 +69025,7 @@
       },
       {
         "id": "s13",
-        "text": "How steep may a hill be? In Unity, a Character Controller walks up to 45 degrees when you change nothing. Your hill is 4 m high and 10 m wide, and has about 31 degrees at its steepest place. Remember: Proportional Size should be at least one and a half times the height.",
+        "text": "How steep may a hill be? In Unity, the part that moves a player is called Character Controller. It walks up to 45 degrees when you change nothing. Your hill is 4 m high and 10 m wide, and has about 31 degrees at its steepest place. So Proportional Size should be at least one and a half times the height.",
         "model": "hill",
         "mode": "edit",
         "selectMode": "vertex",
@@ -75596,7 +75596,7 @@
       },
       {
         "id": "s17",
-        "text": "In the panel Transform, use the settings from lesson 8-02. Set Apply Scalings to FBX All. Tick Apply Transform.",
+        "text": "The rest is as in lesson 8-02. Choose your preset Unity Prop in the menu Operator Presets, at the top. No preset? Go to the panel Transform. Set Apply Scalings to FBX All. Tick Apply Transform.",
         "menu": "Transform > Apply Scalings > FBX All",
         "model": "together",
         "mode": "object",
@@ -76069,7 +76069,7 @@
         "fix": "The copies were not in one place. In Blender, select all of them, press Alt + G and export again."
       }
     ],
-    "exercise": "Now make the broken pillar ready for far away. In Object Mode, select the four rocks and press H first, so that they are not in your way.\n- Pillar_LOD0 is the pillar itself, unchanged.\n- Pillar_LOD1 has at most 60% of its triangles, and Pillar_LOD2 at most 25%.\n- Both keep the outline of the pillar.\n- Pillar_Collider is convex and goes around the pillar.\n- All four stand at 0, 0, 0.\n- Export only these four as pillar.fbx into the folder of your .blend. Blender suggests rock.fbx, so type the new name.\nThen bring the pillar into Unity and go through the list below.",
+    "exercise": "Now make the broken pillar ready for far away. In Object Mode, select the four rocks and press H first, so that they are not in your way.\n- Pillar_LOD0 is the pillar itself, unchanged.\n- Pillar_LOD1 has at most 60% of its triangles, and Pillar_LOD2 at most 25%.\n- Both keep the outline of the pillar.\n- Pillar_Collider is convex and goes around the pillar.\n- All four stand at 0, 0, 0.\n- Export only these four as pillar.fbx into the folder of your .blend. Blender suggests rock.fbx, so type the new name.\nThen bring the pillar into Unity, set its Position X to 3 and Z to 4, so that it stands beside the rock, and go through the list below.",
     "exerciseModel": "pillar",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -77423,11 +77423,11 @@
       },
       {
         "see": "The fighter from level 8 stands on the floor and not in it.",
-        "fix": "The slabs are 20 cm high. Set his Position Y to 0.2. If the ground flickers, delete the Plane from lesson 8-04: it lies in the same place."
+        "fix": "The slabs are 20 cm high. Set its Position Y to 0.2, and do the same for the props from lessons 8-02 to 9-07. If the ground flickers, delete the Plane from lesson 8-04: it lies in the same place."
       },
       {
         "see": "The fighter stops at the walls.",
-        "fix": "In the Hierarchy window, open arena and select all its parts with Shift. Click Add Component and choose Mesh Collider. Leave Convex off. Then click the fighter, add the component Character Controller and set Center to 0, 0.98, 0, Radius to 0.3 and Height to 1.8. If he still walks through walls, download FighterMove.cs again in lesson 8-04."
+        "fix": "In the Hierarchy window, open arena and select all its parts with Shift. Click Add Component and choose Mesh Collider. Leave Convex off. Then click the fighter, add the component Character Controller and set Center to 0, 0.98, 0, Radius to 0.3 and Height to 1.8. If it still walks through walls, download FighterMove.cs again in lesson 8-04."
       }
     ],
     "hints": [
@@ -84361,7 +84361,7 @@
       },
       {
         "id": "s25",
-        "text": "Tick Emission. Drag brazier_glow onto Emission Map. Is the color beside it black? Black means no glow, so click it and make it white. Then drag brazier.fbx into the Hierarchy window and set its Position X to -2. Drag the material Brazier onto it in the Scene window. The embers glow, and the iron shines.",
+        "text": "Tick Emission. Drag brazier_glow onto Emission Map. Is the color beside it black? Black means no glow, so click it and make it white. Then drag brazier.fbx into the Hierarchy window and set its Position X to -3.5. Drag the material Brazier onto it in the Scene window. The embers glow, and the iron shines.",
         "model": "unity",
         "mode": "unity",
         "panel": {
@@ -86111,7 +86111,7 @@
       },
       {
         "id": "s17",
-        "text": "The enemy stands inside your fighter. Under Transform, give it a place of its own:\n- Set Position to 0, 0, 1.5.\n- Set Rotation to 0, 180, 0.\nNow they look at each other. Your fighter must stand at 0, 0, 0 with the Rotation 0, 0, 0. Click it and look.",
+        "text": "The enemy stands inside your fighter. Under Transform, move it:\n- Set Position to 0, 0, 1.5.\n- Set Rotation to 0, 180, 0.\nNow they look at each other. Click your fighter: it needs Position 0, 0, 0 and Rotation 0, 0, 0. In the arena of lesson 9-08, set Position Y to 0.2 for both.",
         "model": "facing",
         "mode": "unity",
         "view": "right",

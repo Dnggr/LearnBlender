@@ -276,7 +276,7 @@
       "at": [1, -1, 0.5],
       "also": [[0.5, -1, 0.5], [0.8, -1, 0.9], [0.2, -1, 0.2]],
       "models": ["cube", "up", "side"],
-      "how": "A cube that you add in Blender is 2 m along each side. That is the grid of this kit, so length and height are right from the start. Choose the grid before the first piece. A fighter is about 1.8 m tall, so a wall of 2 m hides him, and two on top of each other look like a castle.",
+      "how": "A cube that you add in Blender is 2 m along each side. That is the grid of this kit, so length and height are right from the start. Choose the grid before the first piece. A fighter is about 1.8 m tall, so a wall of 2 m hides it, and two on top of each other look like a castle.",
       "step": "s1"
     },
     {

@@ -21,7 +21,7 @@
     },
     {
       "id": "s2",
-      "text": "First an armature:\n- Move the mouse back over the fighter and press Shift + C.\n- Press the period key on the numpad to bring it close.\n- Press Shift + A and click Armature. If a small menu opens there, choose Single Bone.\n- Press F2 and name it Rig.\nStuck? Lesson 6-01.",
+      "text": "First an armature:\n- Move the mouse back over the fighter and press Shift + C.\n- Press the period key on the numpad (View > Frame Selected) to bring it close.\n- Press Shift + A and click Armature. If a small menu opens there, choose Single Bone.\n- Press F2 and name it Rig.\nStuck? Lesson 6-01.",
       "key": "Shift + A",
       "menu": "Add > Armature",
       "model": "one",

@@ -225,7 +225,7 @@
     },
     {
       "id": "s17",
-      "text": "The enemy stands inside your fighter. Under Transform, give it a place of its own:\n- Set Position to 0, 0, 1.5.\n- Set Rotation to 0, 180, 0.\nNow they look at each other. Your fighter must stand at 0, 0, 0 with the Rotation 0, 0, 0. Click it and look.",
+      "text": "The enemy stands inside your fighter. Under Transform, move it:\n- Set Position to 0, 0, 1.5.\n- Set Rotation to 0, 180, 0.\nNow they look at each other. Click your fighter: it needs Position 0, 0, 0 and Rotation 0, 0, 0. In the arena of lesson 9-08, set Position Y to 0.2 for both.",
       "model": "facing",
       "mode": "unity",
       "view": "right",

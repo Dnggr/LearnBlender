@@ -732,3 +732,4 @@ Tested:
 - Lesson 10-08 was played twice, with the starter and with own files that still have a Mirror and a separate head: the order of the plan is safer now, and the check of fighter.fbx sees an unbound body and an old map.
 - Check my work is much faster on sculpts: the rules of one press share the meshes they open, and count with numpy. A lesson that froze Blender for 25 seconds now takes 1 to 3.
 - The home page shows the finished fighter as the goal of the course, and a shared link has a preview picture.
+- Levels 6 to 10 were read in one go: models that landed inside each other in Unity have their own places, and files that later lessons need are kept.
