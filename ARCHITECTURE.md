@@ -537,6 +537,16 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 
 - `arms_in_given_body` in `rig_rules.py` knows the body that 10-04 hands out by some of its corners, and fails when both twins of an arm bone reach out of it by more than 3% of its height. Every other body passes: hands that are objects of their own leave the bones outside too, up to 12.7% in right fighters, so a rule for all bodies would fail correct work.
 
+## Water: 12-03
+
+- `solutions/fluids.py` has the models and the clicks of the fluid lessons, `extension/blearn/fluid_rules.py` the rules. A check never changes the frame, plays or bakes. It reads the files of the cache beside the .blend, so it knows the last frame while the timeline stands at any other.
+- `read_mesh` reads the water of one frame from `mesh/fluid_mesh_0060.bobj.gz`: points as 32-bit floats. Times the longest side of the domain and divided by its scale, they lie where Blender shows them. A test in the full Blender compares both.
+- `liquid_stays` looks down on the object with rays, and fills it like rain to find where water can stand, without a name for what is inside (`Hollow`). Each part of the floor counts with the highest water around it. Up to 2% of the points may lie outside. Two PCs never give the same splash, so everything asks for a range.
+- A closed eye and the camera of the flow object change nothing for the bake. The small screen does: then there is no water. Tried in 5.2.6.
+- The first domain gets the same cache name, `cache_fluid_4b85f272`, in every session. Two .blend files in one folder would share their water, so each simulation gets a folder of its own. A domain in a file without a place saves to the temporary folder, and the path stays there after a save.
+- With the cache type Replay, Blender works out the first frame at once, so the domain shows as the first ball of water. With All it is a solid box until the bake. The shapes follow that.
+- The `bpy` module can't bake or show a liquid domain: it ends. There, `fluid` switches the domain off and `by_hand` lets the rules read files that `write_cache` made. The solution script says SKIPPED for the real bakes. Run it with `BLENDER` set to the full program to prove them, for the pictures, and with `--bake` for new water in `solutions/fluids.json`.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

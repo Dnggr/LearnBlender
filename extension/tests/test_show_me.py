@@ -915,6 +915,7 @@ WITH_A_PLACE = {
     "reference_pictures", "reference_lined_up", "reference_locked", "outline_fits", "hand_like_other",
     "turntable_round", "turntable_even", "turntable_sees", "clip_in_video",
     "shaded", "bones_used", "stands_in_arena",
+    "fluid_domain", "fluid_flow", "fluid_effector", "fluid_size", "fluid_baked", "liquid_stays", "liquid_look",
 }  # fmt: skip
 # What such a rule says when the thing that it is about is not there, so that there is nothing to select.
 NOTHING_THERE = (
@@ -924,6 +925,7 @@ NOTHING_THERE = (
     "There is no copy", "so no copy stands on it",
     "No collection named", "has no piece that is shown", "There is no surface to walk on", "No reference picture",
     "No collection named", "No armature named", "has no piece that is shown", "There is no surface to walk on",
+    "There is no fluid domain", "Nothing gives off", "There is no water", "This file has never been saved",
 )  # fmt: skip
 
 

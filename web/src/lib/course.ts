@@ -19,6 +19,8 @@ export const LEVELS: Level[] = [
   { number: 8, name: "Into Unity", learn: "FBX export, scale and axes, animation clips and the Animator." },
   { number: 9, name: "Build a world", learn: "Modular pieces, Boolean, curves, hills, Geometry Nodes, one color picture for all, and light models for far away." },
   { number: 10, name: "Your fighter, finished", learn: "Model from drawings, join a head and hands, unwrap and paint a character, painted materials in Unity, a video, and an attack that hits." },
+  { number: 11, name: "More modifiers", learn: "Solidify, Lattice, Simple Deform, Screw, Skin, Displace and Wireframe." },
+  { number: 12, name: "Physics", learn: "Falling stones, cloth in the wind, running water, smoke and fire." },
 ];
 
 type Placed = Pick<Lesson, "id" | "level" | "order">;

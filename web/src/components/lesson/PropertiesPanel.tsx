@@ -15,6 +15,8 @@ const TABS: Record<Exclude<PanelPicture["tab"], "Data">, React.ReactNode> = {
   // a ball of which one quarter is dark
   Material: <><path d="M8 2.2a5.8 5.8 0 1 1 0 11.6A5.8 5.8 0 0 1 8 2.2z" /><path d="M8 8V2.2A5.8 5.8 0 0 1 13.8 8zM8 8v5.8A5.8 5.8 0 0 1 2.2 8z" fill="currentColor" /></>,
   Object: <path d="M3.5 5v7.5H11V5zM3.5 5L6 2.8h6.5V10L11 12.5M11 5l1.5-2.2" />,
+  // a ball with a smaller one on its way around it
+  Physics: <><path d="M12.9 8.6A5.3 5.3 0 1 1 8.6 3.1" /><circle cx="8" cy="8.4" r="1.8" fill="currentColor" /><circle cx="12.2" cy="4" r="1" fill="currentColor" /></>,
   "Export FBX": <path d="M3 8.5v5h9v-5M7.5 10.5V2.5M4.5 5.5l3-3 3 3" />,
 };
 /** The Data tab has another picture for each kind of object. */

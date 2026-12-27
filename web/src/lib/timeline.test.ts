@@ -300,6 +300,8 @@ function picture(build: Build, frame: Frame): string {
   const drawn: unknown[] = [Array.from(positions), build.paints ? facePaints(build, frame.model) : null, frame.mode, frame.view, frame.turn ?? 0, frame.pan ?? null];
   // Smooth shading shows in every mode, and seams are red lines in Edit Mode.
   drawn.push(build.smooth?.includes(frame.model) ?? false, frame.mode === "edit" ? (build.seams?.[frame.model] ?? null) : null);
+  // The objects that show only as lines, such as a domain.
+  drawn.push(build.wire?.[frame.model] ?? []);
   // The red of Face Orientation.
   drawn.push(frame.inwards ?? []);
   // The colors of Weight Paint, and the outlines of the body and of the bones.

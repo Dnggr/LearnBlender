@@ -170,7 +170,7 @@ function animatorProblems({ animator: picture, mode, nodes, timeline }, where) {
   return problems;
 }
 
-const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector", "Render", "World", "Object", "Export FBX", "Material"];
+const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector", "Render", "World", "Object", "Physics", "Export FBX", "Material"];
 /** Blender gives the Data tab another picture for each kind of object. */
 const DATA_KINDS = ["camera", "light", "armature", "mesh", "curve", "empty", "image"];
 /** What a row of a panel can hold, and what may stand beside it. */
