@@ -923,6 +923,7 @@ WITH_A_PLACE = {
     "lattice_bound", "lattice_fits", "loops_for_bend", "model_bent", "bend_soft", "foot_flat",
     "body_holds", "bodies_apart", "fall_saved", "stands_first", "falls_down", "lies_on_ground",
     "cloth_pinned", "cloth_fine", "collides", "wind_blows", "still_mesh", "still_carried", "still_apart",
+    "sims_fit", "breaks_now", "flies_now", "shot_sees",
     "limb_slim", "limb_tapers", "limb_bends", "limb_smooth",
     "rock_rough", "cage_open", "cage_bars", "cage_holds",
     "limb_slim", "limb_tapers", "limb_bends", "limb_smooth", "limb_tips", "limb_tips_thin", "coil_turns", "coil_closed", "coil_outward",

@@ -266,7 +266,7 @@ class Show:
         """The groups of the build that a part has, with their faces. A part with several colors needs one for each."""
         return {part: faces}
 
-    def write(self, path, stiff: bool = False, bends: bool = False):
+    def write(self, path, stiff: bool = False, bends: bool = False, **more):
         """Writes the file. With `stiff` the frames of the clips say only where each part is, because none changes its form.
         With `bends` every shape says only which parts are not as in the first one, and where the points of those are."""
         common.reset_scene()
@@ -287,7 +287,7 @@ class Show:
         mesh = bpy.data.meshes.new("Parts")
         mesh.from_pydata(next(iter(points.values())), [], faces)
         paint = {group: {"metallic": 0, "roughness": 0.7, **self.colors[group]} for group in groups}
-        common.export_build(path, mesh, points, groups, objects=list(objects) if list(groups) == list(objects) else objects, edge_groups=self._edges_of(mesh, rims), clips=self.clips, paints=dict.fromkeys(points, paint), apart=sorted(self.apart) or None, between=self.ways or None, moved=dict.fromkeys(list(points)[1:], next(iter(points))) if bends else self.moved if stiff else None, bends=bends)
+        common.export_build(path, mesh, points, groups, objects=list(objects) if list(groups) == list(objects) else objects, edge_groups=self._edges_of(mesh, rims), clips=self.clips, paints=dict.fromkeys(points, paint), apart=sorted(self.apart) or None, between=self.ways or None, moved=dict.fromkeys(list(points)[1:], next(iter(points))) if bends else self.moved if stiff else None, bends=bends, **more)
 
 
 # --- The Timeline on the page -----------------------------------------------------------------------------------------

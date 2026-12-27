@@ -552,7 +552,7 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - The viewer can't draw a cloud, so the steps show rendered pictures. The shapes hold only the iron, the ball and the box. The pictures need the full Blender.
 - `read_gas` reads the last frame from `data/fluid_data_0060.vdb` with `openvdb`, which comes with the full Blender: how much fire (`flame`) and smoke (`density`) is in each cell. The first cell stands at the lowest corner of the box, and the outermost cells are always empty.
 - `gas_burns` counts the flames in the outer three cells. Under a lid that is too low they had 3 to 4% of them, and 0% when there was room. With Adaptive Domain the box follows the smoke, so its walls are not looked at.
-- Material Preview shows no fire, also with the right material, and Rendered does. Tried in 5.2.6. A surface shader on the box hides the cloud.
+- Material Preview shows no fire, also with the right material, and Rendered does. Without a material the box is gray in Rendered, and black once its surface is removed. Tried in 5.2.6. A surface shader on the box hides the cloud.
 - `picture_burns` reads a .png beside the .blend with `OpenImageIO` and looks for pixels in the color of fire. Where that is missing, as in the `bpy` module, any picture counts.
 
 ### Grease Pencil for level 13
@@ -627,6 +627,15 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - `coil_turns` cuts the model with four half planes that start at an axis of the object. Each turn is one piece of the cut, and a piece that is no closed ring is a ribbon.
 - `coil_outward` is there because the wire of a Screw is open at both ends, so `faces_outward` can't judge it. Both ends lie in a plane through the axis, so the volume seen from the axis needs no faces there.
 - `limb_tips` counts ends as the peaks of the way from the foot. A branch counts when it sticks out by a tenth of the longest way.
+
+## The siege: 12-05
+
+- Three simulations are in one file, and a wind blows on all of them. So the order is wall, keyframes, wind, flag, fire. A strength of 0.01 in Field Weights still presses the fire flat, only 0 helps. Tried in 5.2.6.
+- `shot_rules.py` looks at the frame that the learner is at: enough stones are out of their place (`breaks_now`, from the keyframes), the flag flies (`flies_now`, from the mesh as it is shown) and the camera sees all of it (`shot_sees`). It never changes the frame. So the exercise asks to stay at the frame of the picture.
+- `shot_sees` sends rays from the camera, and goes through the box of the fire and through what is off in the render.
+- `sims_fit` compares the Cache of the cloth and of the domain with the Timeline. All else comes from `physics_rules` and `fluid_rules`, put together with `all_of`.
+- `gas_burns` names the wind when flames hit a side of the box while a wind still counts for the domain.
+- `siege()` in the solution does all steps, or something else in one of them. After it loads a file, no Python variable may hold `bpy.data.objects` from before: the full Blender ends with an error then.
 
 ## Renders
 
