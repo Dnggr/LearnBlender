@@ -328,7 +328,7 @@
     },
     {
       "id": "s18",
-      "text": "Now save the picture. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked. The right half is in Solid view, so the stool is gray there.",
+      "text": "Now save the picture. Click UV Editing in the top row. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon in the bar above it and choose Stool baked. No icon? Roll the mouse wheel over that bar. The right half is in Solid view, so the stool is gray.",
       "menu": "UV Editing, in the row at the top of the window",
       "model": "gray",
       "mode": "edit",

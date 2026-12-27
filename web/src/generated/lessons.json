@@ -33977,7 +33977,7 @@
       },
       {
         "id": "s18",
-        "text": "Now save the picture. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked. The right half is in Solid view, so the stool is gray there.",
+        "text": "Now save the picture. Click UV Editing in the top row. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon in the bar above it and choose Stool baked. No icon? Roll the mouse wheel over that bar. The right half is in Solid view, so the stool is gray.",
         "menu": "UV Editing, in the row at the top of the window",
         "model": "gray",
         "mode": "edit",
@@ -36938,7 +36938,7 @@
       },
       {
         "id": "s30",
-        "text": "Now save the picture. Click UV Editing in the row at the top of the window. The left half shows the picture and the UV map. Press Home there to see all of it. Another picture there? Click the picture icon above it and choose Door normal. The right half is in Solid view, so the door is plain.",
+        "text": "Now save the picture. Click UV Editing in the top row. The left half shows the picture and the UV map. Press Home there. Another picture? Click the picture icon above it and choose Door normal. No icon? Roll the mouse wheel over that bar. The right half is in Solid view, so the door is plain.",
         "menu": "UV Editing, in the row at the top of the window",
         "model": "plain_gray",
         "mode": "edit",
@@ -54311,7 +54311,7 @@
       },
       {
         "id": "s24",
-        "text": "Move the mouse back over the viewport and press Ctrl + Tab for Pose Mode. In the Item tab beside the viewport, find Rig Layers. No Item tab? Press N.\n- Turn off each (FK).\n- Turn off each (Tweak).\nNow it looks like the picture, with a few small handles more. Each handle is a control.",
+        "text": "Move the mouse back over the viewport and press Ctrl + Tab for Pose Mode. In the Item tab, find Rig Layers. No Item tab? Press N. Roll the mouse wheel there to see its buttons.\nTurn off each (FK) and each (Tweak).\nNow it looks like the picture, with a few more handles. Each handle is a control.",
         "key": "Ctrl + Tab",
         "model": "rig",
         "mode": "pose",
@@ -81787,7 +81787,7 @@
       },
       {
         "id": "s4",
-        "text": "Move the mouse over the Shader Editor below and press Home. Turn the mouse wheel toward you a few notches, because you need room. All the nodes that make the rust are packed into one here: Rusty iron. It gives out Color, Metallic, Roughness, Normal and Glow. Unity can't read nodes. It needs a picture of each.",
+        "text": "Drag the line above the Shader Editor up a bit, to read the nodes. Move the mouse over them and press Home. Turn the mouse wheel toward you a few notches for room. One node makes the rust here: Rusty iron. It gives out Color, Metallic, Roughness, Normal and Glow. Unity can't read nodes. It needs a picture of each.",
         "key": "Home",
         "menu": "View > Frame All",
         "model": "look",
@@ -85276,7 +85276,7 @@
       },
       {
         "id": "s14",
-        "text": "Hold the mouse over the Timeline. Press A to select both keyframes. Press T and choose Linear. Now the speed is the same in every frame. Play it again with Space: you can't tell where the loop begins. Stuck? Lesson 7-03.",
+        "text": "Drag the line above the Timeline up, until you see the two diamonds. Hold the mouse beside them. Press A to select both keyframes. Press T and choose Linear. Now the speed is the same in every frame. Play it again with Space: you can't tell where the loop begins. Stuck? Lesson 7-03.",
         "key": "A, T",
         "menu": "Timeline > right-click > Interpolation Mode > Linear",
         "model": "linked",

@@ -48,7 +48,7 @@
     },
     {
       "id": "s4",
-      "text": "Move the mouse over the Shader Editor below and press Home. Turn the mouse wheel toward you a few notches, because you need room. All the nodes that make the rust are packed into one here: Rusty iron. It gives out Color, Metallic, Roughness, Normal and Glow. Unity can't read nodes. It needs a picture of each.",
+      "text": "Drag the line above the Shader Editor up a bit, to read the nodes. Move the mouse over them and press Home. Turn the mouse wheel toward you a few notches for room. One node makes the rust here: Rusty iron. It gives out Color, Metallic, Roughness, Normal and Glow. Unity can't read nodes. It needs a picture of each.",
       "key": "Home",
       "menu": "View > Frame All",
       "model": "look",

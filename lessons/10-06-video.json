@@ -152,7 +152,7 @@
     },
     {
       "id": "s14",
-      "text": "Hold the mouse over the Timeline. Press A to select both keyframes. Press T and choose Linear. Now the speed is the same in every frame. Play it again with Space: you can't tell where the loop begins. Stuck? Lesson 7-03.",
+      "text": "Drag the line above the Timeline up, until you see the two diamonds. Hold the mouse beside them. Press A to select both keyframes. Press T and choose Linear. Now the speed is the same in every frame. Play it again with Space: you can't tell where the loop begins. Stuck? Lesson 7-03.",
       "key": "A, T",
       "menu": "Timeline > right-click > Interpolation Mode > Linear",
       "model": "linked",

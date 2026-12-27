@@ -594,7 +594,7 @@
     },
     {
       "id": "s30",
-      "text": "Now save the picture. Click UV Editing in the row at the top of the window. The left half shows the picture and the UV map. Press Home there to see all of it. Another picture there? Click the picture icon above it and choose Door normal. The right half is in Solid view, so the door is plain.",
+      "text": "Now save the picture. Click UV Editing in the top row. The left half shows the picture and the UV map. Press Home there. Another picture? Click the picture icon above it and choose Door normal. No icon? Roll the mouse wheel over that bar. The right half is in Solid view, so the door is plain.",
       "menu": "UV Editing, in the row at the top of the window",
       "model": "plain_gray",
       "mode": "edit",
