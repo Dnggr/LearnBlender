@@ -7,6 +7,9 @@ export const USED = "used in this step";
 
 const SIGNS: Record<string, string> = { "+": "plus", "-": "minus", ".": "period", ",": "comma", "/": "slash" };
 
+/** A number below 0 and an axis such as -Z: without its dash it is another number, and the other side. */
+const signed = (text: string) => text.replace(/(^|[\s(])-(?=[\dXYZ])/g, "$1minus ");
+
 /** One key cap: a voice says nothing at the dot of "Numpad ." and at the dash of "-0.4". */
 export const keyInWords = (key: string) => key.replace(/(^|\s)([-+.,/])$/, (_, before: string, sign: string) => before + SIGNS[sign]).replace(/^-(?=\d)/, "minus ");
 
@@ -21,7 +24,7 @@ export const shortcutInWords = (keys: string) =>
 export function stepInWords({ text, key, menu }: Pick<Step, "text" | "key" | "menu">): string {
   const lines = text.split("\n").map((line) => line.replace(/^- /, ""));
   const ways = [key && shortcutInWords(key), menu].filter(Boolean).join(", or ");
-  return [...lines, ways && `${ways}.`].filter(Boolean).join(" ");
+  return [...lines.map(signed), ways && `${ways}.`].filter(Boolean).join(" ");
 }
 
 /** The names that `point` has for the small parts of a row. */
@@ -84,6 +87,6 @@ export function panelInWords({ rows }: Pick<PanelPicture, "rows">): string[] {
       const points = [row.point ?? []].flat();
       // A name in PARTS can be the name of a button too, such as "Name", but those begin with a capital.
       const used = points.map((point) => (point === true ? USED : `${PARTS[point] ?? (row.action !== undefined && point === "X" ? "the X" : point)} is ${USED}`));
-      return `${first}${rest.length > 0 ? `: ${rest.join(", ")}` : ""}${used.map((one) => `, ${one}`).join("")}`;
+      return signed(`${first}${rest.length > 0 ? `: ${rest.join(", ")}` : ""}${used.map((one) => `, ${one}`).join("")}`);
     });
 }

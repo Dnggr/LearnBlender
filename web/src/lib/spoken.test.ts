@@ -47,6 +47,14 @@ describe("a panel for a screen reader", () => {
     expect(captionInWords({ tab: "Render", point: true, before: true, rows: [] })).toBe("Properties, tab Render, used in this step, before this step");
   });
 
+  it("says the dash of a number and of an axis", () => {
+    expect(panelInWords({ rows: [{ label: "Track Axis", buttons: ["Z", "-Z"], on: ["-Z"], point: "-Z" }, { label: "Position", xyz: ["0", "-2", "4"] }] })).toEqual([
+      "Track Axis: Z, minus Z is on, minus Z is used in this step",
+      "Position: X 0, Y minus 2, Z 4",
+    ]);
+    expect(stepInWords({ text: "Type -0.4 on the side -Z, as in low-poly.", key: "G, -0.4" })).toBe("Type minus 0.4 on the side minus Z, as in low-poly. G, then minus 0.4.");
+  });
+
   it("has words for every row of every lesson", () => {
     for (const { id, steps } of LESSONS) {
       for (const { panel } of steps) {

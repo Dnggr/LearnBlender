@@ -743,3 +743,4 @@ Tested:
 - The lessons were looked at in the window of a small laptop and with everything drawn 1.5 times as large. Where a name or a button is cut off, the text says how to reach it.
 - The site was used with a screen reader and without a mouse. It now says each step, each picture and each key, the arrow keys turn the model, and the first Tab skips the menu.
 - The last project notices when the painted body of 10-04 hangs on the rig of a fighter with other proportions, and says to take the own body.
+- A second reader looked for false alarms in the new check of exported movements and found some in rare cases. They are repaired, each with a test.

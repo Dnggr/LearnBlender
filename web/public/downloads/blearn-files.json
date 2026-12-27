@@ -11,7 +11,7 @@
     "checker.py": "d82a98e26ff99efe27c22820191b7a4c72eb1e8217b477a3ba67ddba6dd189df",
     "config.json": "e8ce4a3d375dfd8544887422b0299ae8a63af64ee6d45f913e2a08699e71fb84",
     "curve_rules.py": "0dcc738abd3c52aa7e473cc897a02a25a099ffabb80f1dc2da3731b2d9281d2a",
-    "fbx_rules.py": "d83b88b99bf8f0ffaf67c6198dc4e9498d8365a7750b0729e77f7cfe1010c968",
+    "fbx_rules.py": "36390193922254113984a5d3a535372bc308adaaac0959efdd2d591ff20fd234",
     "finish_rules.py": "5d154af224757c2fc4100331d24c4a416036deef8f5bf8c245dd301ab7927613",
     "ground_rules.py": "25faa0870507ab9216db9fafabfff8cbb45d4e997f30b8715a07ee160473829f",
     "hit_rules.py": "6194b4c808ed2ad8b18d28f0dd32c9e3264c8bb36b3ef3a5811c5bd401aabf24",
