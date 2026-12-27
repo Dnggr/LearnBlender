@@ -353,7 +353,7 @@ def prove(lesson):
     (x, y, z), (a, b, c), (i, j, k) = OWN_COALS["at"], OWN_BOX["at"], OWN_BOX["size"]
     studio.said(lesson["hints"][2], f"Radius {OWN_COALS['radius']:g}, Location X {x:g}, Y {y:g}, Z {z:g}", f"Location X {a:g}, Y {b:g}, Z {c:g}", f"Dimensions X {i:g}, Y {j:g}, Z {k:g}", f"Density {DENSITY}")
     follow = panels.Follow(lesson)
-    steps(20, seen=follow.seen)
+    steps(21, seen=follow.seen)
     return [follow.done(), *prove_checks(lesson)]
 
 

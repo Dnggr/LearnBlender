@@ -552,7 +552,7 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - The viewer can't draw a cloud, so the steps show rendered pictures. The shapes hold only the iron, the ball and the box. The pictures need the full Blender.
 - `read_gas` reads the last frame from `data/fluid_data_0060.vdb` with `openvdb`, which comes with the full Blender: how much fire (`flame`) and smoke (`density`) is in each cell. The first cell stands at the lowest corner of the box, and the outermost cells are always empty.
 - `gas_burns` counts the flames in the outer three cells. Under a lid that is too low they had 3 to 4% of them, and 0% when there was room. With Adaptive Domain the box follows the smoke, so its walls are not looked at.
-- Material Preview shows no fire, also with the right material, and Rendered does. Tried in 5.2.6. A surface shader on the box hides the cloud.
+- Material Preview shows no fire, also with the right material, and Rendered does. Without a material the box is gray in Rendered, and black once its surface is removed. Tried in 5.2.6. A surface shader on the box hides the cloud.
 - `picture_burns` reads a .png beside the .blend with `OpenImageIO` and looks for pixels in the color of fire. Where that is missing, as in the `bpy` module, any picture counts.
 
 ### Grease Pencil for level 13
