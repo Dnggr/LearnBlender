@@ -165,6 +165,12 @@ class FinishRuleTests(unittest.TestCase):
             self.bad('24 points of "Fighter" follow no bone in "fighter.fbx"', **same)
             export()
             self.good(**same)
+            # A part of the body moves, and its size stays.
+            inside = next(vert for vert in obj.data.vertices if abs(vert.co.z - max(v.co.z for v in obj.data.vertices)) > 0.1 and vert.co.z > 0.1)
+            inside.co.z += 0.05
+            self.bad('"Fighter" has another shape in "fighter.fbx" than now', **same)
+            inside.co.z -= 0.05
+            self.good(**same)
             # A second map is for something else.
             obj.data.uv_layers.new(name="Second")
             export()

@@ -6,6 +6,7 @@ from . import arena_rules, body_rules, finish_rules, ground_rules, hit_rules, jo
 from .animation_rules import nothing_to_judge
 from .curve_rules import is_a_curve
 from .fbx_rules import no_fbx_to_judge
+from .paint_rules import no_picture_to_judge
 from .places import Place, place_of
 from .press import one_press
 from .rig_rules import no_armature
@@ -70,7 +71,7 @@ def _advice(context, check: dict, checks: list[dict]) -> str:
         # check of its own for a saved file says in the hint of file_beside to save it first.
         has_own = any(other["rule"] == "file_saved" for other in checks)
         return "" if check["rule"] != "file_beside" or has_own else check.get("hint", "")
-    if nothing_to_judge(context, check) or no_fbx_to_judge(context, check):
+    if nothing_to_judge(context, check) or no_fbx_to_judge(context, check) or no_picture_to_judge(context, check):
         return ""
     if check["rule"] not in ABOUT_A_NAME:
         # `other` is the object that a rule compares `name` with, and `names` is a list of them.

@@ -80551,7 +80551,7 @@
       },
       {
         "id": "s14",
-        "text": "Now let the paint go right through the fighter. Then each stroke reaches the front, the back and the sides at once.\n- In the second bar, click Falloff, untick Normal Falloff and press Esc.\n- At the right edge of the window, click the top icon, Tool. Scroll down, open Options and untick Occlude and Backface Culling.",
+        "text": "Let the paint go right through the fighter. Then each stroke reaches the front, the back and the sides at once.\n- In the second bar, click Falloff, untick Normal Falloff and press Esc.\n- At the right edge of the window, click the top icon, Tool. Scroll down and open Options. Scroll on, and untick Occlude and Backface Culling.",
         "menu": "Tool tab > Options",
         "model": "base",
         "mode": "paint",
@@ -80613,7 +80613,7 @@
       },
       {
         "id": "s20",
-        "text": "The belt needs a straight, sharp line. Select Shirt and click the brush Paint Hard. With the mouse over the fighter, press Alt + E and choose Line.\n- With 2E1A13 drag straight across the body, a little above the lower edge.\n- With F2B53C and a very small brush, drag along the edges of shirt and sleeve.",
+        "text": "The belt needs a straight, sharp line. Select Shirt and click Paint Hard. With the mouse over the fighter, press Alt + E and choose Line.\n- With 2E1A13 and a wider brush, drag straight across the body, just above the lower edge.\n- With F2B53C and a very small brush, drag along the edges of shirt and sleeve.",
         "key": "Alt + E",
         "menu": "Stroke > Stroke Method > Line",
         "model": "belt",
@@ -80645,7 +80645,7 @@
       },
       {
         "id": "s23",
-        "text": "The sign belongs only on the front. Select Shirt, then tick Occlude and Backface Culling again in the Tool tab. Take F2B53C and Paint Hard.\n- On the chest a drop: from the tip down and out, then in. Fill it.\n- Click the belt for the buckle, then smaller in 2E1A13 for its hole.",
+        "text": "The sign belongs only on the front. Select Shirt. In the Tool tab, scroll down and tick Occlude and Backface Culling again. Take F2B53C and Paint Hard.\n- On the chest a drop: from the tip down and out, then in. Fill it.\n- Click the belt for the buckle, then smaller in 2E1A13 for its hole.",
         "key": "Drag",
         "menu": "Tool tab > Options",
         "model": "body",
@@ -86665,7 +86665,7 @@
       },
       {
         "id": "s7",
-        "text": "Each color gets a darker tone, under the arms and along edges, and a lighter one on top. Face and hair come last.\nThen keep only one material, one that does not glow. Name it Fighter and give it your picture.\nDone: you see each part from far away. Press Ctrl + S and leave the tick. Stuck? Lesson 10-04.",
+        "text": "Each color gets a darker tone, under the arms and along edges, and a lighter one on top. Face and hair come last.\nThen keep only one material, one that does not glow. Name it Fighter and give it your picture.\nDone: Material Preview in Layout shows each part. Press Ctrl + S and leave the tick. Stuck? Lesson 10-04.",
         "key": "Ctrl + S",
         "menu": "File > Save",
         "model": "painted",
@@ -86680,7 +86680,7 @@
       },
       {
         "id": "s8",
-        "text": "Does your body follow its rig, without a new part? Then go on.\n- Is only the head new? Select it in Edit Mode, click Head under Vertex Groups in the Data tab, and press Assign.\n- Else click the body, Shift + click a bone, press Ctrl + P > With Automatic Weights. Then make head and boots stiff again. Stuck? Lessons 6-02 and 6-03.",
+        "text": "Does your body follow its rig, without a new part? Go on.\n- Is only the head new? Select it in Edit Mode, click Head under Vertex Groups, tick Auto Normalize, press Assign.\n- Else click the body, Shift + click a bone, press Ctrl + P > With Automatic Weights. Then Assign face and boots the same way. Stuck? Lesson 6-02.",
         "key": "Ctrl + P",
         "menu": "Object > Parent > With Automatic Weights",
         "model": "painted",
@@ -86852,7 +86852,7 @@
       },
       {
         "id": "s20",
-        "text": "Choose EEVEE. In the Output tab, set Video, MPEG-4, 25% and //test.mp4. Press Ctrl + F12 and watch it: is it whole in each picture, and no wall in front of it?\nThen 50% and //fighter.mp4, and once more Ctrl + F12. Press Ctrl + S.\nA picture, a video, a file for the game: it is finished. Stuck? Lesson 10-06.",
+        "text": "Choose EEVEE. In the Output tab, set Video, 25%, //test.mp4 and, under Encoding, MPEG-4. Press Ctrl + F12 and watch it: is it whole in each picture, and no wall in front of it?\nThen 50% and //fighter.mp4, and once more Ctrl + F12. Press Ctrl + S.\nA picture, a video, a file for the game: it is finished. Stuck? Lesson 10-06.",
         "key": "Ctrl + F12",
         "menu": "Render > Render Animation",
         "model": "guard",
@@ -87128,7 +87128,7 @@
           },
           {
             "rule": "follows_rig",
-            "hint": "Click the body, hold Shift and click a bone. Press Ctrl + P and choose With Automatic Weights. Then make head and boots stiff again. Is only the head new? Select it in Edit Mode, click Head under Vertex Groups and press Assign. Do it in fighter.blend and export again."
+            "hint": "Click the body, hold Shift and click a bone. Press Ctrl + P and choose With Automatic Weights. Then make face and boots stiff again as in step 8. Is only the head new? Select it in Edit Mode, click Head under Vertex Groups, tick Auto Normalize and press Assign. Do it in fighter.blend and export again."
           },
           {
             "rule": "bones_used",
@@ -87227,7 +87227,7 @@
         "parts": [
           {
             "rule": "hit_point_held",
-            "hint": "Click the empty, hold Shift and click the weapon. Press Ctrl + P and choose Object (Without Inverse). The weapon itself hangs on Hand.R or Hand.L."
+            "hint": "Add an empty with Add > Empty > Sphere and name it Hit Point. Click it, hold Shift and click the weapon. Press Ctrl + P and choose Object (Without Inverse). The weapon itself hangs on Hand.R or Hand.L."
           },
           {
             "rule": "hit_point_in_blade",

@@ -143,7 +143,7 @@
     },
     {
       "id": "s14",
-      "text": "Now let the paint go right through the fighter. Then each stroke reaches the front, the back and the sides at once.\n- In the second bar, click Falloff, untick Normal Falloff and press Esc.\n- At the right edge of the window, click the top icon, Tool. Scroll down, open Options and untick Occlude and Backface Culling.",
+      "text": "Let the paint go right through the fighter. Then each stroke reaches the front, the back and the sides at once.\n- In the second bar, click Falloff, untick Normal Falloff and press Esc.\n- At the right edge of the window, click the top icon, Tool. Scroll down and open Options. Scroll on, and untick Occlude and Backface Culling.",
       "menu": "Tool tab > Options",
       "model": "base",
       "mode": "paint",
@@ -197,7 +197,7 @@
     },
     {
       "id": "s20",
-      "text": "The belt needs a straight, sharp line. Select Shirt and click the brush Paint Hard. With the mouse over the fighter, press Alt + E and choose Line.\n- With 2E1A13 drag straight across the body, a little above the lower edge.\n- With F2B53C and a very small brush, drag along the edges of shirt and sleeve.",
+      "text": "The belt needs a straight, sharp line. Select Shirt and click Paint Hard. With the mouse over the fighter, press Alt + E and choose Line.\n- With 2E1A13 and a wider brush, drag straight across the body, just above the lower edge.\n- With F2B53C and a very small brush, drag along the edges of shirt and sleeve.",
       "key": "Alt + E",
       "menu": "Stroke > Stroke Method > Line",
       "model": "belt",
@@ -224,7 +224,7 @@
     },
     {
       "id": "s23",
-      "text": "The sign belongs only on the front. Select Shirt, then tick Occlude and Backface Culling again in the Tool tab. Take F2B53C and Paint Hard.\n- On the chest a drop: from the tip down and out, then in. Fill it.\n- Click the belt for the buckle, then smaller in 2E1A13 for its hole.",
+      "text": "The sign belongs only on the front. Select Shirt. In the Tool tab, scroll down and tick Occlude and Backface Culling again. Take F2B53C and Paint Hard.\n- On the chest a drop: from the tip down and out, then in. Fill it.\n- Click the belt for the buckle, then smaller in 2E1A13 for its hole.",
       "key": "Drag",
       "menu": "Tool tab > Options",
       "model": "body",

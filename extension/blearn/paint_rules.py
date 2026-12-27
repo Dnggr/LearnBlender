@@ -106,6 +106,18 @@ def no_bare_paint(context, name: str, at_most: float = 0.01) -> Result:
         return OK
 
 
+# What these say about the paint can only be right when the material shows a picture. `shaded` is in finish_rules.
+ABOUT_THE_PICTURE = {"painted_parts", "no_bare_paint", "picture_beside_file", "shaded"}
+
+
+def no_picture_to_judge(context, check: dict) -> bool:
+    """Whether a check about the paint has no picture to look at. The check of the material gives the advice then."""
+    if check["rule"] not in ABOUT_THE_PICTURE:
+        return False
+    with rules._open_mesh(context, check["name"]) as (obj, bm, failure):
+        return not failure and bool(rules._picture_on(obj, bm)[1])
+
+
 def _apart(colors) -> float:
     """How far apart two tones of a part must be. The same paint at half the brightness has as many tones as before."""
     brightest = float(numpy.quantile(colors.max(axis=1), 0.98))

@@ -3,7 +3,7 @@
 import bpy
 import numpy as np
 
-from blearn import paint_rules, rules
+from blearn import checker, paint_rules, rules
 from blearn.places import Fault
 from test_image_rules import OK, NAME
 from test_paint_rules import GOLD, SIZE, PaintCase
@@ -29,6 +29,22 @@ class FighterCase(PaintCase):
         self.assertEqual(getattr(paint_rules, rule)(bpy.context, NAME, **arguments), found, "differs in Edit Mode")
         bpy.ops.object.mode_set(mode="OBJECT")
         return found
+
+
+class AdviceTests(FighterCase):
+    def hints(self):
+        checks = [{"rule": "one_painted_material"}, {"rule": "no_bare_paint"}, {"rule": "painted_parts", "parts": [{**SIDES, "tones": 2}]}, {"rule": "picture_beside_file"}]
+        whole = {"rule": "all_of", "parts": [{"rule": "no_bare_paint", "hint": "all_of"}, {"rule": "shaded", "hint": "all_of"}]}
+        lesson = {"checks": [{**check, "name": NAME, "label": "", "hint": check["rule"]} for check in (*checks, whole)]}
+        return [result["hint"] for result in checker.run_checks(bpy.context, lesson) if result["hint"]]
+
+    def test_without_a_picture_nothing_is_said_about_paint(self):
+        # The fighter was painted, but its material did not show the picture yet, and the advice was to paint it.
+        self.assertEqual(self.hints(), ["one_painted_material"])
+
+    def test_with_a_picture_each_check_has_its_advice(self):
+        self.new((ALL, ALL, GOLD))
+        self.assertEqual(self.hints(), ["painted_parts", "picture_beside_file", "all_of"])
 
 
 class OnePaintedMaterialTests(FighterCase):
