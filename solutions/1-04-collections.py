@@ -59,7 +59,7 @@ FRAME, SUNK = 0.1, 0.04  # the frame around each side of a crate, and how deep t
 ROUND = ((-1, -1), (1, -1), (1, 1), (-1, 1))  # the corners of a crate, counterclockwise from above
 SIDES, RADIUS, HEIGHT = 12, 0.4, 1.0  # the barrel of lesson 1-03
 
-LAST_STEP = 25
+LAST_STEP = 26
 
 # What this script could not run, because the Outliner draws its lines only in a window.
 UNPROVEN = (

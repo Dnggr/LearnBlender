@@ -309,7 +309,7 @@
     },
     {
       "id": "s20",
-      "text": "Now the head. Press Ctrl + Tab and choose Object Mode. Click a bone and press Ctrl + Tab for Pose Mode. Press Numpad 3.\nClick Look, hold Shift and click Head. Press Shift + Ctrl + C and choose Damped Track. Set Track Axis to -Z.",
+      "text": "Now the head. Press Ctrl + Tab and choose Object Mode. Click a bone and press Ctrl + Tab for Pose Mode. Press Numpad 3.\nClick Look, hold Shift and click Head. Press Shift + Ctrl + C and choose Damped Track. Set Track Axis to -Z, the last button.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "tracked",

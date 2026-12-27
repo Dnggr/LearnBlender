@@ -76,7 +76,7 @@
     },
     {
       "id": "s6",
-      "text": "Look at the new panel. It is called Mirror, but a narrow panel shows only Mi. In the row Axis, X is on. X runs from left to right, so the mirror stands in the middle. It goes through the object's origin, the small orange dot. Your half is open there, so the two halves touch.",
+      "text": "Look at the new panel, called Mirror. No name on it? Drag the left edge of the Properties editor to the left. In the row Axis, X is on. X runs from left to right, so the mirror stands in the middle, at the object's origin, the small orange dot. Your half is open there, so the two halves touch.",
       "menu": "Mirror panel > Axis",
       "model": "mirrored",
       "mode": "object",

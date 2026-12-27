@@ -33,7 +33,7 @@
     },
     {
       "id": "s3",
-      "text": "All these keyframes together are an action. That is one clip for the game. In the Properties editor, open the Object tab with the orange square. Find the panel Animation. It is closed: click the small arrow in front of its name. Blender named the action RigAction.",
+      "text": "All these keyframes together are an action. That is one clip for the game. In the Properties editor, open the Object tab with the orange square. Roll the mouse wheel down to the panel Animation. It is closed: click the small arrow in front of its name. Blender named the action RigAction.",
       "model": "stance",
       "mode": "pose",
       "select": ["rig"],

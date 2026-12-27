@@ -4865,7 +4865,7 @@
       },
       {
         "id": "s25",
-        "text": "Right-click the name Crates in the Outliner and click Select Objects. All three crates are selected at once. Now go to Your turn and sort the scene another way.",
+        "text": "Right-click the name Crates in the Outliner and click Select Objects. All three crates are selected at once.",
         "key": "Right Click",
         "model": "yard",
         "mode": "object",
@@ -4900,6 +4900,82 @@
             "kind": "collection",
             "depth": 1,
             "point": "name"
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Barrels",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2
+          }
+        ]
+      },
+      {
+        "id": "s26",
+        "text": "Is your screen small? Then bars and panels may be cut off:\n- Roll the mouse wheel over a bar, and it slides sideways. Over a panel, it slides up and down.\n- Drag the line between two areas to make one wider. Then you can read the names.\nNow go to Your turn and sort the scene another way.",
+        "model": "yard",
+        "mode": "object",
+        "select": [
+          "red_crate",
+          "blue_crate",
+          "yellow_crate"
+        ],
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Crates",
+            "kind": "collection",
+            "depth": 1
           },
           {
             "name": "Blue Crate",
@@ -15131,7 +15207,7 @@
       },
       {
         "id": "s6",
-        "text": "Look at the new panel. It is called Mirror, but a narrow panel shows only Mi. In the row Axis, X is on. X runs from left to right, so the mirror stands in the middle. It goes through the object's origin, the small orange dot. Your half is open there, so the two halves touch.",
+        "text": "Look at the new panel, called Mirror. No name on it? Drag the left edge of the Properties editor to the left. In the row Axis, X is on. X runs from left to right, so the mirror stands in the middle, at the object's origin, the small orange dot. Your half is open there, so the two halves touch.",
         "menu": "Mirror panel > Axis",
         "model": "mirrored",
         "mode": "object",
@@ -44707,7 +44783,7 @@
       },
       {
         "id": "s8",
-        "text": "Click Remesh at the top right of the viewport. A small panel opens. Voxel Size is 0.1 m. That is how large each new face will be.",
+        "text": "Click Remesh at the top right of the viewport. Not there? Roll the mouse wheel over that bar. A small panel opens. Voxel Size is 0.1 m. That is how large each new face will be.",
         "menu": "Remesh > Voxel Size",
         "model": "parts",
         "mode": "sculpt"
@@ -52281,7 +52357,7 @@
       },
       {
         "id": "s10",
-        "text": "In the Properties editor, open the Bone Constraints tab. There is your Damped Track. At Track Axis you say which side of the bone looks at the target. The face of this fighter is on the side -Z. Click -Z.",
+        "text": "In the Properties editor, open the Bone Constraints tab. At Track Axis you say which side of the bone looks at the target. The face of this fighter is on the side -Z. Click -Z, the last of the six buttons. Can't read their names? Drag the left edge of the Properties editor to the left.",
         "model": "tracked",
         "mode": "pose",
         "select": [
@@ -52425,7 +52501,7 @@
       },
       {
         "id": "s16",
-        "text": "Set the limit:\n- Turn on Limit X. Leave Min at 0. Click the middle of the number beside Max, type 150 and press Enter.\n- Turn on Affect Transform, so that the key R itself stops at the limit.\nYou see no change yet, because the knee is straight.",
+        "text": "Set the limit:\n- Turn on Limit X. Leave Min at 0. It is the upper number. Click the middle of the number beside Max, type 150 and press Enter.\n- Turn on Affect Transform, so that the key R itself stops at the limit.\nYou see no change yet, because the knee is straight.",
         "model": "aside",
         "mode": "pose",
         "select": [
@@ -55239,7 +55315,7 @@
       },
       {
         "id": "s20",
-        "text": "Now the head. Press Ctrl + Tab and choose Object Mode. Click a bone and press Ctrl + Tab for Pose Mode. Press Numpad 3.\nClick Look, hold Shift and click Head. Press Shift + Ctrl + C and choose Damped Track. Set Track Axis to -Z.",
+        "text": "Now the head. Press Ctrl + Tab and choose Object Mode. Click a bone and press Ctrl + Tab for Pose Mode. Press Numpad 3.\nClick Look, hold Shift and click Head. Press Shift + Ctrl + C and choose Damped Track. Set Track Axis to -Z, the last button.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "tracked",
@@ -59327,7 +59403,7 @@
       },
       {
         "id": "s3",
-        "text": "All these keyframes together are an action. That is one clip for the game. In the Properties editor, open the Object tab with the orange square. Find the panel Animation. It is closed: click the small arrow in front of its name. Blender named the action RigAction.",
+        "text": "All these keyframes together are an action. That is one clip for the game. In the Properties editor, open the Object tab with the orange square. Roll the mouse wheel down to the panel Animation. It is closed: click the small arrow in front of its name. Blender named the action RigAction.",
         "model": "stance",
         "mode": "pose",
         "select": [
@@ -69528,7 +69604,7 @@
       },
       {
         "id": "s3",
-        "text": "Click the sand, so that only it has an outline. Then click Geometry Nodes in the row of names at the very top of the window. The 3D viewport is now at the top. Below it is a wide empty editor, the Geometry Node Editor. The table on the left is the Spreadsheet.",
+        "text": "Click the sand, so that only it is selected. Click Geometry Nodes in the row of names at the very top of the window. Not there? Roll the mouse wheel over that row. The 3D viewport is at the top. Below it is a wide editor, the Geometry Node Editor. The table on the left is the Spreadsheet.",
         "key": "Left Click",
         "model": "start",
         "mode": "object",
@@ -76638,7 +76714,7 @@
       },
       {
         "id": "s15",
-        "text": "Click Ground, open Geometry Nodes and press New. Build these nodes. The numbers in the blue frames are for this arena. The stones stay out of the middle, because the ground has the vertex group Rubble. Realize Instances comes last, or Unity gets no stones. Stuck? Lesson 9-05.",
+        "text": "Click Ground, open Geometry Nodes (not there? Roll the wheel over the top row) and press New. Build these nodes. The numbers in the blue frames are for this arena. The stones stay out of the middle, because the ground has the vertex group Rubble. Realize Instances comes last, or Unity gets no stones. Stuck? Lesson 9-05.",
         "key": "Shift + A",
         "menu": "Geometry Nodes, in the row at the top of the window",
         "model": "rubble",
@@ -80638,7 +80714,7 @@
       },
       {
         "id": "s13",
-        "text": "Select Shirt in the same way and go back with Tab. In the second bar, click X beside the small butterfly at the right end. Each stroke is on both sides of the body now. Click Paint Soft in the row of brushes at the bottom: rest the mouse on it to see its name. Set Strength to 0.7.",
+        "text": "Select Shirt and go back with Tab. In the second bar, click X beside the small butterfly at the right end. Not there? Roll the wheel over the bar. Each stroke is on both sides now. Click Paint Soft in the row of brushes at the bottom: rest the mouse on it to see its name. Set Strength to 0.7.",
         "menu": "Brushes at the bottom > Paint Soft",
         "model": "base",
         "mode": "paint",

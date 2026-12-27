@@ -30,7 +30,7 @@
     },
     {
       "id": "s3",
-      "text": "Click the sand, so that only it has an outline. Then click Geometry Nodes in the row of names at the very top of the window. The 3D viewport is now at the top. Below it is a wide empty editor, the Geometry Node Editor. The table on the left is the Spreadsheet.",
+      "text": "Click the sand, so that only it is selected. Click Geometry Nodes in the row of names at the very top of the window. Not there? Roll the mouse wheel over that row. The 3D viewport is at the top. Below it is a wide editor, the Geometry Node Editor. The table on the left is the Spreadsheet.",
       "key": "Left Click",
       "model": "start",
       "mode": "object",
