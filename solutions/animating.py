@@ -178,7 +178,7 @@ class Show:
         """`parts` maps a group of the build to the name of an object, and `colors` to its paint."""
         self.parts, self.colors = parts, colors
         self.shapes, self.clips, self.meshes = {}, {}, {}
-        self.apart, self.ways = set(), {}
+        self.apart, self.ways, self.moved = set(), {}, {}
 
     def read(self) -> dict:
         """Where every corner of each part is now, as a list of numbers. A part that the scene does not have is left out."""
@@ -237,14 +237,16 @@ class Show:
         if start in self.shapes and self._off(self.shapes[start], frames[first]) > 1e-4:
             common.fail(f"the clip {name} does not start with the shape {start}")
         self.shapes.setdefault(start, frames[first])
-        keys = [frame for frame in key_frames(bpy.data.objects[obj]) if first <= frame <= last]
+        keys = [frame for frame in key_frames(bpy.data.objects[obj]) if first <= frame <= last] if obj else []
         flat = {frame: [value for part in places.values() for value in part] for frame, places in frames.items()}
         shown = []
-        for frame in thin(flat, true_to, keep=keys):
+        baked = len(keys) > len(frames) / 2  # a keyframe in every frame says nothing about where the movement turns
+        for frame in thin(flat, true_to, keep=() if baked else keys):
             same = start if frame == first else next((other for other, places in self.shapes.items() if self._off(places, frames[frame]) < 5e-4), None)
             if same is None:
                 same = f"{name}_{frame:03}"
                 self.shapes[same] = frames[frame]
+                self.moved[same] = start
             shown.append([frame, same])
         self.clips[name] = {"frames": shown, "keys": keys}
         if end:
@@ -252,7 +254,8 @@ class Show:
         if graph:
             self.clips[name]["curves"] = graph_of(bpy.data.objects[obj], graph, first, last)
 
-    def write(self, path):
+    def write(self, path, stiff: bool = False):
+        """Writes the file. With `stiff` the frames of the clips say only where each part is, because none changes its form."""
         common.reset_scene()
         sizes = {part: next(len(places[part]) for places in self.shapes.values() if part in places) for part in self.meshes}
         faces, groups, first = [], {}, 0
@@ -268,7 +271,7 @@ class Show:
         mesh = bpy.data.meshes.new("Parts")
         mesh.from_pydata(next(iter(points.values())), [], faces)
         paint = {part: {"metallic": 0, "roughness": 0.7, **self.colors[part]} for part in self.meshes}
-        common.export_build(path, mesh, points, groups, objects=list(self.meshes), clips=self.clips, paints=dict.fromkeys(points, paint), apart=sorted(self.apart) or None, between=self.ways or None)
+        common.export_build(path, mesh, points, groups, objects=list(self.meshes), clips=self.clips, paints=dict.fromkeys(points, paint), apart=sorted(self.apart) or None, between=self.ways or None, moved=self.moved if stiff else None)
 
 
 # --- The Timeline on the page -----------------------------------------------------------------------------------------

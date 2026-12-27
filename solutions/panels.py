@@ -113,6 +113,7 @@ def number_text(prop, value: float) -> str:
         "CAMERA": (" mm", value),
         "COLOR_TEMPERATURE": (" K", value),
         "TIME_ABSOLUTE": (" s", value),
+        "MASS": (" kg", value),
     }[prop.unit]
     if prop.unit == "TIME_ABSOLUTE" and value >= 60:
         common.fail(f"{prop.name} is {value}: Blender shows minutes, which are not worked out here")
@@ -527,6 +528,8 @@ def _scripted(tab, open_panels, rows):
         engine=scene.render.engine,
         world=scene.world,
         object=obj,
+        selected_editable_objects=list(bpy.context.selected_objects),
+        rigid_body=obj.rigid_body if obj else None,
         camera=data if obj and obj.type == "CAMERA" else None,
         light=data if obj and obj.type == "LIGHT" else None,
         armature=data if obj and obj.type == "ARMATURE" else None,

@@ -76,6 +76,7 @@ def export_build(
     weights: dict | None = None,
     clips: dict | None = None,
     apart: list | None = None,
+    moved: dict | None = None,
 ):
     """Write the build.json that the site draws: the faces of `mesh`, and named shapes and groups.
 
@@ -130,6 +131,9 @@ def export_build(
     `clips` maps a name to an animation, as `animating.clip_of` gives it: `frames` with a shape for each, `keys`, and
     `curves` for the lessons that show the Graph Editor. `apart` lists the shapes of a second scene, such as the exercise,
     which the camera gives room of its own.
+
+    `moved` maps the name of a shape to another one, in which every object has the same form and only stands elsewhere, such as
+    stones that fall. The file then holds seven numbers for each object, and not all its points. For the frames of a clip.
     """
     edge_groups, vertex_groups = edge_groups or {}, vertex_groups or {}
     names = [*groups, *edge_groups, *vertex_groups]
@@ -275,7 +279,7 @@ def export_build(
     for name, clip in (clips or {}).items():
         numbers = [frame for frame, _shape in clip["frames"]]
         lost = [shape for _frame, shape in clip["frames"] if shape not in shapes]
-        if len(numbers) < 2 or numbers != sorted(set(numbers)) or lost or not clip["keys"]:
+        if len(numbers) < 2 or numbers != sorted(set(numbers)) or lost:
             fail(f"clip {name} has the frames {numbers}, the keys {clip['keys']} and lacks the shapes {lost}")
         build.setdefault("clips", {})[name] = clip
     in_faces = {key for face in mesh.polygons for key in face.edge_keys}
@@ -283,8 +287,33 @@ def export_build(
         loose = [edge for edge in edges if tuple(edge) not in in_faces]
         if loose:
             fail(f"edge group {name} has edges that no face has: {loose}")
+    for name, start in (moved or {}).items():
+        if start in moved or build.get("paints", {}).get(name) != build.get("paints", {}).get(start):
+            fail(f"{name} is made of {start}, which must be written out and have the same paints")
+        build.setdefault("moved", {})[name] = {"from": start, "to": _moves(build, shapes[start], shapes[name])}
+        del build["shapes"][name]
+        build.get("paints", {}).pop(name, None)
     text = json.dumps(build, sort_keys=True, separators=(",", ":"), allow_nan=False)
     path.write_bytes(f"{text}\n".encode())
+
+
+def _moves(build: dict, start: list, end: list, exact: float = 2e-3) -> dict:
+    """How each object of a build gets from one shape to another without changing its form: its middle, and its turn as a quaternion."""
+    found = {}
+    for name in build["objects"]:
+        own = build.get("objectGroups", {}).get(name, [name])
+        corners = sorted({corner for group in own for face in build["groups"][group] for corner in build["faces"][face]})
+        before, after = (np.array([points[corner] for corner in corners], dtype=float) for points in (start, end))
+        if np.abs(before - after).max() < 5e-4:
+            continue
+        middle, there = before.mean(axis=0), after.mean(axis=0)
+        left, _sizes, right = np.linalg.svd((before - middle).T @ (after - there))
+        turn = right.T @ np.diag([1, 1, np.sign(np.linalg.det(right.T @ left.T))]) @ left.T
+        off = np.abs((before - middle) @ turn.T + there - after).max()
+        if off > exact:
+            fail(f"{name} changes its form by {off * 100:.1f} cm, so it did not only move")
+        found[name] = [round(float(value), places) + 0.0 for values, places in ((there, 3), (Matrix(turn.tolist()).to_quaternion(), 4)) for value in values]
+    return found
 
 
 def linear_of(code: str) -> tuple:

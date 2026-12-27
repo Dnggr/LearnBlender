@@ -44,7 +44,7 @@ export default function Home() {
           <div>
             <h2 id="goal" className="font-display text-3xl sm:text-4xl font-semibold leading-tight">You start with a gray cube and finish with this.</h2>
             <p className="mt-4 text-base text-muted max-w-[34rem] leading-relaxed">
-              {LESSON_ROWS.length} lessons in 10 levels: modeling, materials, light, sculpting, bones, movement and an arena. In the last one you finish your own fighter, in a picture, in a video and ready for Unity.
+              {LESSON_ROWS.length} lessons in 12 levels: modeling, materials, light, sculpting, bones, movement and an arena. In level 10 you finish your own fighter, in a picture, in a video and ready for Unity.
             </p>
             <Link href="/learn" className="mt-3 inline-flex min-h-11 items-center text-accent-text underline underline-offset-4">
               See all lessons

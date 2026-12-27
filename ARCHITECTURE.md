@@ -537,6 +537,15 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 
 - `arms_in_given_body` in `rig_rules.py` knows the body that 10-04 hands out by some of its corners, and fails when both twins of an arm bone reach out of it by more than 3% of its height. Every other body passes: hands that are objects of their own leave the bones outside too, up to 12.7% in right fighters, so a rule for all bodies would fail correct work.
 
+## Lesson 12-01: rigid bodies
+
+- A check never plays and never bakes. So `physics_rules.py` judges the fall by its keyframes: `_Move.at` works out where an object is in any frame from its curves and leaves the frame of the scene alone. Before Bake to Keyframes the rules look at the bodies instead (mass, Shape, Passive), and what can't be seen yet says so. `nothing_moved_yet` keeps the advice of those checks away, so only one tells what to do.
+- How deep two bodies are in each other is worked out for their convex skins, because that is what Convex Hull uses. A hollow closed mesh, such as the ramp, is looked at point by point. Touching is allowed: 2 % of the smaller body.
+- `solutions/knocking.py` builds the wall, the ramp and the tower. Blender's own simulation makes every clip. The order of the objects in the scene decides how the stones land, so the clips start from the starter file, as the learner does.
+- `moved` in build.json keeps these clips small. A shape in it says only where each object is: seven numbers, the middle and a quaternion, from another shape. `expandMoved` in `web/src/lib/moved.ts` writes the points out before anything else reads the build, and `scripts/sync-lessons.mjs` has the same function. `Show.write(path, stiff=True)` uses it, and stops when an object changes its form.
+- What flies away is in `apart`, so that the camera does not make room for it in all other steps.
+- A clip may have no keyframes: `keys` is an empty list while a simulation plays.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

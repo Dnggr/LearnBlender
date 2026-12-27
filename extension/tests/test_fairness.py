@@ -16,7 +16,7 @@ from blearn import checker
 
 LESSONS = sorted(Path(__file__).resolve().parents[2].joinpath("lessons").glob("*-*.json"))
 # The keys of a check that hold the name of an object.
-MODELS = ("name", "names", "object", "objects", "on", "other", "source")
+MODELS = ("name", "names", "object", "objects", "on", "other", "source", "pieces")
 LIGHTS = ("light", "lights", "than")
 RIGS = ("rig",)
 BONES = ("bone", "bones", "target", "pole", "look")

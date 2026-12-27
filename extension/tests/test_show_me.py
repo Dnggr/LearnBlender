@@ -915,6 +915,7 @@ WITH_A_PLACE = {
     "reference_pictures", "reference_lined_up", "reference_locked", "outline_fits", "hand_like_other",
     "turntable_round", "turntable_even", "turntable_sees", "clip_in_video",
     "shaded", "bones_used", "stands_in_arena",
+    "body_holds", "bodies_apart", "fall_saved", "stands_first", "falls_down", "lies_on_ground",
 }  # fmt: skip
 # What such a rule says when the thing that it is about is not there, so that there is nothing to select.
 NOTHING_THERE = (
@@ -923,6 +924,7 @@ NOTHING_THERE = (
     "has no points where", "is a mesh, not a light", "All faces lie on one point",
     "There is no copy", "so no copy stands on it",
     "No collection named", "has no piece that is shown", "There is no surface to walk on", "No reference picture",
+    "with a name that starts with", "This can be seen only when the fall is saved",
     "No collection named", "No armature named", "has no piece that is shown", "There is no surface to walk on",
 )  # fmt: skip
 

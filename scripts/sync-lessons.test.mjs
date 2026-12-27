@@ -6,7 +6,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { DOWNLOADS, hashExtension, ZIP_FILES_LIST } from "./extension-zip.mjs";
-import { syncLessons, validateBuild, validateLesson, validateLessonBuild } from "./sync-lessons.mjs";
+import { syncLessons, expandMoved, validateBuild, validateLesson, validateLessonBuild } from "./sync-lessons.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LESSON_ID = "2-03-extrude";
@@ -1432,4 +1432,16 @@ test("validateLessonBuild wants the map and the picture of the UV Editor in the 
   assert.match(problems({ uv: { map: "islands" } }).join(), /uv\.map names "islands", which the uvs of build\.json do not have/);
   assert.match(problems({ uv: { image: "wood" } }).join(), /uv\.image names "wood", which the images of build\.json do not have/);
   assert.match(problems({ mode: "paint", uv: {} }).join(), /uv has no meaning in Texture Paint/);
+});
+
+test("shapes that only say where each object is become lists of points", () => {
+  const build = { v: 1, faces: [[0, 1, 2]], groups: { one: [0] }, objects: ["one"], shapes: { rest: [0, 0, 0, 3, 0, 0, 0, 3, 0] }, paints: { rest: { one: { color: "#FFFFFF" } } } };
+  const half = Math.SQRT1_2;
+  const { shapes, paints, moved } = expandMoved({ ...build, moved: { up: { from: "rest", to: { one: [1, 1, 5, half, 0, 0, half] } } } });
+  // a quarter turn round Z brings X to Y, and the middle (1, 1, 0) goes to (1, 1, 5)
+  assert.deepEqual(shapes.up.map((value) => Math.round(value * 1e6) / 1e6 + 0), [2, 0, 5, 2, 3, 5, -1, 0, 5]);
+  assert.deepEqual(paints.up, paints.rest);
+  assert.equal(moved, undefined);
+  assert.match(expandMoved({ ...build, moved: { up: { from: "gone", to: {} } } }), /moved\.up/);
+  assert.match(expandMoved({ ...build, moved: { up: { from: "rest", to: { two: [0, 0, 0, 1, 0, 0, 0] } } } }), /moved\.up\.two/);
 });
