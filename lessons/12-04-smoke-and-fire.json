@@ -283,7 +283,7 @@
     },
     {
       "id": "s18",
-      "text": "Press Ctrl + Alt + Numpad 0: the camera jumps to your view. No numpad? Choose View > Align View > Align Active Camera to View. The dashed frame is your picture. The smoke may leave it at the top: so nobody sees where the box ends. Is the fire cut off? Turn the view a little, roll further out and press again.",
+      "text": "Press Ctrl + Alt + Numpad 0: the camera jumps to your view. No numpad? Choose View > Align View > Align Active Camera to View. The dashed frame is your picture. Smoke may leave it at the top: nobody sees where the box ends. Is the fire cut off? Turn the view, roll further out and press again.",
       "key": "Ctrl + Alt + Numpad 0",
       "menu": "View > Align View > Align Active Camera to View",
       "model": "frame",
