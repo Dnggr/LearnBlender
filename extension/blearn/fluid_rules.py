@@ -459,6 +459,10 @@ def _last_gas(context) -> dict | None:
     return read_gas(path) if path else None
 
 
+def _windy(context) -> bool:
+    return any(obj.field and obj.field.type == "WIND" and obj.field.strength and not obj.hide_viewport for obj in context.scene.objects)
+
+
 def gas_burns(context, name: str = "") -> Result:
     """At the last frame there is fire and smoke. The fire is over the named object, and the box is large enough for it."""
     domain, settings, problem = _domain(context)
@@ -491,6 +495,8 @@ def gas_burns(context, name: str = "") -> Result:
             if axis < 2:
                 at_wall |= cells[:, axis] < OUTER
             if at_wall.mean() > AT_WALL:
+                if axis < 2 and settings.effector_weights.wind * settings.effector_weights.all > 0 and _windy(context):
+                    return Fault("The wind blows the flames against a side of the box. Free the bake, and set Wind to 0 in the panel Field Weights", objects_at(domain))
                 return Fault(f"The flames hit the {side} of the box. Free the bake and make the box larger", objects_at(domain))
         if obj:
             middle, half = _box(domain)

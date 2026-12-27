@@ -4,14 +4,10 @@ Run it with `node scripts/run-blender.mjs solutions/12-04-smoke-and-fire.py`, th
 skips the real bakes and says so. Set `BLENDER` to the whole program to prove those too and to make the pictures.
 """
 
-import shutil
 import sys
-import tempfile
-from contextlib import contextmanager
 from pathlib import Path
 
 import bpy
-import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -204,38 +200,13 @@ DOMAIN, FLOW, SIZE, FADES, BAKED, BURNS, LOOKS, PICTURE = ("One gas domain", "So
 FLAMES = ((2.75, -0.25, 0.1), (3.25, 0.25, 1.6))  # two corners of the fire, where a real bake has it
 
 
-@contextmanager
-def folder():
-    place = Path(tempfile.mkdtemp(prefix="blearn-"))
-
-    def save(name="work.blend"):
-        bpy.ops.wm.save_as_mainfile(filepath=str(place / name))
-
-    try:
-        yield save, place
-    finally:
-        shutil.rmtree(place)
-
-
-def photo(path, color=(1, 0.5, 0.15), part=0.1):
-    """A .png with a patch of a color on black, as if it were rendered."""
-    image = bpy.data.images.new("photo", 200, 120)
-    pixels = np.zeros((120, 200, 4), "f4")
-    pixels[..., 3] = 1
-    pixels[: int(120 * part), :, :3] = color
-    image.pixels.foreach_set(pixels.ravel())
-    image.file_format, image.filepath_raw = "PNG", str(path)
-    image.save()
-    bpy.data.images.remove(image)
-
-
 def prove_checks(lesson):
     from blearn import fluid_rules
 
     proofs = studio.Proofs(lesson)
     good, bad = proofs.good, proofs.bad
-    with folder() as (save, place), fluids.by_hand(fluid_rules):
-        photo(place / "fire.png")
+    with fluids.folder() as (save, place), fluids.by_hand(fluid_rules):
+        fluids.photo(place / "fire.png")
 
         def answer(fire=FLAMES, burns=1.0, frames=None, **more):
             domain = own(save=save, **more)
@@ -306,23 +277,23 @@ def prove_checks(lesson):
         answer()
         bad("no picture", PICTURE)
         if fluids.importlib.util.find_spec("OpenImageIO"):
-            photo(place / "black.png", (0, 0, 0))
+            fluids.photo(place / "black.png", (0, 0, 0))
             bad("a black picture", PICTURE)
-            photo(place / "black.png", (0.4, 0.4, 0.4), 0.8)
+            fluids.photo(place / "black.png", (0.4, 0.4, 0.4), 0.8)
             bad("a gray picture", PICTURE)
         else:
             proofs.append("SKIPPED: pictures without a fire. This Blender can't read pixels of a file. Set BLENDER to the full program to prove them")
         for file in place.glob("*.png"):
             file.unlink()
 
-        photo(place / "fire.png")
+        fluids.photo(place / "fire.png")
         steps(16, save=save)
         fluids.write_gas(bpy.data.objects["Domain"], (-0.25, -0.25, 0.9), (0.25, 0.25, 2.4))
         bad("the brazier of the steps", DOMAIN, BURNS)
     if not fluids.CAN_BAKE:
         proofs.append("SKIPPED: the real bakes. This Blender has no whole fluid solver. Set BLENDER to the full program to prove them")
         return proofs
-    with folder() as (save, place):
+    with fluids.folder() as (save, place):
         for more, failing in (
             ({}, ()),
             ({"divisions": 48, "end": 40}, ()),
@@ -331,7 +302,7 @@ def prove_checks(lesson):
         ):
             domain = own(save=save, **more)
             fluids.bake(domain)
-            photo(place / "fire.png")
+            fluids.photo(place / "fire.png")
             what = f"really baked, with {more or 'the numbers of the last hint'}"
             bad(what, *failing) if failing else good(what)
         bpy.ops.fluid.free_all()

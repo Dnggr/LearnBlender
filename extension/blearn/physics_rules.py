@@ -666,7 +666,7 @@ def still_apart(context, name: str, of: str, to: str) -> Result:
 
 
 # The checks that need a baked fall or a still mesh, and what they say as long as there is none.
-WAITS = {"stands_first": NOT_YET, "falls_down": NOT_YET, "lies_on_ground": NOT_YET, "fall_fits": NOT_YET, "still_carried": NO_STILL, "still_apart": NO_STILL}
+WAITS = {"stands_first": NOT_YET, "falls_down": NOT_YET, "lies_on_ground": NOT_YET, "fall_fits": NOT_YET, "breaks_now": NOT_YET, "still_carried": NO_STILL, "still_apart": NO_STILL}
 
 
 def nothing_moved_yet(context, check: dict) -> bool:
@@ -674,7 +674,7 @@ def nothing_moved_yet(context, check: dict) -> bool:
     if check["rule"] not in WAITS:
         return False
     given = {key: value for key, value in check.items() if key not in ("rule", "label", "hint")}
-    return PHYSICS_RULES[check["rule"]](context, **given)[1] == WAITS[check["rule"]]
+    return rules.RULES[check["rule"]](context, **given)[1] == WAITS[check["rule"]]
 
 
 PHYSICS_RULES = {

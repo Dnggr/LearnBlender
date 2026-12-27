@@ -15,7 +15,8 @@ import json
 import math
 import pickle
 import shutil
-from contextlib import ExitStack
+import tempfile
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from unittest import mock
 
@@ -214,6 +215,34 @@ def bake(obj):
     facts.click(obj)
     if bpy.ops.fluid.bake_all() != {"FINISHED"} or not settings(obj).has_cache_baked_any:
         common.fail(f"{obj.name} was not baked")
+
+
+# --- A folder and a picture for the proofs ---------------------------------------------------------------------------
+
+
+@contextmanager
+def folder():
+    place = Path(tempfile.mkdtemp(prefix="blearn-"))
+
+    def save(name="work.blend"):
+        bpy.ops.wm.save_as_mainfile(filepath=str(place / name))
+
+    try:
+        yield save, place
+    finally:
+        shutil.rmtree(place)
+
+
+def photo(path, color=(1, 0.5, 0.15), part=0.1):
+    """A .png with a patch of a color on black, as if it were rendered."""
+    image = bpy.data.images.new("photo", 200, 120)
+    pixels = np.zeros((120, 200, 4), "f4")
+    pixels[..., 3] = 1
+    pixels[: int(120 * part), :, :3] = color
+    image.pixels.foreach_set(pixels.ravel())
+    image.file_format, image.filepath_raw = "PNG", str(path)
+    image.save()
+    bpy.data.images.remove(image)
 
 
 # --- The cache ----------------------------------------------------------------------------------------------------------

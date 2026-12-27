@@ -1,0 +1,386 @@
+{
+  "id": "12-05-siege",
+  "level": 12,
+  "order": 5,
+  "title": "Project: the siege",
+  "manual": "https://docs.blender.org/manual/en/5.2/physics/forces/force_fields/types/wind.html",
+  "why": "A wall that falls, a flag in the wind, a fire: you made each one alone. In one shot they get in each other's way, because the same wind blows on all of them. Here you learn the order that works, and you get a night picture of a siege for your portfolio.",
+  "goal": { "model": "moment", "caption": "One shot of 80 frames: a ball breaks the wall, a flag flies and a brazier burns.", "render": { "file": "shot.webp", "label": "A siege at night. Flames rise from a brazier on the left, a ball breaks through a wall in the middle, and a red flag flies on the right" } },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Each screen is one stage of the plan, with the lesson to go back to. In a new file, delete only the cube, not the camera or the light. Load the starter file. It has a wall, a ramp with a ball, a flagpole and a brazier. Save it as siege.blend in a new folder named siege. Stuck? Lesson 1-05.",
+      "key": "Ctrl + S",
+      "menu": "File > Save",
+      "model": "rest",
+      "mode": "object",
+      "select": ["floor", "ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball", "pole", "brazier"],
+      "active": "ball"
+    },
+    {
+      "id": "s2",
+      "text": "The order matters. The wind for the flag blows at everything that is simulated, also at loose stones and at fire. So the wall comes first and turns into keyframes, which no wind can move. Then the flag, and the fire last. In the Timeline, set End to 80. That is the length of all three.",
+      "model": "rest",
+      "mode": "object",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [], "point": ["end"] },
+      "select": ["floor", "ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball", "pole", "brazier"],
+      "active": "ball"
+    },
+    {
+      "id": "s3",
+      "text": "All that you loaded is still selected. Choose Object > Rigid Body > Add Active. Click the floor, then Shift + click the ramp, the pole and the brazier. Choose Object > Rigid Body > Add Passive. These four hold still now. Stuck? Lesson 12-01.",
+      "menu": "Object > Rigid Body > Add Passive",
+      "model": "rest",
+      "mode": "object",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] },
+      "select": ["floor", "ramp", "pole", "brazier"],
+      "active": "brazier"
+    },
+    {
+      "id": "s4",
+      "text": "In the Physics tab, set:\n- Ramp, Shape: Mesh\n- Ball, Shape: Sphere\n- Ball, Mass: 10\nHold the mouse over the viewport. Press Shift + Left Arrow, then Space. The ball breaks the wall. Stop with Space, and press Shift + Left Arrow again. Stuck? Lesson 12-01.",
+      "menu": "Physics tab > Rigid Body",
+      "model": "rest",
+      "mode": "object",
+      "clip": "breaks",
+      "panel": { "tab": "Physics", "rows": [{ "header": "Rigid Body" }, { "label": "Type", "menu": "Active" }, { "header": "Settings", "inside": true }, { "label": "Mass", "number": "10 kg", "point": true }, { "more": true }, { "header": "Collisions", "inside": true }, { "label": "Shape", "menu": "Sphere", "point": true }, { "more": true }] },
+      "select": ["ball"],
+      "active": "ball"
+    },
+    {
+      "id": "s5",
+      "text": "Save with Ctrl + S. The ball is still selected. With the mouse over the viewport, press A, then choose Object > Rigid Body > Bake to Keyframes and click OK. The Timeline fills with diamonds. From now on the wall breaks the same way every time. Stuck? Lesson 12-01.",
+      "menu": "Object > Rigid Body > Bake to Keyframes",
+      "model": "rest",
+      "mode": "object",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80], "selected": [80] },
+      "select": ["stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"],
+      "active": "ball"
+    },
+    {
+      "id": "s6",
+      "text": "Now the flag. Choose Add > Mesh > Grid. In the panel Add Grid at the bottom left, set:\n- X Subdivisions: 12, Y Subdivisions: 8\n- Size: 1\n- Location: X -1.97, Y 0.2, Z 2\n- Rotation: X 90\nWith the mouse over the viewport, press F2 and name it Flag. Stuck? Lesson 12-02.",
+      "menu": "Add > Mesh > Grid",
+      "model": "square",
+      "mode": "object",
+      "select": ["flag"],
+      "active": "flag",
+      "closeup": ["pole", "flag"]
+    },
+    {
+      "id": "s7",
+      "text": "Press S, X, 1.2 and Enter. Press S, Z, 0.8 and Enter. Then press Ctrl + A and choose Rotation & Scale, because cloth works with the real size. The flag stands beside the pole with a small gap. Stuck? Lesson 12-02.",
+      "key": "S, X, 1.2, Enter",
+      "menu": "Object > Apply > Rotation & Scale",
+      "model": "flag",
+      "mode": "object",
+      "select": ["flag"],
+      "active": "flag",
+      "closeup": ["pole", "flag"]
+    },
+    {
+      "id": "s8",
+      "text": "Press Tab, then 2. Hold Alt and click the edge beside the pole. In the Data tab, add a vertex group with the plus and press Assign. Double-click its name and type Pin. With the mouse over the viewport, press Tab. Stuck? Lesson 12-02.",
+      "key": "Tab, 2, Alt + Click",
+      "menu": "Data tab > Vertex Groups > Assign",
+      "model": "flag",
+      "mode": "edit",
+      "selectMode": "edge",
+      "select": ["hoist"],
+      "active": "flag",
+      "closeup": ["pole", "flag"]
+    },
+    {
+      "id": "s9",
+      "text": "In the Physics tab, press Cloth. Open Shape and choose Pin at Pin Group. Then click the pole and press Collision: the flag must not go through it. The pole is also a rigid body. That does no harm. Stuck? Lesson 12-02.",
+      "menu": "Physics tab > Cloth > Shape > Pin Group",
+      "model": "flag",
+      "mode": "object",
+      "panel": { "tab": "Physics", "rows": [{ "header": "Cloth" }, { "more": true }, { "header": "Shape", "inside": true, "point": "arrow" }, { "label": "Pin Group", "group": "Pin", "point": true }, { "more": true }] },
+      "select": ["flag"],
+      "active": "flag",
+      "closeup": ["pole", "flag"]
+    },
+    {
+      "id": "s10",
+      "text": "Choose Add > Force Field > Wind. In the panel at the bottom left, set:\n- Location: X -0.3, Y 0.2, Z 2\n- Rotation: X 0, Y -90, Z -20\nThe arrow points from the pole along the flag, and a little to the front. That makes folds. In the Physics tab, set Strength to 1500. Stuck? Lesson 12-02.",
+      "menu": "Add > Force Field > Wind",
+      "model": "flag",
+      "mode": "object",
+      "panel": { "tab": "Physics", "rows": [{ "header": "Force Fields" }, { "label": "Type", "menu": "Wind" }, { "header": "Settings", "inside": true }, { "more": true }, { "label": "Strength", "number": "1500.000", "point": true }, { "more": true }] },
+      "select": [],
+      "closeup": ["pole", "flag"]
+    },
+    {
+      "id": "s11",
+      "text": "Click the flag. In the Physics tab, open Cache under Cloth. Set End to 80 and press Bake. It takes a few seconds. Now this movement is fixed and is saved inside your .blend. Bake has become Delete Bake: press that first when you want to change the flag later.",
+      "menu": "Physics tab > Cloth > Cache > Bake",
+      "model": "flag",
+      "mode": "object",
+      "clip": "waves",
+      "panel": { "tab": "Physics", "before": true, "rows": [{ "header": "Cache", "inside": true, "point": "arrow" }, { "more": true }, { "label": "Simulation Start", "number": "1" }, { "label": "End", "number": "80", "point": true }, { "more": true }, { "button": "Bake", "point": true }, { "more": true }] },
+      "select": ["flag"],
+      "active": "flag"
+    },
+    {
+      "id": "s12",
+      "text": "The flag needs a color. In the Material tab, click New. Click the color beside Base Color, type C0392B beside Hex and press Enter. Then right-click the flag in the viewport and choose Shade Smooth, so that it looks like cloth and not like paper. Stuck? Lesson 3-02.",
+      "menu": "Material tab > New > Base Color",
+      "model": "flag",
+      "mode": "object",
+      "select": ["flag"],
+      "active": "flag",
+      "closeup": ["pole", "flag"]
+    },
+    {
+      "id": "s13",
+      "text": "Now the fire. Go to frame 1. Choose Add > Mesh > UV Sphere and set:\n- Radius: 0.25\n- Location: X 1.9, Y 0.2, Z 1\nPress F2 and name it Coals. In the Physics tab, press Fluid. Type is Flow, Flow Type is Fire + Smoke, Flow Behavior is Inflow. Stuck? Lesson 12-04.",
+      "menu": "Physics tab > Fluid > Type > Flow",
+      "model": "coals",
+      "mode": "object",
+      "panel": { "tab": "Physics", "rows": [{ "header": "Fluid" }, { "label": "Type", "menu": "Flow", "point": true }, { "header": "Settings", "inside": true }, { "label": "Flow Type", "menu": "Fire + Smoke", "point": true }, { "label": "Flow Behavior", "menu": "Inflow", "point": true }, { "more": true }] },
+      "select": ["coals"],
+      "active": "coals",
+      "closeup": ["brazier", "coals"]
+    },
+    {
+      "id": "s14",
+      "text": "Add a cube and name it Domain. In the sidebar, set:\n- Location: X 1.9, Y 0.2, Z 2.5\n- Dimensions: X 1.6, Y 1.6, Z 3.6\nIn the Physics tab, press Fluid and set Type to Domain. Set Resolution Divisions to 48. In the panel Gas, tick Dissolve and set Time to 20. Stuck? Lesson 12-04.",
+      "menu": "Physics tab > Fluid > Type > Domain",
+      "model": "box",
+      "mode": "object",
+      "panel": { "tab": "Physics", "rows": [{ "header": "Fluid" }, { "label": "Type", "menu": "Domain", "point": true }, { "header": "Settings", "inside": true }, { "label": "Domain Type", "menu": "Gas" }, { "label": "Resolution Divisions", "number": "48", "point": true }, { "more": true }] },
+      "select": ["domain"],
+      "active": "domain",
+      "closeup": ["brazier", "domain"]
+    },
+    {
+      "id": "s15",
+      "text": "This is the trap of the project. The wind blows on the fire too, and presses it flat against the side of the box, as in the picture. In the Physics tab, roll down to the panel Field Weights, open it and set Wind to 0. Now this fire ignores all wind.",
+      "menu": "Physics tab > Fluid > Field Weights > Wind",
+      "model": "box",
+      "mode": "object",
+      "panel": { "tab": "Physics", "rows": [{ "header": "Field Weights", "inside": true, "point": "arrow" }, { "more": true }, { "label": "Wind", "number": "0.000", "point": true }, { "more": true }] },
+      "render": { "file": "wind.webp", "label": "What happens without this step: the flames lie flat over the rim of the brazier and stop at an invisible wall" },
+      "select": ["domain"],
+      "active": "domain",
+      "closeup": ["brazier", "domain"]
+    },
+    {
+      "id": "s16",
+      "text": "Go to the panel Cache. Set End to 80 and Type to All. The path above begins with //cache. Hold the mouse over the viewport and press Ctrl + S, then click Bake All. It takes from 10 seconds to a minute. Stuck? Lesson 12-04.",
+      "menu": "Physics tab > Fluid > Cache > Bake All",
+      "model": "box",
+      "mode": "object",
+      "panel": { "tab": "Physics", "before": true, "rows": [{ "header": "Cache", "inside": true }, { "more": true }, { "label": "Frame Start", "number": "1" }, { "label": "End", "number": "80", "point": true }, { "more": true }, { "label": "Type", "menu": "All", "point": true }, { "tick": false, "name": "Resumable" }, { "button": "Bake All", "point": true }, { "more": true }] },
+      "select": ["domain"],
+      "active": "domain",
+      "closeup": ["brazier", "domain"]
+    },
+    {
+      "id": "s17",
+      "text": "Play from frame 1: wall, flag and fire move together. Stop and pick your moment. Stones must be falling, and the fire needs time to grow. Around frame 40 is good. You can click frame 40 in the row of numbers over the Timeline.",
+      "key": "Space",
+      "model": "moment",
+      "mode": "object",
+      "timeline": { "frame": 40, "start": 1, "end": 80, "keys": [] },
+      "select": ["domain"],
+      "active": "domain"
+    },
+    {
+      "id": "s18",
+      "text": "In the Outliner, click the eye and the small camera beside Coals. Then click Domain. In the Material tab, click New and set Surface to Remove. Open Volume and choose Principled Volume. Set Density to 5 and Blackbody Intensity to 1. Stuck? Lesson 12-04.",
+      "menu": "Material tab > Volume > Principled Volume",
+      "model": "moment",
+      "mode": "object",
+      "panel": { "tab": "Material", "rows": [{ "header": "Volume" }, { "label": "Volume", "node": "Principled Volume", "point": true }, { "more": true }, { "label": "Density", "number": "5.000", "point": true }, { "more": true }, { "label": "Blackbody Intensity", "number": "1.000", "point": true }, { "more": true }] },
+      "select": ["domain"],
+      "active": "domain"
+    },
+    {
+      "id": "s19",
+      "text": "Make it night. In the World tab, set Strength to 0. Click the light of the new file. It is the moon now. In the Object tab, set Location to X 3, Y 7, Z 6. In the Data tab, set Power to 800 W. Stuck? Lesson 4-01.",
+      "menu": "World tab > Surface > Strength",
+      "model": "moment",
+      "mode": "object",
+      "render": { "file": "moon.webp", "label": "The scene at night with only the moon. The fire glows, but the stones beside it stay cold and gray" }
+    },
+    {
+      "id": "s20",
+      "text": "The flames glow, but in EEVEE they light nothing around them. So give the fire a lamp. Choose Add > Light > Point and set Location to X 1.9, Y 0.6, Z 1.6. In the Data tab, tick Temperature and type 2000. Set Power to 150 W. Stuck? Lesson 4-01.",
+      "menu": "Add > Light > Point",
+      "model": "moment",
+      "mode": "object",
+      "render": { "file": "shot.webp", "label": "The siege at night. Fire on the left, a wall that breaks in the middle, and a red flag on the right" }
+    },
+    {
+      "id": "s21",
+      "text": "Click the camera in the Outliner. In the Object tab, set:\n- Location: X 2.6, Y 6.2, Z 1.2\n- Rotation: X 92, Y 0, Z 156\nIn the Data tab, set Focal Length to 35 mm. Over the viewport, press Numpad 0. It is as low as a soldier who kneels, so the wall looks large. Stuck? Lesson 4-02.",
+      "key": "Numpad 0",
+      "menu": "Data tab > Focal Length",
+      "model": "moment",
+      "mode": "object"
+    },
+    {
+      "id": "s22",
+      "text": "Check the frame number, then press F12. It takes from a few seconds to two minutes. In the window with the picture, choose Image > Save As. Save it as siege.png in your folder siege. Close that window and press Ctrl + S. Stuck? Lesson 12-04.",
+      "key": "F12",
+      "menu": "Render > Render Image",
+      "model": "moment",
+      "mode": "object",
+      "render": { "file": "shot.webp", "label": "The siege at night. Fire on the left, a wall that breaks in the middle, and a red flag on the right" }
+    },
+    {
+      "id": "s23",
+      "text": "Want to see it move? Render frames 1 to 80 as in lesson 10-06. For a game, the wall is keyframes and can go into an .fbx, the flag can be a still mesh, and the fire becomes pictures. Your engine has its own wind for flags that must react to the player.",
+      "model": "fallen",
+      "mode": "object",
+      "timeline": { "frame": 80, "start": 1, "end": 80, "keys": [] }
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "wall",
+      "label": "Wall",
+      "at": [0, 0.15, 1.05],
+      "also": [[-0.6, 0, 1.2]],
+      "models": ["rest", "flag", "coals"],
+      "faces": ["stone_1"],
+      "step": "s5",
+      "menu": "Object > Rigid Body > Bake to Keyframes",
+      "how": "14 loose stones, simulated first. As keyframes they stay as they are when the wind comes."
+    },
+    {
+      "id": "ball",
+      "label": "Ball",
+      "at": [0, -2.483, 1.511],
+      "also": [[0, -2.183, 1.211]],
+      "models": ["rest"],
+      "faces": ["ball"],
+      "step": "s4",
+      "menu": "Physics tab > Rigid Body > Mass",
+      "how": "It weighs ten times as much as a stone. As a Sphere it rolls evenly down the ramp."
+    },
+    {
+      "id": "flag",
+      "label": "Flag",
+      "at": [-1.97, 0.2, 2],
+      "also": [[-1.97, 0.2, 2.4]],
+      "models": ["flag", "coals", "box"],
+      "faces": ["flag"],
+      "step": "s9",
+      "menu": "Physics tab > Cloth",
+      "how": "Cloth, held at the edge beside the pole. Its bake is saved inside the .blend."
+    },
+    {
+      "id": "brazier",
+      "label": "Brazier",
+      "at": [1.9, 0.55, 0.87],
+      "also": [[1.9, 0.302, 0.4]],
+      "models": ["rest", "square", "flag", "coals", "box", "moment", "fallen"],
+      "faces": ["brazier"],
+      "step": "s13",
+      "menu": "Physics tab > Fluid",
+      "how": "Coals in the bowl give fire and smoke. Field Weights keep the wind of the flag away from them."
+    }
+  ],
+  "mistakes": [
+    { "problem": "The fire lies flat and sticks to one side.", "fix": "The wind of the flag blows on it. Click the domain, then Free All. In the panel Field Weights, set Wind to 0, and bake again." },
+    { "problem": "The wall falls before the ball comes.", "fix": "You baked it after you added the wind, or stones overlap. Press Ctrl + Z until the bodies are back. Set the Strength of the wind to 0, bake the wall, and give the wind its Strength back." },
+    { "problem": "The stones move, but flag or fire stands still from some frame on.", "fix": "Each simulation has an End of its own. Set it to 80 in the Timeline, in the Cache of the flag and in the Cache of the domain. Then bake again." },
+    { "problem": "The stones beside the fire are gray and cold.", "fix": "The fire needs a lamp. Put a Point light just before the flames, with Temperature 2000." },
+    { "problem": "The picture shows a wall that still stands.", "fix": "F12 renders the frame at the playhead. Go to a frame around 40 and render again." }
+  ],
+  "exercise": "Now make the siege your own. Keep what you have and change it, or load the starter file again. Another moment, another side for the camera, a thicker wall, a gate of stones: all of it can pass.\n- At least 10 stones with the name Stone stand first. Then the ball breaks the wall. It is saved as keyframes.\n- Flag is pinned to Pole, and a wind carries it.\n- Brazier burns inside a box, and the flames touch no side of it.\n- The shot has 60 to 120 frames, and all three go on to the last one.\n- The camera sees all three in the frame of your picture.\n- That picture lies as a .png beside your .blend.\nStay at the frame of your picture when you press Check my work.",
+  "exerciseModel": "moment",
+  "exerciseContinues": true,
+  "exerciseRender": { "file": "own.webp", "label": "The same siege from the other side and a little later: the wall is a heap of stones, and the ball rolls on" },
+  "checks": [
+    {
+      "rule": "all_of",
+      "label": "Floor and ramp hold still, and at the start no stone is in another",
+      "parts": [
+        { "rule": "body_holds", "name": "Floor", "hint": "Click the floor. In the Physics tab, Type is Passive, and Shape is Box or Convex Hull." },
+        { "rule": "body_holds", "name": "Ramp", "hint": "Click the ramp. In the Physics tab, Type is Passive and Shape is Mesh, or the ball can't roll through its hollow." },
+        { "rule": "bodies_apart", "pieces": "Stone", "names": ["Floor", "Ramp", "Ball"], "least": 10, "hint": "The wall needs 10 stones whose names begin with Stone. They may touch but not overlap. After the bake, press Ctrl + Z first, repair it, and bake again." }
+      ]
+    },
+    { "rule": "fall_saved", "label": "The fall is saved as keyframes", "pieces": "Stone", "name": "Ball", "least": 10, "hint": "All stones and the ball must be Active rigid bodies. Click the ball, press A and choose Object > Rigid Body > Bake to Keyframes." },
+    {
+      "rule": "all_of",
+      "label": "The wall stands, and then the ball breaks it",
+      "pieces": "Stone",
+      "name": "Ball",
+      "least": 10,
+      "parts": [
+        { "rule": "stands_first", "hint": "Did you bake the wall before you added the wind? Wind pushes loose stones. And each stone must stand on the floor or on another one, without a gap. Press Ctrl + Z until the bodies are back, repair it and bake again." },
+        { "rule": "falls_down", "part": 0.3, "hint": "The wall must stand in the way of the ball, and the ball needs a Mass of 10. Press Ctrl + Z until the bodies are back, change it and bake again." }
+      ]
+    },
+    {
+      "rule": "all_of",
+      "label": "The flag hangs on its pole, and wind blows along it",
+      "name": "Flag",
+      "to": "Pole",
+      "parts": [
+        { "rule": "cloth_pinned", "hint": "In the Physics tab of the flag, press Cloth and choose the group of the edge beside the pole at Shape > Pin Group." },
+        { "rule": "cloth_fine", "hint": "Delete the bake of the flag. Press Tab, then A, right-click and choose Subdivide. Press Tab and bake again." },
+        { "rule": "collides", "name": "Pole", "hint": "Click the pole. In the Physics tab, press Collision. Then bake the flag again." },
+        { "rule": "wind_blows", "hint": "Choose Add > Force Field > Wind. Turn it until its arrow points from the pole to the free end of the flag, and set Strength to 1500. Then bake the flag again." }
+      ]
+    },
+    {
+      "rule": "all_of",
+      "label": "The brazier burns, and the flames touch no wall of the box",
+      "parts": [
+        { "rule": "fluid_domain", "kind": "GAS", "hint": "Add a tall cube over the brazier. In the Physics tab: Fluid, Type Domain, Domain Type Gas." },
+        { "rule": "fluid_flow", "kind": "GAS", "types": ["BOTH"], "behaviors": ["INFLOW"], "hint": "Click the ball in the bowl. Type Flow, Flow Type Fire + Smoke, Flow Behavior Inflow. Then bake again." },
+        { "rule": "fluid_size", "divisions": [40, 128], "frames": [60, 120], "hint": "Click the domain and then Free All. Resolution Divisions is at the top of its panel. Frame Start and End are in the panel Cache." },
+        { "rule": "fluid_baked", "hint": "Save the .blend first. In the panel Cache of the domain, set Type to All and click Bake All." },
+        { "rule": "gas_burns", "name": "Brazier", "hint": "Does the fire lie flat? Then the wind blows on it. Click the domain, then Free All. In the panel Field Weights, set Wind to 0. If it is too large for the box, make the box larger. Then bake again." }
+      ]
+    },
+    {
+      "rule": "all_of",
+      "label": "The shot has 60 to 120 frames, and all three go on to the last one",
+      "pieces": "Stone",
+      "name": "Ball",
+      "least": 10,
+      "parts": [
+        { "rule": "fall_fits", "shortest": 60, "longest": 120, "hint": "Set End in the Timeline to the last diamond of the stones." },
+        { "rule": "sims_fit", "name": "Flag", "hint": "Set End in the panel Cache of the flag, and in the panel Cache of the domain, to the End of the Timeline. If they are gray, press Delete Bake or Free All first. Then bake again." }
+      ]
+    },
+    { "rule": "fire_look", "label": "The material of the box shows smoke and fire", "hint": "Click the domain. In the Material tab, Surface is None and Volume is Principled Volume. Density is more than 0, and Blackbody Intensity is 1." },
+    {
+      "rule": "all_of",
+      "label": "In your frame the wall breaks and the flag flies",
+      "parts": [
+        { "rule": "breaks_now", "pieces": "Stone", "name": "Ball", "least": 10, "hint": "Go to the frame of your picture. If you rendered it too early, go to a later frame and render again." },
+        { "rule": "flies_now", "name": "Flag", "to": "Pole", "hint": "Go to a later frame. If the flag never flies, give the wind more Strength and bake the flag again." }
+      ]
+    },
+    { "rule": "shot_sees", "label": "The camera sees the wall, the flag and the brazier", "pieces": "Stone", "names": ["Flag", "Brazier"], "hint": "Press Numpad 0 to look through the camera. Move it until all three are inside the dashed frame and nothing stands before them. Then render again." },
+    { "rule": "picture_burns", "label": "A picture with the fire lies beside the file", "hint": "Press F12. In the window with the picture, choose Image > Save As, go to the folder of your .blend and save it as a .png." }
+  ],
+  "selfCheck": [
+    { "ask": "Make the picture as small as a stamp. Do you still see that a wall breaks?", "fix": "Move the camera closer, or go to a frame in which one stone is alone in the air." },
+    { "ask": "What do you see first?", "fix": "It should be the wall or the fire. If it is something else, make it darker, or turn the camera away from it." },
+    { "ask": "Is each of the three apart from the others?", "fix": "Flag, wall and fire need some dark sky between them. Move the camera a little to the side." },
+    { "ask": "Does the light on the stones come from the fire?", "fix": "The Point light belongs just before the flames, and its color is orange. Make the moon weaker." }
+  ],
+  "hints": [
+    "Begin with what you have. Play it and look at the wall. Pick one thing to change: the moment, the camera or the wall. Change a simulation only when you must, because each change needs a new bake.",
+    "To change the wall, load the starter file in a new file and go through the steps again. Copy stones with Shift + D and move them by whole numbers: 0.6 to the side, 0.3 up. The order stays the same: wall, keyframes, wind, flag, fire.",
+    "The shortest way: keep all three simulations. Go to frame 50. Give the camera Location X -3, Y 6.4, Z 1.2 and Rotation X 92, Y 0, Z 205. Press F12 and save the picture over siege.png. Press Ctrl + S, stay at frame 50 and press Check my work."
+  ],
+  "cards": [
+    { "q": "Wall, flag and fire in one scene. What comes first?", "a": "The wall, baked to keyframes. Then no wind can move its stones" },
+    { "q": "How do you keep wind away from a fire?", "a": "Domain > Field Weights > Wind 0, then bake again" },
+    { "q": "Where is the End of a shot with three simulations?", "a": "In the Timeline and in the Cache of each simulation. All of them must fit" },
+    { "q": "Fire glows, but the wall beside it stays dark. What helps?", "a": "A Point light in front of the flames, with a Temperature of about 2000" },
+    { "q": "Where is the bake of a cloth saved?", "a": "Inside the .blend. The fire is in the folder cache_fluid beside it" },
+    { "q": "Which frame does F12 render?", "a": "The one at the playhead" }
+  ]
+}

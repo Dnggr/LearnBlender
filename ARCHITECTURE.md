@@ -606,6 +606,15 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - The loop cut happens while the twist is on, and Blender shows the twist in Edit Mode too. So the shape `cut` has the twisted post in `byModifier` and the plain one in `cage`.
 - The rules that start with `limb` measure something long that stands on the floor. A cut lies where the way from the foot along the edges is the same share of the way from the foot to the tip. So it goes straight across, also where the inside of a bend is shorter. The angle comes from 80% of the way and is scaled up.
 
+## The siege: 12-05
+
+- Three simulations are in one file, and a wind blows on all of them. So the order is wall, keyframes, wind, flag, fire. A strength of 0.01 in Field Weights still presses the fire flat, only 0 helps. Tried in 5.2.6.
+- `shot_rules.py` looks at the frame that the learner is at: enough stones are out of their place (`breaks_now`, from the keyframes), the flag flies (`flies_now`, from the mesh as it is shown) and the camera sees all of it (`shot_sees`). It never changes the frame. So the exercise asks to stay at the frame of the picture.
+- `shot_sees` sends rays from the camera, and goes through the box of the fire and through what is off in the render.
+- `sims_fit` compares the Cache of the cloth and of the domain with the Timeline. All else comes from `physics_rules` and `fluid_rules`, put together with `all_of`.
+- `gas_burns` names the wind when flames hit a side of the box while a wind still counts for the domain.
+- `siege()` in the solution does all steps, or something else in one of them. After it loads a file, no Python variable may hold `bpy.data.objects` from before: the full Blender ends with an error then.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
