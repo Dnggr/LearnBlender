@@ -252,7 +252,7 @@ function ActionRow({ row }: { row: PanelRow }) {
 
 /** The dot of an input in a material has the color of what goes in. */
 function Dot({ row }: { row: PanelRow }) {
-  const color = row.label === "Surface" ? DOTS.shader : row.number === undefined ? DOTS.color : DOTS.value;
+  const color = row.label === "Surface" || row.label === "Volume" ? DOTS.shader : row.number === undefined ? DOTS.color : DOTS.value;
   return <span className={`grid size-4 shrink-0 place-items-center ${partRing(pointsAt(row, "dot"))}`}><span className="size-2 rounded-full" style={{ background: color }} /></span>;
 }
 

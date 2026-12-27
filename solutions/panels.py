@@ -18,6 +18,7 @@ C++: `template_list` and `template_ID` say what they copy.
 Every value is read from the property that the row belongs to.
 """
 
+import itertools
 import sys
 from math import degrees, floor, log10
 from types import SimpleNamespace
@@ -138,6 +139,8 @@ def number_text(prop, value: float) -> str:
         "CAMERA": (" mm", value),
         "COLOR_TEMPERATURE": (" K", value),
         "TIME_ABSOLUTE": (" s", value),
+        "VELOCITY": (" m/s", value),
+        "ACCELERATION": (" m/s²", value),
         "MASS": (" kg", value),
     }[prop.unit]
     if prop.unit == "TIME_ABSOLUTE" and value >= 60:
@@ -151,7 +154,7 @@ def number_text(prop, value: float) -> str:
     if value == int(value) and prop.step >= 100 and prop.step % 100 == 0:
         return str(int(value))
     places = prop.precision if prop.precision >= 0 else 3 if prop.hard_max < 10.001 else 2
-    if 0 < abs(value) < 10**-places:
+    if 0 < abs(value) < 0.999 * 10**-places:
         common.fail(f"{prop.name} is {value}: Blender shows more places for so small a number, which is not worked out here")
     return f"{value:.{places}f}"
 
@@ -163,7 +166,8 @@ class Layout:
     """
 
     def __init__(self, rows: list, outer: "Layout | None" = None, across: bool = False, heading: str = "", opened=()):
-        self.rows, self._outer, self._across, self._heading, self._now = rows, outer, across, heading, None
+        self.rows, self._outer, self._across, self._heading, self._now, self._used = rows, outer, across, heading, None, False
+        self._beside = False
         self._opened = outer._opened if outer else opened
 
     def row(self, align=False, heading="", **_rest):
@@ -189,9 +193,20 @@ class Layout:
     def _add(self, label: str | None, **part):
         """One control: a row of its own, or more of the row that it stands in."""
         line = next((layout for layout in self._around() if layout._across), None)
+        # A column in a row: what it holds stands below each other. Only its first control can go on in the line of the row,
+        # and then the ones below it are in the right half too, such as Max under Min.
+        inner = list(itertools.takewhile(lambda layout: not layout._across, self._around()))
+        if line and any(layout._used for layout in inner):
+            if label and any(layout._beside for layout in inner):
+                label, part["name"] = None, label
+            line = None
+        for layout in inner:
+            layout._used = True
         while line and line._outer and line._outer._across:
             line = line._outer  # a row in a row goes on in the same line
         if line and line._now is not None:
+            for layout in inner:
+                layout._beside = True
             if label:
                 part["name"] = label
             if "buttons" in part and "buttons" in line._now:
@@ -283,6 +298,8 @@ class Layout:
             self._add(label, node=node.label or (picture.name if picture else node.bl_label))
             if always_open or put.show_expanded:
                 self._node_rows(node)
+        elif put.type == "SHADER":
+            self._add(label, node="None")
         elif put.hide_value or not hasattr(put, "default_value"):
             self._add(label, other="nothing to set")
         elif put.type == "BOOLEAN":
@@ -303,7 +320,7 @@ class Layout:
             for name in ("interpolation", "projection", "extension"):
                 self.prop(node, name, text="")
             self._add(None, other="where the picture comes from, Color Space and Alpha")
-        elif node.bl_idname not in ("ShaderNodeBackground", "ShaderNodeBsdfPrincipled"):
+        elif node.bl_idname not in ("ShaderNodeBackground", "ShaderNodeBsdfPrincipled", "ShaderNodeVolumePrincipled"):
             self._add(None, other="rows that are not known here")
             return
         panel, closed = "", False
@@ -578,6 +595,7 @@ def _scripted(tab, open_panels, rows):
         material_slot=obj.material_slots[obj.active_material_index] if obj and obj.material_slots else None,
         mesh=data if obj and obj.type == "MESH" else None,
         curve=data if obj and obj.type == "CURVE" else None,
+        fluid=next((modifier for modifier in obj.modifiers if modifier.type == "FLUID"), None) if obj else None,
         grease_pencil=data if obj and obj.type == "GREASEPENCIL" else None,
     )
     seen.path_resolve = lambda path: getattr(seen, path)  # how Custom Properties finds what it is about

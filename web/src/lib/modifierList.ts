@@ -102,7 +102,7 @@ export const MODIFIER_GROUPS: ModifierGroup[] = [
       taught("Collision", "Stops cloth and particles at this object", "12-02"),
       other("Dynamic Paint", "One object leaves traces on another: footprints or wet spots", "physics/dynamic_paint/introduction", "footprints"),
       other("Explode", "Breaks a mesh into its faces, which fly away with particles", "modeling/modifiers/physics/explode"),
-      other("Fluid", "Water, smoke and fire", "physics/fluid/introduction", "liquid water smoke fire simulation"),
+      taught("Fluid", "Water in lesson 12-03, smoke and fire in lesson 12-04", "12-03", "liquid simulation"),
       other("Ocean", "A sea with waves that moves", "modeling/modifiers/physics/ocean", "sea water waves"),
       other("Particle Instance", "Puts a mesh at the place of each particle", "modeling/modifiers/physics/particle_instance"),
       other("Particle System", "Sends out particles or hair: sparks, rain or fur", "physics/particles/introduction", "hair sparks rain"),
