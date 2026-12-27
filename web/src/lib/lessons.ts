@@ -150,6 +150,8 @@ export interface PanelRow {
   /** the name in a field for an object or a bone; empty when nothing is chosen */
   object?: string;
   bone?: string;
+  /** The field for a vertex group. */
+  group?: string;
   button?: string;
   /** a sign that Blender has more rows here */
   more?: true;

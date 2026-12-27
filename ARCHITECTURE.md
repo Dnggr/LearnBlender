@@ -546,6 +546,15 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - What flies away is in `apart`, so that the camera does not make room for it in all other steps.
 - A clip may have no keyframes: `keys` is an empty list while a simulation plays.
 
+## Lesson 12-02: cloth
+
+- A check looks at the settings of the cloth, the pole and the wind, and at the still mesh that the learner made of one frame. It never plays. `still_carried` and `still_apart` need a still mesh that is not flat. Until then only `still_mesh` gives advice (`WAITS` in `physics_rules.py`).
+- Whether the wind is strong enough shows only in the still mesh: a cloth with more points is heavier, so no Strength is right for all.
+- `_inside` sends three lines from a point, because one line that meets an edge counts wrong. It is for the closed body only.
+- `solutions/weaving.py` makes the cape and the flag with Blender's own cloth. `weaving.Show` gives the fighter one group for each color and the cape another part before and after Subdivide.
+- In `moved` of build.json a cloth has three numbers for each point: how far it is from the point before it, in millimeters. A part that a shape does not have is folded to one point, with three numbers in all. `Show.write(path, bends=True)` writes every shape but the first one this way. `common.shape_of` reads it back.
+- `Show.rims` names edges that a step selects. A row `group` in the picture of a panel is the field for a vertex group.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

@@ -2,7 +2,9 @@ import type { PanelPicture, PanelRow } from "@/lib/lessons";
 import { BEFORE, captionInWords, EXPORT, panelInWords } from "@/lib/spoken";
 import { DOTS } from "./NodeStrip";
 
-/** The picture on a tab, on a square of 16. */
+/** The sign of a vertex group: some points, and one of them larger. */
+const GROUP = <path d="M4 4h.01M8 4h.01M12 4h.01M4 8h.01M12 8h.01M4 12h.01M8 12h.01M12 12h.01M7.4 8a.6.6 0 1 0 1.2 0 .6.6 0 1 0-1.2 0" />;
+
 const TABS: Record<Exclude<PanelPicture["tab"], "Data">, React.ReactNode> = {
   Modifiers: <path d="M13.6 4.6l-2.3 2.3-2.2-2.2 2.3-2.3a3.6 3.6 0 0 0-4.7 4.6L2.4 11.3a1.6 1.6 0 0 0 2.3 2.3L9 9.3a3.6 3.6 0 0 0 4.6-4.7z" />,
   Bone: <path d="M4.7 9.4l4.7-4.7a2 2 0 1 1 3.2-1.3 2 2 0 1 1-1.3 3.2l-4.7 4.7a2 2 0 1 1-3.2 1.3 2 2 0 1 1 1.3-3.2z" />,
@@ -128,6 +130,7 @@ function Controls({ row }: { row: PanelRow }) {
       {row.node !== undefined && <span className={FIELD}><span className="truncate">{row.node}</span></span>}
       {row.object !== undefined && <span className={FIELD}><Mark>{OBJECT}</Mark><span className="truncate">{row.object}</span></span>}
       {row.bone !== undefined && <span className={FIELD}><Mark>{TABS.Bone}</Mark><span className="truncate">{row.bone}</span></span>}
+      {row.group !== undefined && <span className={FIELD}><Mark>{GROUP}</Mark><span className="truncate">{row.group}</span></span>}
     </>
   );
 }

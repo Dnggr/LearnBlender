@@ -65,8 +65,8 @@ function contentOf(row: PanelRow): (string | false | undefined)[] {
     ...(row.xyz ?? []).map((number, i) => `${"XYZ"[i]} ${number}`),
     row.color && `color ${row.color}`,
     row.node,
-    row.object ?? row.bone,
-    (row.object === "" || row.bone === "") && "empty",
+    row.object ?? row.bone ?? row.group,
+    (row.object === "" || row.bone === "" || row.group === "") && "empty",
     row.plus && "a plus and a minus",
   ];
 }

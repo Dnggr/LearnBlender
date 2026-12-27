@@ -182,6 +182,7 @@ const PANEL_ROWS = {
   menu: ["label", "is", "plus"],
   object: ["label"],
   bone: ["label"],
+  group: ["label"],
   number: ["label", "name", "tick"],
   tick: ["label", "name", "warning"],
   typed: ["label"],
@@ -260,7 +261,7 @@ function panelProblems(panel, where) {
     for (const [key, tabs] of Object.entries(TABS_WITH)) if (row[key] !== undefined && !tabs.includes(panel.tab)) problems.push(`${line}.${key} is only in the ${tabs.join(" or the ")}`);
     for (const key of ["header", "button", "label", "name", "menu", "number", "is", "item", "slot"]) if (row[key] !== undefined && !isText(row[key])) problems.push(`${line}.${key} must be non-empty text`);
     // These fields can be empty.
-    for (const key of ["object", "bone", "typed", "action"]) if (row[key] !== undefined && typeof row[key] !== "string") problems.push(`${line}.${key} must be text`);
+    for (const key of ["object", "bone", "group", "typed", "action"]) if (row[key] !== undefined && typeof row[key] !== "string") problems.push(`${line}.${key} must be text`);
     const material = materialRow(row, line);
     problems.push(...material.problems);
     for (const key of ["more", "inside", "closed", "list", "chosen", "plus", "stacked", "warning"]) if (!(key === "chosen" && kind === "slots") && row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
@@ -645,9 +646,22 @@ export function expandMoved(build) {
     if (Object.hasOwn(shapes, name) || !Array.isArray(start) || !isObject(to)) return `moved.${name} needs a name of its own, a shape that is there and objects`;
     const points = [...start];
     for (const [object, place] of Object.entries(to)) {
-      if (!objects.includes(object) || !Array.isArray(place) || place.length !== 7 || !place.every(Number.isFinite)) return `moved.${name}.${object} is not an object with 7 numbers`;
+      if (!objects.includes(object) || !Array.isArray(place) || !place.every(Number.isFinite)) return `moved.${name}.${object} is not an object with a list of numbers`;
       const own = isObject(objectGroups) && Array.isArray(objectGroups[object]) ? objectGroups[object] : [object];
       const corners = [...new Set(own.flatMap((group) => groups[group] ?? []).flatMap((face) => faces[face]))];
+      if (place.length === 3 || (place.length === corners.length * 3 && corners.length > 1)) {
+        // one point for all corners, or how far each is from the one before it in whole millimeters, in the order of their numbers
+        corners.sort((one, other) => one - other);
+        const at = [0, 0, 0];
+        corners.forEach((corner, index) =>
+          at.forEach((_value, axis) => {
+            at[axis] += place[index * 3 + axis];
+            points[corner * 3 + axis] = place.length === 3 ? place[axis] : at[axis] / 1000;
+          }),
+        );
+        continue;
+      }
+      if (place.length !== 7) return `moved.${name}.${object} needs 3 or 7 numbers, or 3 for each of its ${corners.length} points`;
       const middle = [0, 1, 2].map((axis) => corners.reduce((sum, corner) => sum + start[corner * 3 + axis], 0) / corners.length);
       const [x, y, z, w, i, j, k] = place;
       const size = Math.hypot(w, i, j, k);
@@ -1202,7 +1216,7 @@ function buildProblems(root, lesson) {
     found = [error.message];
   }
   if (found.length > 0) return found.map((problem) => `${relative}: ${problem}`);
-  return validateLessonBuild(lesson, build).map((problem) => `lessons/${lesson.id}.json: ${problem}`);
+  return validateLessonBuild(lesson, expandMoved(build)).map((problem) => `lessons/${lesson.id}.json: ${problem}`);
 }
 
 /** Reads and validates every lesson and its build.json, throwing one error that lists all problems. */

@@ -16,8 +16,13 @@ describe("expandMoved", () => {
     [0, 0, 3, 0, 0, 2, 0, 0, 1].forEach((value, at) => expect(points[9 + at]).toBeCloseTo(value, 6));
   });
 
+  it("bends an object, or folds it to a point", () => {
+    const built = expandMoved({ ...box, faces: [[0, 1, 2], [5, 4, 3]], moved: { bent: { from: "rest", to: { two: [1000, 0, 0, -1000, 2500, 0, 0, -2500, -3], one: [0, 0, 0.1] } } } }) as { shapes: Record<string, number[]> };
+    expect(built.shapes.bent).toEqual([0, 0, 0.1, 0, 0, 0.1, 0, 0, 0.1, 1, 0, 0, 0, 2.5, 0, 0, 0, -0.003]);
+  });
+
   it("says what is wrong", () => {
-    for (const moved of [3, { rest: { from: "rest", to: {} } }, { up: { from: "gone", to: {} } }, { up: { from: "rest", to: { three: [0, 0, 0, 1, 0, 0, 0] } } }, { up: { from: "rest", to: { two: [0, 0, 0] } } }, { up: { from: "rest", to: { two: [0, 0, 0, 0, 0, 0, 0] } } }]) {
+    for (const moved of [3, { rest: { from: "rest", to: {} } }, { up: { from: "gone", to: {} } }, { up: { from: "rest", to: { three: [0, 0, 0, 1, 0, 0, 0] } } }, { up: { from: "rest", to: { two: [0, 0, 0, 1] } } }, { up: { from: "rest", to: { two: [0, 0, 0, 0, 0, 0, 0] } } }]) {
       expect(typeof expandMoved({ ...box, moved })).toBe("string");
     }
   });

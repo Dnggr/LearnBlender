@@ -126,15 +126,24 @@ def _depth(one, at, other, there) -> float:
 
 
 def _inside(tree, point) -> bool:
-    """Whether a point is in a closed mesh: a line from there to far away goes through its surface an odd number of times."""
-    way, times = Vector((0.137, 0.291, 0.947)), 0
-    for _hit in range(200):
+    """Whether a point is in a closed mesh: a line from there to far away goes through its surface an odd number of times.
+
+    A line that meets an edge can miss both faces or hit both. So lines in three directions have to agree.
+    """
+    return all(_hits(tree, point, way) % 2 for way in INTO)
+
+
+# Three directions that no edge of a usual model has.
+INTO = [Vector(way).normalized() for way in ((0.137, 0.291, 0.947), (-0.713, 0.419, -0.563), (0.531, -0.817, 0.223))]
+
+
+def _hits(tree, point, way) -> int:
+    for times in range(200):
         there = tree.ray_cast(point, way)[0]
         if there is None:
-            break
-        times += 1
+            return times
         point = there + way * 1e-5
-    return times % 2 == 1
+    return 0
 
 
 def _between(one, at, other, there) -> float:
@@ -420,12 +429,252 @@ def fall_fits(context, pieces: str, name: str, least: int, shortest: int, longes
     return OK
 
 
+# Cloth. Only its settings and the still mesh made of it are looked at.
+
+# So near the pole the pinned points must be, and so much of its height they must hold, in parts of the cloth's length and height.
+HELD, SPAN = 0.15, 0.5
+# A cloth that is lower than this lies on its side, in parts of its length.
+UPRIGHT = 0.15
+# With more of the points pinned, the cloth can hardly move.
+MOST_PINNED = 0.35
+# So thin a still cloth is flat, in parts of its length. Nothing has moved it yet.
+FLAT = 0.03
+# So many points of the still cloth are looked for in the pole at most.
+LOOKED_AT = 4000
+
+# What is said of a still cloth that is not there. The check about the still mesh says why.
+NO_STILL = "This can be seen only when there is a still mesh that is not flat"
+
+
+def _cloth(context, name: str) -> tuple:
+    """The object, its Cloth modifier, and why there is none."""
+    obj, problem = _named(context, name)
+    if problem:
+        return obj, None, problem
+    found = next((modifier for modifier in obj.modifiers if modifier.type == "CLOTH"), None)
+    if found is None:
+        return obj, None, Fault(f'"{name}" is no cloth yet', objects_at(obj))
+    if not found.show_viewport:
+        return obj, None, Fault(f'Cloth is switched off in the viewport for "{name}"', objects_at(obj))
+    return obj, found, None
+
+
+def _world_points(obj, points) -> np.ndarray:
+    matrix = np.array(obj.matrix_world)
+    return np.array([tuple(point) for point in points], dtype=float).reshape(-1, 3) @ matrix[:3, :3].T + matrix[:3, 3]
+
+
+@kept
+def _pole(context, name: str) -> tuple:
+    """The middle of a pole, its long direction, half its length and how thick it is, in the world. Or why there is none."""
+    obj, problem = _named(context, name)
+    if problem:
+        return None, problem
+    with rules._open_shown(context, name) as (_obj, bm, failure):
+        if failure:
+            return None, failure
+        points = _world_points(obj, [vert.co for vert in bm.verts])
+    middle = (points.max(axis=0) + points.min(axis=0)) / 2
+    way = np.linalg.svd(points - points.mean(axis=0), full_matrices=False)[2][0]
+    along = (points - middle) @ way
+    return (middle, way, float(np.ptp(along)) / 2, float(np.linalg.norm(points - middle - along[:, None] * way, axis=1).max())), None
+
+
+def _from_pole(pole, points: np.ndarray) -> np.ndarray:
+    """How far points are from the line in the middle of a pole."""
+    middle, way, _half, _thick = pole
+    off = points - middle
+    return np.linalg.norm(off - (off @ way)[:, None] * way, axis=1)
+
+
+@kept
+def _sheet(context, name: str, to: str) -> tuple:
+    """The flat cloth beside its pole: its points, the weight of each in the Pin Group, and how long and high it is. Or why there is none."""
+    pole, problem = _pole(context, to)
+    if problem:
+        return None, problem
+    obj, _problem = _named(context, name)
+    with rules._open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return None, failure
+        cloth = next((modifier for modifier in obj.modifiers if modifier.type == "CLOTH"), None)
+        group = obj.vertex_groups.get(cloth.settings.vertex_group_mass) if cloth and cloth.settings.vertex_group_mass else None
+        layer = bm.verts.layers.deform.active
+        held = np.array([vert[layer].get(group.index, 0) if group and layer else 0 for vert in bm.verts], dtype=float)
+        points = _world_points(obj, [vert.co for vert in bm.verts])
+    far = _from_pole(pole, points)
+    return (points, held, far, max(float(np.ptp(far)), 1e-6), max(float(np.ptp(points @ pole[1])), 1e-6)), None
+
+
+def cloth_pinned(context, name: str, to: str) -> Result:
+    """The cloth is held at the edge that is beside the pole, and nowhere else."""
+    obj, cloth, problem = _cloth(context, name)
+    if problem:
+        return problem
+    group = cloth.settings.vertex_group_mass
+    if not group:
+        return Fault(f'"{name}" has no Pin Group, so it falls down', objects_at(obj))
+    if group not in obj.vertex_groups:
+        return Fault(f'"{name}" has no vertex group with the name "{group}"', objects_at(obj))
+    pole, problem = _pole(context, to)
+    sheet, failure = _sheet(context, name, to) if not problem else (None, None)
+    if problem or failure:
+        return problem or failure
+    points, weights, far, long, high = sheet
+    held = weights > 0.01
+    if not held.any():
+        return Fault(f'No point is in the vertex group "{group}"', objects_at(obj))
+    if high < UPRIGHT * long:
+        return Fault(f'"{name}" lies flat beside "{to}". A flag stands upright', objects_at(obj))
+    away = float(far[held].max()) - pole[3]
+    if away > HELD * long:
+        if held.mean() > MOST_PINNED:
+            return Fault(f"{held.sum()} of {len(held)} points are pinned, so the cloth can hardly move", objects_at(obj))
+        return Fault(f'A pinned point is {away * 100:.0f} cm away from "{to}"', objects_at(obj))
+    if float(np.ptp(points[held] @ pole[1])) < SPAN * high:
+        return Fault("It is pinned in only one place, so it folds down there", objects_at(obj))
+    return OK
+
+
+def cloth_fine(context, name: str, across: int = 7) -> Result:
+    """The cloth has enough faces to bend: none is longer than a part of the whole. A Subdivision above Cloth in the list counts."""
+    obj, _cloth_modifier, problem = _cloth(context, name)
+    if problem:
+        return problem
+    halves = 0
+    for modifier in obj.modifiers:
+        if modifier.type == "CLOTH":
+            break
+        if modifier.type in ("SUBSURF", "MULTIRES") and modifier.show_viewport:
+            halves += modifier.levels
+    with rules._open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        turn = obj.matrix_world.to_3x3()
+        longest = max((turn @ (edge.verts[1].co - edge.verts[0].co)).length for edge in bm.edges) / 2**halves
+        size = np.ptp(_world_points(obj, [vert.co for vert in bm.verts]), axis=0).max()
+    if longest > size / across * 1.01:
+        return Fault(f"A face is {longest * 100:.0f} cm long, and the cloth can't bend inside a face. Needs {size / across * 100:.0f} cm or less", objects_at(obj))
+    return OK
+
+
+def collides(context, name: str) -> Result:
+    """Cloth can't go through this object."""
+    obj, problem = _named(context, name)
+    if problem:
+        return problem
+    found = next((modifier for modifier in obj.modifiers if modifier.type == "COLLISION"), None)
+    if found is None or not obj.collision or not obj.collision.use:
+        return Fault(f'"{name}" has no Collision, so cloth goes through it', objects_at(obj))
+    return OK
+
+
+def _winds(context) -> list:
+    return [obj for obj in context.scene.objects if obj.field and obj.field.type == "WIND" and obj.visible_get()]
+
+
+def wind_blows(context, name: str, to: str, within: float = 75) -> Result:
+    """A wind blows from the pole toward the free end of the cloth. Whether it is strong enough shows in the still mesh."""
+    winds = _winds(context)
+    if not winds:
+        return False, "There is no Wind in this scene"
+    strong = [wind for wind in winds if abs(wind.field.strength) > 1e-3]
+    if not strong:
+        return Fault(f'"{winds[0].name}" has the Strength 0', objects_at(winds[0]))
+    pole, problem = _pole(context, to)
+    sheet, failure = _sheet(context, name, to) if not problem else (None, None)
+    if problem or failure:
+        return problem or failure
+    out = sheet[0].mean(axis=0) - pole[0]
+    out = Vector(out - (out @ pole[1]) * pole[1])
+    if out.length < 1e-4:
+        return False, f'"{name}" has its middle in "{to}"'
+    blown = sum(((wind.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized() * wind.field.strength for wind in strong), Vector())
+    off = math.degrees(blown.angle(out, math.pi))
+    if off > within:
+        side = f'from the free end toward "{to}"' if off > 105 else f'across "{name}" and not along it'
+        return Fault(f"The wind blows {side}", objects_at(*strong))
+    return OK
+
+
+@kept
+def _still(context, name: str, of: str) -> tuple:
+    """The points of a still cloth in the world, or None and what is wrong with it."""
+    obj, problem = _named(context, name)
+    if problem:
+        return None, problem
+    if any(modifier.type == "CLOTH" for modifier in obj.modifiers):
+        return None, Fault(f'"{name}" is still a cloth that moves. A game needs a plain mesh', objects_at(obj))
+    with rules._open_shown(context, name) as (_obj, bm, failure):
+        if failure:
+            return None, failure
+        points = _world_points(obj, [vert.co for vert in bm.verts])
+    ways = points - points.mean(axis=0)
+    thick = np.ptp(ways @ np.linalg.svd(ways, full_matrices=False)[2][-1]) if len(points) > 2 else 0
+    if thick < FLAT * max(np.ptp(points, axis=0).max(), 1e-6):
+        return None, Fault(f'"{name}" is flat, as "{of}" is in the first frame', objects_at(obj))
+    return points, None
+
+
+def still_mesh(context, name: str, of: str, at_most: int) -> Result:
+    """The form of one frame as a plain mesh, light enough for a game, and the cloth itself is still there."""
+    _points, problem = _still(context, name, of)
+    if problem:
+        return problem
+    obj = context.scene.objects[name]
+    if obj.modifiers:
+        return Fault(f'"{name}" still has the modifier {obj.modifiers[0].name}', objects_at(obj))
+    with rules._open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        found = sum(len(face.verts) - 2 for face in bm.faces)
+    return OK if found <= at_most else Fault(f'"{name}" has {found} triangles, needs {at_most} or fewer', objects_at(obj))
+
+
+def still_carried(context, name: str, of: str, to: str, part: float = 0.38) -> Result:
+    """In the still mesh the wind holds the cloth up: on average its points are far enough from the pole."""
+    points, problem = _still(context, name, of)
+    pole, missing = _pole(context, to) if not problem else (None, None)
+    sheet, failure = _sheet(context, of, to) if not problem and not missing else (None, None)
+    if problem or missing or failure:
+        return False, NO_STILL
+    if _from_pole(pole, points).mean() < part * sheet[3]:
+        return Fault(f'"{name}" hangs down beside "{to}". The wind does not carry it', objects_at(context.scene.objects[name]))
+    return OK
+
+
+def still_apart(context, name: str, of: str, to: str) -> Result:
+    """No part of the still cloth is inside the pole or goes through it."""
+    points, problem = _still(context, name, of)
+    if problem or rules.not_a_mesh(context, to):
+        return False, NO_STILL
+    trees = []
+    for one in (name, to):
+        with rules._open_shown(context, one) as (obj, bm, failure):
+            if failure:
+                return failure
+            bm = bm.copy()  # never move the mesh that the learner is editing
+            try:
+                bm.transform(obj.matrix_world)
+                trees.append(BVHTree.FromBMesh(bm))
+            finally:
+                bm.free()
+    inside = sum(_inside(trees[1], Vector(point)) for point in points[:: max(1, len(points) // LOOKED_AT)])
+    if inside or trees[0].overlap(trees[1]):
+        return Fault(f'"{name}" goes through "{to}"', objects_at(context.scene.objects[name], context.scene.objects[to]))
+    return OK
+
+
+# The checks that need a baked fall or a still mesh, and what they say as long as there is none.
+WAITS = {"stands_first": NOT_YET, "falls_down": NOT_YET, "lies_on_ground": NOT_YET, "fall_fits": NOT_YET, "still_carried": NO_STILL, "still_apart": NO_STILL}
+
+
 def nothing_moved_yet(context, check: dict) -> bool:
-    """Whether a check about a fall has none to look at. Then only the check about the keyframes gives advice, and one that found a wrong setting."""
-    if check["rule"] not in ("stands_first", "falls_down", "lies_on_ground", "fall_fits"):
+    """Whether a check about a fall or a still cloth has none to look at. Then only the check about the keyframes or the mesh gives advice, and one that found a wrong setting."""
+    if check["rule"] not in WAITS:
         return False
     given = {key: value for key, value in check.items() if key not in ("rule", "label", "hint")}
-    return PHYSICS_RULES[check["rule"]](context, **given)[1] == NOT_YET
+    return PHYSICS_RULES[check["rule"]](context, **given)[1] == WAITS[check["rule"]]
 
 
 PHYSICS_RULES = {
@@ -436,5 +685,12 @@ PHYSICS_RULES = {
     "falls_down": falls_down,
     "lies_on_ground": lies_on_ground,
     "fall_fits": fall_fits,
+    "cloth_pinned": cloth_pinned,
+    "cloth_fine": cloth_fine,
+    "collides": collides,
+    "wind_blows": wind_blows,
+    "still_mesh": still_mesh,
+    "still_carried": still_carried,
+    "still_apart": still_apart,
 }
 rules.RULES |= PHYSICS_RULES

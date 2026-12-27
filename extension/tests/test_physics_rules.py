@@ -1,7 +1,7 @@
-"""Tests of the rules of lesson 12-01: bodies that hold, bodies that do not overlap, and a fall that is saved as keyframes."""
+"""Tests of the rules of lessons 12-01 and 12-02: bodies that hold and do not overlap, a fall that is saved as keyframes, and cloth."""
 
 import unittest
-from math import radians
+from math import radians, sin
 
 import bpy
 from mathutils import Vector
@@ -198,3 +198,144 @@ class PhysicsRulesTest(unittest.TestCase):
         self.assertFalse(physics_rules.nothing_moved_yet(bpy.context, {"rule": "fall_saved", **FALL}))
         self.ball.rigid_body.mass = 1
         self.assertFalse(physics_rules.nothing_moved_yet(bpy.context, {"rule": "falls_down", **FALL}))
+
+
+FLAG = {"name": "Flag", "to": "Pole"}
+STILL = {"name": "Flag Still", "of": "Flag"}
+
+
+def sheet(name, across=8, down=6, wave=0.0, droop=0.0, start=0.1):
+    """An upright grid beside the pole, 1.2 m long and 0.8 m high. With `wave` and `droop` it has the form of a cloth in some frame."""
+    long, high = 1.2, 0.8
+    points = []
+    for row in range(down + 1):
+        for column in range(across + 1):
+            part = column / across
+            x = start + part * long * (1 - droop)
+            points.append((x, wave * sin(part * 7), 1.6 + high * row / down - part * droop * long))
+    faces = [(i + j * (across + 1), i + 1 + j * (across + 1), i + 1 + (j + 1) * (across + 1), i + (j + 1) * (across + 1)) for j in range(down) for i in range(across)]
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(points, [], faces)
+    return scenes.add_object(name, mesh)
+
+
+class ClothRulesTest(unittest.TestCase):
+    check = PhysicsRulesTest.check
+
+    def setUp(self):
+        scenes.reset()
+        self.pole = scenes.make_cylinder(radius=0.04, depth=2.4, name="Pole")
+        self.pole.location.z = 1.2
+        self.pole.modifiers.new("Collision", "COLLISION")
+        self.flag = sheet("Flag")
+        self.group = self.flag.vertex_groups.new(name="Pin")
+        self.pin(lambda x, z: x < 0.11)
+        self.cloth = self.flag.modifiers.new("Cloth", "CLOTH")
+        self.cloth.settings.vertex_group_mass = "Pin"
+        bpy.ops.object.effector_add(type="WIND")
+        self.wind = bpy.context.object
+        self.wind.name = "Wind"
+        self.wind.field.strength = 1500
+        self.wind.rotation_euler.y = radians(90)
+        self.still = sheet("Flag Still", wave=0.1)
+
+    def pin(self, wanted):
+        self.group.remove(range(len(self.flag.data.vertices)))
+        self.group.add([vert.index for vert in self.flag.data.vertices if wanted(vert.co.x, vert.co.z)], 1, "REPLACE")
+
+    # cloth_pinned
+
+    def test_the_edge_at_the_pole_is_pinned(self):
+        self.check("cloth_pinned", **FLAG)
+        self.pin(lambda x, z: x < 0.11 and not 1.61 < z < 2.39)
+        self.check("cloth_pinned", **FLAG)
+
+    def test_a_flag_that_is_not_held(self):
+        self.pin(lambda x, z: False)
+        self.check("cloth_pinned", 'No point is in the vertex group "Pin"', **FLAG)
+        self.cloth.settings.vertex_group_mass = ""
+        self.check("cloth_pinned", '"Flag" has no Pin Group', **FLAG)
+        self.flag.modifiers.clear()
+        self.check("cloth_pinned", '"Flag" is no cloth yet', **FLAG)
+
+    def test_the_wrong_points_are_pinned(self):
+        self.pin(lambda x, z: True)
+        self.check("cloth_pinned", "63 of 63 points are pinned", **FLAG)
+        self.pin(lambda x, z: x > 1.29)
+        self.check("cloth_pinned", "A pinned point is 126 cm away", **FLAG)
+        self.pin(lambda x, z: x < 0.11 and z > 2.39)
+        self.check("cloth_pinned", "It is pinned in only one place", **FLAG)
+
+    def test_a_flag_that_lies_on_its_side(self):
+        self.flag.rotation_euler.x = radians(90)
+        self.check("cloth_pinned", '"Flag" lies flat beside "Pole"', **FLAG)
+
+    # cloth_fine, collides
+
+    def test_enough_faces(self):
+        self.check("cloth_fine", name="Flag")
+        self.flag.scale = (2, 2, 2)
+        self.check("cloth_fine", name="Flag")
+        self.check("cloth_fine", "A face is 30 cm long", name="Flag", across=20)
+        self.flag.modifiers.new("Subdivision", "SUBSURF").levels = 2
+        self.check("cloth_fine", "A face is 30 cm long", name="Flag", across=20)  # it is after Cloth
+        self.flag.modifiers.move(1, 0)
+        self.check("cloth_fine", name="Flag", across=20)
+
+    def test_the_pole_stops_the_cloth(self):
+        self.check("collides", name="Pole")
+        self.pole.modifiers.clear()
+        self.check("collides", '"Pole" has no Collision', name="Pole")
+
+    # wind_blows
+
+    def test_the_wind_blows_along_the_flag(self):
+        self.check("wind_blows", **FLAG)
+        self.wind.rotation_euler.z = radians(60)
+        self.check("wind_blows", **FLAG)
+
+    def test_the_wind_blows_elsewhere(self):
+        for turn, says in ((90, 'across "Flag"'), (180, 'from the free end toward "Pole"')):
+            self.wind.rotation_euler.z = radians(turn)
+            self.check("wind_blows", f"The wind blows {says}", **FLAG)
+        self.wind.field.strength = -1500  # it blows against its arrow
+        self.check("wind_blows", **FLAG)
+
+    def test_no_wind(self):
+        self.wind.field.strength = 0
+        self.check("wind_blows", '"Wind" has the Strength 0', **FLAG)
+        bpy.data.objects.remove(self.wind)
+        self.check("wind_blows", "There is no Wind", **FLAG)
+
+    # still_mesh, still_carried, still_apart
+
+    def test_a_good_still_flag(self):
+        self.check("still_mesh", at_most=2000, **STILL)
+        self.check("still_carried", to="Pole", **STILL)
+        self.check("still_apart", to="Pole", **STILL)
+
+    def test_a_still_flag_that_no_game_can_use(self):
+        self.check("still_mesh", '"Flag Still" has 96 triangles', at_most=50, **STILL)
+        self.still.modifiers.new("Solidify", "SOLIDIFY")
+        self.check("still_mesh", '"Flag Still" still has the modifier Solidify', at_most=2000, **STILL)
+        self.still.modifiers.new("Cloth", "CLOTH")
+        self.check("still_mesh", '"Flag Still" is still a cloth that moves', at_most=2000, **STILL)
+
+    def test_a_still_flag_of_the_first_frame(self):
+        bpy.data.objects.remove(self.still)
+        sheet("Flag Still")
+        self.check("still_mesh", '"Flag Still" is flat, as "Flag" is in the first frame', at_most=2000, **STILL)
+        for rule in ("still_carried", "still_apart"):
+            self.check(rule, physics_rules.NO_STILL, to="Pole", **STILL)
+            self.assertTrue(physics_rules.nothing_moved_yet(bpy.context, {"rule": rule, "label": "", "hint": "", "to": "Pole", **STILL}))
+
+    def test_a_still_flag_that_hangs_down(self):
+        bpy.data.objects.remove(self.still)
+        sheet("Flag Still", wave=0.05, droop=0.7)
+        self.check("still_carried", '"Flag Still" hangs down beside "Pole"', to="Pole", **STILL)
+
+    def test_a_still_flag_in_the_pole(self):
+        self.still.location.x = -0.12
+        self.check("still_apart", '"Flag Still" goes through "Pole"', to="Pole", **STILL)
+        self.still.location.x = -0.05
+        self.check("still_apart", to="Pole", **STILL)

@@ -16,7 +16,7 @@ from .rules import RULES, Result, no_collection, no_file_to_judge, no_light, not
 # Every other key in a check is a keyword argument for its rule.
 NOT_ARGUMENTS = {"rule", "label", "hint"}
 # The checks that are about a name being there. Their hint says what to do when it is not.
-ABOUT_A_NAME = {"object_exists", "collection_exists", "light_exists", "armature_exists"}
+ABOUT_A_NAME = {"object_exists", "collection_exists", "light_exists", "armature_exists", "still_mesh"}
 
 
 def run_checks(context, lesson: dict) -> list[dict]:
