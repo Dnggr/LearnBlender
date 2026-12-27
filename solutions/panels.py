@@ -74,6 +74,13 @@ DRAWN_IN_C = {
         lambda out, mod: out.prop(mod, "vertex_group"),
         lambda out, mod: out.prop(mod, "strength"),
     ),
+    "SIMPLE_DEFORM": (
+        lambda out, mod: out.toggles(None, *_choices(mod, "deform_method")),
+        lambda out, mod: out.prop(mod, "angle" if mod.deform_method in ("TWIST", "BEND") else "factor"),
+        lambda out, mod: out.prop(mod, "origin"),
+        lambda out, mod: out.prop(mod, "deform_axis", text="Axis", expand=True),
+        lambda out, mod: _restrictions(out, mod),
+    ),
     "SOLIDIFY": (
         lambda out, mod: out.prop(mod, "solidify_mode"),
         lambda out, mod: out.prop(mod, "thickness"),
@@ -167,6 +174,7 @@ class Layout:
 
     def __init__(self, rows: list, outer: "Layout | None" = None, across: bool = False, heading: str = "", opened=()):
         self.rows, self._outer, self._across, self._heading, self._now, self._used = rows, outer, across, heading, None, False
+        self._beside = False
         self._opened = outer._opened if outer else opened
 
     def row(self, align=False, heading="", **_rest):
@@ -192,15 +200,20 @@ class Layout:
     def _add(self, label: str | None, **part):
         """One control: a row of its own, or more of the row that it stands in."""
         line = next((layout for layout in self._around() if layout._across), None)
-        # A column in a row: what it holds stands below each other. Only its first control can go on in the line of the row.
+        # A column in a row: what it holds stands below each other. Only its first control can go on in the line of the row,
+        # and then the ones below it are in the right half too, such as Max under Min.
         inner = list(itertools.takewhile(lambda layout: not layout._across, self._around()))
         if line and any(layout._used for layout in inner):
+            if label and any(layout._beside for layout in inner):
+                label, part["name"] = None, label
             line = None
         for layout in inner:
             layout._used = True
         while line and line._outer and line._outer._across:
             line = line._outer  # a row in a row goes on in the same line
         if line and line._now is not None:
+            for layout in inner:
+                layout._beside = True
             if label:
                 part["name"] = label
             if "buttons" in part and "buttons" in line._now:
@@ -459,6 +472,23 @@ def _ball(material) -> dict:
     return {"color": common.hex_of(color.default_value)} if color and not color.is_linked else {}
 
 
+# The panels inside a modifier that the step shows open.
+OPENED = set()
+
+
+def _restrictions(out, mod):
+    is_open = "Restrictions" in OPENED
+    out.header("Restrictions", inside=True, closed=not is_open)
+    if is_open:
+        low, high = mod.limits
+        out._add("Limits", number=f"{low:.2f}")
+        out._add(None, number=f"{high:.2f}")
+        # The axis itself can't be locked. Bend has no Lock.
+        if mod.deform_method != "BEND":
+            out.toggles("Lock", [axis for axis in "XYZ" if axis != mod.deform_axis], [getattr(mod, f"lock_{axis.lower()}") for axis in "XYZ" if axis != mod.deform_axis])
+        out.prop(mod, "vertex_group")
+
+
 def _draw(panel, seen, rows, method="draw", opened=(), **more):
     """Run one of a panel's own functions, with everything the panel has to help it."""
     helpers = {name: item for base in reversed(panel.__mro__) if base.__module__ != "builtins" for name, item in vars(base).items() if callable(item) or isinstance(item, (staticmethod, classmethod, str))}
@@ -660,6 +690,8 @@ def assert_panel(step: dict, what: str = "it", settings=None) -> int:
     said = step.get("panel")
     if said is None:
         return 0
+    OPENED.clear()
+    OPENED.update(row["header"] for row in said["rows"] if row.get("inside") and not row.get("closed"))
     if said["tab"] not in (*TABS, EXPORT_WINDOW):
         common.fail(f"{what} shows the tab {said['tab']}. Blender has {', '.join(TABS)}")
     if said["tab"] == "Data":

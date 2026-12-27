@@ -4,10 +4,14 @@ The first ones are about a wall with a real thickness, as Solidify makes it from
 so it does not matter whether the modifier is still there, was applied, or was never used. A straight line goes from
 each face into the wall and comes out on its other side: the way between is how thick the wall is there.
 
-The others are about a model in a lattice. They compare the mesh with the lattice in its old shape, and look at the bend
+Some are about a model in a lattice. They compare the mesh with the lattice in its old shape, and look at the bend
 in what is shown: the middle of the model at some heights is the line that must bend.
+
+Those that start with `limb` are about something long that stands on the floor and can bend as far as it likes, such as a
+horn. It is cut at even distances along its own surface, counted from its foot, so it does not matter which way it goes.
 """
 
+import heapq
 import math
 from statistics import median
 from typing import NamedTuple
@@ -394,7 +398,173 @@ def foot_flat(context, name: str, tolerance: float = 0.02) -> Result:
     foot = [point for point in points if point.z < low + tolerance]
     wide = max(max(point[axis] for point in foot) - min(point[axis] for point in foot) for axis in range(2))
     if wide < 0.6 * line[0][1]:
-        return Fault(f'"{name}" stands on an edge, because its foot is tilted', place)
+        return Fault(f'"{name}" touches the floor with only a small part of its foot, so the foot is tilted or round', place)
+    return OK
+
+
+class _Cut(NamedTuple):
+    """Where a limb is cut: the middle, and how thick it is there."""
+
+    middle: Vector
+    thick: float
+
+
+def _ways(points: list, faces: list, start: set) -> list[float]:
+    """How far each point is from the nearest one of `start`, along the edges. What is not joined to them is endlessly far."""
+    beside: list[set] = [set() for _point in points]
+    for face in faces:
+        for one, two in zip(face, [*face[1:], face[0]]):
+            beside[one].add(two)
+            beside[two].add(one)
+    far = [math.inf] * len(points)
+    queue = [(0.0, vert) for vert in start]
+    for vert in start:
+        far[vert] = 0.0
+    while queue:
+        way, vert = heapq.heappop(queue)
+        if way > far[vert]:
+            continue
+        for other in beside[vert]:
+            longer = way + (points[other] - points[vert]).length
+            if longer < far[other]:
+                far[other] = longer
+                heapq.heappush(queue, (longer, other))
+    return far
+
+
+def _foot(points: list, faces: list, low: set) -> set:
+    """The widest patch of the points that touch the floor. The tip of a limb that bends down again can touch it too."""
+    patch = {vert: vert for vert in low}
+
+    def home(vert):
+        while patch[vert] != vert:
+            vert = patch[vert]
+        return vert
+
+    for face in faces:
+        touching = [vert for vert in face if vert in low]
+        for vert in touching[1:]:
+            patch[home(vert)] = home(touching[0])
+    patches: dict[int, set] = {}
+    for vert in low:
+        patches.setdefault(home(vert), set()).add(vert)
+
+    def wide(verts):
+        return max((points[one] - points[two]).length for one in list(verts)[:1] for two in verts)
+
+    return max(patches.values(), key=wide)
+
+
+def _cuts(points: list, faces: list, far: list[float], back: list[float]) -> tuple[list[_Cut], dict]:
+    """The cuts at 5, 15, 25 ... 95% of the way from the foot to the tip, and the share of the way at each point."""
+    share = {vert: far[vert] / ((far[vert] + back[vert]) or 1) for face in faces for vert in face}
+    edges = {tuple(sorted(pair)) for face in faces for pair in zip(face, [*face[1:], face[0]])}
+    cuts = []
+    for number in range(10):
+        at = 0.05 + 0.1 * number
+        cut = []
+        for one, two in edges:
+            if share[one] > share[two]:
+                one, two = two, one
+            if share[one] < at <= share[two]:
+                cut.append(points[one].lerp(points[two], (at - share[one]) / (share[two] - share[one])))
+        middle = sum(cut, Vector()) / len(cut)
+        cuts.append(_Cut(middle, 2 * sum((point - middle).length for point in cut) / len(cut)))
+    return cuts, share
+
+
+@kept
+def _limb(context, name: str) -> tuple[list[_Cut], float, float, Result | None]:
+    """The cuts at 5, 15, 25 ... 95% of a limb, how long it is, the longest part of it without a loop, and a failure."""
+    points, faces, _tree_of, _open, failure = _tree(context, name)
+    if failure:
+        return [], 0, 0, failure
+    place = objects_at(context.scene.objects[name])
+    low = _heights(points)[0]
+    used = {vert for face in faces for vert in face}
+    foot = _foot(points, faces, {vert for vert in used if points[vert].z < low + 0.01})
+    far = _ways(points, faces, foot)
+    reached = [far[vert] for vert in used if far[vert] < math.inf]
+    if len(reached) < len(used):
+        return [], 0, 0, Fault(f'"{name}" has parts that are not joined', place)
+    long = max(reached)
+    if long < 0.02:
+        return [], 0, 0, Fault(f'"{name}" is flat', place)
+    # On the inside of a bend the way from the foot is shorter, and so is the way on to the tip. The share of the two
+    # together is the same all around, so a cut at one share goes straight across.
+    tip = max(used, key=lambda vert: far[vert])
+    # The end can be a flat face. All of it is the tip, and not only the point that is farthest from the foot. Which way
+    # the end looks gets clearer each time.
+    first = points[next(iter(foot))]
+    wide = max((points[vert] - first).length for vert in foot)
+    end = {vert for vert in used if far[vert] > 0.6 * long and (points[vert] - points[tip]).length <= wide}
+    for _time in range(3):
+        cuts, _share = _cuts(points, faces, far, _ways(points, faces, end))
+        before, last = ((cuts[at].middle - cuts[at - 1].middle).normalized() for at in (-2, -1))
+        ahead = (2 * last - before).normalized()  # it goes on bending up to its end
+        end = {tip} | {vert for vert in used if far[vert] > 0.6 * long and (points[vert] - points[tip]).dot(ahead) > -0.03 * long}
+    cuts, share = _cuts(points, faces, far, _ways(points, faces, end))
+    levels = sorted({0.0, 1.0, *share.values()})
+    step = max(high - low for low, high in zip(levels, levels[1:]))
+    return cuts, long, step, None
+
+
+def limb_slim(context, name: str, times: float = 3.0) -> Result:
+    """The limb is at least so many times as long as its foot is thick."""
+    cuts, long, _step, failure = _limb(context, name)
+    if failure:
+        return failure
+    if long >= times * cuts[0].thick:
+        return OK
+    return Fault(f'"{name}" is only {long / max(cuts[0].thick, 1e-6):.1f} times as long as its foot is thick', objects_at(context.scene.objects[name]))
+
+
+def limb_tapers(context, name: str, share: float = 0.5) -> Result:
+    """It gets thinner from the foot to the tip. Near the tip it has at most this share of the thickness of its foot."""
+    cuts, _long, _step, failure = _limb(context, name)
+    if failure:
+        return failure
+    place, foot, tip = objects_at(context.scene.objects[name]), cuts[0].thick, cuts[-1].thick
+    if tip > share * foot:
+        return Fault(f'The tip of "{name}" is {_cm(tip)} thick and its foot {_cm(foot)}, so it hardly gets thinner', place)
+    if any(after.thick > 1.2 * min(before.thick for before in cuts[:number]) for number, after in enumerate(cuts) if number):
+        return Fault(f'"{name}" gets thicker again on its way to the tip', place)
+    return OK
+
+
+def limb_bends(context, name: str, low: float, high: float) -> Result:
+    """From the foot to the tip it turns by `low` to `high` degrees, all to one side."""
+    cuts, _long, _step, failure = _limb(context, name)
+    if failure:
+        return failure
+    ways = [after.middle - before.middle for before, after in zip(cuts, cuts[1:])]
+    place = objects_at(context.scene.objects[name])
+    if any(way.length < 1e-6 for way in ways):
+        return Fault(f'"{name}" is squashed at one place', place)
+    turns = [one.angle(two) for one, two in zip(ways, ways[1:])]
+    around = [one.cross(two) for one, two in zip(ways, ways[1:])]
+    whole = sum(around, Vector())
+    # The cuts see only 80% of the way.
+    turn = math.degrees(sum(angle if axis.dot(whole) >= 0 else -angle for angle, axis in zip(turns, around))) / 0.8
+    if turn < low:
+        return Fault(f'"{name}" bends by only {turn:.0f} degrees' if turn > 5 else f'"{name}" is still straight', place)
+    if turn > high:
+        return Fault(f'"{name}" bends by {turn:.0f} degrees, which is too far', place)
+    return OK
+
+
+def limb_smooth(context, name: str, parts: int = 6, sharpest: float = 50.0) -> Result:
+    """It has at least so many parts with loops between them, and no kink."""
+    cuts, _long, step, failure = _limb(context, name)
+    if failure:
+        return failure
+    place = objects_at(context.scene.objects[name])
+    if step > 1.2 / parts:
+        return Fault(f'A part of "{name}" is {step * 100:.0f}% of its length without a loop in between, so it can\'t bend there', place)
+    ways = [after.middle - before.middle for before, after in zip(cuts, cuts[1:])]
+    kink = max((math.degrees(one.angle(two, 0)) for one, two in zip(ways, ways[1:])), default=0)
+    if kink > sharpest:
+        return Fault(f'"{name}" has a sharp kink of {kink:.0f} degrees', place)
     return OK
 
 
@@ -410,5 +580,9 @@ MODIFIER_RULES = {
     "model_bent": model_bent,
     "bend_soft": bend_soft,
     "foot_flat": foot_flat,
+    "limb_slim": limb_slim,
+    "limb_tapers": limb_tapers,
+    "limb_bends": limb_bends,
+    "limb_smooth": limb_smooth,
 }
 rules.RULES |= MODIFIER_RULES
