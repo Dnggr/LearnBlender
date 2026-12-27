@@ -1,0 +1,389 @@
+{
+  "id": "12-04-smoke-and-fire",
+  "level": 12,
+  "order": 4,
+  "title": "Smoke and fire: light a brazier",
+  "manual": "https://docs.blender.org/manual/en/5.2/physics/fluid/type/domain/settings.html",
+  "why": "Fire has no surface, so you can't model it. Blender works it out as a cloud of small cells, and a material makes it glow. A game engine can't take this cloud: you give it pictures or a video. But a brazier that really burns makes a night scene.",
+  "goal": {
+    "model": "cold",
+    "caption": "Flames and smoke rise from the iron brazier, in a picture that you rendered.",
+    "render": { "file": "fire.webp", "label": "An iron brazier at night. Orange flames rise from it and turn into gray smoke" }
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Open a new file. Click the cube and press Delete, but keep the camera and the light. Press N, click the tab Blearn, pick this lesson and load the starter file. In the Outliner, click Logs and Ctrl + click Stones: they are for the exercise. Hold the mouse over the viewport and press Delete.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "cold",
+      "mode": "object",
+      "closeup": ["brazier"]
+    },
+    {
+      "id": "s2",
+      "text": "Save now, with Ctrl + S. Click the folder icon with the plus, name the new folder fire, press Enter and double-click it. Save the file as fire.blend. The frames of the fire and your picture go in there too. Stuck? Lesson 1-05.",
+      "key": "Ctrl + S",
+      "menu": "File > Save",
+      "model": "cold",
+      "mode": "object",
+      "closeup": ["brazier"]
+    },
+    {
+      "id": "s3",
+      "text": "Over the viewport, press Shift + A and choose Mesh > UV Sphere. Open Add UV Sphere at the bottom left. Click the middle of each number and type:\n- Radius: 0.25\n- Location: X 0, Y 0, Z 1\nThe ball lies in the bowl. With the mouse over the viewport, press F2 and name it Coals.",
+      "key": "Shift + A",
+      "menu": "Add > Mesh > UV Sphere",
+      "model": "coals",
+      "mode": "object",
+      "closeup": ["brazier", "ball"],
+      "select": ["ball"],
+      "active": "ball"
+    },
+    {
+      "id": "s4",
+      "text": "In the Properties editor, click the Physics tab, and then Fluid. Set Type to Flow. Set Flow Type to Fire + Smoke, and Flow Behavior to Inflow. Now the coals burn in every frame. With Geometry, they would give one puff at the first frame. Stuck? Lesson 12-03.",
+      "menu": "Physics tab > Fluid > Type > Flow",
+      "model": "coals",
+      "mode": "object",
+      "closeup": ["brazier", "ball"],
+      "select": ["ball"],
+      "active": "ball",
+      "panel": {
+        "tab": "Physics",
+        "rows": [
+          { "header": "Fluid" },
+          { "label": "Type", "menu": "Flow", "point": true },
+          { "header": "Settings", "inside": true },
+          { "label": "Flow Type", "menu": "Fire + Smoke", "point": true },
+          { "label": "Flow Behavior", "menu": "Inflow", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "text": "Hold the mouse over the viewport, press Shift + A and choose Mesh > Cube. Press F2 and name it Domain. In the sidebar, click the tab Item and set:\n- Location: X 0, Y 0, Z 2.5\n- Dimensions: X 1.6, Y 1.6, Z 3.6\nFire goes up, so the box is tall. The foot of the brazier may stick out: it takes no part.",
+      "key": "Shift + A",
+      "menu": "Add > Mesh > Cube",
+      "model": "box",
+      "mode": "object",
+      "closeup": ["brazier", "domain"],
+      "select": ["domain"],
+      "active": "domain"
+    },
+    {
+      "id": "s6",
+      "text": "In the Physics tab, click Fluid and set Type to Domain. Leave Domain Type at Gas: smoke and fire are both gas. Set Resolution Divisions to 64. That cuts the height into 64 cells of less than 6 cm. More cells give finer flames, and a longer wait.",
+      "menu": "Physics tab > Fluid > Type > Domain",
+      "model": "lines",
+      "mode": "object",
+      "closeup": ["brazier", "domain"],
+      "select": ["domain"],
+      "active": "domain",
+      "panel": {
+        "tab": "Physics",
+        "rows": [
+          { "header": "Fluid" },
+          { "label": "Type", "menu": "Domain", "point": true },
+          { "header": "Settings", "inside": true },
+          { "label": "Domain Type", "menu": "Gas" },
+          { "label": "Resolution Divisions", "number": "64", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s7",
+      "text": "Without help, smoke stays for ever and fills the box. Hold the mouse over the tab and roll the wheel down to the panel Gas. Tick Dissolve. Open it with its small arrow and set Time to 20. Now smoke fades away in about 20 frames.",
+      "menu": "Physics tab > Fluid > Gas > Dissolve",
+      "model": "lines",
+      "mode": "object",
+      "closeup": ["brazier", "domain"],
+      "select": ["domain"],
+      "active": "domain",
+      "panel": {
+        "tab": "Physics",
+        "rows": [
+          { "header": "Gas", "inside": true },
+          { "more": true },
+          { "header": "Dissolve", "inside": true, "tick": true, "point": true },
+          { "label": "Time", "number": "20", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s8",
+      "text": "Roll on to the panel Cache. Set End to 60 and Type to All. The field above them must begin with //cache, which means: in the folder of your .blend. Does it begin with something else? Click it, press Ctrl + A, type //cache and press Enter.",
+      "menu": "Physics tab > Fluid > Cache > Type > All",
+      "model": "lines",
+      "mode": "object",
+      "closeup": ["brazier", "domain"],
+      "select": ["domain"],
+      "active": "domain",
+      "panel": {
+        "tab": "Physics",
+        "rows": [
+          { "header": "Cache", "inside": true },
+          { "more": true },
+          { "label": "Frame Start", "number": "1" },
+          { "label": "End", "number": "60", "point": true },
+          { "more": true },
+          { "label": "Type", "menu": "All", "point": true },
+          { "more": true },
+          { "button": "Bake All" },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s9",
+      "text": "Hold the mouse over the viewport and press Ctrl + S. Then click Bake All. The bar at the bottom shows how far it is. It takes about half a minute, and longer on an old PC. To change a setting later, click Free All first.",
+      "menu": "Physics tab > Fluid > Cache > Bake All",
+      "model": "lines",
+      "mode": "object",
+      "closeup": ["brazier", "domain"],
+      "select": ["domain"],
+      "active": "domain",
+      "panel": {
+        "tab": "Physics",
+        "before": true,
+        "rows": [
+          { "label": "Type", "menu": "All" },
+          { "tick": false, "name": "Resumable" },
+          { "button": "Bake All", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s10",
+      "text": "In the Timeline, set End to 60. Hold the mouse over the viewport, press Shift + Left Arrow and then Space. It burns! This is the quick look of Solid view: yellow for fire, gray for smoke. Press Space to stop, and Shift + Right Arrow to jump to frame 60.",
+      "key": "Space",
+      "model": "lines",
+      "mode": "object",
+      "closeup": ["brazier", "domain"],
+      "select": ["domain"],
+      "active": "domain",
+      "timeline": { "frame": 60, "start": 1, "end": 60, "keys": [] },
+      "render": { "file": "solid.webp", "label": "The brazier in Solid view, all gray. Yellow flames and dark smoke rise from it" }
+    },
+    {
+      "id": "s11",
+      "text": "Hold the mouse over the viewport, press Z and choose Rendered. The fire is gone! A render shows what a material tells it, and the box has none. For fire, always look in Rendered: Material Preview doesn't show it.",
+      "key": "Z",
+      "menu": "Viewport Shading > Rendered",
+      "model": "lines",
+      "mode": "object",
+      "closeup": ["brazier", "domain"],
+      "select": ["domain"],
+      "active": "domain"
+    },
+    {
+      "id": "s12",
+      "text": "Fire looks best in the dark. In the World tab, the red globe, set Strength under Surface to 0. Now it is night, and only the light of the new file is left. Stuck? Lesson 4-01.",
+      "menu": "World tab > Surface > Strength",
+      "model": "lines",
+      "mode": "object",
+      "closeup": ["brazier", "domain"],
+      "select": ["domain"],
+      "active": "domain",
+      "panel": {
+        "tab": "World",
+        "rows": [
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Strength", "number": "0.000", "point": true }
+        ]
+      }
+    },
+    {
+      "id": "s13",
+      "text": "The gray ball sits in the bowl, and your picture must not show it. In the Outliner, click the eye and the small camera beside Coals. It still burns, but nobody sees it.",
+      "menu": "Outliner > eye and camera",
+      "model": "frame",
+      "mode": "object",
+      "closeup": ["brazier", "domain"],
+      "select": ["domain"],
+      "active": "domain"
+    },
+    {
+      "id": "s14",
+      "text": "The box is still selected. In the Material tab, click New. A new material is a skin around the box, and that would hide the fire. Under Surface, click Principled BSDF and choose Remove, at the top right of the list. Not there? Roll the wheel up over the list.",
+      "menu": "Material tab > Surface > Remove",
+      "model": "frame",
+      "mode": "object",
+      "closeup": ["brazier", "domain"],
+      "select": ["domain"],
+      "active": "domain",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "header": "Surface" },
+          { "label": "Surface", "node": "None", "point": true }
+        ]
+      }
+    },
+    {
+      "id": "s15",
+      "text": "Below Surface, open the panel Volume with its small arrow. Click None and choose Principled Volume. A volume fills the inside of the box, and this one knows the smoke of your bake. Set Density to 5, and the smoke gets thicker.",
+      "menu": "Material tab > Volume > Principled Volume",
+      "model": "frame",
+      "mode": "object",
+      "closeup": ["brazier", "domain"],
+      "select": ["domain"],
+      "active": "domain",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "header": "Volume" },
+          { "label": "Volume", "node": "Principled Volume", "point": true },
+          { "more": true },
+          { "label": "Density", "number": "5.000", "point": true },
+          { "more": true }
+        ]
+      },
+      "render": { "file": "smoke.webp", "label": "The brazier at night with gray smoke over it. No flame glows yet" }
+    },
+    {
+      "id": "s16",
+      "text": "There is smoke, but no glow. In the same panel, set Blackbody Intensity to 1. Now each cell glows like real fire: orange where it is cool, and nearly white where it is hot. Your flames have another shape than the picture. That is normal.",
+      "menu": "Material tab > Volume > Blackbody Intensity",
+      "model": "frame",
+      "mode": "object",
+      "closeup": ["brazier", "domain"],
+      "select": ["domain"],
+      "active": "domain",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "header": "Volume" },
+          { "label": "Volume", "node": "Principled Volume" },
+          { "more": true },
+          { "label": "Density", "number": "5.000" },
+          { "more": true },
+          { "label": "Blackbody Intensity", "number": "1.000", "point": true },
+          { "more": true }
+        ]
+      },
+      "render": { "file": "fire.webp", "label": "The brazier at night. Orange flames rise from it and turn into gray smoke" }
+    },
+    {
+      "id": "s17",
+      "text": "Turn the view until you see the whole brazier, with room for the smoke above it. Then press Ctrl + Alt + Numpad 0: the camera jumps there. No numpad? Choose View > Align View > Align Active Camera to View. Stuck? Lesson 4-02.",
+      "key": "Ctrl + Alt + Numpad 0",
+      "menu": "View > Align View > Align Active Camera to View",
+      "model": "cold",
+      "mode": "object",
+      "closeup": ["brazier"]
+    },
+    {
+      "id": "s18",
+      "text": "Press F12. A window opens, and the picture appears in it. In that window, choose Image > Save As. Go to your folder fire, name it fire.png and click Save As Image. Is there no fire in it? Look at the frame: at frame 1 almost nothing burns yet.",
+      "key": "F12",
+      "menu": "Render > Render Image",
+      "model": "cold",
+      "mode": "object",
+      "closeup": ["brazier"],
+      "render": { "file": "fire.webp", "label": "The brazier at night. Orange flames rise from it and turn into gray smoke" }
+    },
+    {
+      "id": "s19",
+      "text": "A game can't use this cloud. Your engine gets fire only as pictures or a video. Often it is one image with many small frames, shown on flat faces that always turn to the camera. So render frames 1 to 60 as in lesson 10-06, and you have the pictures for it.",
+      "model": "cold",
+      "mode": "object",
+      "closeup": ["brazier"]
+    },
+    {
+      "id": "s20",
+      "text": "Close the window with the picture. Over the viewport, press Ctrl + S. The folder that begins with cache_fluid has 20 to 40 MB. Keep it beside the .blend, or the fire is gone. No longer need it? Click Domain in the Outliner, then Free All in the panel Cache.",
+      "key": "Ctrl + S",
+      "menu": "File > Save",
+      "model": "cold",
+      "mode": "object",
+      "closeup": ["brazier"]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "brazier",
+      "label": "Brazier",
+      "at": [0, -0.35, 0.87],
+      "also": [[0, -0.102, 0.4]],
+      "models": ["cold", "coals", "lines", "frame"],
+      "faces": ["brazier"],
+      "step": "s5",
+      "menu": "Physics tab > Fluid",
+      "how": "It has no fluid settings. Fire rises away from it, so nothing has to be stopped. A roof over the fire would need Type Effector."
+    },
+    {
+      "id": "ball",
+      "label": "Flow",
+      "at": [0, 0, 1.25],
+      "also": [[0, -0.228, 1.05]],
+      "models": ["coals", "lines"],
+      "faces": ["ball"],
+      "step": "s4",
+      "key": "Shift + A",
+      "menu": "Physics tab > Fluid > Type > Flow",
+      "how": "The coals. Flow Type Fire + Smoke makes them burn, and Inflow keeps them burning in every frame.",
+      "make": [
+        { "text": "A ball that lies in the bowl.", "keys": ["Shift", "A"], "model": "coals", "mode": "object", "select": ["ball"], "active": "ball", "main": true }
+      ]
+    },
+    {
+      "id": "domain",
+      "label": "Domain",
+      "at": [0, -0.8, 2.5],
+      "also": [[0.8, 0, 2.5], [0, 0, 4.3]],
+      "models": ["box"],
+      "faces": ["domain"],
+      "step": "s5",
+      "key": "Shift + A",
+      "menu": "Physics tab > Fluid > Type > Domain",
+      "how": "Smoke and fire exist only in this box. It is tall, because fire goes up. Its material makes them visible.",
+      "from": "s4",
+      "make": [
+        { "text": "A tall cube over the bowl.", "keys": ["Shift", "A"], "model": "box", "mode": "object", "select": ["domain"], "active": "domain", "main": true },
+        { "text": "Type: Domain. Only its lines are left.", "model": "lines", "mode": "object" }
+      ]
+    }
+  ],
+  "mistakes": [
+    { "problem": "The fire is in Solid view, but not in the picture.", "fix": "Look at the material of the box. Surface must be None, Volume must be Principled Volume, and Blackbody Intensity 1. Then render again with F12." },
+    { "problem": "A gray box stands in the picture.", "fix": "The material still has a surface. In the Material tab, click the field beside Surface and choose Remove." },
+    { "problem": "Smoke comes, but no flames.", "fix": "Flow Type of the ball is Smoke. Click the box, then Free All. Click the ball, set Flow Type to Fire + Smoke, and bake again." },
+    { "problem": "The smoke stops at a flat lid.", "fix": "It reached the top of the box. Click Free All, make the box taller, or give Dissolve a smaller Time. Then bake again." },
+    { "problem": "All settings of the box are gray.", "fix": "They fit the saved frames, so they are locked. Click Free All in the panel Cache, change them, and bake again." },
+    { "problem": "The fire is gone after you moved the .blend.", "fix": "The frames are in the folder that begins with cache_fluid. Put it back beside the .blend, or bake again." }
+  ],
+  "exercise": "Light a campfire. Start with a new file and the starter file, and delete the brazier. Save it in a new folder of its own.\n- Fire and smoke come from the middle of the logs, all the time.\n- The box goes around the logs. At the last frame, the flames touch no wall of it.\n- The smoke fades away.\n- The simulation has 40 to 150 frames and 48 to 128 divisions, and is baked in the folder of your .blend.\n- A picture with the fire lies in the same folder, as a .png.\nThen check.",
+  "exerciseModel": "own",
+  "exerciseRender": { "file": "own.webp", "label": "A campfire at night. Flames rise from five logs in a ring of stones" },
+  "checks": [
+    { "rule": "fluid_domain", "label": "One gas domain is around the logs", "kind": "GAS", "holds": ["Logs"], "hint": "Add a cube around the logs, and make it tall. In the Physics tab: Fluid, Type Domain, Domain Type Gas." },
+    { "rule": "fluid_flow", "label": "Something in the box gives fire and smoke all the time", "kind": "GAS", "types": ["BOTH"], "behaviors": ["INFLOW"], "hint": "Click the ball between the logs. Type Flow, Flow Type Fire + Smoke, Flow Behavior Inflow. Then bake again." },
+    { "rule": "fluid_size", "label": "It has 48 to 128 divisions and 40 to 150 frames", "divisions": [48, 128], "frames": [40, 150], "hint": "Click the domain. Resolution Divisions is at the top of its panel. Frame Start and End are in the panel Cache. If they are gray, click Free All first." },
+    { "rule": "gas_dissolves", "label": "The smoke fades away", "most": 60, "hint": "Click the domain. In the panel Gas, tick Dissolve and set Time to 20. If it is gray, click Free All first." },
+    { "rule": "fluid_baked", "label": "The fire is baked, in the folder of your .blend", "hint": "Save the .blend first. In the panel Cache of the domain, the path begins with //. Set Type to All and click Bake All." },
+    { "rule": "gas_burns", "label": "At the last frame the logs burn, and the flames touch no wall", "name": "Logs", "hint": "The ball belongs in the middle of the logs, and the box needs room at the sides and above. Click Free All, change them, and bake again." },
+    { "rule": "fire_look", "label": "The material of the box shows smoke and fire", "hint": "Click the domain. In the Material tab, Surface is None and Volume is Principled Volume. Density is more than 0, and Blackbody Intensity is 1." },
+    { "rule": "picture_burns", "label": "A picture with the fire lies beside the file", "hint": "Jump to the last frame and press F12. In the window with the picture, choose Image > Save As, go to the folder of your .blend and save it as a .png." }
+  ],
+  "hints": [
+    "It is the same as the brazier: a ball that burns, a tall box around it, and a material for the box. The place is different. Look at the logs from above, with Numpad 7, to find their middle. No numpad? Click the Z in the circle of axes at the top right.",
+    "The ball is smaller than the pile, and hangs in its middle, a little above the ground. The box starts just below the ground, so that the logs are inside. It must be wide enough for flames that lean to one side, and about six times as tall as the logs. Render at the last frame, with Strength of the World at 0.",
+    "UV Sphere: Radius 0.25, Location X 3, Y 0, Z 0.3. Flow, Fire + Smoke, Inflow. Cube: Location X 3, Y 0, Z 1.75, Dimensions X 2, Y 2, Z 3.6. Domain, Gas, 64 divisions, Dissolve with Time 20. Cache: End 60, Type All, Bake All. Material of the cube: Surface Remove, Volume Principled Volume, Density 5, Blackbody Intensity 1."
+  ],
+  "cards": [
+    { "q": "Which Domain Type is for smoke and fire?", "a": "Gas. Liquid is for water" },
+    { "q": "What gives flames together with smoke?", "a": "Flow Type: Fire + Smoke, on the object that burns" },
+    { "q": "How do you keep smoke from filling the whole box?", "a": "Panel Gas > Dissolve. Time is how many frames the smoke lasts" },
+    { "q": "The fire is in Solid view, but not in the render. Why?", "a": "The box has no volume material. Remove Surface, and set Volume to Principled Volume" },
+    { "q": "Which number makes the flames glow?", "a": "Blackbody Intensity, in the Principled Volume" },
+    { "q": "What gives finer flames?", "a": "A higher number at Resolution Divisions. The bake takes longer" },
+    { "q": "How does fire get into a game engine?", "a": "As pictures or a video on flat faces. The engine can't use the simulation" }
+  ]
+}

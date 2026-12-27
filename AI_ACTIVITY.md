@@ -748,3 +748,9 @@ Tested:
 - The first visit to a lesson no longer freezes: the 3D view prepared patterns that most lessons don't have.
 - The 3D view now gets ready beside the page, so the page can be used at once and the first animation does not stutter.
 - The owner wants the site online: a push to `main` now deploys it, and the extension sends results to its address.
+- Level 13 has begun: lesson 13-01 teaches drawing with Grease Pencil (an emblem with layers, ink and colors), and lesson 13-02 teaches a drawing that moves (a sword slash in six drawings). The extension checks both, and the lesson page can show the layer list and Draw Mode.
+- Level 11 has begun: lesson 11-01 teaches Solidify (armor from a thin sheet), and lesson 11-02 teaches the Lattice (a straight tower turns crooked). The site and the extension know 13 levels now.
+- Level 12 has begun: lesson 12-01 teaches Rigid Body (a ball knocks down a wall, then keyframes for a game), and lesson 12-02 teaches Cloth (a cape on the fighter). The checks never play a simulation: they read what is saved.
+- A new page lists all modifiers of Blender with one line each. The number beside a modifier opens the lesson that teaches it, and the others link to Blender's manual. A test compares the names with Blender.
+- Lesson 12-03 teaches liquid (water runs into a fountain), and lesson 12-04 teaches smoke and fire (a burning brazier). Both are baked in the folder of the learner's file, and the extension reads the saved frames.
+- Lesson 11-03 teaches Simple Deform (a twisted post and a bent arch), and lesson 13-03 teaches Line Art (comic lines that Blender draws by itself). 81 lessons exist now.

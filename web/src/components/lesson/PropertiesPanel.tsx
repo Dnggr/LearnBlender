@@ -1,8 +1,11 @@
 import type { PanelPicture, PanelRow } from "@/lib/lessons";
 import { BEFORE, captionInWords, EXPORT, panelInWords } from "@/lib/spoken";
 import { DOTS } from "./NodeStrip";
+import { CLOSED_EYE, EYE } from "./Outliner";
 
-/** The picture on a tab, on a square of 16. */
+/** The sign of a vertex group: some points, and one of them larger. */
+const GROUP = <path d="M4 4h.01M8 4h.01M12 4h.01M4 8h.01M12 8h.01M4 12h.01M8 12h.01M12 12h.01M7.4 8a.6.6 0 1 0 1.2 0 .6.6 0 1 0-1.2 0" />;
+
 const TABS: Record<Exclude<PanelPicture["tab"], "Data">, React.ReactNode> = {
   Modifiers: <path d="M13.6 4.6l-2.3 2.3-2.2-2.2 2.3-2.3a3.6 3.6 0 0 0-4.7 4.6L2.4 11.3a1.6 1.6 0 0 0 2.3 2.3L9 9.3a3.6 3.6 0 0 0 4.6-4.7z" />,
   Bone: <path d="M4.7 9.4l4.7-4.7a2 2 0 1 1 3.2-1.3 2 2 0 1 1-1.3 3.2l-4.7 4.7a2 2 0 1 1-3.2 1.3 2 2 0 1 1 1.3-3.2z" />,
@@ -15,6 +18,10 @@ const TABS: Record<Exclude<PanelPicture["tab"], "Data">, React.ReactNode> = {
   // a ball of which one quarter is dark
   Material: <><path d="M8 2.2a5.8 5.8 0 1 1 0 11.6A5.8 5.8 0 0 1 8 2.2z" /><path d="M8 8V2.2A5.8 5.8 0 0 1 13.8 8zM8 8v5.8A5.8 5.8 0 0 1 2.2 8z" fill="currentColor" /></>,
   Object: <path d="M3.5 5v7.5H11V5zM3.5 5L6 2.8h6.5V10L11 12.5M11 5l1.5-2.2" />,
+  // a small body on its way around a point
+  Physics: <><path d="M8 2.4a5.6 5.6 0 1 1-5.4 4.1" /><path d="M8 6.4a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z" fill="currentColor" /><path d="M4 3.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z" /></>,
+  // a cone, a ball and a light
+  Scene: <path d="M5.6 3.4L2.4 12h6.4zM11 8.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM11.6 2.6v2.6M10.3 3.9h2.6" />,
   "Export FBX": <path d="M3 8.5v5h9v-5M7.5 10.5V2.5M4.5 5.5l3-3 3 3" />,
 };
 /** The Data tab has another picture for each kind of object. */
@@ -27,6 +34,8 @@ const DATA: Record<NonNullable<PanelPicture["kind"]>, React.ReactNode> = {
   curve: <path d="M3.2 12.6C3.2 5.5 12.8 12 12.8 4.2M2.2 11.6h2v2h-2zM11.8 2.4h2v2h-2z" />,
   // an empty that shows a picture, as a reference picture does
   image: <path d="M2.5 3h11v10h-11zM2.5 11l3.2-3.6 2.6 2.8 1.9-1.7 3.3 3.2M10.4 5.8v.1" />,
+  // a pencil line with a point at each end
+  greasepencil: <path d="M2.4 11.6h2v2h-2zM4.4 12.6c4.6 0 5-2.6 2.2-3.6S5.4 3.6 9 4.4s1 4.8 3 4.2M11.6 2.4h2v2h-2z" />,
   mesh: <path d="M8 3.5L2.8 12.5h10.4zM8 2.2v2.6M1.6 12.5h2.6M11.8 12.5h2.6" />,
 };
 const OBJECT = <path d="M3 3h10v10H3z" />;
@@ -125,6 +134,7 @@ function Controls({ row }: { row: PanelRow }) {
       {row.node !== undefined && <span className={FIELD}><span className="truncate">{row.node}</span></span>}
       {row.object !== undefined && <span className={FIELD}><Mark>{OBJECT}</Mark><span className="truncate">{row.object}</span></span>}
       {row.bone !== undefined && <span className={FIELD}><Mark>{TABS.Bone}</Mark><span className="truncate">{row.bone}</span></span>}
+      {row.group !== undefined && <span className={FIELD}><Mark>{GROUP}</Mark><span className="truncate">{row.group}</span></span>}
     </>
   );
 }
@@ -160,6 +170,31 @@ function Slots({ row }: { row: PanelRow }) {
         <span className={pointsAt(row, "minus") ? `text-fg ${partRing(true)}` : ""}><Mark>{MINUS}</Mark></span>
         <span><Mark>{DOWN}</Mark></span>
         {slots.length > 1 && <span><Mark>{UP}</Mark><Mark>{DOWN}</Mark></span>}
+      </div>
+    </div>
+  );
+}
+
+/** The layers of a drawing: the upper ones lie in front. Behind each name, Blender has more signs than the eye. */
+function Layers({ row }: { row: PanelRow }) {
+  const button = (part: string, sign: React.ReactNode) => <span className={pointsAt(row, part) ? `text-fg ${partRing(true)}` : ""}><Mark>{sign}</Mark></span>;
+  return (
+    <div className="flex gap-1.5 px-3 py-0.5">
+      <div className="min-w-0 flex-1 rounded-[3px] bg-field p-0.5" style={{ height: 104 }}>
+        {row.layers?.map(({ name, hidden }, i) => (
+          <div key={name} className={`flex h-5 items-center gap-1.5 rounded-[2px] px-1 ${i === row.chosen ? "bg-white/20 text-white" : hidden ? "text-muted" : ""}`}>
+            <span className={`truncate px-0.5 ${partRing(pointsAt(row, name))}`}>{name}</span>
+            <span className="ml-auto text-muted">…</span>
+            <span className={partRing(pointsAt(row, `the eye of ${name}`))}><Mark>{hidden ? CLOSED_EYE : EYE}</Mark></span>
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-col gap-0.5 text-muted">
+        {button("plus", PLUS)}
+        {button("minus", MINUS)}
+        <span><Mark>{DOWN}</Mark></span>
+        {button("up", UP)}
+        {button("down", DOWN)}
       </div>
     </div>
   );
@@ -217,12 +252,13 @@ function ActionRow({ row }: { row: PanelRow }) {
 
 /** The dot of an input in a material has the color of what goes in. */
 function Dot({ row }: { row: PanelRow }) {
-  const color = row.label === "Surface" ? DOTS.shader : row.number === undefined ? DOTS.color : DOTS.value;
+  const color = row.label === "Surface" || row.label === "Volume" ? DOTS.shader : row.number === undefined ? DOTS.color : DOTS.value;
   return <span className={`grid size-4 shrink-0 place-items-center ${partRing(pointsAt(row, "dot"))}`}><span className="size-2 rounded-full" style={{ background: color }} /></span>;
 }
 
 function Row({ row, tools, unity, dots }: { row: PanelRow; tools: boolean; unity: boolean; dots: boolean }) {
   if (row.slots) return <Slots row={row} />;
+  if (row.layers) return <Layers row={row} />;
   if (row.material !== undefined) return <Material row={row} />;
   if (row.more) return <div className="h-4 text-center leading-3 text-muted">…</div>;
   if (row.header) return <Header row={row} tools={tools} />;

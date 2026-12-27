@@ -1,0 +1,466 @@
+{
+  "id": "12-02-cloth",
+  "level": 12,
+  "order": 2,
+  "title": "Cloth: a cape in the wind",
+  "manual": "https://docs.blender.org/manual/en/5.2/physics/cloth/index.html",
+  "why": "Folds are hard to model by hand. With Cloth you say where a cape is held and what it can't go through, and Blender lets it fall and blow. One good frame of it becomes a mesh for your game: a cape, a flag or a curtain.",
+  "goal": { "model": "fine", "caption": "A cape hangs on the fighter's neck, rests on its back and flies up in the wind.", "clip": "blows" },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In a new file, delete the gray cube, pick this lesson in the Blearn tab and load its starter file. You see a fighter from behind, because the cape will hang on its back. Save the file as cape.blend. The fighter is still selected.",
+      "model": "rest",
+      "mode": "object",
+      "select": ["fighter"],
+      "active": "fighter",
+      "timeline": { "frame": 1, "start": 1, "end": 250, "keys": [] }
+    },
+    {
+      "id": "s2",
+      "text": "A simulation needs an end. At the right of the Timeline, click the middle of the number beside End, type 80 and press Enter. That is a bit more than three seconds. The simulation of this lesson takes only a few seconds on most computers.",
+      "model": "rest",
+      "mode": "object",
+      "select": ["fighter"],
+      "active": "fighter",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [], "point": ["end"] }
+    },
+    {
+      "id": "s3",
+      "text": "Hold the mouse over the viewport and press Numpad . to see the fighter large. No numpad? Choose View > Frame Selected. Whenever you want to see more of its back, hold the middle mouse button and move the mouse.",
+      "key": "Numpad .",
+      "menu": "View > Frame Selected",
+      "model": "rest",
+      "mode": "object",
+      "select": ["fighter"],
+      "active": "fighter",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] }
+    },
+    {
+      "id": "s4",
+      "text": "Choose Add > Mesh > Grid. This is a flat sheet that is already cut into many faces. Cloth bends only between faces, so a Plane with its one face would stay stiff. It appears at the fighter's feet.",
+      "menu": "Add > Mesh > Grid",
+      "model": "added",
+      "mode": "object",
+      "select": ["cape"],
+      "active": "cape",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] }
+    },
+    {
+      "id": "s5",
+      "text": "Open the panel Add Grid at the bottom left. Set X Subdivisions to 8, Size to 1 m, Location Y to -0.65 m and Location Z to 1.5 m. The sheet now lies in the air, with one edge right behind the neck.",
+      "model": "laid",
+      "mode": "object",
+      "select": ["cape"],
+      "active": "cape",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] }
+    },
+    {
+      "id": "s6",
+      "text": "Hold the mouse over the viewport. Press F2, type Cape and press Enter. Then press S, X, 0.6 and Enter, so it is as wide as the shoulders.",
+      "key": "S, X, 0.6, Enter",
+      "model": "flat",
+      "mode": "object",
+      "select": ["cape"],
+      "active": "cape",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] }
+    },
+    {
+      "id": "s7",
+      "text": "Press Ctrl + A and choose Scale. Cloth works with the real size of a mesh, and a scale that is not 1 confuses it. Stuck? Lesson 1-02.",
+      "key": "Ctrl + A",
+      "menu": "Object > Apply > Scale",
+      "model": "flat",
+      "mode": "object",
+      "select": ["cape"],
+      "active": "cape",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] }
+    },
+    {
+      "id": "s8",
+      "text": "Press Tab, then 2 for edge select. Hold Alt and click the edge at the neck. The whole row lights up. These points will hold the cape, like a pin or a brooch.",
+      "key": "Tab, 2, Alt + Click",
+      "model": "flat",
+      "mode": "edit",
+      "selectMode": "edge",
+      "select": ["neck"],
+      "active": "cape",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] },
+      "closeup": ["cape", "skin"]
+    },
+    {
+      "id": "s9",
+      "text": "A vertex group is a named list of points. In the green Data tab, find Vertex Groups and click the plus. Double-click the name Group, type Pin and press Enter. The group is still empty.",
+      "menu": "Data tab > Vertex Groups",
+      "model": "flat",
+      "mode": "edit",
+      "selectMode": "edge",
+      "select": ["neck"],
+      "active": "cape",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] },
+      "closeup": ["cape", "skin"],
+      "panel": { "tab": "Data", "kind": "mesh", "point": true, "rows": [{ "header": "Vertex Groups" }, { "more": true }] }
+    },
+    {
+      "id": "s10",
+      "text": "Under the list, press Assign. Now the 9 points at the neck are in the group Pin. Hold the mouse over the viewport and press Tab to leave Edit Mode.",
+      "menu": "Data tab > Vertex Groups > Assign",
+      "model": "flat",
+      "mode": "object",
+      "select": ["cape"],
+      "active": "cape",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] }
+    },
+    {
+      "id": "s11",
+      "text": "Open the Physics tab: hold the mouse over the small pictures to read their names. Press Cloth. A panel with this name opens. From now on the grid is soft, and it has a weight.",
+      "menu": "Physics tab > Cloth",
+      "model": "flat",
+      "mode": "object",
+      "select": ["cape"],
+      "active": "cape",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] },
+      "panel": { "tab": "Physics", "point": true, "before": true, "rows": [{ "button": "Cloth", "point": true }, { "more": true }] }
+    },
+    {
+      "id": "s12",
+      "text": "Hold the mouse over the viewport. Press Shift + Left Arrow to go to frame 1, then Space to play. The cape falls down, because nothing holds it yet. Press Space to stop and Shift + Left Arrow to go back.",
+      "key": "Shift + Left Arrow, Space",
+      "model": "flat",
+      "mode": "object",
+      "select": ["cape"],
+      "active": "cape",
+      "clip": "falls"
+    },
+    {
+      "id": "s13",
+      "text": "In the Physics tab, roll the mouse wheel down to Shape and click its small arrow. Click the field beside Pin Group and choose Pin. Points in this group stay where they are. All others move.",
+      "menu": "Physics tab > Cloth > Shape > Pin Group",
+      "model": "flat",
+      "mode": "object",
+      "select": ["cape"],
+      "active": "cape",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] },
+      "panel": { "tab": "Physics", "rows": [{ "header": "Cloth" }, { "more": true }, { "header": "Shape", "inside": true, "point": "arrow" }, { "label": "Pin Group", "group": "Pin", "point": true }, { "more": true }] }
+    },
+    {
+      "id": "s14",
+      "text": "Play again from frame 1. The neck holds, but the cape swings right through the body. The cloth does not know that the fighter is there. Stop and go back to frame 1.",
+      "key": "Shift + Left Arrow, Space",
+      "model": "flat",
+      "mode": "object",
+      "select": ["cape"],
+      "active": "cape",
+      "clip": "swings"
+    },
+    {
+      "id": "s15",
+      "text": "Click the fighter. In the Physics tab, press Collision. This says that nothing soft can go through it. It belongs on the body, not on the cape.",
+      "menu": "Physics tab > Collision",
+      "model": "flat",
+      "mode": "object",
+      "select": ["fighter"],
+      "active": "fighter",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] },
+      "panel": { "tab": "Physics", "before": true, "rows": [{ "button": "Collision", "point": true }, { "more": true }] }
+    },
+    {
+      "id": "s16",
+      "text": "Play from frame 1. The cape swings down and stops at the fighter's back. Always start at frame 1: Blender works out each frame from the one before. Stop and go back to frame 1.",
+      "key": "Shift + Left Arrow, Space",
+      "model": "flat",
+      "mode": "object",
+      "select": ["fighter"],
+      "active": "fighter",
+      "clip": "rests"
+    },
+    {
+      "id": "s17",
+      "text": "It hangs like a board. Click the cape. Under Shape, click Shrinking Factor, type -0.3 and press Enter. Below zero the cloth gets larger than the grid, so it has to fold. Play from frame 1 and stop near the end.",
+      "menu": "Physics tab > Cloth > Shape > Shrinking Factor",
+      "model": "wide",
+      "mode": "object",
+      "select": ["cape"],
+      "active": "cape",
+      "timeline": { "frame": 80, "start": 1, "end": 80, "keys": [] },
+      "panel": { "tab": "Physics", "rows": [{ "header": "Cloth" }, { "more": true }, { "header": "Shape", "inside": true, "point": "arrow" }, { "label": "Pin Group", "group": "Pin" }, { "more": true }, { "label": "Shrinking Factor", "number": "-0.300", "point": true }, { "more": true }] }
+    },
+    {
+      "id": "s18",
+      "text": "The folds are coarse, because there are only 80 faces. Go to frame 1. Press Tab, then A. Right-click and choose Subdivide. Press Tab again. Each face is now four, and the new points at the neck are in the group Pin too.",
+      "key": "Tab, A",
+      "model": "fine",
+      "mode": "object",
+      "select": ["cape_fine"],
+      "active": "cape_fine",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] }
+    },
+    {
+      "id": "s19",
+      "text": "Play from frame 1 and stop near the end. With 320 faces the cape has fine folds. Does cloth ever go through a body that moves fast? Then raise Quality Steps from 5 to 10. That is slower, so do it only when you need it.",
+      "menu": "Physics tab > Cloth > Quality Steps",
+      "model": "folds",
+      "mode": "object",
+      "select": ["cape_fine"],
+      "active": "cape_fine",
+      "timeline": { "frame": 80, "start": 1, "end": 80, "keys": [] },
+      "panel": { "tab": "Physics", "rows": [{ "header": "Cloth" }, { "label": "Quality Steps", "number": "5", "point": true }, { "more": true }] }
+    },
+    {
+      "id": "s20",
+      "text": "Go to frame 1. Choose Add > Force Field > Wind. In the panel Add Effector, set Location Y to 2 m, Z to 1 m and Rotation X to 90. The arrow shows where the wind blows: from the front, past the fighter, toward the cape. The picture here leaves the wind out.",
+      "menu": "Add > Force Field > Wind",
+      "model": "fine",
+      "mode": "object",
+      "select": [],
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] }
+    },
+    {
+      "id": "s21",
+      "text": "The wind is still selected. In the Physics tab, set Strength to 800. Such a high number is normal for cloth. Play from frame 1. The cape flies up behind the fighter.",
+      "menu": "Physics tab > Force Fields > Settings > Strength",
+      "model": "fine",
+      "mode": "object",
+      "select": [],
+      "timeline": { "start": 1, "end": 80, "keys": [] },
+      "clip": "blows",
+      "panel": { "tab": "Physics", "rows": [{ "header": "Force Fields" }, { "label": "Type", "menu": "Wind" }, { "header": "Settings", "inside": true }, { "label": "Shape", "menu": "Plane" }, { "label": "Strength", "number": "800.000", "point": true }, { "more": true }] }
+    },
+    {
+      "id": "s22",
+      "text": "Click the cape, and under Cloth open Cache. Blender remembers the frames that it has played, up to End 250. After each change it forgets them, and you play again from frame 1. Press Ctrl + S: the frames are saved inside cape.blend, so you need no folder for them.",
+      "menu": "Physics tab > Cloth > Cache",
+      "model": "fine",
+      "mode": "object",
+      "select": ["cape_fine"],
+      "active": "cape_fine",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] },
+      "panel": { "tab": "Physics", "rows": [{ "header": "Cloth" }, { "more": true }, { "header": "Cache", "inside": true, "point": "arrow" }, { "more": true }, { "label": "Simulation Start", "number": "1" }, { "label": "End", "number": "250", "point": true }, { "more": true }] }
+    },
+    {
+      "id": "s23",
+      "text": "Play once from frame 1 to the end and stop. In the Timeline, click the number of the frame at the left of Start, type 60 and press Enter. Or drag the playhead to a frame that you like better.",
+      "model": "still",
+      "mode": "object",
+      "select": ["cape_fine"],
+      "active": "cape_fine",
+      "timeline": { "frame": 60, "start": 1, "end": 80, "keys": [], "point": ["playhead"] }
+    },
+    {
+      "id": "s24",
+      "text": "Click the cape. Choose Object > Convert > Mesh. In the panel Convert To, tick Keep Original. You get a copy that is a plain mesh with the form of this frame. Press F2 and name it Cape Still. The cloth is still there, for another try.",
+      "menu": "Object > Convert > Mesh",
+      "model": "still",
+      "mode": "object",
+      "select": ["cape_fine"],
+      "active": "cape_fine",
+      "timeline": { "frame": 60, "start": 1, "end": 80, "keys": [] }
+    },
+    {
+      "id": "s25",
+      "text": "Cape Still can go into a game: 640 triangles, good for a statue or a fallen banner. Unity shows only the front of a face, so set Render Face to Both in its material. For a cape that moves with the player, Unity has its own component Cloth.",
+      "model": "still",
+      "mode": "object",
+      "select": ["cape_fine"],
+      "active": "cape_fine",
+      "timeline": { "frame": 60, "start": 1, "end": 80, "keys": [] }
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "pin",
+      "label": "Pinned edge",
+      "at": [0, -0.15, 1.5],
+      "models": ["flat", "fine", "folds", "still"],
+      "how": "The points at the neck are in the vertex group Pin. They stay where they are, and all others hang from them.",
+      "menu": "Physics tab > Cloth > Shape > Pin Group",
+      "faces": ["cape", "cape_fine"],
+      "step": "s13",
+      "make": [
+        {
+          "text": "Select the edge at the neck in Edit Mode and assign it to a vertex group named Pin.",
+          "model": "flat",
+          "mode": "object",
+          "select": ["cape"],
+          "active": "cape"
+        },
+        {
+          "text": "Under Cloth > Shape, set Pin Group to Pin.",
+          "model": "flat",
+          "mode": "object",
+          "select": ["cape"],
+          "active": "cape",
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "folds",
+      "label": "Folds",
+      "at": [0.047, -0.178, 0.793],
+      "models": ["folds"],
+      "how": "Many small faces and a Shrinking Factor below zero make folds. A fold needs a few faces to bend around.",
+      "menu": "Physics tab > Cloth > Shape > Shrinking Factor",
+      "faces": ["cape_fine"],
+      "step": "s17",
+      "make": [
+        {
+          "text": "Set Shrinking Factor to -0.3.",
+          "keys": ["-0.3", "Enter"],
+          "model": "fine",
+          "mode": "object",
+          "select": ["cape_fine"],
+          "active": "cape_fine"
+        },
+        {
+          "text": "Subdivide once in Edit Mode, then play from frame 1.",
+          "model": "folds",
+          "mode": "object",
+          "select": ["cape_fine"],
+          "active": "cape_fine",
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "label": "Body",
+      "at": [0.0, -0.1031, 1.75],
+      "models": ["rest", "added", "laid", "flat", "wide", "fine", "folds", "still"],
+      "how": "With Collision on the body, the cape rests on the back and does not swing through it.",
+      "menu": "Physics tab > Collision",
+      "faces": ["leather", "skin", "shirt", "trousers", "fire", "eyes"],
+      "step": "s15",
+      "make": [
+        {
+          "text": "Click the fighter.",
+          "model": "flat",
+          "mode": "object",
+          "select": ["fighter"],
+          "active": "fighter"
+        },
+        {
+          "text": "In the Physics tab, press Collision.",
+          "model": "flat",
+          "mode": "object",
+          "select": ["fighter"],
+          "active": "fighter",
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "hem",
+      "label": "Free end",
+      "at": [0.002, -0.999, 0.526],
+      "models": ["still"],
+      "how": "The wind from the front carries this end up. With less Strength it hangs down, and with more it flies higher.",
+      "menu": "Physics tab > Force Fields > Settings > Strength",
+      "faces": ["cape_fine"],
+      "step": "s21",
+      "make": [
+        {
+          "text": "Add a Wind in front of the fighter and turn it by 90 degrees around X.",
+          "model": "fine",
+          "mode": "object",
+          "select": ["cape_fine"],
+          "active": "cape_fine"
+        },
+        {
+          "text": "Set Strength to 800 and play from frame 1.",
+          "keys": ["800", "Enter"],
+          "model": "still",
+          "mode": "object",
+          "select": ["cape_fine"],
+          "active": "cape_fine",
+          "main": true
+        }
+      ]
+    }
+  ],
+  "exerciseModel": "flag",
+  "exerciseClip": "waves",
+  "exercise": "Make a flag that flies on a pole. Start with a new file. This time you need no starter.\n- Add an upright pole and name it Pole. Add a flag beside it and name it Flag. It stands upright too, and no part of it is inside the pole.\n- The edge beside the pole is pinned, or at least its two corners. All the rest is free.\n- The flag has enough faces to bend, and it can't go through the pole.\n- A wind carries it away from the pole.\n- Choose a good frame and make a plain mesh of it with the name Flag Still, with 2000 triangles or fewer. Keep the Flag too.",
+  "mistakes": [
+    { "problem": "The cape falls down and is gone.", "fix": "It has no Pin Group, or the group is empty. In Edit Mode, select the edge at the neck, click Pin under Vertex Groups and press Assign. Then set Pin Group to Pin under Cloth > Shape." },
+    { "problem": "The cape does not move at all.", "fix": "Perhaps all of its points are in the group Pin. In Edit Mode, press A, click Pin in the Data tab and press Remove. Then select only the edge at the neck and press Assign." },
+    { "problem": "You changed something, and the cape moves as before or is torn.", "fix": "You did not start at frame 1. Press Shift + Left Arrow with the mouse over the viewport, then Space." },
+    { "problem": "The cape goes through the body.", "fix": "The button Collision belongs on the body. If it is there, move the cape a little away from the body at frame 1, or raise Quality Steps to 10." },
+    { "problem": "The wind does nothing.", "fix": "Its Strength is still 1. Cloth needs some hundreds or more. Look at the arrow too: it must point to where the cape should fly." },
+    { "problem": "After Convert the mesh is flat.", "fix": "You were at frame 1. Press Ctrl + Z, play to a frame with a good form, stop there and convert again." }
+  ],
+  "checks": [
+    {
+      "rule": "cloth_pinned",
+      "label": "The flag is pinned at the pole",
+      "name": "Flag",
+      "to": "Pole",
+      "hint": "In Edit Mode, select the edge of the flag that is beside the pole. In the Data tab, add a vertex group and press Assign. Press Tab. In the Physics tab, press Cloth and choose the group at Shape > Pin Group."
+    },
+    {
+      "rule": "cloth_fine",
+      "label": "The flag has enough faces to bend",
+      "name": "Flag",
+      "across": 7,
+      "hint": "Go to frame 1. Click the flag, press Tab, then A, right-click and choose Subdivide. Press Tab, and play again. The next time, start with a Grid."
+    },
+    {
+      "rule": "collides",
+      "label": "The flag can't go through the pole",
+      "name": "Pole",
+      "hint": "Click the pole. In the Physics tab, press Collision. Then play again from frame 1."
+    },
+    {
+      "rule": "wind_blows",
+      "label": "The wind blows from the pole along the flag",
+      "name": "Flag",
+      "to": "Pole",
+      "hint": "Choose Add > Force Field > Wind. Turn it with R until its arrow points from the pole to the free end of the flag, and set Strength to 1500 in the Physics tab."
+    },
+    {
+      "rule": "still_mesh",
+      "label": "One good frame is a plain mesh",
+      "name": "Flag Still",
+      "of": "Flag",
+      "at_most": 2000,
+      "hint": "Play from frame 1, and stop when the flag has a good form. Click it, choose Object > Convert > Mesh and tick Keep Original. Press F2 and name the copy Flag Still."
+    },
+    {
+      "rule": "still_carried",
+      "label": "The wind carries it in this frame",
+      "name": "Flag Still",
+      "of": "Flag",
+      "to": "Pole",
+      "hint": "Give the wind more Strength: 1500, or more for a flag with many faces. Delete Flag Still, play from frame 1, stop at a frame in which the flag flies, and convert again."
+    },
+    {
+      "rule": "still_apart",
+      "label": "The still flag is not inside the pole",
+      "name": "Flag Still",
+      "of": "Flag",
+      "to": "Pole",
+      "hint": "At frame 1, move the flag a few centimeters away from the pole. Look from above to see the gap. Delete Flag Still, play again and convert again."
+    }
+  ],
+  "hints": [
+    "The order is the same as for the cape: model, vertex group, Cloth with its Pin Group, Collision on the other object, Wind, play, convert.",
+    "Pole: Add > Mesh > Cylinder with Radius 0.04 m, Depth 2.4 m, Location Z 1.2 m. Flag: Add > Mesh > Grid with X Subdivisions 12, Y Subdivisions 8, Size 1 m, Location X 0.67 m and Z 2 m, Rotation X 90. Then press S, X, 1.2 and Enter, and S, Z, 0.8 and Enter. Press Ctrl + A and choose Rotation & Scale. Name each with F2.",
+    "Click the flag. Press Numpad 1 (View > Viewpoint > Front). Flag: Tab, 2, Alt + click the edge at the pole. Data tab: add a vertex group, press Assign, Tab. Physics tab: Cloth, and at Shape > Pin Group choose the group. Pole: Collision. Wind: Location X -1 m and Z 2 m, Rotation Y 90, Strength 1500. Play from frame 1, stop near frame 60, click the flag, choose Object > Convert > Mesh and tick Keep Original. Name the copy Flag Still."
+  ],
+  "selfCheck": [
+    { "ask": "Does the still flag look as if it were moving?", "fix": "Try some other frames. A flag with one large wave and one small one looks more alive than an even one." },
+    { "ask": "Are the waves round and not broken?", "fix": "Right-click Flag Still and choose Shade Smooth. If the waves have corners, subdivide the flag once more." },
+    { "ask": "Is the edge at the pole straight and in its place?", "fix": "The points there are not all pinned. Select the whole edge in Edit Mode and press Assign once more." },
+    { "ask": "Does the flag still have its size?", "fix": "A wind that is too strong pulls it long. Give it less Strength." }
+  ],
+  "cards": [
+    { "q": "How do you hold a cape at the neck?", "a": "Put these points into a vertex group and choose it at Cloth > Shape > Pin Group" },
+    { "q": "Which object gets Collision?", "a": "The body that the cloth must not go through, not the cloth" },
+    { "q": "Your cloth stays stiff like a board. What does it need?", "a": "More faces: Subdivide in Edit Mode, or a Grid from the start" },
+    { "q": "What does a Shrinking Factor below zero do?", "a": "The cloth gets larger than its mesh, so it makes folds" },
+    { "q": "Where does the wind of a Force Field blow?", "a": "Along its arrow. Turn the Wind to change it" },
+    { "q": "How do you keep one frame of a cloth as a mesh?", "a": "Object > Convert > Mesh with a tick at Keep Original" },
+    { "q": "Your cape has to move with the player in Unity. What do you use?", "a": "The component Cloth of Unity, not the simulation of Blender" }
+  ]
+}

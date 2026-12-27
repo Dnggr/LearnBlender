@@ -89,7 +89,7 @@ export function clipProblem(clip: unknown, shapes: object): string | null {
   }
   const inside = (frame: unknown) => Number.isFinite(frame) && (frame as number) >= frames[0][0] && (frame as number) <= before;
   if (end !== undefined && !(Number.isInteger(end) && end > frames[0][0] && end < before)) return "needs an end before its last frame, or none";
-  if (!Array.isArray(keys) || keys.length === 0 || !keys.every(inside)) return "needs keys, each a frame of the clip";
+  if (!Array.isArray(keys) || !keys.every(inside)) return "needs keys, each a frame of the clip";
   if (curves === undefined) return null;
   if (!Array.isArray(curves) || curves.length === 0) return "has curves that are not a list";
   for (const curve of curves as unknown[]) {

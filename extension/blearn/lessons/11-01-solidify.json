@@ -9,7 +9,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The picture here already shows the fighter. You load him in step 2.",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The picture here already shows the fighter. You load it in step 2.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "fighter",
@@ -327,7 +327,7 @@
     },
     {
       "id": "s20",
-      "text": "Choose File > Save As and save it as armor.blend. The fighter wears his first piece of armor. Keep the file open. In Your turn you make the next piece for him.",
+      "text": "Choose File > Save As and save it as armor.blend. The fighter wears its first piece of armor. Keep the file open. In Your turn you make the next piece for it.",
       "key": "Ctrl + S",
       "menu": "File > Save As",
       "model": "wider",

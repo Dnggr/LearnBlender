@@ -1,6 +1,6 @@
 """Makes the shoulder guard of lesson 11-01 as its steps do, proves the checks of the exercise and writes the shapes for the site.
 
-The fighter is the one of level 5 in calm colors, as one mesh without bones. The guard is a copy of 8 faces of his left
+The fighter is the one of level 5 in calm colors, as one mesh without bones. The guard is a copy of 8 faces of its left
 arm, and Blender's own Solidify makes its wall. In build.json each side of the wall and each face of its rim has points
 of its own, so that the rim can be folded away and the wall can be as thin as a sheet.
 

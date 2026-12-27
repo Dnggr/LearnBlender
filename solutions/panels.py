@@ -18,6 +18,7 @@ C++: `template_list` and `template_ID` say what they copy.
 Every value is read from the property that the row belongs to.
 """
 
+import itertools
 import sys
 from math import degrees, floor, log10
 from types import SimpleNamespace
@@ -127,6 +128,31 @@ DRAWN_IN_C = {
         lambda out, mod: out.prop(mod, "use_multi_modifier"),
         lambda out, mod: out.ticks("Bind To", mod, use_vertex_groups="Vertex Groups", use_bone_envelopes="Bone Envelopes"),
     ),
+    # As it is with Influence open. The curve itself is left out.
+    "GREASE_PENCIL_THICKNESS": (
+        lambda out, mod: out.prop(mod, "use_uniform_thickness"),
+        lambda out, mod: out.prop(mod, "thickness_factor"),
+        lambda out, mod: out.header("Influence", inside=True),
+        lambda out, mod: out._add(None, other="filters"),
+        lambda out, mod: out.prop(mod, "use_custom_curve", text="Custom Curve"),
+        lambda out, mod: out._add(None, other="curve"),
+    ),
+    # As it is with Edge Types open. The field shows a radius with two places, and the silhouette and the angle are left out.
+    "LINEART": (
+        lambda out, mod: out.prop(mod, "use_cache") if mod != next(one for one in mod.id_data.modifiers if one.type == "LINEART") else None,
+        lambda out, mod: out.prop(mod, "source_type"),
+        lambda out, mod: out.prop(mod, f"source_{mod.source_type.lower()}") if mod.source_type != "SCENE" else None,
+        lambda out, mod: out._add(None, other="Layer and Material"),
+        lambda out, mod: out._add("Line Radius", number=f"{mod.radius:.2f}"),
+        lambda out, mod: out._add(None, other="Opacity and Fill Strokes"),
+        lambda out, mod: out.header("Edge Types", inside=True),
+        lambda out, mod: out._add(None, other="Illumination Filtering"),
+        lambda out, mod: out.prop(mod, "use_contour", text="Contour"),
+        lambda out, mod: out.prop(mod, "use_crease", text="Crease"),
+        lambda out, mod: out.prop(mod, "use_intersection", text="Intersections"),
+        lambda out, mod: out.prop(mod, "use_material", text="Material Borders"),
+        lambda out, mod: out._add(None, other="more kinds and closed panels"),
+    ),
 }
 # The panels inside Principled BSDF, each with its first input. All start closed. Python can't read them, so they are copied
 # from node_shader_bsdf_principled.cc.
@@ -156,6 +182,9 @@ def number_text(prop, value: float) -> str:
         "CAMERA": (" mm", value),
         "COLOR_TEMPERATURE": (" K", value),
         "TIME_ABSOLUTE": (" s", value),
+        "VELOCITY": (" m/s", value),
+        "ACCELERATION": (" m/s²", value),
+        "MASS": (" kg", value),
     }[prop.unit]
     if prop.unit == "TIME_ABSOLUTE" and value >= 60:
         common.fail(f"{prop.name} is {value}: Blender shows minutes, which are not worked out here")
@@ -168,7 +197,7 @@ def number_text(prop, value: float) -> str:
     if value == int(value) and prop.step >= 100 and prop.step % 100 == 0:
         return str(int(value))
     places = prop.precision if prop.precision >= 0 else 3 if prop.hard_max < 10.001 else 2
-    if 0 < abs(value) < 10**-places:
+    if 0 < abs(value) < 0.999 * 10**-places:
         common.fail(f"{prop.name} is {value}: Blender shows more places for so small a number, which is not worked out here")
     return f"{value:.{places}f}"
 
@@ -180,7 +209,8 @@ class Layout:
     """
 
     def __init__(self, rows: list, outer: "Layout | None" = None, across: bool = False, heading: str = "", opened=()):
-        self.rows, self._outer, self._across, self._heading, self._now = rows, outer, across, heading, None
+        self.rows, self._outer, self._across, self._heading, self._now, self._used = rows, outer, across, heading, None, False
+        self._beside = False
         self._opened = outer._opened if outer else opened
 
     def row(self, align=False, heading="", **_rest):
@@ -206,9 +236,20 @@ class Layout:
     def _add(self, label: str | None, **part):
         """One control: a row of its own, or more of the row that it stands in."""
         line = next((layout for layout in self._around() if layout._across), None)
+        # A column in a row: what it holds stands below each other. Only its first control can go on in the line of the row,
+        # and then the ones below it are in the right half too, such as Max under Min.
+        inner = list(itertools.takewhile(lambda layout: not layout._across, self._around()))
+        if line and any(layout._used for layout in inner):
+            if label and any(layout._beside for layout in inner):
+                label, part["name"] = None, label
+            line = None
+        for layout in inner:
+            layout._used = True
         while line and line._outer and line._outer._across:
             line = line._outer  # a row in a row goes on in the same line
         if line and line._now is not None:
+            for layout in inner:
+                layout._beside = True
             if label:
                 part["name"] = label
             if "buttons" in part and "buttons" in line._now:
@@ -231,6 +272,8 @@ class Layout:
         prop = owner.bl_rna.properties[name]
         value = not getattr(owner, name) if invert_checkbox else getattr(owner, name)
         label = prop.name if text is None else text
+        if expand and prop.type == "ENUM" and isinstance(owner, bpy.types.View3DShading):
+            label = None  # the panels of Workbench have no labels on the left. Seen in the window of 5.2.6
         if icon_only or (icon != "NONE" and not label):
             return  # only a small icon at the end of a row
         if index >= 0 and getattr(prop, "is_array", False):
@@ -283,7 +326,7 @@ class Layout:
 
     def prop_search(self, owner, name, _place, collection, text=None, **_rest):
         label = owner.bl_rna.properties[name].name if text is None else text
-        self._add(label, **{"bone" if collection == "bones" else "text": getattr(owner, name)})
+        self._add(label, **{{"bones": "bone", "vertex_groups": "group"}.get(collection, "text"): getattr(owner, name)})
 
     def template_node_view(self, _tree, _node, socket):
         """An input and what is connected to it, as `ui_node_draw_input` in node_templates.cc draws them. Each has a small dot before its field, which the page adds."""
@@ -300,6 +343,8 @@ class Layout:
             self._add(label, node=node.label or (picture.name if picture else node.bl_label))
             if always_open or put.show_expanded:
                 self._node_rows(node)
+        elif put.type == "SHADER":
+            self._add(label, node="None")
         elif put.hide_value or not hasattr(put, "default_value"):
             self._add(label, other="nothing to set")
         elif put.type == "BOOLEAN":
@@ -320,7 +365,7 @@ class Layout:
             for name in ("interpolation", "projection", "extension"):
                 self.prop(node, name, text="")
             self._add(None, other="where the picture comes from, Color Space and Alpha")
-        elif node.bl_idname not in ("ShaderNodeBackground", "ShaderNodeBsdfPrincipled"):
+        elif node.bl_idname not in ("ShaderNodeBackground", "ShaderNodeBsdfPrincipled", "ShaderNodeVolumePrincipled"):
             self._add(None, other="rows that are not known here")
             return
         panel, closed = "", False
@@ -340,11 +385,17 @@ class Layout:
         The icon before a name is a small render of the material on a ball (`icon_from_rnaptr` in interface_icons.cc). The page
         gives it the Base Color, and an empty slot the plain icon.
         """
-        if kind != "MATERIAL_UL_matslots":
+        if kind not in ("MATERIAL_UL_matslots", "GPENCIL_UL_matslots"):
             self._add(None, other="template_list")
             return
         slots = [{"name": slot.material.name, **_ball(slot.material)} if slot.material else {"name": ""} for slot in owner.material_slots]
         self.rows.append({"slots": slots, **({"chosen": owner.active_material_index} if slots else {})})
+
+    def template_grease_pencil_layer_tree(self):
+        """The layers of a drawing, the last one on top, as interface_template_grease_pencil_layer_tree.cc draws them. A folder is not known here."""
+        data = bpy.context.object.data
+        names = [layer.name for layer in reversed(data.layers)]
+        self.rows.append({"layers": [{"name": layer.name, **({"hidden": True} if layer.hide else {})} for layer in reversed(data.layers)], "chosen": names.index(data.layers.active.name)})
 
     def template_ID(self, owner, name, **_operators):
         """The material of the chosen slot, as `template_ID` in interface_template_id.cc draws it.
@@ -448,7 +499,12 @@ class _Seen(SimpleNamespace):
 
 
 def _ball(material) -> dict:
-    """The color of the ball before the name of a material. It has none when the color comes from a node."""
+    """The color of the ball before the name of a material. It has none when the color comes from a node.
+
+    The ball of a material for Grease Pencil shows both of its colors. It has room for one here, that of the fill.
+    """
+    if material.grease_pencil:
+        return {"color": common.hex_of(material.grease_pencil.fill_color)}
     shader = next((node for node in material.node_tree.nodes if node.bl_idname == "ShaderNodeBsdfPrincipled"), None)
     color = shader.inputs["Base Color"] if shader else None
     return {"color": common.hex_of(color.default_value)} if color and not color.is_linked else {}
@@ -483,7 +539,9 @@ def _modifiers(obj, rows):
     del rows[1:]  # Add Modifier. What comes under it is drawn in C++.
     for modifier in obj.modifiers:
         layout = Layout(rows)
-        layout.header(modifier.name)
+        layout.header(modifier.name, closed=not modifier.show_expanded)
+        if not modifier.show_expanded:
+            continue
         if modifier.type == "NODES":
             _inputs(layout, modifier)
         elif modifier.type in DRAWN_IN_C:
@@ -587,6 +645,10 @@ def _scripted(tab, open_panels, rows):
         engine=scene.render.engine,
         world=scene.world,
         object=obj,
+        selected_editable_objects=list(bpy.context.selected_objects),
+        rigid_body=obj.rigid_body if obj else None,
+        cloth=next((modifier for modifier in obj.modifiers if modifier.type == "CLOTH"), None) if obj else None,
+        collision=next((modifier for modifier in obj.modifiers if modifier.type == "COLLISION"), None) if obj else None,
         camera=data if obj and obj.type == "CAMERA" else None,
         light=data if obj and obj.type == "LIGHT" else None,
         armature=data if obj and obj.type == "ARMATURE" else None,
@@ -597,6 +659,8 @@ def _scripted(tab, open_panels, rows):
         material_slot=obj.material_slots[obj.active_material_index] if obj and obj.material_slots else None,
         mesh=data if obj and obj.type == "MESH" else None,
         curve=data if obj and obj.type == "CURVE" else None,
+        fluid=next((modifier for modifier in obj.modifiers if modifier.type == "FLUID"), None) if obj else None,
+        grease_pencil=data if obj and obj.type == "GREASEPENCIL" else None,
     )
     seen.path_resolve = lambda path: getattr(seen, path)  # how Custom Properties finds what it is about
     panels = sorted((panel for panel in bpy.types.Panel.__subclasses__() if getattr(panel, "bl_space_type", "") == "PROPERTIES"), key=_place)

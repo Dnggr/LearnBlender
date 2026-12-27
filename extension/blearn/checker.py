@@ -2,11 +2,13 @@
 
 import traceback
 
-from . import arena_rules, body_rules, finish_rules, ground_rules, hit_rules, join_rules, kit_rules, lod_rules, modifier_rules, node_rules, paint_rules, palette_rules, reference_rules, texture_export_rules, unwrap_rules, video_rules  # noqa: F401  they only add their rules to RULES
+from . import arena_rules, body_rules, finish_rules, fluid_rules, ground_rules, hit_rules, join_rules, kit_rules, lod_rules, modifier_rules, node_rules, paint_rules, palette_rules, pencil_rules, physics_rules, reference_rules, texture_export_rules, unwrap_rules, video_rules  # noqa: F401  they only add their rules to RULES
 from .animation_rules import nothing_to_judge
 from .curve_rules import is_a_curve
 from .fbx_rules import no_fbx_to_judge
 from .paint_rules import no_picture_to_judge
+from .pencil_rules import is_a_drawing
+from .physics_rules import nothing_moved_yet
 from .places import Place, place_of
 from .press import one_press
 from .rig_rules import no_armature
@@ -15,7 +17,7 @@ from .rules import RULES, Result, no_collection, no_file_to_judge, no_light, not
 # Every other key in a check is a keyword argument for its rule.
 NOT_ARGUMENTS = {"rule", "label", "hint"}
 # The checks that are about a name being there. Their hint says what to do when it is not.
-ABOUT_A_NAME = {"object_exists", "collection_exists", "light_exists", "armature_exists"}
+ABOUT_A_NAME = {"object_exists", "collection_exists", "light_exists", "armature_exists", "still_mesh", "pencil_object"}
 
 
 def run_checks(context, lesson: dict) -> list[dict]:
@@ -71,12 +73,12 @@ def _advice(context, check: dict, checks: list[dict]) -> str:
         # check of its own for a saved file says in the hint of file_beside to save it first.
         has_own = any(other["rule"] == "file_saved" for other in checks)
         return "" if check["rule"] != "file_beside" or has_own else check.get("hint", "")
-    if nothing_to_judge(context, check) or no_fbx_to_judge(context, check) or no_picture_to_judge(context, check):
+    if nothing_to_judge(context, check) or no_fbx_to_judge(context, check) or no_picture_to_judge(context, check) or nothing_moved_yet(context, check):
         return ""
     if check["rule"] not in ABOUT_A_NAME:
         # `other` is the object that a rule compares `name` with, and `names` is a list of them.
-        # The rules of curve_rules take a curve as they take a mesh.
-        names = [check[key] for key in ("name", "other", "on") if key in check and not (key == "name" and is_a_curve(context, check))]
+        # The rules of curve_rules take a curve as they take a mesh, and those of pencil_rules a drawing.
+        names = [check[key] for key in ("name", "other", "on") if key in check and not (key == "name" and (is_a_curve(context, check) or is_a_drawing(context, check)))]
         if any(not_a_mesh(context, name) for name in [*names, *check.get("names", [])]):
             return ""
         # The same for a light, and for the one that it is compared with.

@@ -1,0 +1,443 @@
+{
+  "id": "12-03-liquid",
+  "level": 12,
+  "order": 3,
+  "title": "Liquid: water runs into a fountain",
+  "manual": "https://docs.blender.org/manual/en/5.2/physics/fluid/introduction.html",
+  "why": "Nobody can move water by hand. Blender works out how it falls, splashes and rises. A game engine can't take this water: games draw a flat, moving surface instead. But as a picture or a video it sells your scene in a trailer, a menu or a portfolio.",
+  "goal": {
+    "model": "done",
+    "caption": "Water runs out of the spout, and the stone basin holds it.",
+    "render": { "file": "full.webp", "label": "A stone fountain. Blue water runs from the spout and fills the basin" }
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In a new file, press A and then Delete. Press N, click the tab Blearn, pick this lesson and load the starter file. It brings a fountain, and a trough with a pipe for the exercise. In the Outliner, click Pipe and Ctrl + click Trough. Hold the mouse over the viewport and press Delete.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "dry",
+      "mode": "object",
+      "closeup": ["fountain"]
+    },
+    {
+      "id": "s2",
+      "text": "Save first, with Ctrl + S. Click the folder icon with the plus, name the new folder fountain, press Enter and double-click it. Save the file as fountain.blend. Blender will put hundreds of files with water beside it. So each simulation gets a folder of its own. Stuck? Lesson 1-05.",
+      "key": "Ctrl + S",
+      "menu": "File > Save",
+      "model": "dry",
+      "mode": "object",
+      "closeup": ["fountain"]
+    },
+    {
+      "id": "s3",
+      "text": "Three parts make water:\n- the domain: a box. Water exists only in it.\n- the flow gives the water.\n- the effector stops it.\nClick the fountain. In the Properties editor, click the Physics tab, a ball with a dot flying around it. Drag the left edge of this editor to the left, so that later all words fit.",
+      "menu": "Properties editor > Physics tab",
+      "model": "dry",
+      "mode": "object",
+      "closeup": ["fountain"],
+      "select": ["fountain"],
+      "active": "fountain",
+      "panel": {
+        "tab": "Physics",
+        "point": true,
+        "rows": [
+          { "button": "Soft Body" },
+          { "button": "Fluid" },
+          { "button": "Rigid Body" }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "text": "Click Fluid. A panel with the same name opens under the buttons. Set Type to Effector, and leave Effector Type at Collision. Now the stone stops the water. Without this, water falls right through it.",
+      "menu": "Physics tab > Fluid > Type > Effector",
+      "model": "dry",
+      "mode": "object",
+      "closeup": ["fountain"],
+      "select": ["fountain"],
+      "active": "fountain",
+      "panel": {
+        "tab": "Physics",
+        "rows": [
+          { "header": "Fluid" },
+          { "label": "Type", "menu": "Effector", "point": true },
+          { "header": "Settings", "inside": true },
+          { "label": "Effector Type", "menu": "Collision" },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "text": "Over the viewport, press Shift + A and choose Mesh > UV Sphere. Open Add UV Sphere at the bottom left. Click the middle of each number and type:\n- Radius: 0.15\n- Location: X 0, Y 0.5, Z 1.2\nThe ball hangs in front of the spout. With the mouse over the viewport, press F2 and name it Water.",
+      "key": "Shift + A",
+      "menu": "Add > Mesh > UV Sphere",
+      "model": "ball",
+      "mode": "object",
+      "closeup": ["fountain"],
+      "select": ["ball"],
+      "active": "ball"
+    },
+    {
+      "id": "s6",
+      "text": "In the Physics tab, click Fluid. Set Type to Flow and Flow Type to Liquid. Leave Flow Behavior at Geometry: the ball turns into water once, at the first frame.",
+      "menu": "Physics tab > Fluid > Type > Flow",
+      "model": "ball",
+      "mode": "object",
+      "closeup": ["fountain"],
+      "select": ["ball"],
+      "active": "ball",
+      "panel": {
+        "tab": "Physics",
+        "rows": [
+          { "header": "Fluid" },
+          { "label": "Type", "menu": "Flow", "point": true },
+          { "header": "Settings", "inside": true },
+          { "label": "Flow Type", "menu": "Liquid", "point": true },
+          { "label": "Flow Behavior", "menu": "Geometry" },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s7",
+      "text": "Hold the mouse over the viewport, press Shift + A and choose Mesh > Cube. Press F2 and name it Domain. In the sidebar, click the tab Item and set:\n- Location: X 0, Y 0.25, Z 1.1\n- Dimensions: X 3, Y 3, Z 2.2\nThe whole fountain is in it, and the box stands on the ground.",
+      "key": "Shift + A",
+      "menu": "Add > Mesh > Cube",
+      "model": "box",
+      "mode": "object",
+      "closeup": ["fountain", "domain"],
+      "select": ["domain"],
+      "active": "domain"
+    },
+    {
+      "id": "s8",
+      "text": "In the Physics tab, click Fluid and set Type to Domain. Only the lines of the box are left. See the tiny cube in its lower corner? That is one cell. Blender cuts the whole box into such cells, and works out the water for each one.",
+      "menu": "Physics tab > Fluid > Type > Domain",
+      "model": "lines",
+      "mode": "object",
+      "closeup": ["fountain", "domain"],
+      "select": ["domain"],
+      "active": "domain",
+      "panel": {
+        "tab": "Physics",
+        "rows": [
+          { "header": "Fluid" },
+          { "label": "Type", "menu": "Domain", "point": true },
+          { "header": "Settings", "inside": true },
+          { "label": "Domain Type", "menu": "Gas" },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s9",
+      "text": "Set Domain Type to Liquid and Resolution Divisions to 48. The box seems gone: Blender already shows the water of the first frame, a ball around yours. 48 means: the longest side is cut into 48 cells, 6 cm each. A wall must be more than 2 cells thick, or water gets through. Ours has 22 cm.",
+      "menu": "Physics tab > Fluid > Settings > Domain Type",
+      "model": "ball",
+      "mode": "object",
+      "closeup": ["fountain"],
+      "select": ["ball"],
+      "active": "ball",
+      "panel": {
+        "tab": "Physics",
+        "rows": [
+          { "header": "Settings", "inside": true },
+          { "label": "Domain Type", "menu": "Liquid", "point": true },
+          { "label": "Resolution Divisions", "number": "48", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s10",
+      "text": "Hold the mouse over the same tab and roll the wheel down to the panel Cache, near the end. In Cache, set End to 60 and Type to All. The button Bake All appears, and the box is back. It stays until the water is baked.",
+      "menu": "Physics tab > Fluid > Cache > Type > All",
+      "model": "box",
+      "mode": "object",
+      "closeup": ["fountain", "domain"],
+      "select": ["domain"],
+      "active": "domain",
+      "panel": {
+        "tab": "Physics",
+        "rows": [
+          { "header": "Mesh", "inside": true, "closed": true, "tick": true },
+          { "header": "Guides", "inside": true, "closed": true, "tick": false },
+          { "header": "Collections", "inside": true, "closed": true },
+          { "header": "Cache", "inside": true },
+          { "more": true },
+          { "label": "Frame Start", "number": "1" },
+          { "label": "End", "number": "60", "point": true },
+          { "more": true },
+          { "label": "Type", "menu": "All", "point": true },
+          { "more": true },
+          { "button": "Bake All" },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s11",
+      "text": "Look at the field at the top of Cache. It says where the water is saved. It must begin with //cache, which means: a folder beside your .blend. Does it begin with something else, such as /tmp or C:? Then the file was not saved in time. Click the field, press Ctrl + A, type //cache and press Enter.",
+      "menu": "Physics tab > Fluid > Cache",
+      "model": "box",
+      "mode": "object",
+      "closeup": ["fountain", "domain"],
+      "select": ["domain"],
+      "active": "domain"
+    },
+    {
+      "id": "s12",
+      "text": "Hold the mouse over the viewport and press Ctrl + S. Then click Bake All. To bake means: Blender works out all frames once and saves them. A bar at the bottom shows how far it is. It takes about half a minute. Esc stops it. Then click Free All before you bake again.",
+      "menu": "Physics tab > Fluid > Cache > Bake All",
+      "model": "ball",
+      "mode": "object",
+      "closeup": ["fountain"],
+      "panel": {
+        "tab": "Physics",
+        "before": true,
+        "rows": [
+          { "label": "Type", "menu": "All" },
+          { "tick": false, "name": "Resumable" },
+          { "button": "Bake All", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s13",
+      "text": "In the Timeline, set End to 60. Hold the mouse over the viewport, press Shift + Left Arrow and then Space. The ball of water falls, splashes against the walls and comes to rest. It can be slow at first. Press Space again to stop. Your splash looks a bit different from the picture. That is normal.",
+      "key": "Space",
+      "model": "drop",
+      "mode": "object",
+      "closeup": ["fountain"],
+      "select": ["splash"],
+      "active": "splash",
+      "timeline": { "frame": 20, "start": 1, "end": 60, "keys": [] },
+      "render": { "file": "drop.webp", "label": "A small amount of blue water splashes over the floor of the basin" }
+    },
+    {
+      "id": "s14",
+      "text": "A small splash is not a fountain. But all settings of the domain are gray now, because they no longer fit the saved water. Click Free All, where Bake All was. That deletes the saved frames, and the box is back. Do this before every change.",
+      "menu": "Physics tab > Fluid > Cache > Free All",
+      "model": "box",
+      "mode": "object",
+      "closeup": ["fountain", "domain"],
+      "select": ["domain"],
+      "active": "domain"
+    },
+    {
+      "id": "s15",
+      "text": "Click Water in the Outliner, because the box covers the ball. In the Physics tab, set Flow Behavior to Inflow. Now the ball gives new water in every frame. Tick Initial Velocity and set Y, under Initial X, to -0.5. This pushes the water away from the pillar, half a meter in a second.",
+      "menu": "Physics tab > Fluid > Flow Behavior > Inflow",
+      "model": "box",
+      "mode": "object",
+      "closeup": ["fountain", "domain"],
+      "select": ["ball"],
+      "active": "ball",
+      "panel": {
+        "tab": "Physics",
+        "rows": [
+          { "label": "Flow Type", "menu": "Liquid" },
+          { "label": "Flow Behavior", "menu": "Inflow", "point": true },
+          { "more": true },
+          { "header": "Initial Velocity", "inside": true, "tick": true, "point": true },
+          { "more": true },
+          { "label": "Initial X", "number": "0 m/s" },
+          { "label": "Y", "number": "-0.5 m/s", "point": true },
+          { "label": "Z", "number": "0 m/s" }
+        ]
+      }
+    },
+    {
+      "id": "s16",
+      "text": "Click Domain in the Outliner. In the Physics tab, roll down to Cache and click Bake All again. Wait for the bar. Then hold the mouse over the viewport, press Shift + Left Arrow and Space. This time the water keeps running. Press Space to stop.",
+      "key": "Space",
+      "model": "run",
+      "mode": "object",
+      "closeup": ["fountain"],
+      "select": ["stream"],
+      "active": "stream",
+      "timeline": { "frame": 20, "start": 1, "end": 60, "keys": [] },
+      "render": { "file": "run.webp", "label": "A stream of blue water falls from the spout, and spreads over the floor of the basin" }
+    },
+    {
+      "id": "s17",
+      "text": "Press Shift + Right Arrow to jump to frame 60. The basin is more than half full, and nothing lies beside it. How full it gets is up to you:\n- A larger End in Cache gives the water more time.\n- A larger ball gives more water in each frame.\nToo much, and it runs over the edge.",
+      "key": "Shift + Right Arrow",
+      "model": "full",
+      "mode": "object",
+      "closeup": ["fountain"],
+      "select": ["filled"],
+      "active": "filled",
+      "timeline": { "frame": 60, "start": 1, "end": 60, "keys": [] }
+    },
+    {
+      "id": "s18",
+      "text": "The gray ball is in the way. In the Outliner, click the eye and the small camera beside Water. The ball is gone from the viewport and from every render, and it still gives water. Never switch off the small screen in its Physics tab: then the next bake has no water.",
+      "menu": "Outliner > eye and camera",
+      "model": "done",
+      "mode": "object",
+      "closeup": ["fountain"],
+      "select": ["filled"],
+      "active": "filled"
+    },
+    {
+      "id": "s19",
+      "text": "The water looks like crumpled paper. Click Domain in the Outliner, right-click in the viewport and choose Shade Smooth. The box has only 6 faces, but the water takes this over, and also the material of the box.",
+      "menu": "Right-click > Shade Smooth",
+      "model": "done",
+      "mode": "object",
+      "closeup": ["fountain"],
+      "select": ["filled"],
+      "active": "filled"
+    },
+    {
+      "id": "s20",
+      "text": "In the Material tab, click New and name the material Water. Click the field beside Base Color, type 1F5F73 as Hex and press Enter. Click anywhere outside the picker. Set Roughness to 0.05, because water shines. Press Z over the viewport and choose Material Preview. Tiny dots in the water are only in the viewport. Stuck? Lesson 3-01.",
+      "menu": "Material tab > New",
+      "model": "done",
+      "mode": "object",
+      "closeup": ["fountain"],
+      "select": ["filled"],
+      "active": "filled",
+      "render": { "file": "full.webp", "label": "The basin is filled with smooth, dark blue water that mirrors the light" }
+    },
+    {
+      "id": "s21",
+      "text": "A game can't use this. The mesh has over 10,000 faces, and is a new one in each frame. Games draw a flat plane with a moving picture, and drops as particles. Your engine gets this water only as a picture or a video. So film it for a trailer, as in lesson 10-06.",
+      "model": "done",
+      "mode": "object",
+      "closeup": ["fountain"],
+      "select": ["filled"],
+      "active": "filled",
+      "render": { "file": "full.webp", "label": "The finished picture of the fountain" }
+    },
+    {
+      "id": "s22",
+      "text": "Press Ctrl + S. Look into your folder: the folder that begins with cache_fluid has 20 to 40 MB. The .blend knows only where the water is. So copy both when you move your work. No longer need the water? Click Free All, and the space is free again.",
+      "key": "Ctrl + S",
+      "menu": "File > Save",
+      "model": "done",
+      "mode": "object",
+      "closeup": ["fountain"],
+      "select": ["filled"],
+      "active": "filled"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "fountain",
+      "label": "Effector",
+      "at": [0, -1, 0.54],
+      "also": [[1, 0, 0.54], [0, 1.05, 0.9]],
+      "models": ["dry", "ball", "lines", "drop", "run", "full", "done"],
+      "faces": ["fountain"],
+      "step": "s4",
+      "menu": "Physics tab > Fluid > Type > Effector",
+      "how": "It stops the water. Its walls are thicker than 2 cells of the domain, so nothing leaks."
+    },
+    {
+      "id": "ball",
+      "label": "Flow",
+      "at": [0, 0.5, 1.35],
+      "models": ["ball", "lines", "drop"],
+      "faces": ["ball"],
+      "step": "s6",
+      "key": "Shift + A",
+      "menu": "Physics tab > Fluid > Type > Flow",
+      "how": "It only says where water begins. With Geometry it gives water once, with Inflow in every frame.",
+      "make": [
+        { "text": "A small ball in front of the spout.", "keys": ["Shift", "A"], "model": "ball", "mode": "object", "select": ["ball"], "active": "ball", "main": true }
+      ]
+    },
+    {
+      "id": "domain",
+      "label": "Domain",
+      "at": [0, -1.25, 1.1],
+      "also": [[1.5, 0, 1.1], [0, 0, 2.2]],
+      "models": ["box"],
+      "faces": ["domain"],
+      "step": "s7",
+      "key": "Shift + A",
+      "menu": "Physics tab > Fluid > Type > Domain",
+      "how": "Water exists only in this box. What sticks out of it, the water does not know. A larger box needs more cells for the same detail, so make it just large enough.",
+      "from": "s5",
+      "make": [
+        { "text": "A cube around the whole fountain.", "keys": ["Shift", "A"], "model": "box", "mode": "object", "select": ["domain"], "active": "domain", "main": true },
+        { "text": "Type: Domain. Only its lines are left.", "model": "lines", "mode": "object" },
+        { "text": "Cache Type: All. Solid again, until the bake is done.", "model": "box", "mode": "object" }
+      ]
+    },
+    {
+      "id": "water",
+      "label": "Water",
+      "at": [0.42, 0.72, 0.39],
+      "models": ["full", "done"],
+      "faces": ["filled"],
+      "step": "s16",
+      "menu": "Physics tab > Fluid > Cache > Bake All",
+      "how": "It is the mesh of the domain, new in every frame. Here it is lighter than in Blender.",
+      "from": "s5",
+      "make": [
+        { "text": "Frame 20: the stream reaches the floor.", "model": "run", "mode": "object", "select": ["stream"], "active": "stream" },
+        { "text": "Frame 60: it stands in the basin.", "model": "full", "mode": "object", "select": ["filled"], "active": "filled", "main": true }
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "The water falls through the stone and lies on the floor of the box.",
+      "fix": "The fountain is no Effector, or its walls are too thin for the cells. Click Free All. Set Type of the fountain to Effector, or give Resolution Divisions a higher number, and bake again."
+    },
+    {
+      "problem": "The box stays solid after the bake, and no water comes.",
+      "fix": "Flow Type of the ball is still Smoke, or the ball is outside of the box or inside of the stone. Click Free All, repair it, and bake again."
+    },
+    {
+      "problem": "Bake All is not there.",
+      "fix": "Click the domain, not the ball or the fountain. In the panel Cache, set Type to All. With Replay, Blender works out the water while you play, and has no button."
+    },
+    {
+      "problem": "All settings are gray.",
+      "fix": "The water is baked, so the settings are locked. Click Free All in the panel Cache."
+    },
+    {
+      "problem": "Suddenly the water of another file is in the scene, or yours is gone.",
+      "fix": "Two files in one folder can use a cache with the same name. Then one bake overwrites the other. Save each simulation in a folder of its own, and bake again."
+    },
+    {
+      "problem": "The bake takes forever.",
+      "fix": "Press Esc. Twice the Resolution Divisions means 8 times as many cells. Go back to 48, and make the box no larger than you need it."
+    }
+  ],
+  "exercise": "Fill the trough. Start with a new file and the starter file, and delete the fountain. Save it in a new folder of its own, before you make the domain.\n- Water runs out of the mouth of the pipe all the time, and not only once.\n- Pipe and trough are both in the box. The trough stops the water.\n- At the last frame, the trough is at least half full, and no water lies beside it.\n- The water is smooth and blue or green.\n- The simulation has 40 to 150 frames and 32 to 96 divisions, and is baked in the folder of your .blend.\nThe walls are thinner than those of the fountain: 15 cm. So watch the size of your cells. Then check.",
+  "exerciseModel": "own",
+  "exerciseRender": { "file": "own.webp", "label": "A wooden trough. Water runs from an iron pipe and fills it more than half" },
+  "checks": [
+    { "rule": "fluid_domain", "label": "One liquid domain is around the trough and the pipe", "kind": "LIQUID", "holds": ["Trough", "Pipe"], "hint": "Add a cube around both. In the Physics tab: Fluid, Type Domain, Domain Type Liquid. Give it a little room on all sides." },
+    { "rule": "fluid_flow", "label": "Something in the box gives water all the time", "kind": "LIQUID", "behaviors": ["INFLOW"], "hint": "Click the ball at the mouth of the pipe. Type Flow, Flow Type Liquid, Flow Behavior Inflow. Then bake again." },
+    { "rule": "fluid_effector", "label": "The trough stops the water", "name": "Trough", "hint": "Click the trough. In the Physics tab: Fluid, Type Effector, Effector Type Collision. Then bake again." },
+    { "rule": "fluid_size", "label": "It has 32 to 96 divisions and 40 to 150 frames", "divisions": [32, 96], "frames": [40, 150], "hint": "Click the domain. Resolution Divisions is at the top of its panel. Frame Start and End are in the panel Cache. If they are gray, click Free All first." },
+    { "rule": "fluid_baked", "label": "The water is baked, in the folder of your .blend", "hint": "Save the .blend first. In the panel Cache of the domain, the path begins with //. Set Type to All and click Bake All." },
+    { "rule": "liquid_stays", "label": "At the last frame the trough is half full, and nothing lies beside it", "name": "Trough", "full": 0.5, "hint": "Too little: free the bake, and make the ball or End larger. Too much, or beside it: make them smaller, move the ball over the trough, or lower Initial Velocity. Water that comes through the wood needs more divisions." },
+    { "rule": "liquid_look", "label": "The water is smooth and has the color of water", "roughness": 0.3, "hint": "Click the domain. In the Material tab, click New. Give Base Color a blue or a green, and set Roughness to 0.05." }
+  ],
+  "hints": [
+    "It is the same machine as before: an effector, a flow and a domain. Only the places are different. Look at the trough and the pipe from the side, with Numpad 1, before you place anything. No numpad? Click the -Y in the circle of axes at the top right.",
+    "The ball belongs in front of the mouth of the pipe, over the trough, and not in the pipe. The pipe points along X, so the water gets its speed along X. The box must be long enough for the pipe and the trough. Set Flow Behavior to Inflow before you bake.",
+    "Trough: Effector. UV Sphere: Radius 0.12, Location X -0.85, Y -3, Z 1.3. Flow, Liquid, Inflow, Initial Velocity X 0.5. Cube: Location X -0.2, Y -3, Z 0.9, Dimensions X 3.4, Y 1.6, Z 1.8. Domain, Liquid, 48 divisions. Cache: End 60, Type All, Bake All. Material of the cube: Base Color 1F5F73, Roughness 0.05."
+  ],
+  "cards": [
+    { "q": "Which three parts does a fluid simulation need?", "a": "Domain (the box), Flow (gives it) and Effector (stops it)" },
+    { "q": "Water once, or water all the time?", "a": "Flow Behavior: Geometry gives it once, Inflow in every frame" },
+    { "q": "What does Resolution Divisions 48 mean?", "a": "The longest side of the domain is cut into 48 cells" },
+    { "q": "How thick must a wall be, so that no water gets through?", "a": "More than 2 cells of the domain" },
+    { "q": "The settings of a domain are gray. What do you do?", "a": "Panel Cache > Free All. Change them, then Bake All" },
+    { "q": "Where is baked water saved?", "a": "In a cache folder beside the .blend, when the file was saved first" },
+    { "q": "How does water get its material?", "a": "It takes the material of the domain, and its Shade Smooth too" },
+    { "q": "Can a game use simulated water?", "a": "Only as a picture or a video. In the game it is a flat plane with a moving picture" }
+  ]
+}

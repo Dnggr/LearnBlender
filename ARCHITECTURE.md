@@ -67,7 +67,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 
 - Every `model`, `models` and `exerciseModel` value is the name of a shape in the lesson's `build.json`, made of a-z, 0-9 and _.
 - `key` and `menu` are optional on steps and hotspots. In `key`, `Ctrl + A` is keys held together and `Tab, 3` is keys pressed one after the other.
-- `steps[].mode` is required: `"object"`, `"edit"`, `"paint"` (Texture Paint) or `"sculpt"` (Sculpt Mode), the mode Blender is in when the step is done. The viewer draws an Object Mode step with the orange outline of a selected object, and an Edit Mode step with points on the corners. A step in Texture Paint or Sculpt Mode has neither, and no `select`.
+- `steps[].mode` is required: `"object"`, `"edit"`, `"paint"` (Texture Paint), `"sculpt"` (Sculpt Mode) or `"draw"` (Draw Mode of Grease Pencil), the mode Blender is in when the step is done. The viewer draws an Object Mode step with the orange outline of a selected object, and an Edit Mode step with points on the corners. A step in Texture Paint, Sculpt Mode or Draw Mode has neither, and no `select`.
 - `steps[].select` is an optional list of groups from `build.json`, shown selected. On Edit Mode steps, and on Object Mode steps of a build that names its objects (see Several objects). An empty list is the same as none.
 - `steps[].selectMode` is optional: `"vertex"`, `"edge"` or `"face"`, what a click selects at the end of the step. Only on Edit Mode steps. If one step or action of a lesson has it, every Edit Mode step must have it, and in every part the first action in Edit Mode. Vertex mode shows the points on the corners, and edge and face mode don't. Without it the step has the points and can only select groups of faces.
 - What `select` can name depends on the select mode: in face mode groups of faces, in edge mode also groups of edges, in vertex mode groups of any kind. As in Blender, a face also turns orange when all its edges (edge mode) or corners (vertex mode) are selected.
@@ -537,6 +537,36 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 
 - `arms_in_given_body` in `rig_rules.py` knows the body that 10-04 hands out by some of its corners, and fails when both twins of an arm bone reach out of it by more than 3% of its height. Every other body passes: hands that are objects of their own leave the bones outside too, up to 12.7% in right fighters, so a rule for all bodies would fail correct work.
 
+## Water: 12-03
+
+- `solutions/fluids.py` has the models and the clicks of the fluid lessons, `extension/blearn/fluid_rules.py` the rules. A check never changes the frame, plays or bakes. It reads the files of the cache beside the .blend, so it knows the last frame while the timeline stands at any other.
+- `read_mesh` reads the water of one frame from `mesh/fluid_mesh_0060.bobj.gz`: points as 32-bit floats. Times the longest side of the domain and divided by its scale, they lie where Blender shows them. A test in the full Blender compares both.
+- `liquid_stays` looks down on the object with rays, and fills it like rain to find where water can stand, without a name for what is inside (`Hollow`). Each part of the floor counts with the highest water around it. Up to 2% of the points may lie outside. Two PCs never give the same splash, so everything asks for a range.
+- A closed eye and the camera of the flow object change nothing for the bake. The small screen does: then there is no water. Tried in 5.2.6.
+- The first domain gets the same cache name, `cache_fluid_4b85f272`, in every session. Two .blend files in one folder would share their water, so each simulation gets a folder of its own. A domain in a file without a place saves to the temporary folder, and the path stays there after a save.
+- With the cache type Replay, Blender works out the first frame at once, so the domain shows as the first ball of water. With All it is a solid box until the bake. The shapes follow that.
+- The `bpy` module can't bake or show a liquid domain: it ends. There, `fluid` switches the domain off and `by_hand` lets the rules read files that `write_cache` made. The solution script says SKIPPED for the real bakes. Run it with `BLENDER` set to the full program to prove them, for the pictures, and with `--bake` for new water in `solutions/fluids.json`.
+
+## Smoke and fire: 12-04
+
+- The viewer can't draw a cloud, so the steps show rendered pictures. The shapes hold only the iron, the ball and the box. The pictures need the full Blender.
+- `read_gas` reads the last frame from `data/fluid_data_0060.vdb` with `openvdb`, which comes with the full Blender: how much fire (`flame`) and smoke (`density`) is in each cell. The first cell stands at the lowest corner of the box, and the outermost cells are always empty.
+- `gas_burns` counts the flames in the outer three cells. Under a lid that is too low they had 3 to 4% of them, and 0% when there was room. With Adaptive Domain the box follows the smoke, so its walls are not looked at.
+- Material Preview shows no fire, also with the right material, and Rendered does. Tried in 5.2.6. A surface shader on the box hides the cloud.
+- `picture_burns` reads a .png beside the .blend with `OpenImageIO` and looks for pixels in the color of fire. Where that is missing, as in the `bpy` module, any picture counts.
+
+### Grease Pencil for level 13
+
+- A brush needs a window, so `solutions/pencil.py` makes strokes from points, with the attributes that a brush stroke has in 5.2.6: `radius` is half the Size, and a filled area is a closed stroke with a `fill_id` and `hide_stroke`. All outlines with one `fill_id` are one area, the later ones its holes. A slow wave (`by_hand`) stands for the hand. Layers, colors and modifiers are Blender's own.
+- On the site a line is a ribbon with two points for each place, and an area is one face. They come from the evaluated strokes. In Blender all lie in one plane, here each layer stands 3 mm before the last. A stroke that is not there yet is one point, with few digits, because most of a build is such points.
+- `pencil_rules.py` reads `layer.get_frame_at(frame)` of the data, so the frame of the scene never changes. It takes medians for thickness and strength, and leaves out lines under 5 cm and areas under 10 square cm: slips of the hand. `pencil_fill_inside` measures how much of the edge of the colors is near ink. A Fill that stops at a narrow place leaves a short seam, so 30% may be off.
+- A panel can have `layers`, the list of the Data tab of a drawing, with the front one first. Its `point` is `plus`, `minus`, `up`, `down`, a name or `the eye of Sketch`.
+- In 13-02 each keyframe of a drawing is one shape, and a clip jumps from shape to shape without blending. Slash, onion skin and the hit of the exercise share the same ribbons, with fewer sections in the far part of a line, so that the file stays under 80 kB. `clay` and `clay_groups` hide the lines between the sections, which are no edges in Blender.
+- The Timelines of 13-02 are read from the scene of each step (`timeline_now` in the solution script), and the script fails if the lesson shows another one.
+- The film rules (`pencil_frames`, `pencil_timing`, `pencil_grows`, `pencil_gone`, `pencil_thickness`, `pencil_at`) go through the keyframes of all layers. A copied drawing counts only after a change, and a drawing holds until the next keyframe or the end of the scene.
+- Line Art runs in the bpy build too, so the pictures and the ribbons of 13-03 come from the real modifier. For the site its lines are thinned out: a point goes when the line without it is less than 8 mm away, and lines under 3.5 cm are left out. They stand 1.2 cm nearer to the camera than the edge they follow.
+- The `lineart_` rules look at all Line Art modifiers of a drawing that are on in the viewport and in the render. `lineart_width` measures the evaluated strokes on the picture, as a share of its height, so another camera, resolution or a Thickness modifier counts too. A drawing with no active camera has no lines.
+
 ## A wall from a sheet: 11-01
 
 `modifier_rules.py` holds the rules of level 11. Those of this lesson measure the wall that is shown, in the world: a line goes from each face into the wall and comes out on its other side. So the modifier may stay, be applied or never have been there.
@@ -553,6 +583,24 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - `lattice_fits` compares the mesh with the lattice in its old shape, `point.co`. While the lattice is in Edit Mode, Blender gives any number there, so the rule takes the cube of 1 m that every lattice is at first. `co_deform` is as old as the last Tab, so all other rules look at what is shown.
 - `model_bent`, `bend_soft` and `foot_flat` cut the shown model at 9 heights. The middles of the cuts are the line that must bend.
 - Lattice > Make Regular puts the points 1 unit apart. With 5 rows and a scale of 8 the cage is 32 m high, so no text sends people there.
+
+## Lesson 12-01: rigid bodies
+
+- A check never plays and never bakes. So `physics_rules.py` judges the fall by its keyframes: `_Move.at` works out where an object is in any frame from its curves and leaves the frame of the scene alone. Before Bake to Keyframes the rules look at the bodies instead (mass, Shape, Passive), and what can't be seen yet says so. `nothing_moved_yet` keeps the advice of those checks away, so only one tells what to do.
+- How deep two bodies are in each other is worked out for their convex skins, because that is what Convex Hull uses. A hollow closed mesh, such as the ramp, is looked at point by point. Touching is allowed: 2 % of the smaller body.
+- `solutions/knocking.py` builds the wall, the ramp and the tower. Blender's own simulation makes every clip. The order of the objects in the scene decides how the stones land, so the clips start from the starter file, as the learner does.
+- `moved` in build.json keeps these clips small. A shape in it says only where each object is: seven numbers, the middle and a quaternion, from another shape. `expandMoved` in `web/src/lib/moved.ts` writes the points out before anything else reads the build, and `scripts/sync-lessons.mjs` has the same function. `Show.write(path, stiff=True)` uses it, and stops when an object changes its form.
+- What flies away is in `apart`, so that the camera does not make room for it in all other steps.
+- A clip may have no keyframes: `keys` is an empty list while a simulation plays.
+
+## Lesson 12-02: cloth
+
+- A check looks at the settings of the cloth, the pole and the wind, and at the still mesh that the learner made of one frame. It never plays. `still_carried` and `still_apart` need a still mesh that is not flat. Until then only `still_mesh` gives advice (`WAITS` in `physics_rules.py`).
+- Whether the wind is strong enough shows only in the still mesh: a cloth with more points is heavier, so no Strength is right for all.
+- `_inside` sends three lines from a point, because one line that meets an edge counts wrong. It is for the closed body only.
+- `solutions/weaving.py` makes the cape and the flag with Blender's own cloth. `weaving.Show` gives the fighter one group for each color and the cape another part before and after Subdivide.
+- In `moved` of build.json a cloth has three numbers for each point: how far it is from the point before it, in millimeters. A part that a shape does not have is folded to one point, with three numbers in all. `Show.write(path, bends=True)` writes every shape but the first one this way. `common.shape_of` reads it back.
+- `Show.rims` names edges that a step selects. A row `group` in the picture of a panel is the field for a vertex group.
 
 ## Twist, bend and taper: 11-03
 
@@ -742,6 +790,8 @@ The search field above the list (`SearchField.tsx`, `web/src/lib/search.ts`) fin
 ## The Keys page
 
 `/keys` lists the keys that come back in many lessons, with the lesson that teaches each one. The list is `web/src/lib/keyList.ts`, written by hand. Its test opens the lesson and looks for the key, so a key can't point to a lesson that no longer has it. Add a key there when a lesson teaches one that the learner will need again.
+
+`/modifiers` does the same for all modifiers of Blender 5.2, from `web/src/lib/modifierList.ts`. A row leads to its lesson, or to the manual when no lesson teaches it. `extension/tests/test_modifier_page.py` compares the names with Blender. When a new lesson teaches a modifier, change its row from `other` to `taught`. Both pages share the button Keys in the navigation.
 
 In its search field, typed keys ("g", "ctrl+b") find only the rows with those keys, and other words are looked for in the texts (`findKeys`). `also` holds the names that Blender uses and the row does not, such as "undo".
 
