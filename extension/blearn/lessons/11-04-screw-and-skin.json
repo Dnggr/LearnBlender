@@ -1,0 +1,432 @@
+{
+  "id": "11-04-screw-and-skin",
+  "level": 11,
+  "order": 4,
+  "title": "Screw and Skin: a bolt and a dead tree from lines",
+  "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/screw.html",
+  "why": "Some shapes are hard to build from a cube: the thread of a bolt, a spring, a bare tree. With these two modifiers you draw only a few lines. Screw turns them around an axis, and Skin wraps a body around them.",
+  "goal": {"model": "done", "caption": "A bolt with a real thread from two short lines, and a dead tree from four. You can still move every point of them."},
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The picture here already shows what you load in step 2.",
+      "key": "Delete",
+      "menu": "Object > Delete",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. You get a bolt without its thread, two short lines on its side, and the lines of a tree. Press N again to close the sidebar.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "start",
+      "mode": "object",
+      "active": "bolt",
+      "select": ["bolt", "thread", "tree"]
+    },
+    {
+      "id": "s3",
+      "text": "Click Thread in the Outliner at the top right. Move the mouse over the viewport, press Numpad 1 for the front view and then the period key on the numpad. No numpad? Choose View > Viewpoint > Front, then View > Frame Selected.\nThese two lines are one tooth of the thread, seen from the side.",
+      "key": "Numpad 1",
+      "menu": "View > Viewpoint > Front",
+      "model": "start",
+      "mode": "object",
+      "active": "thread",
+      "select": ["thread"],
+      "view": "front"
+    },
+    {
+      "id": "s4",
+      "text": "In the Properties editor, click the blue wrench, the tab Modifiers. Choose Add Modifier > Generate > Screw. The lines turn once around the origin of the object and leave a ring behind. Steps says how many pieces that turn has. At Steps Viewport and at Render, type 10. It is still round, and lighter.",
+      "menu": "Add Modifier > Generate > Screw",
+      "model": "ring",
+      "mode": "object",
+      "active": "thread",
+      "select": ["thread"],
+      "view": "front",
+      "panel": {
+        "tab": "Modifiers", "point": true,
+        "rows": [
+          {"button": "Add Modifier", "point": true},
+          {"header": "Screw"},
+          {"label": "Angle", "number": "360\u00b0"},
+          {"label": "Screw", "number": "0 m"},
+          {"label": "Iterations", "number": "1"},
+          {"label": "Axis", "buttons": ["X", "Y", "Z"], "on": ["Z"]},
+          {"more": true},
+          {"label": "Steps Viewport", "number": "10", "point": true},
+          {"label": "Render", "number": "10", "point": true},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "text": "Now the ring must climb. At Screw, type 0.25 and press Enter. That is how far it goes up in one turn. The tooth is 0.25 m high too, so the next turn starts where this one ends.\nAt Iterations, type 5 and press Enter. Now it makes 5 turns, all the way up to the head of the bolt.",
+      "menu": "Screw panel > Screw",
+      "model": "bolt",
+      "mode": "object",
+      "active": "thread",
+      "select": ["thread"],
+      "view": "front",
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier"},
+          {"header": "Screw"},
+          {"label": "Angle", "number": "360\u00b0"},
+          {"label": "Screw", "number": "0.25 m", "point": true},
+          {"label": "Iterations", "number": "5", "point": true},
+          {"label": "Axis", "buttons": ["X", "Y", "Z"], "on": ["Z"]},
+          {"more": true},
+          {"label": "Steps Viewport", "number": "10"},
+          {"label": "Render", "number": "10"},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s6",
+      "text": "The bolt is done. Click Tree in the Outliner. If you don't see it, scroll down there. Move the mouse over the viewport and press the period key on the numpad. Turn the wheel back a little: the tree will grow. It has only points and lines, no faces. A game never shows such lines. They need a skin.",
+      "key": "Numpad .",
+      "menu": "View > Frame Selected",
+      "model": "bolt",
+      "mode": "object",
+      "active": "tree",
+      "select": ["tree"],
+      "view": "front"
+    },
+    {
+      "id": "s7",
+      "text": "Make the trunk longer. Press Tab for Edit Mode. Click the top point of the trunk. Press E, then X, type 0.4 and press Enter. E pulls a new point out of the old one, with a line between them. Now lift it: press G, then Z, type 0.5 and press Enter.",
+      "key": "E, X",
+      "menu": "Mesh > Extrude > Extrude Vertices",
+      "model": "lines",
+      "mode": "edit",
+      "active": "tree",
+      "selectMode": "vertex",
+      "select": ["twig_end"],
+      "view": "front"
+    },
+    {
+      "id": "s8",
+      "text": "Press Tab for Object Mode. Choose Add Modifier > Generate > Skin. A body grows around the lines, much too thick.\nMove the mouse over the viewport. Press Tab, then A to select all points. Now press Ctrl + A, type 0.5 and press Enter. In Edit Mode, that changes the thickness of the skin. S would move the points.",
+      "key": "Ctrl + A",
+      "menu": "Mesh > Transform > Skin Resize",
+      "model": "thinner",
+      "mode": "edit",
+      "active": "tree",
+      "selectMode": "vertex",
+      "select": ["all_points"],
+      "view": "front",
+      "panel": {
+        "tab": "Modifiers", "point": true,
+        "rows": [
+          {"button": "Add Modifier", "point": true},
+          {"header": "Skin"},
+          {"label": "Branch Smoothing", "number": "0.000"},
+          {"label": "Symmetry", "buttons": ["X", "Y", "Z"], "on": ["X"]},
+          {"tick": false, "name": "Smooth Shading"},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s9",
+      "text": "The ends must be thin. The points are inside the skin now, so press Alt + Z for X-Ray. Click the end of the trunk at the top. Shift + click the end of the branch on the left. Press Ctrl + A, type 0.4 and press Enter.",
+      "key": "Ctrl + A",
+      "menu": "Mesh > Transform > Skin Resize",
+      "model": "tips",
+      "mode": "edit",
+      "active": "tree",
+      "selectMode": "vertex",
+      "select": ["ends"],
+      "view": "front"
+    },
+    {
+      "id": "s10",
+      "text": "See the dashed red circle around the foot? It marks the root, the point from which the skin grows. Click the lowest point and press Mark Root in the Skin panel. Here nothing changes, because the foot is the root already. In your own trees it can be another point.",
+      "menu": "Skin panel > Mark Root",
+      "model": "tips",
+      "mode": "edit",
+      "active": "tree",
+      "selectMode": "vertex",
+      "select": ["foot_point"],
+      "view": "front"
+    },
+    {
+      "id": "s11",
+      "text": "Press Alt + Z to turn X-Ray off, then Tab for Object Mode. Choose Add Modifier > Generate > Subdivision Surface. The edges become round. It must be under Skin, because it can only smooth faces that are there already.",
+      "menu": "Add Modifier > Generate > Subdivision Surface",
+      "model": "done",
+      "mode": "object",
+      "active": "tree",
+      "select": ["tree"],
+      "view": "front",
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier", "point": true},
+          {"header": "Skin"},
+          {"more": true},
+          {"header": "Subdivision"},
+          {"more": true},
+          {"label": "Levels Viewport", "number": "1"},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s12",
+      "text": "Look at the cost. The tree has 652 triangles, and the thread 200. For one large tree or bolt near the player that is fine. For a small screw in a machine it is far too much. There a flat picture of a thread does the job.",
+      "menu": "Viewport Overlays > Statistics",
+      "model": "done",
+      "mode": "object",
+      "active": "tree",
+      "select": ["tree"],
+      "view": "front"
+    },
+    {
+      "id": "s13",
+      "text": "Choose File > Save As and save it as bolt.blend. The FBX export builds both modifiers in. Before that, you can apply them in the panel with Ctrl + A. After that you can sculpt the tree, but its lines are gone.",
+      "key": "Ctrl + S",
+      "menu": "File > Save As",
+      "model": "done",
+      "mode": "object",
+      "active": "tree",
+      "select": ["tree"],
+      "view": "front"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "tooth",
+      "label": "One tooth",
+      "at": [0.3, 0, 0.12],
+      "models": ["start"],
+      "how": "The profile of the thread. It starts and ends at the same distance from the axis, one straight above the other. So each turn fits on the one below it, without a gap.",
+      "step": "s3"
+    },
+    {
+      "id": "bare",
+      "label": "Bare lines",
+      "at": [2.05, 0, 0.75],
+      "models": ["start", "bolt", "lines"],
+      "key": "E",
+      "menu": "Mesh > Extrude > Extrude Vertices",
+      "how": "Points and lines alone are a mesh too. You can start one from nothing: add a plane, press Tab, press M and choose At Center. That leaves one point, and E pulls lines out of it.",
+      "step": "s7"
+    },
+    {
+      "id": "ring",
+      "label": "A full turn",
+      "at": [0, -0.315, 0.16],
+      "models": ["ring"],
+      "how": "With 0 beside Screw the end meets the start. If the outline begins and ends on the axis, you get a closed body, such as a bowl or a chess piece. Then tick Merge, so that the points there become one.",
+      "step": "s4"
+    },
+    {
+      "id": "thread",
+      "label": "Thread",
+      "at": [0, -0.315, 0.853],
+      "models": ["bolt", "lines", "done"],
+      "from": "s3",
+      "make": [
+        {"text": "Choose Add Modifier > Generate > Screw. Type 10 at Steps Viewport.", "keys": ["10", "Enter"], "model": "ring"},
+        {"text": "Type 0.25 at Screw, then 5 at Iterations.", "keys": ["0.25", "5", "Enter"], "model": "bolt", "main": true}
+      ],
+      "menu": "Add Modifier > Generate > Screw",
+      "how": "The thread is open at both ends and empty inside. Nobody sees that, because the pin of the bolt fills it. The threads of a nut would need the faces to look inward: open Normals and tick Flip.",
+      "step": "s5"
+    },
+    {
+      "id": "limb",
+      "label": "Skin",
+      "at": [2.03, -0.105, 1],
+      "models": ["thinner", "tips", "done"],
+      "from": "s6",
+      "make": [
+        {"text": "In Edit Mode, press E, then X, type 0.4 and press Enter. Press G, then Z, type 0.5 and press Enter.", "keys": ["E", "X", "0.4", "Enter"], "mode": "edit", "active": "tree", "selectMode": "vertex", "select": ["twig_end"], "model": "lines", "view": "front"},
+        {"text": "Press Tab and choose Add Modifier > Generate > Skin.", "keys": ["Tab"], "mode": "object", "active": "tree", "select": ["tree"]},
+        {"text": "Press Tab, then A.", "keys": ["Tab", "A"], "mode": "edit", "active": "tree", "selectMode": "vertex", "select": ["all_points"], "view": "front"},
+        {"text": "Press Ctrl + A, type 0.5 and press Enter.", "keys": ["Ctrl + A", "0.5", "Enter"], "model": "thinner", "main": true}
+      ],
+      "key": "Ctrl + A",
+      "menu": "Mesh > Transform > Skin Resize",
+      "how": "Around each point the skin makes a square, and it joins the squares along the lines. Where three lines meet, it finds the faces by itself. If a fork looks torn, move its points further apart or make them thinner.",
+      "step": "s8"
+    },
+    {
+      "id": "end",
+      "label": "Thin end",
+      "at": [1.442, -0.045, 2.17],
+      "models": ["tips", "done"],
+      "from": "s6",
+      "make": [
+        {"text": "Draw the lines and add the Skin.", "keys": ["E"], "mode": "edit", "active": "tree", "selectMode": "vertex", "select": ["all_points"], "model": "thinner", "view": "front"},
+        {"text": "Press Alt + Z. Click one end and Shift + click the other.", "keys": ["Alt + Z", "Shift + Click"], "select": ["ends"]},
+        {"text": "Press Ctrl + A, type 0.4 and press Enter.", "keys": ["Ctrl + A", "0.4", "Enter"], "model": "tips", "main": true}
+      ],
+      "key": "Ctrl + A",
+      "menu": "Mesh > Transform > Skin Resize",
+      "how": "The thickness belongs to the point, not to the line. From a thick point to a thin one the skin tapers by itself. If you want a point to be longer on one side, press X or Y after Ctrl + A.",
+      "step": "s9"
+    },
+    {
+      "id": "root",
+      "label": "The root",
+      "at": [1.99, -0.1, 0.1],
+      "models": ["tips", "done"],
+      "menu": "Skin panel > Mark Root",
+      "how": "A skin has one root for each piece of lines. Create Armature in the Skin panel makes bones from the same lines, and they start at the root. For a tree in the wind that is a good beginning.",
+      "step": "s10"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "The Screw makes a flat disk or a strange fan.",
+      "fix": "The axis or the origin is wrong. An upright bolt turns around Z, and the origin must be in its middle, not on the lines. Look for the orange dot, or press X, Y and Z at Axis."
+    },
+    {
+      "problem": "In Unity you see only the inside of the thread.",
+      "fix": "Its faces look inward. In the Screw panel, open Normals and tick Flip. In Blender, Viewport Overlays > Face Orientation shows such faces in red."
+    },
+    {
+      "problem": "Gaps or folds between the turns of a thread.",
+      "fix": "The number beside Screw is not the height of the profile. Its first and its last point must be straight above each other, and the distance between them is the number you type."
+    },
+    {
+      "problem": "You press Ctrl + A, and a menu opens.",
+      "fix": "You are in Object Mode, where Ctrl + A applies something. Press Escape and then Tab. The thickness of a skin changes only in Edit Mode."
+    },
+    {
+      "problem": "A new Skin is far thicker than your model.",
+      "fix": "Every point starts with a radius of 0.25 m, whatever the size of your model. In Edit Mode, press A for all points, then Ctrl + A, and type a small number such as 0.3."
+    },
+    {
+      "problem": "The skin has a hole, a knot or a twisted fork.",
+      "fix": "Two points are closer to each other than the skin is thick. Make the skin thinner there with Ctrl + A, or move the points apart with G."
+    },
+    {
+      "problem": "One part of the tree has no skin, or a strange one.",
+      "fix": "It is not joined to the rest, so it has no root. In Edit Mode, select the two points that belong together and press F, which draws a line between them."
+    }
+  ],
+  "exercise": "Now build two parts for a hunter's hut, without step-by-step help. Start a new Blender file.\n- Spring is a coil of round wire, made with Screw. It has at least 3 turns that don't touch each other.\n- Antler has a foot and at least 3 ends. You draw its lines and put a Skin around them.\n- Its ends are clearly thinner than its foot.\n- Both have the scale 1 and at most 2000 triangles.",
+  "exerciseModel": "pair",
+  "exerciseFromNothing": true,
+  "starter": "starter.blend",
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "One model is named Spring",
+      "name": "Spring",
+      "mesh": true,
+      "hint": "In Object Mode, click the coil. Move the mouse over the viewport, press F2, type Spring and press Enter."
+    },
+    {
+      "rule": "scale_applied",
+      "label": "The scale of the spring is 1",
+      "name": "Spring",
+      "modifiers": true,
+      "hint": "Click the spring in Object Mode, press Ctrl + A with the mouse over the viewport and choose Scale."
+    },
+    {
+      "rule": "coil_turns",
+      "label": "The spring has at least 3 turns",
+      "name": "Spring",
+      "count": 3,
+      "hint": "Add a Screw modifier with Z at Axis. Type 0.15 at Screw and 5 at Iterations. The circle must be beside the origin, not around it: move it in Edit Mode, 0.4 along X."
+    },
+    {
+      "rule": "coil_closed",
+      "label": "The wire of the spring is round and closed",
+      "name": "Spring",
+      "hint": "Screw needs a full circle, and the circle must stand upright. In Edit Mode, press A, then R, X, 90 and Enter."
+    },
+    {
+      "rule": "one_piece",
+      "label": "The spring is one piece",
+      "name": "Spring",
+      "hint": "Don't copy rings. One circle and one Screw modifier make the whole coil. Type a number above 0 at Screw."
+    },
+    {
+      "rule": "no_intersecting_faces",
+      "label": "The turns of the spring don't touch",
+      "name": "Spring",
+      "modifiers": true,
+      "hint": "The number at Screw must be larger than the wire is thick. For a circle with a radius of 0.05, type 0.15."
+    },
+    {
+      "rule": "coil_outward",
+      "label": "The spring shows its outside",
+      "name": "Spring",
+      "hint": "All its faces look inward, and Unity would not draw them. In the Screw panel, open Normals and tick Calculate Order. If they still look inward, tick Flip."
+    },
+    {
+      "rule": "triangles_at_most",
+      "label": "The spring is light: at most 2000 triangles",
+      "name": "Spring",
+      "count": 2000,
+      "hint": "A circle with 8 vertices, and 16 at Steps Viewport, is enough."
+    },
+    {
+      "rule": "object_exists",
+      "label": "The other model is named Antler",
+      "name": "Antler",
+      "mesh": true,
+      "hint": "In Object Mode, click the antler. Move the mouse over the viewport, press F2, type Antler and press Enter."
+    },
+    {
+      "rule": "scale_applied",
+      "label": "The scale of the antler is 1",
+      "name": "Antler",
+      "modifiers": true,
+      "hint": "Click the antler in Object Mode, press Ctrl + A with the mouse over the viewport and choose Scale."
+    },
+    {
+      "rule": "limb_tips",
+      "label": "The antler has at least 3 ends",
+      "name": "Antler",
+      "count": 3,
+      "hint": "Its foot does not count. In Edit Mode, click a point in the middle and press E to pull out a branch. Make each branch at least 0.25 m long. The foot must be the lowest point."
+    },
+    {
+      "rule": "limb_tips_thin",
+      "label": "The ends of the antler are thinner than its foot",
+      "name": "Antler",
+      "share": 0.75,
+      "hint": "In Edit Mode, press Alt + Z and click an end. Press Ctrl + A, type 0.4 and press Enter. Do it for every end."
+    },
+    {
+      "rule": "no_holes",
+      "label": "The antler is closed all around",
+      "name": "Antler",
+      "modifiers": true,
+      "hint": "Lines need a Skin modifier. If it has one, a fork is torn: make the points there thinner with Ctrl + A in Edit Mode, or move them apart."
+    },
+    {
+      "rule": "triangles_at_most",
+      "label": "The antler is light: at most 2000 triangles",
+      "name": "Antler",
+      "count": 2000,
+      "hint": "1 at Levels Viewport of the Subdivision modifier is enough."
+    }
+  ],
+  "hints": [
+    "The spring is the thread with another profile. The antler is the tree in small. For both you first draw lines, and only then add the modifier.",
+    "For the spring, turn a small circle upright and move it away from the origin in Edit Mode. Screw turns it around Z and lifts it. For the antler, make a plane and merge all its points into one with M. Then pull lines out of that point with E.",
+    "Spring: press Shift + A, choose Mesh > Circle and set Vertices 8 and Radius 0.05 at the bottom left. Press Tab, then R, X, 90, Enter and G, X, 0.4, Enter. Press Tab. Add Screw: Screw 0.15, Iterations 5.\nAntler: add Mesh > Plane and press Tab. Press M and choose At Center. Press E, Z, 0.4, Enter, then E again and again, each time from the point where the next branch starts. Press Tab and add Skin. In Edit Mode, press A, Ctrl + A, 0.3, Enter. Make the ends thinner."
+  ],
+  "cards": [
+    {"q": "What does the Screw modifier do?", "a": "It turns lines around an axis. With a number at Screw they also climb."},
+    {"q": "Around which point does Screw turn?", "a": "The origin of the object"},
+    {"q": "When do the turns of a thread fit together?", "a": "When Screw is as high as the profile, from its first to its last point"},
+    {"q": "What does the Skin modifier do?", "a": "It wraps a body around points and lines"},
+    {"q": "Change the thickness of a skin", "a": "In Edit Mode, select points and press Ctrl + A"},
+    {"q": "What is the root of a skin?", "a": "The point from which it grows, with a dashed red circle. Mark Root in the Skin panel sets it."},
+    {"q": "Skin and Subdivision Surface. In which order?", "a": "Skin first. The subdivision smooths the faces that Skin makes."},
+    {"q": "How do you start a mesh with one single point?", "a": "Add a plane, press Tab, then M > At Center"}
+  ]
+}

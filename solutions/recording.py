@@ -30,11 +30,14 @@ class _Layer:
 
 
 class Recorder:
-    """`names` maps each object of the page to its name in Blender. `digits` is how exact a place is, in digits after the point."""
+    """`names` maps each object of the page to its name in Blender. `digits` is how exact a place is, in digits after the point.
 
-    def __init__(self, lesson: dict, names: dict, digits=3):
+    `rest_digits` is the same for the place where a missing part is folded. With 0 a build with many layers is smaller.
+    """
+
+    def __init__(self, lesson: dict, names: dict, digits=3, rest_digits=1):
         self.steps = {step["id"]: step for step in lesson["steps"]}
-        self.names, self.digits = names, digits
+        self.names, self.digits, self.rest_digits = names, digits, rest_digits
         self.layers, self.shapes, self.done, self.rows = [], {}, [], 0
         self.picked, self.wire, self.cage, self.made, self.paints = {}, {}, {}, {}, {}
         self.shown = {}  # the shape to the layers in it
@@ -113,14 +116,15 @@ class Recorder:
         self.shown[shape] = set(found)
 
     def _look(self, obj, mesh) -> tuple:
-        """The faces of a mesh, their materials and its points in the world. A mesh of edges alone gets a face without an area on each."""
+        """The faces of a mesh, their materials and its points in the world. A mesh of edges alone gets a very thin face on each."""
         faces = [tuple(face.vertices) for face in mesh.polygons]
         looks = [obj.material_slots[face.material_index].name if obj.material_slots else None for face in mesh.polygons]
         places = [tuple(round(value, self.digits) + 0.0 for value in obj.matrix_world @ vert.co) for vert in mesh.vertices]
         bare = not faces and bool(places)
         if bare:
             count = len(places)
-            places += places
+            # The site draws no face without an area, and so none of its lines. Two millimeters are enough and don't show.
+            places += [(round(x + 0.001, 4), round(y - 0.002, 4), round(z + 0.001, 4)) for x, y, z in places]
             faces = [(*edge.vertices, edge.vertices[1] + count, edge.vertices[0] + count) for edge in mesh.edges]
             # One point alone is a face of that point.
             if not faces:
@@ -167,7 +171,7 @@ class Recorder:
             return None
         return {shape: [corners[number] for number in home] for shape, corners in early.places.items()}
 
-    def export(self, path, colors: dict, smooth=(), apart=None, between=None, wire_paint="#C9CCD1", clay=None):
+    def export(self, path, colors: dict, smooth=(), apart=None, between=None, clay=None, cage_in_front=False):
         """Writes build.json. `colors` maps the name of a material to a color, or to a dict with color, metallic and roughness."""
         # A mesh that is the later one without its loops is drawn by the later one.
         moved = {}
@@ -237,8 +241,8 @@ class Recorder:
             return {shape: [name for layer in there for name in labels[layer]] for shape, there in shown.items() if there}
 
         common.export_build(
-            path, mesh, shapes, sorted_groups, objects=objects, paints={shape: paints for shape in shapes}, vertex_groups=verts, edge_groups=named,
-            by_modifier=of(self.made), cage=of(self.cage), wire=of(self.wire), smooth=list(smooth), apart=apart, between=between, clay=clay,
+            path, mesh, shapes, sorted_groups, objects=objects, paints={shape: {name: paint for name, paint in paints.items() if id(groups[name][0]) in self.shown[shape]} for shape in shapes}, vertex_groups=verts, edge_groups=named,
+            by_modifier=of(self.made), cage=of(self.cage), wire=of(self.wire), smooth=list(smooth), apart=apart, between=between, clay=clay, cage_in_front=cage_in_front,
         )
         # 0 is the same number as 0.0 and shorter. A folded part is full of them.
         Path(path).write_text(re.sub(r"(\d)\.0(?=[,\]])", r"\1", Path(path).read_text(encoding="utf-8")), encoding="utf-8")
@@ -247,7 +251,7 @@ class Recorder:
         """The point to which a layer is folded in a shape without it: in the middle of its object there, or where it will be."""
         same = [other for other in self.layers if other.owner == layer.owner and shape in other.places]
         places = same[0].places[shape] if same else next(iter(layer.places.values()))
-        return tuple(round((min(place[axis] for place in places) + max(place[axis] for place in places)) / 2, 1) + 0.0 for axis in range(3))
+        return tuple(round((min(place[axis] for place in places) + max(place[axis] for place in places)) / 2, self.rest_digits) + 0.0 for axis in range(3))
 
     def line(self) -> str:
         if self.done != list(self.steps):

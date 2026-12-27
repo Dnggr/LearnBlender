@@ -917,7 +917,7 @@ WITH_A_PLACE = {
     "shaded", "bones_used", "stands_in_arena",
     "wall_thick", "wall_even", "wall_single", "wall_outside", "wall_around",
     "lattice_bound", "lattice_fits", "loops_for_bend", "model_bent", "bend_soft", "foot_flat",
-    "limb_slim", "limb_tapers", "limb_bends", "limb_smooth",
+    "limb_slim", "limb_tapers", "limb_bends", "limb_smooth", "limb_tips", "limb_tips_thin", "coil_turns", "coil_closed", "coil_outward",
 }  # fmt: skip
 # What such a rule says when the thing that it is about is not there, so that there is nothing to select.
 NOTHING_THERE = (
@@ -928,6 +928,9 @@ NOTHING_THERE = (
     "No collection named", "has no piece that is shown", "There is no surface to walk on", "No reference picture",
     "No collection named", "No armature named", "has no piece that is shown", "There is no surface to walk on",
 )  # fmt: skip
+
+
+NO_FACES = '" has no faces'  # lines alone, such as those of lesson 11-04
 
 
 def load_starter(lesson):
@@ -972,7 +975,7 @@ class LessonTests(unittest.TestCase):
             if ok:
                 continue
             with self.subTest(lesson=lesson["id"], scene=scene, check=check["rule"], detail=detail):
-                if check["rule"] in WITH_A_PLACE | set(places.WHOLE) and not any(words in detail for words in NOTHING_THERE):
+                if check["rule"] in WITH_A_PLACE | set(places.WHOLE) and not any(words in detail for words in NOTHING_THERE) and not detail.endswith(NO_FACES):
                     self.assertIsNotNone(place)
                 if place is None:
                     continue
@@ -1008,7 +1011,7 @@ class LessonTests(unittest.TestCase):
                         continue
                     for obj in bpy.context.scene.objects if spoiled else ():
                         obj.scale, obj.location.x = (1.5, 1, 1.2), obj.location.x + 1
-                        if obj.type == "MESH":
+                        if obj.type == "MESH" and obj.data.polygons:
                             spoil(obj)
                     bpy.context.view_layer.update()
                     self.try_all(lesson, f"{start}, spoiled" if spoiled else start)

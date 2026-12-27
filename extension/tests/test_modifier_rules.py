@@ -386,5 +386,100 @@ class Limb(unittest.TestCase):
             self.assertFalse(checker._run_check(bpy.context, {"rule": rule, "label": "", "hint": "", "name": "Horn"})[0])
 
 
+class Coil(unittest.TestCase):
+    """A spring that a Screw makes of a circle, and an antler that a Skin makes of lines."""
+
+    def setUp(self):
+        scenes.reset()
+        bm = bmesh.new()
+        ring = [bm.verts.new((0.4 + 0.05 * math.cos(k * math.tau / 8), 0, -0.05 * math.sin(k * math.tau / 8))) for k in range(8)]
+        for one, two in zip(ring, [*ring[1:], ring[0]]):
+            bm.edges.new((one, two))
+        self.spring = scenes._placed(bm, "Spring", (0, 0, 0))
+        self.screw = self.spring.modifiers.new("Screw", "SCREW")
+        self.screw.screw_offset, self.screw.iterations = 0.15, 4
+        self.horn = self.antler([(0, 0, 0), (0, 0, 0.4), (0.2, 0, 0.8), (-0.3, 0, 0.8), (0, 0.3, 0.9)], [(0, 1), (1, 2), (1, 3), (1, 4)])
+
+    def antler(self, points, edges, ends=(2, 3, 4)):
+        bm = bmesh.new()
+        verts = [bm.verts.new(point) for point in points]
+        for one, two in edges:
+            bm.edges.new((verts[one], verts[two]))
+        obj = scenes._placed(bm, "Antler", (2, 0, 0))
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.modifier_add(type="SKIN")
+        for number, data in enumerate(obj.data.skin_vertices[0].data):
+            data.radius = [0.02 if number in ends else 0.06] * 2
+        return obj
+
+    def check(self, rule, start="", name="Spring", **more):
+        bpy.context.view_layer.update()
+        ok, detail = checker._run_check(bpy.context, {"rule": rule, "label": "", "hint": "", "name": name, **more})
+        self.assertEqual(ok, not start, detail)
+        self.assertTrue(detail.startswith(start), detail)
+
+    def test_good(self):
+        for turn in ((0, 0, 0), (math.pi / 2, 0, 0), (0.3, 0.4, 0.5)):
+            self.spring.rotation_euler = turn
+            for rule in ("coil_turns", "coil_closed", "coil_outward"):
+                self.check(rule)
+        self.check("limb_tips", name="Antler", count=3)
+        self.check("limb_tips_thin", name="Antler")
+        self.check("scale_applied", name="Antler", modifiers=True)
+        self.check("scale_applied", '"Antler" has no faces', name="Antler")
+
+    def test_applied(self):
+        for obj in (self.spring, self.horn):
+            apply(obj)
+            obj.modifiers.clear()
+        self.test_good_shapes()
+
+    def test_good_shapes(self):
+        for rule in ("coil_turns", "coil_closed", "coil_outward"):
+            self.check(rule)
+        self.check("limb_tips", name="Antler", count=3)
+
+    def test_turns(self):
+        self.screw.iterations = 2
+        self.check("coil_turns", '"Spring" goes around 2 times')
+        self.screw.iterations, self.screw.screw_offset = 1, 0
+        self.check("coil_turns", '"Spring" goes around once')
+
+    def test_inside_out(self):
+        self.screw.use_normal_flip = True
+        self.check("coil_outward", 'The faces of "Spring" look inward')
+
+    def test_ribbon(self):
+        bm = bmesh.new()
+        bm.edges.new([bm.verts.new((0.4, 0, z)) for z in (0, 0.1)])
+        bm.to_mesh(self.spring.data)
+        bm.free()
+        self.check("coil_closed", '"Spring" is a ribbon')
+        self.check("coil_turns")
+
+    def test_no_coil(self):
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=0.1, matrix=Matrix.Translation((3, 0, 0)))
+        bm.to_mesh(self.spring.data)
+        bm.free()
+        self.spring.modifiers.clear()
+        bpy.context.view_layer.update()
+        for rule in ("coil_turns",):
+            self.assertFalse(checker._run_check(bpy.context, {"rule": rule, "label": "", "hint": "", "name": "Spring"})[0])
+
+    def test_ends(self):
+        self.check("limb_tips", '"Antler" has 3 ends', name="Antler", count=4)
+        bpy.data.objects.remove(self.horn)
+        self.antler([(0, 0, 0), (0, 0, 0.4), (0, 0, 0.8)], [(0, 1), (1, 2)], ends=())
+        self.check("limb_tips", '"Antler" has 1 end,', name="Antler", count=3)
+        self.check("limb_tips_thin", 'An end of "Antler" is', name="Antler")
+
+    def test_lines_alone(self):
+        self.spring.modifiers.clear()
+        self.horn.modifiers.clear()
+        for name, rule in (("Spring", "coil_turns"), ("Spring", "coil_closed"), ("Spring", "coil_outward"), ("Antler", "limb_tips"), ("Antler", "limb_tips_thin")):
+            self.check(rule, f'"{name}" has no faces', name=name)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -87,8 +87,9 @@ def _near_name(context, name: str) -> tuple:
     return None, ""
 
 
-def scale_applied(context, name: str, tolerance: float = 0.001) -> Result:
-    with _open_mesh(context, name) as (obj, _bm, failure):
+def scale_applied(context, name: str, tolerance: float = 0.001, modifiers: bool = False) -> Result:
+    """With `modifiers` the mesh can be lines alone, because only its modifiers make the faces."""
+    with (_open_shown if modifiers else _open_mesh)(context, name) as (obj, _bm, failure):
         if failure:
             return failure
         if all(abs(axis - 1.0) <= tolerance for axis in obj.scale):
