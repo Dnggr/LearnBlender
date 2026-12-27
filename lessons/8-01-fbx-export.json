@@ -136,7 +136,7 @@
     },
     {
       "id": "s13",
-      "text": "Open the tab Projects and click New project. Choose the template Universal 3D. If there is a button Download template, click it first. Type a name, for example Arena, and click Create project. The first start takes some minutes. Keep this project for all of level 8.",
+      "text": "Open the tab Projects and click New project. Choose the template Universal 3D. If there is a button Download template, click it first. Type a name, for example Arena, and click Create project. The first start takes some minutes. Keep this project, because levels 8, 9 and 10 all use it.",
       "model": "ready",
       "mode": "object",
       "select": ["brazier"],

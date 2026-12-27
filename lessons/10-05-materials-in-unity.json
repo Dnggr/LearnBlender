@@ -381,7 +381,7 @@
     },
     {
       "id": "s25",
-      "text": "Tick Emission. Drag brazier_glow onto Emission Map. Is the color beside it black? Black means no glow, so click it and make it white. Then drag brazier.fbx into the Hierarchy window and set its Position X to -2. Drag the material Brazier onto it in the Scene window. The embers glow, and the iron shines.",
+      "text": "Tick Emission. Drag brazier_glow onto Emission Map. Is the color beside it black? Black means no glow, so click it and make it white. Then drag brazier.fbx into the Hierarchy window and set its Position X to -3.5. Drag the material Brazier onto it in the Scene window. The embers glow, and the iron shines.",
       "model": "unity",
       "mode": "unity",
       "panel": {

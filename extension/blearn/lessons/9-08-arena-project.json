@@ -618,11 +618,11 @@
     },
     {
       "see": "The fighter from level 8 stands on the floor and not in it.",
-      "fix": "The slabs are 20 cm high. Set his Position Y to 0.2. If the ground flickers, delete the Plane from lesson 8-04: it lies in the same place."
+      "fix": "The slabs are 20 cm high. Set its Position Y to 0.2, and do the same for the props from lessons 8-02 to 9-07. If the ground flickers, delete the Plane from lesson 8-04: it lies in the same place."
     },
     {
       "see": "The fighter stops at the walls.",
-      "fix": "In the Hierarchy window, open arena and select all its parts with Shift. Click Add Component and choose Mesh Collider. Leave Convex off. Then click the fighter, add the component Character Controller and set Center to 0, 0.98, 0, Radius to 0.3 and Height to 1.8. If he still walks through walls, download FighterMove.cs again in lesson 8-04."
+      "fix": "In the Hierarchy window, open arena and select all its parts with Shift. Click Add Component and choose Mesh Collider. Leave Convex off. Then click the fighter, add the component Character Controller and set Center to 0, 0.98, 0, Radius to 0.3 and Height to 1.8. If it still walks through walls, download FighterMove.cs again in lesson 8-04."
     }
   ],
   "hints": [
