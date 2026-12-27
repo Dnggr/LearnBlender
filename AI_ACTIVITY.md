@@ -747,3 +747,4 @@ Tested:
 - The remaining lessons were looked at in the window of a small laptop. Five steps now say how to reach what is cut off.
 - The first visit to a lesson no longer freezes: the 3D view prepared patterns that most lessons don't have.
 - The 3D view now gets ready beside the page, so the page can be used at once and the first animation does not stutter.
+- The owner wants the site online: a push to `main` now deploys it, and the extension sends results to its address.

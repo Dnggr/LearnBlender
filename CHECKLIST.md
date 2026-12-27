@@ -32,10 +32,10 @@
 
 Until this is done, Send to site only works on the build PC.
 
-- [ ] Create the Vercel project with root directory `web/` and deploy it
-- [ ] Put the deployed address in `blearn.config.json`
-- [ ] Run `npm run build:extension` and see no warning about localhost
-- [ ] Commit the new zip and its file list, then deploy again
+- [x] Create the Vercel project with root directory `web/` and deploy it
+- [x] Put the deployed address in `blearn.config.json`
+- [x] Run `npm run build:extension` and see no warning about localhost
+- [x] Commit the new zip and its file list, then deploy again
 
 ## Check by hand in Blender 5.2
 
@@ -65,7 +65,7 @@ In a real Blender 5.2 window:
 
 Reported on 2026-12-24 and not fixed. The ids match `docs/reports/2026-12-24/`.
 
-- Q-6, R-2: the zip still opens `http://localhost:3000`. There is no deployed address yet; see Deploying. The build now warns.
+- Q-6, R-2: the zip opens the deployed address, `https://web-kappa-ashen-47.vercel.app`.
 - Q-10: Send to site sends the last Check, even if the scene changed since. By plan.
 - Q-11, R-9: a leftover bench named Bench passes for a new one. The lesson now warns about it, but the checker can't tell them apart.
 - Q-13: the first request for an unknown lesson returns HTTP 200 instead of 404. Next.js behaviour. The page itself is fixed.

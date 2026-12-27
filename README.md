@@ -96,13 +96,14 @@ In `web/`:
 
 ## Putting it online
 
-Nothing is online yet, so `siteUrl` in `blearn.config.json` is `http://localhost:3000`. That address is built into the extension, so **Send to site only works on the same PC** until you do this:
+The site is at https://web-kappa-ashen-47.vercel.app. The repository is connected to a Vercel project with the root directory `web/`. **A push to `main` puts the site online.** A push to any other branch deploys nothing: `web/vercel.json` says so.
 
-1. The repository is connected to a Vercel project with the root directory `web/`. A push deploys nothing, because `web/vercel.json` says so. To go live, remove `"deploymentEnabled": false` there and push to `main`.
-2. Put the new address in `blearn.config.json`, starting with `https://`.
-3. Run `npm run build:extension`. The warning about localhost should be gone.
+To move it to another address:
+
+1. Put the new address in `blearn.config.json`, starting with `https://`. It is built into the extension, for **Send to site**.
+2. Run `npm run build:extension`. It warns if the address only works on your own PC.
+3. Commit `blearn.config.json`, `extension/blearn/config.json` and the files in `web/public/downloads/`, then push to `main`.
 4. Open `/sitemap.xml` on the new address: the addresses in it must be those of the site. They come from Vercel, not from `blearn.config.json`.
-5. Commit `blearn.config.json`, `extension/blearn/config.json` and the files in `web/public/downloads/`, then deploy again.
 
 ## License
 

@@ -70,7 +70,7 @@ Checks nobody has done:
 
 For the owner to decide:
 
-- [ ] Deploy the site, then put its address in `blearn.config.json` and build the extension again (the zip opens `http://localhost:3000` until then). Release the site and the extension together, because each knows the checks of the other
+- [x] The site is deployed from `main`, and the extension sends results to its address. Release the site and the extension together, because each knows the checks of the other
 - [ ] Should a level stay locked until the one before is passed? (all are open now)
 - [ ] Should a Diffuse BSDF pass the shader nodes and material slots exercises? (it does now)
 - [ ] Should parts be numbered from 1 on every step? (they keep one number through the lesson now)
