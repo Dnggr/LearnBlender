@@ -18,3 +18,9 @@ test("the model on the page belongs to the lesson it names, and has parts that p
   const played = hotspotsForModel(lesson, lesson.goal.model).filter((part) => buildTimeline(lesson, part));
   expect(played.length).toBeGreaterThanOrEqual(3);
 });
+
+test("the goal of the course has the picture of the last lesson", () => {
+  const html = renderToStaticMarkup(<Home />);
+  expect(html).toContain('src="/lessons/10-08-finished-fighter/final.webp"');
+  expect(text).toContain("71 lessons in 10 levels");
+});
