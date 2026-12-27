@@ -22,6 +22,8 @@ WIDE, HIGH = (1920, 1080), (1080, 1350)
 # What the learner types: Location, Rotation and Focal Length, and for the exercise the F-Stop.
 PLACE, TURN = (2, -3.6, 1.8), (74, 0, 29)
 FAR, LONG, F_STOP = 20, 85, 0.8
+# Where a learner may have turned the view, for the step that brings the camera there.
+LOOKED, LOOKED_TURN = (-2.7, -3.7, 1.3), (81, 0, -36)
 HERO = {"location": (1.1, -2, 0.2), "rotation": (100, 0, 29), "lens": 35.0}
 HERO_F_STOP = 1.4
 
@@ -77,6 +79,7 @@ STAGES = {
     "new": new_camera,
     "placed": lambda: new_camera(PLACE),
     "aimed": shot,
+    "looked": lambda: shot(LOOKED, LOOKED_TURN),
     "short_lens": lambda: shot(lens=FAR),
     "long_lens": lambda: shot(lens=LONG),
     "portrait": lambda: shot(lens=LONG, size=HIGH),
@@ -96,6 +99,7 @@ def picture(make, size):
 
 RENDERS = {
     "aimed": picture(shot, WIDE),
+    "looked": picture(STAGES["looked"], WIDE),
     "short_lens": picture(STAGES["short_lens"], WIDE),
     "long_lens": picture(STAGES["long_lens"], WIDE),
     "portrait": picture(STAGES["portrait"], HIGH),
@@ -230,6 +234,10 @@ def prove_facts():
             bpy.ops.view3d.view_camera()
             kinds.append(view.view_perspective == "CAMERA")
         proofs.append(facts.expect("Numpad 0 goes into the camera, and again out of it", kinds, [True, False]))
+    keys = facts.Keys()
+    presses = [keys.on("3D View", "NUMPAD_0", ctrl=True), keys.on("3D View", "NUMPAD_0", ctrl=True, alt=True)]
+    proofs.append(facts.expect("Ctrl + Numpad 0 and Ctrl + Alt + Numpad 0", presses, [["view3d.object_as_camera"], ["view3d.camera_to_view"]]))
+    proofs.append(facts.expect("the menu View: Align Active Camera to View", 'text="Align Active Camera to View"' in code, True))
     proofs.append(facts.expect("F-Stop of a new camera", round(added.data.dof.aperture_fstop, 3), 2.8))
     return proofs
 

@@ -735,3 +735,4 @@ Tested:
 - Levels 6 to 10 were read in one go: models that landed inside each other in Unity have their own places, and files that later lessons need are kept.
 - Levels 1 to 5 were read in one go: lesson 4-03 now teaches light from a material before the embers need it, and every key of the numpad has another way.
 - All lessons were clicked through in Firefox and in WebKit, the engine of Safari, without an error.
+- The painted fighter of 10-04 can be carried onto the rig in the last project, own walls and gates into the arena project, and 4-02 teaches how to set the camera to the view.

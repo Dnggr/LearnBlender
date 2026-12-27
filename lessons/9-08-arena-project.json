@@ -161,6 +161,16 @@
       "view": "front"
     },
     {
+      "id": "s14b",
+      "text": "Your own kit fits too. File > Append takes things from another file: kit.blend, then Object, then Wall.\n- Color it like the rope, in gray.\n- Click an old wall, Shift + L, Object Data. Shift + click yours, Ctrl + L, Link Object Data.\n- All old walls look like yours now. Select only the one you brought and press Delete.\nFloor and GateWall (gate.blend) too.",
+      "key": "Shift + L, Ctrl + L",
+      "menu": "Object > Link/Transfer Data > Link Object Data",
+      "model": "rope",
+      "mode": "object",
+      "select": ["wall"],
+      "active": "wall"
+    },
+    {
       "id": "s15",
       "text": "Click Ground, open Geometry Nodes and press New. Build these nodes. The numbers in the blue frames are for this arena. The stones stay out of the middle, because the ground has the vertex group Rubble. Realize Instances comes last, or Unity gets no stones. Stuck? Lesson 9-05.",
       "key": "Shift + A",
@@ -478,7 +488,7 @@
       "fix": "The sun shines where its line points. Click it and look at the thin line: it must point down into the arena. Set its Rotation again."
     }
   ],
-  "exercise": "Now make the arena your own. Keep what you have and change it, or load the starter file in a new file and begin again. A round ring of pillars, a narrow yard, a fort on a hill: all of it can pass.\n- Ground is about 20 x 20 m.\n- All pieces are in the collection Ruins: at least 25, of at least 4 kinds. Copies are linked.\n- At least 4 m around the center are flat and free. Nothing hangs in the air or is buried.\n- Walls or hills close half of the way around, and a way in is left, 1.5 m wide and 2 m high.\n- Something bent hangs in it that you made as a curve: Rope.\n- All ruins share one material with a picture. 20 to 300 copies of Stone lie around the middle.\n- The whole scene has 20,000 triangles or fewer, without the fighter.\nSave as arena.blend and export arena.fbx beside it. Then you have a fighter and an arena, and both are yours.",
+  "exercise": "Now make the arena your own. Keep what you have and change it, or load the starter file in a new file and begin again. A round ring of pillars, a narrow yard, a fort on a hill: all of it can pass.\n- Ground is about 20 x 20 m.\n- All pieces are in the collection Ruins: at least 25, of at least 4 kinds. Copies are linked.\n- At least 4 m around the center are flat and free. Nothing hangs in the air or is buried.\n- Walls or hills close half of the way around, and a way in is left, 1.5 m wide and 2 m high.\n- Something bent hangs in it that you made as a curve: Rope.\n- All ruins share one material with a picture. 20 to 300 copies of Stone lie around the middle.\n- The whole scene has 20,000 triangles or fewer, without the fighter.\nYour ground from lesson 9-04 fits too. Append the object Arena and put it in place of Ground with Link Object Data, as in step 15. Then select its points, but none less than 6 m from the middle, and give them a vertex group named Rubble (lesson 6-03). Without it, no stones come.\nSave as arena.blend and export arena.fbx beside it. Then you have a fighter and an arena, and both are yours.",
   "exerciseModel": "rubble",
   "exerciseRender": {
     "file": "own.webp",
