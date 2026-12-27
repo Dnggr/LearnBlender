@@ -32,6 +32,8 @@ describe("a panel for a screen reader", () => {
           { slots: [{ name: "Iron" }, { name: "" }], chosen: 0, point: "plus" },
           { layers: [{ name: "Ink" }, { name: "Sketch", hidden: true }], chosen: 0, point: ["down", "the eye of Sketch"] },
           { label: "Object", object: "" },
+          { texture: "", point: "New" },
+          { texture: "Texture", users: 2 },
           { action: "", point: "list" },
           { label: "Scale", xyz: ["1", "2", "1"] },
         ],
@@ -43,6 +45,8 @@ describe("a panel for a screen reader", () => {
       "Material slots: Iron, selected, empty slot, the plus is used in this step",
       "Layers, from the top: Ink, selected, Sketch, hidden, the arrow down is used in this step, the eye of Sketch is used in this step",
       "Object: empty",
+      "Texture: none, with a button New, the button New is used in this step",
+      "Texture: Texture, 2 users",
       "Action: none, with a button New, the button of the list is used in this step",
       "Scale: X 1, Y 2, Z 1",
     ]);

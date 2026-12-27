@@ -170,7 +170,7 @@ function animatorProblems({ animator: picture, mode, nodes, timeline }, where) {
   return problems;
 }
 
-const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector", "Render", "World", "Object", "Export FBX", "Material", "Physics", "Scene"];
+const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector", "Render", "World", "Object", "Export FBX", "Material", "Physics", "Scene", "Texture"];
 /** Blender gives the Data tab another picture for each kind of object. */
 const DATA_KINDS = ["camera", "light", "armature", "mesh", "curve", "lattice", "empty", "image", "greasepencil"];
 /** What a row of a panel can hold, and what may stand beside it. */
@@ -192,6 +192,7 @@ const PANEL_ROWS = {
   slots: ["chosen"],
   layers: ["chosen"],
   material: ["users"],
+  texture: ["users"],
   color: ["label"],
   node: ["label"],
   action: ["shield"],
@@ -210,19 +211,21 @@ const TABS_WITH = {
   slots: ["Material"],
   layers: ["Data"],
   material: ["Material"],
+  texture: ["Modifiers", "Texture"],
 };
 
-/** What is wrong with a row that the Material tab has, and what can have a ring in it. The other rows have no such list. */
+/** What is wrong with a row that the Material tab has, or one with a texture, and what can have a ring in it. The other rows have no such list. */
 function materialRow(row, line) {
   const problems = [];
   if (row.color !== undefined && !isHex(row.color)) problems.push(`${line}.color must be a color such as #C94B32`);
   if (row.node !== undefined && !isText(row.node)) problems.push(`${line}.node must be non-empty text`);
   if (row.color !== undefined || row.node !== undefined) return { problems, points: [true, "dot"] };
-  if (row.slots === undefined && row.material === undefined) return { problems };
+  if (row.slots === undefined && row.material === undefined && row.texture === undefined) return { problems };
   if (row.slots === undefined) {
-    if (typeof row.material !== "string") problems.push(`${line}.material must be text`);
-    if (row.users !== undefined && !(row.material && Number.isInteger(row.users) && row.users > 1)) problems.push(`${line}.users must be a whole number above 1, and only a material has it`);
-    return { problems, points: row.material ? ["name", ...(row.users ? ["users"] : [])] : ["New"] };
+    const kind = row.material === undefined ? "texture" : "material";
+    if (typeof row[kind] !== "string") problems.push(`${line}.${kind} must be text`);
+    if (row.users !== undefined && !(row[kind] && Number.isInteger(row.users) && row.users > 1)) problems.push(`${line}.users must be a whole number above 1, and only a ${kind} has it`);
+    return { problems, points: row[kind] ? ["name", ...(row.users ? ["users"] : [])] : ["New"] };
   }
   if (!Array.isArray(row.slots) || !row.slots.every((slot) => typeof slot?.name === "string" && (slot.color === undefined || isHex(slot.color)))) {
     problems.push(`${line}.slots must be a list, and each needs a name and may have a color such as #C94B32`);
@@ -250,7 +253,7 @@ function pointsOf(kind, row, tab) {
   // In Unity a click on a title opens it.
   if (tab === "Inspector") return row.list ? box : [true];
   // The title of a modifier or a constraint has small buttons in it. Another title has only its box and its arrow.
-  return [...box, ...(!row.inside && ["Modifiers", "Bone Constraints"].includes(tab) ? ["menu", "cage"] : []), "arrow"];
+  return [...box, ...(!row.inside && ["Modifiers", "Bone Constraints"].includes(tab) ? ["menu", "cage", "dots"] : []), "arrow"];
 }
 
 /** The problems in a panel of the Properties editor, of the export window or of Unity's Inspector. That the first two are what Blender has is proven by the solution script. */
@@ -657,7 +660,7 @@ export function expandMoved(build) {
     if (Object.hasOwn(shapes, name) || !Array.isArray(start) || !isObject(to)) return `moved.${name} needs a name of its own, a shape that is there and objects`;
     const points = [...start];
     for (const [object, place] of Object.entries(to)) {
-      if (!objects.includes(object) || !Array.isArray(place) || !place.every(Number.isFinite)) return `moved.${name}.${object} is not an object with a list of numbers`;
+      if (!(objects.includes(object) || Object.hasOwn(groups, object)) || !Array.isArray(place) || !place.every(Number.isFinite)) return `moved.${name}.${object} is not an object with a list of numbers`;
       const own = isObject(objectGroups) && Array.isArray(objectGroups[object]) ? objectGroups[object] : [object];
       const corners = [...new Set(own.flatMap((group) => groups[group] ?? []).flatMap((face) => faces[face]))];
       if (place.length === 3 || (place.length === corners.length * 3 && corners.length > 1)) {

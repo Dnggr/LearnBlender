@@ -610,6 +610,16 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - The loop cut happens while the twist is on, and Blender shows the twist in Edit Mode too. So the shape `cut` has the twisted post in `byModifier` and the plain one in `cage`.
 - The rules that start with `limb` measure something long that stands on the floor. A cut lies where the way from the foot along the edges is the same share of the way from the foot to the tip. So it goes straight across, also where the inside of a bend is shorter. The angle comes from 80% of the way and is scaled up.
 
+## A rock and a cage: 11-05
+
+- `rock_rough` asks for dents, not for a Displace modifier: at least 10% of the length of all edges points inwards, and the deepest dent under the convex hull is 2.5% of the size. So an applied, sculpted or randomized stone passes. A ball that is only crooked fails.
+- `cage_open` looks from the middle of the cage in 400 directions. `cage_bars` measures the bars from face to face. A bar of Wireframe stands on its corner, so this is about 0.7 times its Thickness, and the lesson takes 0.6 to 8 cm for "1 to 8 cm".
+- `cage_holds` moves the stone out in the same directions on a straight line. It takes the narrowest half width of the stone, and doesn't turn it or let it slide around a bar.
+- In Edit Mode, Displace and Wireframe don't show by default. The rules say that, and not that the bars are missing.
+- The points of a cube with a Simple subdivision lie where Clouds with a Size of 0.25 is middle gray, so nothing moves. The lesson starts from an Ico Sphere for that reason and has the trap under Mistakes.
+- `common.shorten` writes a build as one full shape and the moves from it. `to` in `moved` may name a group of faces for that, not only an object. It is for builds in which most shapes hide most layers.
+- A panel picture can show the tab Texture, a row `texture` (as `material`, for the texture of a modifier) and `point: "dots"` in the title of a modifier that the learner drags.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
