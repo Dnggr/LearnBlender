@@ -260,7 +260,7 @@
     },
     {
       "id": "s23",
-      "text": "Press Tab. Your first kit is done. Choose File > Save As and save it as kit.blend. With these three pieces you can build a room of any size. In Your turn you make two pieces of your own.",
+      "text": "Press Tab. Your first kit is done. Choose File > Save As and save it as kit.blend. Keep it: these pieces fit into the arena of lesson 9-08. With these three pieces you can build a room of any size. In Your turn you make two pieces of your own.",
       "key": "Tab",
       "menu": "File > Save As",
       "model": "room",

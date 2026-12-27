@@ -276,7 +276,7 @@
     },
     {
       "id": "s20",
-      "text": "Press Tab. The gate is 2 m wide and 3 m high, and the wall is still 4 m long with its origin in the corner. So it fits between the other walls of your kit. Choose File > Save As and save it as gate.blend.",
+      "text": "Press Tab. The gate is 2 m wide and 3 m high, and the wall is still 4 m long with its origin in the corner. So it fits between the other walls of your kit. Choose File > Save As and save it as gate.blend. It fits into the arena of lesson 9-08.",
       "key": "Tab",
       "menu": "File > Save As",
       "model": "gate",

@@ -41541,7 +41541,7 @@
       },
       {
         "id": "s3",
-        "text": "Look through it. It is the only camera here, so it is also the active camera: the one that renders. The picture shows nothing useful yet, because the camera stands inside the brazier. Press the same key again to leave it. No numpad? Choose View > Cameras > Active Camera.",
+        "text": "Look through it. The first camera is the active one: the one that renders. With more of them, click one and press Ctrl + Numpad 0. The picture shows nothing useful yet, because the camera stands inside the brazier. Press Numpad 0 again to leave it. No numpad? Both are in View > Cameras.",
         "key": "Numpad 0",
         "menu": "View > Cameras > Active Camera",
         "model": "new",
@@ -41590,8 +41590,24 @@
         }
       },
       {
+        "id": "s6b",
+        "text": "Quicker: look first, then bring the camera there. Hold the middle mouse button and turn the view. The camera stays behind. Leave room around the brazier. Then press Ctrl + Alt + Numpad 0: the camera jumps to where you look from. No numpad? Choose View > Align View > Align Active Camera to View.",
+        "key": "Ctrl + Alt + Numpad 0",
+        "menu": "View > Align View > Align Active Camera to View",
+        "model": "looked",
+        "mode": "object",
+        "select": [
+          "camera"
+        ],
+        "active": "camera",
+        "render": {
+          "file": "looked.webp",
+          "label": "The brazier from its other side, as the camera sees it after the jump"
+        }
+      },
+      {
         "id": "s7",
-        "text": "You can also fly the camera by hand. In the sidebar, click the View tab. Under View Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you.",
+        "text": "For small changes, fly the camera by hand. In the sidebar, click the View tab. Under View Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you.",
         "menu": "View > Sidebar > View > View Lock",
         "model": "aimed",
         "mode": "object",
@@ -42004,7 +42020,7 @@
     "mistakes": [
       {
         "problem": "Ctrl + Alt + Numpad 0 does nothing.",
-        "fix": "This key moves the active camera to where you look from. It needs a camera that is active. Click your camera and press Ctrl + Numpad 0 first."
+        "fix": "This key moves the active camera to where you look from. It needs a camera that is active. Click your camera and press Ctrl + Numpad 0 first. No numpad? Choose View > Cameras > Set Active Object as Camera."
       },
       {
         "problem": "You orbit, and the picture of the camera is gone.",
@@ -42234,10 +42250,14 @@
       },
       {
         "id": "s2b",
-        "text": "What makes embers glow? Click the brazier. In the Material tab, click the row Embers and open Emission further down. Color is the color of the glow, and Strength says how bright it is. Here it is 14. A new material has 0 and does not glow. You can make the embers of your own brazier glow in this way.",
+        "text": "What makes embers glow? Click the brazier. In the Material tab, click the row Embers and open Emission further down. Color is the color of the glow, and Strength says how bright it is. Here it is 14. A new material has 0, as on the left in the picture. You can make your own embers glow in this way.",
         "menu": "Material tab > Emission",
         "model": "start",
         "mode": "object",
+        "render": {
+          "file": "glow.webp",
+          "label": "Two bowls side by side. On the left, Strength 0: the embers are dull. On the right, Strength 14: they glow"
+        },
         "panel": {
           "tab": "Material",
           "rows": [
@@ -65950,7 +65970,7 @@
       },
       {
         "id": "s23",
-        "text": "Press Tab. Your first kit is done. Choose File > Save As and save it as kit.blend. With these three pieces you can build a room of any size. In Your turn you make two pieces of your own.",
+        "text": "Press Tab. Your first kit is done. Choose File > Save As and save it as kit.blend. Keep it: these pieces fit into the arena of lesson 9-08. With these three pieces you can build a room of any size. In Your turn you make two pieces of your own.",
         "key": "Tab",
         "menu": "File > Save As",
         "model": "room",
@@ -67314,7 +67334,7 @@
       },
       {
         "id": "s20",
-        "text": "Press Tab. The gate is 2 m wide and 3 m high, and the wall is still 4 m long with its origin in the corner. So it fits between the other walls of your kit. Choose File > Save As and save it as gate.blend.",
+        "text": "Press Tab. The gate is 2 m wide and 3 m high, and the wall is still 4 m long with its origin in the corner. So it fits between the other walls of your kit. Choose File > Save As and save it as gate.blend. It fits into the arena of lesson 9-08.",
         "key": "Tab",
         "menu": "File > Save As",
         "model": "gate",
@@ -76603,6 +76623,18 @@
         "view": "front"
       },
       {
+        "id": "s14b",
+        "text": "Your own kit fits too. File > Append takes things from another file: kit.blend, then Object, then Wall.\n- Color it like the rope, in gray.\n- Click an old wall, Shift + L, Object Data. Shift + click yours, Ctrl + L, Link Object Data.\n- Click the ground, then your wall. Press Delete.\nFloor and GateWall (gate.blend) too.",
+        "key": "Shift + L, Ctrl + L",
+        "menu": "Object > Link/Transfer Data > Link Object Data",
+        "model": "rope",
+        "mode": "object",
+        "select": [
+          "wall"
+        ],
+        "active": "wall"
+      },
+      {
         "id": "s15",
         "text": "Click Ground, open Geometry Nodes and press New. Build these nodes. The numbers in the blue frames are for this arena. The stones stay out of the middle, because the ground has the vertex group Rubble. Realize Instances comes last, or Unity gets no stones. Stuck? Lesson 9-05.",
         "key": "Shift + A",
@@ -77337,7 +77369,7 @@
         "fix": "The sun shines where its line points. Click it and look at the thin line: it must point down into the arena. Set its Rotation again."
       }
     ],
-    "exercise": "Now make the arena your own. Keep what you have and change it, or load the starter file in a new file and begin again. A round ring of pillars, a narrow yard, a fort on a hill: all of it can pass.\n- Ground is about 20 x 20 m.\n- All pieces are in the collection Ruins: at least 25, of at least 4 kinds. Copies are linked.\n- At least 4 m around the center are flat and free. Nothing hangs in the air or is buried.\n- Walls or hills close half of the way around, and a way in is left, 1.5 m wide and 2 m high.\n- Something bent hangs in it that you made as a curve: Rope.\n- All ruins share one material with a picture. 20 to 300 copies of Stone lie around the middle.\n- The whole scene has 20,000 triangles or fewer, without the fighter.\nSave as arena.blend and export arena.fbx beside it. Then you have a fighter and an arena, and both are yours.",
+    "exercise": "Now make the arena your own. Keep what you have and change it, or load the starter file in a new file and begin again. A round ring of pillars, a narrow yard, a fort on a hill: all of it can pass.\n- Ground is about 20 x 20 m.\n- All pieces are in the collection Ruins: at least 25, of at least 4 kinds. Copies are linked.\n- At least 4 m around the center are flat and free. Nothing hangs in the air or is buried.\n- Walls or hills close half of the way around, and a way in is left, 1.5 m wide and 2 m high.\n- Something bent hangs in it that you made as a curve: Rope.\n- All ruins share one material with a picture. 20 to 300 copies of Stone lie around the middle.\n- The whole scene has 20,000 triangles or fewer, without the fighter.\nYour ground from lesson 9-04 fits too. Append the object Arena and put it in place of Ground with Link Object Data, as in step 15. Then select its points, but none less than 6 m from the middle, and give them a vertex group named Rubble (lesson 6-03). Without it, no stones come.\nSave as arena.blend and export arena.fbx beside it. Then you have a fighter and an arena, and both are yours.",
     "exerciseModel": "rubble",
     "exerciseRender": {
       "file": "own.webp",
@@ -81205,7 +81237,7 @@
         "fix": "Only the Blender file was saved. Press Ctrl + S after each part, and leave the tick at Save 1 modified image(s) in the small window."
       }
     ],
-    "exercise": "Now paint its head, without step-by-step help. Go on in the same file, in Texture Paint. The mask stays off, and X stays on.\n- The face: dark pupils, brows and a mouth. A little shade under the chin is good too.\n- The hair: strokes in a darker and in a lighter tone, so that it looks like fire.\n- Save the file with the picture.\nYou can choose other colors, even for the whole fighter. Each part needs tones that you can tell apart.",
+    "exercise": "Now paint its head, without step-by-step help. Go on in the same file, in Texture Paint. The mask stays off, and X stays on.\n- The face: dark pupils, brows and a mouth. A little shade under the chin is good too.\n- The hair: strokes in a darker and in a lighter tone, so that it looks like fire.\n- Save the file with the picture. Keep both: in the last project, lesson 10-08, this body gets its bones.\nYou can choose other colors, even for the whole fighter. Each part needs tones that you can tell apart.",
     "exerciseModel": "done",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -86656,7 +86688,7 @@
       },
       {
         "id": "s3",
-        "text": "Let everything stand still. Click a bone. In the green Data tab, open Pose and click Rest Position. The body stands as you built it, and the clips wait. New parts and seams need it like that.\nThe starter has it on already. You switch back in step 9.",
+        "text": "Let everything stand still. Click a bone. In the green Data tab, open Pose and click Rest Position. The body stands as you built it, and the clips wait. New parts and seams need it like that.\nThe starter has it on already. You switch back in step 10.",
         "menu": "Data tab > Pose > Rest Position",
         "model": "flat",
         "mode": "object",
@@ -86684,6 +86716,18 @@
             }
           ]
         }
+      },
+      {
+        "id": "s3b",
+        "text": "Did you paint the fighter in lesson 10-04? Then use it.\n- Click this body and press Delete.\n- Choose File > Append: your painted fighter.blend, Object, Fighter.\n- Click it and open Texture Paint. In the left half, choose Image > Save As and save the picture beside this file.\nGo on with step 9. From lesson 10-03, without paint? Step 7.",
+        "key": "Delete",
+        "menu": "File > Append",
+        "model": "painted",
+        "mode": "object",
+        "select": [
+          "fighter"
+        ],
+        "active": "fighter"
       },
       {
         "id": "s4",
@@ -86834,14 +86878,8 @@
         }
       },
       {
-        "id": "s13",
-        "text": "Copy fighter.fbx and your picture into Unity. Put the picture into Base Map of the material.\nDone: it walks with your keys, and after three blows the enemy falls.\nNo time for Unity today? Do this later. The next stages don't need it. Stuck? Lessons 8-04, 10-05 and 10-07.",
-        "model": "point",
-        "mode": "unity"
-      },
-      {
         "id": "s14",
-        "text": "The part for the game is finished, so protect it. Choose File > Save As and save show.blend in the same folder. From here on you work for the picture and the video.\nDid you find a mistake in the fighter? Repair it in fighter.blend, export again, and save that file as a new show file.",
+        "text": "Unity, today or later: copy fighter.fbx and your picture into it, and put the picture into Base Map. Stuck? Lessons 8-04, 10-05 and 10-07.\nNow protect the part for the game. Choose File > Save As and save show.blend beside it, for picture and video.\nA mistake in the fighter? Repair fighter.blend, export, and save it as a new show file.",
         "key": "Shift + Ctrl + S",
         "menu": "File > Save As",
         "model": "point",

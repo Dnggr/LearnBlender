@@ -417,7 +417,7 @@
       "fix": "Only the Blender file was saved. Press Ctrl + S after each part, and leave the tick at Save 1 modified image(s) in the small window."
     }
   ],
-  "exercise": "Now paint its head, without step-by-step help. Go on in the same file, in Texture Paint. The mask stays off, and X stays on.\n- The face: dark pupils, brows and a mouth. A little shade under the chin is good too.\n- The hair: strokes in a darker and in a lighter tone, so that it looks like fire.\n- Save the file with the picture.\nYou can choose other colors, even for the whole fighter. Each part needs tones that you can tell apart.",
+  "exercise": "Now paint its head, without step-by-step help. Go on in the same file, in Texture Paint. The mask stays off, and X stays on.\n- The face: dark pupils, brows and a mouth. A little shade under the chin is good too.\n- The hair: strokes in a darker and in a lighter tone, so that it looks like fire.\n- Save the file with the picture. Keep both: in the last project, lesson 10-08, this body gets its bones.\nYou can choose other colors, even for the whole fighter. Each part needs tones that you can tell apart.",
   "exerciseModel": "done",
   "starter": "starter.blend",
   "exerciseContinues": true,

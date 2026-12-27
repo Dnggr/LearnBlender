@@ -49,7 +49,7 @@
     },
     {
       "id": "s3",
-      "text": "Look through it. It is the only camera here, so it is also the active camera: the one that renders. The picture shows nothing useful yet, because the camera stands inside the brazier. Press the same key again to leave it. No numpad? Choose View > Cameras > Active Camera.",
+      "text": "Look through it. The first camera is the active one: the one that renders. With more of them, click one and press Ctrl + Numpad 0. The picture shows nothing useful yet, because the camera stands inside the brazier. Press Numpad 0 again to leave it. No numpad? Both are in View > Cameras.",
       "key": "Numpad 0",
       "menu": "View > Cameras > Active Camera",
       "model": "new",
@@ -90,8 +90,22 @@
       }
     },
     {
+      "id": "s6b",
+      "text": "Quicker: look first, then bring the camera there. Hold the middle mouse button and turn the view. The camera stays behind. Leave room around the brazier. Then press Ctrl + Alt + Numpad 0: the camera jumps to where you look from. No numpad? Choose View > Align View > Align Active Camera to View.",
+      "key": "Ctrl + Alt + Numpad 0",
+      "menu": "View > Align View > Align Active Camera to View",
+      "model": "looked",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera",
+      "render": {
+        "file": "looked.webp",
+        "label": "The brazier from its other side, as the camera sees it after the jump"
+      }
+    },
+    {
       "id": "s7",
-      "text": "You can also fly the camera by hand. In the sidebar, click the View tab. Under View Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you.",
+      "text": "For small changes, fly the camera by hand. In the sidebar, click the View tab. Under View Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you.",
       "menu": "View > Sidebar > View > View Lock",
       "model": "aimed",
       "mode": "object",
@@ -345,7 +359,7 @@
   "mistakes": [
     {
       "problem": "Ctrl + Alt + Numpad 0 does nothing.",
-      "fix": "This key moves the active camera to where you look from. It needs a camera that is active. Click your camera and press Ctrl + Numpad 0 first."
+      "fix": "This key moves the active camera to where you look from. It needs a camera that is active. Click your camera and press Ctrl + Numpad 0 first. No numpad? Choose View > Cameras > Set Active Object as Camera."
     },
     {
       "problem": "You orbit, and the picture of the camera is gone.",

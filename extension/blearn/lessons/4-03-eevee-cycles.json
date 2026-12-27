@@ -55,10 +55,14 @@
     },
     {
       "id": "s2b",
-      "text": "What makes embers glow? Click the brazier. In the Material tab, click the row Embers and open Emission further down. Color is the color of the glow, and Strength says how bright it is. Here it is 14. A new material has 0 and does not glow. You can make the embers of your own brazier glow in this way.",
+      "text": "What makes embers glow? Click the brazier. In the Material tab, click the row Embers and open Emission further down. Color is the color of the glow, and Strength says how bright it is. Here it is 14. A new material has 0, as on the left in the picture. You can make your own embers glow in this way.",
       "menu": "Material tab > Emission",
       "model": "start",
       "mode": "object",
+      "render": {
+        "file": "glow.webp",
+        "label": "Two bowls side by side. On the left, Strength 0: the embers are dull. On the right, Strength 14: they glow"
+      },
       "panel": {
         "tab": "Material",
         "rows": [

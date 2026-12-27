@@ -440,6 +440,23 @@ def own_kit():
     arena.scatter(distance=1.9, seed=4)
 
 
+def from_older_lessons():
+    """Step s14b and the end of the exercise: the wall and the floor of 9-01, the gate of 9-02 and the ground of 9-04 take the places of the plan's."""
+    arena.plan("rubble")
+    made = [(name, make(f"Own {name}"), "stone") for name, make in (("Wall", ruins.wall), ("Floor", ruins.floor), ("GateWall", ruins.gate_wall))]
+    for name, own, color in [*made, ("Ground", ground.arena(), "moss")]:
+        arena.colored(own, lambda _face, color=color: color).data.materials.append(arena.palette())
+        old = _obj(name).data
+        for obj in [obj for obj in bpy.data.objects if obj.data == old]:
+            obj.data = own.data
+        bpy.data.objects.remove(own)
+    bpy.context.view_layer.update()
+    if arena.count_stones():
+        common.fail("a ground without the vertex group Rubble has stones")
+    land = _obj("Ground")
+    land.vertex_groups.new(name="Rubble").add([vert.index for vert in land.data.vertices if vert.co.xy.length >= 6], 1, "REPLACE")
+
+
 def fighter_in_it():
     """The plan, with the fighter of level 5 and his bones in the middle instead of the figure."""
     import rigging
@@ -449,7 +466,7 @@ def fighter_in_it():
     rigging.complete(**rigging.STANCE)
 
 
-OTHERS = {"ring": ring, "yard": yard, "fort": fort, "pit": pit, "own kit": own_kit, "fighter": fighter_in_it}
+OTHERS = {"ring": ring, "yard": yard, "fort": fort, "pit": pit, "own kit": own_kit, "older lessons": from_older_lessons, "fighter": fighter_in_it}
 
 
 # What the learner does wrong. Each must fail its own check and no other.

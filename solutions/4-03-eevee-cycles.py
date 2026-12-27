@@ -81,7 +81,23 @@ def no_background():
     return {"engine": "CYCLES", "samples": SAMPLES, "size": (720, 720), "quality": 88}
 
 
+def glow():
+    """Two bowls from near by: the embers of the left one have the Strength of a new material, those of the right one that of the starter."""
+    scene()
+    camera, one = bpy.data.objects["Camera"], bpy.data.objects["Brazier"]
+    aside = camera.matrix_world.to_3x3().col[0] * 0.6
+    dark = one.copy()
+    dark.data = one.data.copy()
+    dark.data.materials[2] = one.data.materials[2].copy()
+    dark.data.materials[2].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0
+    bpy.context.scene.collection.objects.link(dark)
+    dark.location, one.location = one.location - aside, one.location + aside
+    camera.data.lens, camera.data.shift_y = 72, 0.05
+    return {"samples": 32, "size": (800, 400), "quality": 85}
+
+
 RENDERS = {
+    "glow": glow,
     "eevee": picture("BLENDER_EEVEE", 32),
     "noise": picture("CYCLES", 6, denoise=False),
     "samples": picture("CYCLES", SAMPLES, denoise=False),
@@ -95,6 +111,8 @@ RENDERS = {
 def assert_text(lesson) -> str:
     text = " ".join(step["text"] for step in lesson["steps"])
     studio.said(text, "set Strength to 0", f"Resolution X and Y to {SIDE}", f"Max Samples to {SAMPLES}", f"Here it is {GLOW:g}.")
+    glowing = next(step for step in lesson["steps"] if step["id"] == "s2b")
+    studio.said(glowing["render"]["label"], "Strength 0", f"Strength {GLOW:g}")
     frames = next(check for check in lesson["checks"] if check["rule"] == "camera_frames")
     studio.said(frames["hint"], f"Location to {PLACE[0]}, {PLACE[1]} and {PLACE[2]}", f"Rotation to {TURN[0]}, {TURN[1]} and {TURN[2]}", f"{LENS:g} mm")
     studio.said(lesson["hints"][2], f"Resolution X and Y to {SHOP_SIDE}", f"Max Samples to {SAMPLES}", f"Power of Key to {SHOP_POWER} W")
