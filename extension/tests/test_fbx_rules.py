@@ -7,7 +7,7 @@ from math import radians
 from pathlib import Path
 
 import bpy
-from mathutils import Matrix
+from mathutils import Euler, Matrix
 
 import scenes
 from blearn import checker
@@ -188,6 +188,108 @@ class FbxRuleTests(unittest.TestCase):
         self.check("fbx_clips", '"Walk" is 13 frames long in "prop.fbx", and 20 now. Export it again', **both)
         self.export(**RIGGED, bake_anim=False)
         self.check("fbx_clips", '"Idle", "Walk" are not in "prop.fbx". It has no clips at all', **both)
+
+    def swing(self, rig, bone="Chest", angles=(0, 40, -40, 0), action="Walk", mode="QUATERNION", move=(0, 0, 0, 0)):
+        """Keyframes at 1, 5, 9 and 13 that turn a bone about X and move it along X."""
+        rig.animation_data.action = bpy.data.actions[action]
+        part = rig.pose.bones[bone]
+        part.rotation_mode = mode
+        for frame, angle, far in zip((1, 5, 9, 13), angles, move):
+            turn = Euler((radians(angle), 0, 0))
+            part.rotation_euler, part.rotation_quaternion, part.location = turn, turn.to_quaternion(), (far, 0, 0)
+            part.keyframe_insert("rotation_quaternion" if mode == "QUATERNION" else "rotation_euler", frame=frame)
+            part.keyframe_insert("location", frame=frame)
+
+    def test_a_clip_that_was_changed_after_the_export(self):
+        for mode in ("QUATERNION", "XYZ", "ZYX"):
+            with self.subTest(mode):
+                scenes.reset()
+                rig = fighter()
+                self.save()
+                both = {"file": "prop.fbx", "rig": "Rig", "actions": ["Idle", "Walk"]}
+                old = 'In "Walk", the bone "Chest" moves in another way now than in "prop.fbx". Export it again'
+                self.swing(rig, mode=mode)
+                self.export(**RIGGED)
+                self.check("fbx_clips", **both)
+                # The scene is on another frame and plays another clip.
+                rig.animation_data.action = bpy.data.actions["Idle"]
+                bpy.context.scene.frame_set(7)
+                self.check("fbx_clips", **both)
+                self.swing(rig, angles=(0, 43, -40, 0), mode=mode)
+                self.check("fbx_clips", old, **both)
+                self.swing(rig, angles=(0, 40.5, -40, 0), mode=mode)
+                self.check("fbx_clips", **both)
+                # As far as before, but to the other side.
+                self.swing(rig, angles=(0, 40, 40, 0), mode=mode)
+                self.check("fbx_clips", old, **both)
+                self.swing(rig, move=(0, 0.1, 0, 0), mode=mode)
+                self.check("fbx_clips", old, **both)
+                self.export(**RIGGED)
+                self.check("fbx_clips", **both)
+
+    def test_a_first_pose_that_was_changed_after_the_export(self):
+        rig = fighter()
+        self.save()
+        both = {"file": "prop.fbx", "rig": "Rig", "actions": ["Idle", "Walk"]}
+        self.swing(rig, action="Idle", angles=(0, 0, 0, 0))
+        self.swing(rig, angles=(10, 10, 10, 10))
+        self.export(**RIGGED)
+        self.check("fbx_clips", **both)
+        self.swing(rig, angles=(30, 30, 30, 30))
+        self.assertFalse(checker.run_checks(bpy.context, {"checks": [{"rule": "fbx_clips", "label": "", "hint": "", **both}]})[0]["ok"])
+
+    def test_each_way_to_export_keeps_the_moves(self):
+        rig = fighter()
+        self.swing(rig, move=(0, 0.2, -0.2, 0))
+        both = {"file": "prop.fbx", "rig": "Rig", "actions": ["Idle", "Walk"]}
+        for size in (1, 2.5):
+            rig.scale = (size,) * 3
+            bpy.context.view_layer.update()
+            self.save()
+            for options in (
+                {}, RIGGED, {"apply_scale_options": "FBX_SCALE_UNITS"}, {"global_scale": 1.0, "axis_forward": "Y", "axis_up": "Z"}, {"bake_space_transform": True},
+                {"primary_bone_axis": "X", "secondary_bone_axis": "Y"}, {"bake_anim_simplify_factor": 0.0}, {"bake_anim_use_all_bones": False}, {"bake_anim_step": 0.5},
+            ):
+                with self.subTest(size=size, **options):
+                    self.export(**options)
+                    self.check("fbx_clips", **both)
+
+    def test_moves_that_do_not_come_from_keyframes_alone(self):
+        """A bone pulled by another, one that is joined to its parent, and one with keyframes for one axis only."""
+        rig = fighter()
+        both = {"file": "prop.fbx", "rig": "Rig", "actions": ["Idle", "Walk"]}
+        self.save()
+        self.swing(rig)
+        pull = rig.pose.bones["Chest"].constraints.new("IK")
+        pull.target, pull.subtarget, pull.chain_count = rig, "Look", 2
+        self.export(**RIGGED)
+        self.check("fbx_clips", **both)
+        rig.pose.bones["Chest"].constraints.remove(pull)
+        bpy.context.view_layer.objects.active = rig
+        bpy.ops.object.mode_set(mode="EDIT")
+        rig.data.edit_bones["Chest"].use_connect = True
+        bpy.ops.object.mode_set(mode="OBJECT")
+        self.swing(rig, move=(0, 0.3, 0, 0))
+        self.export(**RIGGED)
+        self.check("fbx_clips", **both)
+        curves = bpy.data.actions["Walk"].layers[0].strips[0].channelbags[0].fcurves
+        curves.remove(next(curve for curve in curves if curve.data_path.endswith("rotation_quaternion") and curve.array_index == 2))
+        rig.pose.bones["Chest"].rotation_quaternion.y = 0.7
+        self.export(**RIGGED)
+        rig.pose.bones["Chest"].rotation_quaternion.y = 0
+        self.check("fbx_clips", **both)
+
+    def test_a_shape_that_was_changed_after_the_export(self):
+        obj = chest()
+        self.save()
+        middle = obj.data.vertices[0].co.copy()
+        obj.data.vertices[0].co = middle * 0.9
+        bpy.context.view_layer.update()
+        self.export(**CLEAN)
+        self.check("fbx_same_size", file="prop.fbx", name="Chest")
+        obj.data.vertices[0].co = middle * 0.7
+        bpy.context.view_layer.update()
+        self.check("fbx_same_size", '"Chest" is as big as in "prop.fbx", but has another shape now. Export it again', file="prop.fbx", name="Chest")
 
     def test_the_origin_is_under_the_object(self):
         obj = chest()

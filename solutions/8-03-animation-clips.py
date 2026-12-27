@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import bpy
+from mathutils import Quaternion
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -112,6 +113,15 @@ def prove_checks(lesson):
         rig.animation_data.action = bpy.data.actions["Hit"]
         acting.press_i(rig, 24, ["Hips"])
         bad("the hit became longer after the export", "The file holds the four clips")
+        own()
+        ship(FILE, **right)
+        rig = bpy.data.objects["Rig"]
+        rig.animation_data.action = bpy.data.actions["Attack"]
+        bpy.context.scene.frame_set(12)
+        rig.pose.bones["Chest"].rotation_quaternion = rig.pose.bones["Chest"].rotation_quaternion @ Quaternion((1, 0, 0), 0.2)
+        acting.press_i(rig, 12, ["Chest"])
+        bpy.context.scene.frame_set(1)
+        bad("the chest leans further after the export", "The file holds the four clips")
     return proofs
 
 

@@ -739,3 +739,4 @@ Tested:
 - Lessons 10-04 and 10-08 were replayed word for word: all checks pass, and the check of fighter.fbx now asks for a new export when the body changed its shape.
 - The last project was played with the body painted in 10-04, from the first stage to 12 of 12 checks. Its text now protects the painted file from being overwritten.
 - The model of lesson 10-01 is written in the same order each time, so running its script leaves no changed file. Lesson 7-08 names a way to look from the side without a numpad.
+- The checks of an exported .fbx see when a movement or a shape was changed after the export, and ask for a new one. Before, they only looked at the length and the size.

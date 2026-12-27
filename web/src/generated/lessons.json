@@ -64428,7 +64428,7 @@
       },
       {
         "rule": "fbx_clips",
-        "label": "The file holds the four clips, as long as they are now",
+        "label": "The file holds the four clips, as they are now",
         "file": "fighter.fbx",
         "rig": "Rig",
         "actions": [

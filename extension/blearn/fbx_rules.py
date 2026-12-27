@@ -10,9 +10,9 @@ from functools import lru_cache
 from math import radians
 
 import numpy as np
-from mathutils import Euler, Vector
+from mathutils import Euler, Quaternion, Vector
 
-from . import rules
+from . import animation_rules, rules
 from .rules import OK, Result
 
 # One second in an FBX file.
@@ -22,6 +22,10 @@ OBJECT_KINDS = {"Mesh", "Null", "Root", "Camera", "Light"}
 SIDES = {"to the front": (0, -1, 0), "to the back": (0, 1, 0), "to the right": (1, 0, 0), "to the left": (-1, 0, 0), "up": (0, 0, 1), "down": (0, 0, -1)}
 # Within 10 degrees, faces look the same way.
 FACING = 0.985
+# A point or a bone that is this far from where it was, in meters, or turned by this much, is a change you see.
+MOVED, TURNED = 0.005, radians(2)
+# How many moments of a clip are compared at most. The first and the last are always among them.
+MOMENTS = 40
 
 
 class _File:
@@ -80,6 +84,7 @@ class _File:
                 thing["map"] = _map(shapes[child])
                 thing["loose"] = len(_part(shapes[child], b"Vertices")) // 3 - len(held.get(child, ()))
         self.clips = {_name(thing): _settings(thing).get("LocalStop", [0])[0] / SECOND for thing in things if thing.id == b"AnimationStack"}
+        self.moves = _moves(things, parts[b"Connections"].elems, names)
 
     def _size(self, shape, scale) -> list[float]:
         """The lengths of the box around a mesh along its own axes."""
@@ -129,6 +134,35 @@ def _held(things, links) -> dict[int, set[int]]:
         points = next((part.props[0] for part in cluster.elems if part.id == b"Indexes"), ())
         held.setdefault(above.get(above.get(number)), set()).update(points)
     return held
+
+
+def _moves(things, links, names) -> dict[str, dict]:
+    """By the name of the clip, of the bone and of the channel: the times and the values of its three curves, in the units of the file."""
+    kinds = {thing.props[0]: thing for thing in things if thing.id in (b"AnimationStack", b"AnimationLayer", b"AnimationCurveNode", b"AnimationCurve")}
+    layers, clips, owners, curves = {}, {}, {}, {}
+    for link in links:
+        child, parent = link.props[1:3]
+        what = link.props[3] if len(link.props) > 3 else b""
+        if child not in kinds:
+            continue
+        kind = kinds[child].id
+        if kind == b"AnimationLayer":
+            clips[child] = parent
+        elif kind == b"AnimationCurve":
+            curves.setdefault(parent, {})[what] = kinds[child]
+        elif kind == b"AnimationCurveNode" and parent in kinds:
+            layers[child] = parent
+        elif kind == b"AnimationCurveNode" and parent in names and what in (b"Lcl Rotation", b"Lcl Translation"):
+            owners[child] = names[parent], what.decode()
+    moves = {}
+    for node, (bone, channel) in owners.items():
+        three = [curves.get(node, {}).get(axis) for axis in (b"d|X", b"d|Y", b"d|Z")]
+        clip = kinds.get(clips.get(layers.get(node)))
+        if clip is not None and all(three):
+            moves.setdefault(_name(clip), {}).setdefault(bone, {})[channel] = [
+                (np.array(_part(curve, b"KeyTime"), dtype=float) / SECOND, np.array(_part(curve, b"KeyValueFloat"), dtype=float)) for curve in three
+            ]
+    return moves
 
 
 def _map(shape) -> list[tuple[float, float]] | None:
@@ -280,8 +314,13 @@ def fbx_same_size(context, file: str, name: str, tolerance: float = 0.02, materi
     if all(abs(one - other) <= max(tolerance * other, 0.001) for one, other in zip(there, here)):
         with rules._open_shown(context, name) as (_obj, bm, _failure):
             now = rules._triangles(bm)
+            size = context.scene.objects[name].matrix_world.to_scale()
+            far = from_middle(np.array([vert.co * size for vert in bm.verts], dtype=float).reshape(-1, 3))
         if thing["triangles"] != now:
             return False, f'"{name}" has {thing["triangles"]} triangles in "{file}", and {now} now. Export it again with Apply Modifiers on'
+        # Sorted, because it says enough, and the order of the points does not matter to the learner.
+        if len(far) != len(thing["far"]) or (np.abs(np.sort(far) - np.sort(thing["far"])) > MOVED).any():
+            return False, f'"{name}" is as big as in "{file}", but has another shape now. Export it again'
         return _same_way(context, file, name, material, thing["faces"]) if material else OK
     if abs(there[-1] - here[-1]) > max(tolerance * here[-1], 0.001):
         return False, f'"{name}" is {_plain(there[-1])} m long in "{file}", and {_plain(here[-1])} m now. Export it again'
@@ -324,7 +363,7 @@ def fbx_bones(context, file: str, rig: str) -> Result:
 
 
 def fbx_clips(context, file: str, rig: str, actions: list[str]) -> Result:
-    """The file holds these clips and no others, and each is as long as it is now."""
+    """The file holds these clips and no others, and each is as long as it is now and moves the bones in the same way."""
     found, problem = _file(context, file)
     if problem:
         return problem
@@ -351,7 +390,98 @@ def fbx_clips(context, file: str, rig: str, actions: list[str]) -> Result:
     for name, (frames, there) in lengths.items():
         if abs(frames - there) > 0.5:
             return False, f'"{name}" is {round(there) + 1} frames long in "{file}", and {round(frames) + 1} now. Export it again'
+    return _same_moves(context, found, file, rig, actions)
+
+
+def _followed(obj) -> list:
+    """The bones whose own keyframes say all about how they move from the bone above, which is what the file holds."""
+    pulled = set()
+    for bone in obj.pose.bones:
+        for constraint in bone.constraints:
+            pulled.add(bone.name)
+            if constraint.type in ("IK", "SPLINE_IK"):
+                # It also moves the bones above. A length of 0 means all of them.
+                pulled.update(above.name for above in bone.parent_recursive[: constraint.chain_count - 1 if constraint.chain_count else None])
+    return [
+        bone
+        for bone in obj.pose.bones
+        if bone.name not in pulled and bone.bone.use_deform and bone.bone.use_inherit_rotation and (bone.parent is None or bone.parent.bone.use_deform)
+    ]
+
+
+def _poses(curves: dict, bone, path: str, frames) -> np.ndarray | None:
+    """How a bone is turned (four numbers) or moved (three) at each of these frames, or None if some of it has no keyframes."""
+    count = 4 if path == "rotation_quaternion" else 3
+    if len(curves) != count:
+        return None
+    values = [[curves[axis].evaluate(frame) for axis in range(count)] for frame in frames]
+    if path == "rotation_euler":
+        values = [Euler(angles, bone.rotation_mode).to_quaternion() for angles in values]
+    elif path == "rotation_quaternion":
+        values = [Quaternion(value).normalized() for value in values]
+    return np.array(values, dtype=float)
+
+
+def _same_moves(context, found: _File, file: str, rig: str, actions: list[str]) -> Result:
+    """Do the bones move in the file as they do now?
+
+    The axes in the file are others. So each pose of a bone is compared with each other pose of the same bone: how far it is
+    turned and moved from there is the same number in both. A bone or a channel without keyframes stays as the learner left
+    it on the day of the export, and nobody can say how that was.
+    """
+    obj = context.scene.objects.get(rig)
+    if obj is None or obj.type != "ARMATURE" or rig not in found.objects:
+        return OK
+    there_size, here_size = found.objects[rig]["scale"][0] * found.unit / 100, obj.matrix_world.to_scale()[0]
+    seen = {}
+    for name in actions:
+        key = next((key for key in found.moves if key.removeprefix(f"{rig}|") == name), None)
+        animation, problem = animation_rules._animation(context, rig, name)
+        if key is None or problem:
+            continue
+        first, last = context.blend_data.actions[name].frame_range
+        # Whole frames after the first, because the file holds nothing between them.
+        after = np.unique(np.linspace(0, last - first, min(MOMENTS, max(2, round(last - first) + 1))).round())
+        by_path = {}
+        for curve in animation.curves:
+            by_path.setdefault(curve.data_path, {})[curve.array_index] = curve
+        for bone in _followed(obj):
+            turning = {"QUATERNION": "rotation_quaternion", "AXIS_ANGLE": "rotation_axis_angle"}.get(bone.rotation_mode, "rotation_euler")
+            for channel, path in (("Lcl Rotation", turning), ("Lcl Translation", "location")):
+                held = found.moves[key].get(bone.name, {}).get(channel)
+                # The place of a bone that is joined to the one above comes from there, whatever its keyframes say.
+                still = path == "location" and bone.parent and (bone.bone.use_connect or not bone.bone.use_local_location)
+                if held is None or still or path == "rotation_axis_angle":
+                    continue
+                now = _poses(by_path.get(f'pose.bones["{bone.name}"].{path}', {}), bone, path, first + after)
+                if now is None:
+                    continue
+                start = min(times[0] for times, _values in held)
+                there = np.stack([np.interp(start + after * found.clips[key] / max(last - first, 1), times, values) for times, values in held], axis=1)
+                if channel == "Lcl Rotation":
+                    there = np.array([Euler([radians(angle) for angle in angles]).to_quaternion() for angles in there])
+                else:
+                    now, there = now * here_size, there * there_size
+                seen.setdefault((bone.name, channel), []).append((name, now, there))
+    # Inside one clip first, because a change there says for sure which clip it is.
+    for alone in (True, False):
+        for (bone, channel), clips in seen.items():
+            of_clip = np.repeat(np.arange(len(clips)), [len(now) for _name, now, _there in clips])
+            now, there = (_apart(np.concatenate([clip[side] for clip in clips]), channel) for side in (1, 2))
+            wrong = np.abs(now - there) > (TURNED if channel == "Lcl Rotation" else MOVED)
+            if alone:
+                wrong &= of_clip[:, None] == of_clip[None, :]
+            if wrong.any():
+                name = clips[of_clip[wrong.sum(axis=1).argmax()]][0]
+                return False, f'In "{name}", the bone "{bone}" moves in another way now than in "{file}". Export it again'
     return OK
+
+
+def _apart(poses, channel: str):
+    """How far each of these poses of a bone is from each other one: an angle, or meters."""
+    if channel == "Lcl Rotation":
+        return 2 * np.arccos(np.clip(np.abs(poses @ poses.T), 0, 1))
+    return np.linalg.norm(poses[:, None] - poses[None, :], axis=2)
 
 
 def pivot_below(context, name: str, tolerance: float = 0.02) -> Result:
