@@ -343,7 +343,7 @@
       "id": "brazier",
       "label": "Brazier",
       "at": [0, -0.4435, 1.03],
-      "models": ["start", "new", "placed", "aimed", "short_lens", "long_lens", "portrait"],
+      "models": ["start", "new", "placed", "aimed", "looked", "short_lens", "long_lens", "portrait"],
       "faces": ["brazier"],
       "how": "It is what the picture is about, so the camera is sharp at it. In a good picture the model fills more than half of the height, and nothing cuts it off."
     },
@@ -351,7 +351,7 @@
       "id": "crate",
       "label": "Crate",
       "at": [-1.5632, 1.2241, 0.4],
-      "models": ["start", "new", "placed", "aimed", "short_lens", "long_lens", "portrait"],
+      "models": ["start", "new", "placed", "aimed", "looked", "short_lens", "long_lens", "portrait"],
       "faces": ["crate"],
       "how": "The crates give the picture depth: you see what is near and what is far. They stay blurry and partly hidden, so they don't take attention away from the brazier."
     }
