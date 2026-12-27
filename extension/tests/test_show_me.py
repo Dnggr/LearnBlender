@@ -916,6 +916,7 @@ WITH_A_PLACE = {
     "turntable_round", "turntable_even", "turntable_sees", "clip_in_video",
     "shaded", "bones_used", "stands_in_arena",
     "fluid_domain", "fluid_flow", "fluid_effector", "fluid_size", "fluid_baked", "liquid_stays", "liquid_look",
+    "gas_burns", "gas_dissolves", "fire_look",
 }  # fmt: skip
 # What such a rule says when the thing that it is about is not there, so that there is nothing to select.
 NOTHING_THERE = (

@@ -13,6 +13,7 @@ import gzip
 import importlib.util
 import json
 import math
+import pickle
 import shutil
 from contextlib import ExitStack
 from pathlib import Path
@@ -26,12 +27,14 @@ from mathutils import Matrix, Vector
 import common
 import facts
 import ruins
+import studio
 
 CAN_BAKE = importlib.util.find_spec("openvdb") is not None
 KEPT = Path(__file__).with_name("fluids.json")
 SETTINGS = {"DOMAIN": "domain_settings", "FLOW": "flow_settings", "EFFECTOR": "effector_settings"}
 
 WOOD, IRON = "#7A5230", "#3C3F45"
+BARK, EARTH = "#5A4332", "#5E5A54"
 
 
 def _ring(bm, half, z, middle=(0, 0)):
@@ -102,6 +105,48 @@ def light_ball(name="Ball", radius=0.15, at=(0, 0.5, 1.2), around=10, rings=5):
     return ruins.new(name, bm, "#C8C8C8", "Ball", turned=False)
 
 
+def ground(name="Ground", half=6):
+    bm = bmesh.new()
+    bm.faces.new([bm.verts.new((x * half, y * half, 0)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    return ruins.new(name, bm, EARTH, "Earth", turned=False)
+
+
+def brazier(name="Brazier"):
+    """The brazier of lesson 3-01, in iron."""
+    obj = studio.add_brazier()
+    obj.name = name
+    obj.data.materials.clear()
+    obj.data.materials.append(studio._material("Old iron", "#55504A", 0.6))
+    return obj
+
+
+def logs(name="Logs", count=5):
+    """Logs that lean on each other, 0.6 m high."""
+    bm = bmesh.new()
+    for number in range(count):
+        turn = Matrix.Rotation(math.tau * number / count + 0.2, 4, "Z")
+        foot, head = turn @ Vector((0.46, 0.05, 0.07)), turn @ Vector((-0.07, 0.03, 0.56 + 0.02 * (number % 3)))
+        along = head - foot
+        place = Matrix.Translation((foot + head) / 2) @ along.to_track_quat("Z", "Y").to_matrix().to_4x4()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=0.075, radius2=0.06, depth=along.length, matrix=place)
+    return ruins.new(name, bm, BARK, "Bark")
+
+
+def stones(name="Stones", count=9, radius=0.72):
+    """A ring of stones around the logs."""
+    bm = bmesh.new()
+    for number in range(count):
+        size = Vector((0.2 + 0.03 * (number % 3), 0.3 + 0.04 * (number % 2), 0.2 + 0.04 * (number % 4)))
+        turn = Matrix.Rotation(math.tau * number / count, 4, "Z")
+        place = turn @ Matrix.Translation((radius, 0, 0.45 * size.z)) @ Matrix.Rotation(0.25 * (number % 3 - 1), 4, "Z") @ Matrix.Diagonal((*size, 1))
+        corners = bmesh.ops.create_cube(bm, size=1, matrix=place)["verts"]
+        edges = list({edge for vert in corners for edge in vert.link_edges})
+        bmesh.ops.bevel(bm, geom=edges, offset=0.06, segments=1, affect="EDGES")
+    for vert in bm.verts:
+        vert.co.z = max(vert.co.z, 0)
+    return ruins.new(name, bm)
+
+
 # --- The clicks of the steps --------------------------------------------------------------------------------------------
 
 
@@ -144,6 +189,27 @@ def liquid_domain(obj, divisions=48, end=60):
     return domain
 
 
+def gas_domain(obj, divisions=64, end=60, dissolve=20):
+    domain = fluid(obj, "DOMAIN")
+    domain.resolution_max, domain.cache_frame_end, domain.cache_type = divisions, end, "ALL"
+    domain.use_dissolve_smoke, domain.dissolve_speed = bool(dissolve), dissolve or 5
+    return domain
+
+
+def volume_material(obj, density=5, blackbody=1, surface=False, name="Fire"):
+    """The clicks in the Material tab: New, Surface > Remove, Volume > Principled Volume, and its two numbers."""
+    obj.data.materials.clear()
+    material = bpy.data.materials.new(name)
+    obj.data.materials.append(material)
+    tree = material.node_tree
+    if not surface:
+        tree.nodes.remove(tree.nodes["Principled BSDF"])
+    shader = tree.nodes.new("ShaderNodeVolumePrincipled")
+    shader.inputs["Density"].default_value, shader.inputs["Blackbody Intensity"].default_value = density, blackbody
+    tree.links.new(shader.outputs["Volume"], tree.nodes["Material Output"].inputs["Volume"])
+    return shader
+
+
 def bake(obj):
     facts.click(obj)
     if bpy.ops.fluid.bake_all() != {"FINISHED"} or not settings(obj).has_cache_baked_any:
@@ -170,7 +236,26 @@ def by_hand(rules):
     stack.enter_context(mock.patch.object(rules, "_folder", folder))
     stack.enter_context(mock.patch.object(rules, "_is_baked", lambda _settings: True))
     stack.enter_context(mock.patch.object(rules, "_works", lambda obj, modifier: not obj.hide_viewport and (modifier.show_viewport or modifier.fluid_type == "DOMAIN")))
+    stack.enter_context(mock.patch.object(rules, "read_gas", lambda path: pickle.loads(Path(path).read_bytes())))
     return stack
+
+
+def write_gas(obj, low, high, burns=1.0, frames=None):
+    """The files that a bake of gas leaves, with a block of fire between two corners in the world and smoke up to the top. See `by_hand`."""
+    domain = settings(obj)
+    size, cell = np.array(obj.dimensions), longest(obj) / domain.resolution_max
+    count = np.ceil(size / cell - 0.01).astype(int)
+    start = np.array(obj.matrix_world.translation) - size / 2
+    cells = np.argwhere(np.ones(count))
+    places = start + (cells + 0.5) * cell
+    inside = lambda least, most: ((places > np.array(least)) & (places < np.array(most))).all(1)  # noqa: E731
+    fire, smoke = cells[inside(low, high)], cells[inside(low, (*high[:2], start[2] + size[2]))]
+    gas = {"flame": (fire, np.full(len(fire), burns)), "density": (smoke, np.full(len(smoke), 0.5)), "cell": cell, "count": count}
+    folder = Path(f"{folder_of(obj)}_by_hand") / "data"
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    for frame in frames or range(domain.cache_frame_start, domain.cache_frame_end + 1):
+        (folder / f"fluid_data_{frame:04}.vdb").write_bytes(pickle.dumps(gas))
 
 
 def write_cache(obj, points, frames=None):

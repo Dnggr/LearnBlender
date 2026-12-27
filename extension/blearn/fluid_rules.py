@@ -187,7 +187,8 @@ def fluid_size(context, divisions: list = (32, 96), frames: list = (40, 150)) ->
         return problem
     least, most = divisions
     if not least <= settings.resolution_max <= most:
-        why = "so the walls are thinner than its cells" if settings.resolution_max < least else "so a bake takes far too long"
+        coarse = "so the walls are thinner than its cells" if settings.domain_type == "LIQUID" else "so the fire is only a few large blocks"
+        why = coarse if settings.resolution_max < least else "so a bake takes far too long"
         return Fault(f"Resolution Divisions is {settings.resolution_max}, {why}. It must be {least} to {most}", objects_at(domain))
     count = settings.cache_frame_end - settings.cache_frame_start + 1
     if not frames[0] <= count <= frames[1]:
@@ -413,6 +414,206 @@ def liquid_look(context, roughness: float = 0.3) -> Result:
     return OK
 
 
+# Smoke and fire.
+
+# From where a cell of the cache counts as fire and as smoke. Both go from 0 to about 1.
+BURNS, SMOKES = 0.1, 0.05
+# The part of the flames that may be in the outer cells of the box, and how many cells those are. The outermost is always
+# empty. Under a lid that is too low they had 3 to 4% of the flames, and 0% when there was room.
+AT_WALL, OUTER = 0.02, 3
+# A pixel of fire in a picture, from 0 to 1 as it is shown: how much red it has at least, and how much more red than blue.
+RED, WARMER = 0.4, 0.15
+
+
+def read_gas(path: str) -> dict | None:
+    """The grids "density" and "flame" of a frame: where the cells with something in them are, and how much, with the size of a cell in meters and the number of cells along each axis."""
+    try:
+        import openvdb  # Blender brings it along.
+    except ImportError:
+        return None
+    try:
+        grids = {grid.name: grid for grid in openvdb.readAll(path)[0]}
+    except Exception:
+        return None
+    found = {}
+    for name in ("density", "flame"):
+        grid = grids.get(name)
+        cells, much = np.empty((0, 3), int), np.empty(0, "f4")
+        if grid is not None and grid.activeVoxelCount():
+            low, high = (np.array(corner) for corner in grid.evalActiveVoxelBoundingBox())
+            block = np.zeros(high - low + 1, "f4")
+            grid.copyToArray(block, ijk=tuple(int(at) for at in low))
+            cells = np.argwhere(block > 1e-3)
+            much = block[tuple(cells.T)]
+            cells = cells + low
+        found[name] = cells, much
+    if "density" not in grids:
+        return None
+    return {**found, "cell": grids["density"].transform.voxelSize()[0], "count": np.array(grids["density"].metadata["file_base_resolution"])}
+
+
+@kept
+def _last_gas(context) -> dict | None:
+    domain, settings, problem = _domain(context)
+    path = None if problem else _files(context, DATA).get(settings.cache_frame_end)
+    return read_gas(path) if path else None
+
+
+def gas_burns(context, name: str = "") -> Result:
+    """At the last frame there is fire and smoke. The fire is over the named object, and the box is large enough for it."""
+    domain, settings, problem = _domain(context)
+    if problem:
+        return problem
+    if settings.domain_type != "GAS":
+        return False, "There is no fire: the domain is one for liquid"
+    obj = context.scene.objects.get(name) if name else None
+    if name and obj is None:
+        return rules.object_exists(context, name)
+    last = settings.cache_frame_end
+    path = _files(context, DATA).get(last)
+    if not path:
+        return False, f"There is no fire to look at: frame {last}, the last one, is not baked yet"
+    if not path.endswith(".vdb"):
+        return Fault("The fire is saved in another kind of file. In the panel Cache, free the bake, open Volumetric Data, set Format to OpenVDB and bake again", objects_at(domain))
+    gas = _last_gas(context)
+    if gas is None:
+        return False, f"The file of frame {last} can't be read. Free the bake and bake again"
+    cells, much = gas["flame"]
+    cells = cells[much > BURNS]
+    if not (gas["density"][1] > SMOKES).any():
+        return False, f"At frame {last} there is no smoke at all. Is the object that gives it in the box?"
+    if len(cells) < 20:
+        return False, f"At frame {last} nothing burns, there is only smoke. Set Flow Type of the object that gives it to Fire + Smoke"
+    if not settings.use_adaptive_domain:  # That box follows the smoke, so its walls are never far.
+        count = gas["count"]
+        for axis, side in ((2, "top"), (0, "sides"), (1, "sides")):
+            at_wall = cells[:, axis] >= count[axis] - OUTER
+            if axis < 2:
+                at_wall |= cells[:, axis] < OUTER
+            if at_wall.mean() > AT_WALL:
+                return Fault(f"The flames hit the {side} of the box. Free the bake and make the box larger", objects_at(domain))
+        if obj:
+            middle, half = _box(domain)
+            low = middle - half
+            fire = _moved(low + (cells + 0.5) * gas["cell"] / np.abs(domain.matrix_world.to_scale()), domain.matrix_world)
+            corners = _moved(np.array([corner[:] for corner in obj.bound_box]), obj.matrix_world)
+            foot = fire[fire[:, 2] < fire[:, 2].min() + 3 * gas["cell"]].mean(0)
+            if (foot[:2] < corners.min(0)[:2]).any() or (foot[:2] > corners.max(0)[:2]).any():
+                return Fault(f'The fire burns beside "{name}". Move the object that gives it over there', objects_at(obj))
+            gap = foot[2] - corners[:, 2].max()
+            if gap > 0.3 + 2 * gas["cell"]:
+                return Fault(f'The fire begins {gap:.1f} m above "{name}". Move the object that gives it down', objects_at(obj))
+    return OK
+
+
+def gas_dissolves(context, most: int = 60) -> Result:
+    """Smoke fades away before it fills the box."""
+    domain, settings, problem = _domain(context)
+    if problem:
+        return problem
+    if settings.domain_type != "GAS":
+        return False, "Only smoke can dissolve, and the domain is one for liquid"
+    if not settings.use_dissolve_smoke:
+        return Fault(f'Dissolve of "{domain.name}" has no tick, so all smoke stays for ever', objects_at(domain))
+    if settings.dissolve_speed > most:
+        return Fault(f"Time of Dissolve is {settings.dissolve_speed}, so the smoke stays too long. It must be {most} or less", objects_at(domain))
+    return OK
+
+
+def _on(shader, *names) -> bool:
+    return any((place := shader.inputs.get(name)) is not None and (place.is_linked or place.default_value > 0) for name in names)
+
+
+def fire_look(context) -> Result:
+    """The box has a material that shows its smoke and its fire, and no surface that hides them."""
+    domain, _settings, problem = _domain(context)
+    if problem:
+        return problem
+    at = objects_at(domain)
+    material = next((slot.material for slot in domain.material_slots if slot.material), None)
+    if material is None:
+        return Fault(f'"{domain.name}" has no material, so no picture shows the fire', at)
+    tree = material.node_tree
+    output = tree.get_output_node("ALL") or tree.get_output_node("EEVEE") or tree.get_output_node("CYCLES") if tree else None
+    if output is None:
+        return Fault(f'"{material.name}" has no Material Output', at)
+    volume = _source(output.inputs["Volume"])
+    if volume is None:
+        return Fault("Volume of the material is None. Set it to Principled Volume", at)
+    surface = _source(output.inputs["Surface"])
+    if surface is not None and surface.bl_idname != "ShaderNodeBsdfTransparent":
+        return Fault(f"Surface of the material is {surface.bl_label}, so the box has a skin that hides the fire. Remove it", at)
+    volumes = [node for node in [volume, *_before(volume)] if node.bl_idname == "ShaderNodeVolumePrincipled"]
+    if not volumes:
+        if any(node.bl_idname.startswith("ShaderNodeVolume") for node in _before(volume)):
+            return OK  # built from single nodes, by somebody who knows how
+        return Fault(f"Volume of the material is {volume.bl_label}. Set it to Principled Volume, which knows smoke and fire", at)
+    shader = volumes[0]
+    if not _on(shader, "Density"):
+        return Fault("Density is 0, so there is no smoke to see", at)
+    if not _on(shader, "Blackbody Intensity", "Emission Strength"):
+        return Fault("Blackbody Intensity is 0, so the fire gives no light. Set it to 1", at)
+    return OK
+
+
+def _source(place):
+    """The node whose wire ends here, past reroutes."""
+    while place.is_linked:
+        node = place.links[0].from_node
+        if node.bl_idname != "NodeReroute":
+            return node
+        place = node.inputs[0]
+    return None
+
+
+def _before(node) -> list:
+    found, open_ones = [], [node]
+    while open_ones:
+        for place in open_ones.pop().inputs:
+            for link in place.links:
+                if link.from_node not in found:
+                    found.append(link.from_node)
+                    open_ones.append(link.from_node)
+    return found
+
+
+def _warm(path: str) -> float | None:
+    """The part of a picture that has the color of fire, or None when it can't be read."""
+    try:
+        import OpenImageIO  # Blender brings it along.
+    except ImportError:
+        return None
+    picture = OpenImageIO.ImageBuf(path)
+    step = max(1, max(picture.spec().width, picture.spec().height) // 400) if picture.spec().width else 1
+    pixels = picture.get_pixels(OpenImageIO.FLOAT) if picture.spec().nchannels >= 3 else None
+    if pixels is None or not len(pixels):
+        return 0.0
+    red, green, blue = (pixels[::step, ::step, channel] for channel in range(3))
+    return float(((red > RED) & (red - blue > WARMER) & (red >= green) & (green >= blue - 0.05)).mean())
+
+
+def picture_burns(context, share: float = 0.002) -> Result:
+    """A .png beside the open file shows a fire. A picture that the scene itself uses doesn't count."""
+    path = context.blend_data.filepath
+    if not path:
+        return False, rules._NEVER_SAVED
+    folder = os.path.dirname(path)
+    try:
+        files = sorted(file for file in os.listdir(folder) if file.casefold().endswith(".png"))
+    except OSError:
+        return False, f'The folder "{os.path.basename(folder) or folder}" of this file is not there any more. Save the file again'
+    used = {os.path.realpath(bpy.path.abspath(image.filepath, library=image.library)) for image in context.blend_data.images if image.users and image.filepath and image.source == "FILE"}
+    files = [os.path.join(folder, file) for file in files]
+    files = sorted((file for file in files if os.path.realpath(file) not in used and rules._png_size(file)), key=os.path.getmtime, reverse=True)
+    for file in files[:5]:
+        warm = _warm(file)
+        if warm is None or warm >= share:
+            return OK
+    if files:
+        return False, f'"{os.path.basename(files[0])}" shows no fire. Render at a frame where it burns, and save the picture again'
+    return False, f'There is no rendered .png in the folder "{os.path.basename(folder) or folder}", where the open file is'
+
+
 FLUID_RULES = {
     "fluid_domain": fluid_domain,
     "fluid_flow": fluid_flow,
@@ -421,5 +622,9 @@ FLUID_RULES = {
     "fluid_baked": fluid_baked,
     "liquid_stays": liquid_stays,
     "liquid_look": liquid_look,
+    "gas_burns": gas_burns,
+    "gas_dissolves": gas_dissolves,
+    "fire_look": fire_look,
+    "picture_burns": picture_burns,
 }
 rules.RULES |= FLUID_RULES

@@ -266,6 +266,8 @@ class Layout:
             self._add(label, node=node.label or (picture.name if picture else node.bl_label))
             if always_open or put.show_expanded:
                 self._node_rows(node)
+        elif put.type == "SHADER":
+            self._add(label, node="None")
         elif put.hide_value or not hasattr(put, "default_value"):
             self._add(label, other="nothing to set")
         elif put.type == "BOOLEAN":
@@ -286,7 +288,7 @@ class Layout:
             for name in ("interpolation", "projection", "extension"):
                 self.prop(node, name, text="")
             self._add(None, other="where the picture comes from, Color Space and Alpha")
-        elif node.bl_idname not in ("ShaderNodeBackground", "ShaderNodeBsdfPrincipled"):
+        elif node.bl_idname not in ("ShaderNodeBackground", "ShaderNodeBsdfPrincipled", "ShaderNodeVolumePrincipled"):
             self._add(None, other="rows that are not known here")
             return
         panel, closed = "", False

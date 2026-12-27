@@ -547,6 +547,14 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - With the cache type Replay, Blender works out the first frame at once, so the domain shows as the first ball of water. With All it is a solid box until the bake. The shapes follow that.
 - The `bpy` module can't bake or show a liquid domain: it ends. There, `fluid` switches the domain off and `by_hand` lets the rules read files that `write_cache` made. The solution script says SKIPPED for the real bakes. Run it with `BLENDER` set to the full program to prove them, for the pictures, and with `--bake` for new water in `solutions/fluids.json`.
 
+## Smoke and fire: 12-04
+
+- The viewer can't draw a cloud, so the steps show rendered pictures. The shapes hold only the iron, the ball and the box. The pictures need the full Blender.
+- `read_gas` reads the last frame from `data/fluid_data_0060.vdb` with `openvdb`, which comes with the full Blender: how much fire (`flame`) and smoke (`density`) is in each cell. The first cell stands at the lowest corner of the box, and the outermost cells are always empty.
+- `gas_burns` counts the flames in the outer three cells. Under a lid that is too low they had 3 to 4% of them, and 0% when there was room. With Adaptive Domain the box follows the smoke, so its walls are not looked at.
+- Material Preview shows no fire, also with the right material, and Rendered does. Tried in 5.2.6. A surface shader on the box hides the cloud.
+- `picture_burns` reads a .png beside the .blend with `OpenImageIO` and looks for pixels in the color of fire. Where that is missing, as in the `bpy` module, any picture counts.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

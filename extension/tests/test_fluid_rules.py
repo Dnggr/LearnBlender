@@ -1,4 +1,4 @@
-"""Tests of the rules about water. The files of the cache are written by hand, because the bpy module can't bake water."""
+"""Tests of the rules about water, smoke and fire. The files of the cache are written by hand, because the bpy module can't bake."""
 
 import importlib.util
 import shutil
@@ -24,7 +24,24 @@ def pool(level=0.65, wide=1.0, deep=0.25):
     return np.stack([x.ravel(), y.ravel(), np.full(x.size, level)], 1)
 
 
-class FluidRuleTests(unittest.TestCase):
+class Asking:
+    def ask(self, rule, **more):
+        bpy.context.view_layer.update()
+        result = checker.check_now(bpy.context, {"rule": rule, **more})
+        self.place = result[2]
+        return result[:2]
+
+    def good(self, rule, **more):
+        self.assertEqual(self.ask(rule, **more), (True, ""))
+
+    def bad(self, words, rule, place=True, **more):
+        ok, detail = self.ask(rule, **more)
+        self.assertFalse(ok)
+        self.assertIn(words, detail)
+        self.assertEqual(self.place is not None, place)
+
+
+class FluidRuleTests(Asking, unittest.TestCase):
     def setUp(self):
         scenes.reset()
         self.folder = Path(tempfile.mkdtemp())
@@ -40,21 +57,6 @@ class FluidRuleTests(unittest.TestCase):
         self.flow.flow_type, self.flow.flow_behavior = "LIQUID", "INFLOW"
         self.box = fluids.cube(size=(3.4, 1.6, 1.8), at=(-0.2, 0, 0.9))
         self.domain = fluids.liquid_domain(self.box)
-
-    def ask(self, rule, **more):
-        bpy.context.view_layer.update()
-        result = checker.check_now(bpy.context, {"rule": rule, **more})
-        self.place = result[2]
-        return result[:2]
-
-    def good(self, rule, **more):
-        self.assertEqual(self.ask(rule, **more), (True, ""))
-
-    def bad(self, words, rule, place=True, **more):
-        ok, detail = self.ask(rule, **more)
-        self.assertFalse(ok)
-        self.assertIn(words, detail)
-        self.assertEqual(self.place is not None, place)
 
     def water(self, points=None, frames=None):
         bpy.context.view_layer.update()
@@ -221,6 +223,128 @@ class FluidRuleTests(unittest.TestCase):
         self.good("liquid_look")
 
 
+class GasRuleTests(Asking, unittest.TestCase):
+    """The same questions with a campfire."""
+
+    def setUp(self):
+        scenes.reset()
+        self.folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.folder)
+        bpy.ops.wm.save_as_mainfile(filepath=str(self.folder / "work.blend"))
+        rules = fluids.by_hand(fluid_rules)
+        rules.__enter__()
+        self.addCleanup(rules.__exit__, None, None, None)
+        self.logs = fluids.logs()
+        self.flow = fluids.fluid(fluids.ball("Embers", 0.25, (0, 0, 0.3)), "FLOW")
+        self.flow.flow_type, self.flow.flow_behavior = "BOTH", "INFLOW"
+        self.box = fluids.cube(size=(2, 2, 3.6), at=(0, 0, 1.75))
+        self.domain = fluids.gas_domain(self.box)
+
+    def fire(self, low=(-0.25, -0.25, 0.1), high=(0.25, 0.25, 1.5), **more):
+        bpy.context.view_layer.update()
+        fluids.write_gas(self.box, low, high, **more)
+
+    def test_domain_and_flow(self):
+        self.good("fluid_domain", kind="GAS", holds=["Logs"])
+        self.good("fluid_flow", kind="GAS", types=["BOTH"])
+        self.flow.flow_type = "SMOKE"
+        self.bad("is Smoke, needs Fire + Smoke", "fluid_flow", kind="GAS", types=["BOTH"])
+
+    def test_burns(self):
+        self.bad("not baked yet", "gas_burns", place=False, name="Logs")
+        self.fire()
+        self.good("gas_burns", name="Logs")
+        self.good("gas_burns")
+        self.good("fluid_baked")
+        began = time.time()
+        self.ask("gas_burns", name="Logs")
+        self.assertLess(time.time() - began, 1)
+        self.bad("No object named", "gas_burns", place=False, name="Stove")
+        self.fire(burns=0.01)
+        self.bad("nothing burns", "gas_burns", place=False)
+        self.fire(high=(0.25, 0.25, 3.6))
+        self.bad("hit the top", "gas_burns")
+        self.fire(high=(1.1, 0.25, 1.5))
+        self.bad("hit the sides", "gas_burns")
+        self.domain.use_adaptive_domain = True
+        self.good("gas_burns", name="Logs")
+        self.domain.use_adaptive_domain = False
+        self.fire(low=(0.55, -0.1, 0.1), high=(0.75, 0.1, 1.5))
+        self.bad("burns beside", "gas_burns", name="Logs")
+        self.fire(low=(-0.2, -0.2, 1.4), high=(0.2, 0.2, 2.5))
+        self.bad("m above", "gas_burns", name="Logs")
+        self.fire(low=(9, 9, 9), high=(10, 10, 10))
+        self.bad("no smoke at all", "gas_burns", place=False)
+        self.domain.domain_type = "LIQUID"
+        self.bad("one for liquid", "gas_burns", place=False)
+        self.bad("one for liquid", "gas_dissolves", place=False)
+
+    def test_burns_when_the_box_has_its_size_applied_and_is_turned(self):
+        fluids.facts.click(self.box)
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        self.fire()
+        self.good("gas_burns", name="Logs")
+
+    def test_dissolves(self):
+        self.good("gas_dissolves")
+        self.domain.dissolve_speed = 61
+        self.bad("61", "gas_dissolves")
+        self.domain.use_dissolve_smoke = False
+        self.bad("no tick", "gas_dissolves")
+
+    def test_fire_look(self):
+        self.bad("has no material", "fire_look")
+        shader = fluids.volume_material(self.box)
+        self.good("fire_look")
+        tree = self.box.active_material.node_tree
+        output = tree.nodes["Material Output"]
+        skin = tree.links.new(tree.nodes.new("ShaderNodeBsdfDiffuse").outputs[0], output.inputs["Surface"])
+        self.bad("has a skin", "fire_look")
+        tree.links.remove(skin)
+        shader.inputs["Blackbody Intensity"].default_value = 0
+        self.bad("Blackbody Intensity is 0", "fire_look")
+        shader.inputs["Emission Strength"].default_value = 1
+        self.good("fire_look")
+        shader.inputs["Density"].default_value = 0
+        self.bad("Density is 0", "fire_look")
+        bend = tree.nodes.new("NodeReroute")
+        shader.inputs["Density"].default_value = 1
+        tree.links.new(shader.outputs[0], bend.inputs[0])
+        tree.links.new(bend.outputs[0], output.inputs["Volume"])
+        self.good("fire_look")
+        tree.links.new(tree.nodes.new("ShaderNodeVolumeScatter").outputs[0], output.inputs["Volume"])
+        self.bad("Volume Scatter", "fire_look")
+        tree.links.remove(output.inputs["Volume"].links[0])
+        self.bad("Volume of the material is None", "fire_look")
+        tree.nodes.remove(output)
+        self.bad("no Material Output", "fire_look")
+
+    def test_picture(self):
+        self.bad("no rendered .png", "picture_burns", place=False)
+        (self.folder / "text.png").write_text("no picture")
+        self.bad("no rendered .png", "picture_burns", place=False)
+        self.photo("fire.png", (1, 0.5, 0.1))
+        self.good("picture_burns")
+        used = bpy.data.images.load(str(self.folder / "fire.png"))
+        used.use_fake_user = True
+        self.bad("no rendered .png", "picture_burns", place=False)
+
+    @unittest.skipUnless(importlib.util.find_spec("OpenImageIO"), "needs the whole Blender, the bpy module can't read the pixels of a file")
+    def test_picture_without_fire(self):
+        for color in ((0, 0, 0), (0.5, 0.5, 0.5), (0.1, 0.3, 0.9)):
+            self.photo("dark.png", color)
+            self.bad("shows no fire", "picture_burns", place=False)
+        self.photo("fire.png", (0.8, 0.5, 0.3))
+        self.good("picture_burns")
+
+    def photo(self, name, color):
+        image = bpy.data.images.new("photo", 64, 64)
+        image.pixels.foreach_set(np.tile(np.array([*color, 1], "f4"), 64 * 64))
+        image.file_format, image.filepath_raw = "PNG", str(self.folder / name)
+        image.save()
+        bpy.data.images.remove(image)
+
+
 @unittest.skipUnless(importlib.util.find_spec("openvdb"), "needs the whole Blender, the bpy module can't bake")
 class RealBakeTests(unittest.TestCase):
     def test_a_real_bake(self):
@@ -242,6 +366,22 @@ class RealBakeTests(unittest.TestCase):
         self.assertLess(np.abs(real - fluid_rules._last_water(bpy.context)).max(), 1e-4)
         bpy.ops.fluid.free_all()
         self.assertIn("Nothing is baked", fluid_rules.fluid_baked(bpy.context)[1])
+
+    def test_a_real_fire(self):
+        scenes.reset()
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder)
+        bpy.ops.wm.save_as_mainfile(filepath=str(folder / "work.blend"))
+        fluids.logs().location.x = 2
+        flow = fluids.fluid(fluids.ball("Embers", 0.25, (2, 0, 0.3)), "FLOW")
+        flow.flow_type, flow.flow_behavior = "BOTH", "INFLOW"
+        box = fluids.cube(size=(1.6, 1.6, 3), at=(2, 0, 1.45))
+        fluids.gas_domain(box, 32, 20)
+        fluids.bake(box)
+        self.assertEqual(fluid_rules.gas_burns(bpy.context, "Logs"), (True, ""))
+        gas = fluid_rules._last_gas(bpy.context)
+        self.assertEqual(gas["count"][2], 32)
+        self.assertAlmostEqual(gas["cell"], 3 / 32, 4)
 
 
 if __name__ == "__main__":
