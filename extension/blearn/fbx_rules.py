@@ -9,6 +9,7 @@ import os
 from functools import lru_cache
 from math import radians
 
+import numpy as np
 from mathutils import Euler, Vector
 
 from . import rules
@@ -53,6 +54,7 @@ class _File:
                     "turn": settings.get("Lcl Rotation", [0.0] * 3),
                     "scale": settings.get("Lcl Scaling", [1.0] * 3),
                     "size": None,
+                    "far": None,
                     "triangles": None,
                     "faces": {},
                     "map": None,
@@ -72,6 +74,7 @@ class _File:
             if child in shapes and names.get(parent) in self.objects:
                 thing = self.objects[names[parent]]
                 thing["size"] = self._size(shapes[child], thing["scale"])
+                thing["far"] = from_middle(np.array(_part(shapes[child], b"Vertices")).reshape(-1, 3) * thing["scale"] * self.unit / 100)
                 thing["triangles"] = _triangles(shapes[child])
                 thing["faces"] = _faces(shapes[child], slots.get(parent, []), thing["turn"])
                 thing["map"] = _map(shapes[child])
@@ -82,6 +85,11 @@ class _File:
         """The lengths of the box around a mesh along its own axes."""
         points = next(part.props[0] for part in shape.elems if part.id == b"Vertices")
         return [(max(points[axis::3]) - min(points[axis::3])) * abs(scale[axis]) * self.unit / 100 for axis in range(3)]
+
+
+def from_middle(points):
+    """How far each point is from the middle of all points. The axes in the file are others, and this is the same in both."""
+    return np.linalg.norm(points - points.mean(axis=0), axis=1) if len(points) else np.empty(0)
 
 
 def _triangles(shape) -> int:

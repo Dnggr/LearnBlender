@@ -22,6 +22,8 @@ SAME_HUE = 0.07
 LIGHTER, STEP = 0.1, 0.03
 # The ground may be this far above or below the lowest point of the fighter, in meters.
 ON_GROUND = 0.06
+# A point that moved this far after the export, in meters, is a change you see.
+MOVED = 0.005
 # How many ways are looked at round the fighter, and how far.
 WAYS, FAR = 36, 30.0
 
@@ -143,7 +145,8 @@ def fbx_has_clips(context, file: str, rig: str, actions: list[str]) -> Result:
 
 
 def fbx_same_body(context, file: str, name: str, tolerance: float = 0.02) -> Result:
-    """A body on bones is as big in the file as it is now without its pose, and has as many triangles, the same UV map and its bones.
+    """A body on bones is as big in the file as it is now without its pose, with as many triangles, its points in the same places,
+    the same UV map and its bones.
 
     `fbx_same_size` measures what you see, and the file holds the body as it was built, whatever clip plays.
     """
@@ -178,6 +181,9 @@ def fbx_same_body(context, file: str, name: str, tolerance: float = 0.02) -> Res
     here = sorted(max(place[axis] for place in places) - min(place[axis] for place in places) for axis in range(3))
     if any(abs(there - one) > max(tolerance * one, 0.001) for there, one in zip(sorted(thing["size"]), here)):
         return False, f'"{name}" has another size in "{file}" than now. Export it again'
+    far = fbx_rules.from_middle(np.array(places, dtype=float).reshape(-1, 3))
+    if len(far) != len(thing["far"]) or (np.abs(far - thing["far"]) > MOVED).any():
+        return False, f'"{name}" has another shape in "{file}" than now. Export it again'
     if corners and _other_map(thing["map"], corners):
         return False, f'"{name}" has another UV map in "{file}" than now, so the paint would lie in wrong places. Export it again'
     return OK

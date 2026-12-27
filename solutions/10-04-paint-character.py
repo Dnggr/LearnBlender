@@ -256,7 +256,8 @@ def prove_checks(lesson):
         good("the fighter moved, turned and made larger as a whole")
 
         load()
-        bad("the starter as it is", one, bare, body, head, saved, silent=())
+        # Without a picture only the check of the material gives advice. AdviceTests proves that it does.
+        bad("the starter as it is", one, bare, body, head, saved, silent="There is no texture node")
         fighter(shape="body")
         bad("the steps, and the head not painted", head)
         fighter(shape="base")
@@ -278,7 +279,7 @@ def prove_checks(lesson):
         obj, _image = fighter()
         tree = obj.active_material.node_tree
         tree.links.remove(tree.nodes["Principled BSDF"].inputs["Base Color"].links[0])
-        bad("the picture not wired to Base Color", one, bare, body, head, saved)
+        bad("the picture not wired to Base Color", one, bare, body, head, saved, silent='"Image Texture" is in the material, but no wire')
         fighter(file=None)
         bad("the picture packed into the Blender file", saved)
         fighter(save=False)
