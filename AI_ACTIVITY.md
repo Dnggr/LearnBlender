@@ -756,3 +756,4 @@ Tested:
 - Lesson 11-03 teaches Simple Deform (a twisted post and a bent arch), and lesson 13-03 teaches Line Art (comic lines that Blender draws by itself). 81 lessons exist now.
 - Lesson 13-04, the project of level 13, is written: a comic panel with the fighter, the word KLANG!, Line Art, speed lines and a frame. Level 13 is complete.
 - Lesson 11-05 teaches Displace and Wireframe: a rough rock, a second one from the same settings, and an iron cage. The lesson page can show the Texture tab.
+- Lesson 11-04 teaches Screw and Skin: the thread of a big bolt and a dead tree, both from a few lines.

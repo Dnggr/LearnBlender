@@ -81,6 +81,26 @@ DRAWN_IN_C = {
         lambda out, mod: out.prop(mod, "deform_axis", text="Axis", expand=True),
         lambda out, mod: _restrictions(out, mod),
     ),
+    "SCREW": (
+        lambda out, mod: out.prop(mod, "angle"),
+        lambda out, mod: out.prop(mod, "screw_offset"),
+        lambda out, mod: out.prop(mod, "iterations"),
+        lambda out, mod: out.prop(mod, "axis", text="Axis", expand=True),
+        lambda out, mod: out.prop(mod, "object", text="Axis Object"),
+        lambda out, mod: out.prop(mod, "use_object_screw_offset", text="Object Screw"),
+        lambda out, mod: out.prop(mod, "steps", text="Steps Viewport"),
+        lambda out, mod: out.prop(mod, "render_steps", text="Render"),
+        lambda out, mod: out.ticked_number("Merge", mod, "use_merge_vertices", "merge_threshold"),
+        lambda out, mod: out.toggles("Stretch UVs", ["U", "V"], [mod.use_stretch_u, mod.use_stretch_v]),
+        lambda out, mod: out.header("Normals", inside=True, closed=True),
+    ),
+    # As it is in Object Mode. Below are two rows of buttons that are gray there.
+    "SKIN": (
+        lambda out, mod: out.prop(mod, "branch_smoothing"),
+        lambda out, mod: out.toggles("Symmetry", ["X", "Y", "Z"], [mod.use_x_symmetry, mod.use_y_symmetry, mod.use_z_symmetry]),
+        lambda out, mod: out.prop(mod, "use_smooth_shade"),
+        lambda out, mod: [out._add(None, button=name) for name in ("Create Armature", "Add Skin Data", "Mark Loose", "Clear Loose", "Mark Root", "Equalize Radii")],
+    ),
     "SOLIDIFY": (
         lambda out, mod: out.prop(mod, "solidify_mode"),
         lambda out, mod: out.prop(mod, "thickness"),

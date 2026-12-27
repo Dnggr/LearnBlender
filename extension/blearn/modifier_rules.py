@@ -752,6 +752,188 @@ def cage_holds(context, name: str, other: str) -> Result:
     return OK
 
 
+def _tips(points: list, faces: list, far: list[float], long: float) -> list[tuple[int, set]]:
+    """The ends of a limb with branches: the point that is farthest out in each, and all the points of that branch.
+
+    It counts the points down from the farthest one. Where a branch meets a larger one it is an end of its own if it is
+    long enough, which is a tenth of the whole limb.
+    """
+    beside: dict[int, set] = {}
+    for face in faces:
+        for one, two in zip(face, [*face[1:], face[0]]):
+            beside.setdefault(one, set()).add(two)
+            beside.setdefault(two, set()).add(one)
+    owner, parts, tips = {}, {}, []
+    for vert in sorted(beside, key=lambda vert: -far[vert]):
+        near = sorted({owner[other] for other in beside[vert] if other in owner}, key=lambda top: -far[top])
+        top = near[0] if near else vert
+        for other in near[1:]:
+            if far[other] - far[vert] > 0.1 * long:
+                tips.append((other, set(parts[other])))
+            for part in parts[other]:
+                owner[part] = top
+            parts[top] |= parts.pop(other)
+        owner[vert] = top
+        parts.setdefault(top, set()).add(vert)
+    return tips + list(parts.items())
+
+
+@kept
+def _branches(context, name: str) -> tuple[list[float], float, Result | None]:
+    """How thick each end of a limb with branches is, how thick its foot is, and a failure."""
+    points, faces, _tree_of, _open, failure = _tree(context, name)
+    if failure:
+        return [], 0, failure
+    place = objects_at(context.scene.objects[name])
+    used = {vert for face in faces for vert in face}
+    low = _heights([points[vert] for vert in used])[0]
+    foot = _foot(points, faces, {vert for vert in used if points[vert].z < low + 0.01})
+    far = _ways(points, faces, foot)
+    if any(far[vert] == math.inf for vert in used):
+        return [], 0, Fault(f'"{name}" has parts that are not joined', place)
+    long = max(far[vert] for vert in used)
+    if long < 0.02:
+        return [], 0, Fault(f'"{name}" is flat', place)
+
+    edges = {tuple(sorted(pair, key=lambda vert: far[vert])) for face in faces for pair in zip(face, [*face[1:], face[0]])}
+
+    def thick(at: float, branch=None) -> float:
+        cut = [points[one].lerp(points[two], (at - far[one]) / (far[two] - far[one])) for one, two in edges if far[one] < at <= far[two] and (branch is None or two in branch)]
+        middle = sum(cut, Vector()) / len(cut)
+        return 2 * sum((point - middle).length for point in cut) / len(cut)
+
+    ends = [thick(far[top] - 0.03 * long, branch) for top, branch in _tips(points, faces, far, long)]
+    return ends, thick(0.08 * long), None
+
+
+def limb_tips(context, name: str, count: int = 3) -> Result:
+    """It has at least so many ends besides its foot."""
+    ends, _foot_thick, failure = _branches(context, name)
+    if failure:
+        return failure
+    if len(ends) >= count:
+        return OK
+    return Fault(f'"{name}" has {len(ends)} {"end" if len(ends) == 1 else "ends"}, needs at least {count}', objects_at(context.scene.objects[name]))
+
+
+def limb_tips_thin(context, name: str, share: float = 0.75) -> Result:
+    """Each end is thinner than the foot."""
+    ends, foot, failure = _branches(context, name)
+    if failure:
+        return failure
+    worst = max(ends)
+    if worst <= share * foot:
+        return OK
+    return Fault(f'An end of "{name}" is {_cm(worst)} thick and its foot {_cm(foot)}', objects_at(context.scene.objects[name]))
+
+
+@kept
+def _coil(context, name: str) -> tuple[int, bool, Vector, Result | None]:
+    """How many turns a coil has, whether its wire is closed all around, a place on its axis, and a failure.
+
+    Four half planes that start at the axis cut the coil. Each turn is one piece of such a cut. The axis is one of the
+    object's own, through its origin or through its middle.
+    """
+    points, faces, _tree_of, _open, failure = _tree(context, name)
+    if failure:
+        return 0, False, Vector(), failure
+    obj = context.scene.objects[name]
+    best = (0, False, obj.matrix_world.translation)
+    middle = Vector([(min(point[axis] for point in points) + max(point[axis] for point in points)) / 2 for axis in range(3)])
+    turned = obj.matrix_world.to_3x3().normalized()
+    for center in (obj.matrix_world.translation, middle):
+        for axis in (2, 0, 1):
+            along = [turned.col[(axis + number) % 3] for number in (1, 2)]
+            flat = [((point - center).dot(along[0]), (point - center).dot(along[1])) for point in points]
+            cuts = [_cut_pieces(flat, faces, math.radians(angle)) for angle in (20, 110, 200, 290)]
+            found = min(len(cut) for cut in cuts), all(all(cut) for cut in cuts), center
+            # A ring lies across the other two axes, where a cut runs along its wire and is not closed.
+            best = max(best, found, key=lambda one: (one[1] and one[0] > 0, one[0]))
+            if best[0] >= 3 and best[1]:
+                return *best, None
+    return *best, None
+
+
+def _cut_pieces(flat: list, faces: list, angle: float) -> list[bool]:
+    """The separate pieces in which a half plane from the axis cuts the faces, and whether each is a closed ring."""
+    across, along = math.cos(angle), math.sin(angle)
+    side = [x * along - y * across for x, y in flat]
+    out = [x * across + y * along for x, y in flat]
+    joined: dict[tuple, list] = {}
+    for face in faces:
+        cut = []
+        for one, two in zip(face, [*face[1:], face[0]]):
+            if (side[one] > 0) != (side[two] > 0):
+                share = side[one] / (side[one] - side[two])
+                if out[one] + share * (out[two] - out[one]) > 0:
+                    cut.append((min(one, two), max(one, two)))
+        if len(cut) == 2:
+            joined.setdefault(cut[0], []).append(cut[1])
+            joined.setdefault(cut[1], []).append(cut[0])
+    pieces, seen = [], set()
+    for start in joined:
+        if start in seen:
+            continue
+        seen.add(start)
+        stack, closed = [start], True
+        while stack:
+            edge = stack.pop()
+            closed = closed and len(joined[edge]) == 2
+            for other in joined[edge]:
+                if other not in seen:
+                    seen.add(other)
+                    stack.append(other)
+        pieces.append(closed)
+    return pieces
+
+
+def coil_turns(context, name: str, count: int = 3) -> Result:
+    """It winds around an axis at least so many times."""
+    turns, _closed, _center, failure = _coil(context, name)
+    if failure:
+        return failure
+    if turns >= count:
+        return OK
+    place = objects_at(context.scene.objects[name])
+    if not turns:
+        return Fault(f'"{name}" does not wind around its middle', place)
+    return Fault(f'"{name}" goes around {"once" if turns == 1 else f"{turns} times"}, needs at least {count} turns', place)
+
+
+def coil_closed(context, name: str) -> Result:
+    """Its wire is a closed shape all around, and no ribbon."""
+    turns, closed, _center, failure = _coil(context, name)
+    if failure:
+        return failure
+    if not turns:
+        return Fault(f'"{name}" does not wind around its middle', objects_at(context.scene.objects[name]))
+    if closed:
+        return OK
+    return Fault(f'"{name}" is a ribbon without a thickness', objects_at(context.scene.objects[name]))
+
+
+def coil_outward(context, name: str) -> Result:
+    """The faces of its wire look outward. The wire of a coil is open at both ends, so `faces_outward` can't tell.
+
+    Both ends lie in a plane through the axis. Seen from the axis they enclose nothing, and the volume is right without them.
+    """
+    points, faces, _tree_of, _open, failure = _tree(context, name)
+    if failure:
+        return failure
+    turns, closed, center, failure = _coil(context, name)
+    if failure:
+        return failure
+    if not (turns and closed):
+        return OK  # the other rules say what is wrong
+    volume = 0.0
+    for face in faces:
+        first, *rest = (points[vert] - center for vert in face)
+        volume += sum(first.dot(one.cross(two)) for one, two in zip(rest, rest[1:]))
+    if volume > 0:
+        return OK
+    return Fault(f'The faces of "{name}" look inward', objects_at(context.scene.objects[name]))
+
+
 MODIFIER_RULES = {
     "wall_thick": wall_thick,
     "wall_even": wall_even,
@@ -772,5 +954,10 @@ MODIFIER_RULES = {
     "cage_open": cage_open,
     "cage_bars": cage_bars,
     "cage_holds": cage_holds,
+    "limb_tips": limb_tips,
+    "limb_tips_thin": limb_tips_thin,
+    "coil_turns": coil_turns,
+    "coil_closed": coil_closed,
+    "coil_outward": coil_outward,
 }
 rules.RULES |= MODIFIER_RULES

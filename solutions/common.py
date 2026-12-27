@@ -341,11 +341,15 @@ def shorten(path: Path, start: str):
     if len({corner for name in build["groups"] for corner in corners_of(apart, name)}) != sum(len(corners_of(apart, name)) for name in build["groups"]):
         fail("two groups share points, so they can't move on their own")
     paints = build.get("paints", {})
+    # A shape may leave out the paint of a part that it does not show. `start` then gets it for all.
+    every = {group: paint for own in paints.values() for group, paint in own.items()}
     for name in [name for name in build["shapes"] if name != start]:
-        if paints.get(name) != paints.get(start):
+        if any(every[group] != paint for own in (paints.get(name, {}), paints.get(start, {})) for group, paint in own.items()):
             fail(f"{name} has other paints than {start}")
         build.setdefault("moved", {})[name] = {"from": start, "to": _moves(apart, base, np.array(build["shapes"].pop(name)).reshape(-1, 3), True)}
         paints.pop(name, None)
+    if every:
+        paints[start] = every
     text = json.dumps(build, sort_keys=True, separators=(",", ":"), allow_nan=False)
     path.write_bytes(re.sub(r"(\d)\.0(?=[,\]])", r"\1", text).encode() + b"\n")
 

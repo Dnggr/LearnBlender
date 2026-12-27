@@ -620,6 +620,14 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - `common.shorten` writes a build as one full shape and the moves from it. `to` in `moved` may name a group of faces for that, not only an object. It is for builds in which most shapes hide most layers.
 - A panel picture can show the tab Texture, a row `texture` (as `material`, for the texture of a modifier) and `point: "dots"` in the title of a modifier that the learner drags.
 
+## Lines that a modifier turns into a body: 11-04
+
+- `scale_applied` with `modifiers` takes a mesh of lines alone, because only its modifiers make faces.
+- A step can hold two actions here, such as Screw and Iterations. Each changes the number of faces, so each picture in between would be one more layer in `build.json`.
+- `coil_turns` cuts the model with four half planes that start at an axis of the object. Each turn is one piece of the cut, and a piece that is no closed ring is a ribbon.
+- `coil_outward` is there because the wire of a Screw is open at both ends, so `faces_outward` can't judge it. Both ends lie in a plane through the axis, so the volume seen from the axis needs no faces there.
+- `limb_tips` counts ends as the peaks of the way from the foot. A branch counts when it sticks out by a tenth of the longest way.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

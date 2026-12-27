@@ -925,6 +925,7 @@ WITH_A_PLACE = {
     "cloth_pinned", "cloth_fine", "collides", "wind_blows", "still_mesh", "still_carried", "still_apart",
     "limb_slim", "limb_tapers", "limb_bends", "limb_smooth",
     "rock_rough", "cage_open", "cage_bars", "cage_holds",
+    "limb_slim", "limb_tapers", "limb_bends", "limb_smooth", "limb_tips", "limb_tips_thin", "coil_turns", "coil_closed", "coil_outward",
     "lineart_from", "lineart_draws", "lineart_kinds", "lineart_width", "lineart_ink",
     "speed_lines", "panel_frame", "other_moment",
 }  # fmt: skip
@@ -939,6 +940,9 @@ NOTHING_THERE = (
     "No collection named", "No armature named", "has no piece that is shown", "There is no surface to walk on",
     "There is no fluid domain", "Nothing gives off", "There is no water", "This file has never been saved",
 )  # fmt: skip
+
+
+NO_FACES = '" has no faces'  # lines alone, such as those of lesson 11-04
 
 
 def load_starter(lesson):
@@ -983,7 +987,7 @@ class LessonTests(unittest.TestCase):
             if ok:
                 continue
             with self.subTest(lesson=lesson["id"], scene=scene, check=check["rule"], detail=detail):
-                if check["rule"] in WITH_A_PLACE | set(places.WHOLE) and not any(words in detail for words in NOTHING_THERE):
+                if check["rule"] in WITH_A_PLACE | set(places.WHOLE) and not any(words in detail for words in NOTHING_THERE) and not detail.endswith(NO_FACES):
                     self.assertIsNotNone(place)
                 if place is None:
                     continue
@@ -1019,7 +1023,7 @@ class LessonTests(unittest.TestCase):
                         continue
                     for obj in bpy.context.scene.objects if spoiled else ():
                         obj.scale, obj.location.x = (1.5, 1, 1.2), obj.location.x + 1
-                        if obj.type == "MESH":
+                        if obj.type == "MESH" and obj.data.polygons:
                             spoil(obj)
                     bpy.context.view_layer.update()
                     self.try_all(lesson, f"{start}, spoiled" if spoiled else start)
