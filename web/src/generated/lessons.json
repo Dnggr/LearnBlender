@@ -87728,6 +87728,2075 @@
     ]
   },
   {
+    "id": "11-01-solidify",
+    "level": 11,
+    "order": 1,
+    "title": "Solidify: armor from a thin sheet",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/solidify.html",
+    "why": "Armor, a cape, a leaf and a tin roof are thin, but in a game you still see their edge. Building the inner side by hand is slow, and a change means doing it twice. Solidify makes the second side and the edge from a simple sheet.",
+    "goal": {
+      "model": "wider",
+      "caption": "A shoulder guard of iron, 2 cm thick, made from 8 faces of the fighter's own sleeve."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The picture here already shows the fighter. You load it in step 2.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "model": "fighter",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. It is the fighter of lesson 5-07 in one piece, without bones. Press N again to close the sidebar.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "fighter",
+        "mode": "object",
+        "active": "fighter",
+        "select": [
+          "fighter"
+        ]
+      },
+      {
+        "id": "s3",
+        "text": "Armor fits best when you make it from the body itself. Move the mouse over the fighter and press the period key on the numpad. No numpad? Choose View > Frame Selected. Then press Tab for Edit Mode and 3 for face select.",
+        "key": "Tab, 3",
+        "model": "fighter",
+        "mode": "edit",
+        "active": "fighter",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s4",
+        "text": "Look at the arm that comes toward you. On top of its sleeve are two long faces side by side. Click the left one. Press the period key on the numpad again to go there. Then roll the mouse wheel three notches toward you.",
+        "key": "Left Click",
+        "model": "fighter",
+        "mode": "edit",
+        "active": "fighter",
+        "selectMode": "face",
+        "select": [
+          "arm_first"
+        ],
+        "closeup": [
+          "arm_first",
+          "arm_five",
+          "arm_back"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "Hold Shift and click five more faces:\n- The other long face beside it.\n- The two small faces above them, on top of the shoulder.\n- The front of the sleeve, at the left.\n- The small face above that, at the front of the shoulder.\nSix faces are orange now.",
+        "key": "Shift + Left Click",
+        "model": "fighter",
+        "mode": "edit",
+        "active": "fighter",
+        "selectMode": "face",
+        "select": [
+          "arm_first",
+          "arm_five"
+        ],
+        "closeup": [
+          "arm_first",
+          "arm_five",
+          "arm_back"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "Two faces at the back are still missing. Hold the middle mouse button and drag to the left until you see the back of the arm. Hold Shift and click the back of the sleeve and the small face above it. Now 8 faces cover the shoulder and the upper arm.",
+        "key": "Shift + Left Click",
+        "model": "fighter",
+        "mode": "edit",
+        "active": "fighter",
+        "selectMode": "face",
+        "select": [
+          "arm_first",
+          "arm_five",
+          "arm_back"
+        ],
+        "closeup": [
+          "arm_first",
+          "arm_five",
+          "arm_back"
+        ],
+        "turn": 100
+      },
+      {
+        "id": "s7",
+        "text": "With the mouse over the viewport, press Shift + D, then Enter. The copy lies in the same place, and it is selected. Now make it iron. In the Properties editor, click the tab Material, the red ball. In the list, click Iron and then the button Assign.",
+        "key": "Shift + D",
+        "menu": "Mesh > Duplicate",
+        "model": "fighter",
+        "mode": "edit",
+        "active": "fighter",
+        "selectMode": "face",
+        "select": [
+          "arm_first",
+          "arm_five",
+          "arm_back"
+        ],
+        "closeup": [
+          "arm_first",
+          "arm_five",
+          "arm_back"
+        ],
+        "panel": {
+          "tab": "Material",
+          "point": true,
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Cloth",
+                  "color": "#A39B8B"
+                },
+                {
+                  "name": "Skin",
+                  "color": "#C98A63"
+                },
+                {
+                  "name": "Leather",
+                  "color": "#4A2A1E"
+                },
+                {
+                  "name": "Fire",
+                  "color": "#F0641E"
+                },
+                {
+                  "name": "Iron",
+                  "color": "#6B7078"
+                }
+              ],
+              "chosen": 4,
+              "point": "Iron"
+            },
+            {
+              "material": "Iron"
+            },
+            {
+              "buttons": [
+                "Assign",
+                "Select",
+                "Deselect"
+              ],
+              "on": [],
+              "point": "Assign"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s8",
+        "text": "Move the mouse back over the viewport. Press P and choose Selection. The copy becomes an object of its own. Press Tab for Object Mode. Both objects are still selected.",
+        "key": "P",
+        "menu": "Mesh > Separate > Selection",
+        "model": "sheet",
+        "mode": "object",
+        "active": "fighter",
+        "select": [
+          "fighter",
+          "shoulderguard"
+        ],
+        "closeup": [
+          "arm_first",
+          "arm_five",
+          "arm_back",
+          "outside",
+          "inside",
+          "rim"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "In the Outliner at the top right, click the new line Fighter.001. Move the mouse over the viewport, press F2, type ShoulderGuard and press Enter. It is only a sheet now, thinner than paper. Iron and cloth lie in exactly the same place, so you may see only one of them, or both flicker.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "sheet",
+        "mode": "object",
+        "active": "shoulderguard",
+        "select": [
+          "shoulderguard"
+        ],
+        "closeup": [
+          "arm_first",
+          "arm_five",
+          "arm_back",
+          "outside",
+          "inside",
+          "rim"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "A game shows a sheet only from its front. Its edge has no width, and from inside you look through it. In the Properties editor, click the blue wrench: the tab Modifiers. Click Add Modifier, go to Generate and click Solidify. The sheet has a wall of 1 cm now, but it goes into the arm.",
+        "menu": "Add Modifier > Generate > Solidify",
+        "model": "inward",
+        "mode": "object",
+        "active": "shoulderguard",
+        "select": [
+          "shoulderguard"
+        ],
+        "closeup": [
+          "arm_first",
+          "arm_five",
+          "arm_back",
+          "outside",
+          "inside",
+          "rim"
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "Solidify"
+            },
+            {
+              "label": "Mode",
+              "menu": "Simple"
+            },
+            {
+              "label": "Thickness",
+              "number": "0.01 m"
+            },
+            {
+              "label": "Offset",
+              "number": "-1.0000"
+            },
+            {
+              "name": "Even Thickness",
+              "tick": false
+            },
+            {
+              "label": "Rim",
+              "name": "Fill",
+              "tick": true
+            },
+            {
+              "name": "Only Rim",
+              "tick": false
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s11",
+        "text": "Offset says on which side of your sheet the wall grows. -1 is behind it, 1 is in front of it, and 0 is half and half. Click the middle of the number beside Offset, type 1 and press Enter.\nThen give Thickness 0.02 in the same way. The iron lies on the sleeve now, 2 cm thick.",
+        "menu": "Solidify panel > Offset, Thickness",
+        "model": "thick",
+        "mode": "object",
+        "active": "shoulderguard",
+        "select": [
+          "shoulderguard"
+        ],
+        "closeup": [
+          "arm_first",
+          "arm_five",
+          "arm_back",
+          "outside",
+          "inside",
+          "rim"
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "Solidify"
+            },
+            {
+              "label": "Mode",
+              "menu": "Simple"
+            },
+            {
+              "label": "Thickness",
+              "number": "0.02 m",
+              "point": true
+            },
+            {
+              "label": "Offset",
+              "number": "1.0000",
+              "point": true
+            },
+            {
+              "name": "Even Thickness",
+              "tick": false
+            },
+            {
+              "label": "Rim",
+              "name": "Fill",
+              "tick": true
+            },
+            {
+              "name": "Only Rim",
+              "tick": false
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "text": "With the mouse over the viewport, press Numpad 3 to see the lower end from the side. No numpad? Choose View > Viewpoint > Right. The wall is thinner than 2 cm where the top bends down. Tick Even Thickness. The corners move further out, and the wall is close to 2 cm everywhere. Use it for all sharp corners.",
+        "menu": "Solidify panel > Even Thickness",
+        "model": "even",
+        "mode": "object",
+        "active": "shoulderguard",
+        "select": [
+          "shoulderguard"
+        ],
+        "closeup": [
+          "arm_first",
+          "arm_five",
+          "arm_back",
+          "outside",
+          "inside",
+          "rim"
+        ],
+        "view": "right",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "Solidify"
+            },
+            {
+              "label": "Mode",
+              "menu": "Simple"
+            },
+            {
+              "label": "Thickness",
+              "number": "0.02 m"
+            },
+            {
+              "label": "Offset",
+              "number": "1.0000"
+            },
+            {
+              "name": "Even Thickness",
+              "tick": true,
+              "point": true
+            },
+            {
+              "label": "Rim",
+              "name": "Fill",
+              "tick": true
+            },
+            {
+              "name": "Only Rim",
+              "tick": false
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s13",
+        "text": "The rim is the narrow strip that joins the outer side to the inner side. Click the box Fill beside Rim to turn it off. Now you see into the gap between two sheets.",
+        "menu": "Solidify panel > Rim > Fill",
+        "model": "hollow",
+        "mode": "object",
+        "active": "shoulderguard",
+        "select": [
+          "shoulderguard"
+        ],
+        "closeup": [
+          "arm_first",
+          "arm_five",
+          "arm_back",
+          "outside",
+          "inside",
+          "rim"
+        ],
+        "view": "right",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "Solidify"
+            },
+            {
+              "label": "Mode",
+              "menu": "Simple"
+            },
+            {
+              "label": "Thickness",
+              "number": "0.02 m"
+            },
+            {
+              "label": "Offset",
+              "number": "1.0000"
+            },
+            {
+              "name": "Even Thickness",
+              "tick": true
+            },
+            {
+              "label": "Rim",
+              "name": "Fill",
+              "tick": false,
+              "point": true
+            },
+            {
+              "name": "Only Rim",
+              "tick": false
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s14",
+        "text": "Tick Fill again. The wall is closed. Only Rim, below it, makes the strip but leaves the second side out. That saves triangles when nobody can ever look at the inside. Here you can, so leave it off.",
+        "menu": "Solidify panel > Rim > Fill",
+        "model": "even",
+        "mode": "object",
+        "active": "shoulderguard",
+        "select": [
+          "shoulderguard"
+        ],
+        "closeup": [
+          "arm_first",
+          "arm_five",
+          "arm_back",
+          "outside",
+          "inside",
+          "rim"
+        ],
+        "view": "right",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "Solidify"
+            },
+            {
+              "label": "Mode",
+              "menu": "Simple"
+            },
+            {
+              "label": "Thickness",
+              "number": "0.02 m"
+            },
+            {
+              "label": "Offset",
+              "number": "1.0000"
+            },
+            {
+              "name": "Even Thickness",
+              "tick": true
+            },
+            {
+              "label": "Rim",
+              "name": "Fill",
+              "tick": true,
+              "point": true
+            },
+            {
+              "name": "Only Rim",
+              "tick": false
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s15",
+        "text": "Now see what scale does. The guard's origin is still at the feet, so choose Object > Set Origin > Origin to Geometry first. Then move the mouse over the viewport, press S, type 1.5 and press Enter. The wall grows too: it is 3 cm thick, and Thickness still says 0.02 m.",
+        "key": "S",
+        "menu": "Object > Set Origin > Origin to Geometry",
+        "model": "scaled",
+        "mode": "object",
+        "active": "shoulderguard",
+        "select": [
+          "shoulderguard"
+        ],
+        "closeup": [
+          "outside",
+          "rim",
+          "arm"
+        ],
+        "view": "right",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "Solidify"
+            },
+            {
+              "label": "Mode",
+              "menu": "Simple"
+            },
+            {
+              "label": "Thickness",
+              "number": "0.02 m",
+              "point": true
+            },
+            {
+              "label": "Offset",
+              "number": "1.0000"
+            },
+            {
+              "name": "Even Thickness",
+              "tick": true
+            },
+            {
+              "label": "Rim",
+              "name": "Fill",
+              "tick": true
+            },
+            {
+              "name": "Only Rim",
+              "tick": false
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s16",
+        "text": "Press Ctrl + Z to take that back. To make armor wider, change the sheet and not the object. Press Tab, then A. Press S, type 1.1 and press Enter. There is a little air between iron and sleeve, and the wall is still 2 cm thick.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "model": "wider",
+        "mode": "edit",
+        "active": "shoulderguard",
+        "selectMode": "face",
+        "select": [
+          "inside"
+        ],
+        "closeup": [
+          "outside",
+          "rim",
+          "arm"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s17",
+        "text": "The wall grows to the side that the faces look to, their normals. Press Alt + N and choose Flip. The faces look into the arm now, so the wall grows inward. When Solidify goes the wrong way although Offset is 1, this is why.",
+        "key": "Alt + N",
+        "menu": "Mesh > Normals > Flip",
+        "model": "flipped",
+        "mode": "edit",
+        "active": "shoulderguard",
+        "selectMode": "face",
+        "select": [
+          "outside"
+        ],
+        "closeup": [
+          "outside",
+          "rim",
+          "arm"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s18",
+        "text": "Press Shift + N. Recalculate Outside turns the faces outward again, and the wall is back on the right side. Press Tab for Object Mode.",
+        "key": "Shift + N",
+        "menu": "Mesh > Normals > Recalculate Outside",
+        "model": "wider",
+        "mode": "object",
+        "active": "shoulderguard",
+        "select": [
+          "shoulderguard"
+        ],
+        "closeup": [
+          "outside",
+          "rim",
+          "arm"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s19",
+        "text": "When do you apply it? Not yet. While the modifier is there, you can still change the thickness and the sheet. The FBX export builds the wall in by itself (lesson 8-01). Apply it only when you want to work on the wall: bevel its rim, or give the inside its own place on the UV map.",
+        "menu": "The small arrow of the Solidify panel > Apply",
+        "model": "wider",
+        "mode": "object",
+        "active": "shoulderguard",
+        "select": [
+          "shoulderguard"
+        ],
+        "closeup": [
+          "arm_first",
+          "arm_five",
+          "arm_back",
+          "outside",
+          "inside",
+          "rim"
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "Solidify",
+              "point": "menu"
+            },
+            {
+              "label": "Mode",
+              "menu": "Simple"
+            },
+            {
+              "label": "Thickness",
+              "number": "0.02 m"
+            },
+            {
+              "label": "Offset",
+              "number": "1.0000"
+            },
+            {
+              "name": "Even Thickness",
+              "tick": true
+            },
+            {
+              "label": "Rim",
+              "name": "Fill",
+              "tick": true
+            },
+            {
+              "name": "Only Rim",
+              "tick": false
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s20",
+        "text": "Choose File > Save As and save it as armor.blend. The fighter wears its first piece of armor. Keep the file open. In Your turn you make the next piece for it.",
+        "key": "Ctrl + S",
+        "menu": "File > Save As",
+        "model": "wider",
+        "mode": "object",
+        "active": "shoulderguard",
+        "select": [
+          "shoulderguard"
+        ],
+        "closeup": [
+          "arm_first",
+          "arm_five",
+          "arm_back",
+          "outside",
+          "inside",
+          "rim"
+        ]
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "sheet",
+        "label": "Faces for the armor",
+        "at": [
+          0.373,
+          -0.034,
+          1.372
+        ],
+        "also": [
+          [
+            0.373,
+            0.034,
+            1.372
+          ],
+          [
+            0.253,
+            0,
+            1.448
+          ],
+          [
+            0.336,
+            -0.068,
+            1.328
+          ]
+        ],
+        "models": [
+          "fighter"
+        ],
+        "faces": [
+          "arm_first",
+          "arm_five",
+          "arm_back"
+        ],
+        "how": "The armor starts as a copy of the body, so it follows every bend of it. You can leave out what the armor should not cover. Here the arm is free below, where it lies on the body.",
+        "step": "s5"
+      },
+      {
+        "id": "thin",
+        "label": "Sheet without a thickness",
+        "at": [
+          0.373,
+          -0.034,
+          1.372
+        ],
+        "also": [
+          [
+            0.373,
+            0.034,
+            1.372
+          ],
+          [
+            0.253,
+            0,
+            1.448
+          ],
+          [
+            0.336,
+            -0.068,
+            1.328
+          ]
+        ],
+        "models": [
+          "sheet",
+          "inward"
+        ],
+        "faces": [
+          "outside"
+        ],
+        "how": "A face has a front and a back, but no thickness. Game engines draw only the front, so from the inside a sheet is not there at all.",
+        "step": "s9"
+      },
+      {
+        "id": "wall",
+        "label": "Wall of 2 cm",
+        "at": [
+          0.387,
+          -0.034,
+          1.387
+        ],
+        "also": [
+          [
+            0.387,
+            0.034,
+            1.387
+          ],
+          [
+            0.253,
+            0,
+            1.468
+          ],
+          [
+            0.336,
+            -0.088,
+            1.328
+          ],
+          [
+            0.235,
+            -0.094,
+            1.393
+          ]
+        ],
+        "models": [
+          "thick",
+          "even",
+          "hollow"
+        ],
+        "faces": [
+          "outside"
+        ],
+        "from": "s9",
+        "make": [
+          {
+            "text": "In the tab Modifiers, choose Add Modifier > Generate > Solidify.",
+            "keys": [
+              "Click"
+            ],
+            "model": "inward",
+            "closeup": [
+              "arm_first",
+              "arm_five",
+              "arm_back",
+              "outside",
+              "inside",
+              "rim"
+            ]
+          },
+          {
+            "text": "Set Offset to 1 and Thickness to 0.02.",
+            "keys": [
+              "1",
+              "Enter",
+              "0.02",
+              "Enter"
+            ],
+            "model": "thick",
+            "main": true
+          }
+        ],
+        "how": "Solidify copies the sheet, moves the copy along the normals and joins both along the edge. Your own mesh stays 8 faces. With Offset 1 it is the inner side, so the armor never cuts into the arm.",
+        "menu": "Add Modifier > Generate > Solidify",
+        "step": "s11"
+      },
+      {
+        "id": "corner",
+        "label": "Even corner",
+        "at": [
+          0.387,
+          -0.082,
+          1.378
+        ],
+        "models": [
+          "even"
+        ],
+        "from": "s11",
+        "make": [
+          {
+            "text": "In the Solidify panel, tick Even Thickness.",
+            "keys": [
+              "Click"
+            ],
+            "model": "even",
+            "main": true,
+            "closeup": [
+              "arm_first",
+              "arm_five",
+              "arm_back",
+              "outside",
+              "inside",
+              "rim"
+            ]
+          }
+        ],
+        "how": "Without it, every point moves by the same way. At a sharp corner that way runs slanted, so the wall gets thinner there: at a right angle only 70% of what you typed. Even Thickness works out how far each point must go.",
+        "menu": "Solidify panel > Even Thickness",
+        "step": "s12"
+      },
+      {
+        "id": "gap",
+        "label": "Open edge",
+        "at": [
+          0.457,
+          0,
+          1.316
+        ],
+        "also": [
+          [
+            0.415,
+            -0.078,
+            1.268
+          ]
+        ],
+        "models": [
+          "hollow"
+        ],
+        "how": "Without the rim there are two loose sheets. In a game you look between them and see nothing. The Boolean modifier, a 3D printer and a light behind it have trouble with an open wall too.",
+        "step": "s13"
+      },
+      {
+        "id": "rim",
+        "label": "Rim",
+        "at": [
+          0.457,
+          0,
+          1.316
+        ],
+        "also": [
+          [
+            0.415,
+            -0.078,
+            1.268
+          ]
+        ],
+        "models": [
+          "thick",
+          "even"
+        ],
+        "faces": [
+          "rim"
+        ],
+        "from": "s13",
+        "make": [
+          {
+            "text": "In the Solidify panel, tick Fill beside Rim.",
+            "keys": [
+              "Click"
+            ],
+            "model": "even",
+            "main": true,
+            "closeup": [
+              "arm_first",
+              "arm_five",
+              "arm_back",
+              "outside",
+              "inside",
+              "rim"
+            ]
+          }
+        ],
+        "how": "The rim is what makes armor look heavy, because it is the only place where you see how thick it is. For a round, shiny edge, apply the modifier and bevel the rim.",
+        "menu": "Solidify panel > Rim > Fill",
+        "step": "s14"
+      },
+      {
+        "id": "thicker",
+        "label": "Wall of 3 cm",
+        "at": [
+          0.43,
+          -0.05,
+          1.4
+        ],
+        "models": [
+          "scaled"
+        ],
+        "faces": [
+          "outside"
+        ],
+        "how": "The modifier works in the size that the mesh has without its scale. After that, the scale makes all of it larger, the wall too. With different scales on X, Y and Z the wall is even thicker on one side than on the other. Ctrl + A > Scale puts that right.",
+        "step": "s15"
+      },
+      {
+        "id": "air",
+        "label": "Armor with some air",
+        "at": [
+          0.394,
+          -0.037,
+          1.388
+        ],
+        "models": [
+          "wider"
+        ],
+        "faces": [
+          "outside",
+          "rim"
+        ],
+        "from": "s14",
+        "make": [
+          {
+            "text": "Click the guard. Press Tab, then A.",
+            "keys": [
+              "Tab",
+              "A"
+            ],
+            "mode": "edit",
+            "selectMode": "face",
+            "active": "shoulderguard",
+            "select": [
+              "inside"
+            ],
+            "closeup": [
+              "arm_first",
+              "arm_five",
+              "arm_back",
+              "outside",
+              "inside",
+              "rim"
+            ]
+          },
+          {
+            "text": "Press S, type 1.1 and press Enter.",
+            "keys": [
+              "S",
+              "1.1",
+              "Enter"
+            ],
+            "model": "wider",
+            "main": true
+          }
+        ],
+        "how": "In Edit Mode you change the sheet, and the modifier makes a new wall of 2 cm on it. The air keeps the sleeve from poking through when the arm bends.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "step": "s16"
+      },
+      {
+        "id": "wrong_side",
+        "label": "Wall on the wrong side",
+        "at": [
+          0.381,
+          -0.037,
+          1.373
+        ],
+        "models": [
+          "flipped"
+        ],
+        "faces": [
+          "outside"
+        ],
+        "how": "Solidify asks only where the faces look. Faces that look inward turn Offset around. If only some of them are wrong, the wall jumps from one side to the other. Shift + N repairs both. If a sheet is so flat that Blender guesses wrong, use Alt + N > Flip.",
+        "key": "Alt + N",
+        "menu": "Mesh > Normals > Flip",
+        "step": "s17"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "You can't see the guard after you added Solidify.",
+        "fix": "It is inside the arm. In the Solidify panel, set Offset to 1. If it is still inside, press Tab, then A, then Shift + N with the mouse over the viewport."
+      },
+      {
+        "problem": "The wall is much thicker or thinner than the number beside Thickness.",
+        "fix": "The object has a scale. Click it, press Ctrl + A with the mouse over the viewport and choose Scale. The wall jumps to the right thickness. If it is too thin now, type a new number."
+      },
+      {
+        "problem": "The guard has the color of the sleeve.",
+        "fix": "It has not got the iron yet. Click the guard, press Tab, then A, with the mouse over the viewport. In the tab Material, click Iron and then Assign. Press Tab again."
+      },
+      {
+        "problem": "There are two walls with a gap between them.",
+        "fix": "The modifier is there twice, or it was applied and added again. In the tab Modifiers, close the second Solidify panel with its X. If you applied one already, press Ctrl + Z until its panel is back."
+      },
+      {
+        "problem": "A piece of the fighter is gone, and it is now in the new object.",
+        "fix": "You pressed P without Shift + D before it. Press Ctrl + Z until the piece is back. Then press Shift + D and Enter, and after that P."
+      },
+      {
+        "problem": "When you press Tab, you are in Edit Mode of the fighter and not of the guard.",
+        "fix": "Tab opens the active object. Press Tab again, click the line of the guard in the Outliner, move the mouse over the viewport and press Tab."
+      }
+    ],
+    "exercise": "Now make a bracer, the armor around a forearm, without step-by-step help. Stay in this file, on the same fighter.\n- Bracer goes all the way around one forearm, the left or the right one.\n- Its wall is 1 to 3 cm thick, and just as thick everywhere.\n- The wall lies on the arm and not in it.\n- It is one wall, and it is closed along its edges.\n- Its scale is 1. The modifier may stay, or you apply it.",
+    "exerciseModel": "bracer",
+    "exerciseContinues": true,
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "Your armor is named Bracer",
+        "name": "Bracer",
+        "mesh": true,
+        "hint": "In Object Mode, click its line in the Outliner. Move the mouse over the viewport, press F2, type Bracer and press Enter."
+      },
+      {
+        "rule": "wall_around",
+        "label": "It goes all the way around a forearm",
+        "name": "Bracer",
+        "other": "Fighter",
+        "part": "a forearm",
+        "lines": [
+          [
+            [
+              0.413,
+              0,
+              1.264
+            ],
+            [
+              0.598,
+              0,
+              1.11
+            ]
+          ],
+          [
+            [
+              -0.413,
+              0,
+              1.264
+            ],
+            [
+              -0.598,
+              0,
+              1.11
+            ]
+          ]
+        ],
+        "hint": "The forearm is the bare skin between the sleeve and the glove. It has 6 long faces. In face select, hold Alt and click the long edge between two of them: all 6 are selected. Copy them with Shift + D and Enter."
+      },
+      {
+        "rule": "scale_applied",
+        "label": "Its scale is 1",
+        "name": "Bracer",
+        "hint": "Click the bracer, press Ctrl + A with the mouse over the viewport and choose Scale. Then look at the thickness again."
+      },
+      {
+        "rule": "wall_single",
+        "label": "It is one wall, not two",
+        "name": "Bracer",
+        "high": 0.03,
+        "hint": "A sheet has no wall yet: choose Add Modifier > Generate > Solidify. For two walls, look in the tab Modifiers: there must be only one Solidify panel. Close the other one with its X. If you applied one before, press Ctrl + Z until its panel is back."
+      },
+      {
+        "rule": "wall_thick",
+        "label": "Its wall is 1 to 3 cm thick",
+        "name": "Bracer",
+        "low": 0.01,
+        "high": 0.03,
+        "hint": "Click the bracer. In the tab Modifiers, choose Add Modifier > Generate > Solidify and set Thickness to a number from 0.01 to 0.03."
+      },
+      {
+        "rule": "wall_even",
+        "label": "The wall is just as thick everywhere",
+        "name": "Bracer",
+        "high": 0.03,
+        "hint": "In the Solidify panel, tick Even Thickness. The arm has sharp corners, and without it the wall is thinner there."
+      },
+      {
+        "rule": "wall_outside",
+        "label": "The wall is outside the arm",
+        "name": "Bracer",
+        "other": "Fighter",
+        "hint": "In the Solidify panel, set Offset to 1. Does it still go into the arm? Click the bracer, press Tab, then A, then Shift + N with the mouse over the viewport."
+      },
+      {
+        "rule": "no_holes",
+        "label": "The wall is closed along its edges",
+        "name": "Bracer",
+        "modifiers": true,
+        "hint": "In the Solidify panel, tick Fill beside Rim and leave Only Rim off."
+      },
+      {
+        "rule": "faces_outward",
+        "label": "All its faces look outward",
+        "name": "Bracer",
+        "modifiers": true,
+        "hint": "Click the bracer, press Tab, then A, and press Shift + N with the mouse over the viewport."
+      },
+      {
+        "rule": "triangles_at_most",
+        "label": "It is light: at most 400 triangles",
+        "name": "Bracer",
+        "count": 400,
+        "hint": "Six faces around the arm are enough. Remove a Subdivision Surface modifier, or start from a cylinder with fewer Vertices."
+      }
+    ],
+    "hints": [
+      "It is the same work as with the shoulder guard: copy faces of the body, make them an object of their own, and give that sheet a wall. Only the faces are others, and they go around the arm in a ring.",
+      "Click the fighter and go to Edit Mode with face select. Select the ring of 6 long faces of bare skin on one forearm. Copy them, give the copy Iron and separate it. Name the new object Bracer and add Solidify. The wall must grow outward and be even in the corners.",
+      "Click the fighter. Press Tab, then 3. Hold Alt and click the long edge between two long faces of the forearm. All 6 are orange. Press Shift + D, then Enter. In the Material tab, click Iron and Assign. Press P and choose Selection, then Tab. Click Fighter.001 in the Outliner, press F2 over the viewport and name it Bracer. Add Modifier > Generate > Solidify: Offset 1, Thickness 0.02, Even Thickness on."
+    ],
+    "cards": [
+      {
+        "q": "What does the Solidify modifier do?",
+        "a": "It gives a thin sheet of faces a real thickness"
+      },
+      {
+        "q": "Solidify: what does Offset do?",
+        "a": "It says on which side of the sheet the wall grows. -1 is behind the faces, 1 is in front of them, 0 is half and half."
+      },
+      {
+        "q": "Solidify: when do you need Even Thickness?",
+        "a": "When the sheet has sharp corners. Without it the wall is thinner there."
+      },
+      {
+        "q": "What is the rim that Solidify makes?",
+        "a": "The strip along the edge that joins the outer side to the inner side"
+      },
+      {
+        "q": "Thickness says 0.02 m, but the wall is 3 cm thick. Why?",
+        "a": "The object has a scale of 1.5. Apply it with Ctrl + A > Scale."
+      },
+      {
+        "q": "The wall grows to the wrong side although Offset is right. Why?",
+        "a": "The faces look the wrong way. Select all in Edit Mode and press Shift + N."
+      },
+      {
+        "q": "Make armor that fits a body",
+        "a": "Copy faces of the body with Shift + D, separate them with P > Selection, then add Solidify"
+      },
+      {
+        "q": "When do you apply Solidify?",
+        "a": "Only when you want to edit the wall itself, such as a bevel on its rim or its own place on the UV map"
+      }
+    ]
+  },
+  {
+    "id": "11-02-lattice",
+    "level": 11,
+    "order": 2,
+    "title": "Lattice: bend a whole model at once",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/deform/lattice.html",
+    "why": "Straight models look dull. A crooked tower, a fat barrel or a leaning tree has character. With a lattice you bend a finished model with a few points, windows and door included, and you can change your mind at any time.",
+    "goal": {
+      "model": "finished",
+      "caption": "A tower with a waist, a bend and a tipped roof. You build it straight and bend it with a cage of 20 points, which never shows in a game."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The picture here already shows the tower. You load it in step 2.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "model": "straight",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. It is a tower for a witch, and it is much too straight. Press N again to close the sidebar.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "straight",
+        "mode": "object",
+        "active": "tower",
+        "select": [
+          "tower"
+        ]
+      },
+      {
+        "id": "s3",
+        "text": "Move the mouse over the tower and press the period key on the numpad. No numpad? Choose View > Frame Selected. To bend the tower by hand, you would have to move the door, the windows and every edge one by one. A lattice does it with a few points: a cage of wires that bends all that is inside.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "straight",
+        "mode": "object",
+        "active": "tower",
+        "select": [
+          "tower"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "Press Shift + A and choose Lattice > Lattice. A small cage of orange wires appears, 1 m wide. It is at the foot of the tower, and most of it is hidden in the wall. If it is somewhere else, press Ctrl + Z, then Shift + C, and add it again.",
+        "key": "Shift + A",
+        "menu": "Add > Lattice > Lattice",
+        "model": "added",
+        "mode": "object",
+        "active": "lattice",
+        "select": [
+          "lattice"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front. Make the cage as large as the tower. In the Properties editor, click the orange square, the tab Object.\nThe cage is 1 m wide, so its scale is its size in meters. At Scale, type 3 for X, 3 for Y, 8 for Z.",
+        "key": "Numpad 1",
+        "menu": "Object tab > Transform > Scale",
+        "model": "scaled",
+        "mode": "object",
+        "active": "lattice",
+        "select": [
+          "lattice"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Object",
+          "point": true,
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Scale X",
+              "number": "3.000",
+              "point": true
+            },
+            {
+              "name": "Y",
+              "number": "3.000",
+              "point": true
+            },
+            {
+              "name": "Z",
+              "number": "8.000",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s6",
+        "text": "Half of the cage is in the ground now. Lift it by half of its height: click the middle of the number beside Location Z, type 4 and press Enter. The whole tower must be inside. What sticks out of a lattice bends in the wrong way.",
+        "menu": "Object tab > Transform > Location Z",
+        "model": "fitted",
+        "mode": "object",
+        "active": "lattice",
+        "select": [
+          "lattice"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Object",
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "label": "Location X",
+              "number": "0 m"
+            },
+            {
+              "name": "Y",
+              "number": "0 m"
+            },
+            {
+              "name": "Z",
+              "number": "4 m",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s7",
+        "text": "The cage has points only at its 8 corners. Click the tab Data, the green lattice. Resolution says how many points there are in each direction: U is left to right, V is front to back, W is up. Type 5 beside W. Now there are 5 rows, 2 m apart. More rows make sharper bends, but also more work.",
+        "menu": "Data tab > Lattice > Resolution W",
+        "model": "rows",
+        "mode": "object",
+        "active": "lattice",
+        "select": [
+          "lattice"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Data",
+          "kind": "lattice",
+          "point": true,
+          "rows": [
+            {
+              "header": "Lattice"
+            },
+            {
+              "label": "Resolution U",
+              "number": "2"
+            },
+            {
+              "label": "V",
+              "number": "2"
+            },
+            {
+              "label": "W",
+              "number": "5",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s8",
+        "text": "The cage does nothing yet, because the tower does not know about it. Click the tower, but not on a wire of the cage. Click the blue wrench, the tab Modifiers. Choose Add Modifier > Deform > Lattice.",
+        "menu": "Add Modifier > Deform > Lattice",
+        "model": "rows",
+        "mode": "object",
+        "active": "tower",
+        "select": [
+          "tower"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "Lattice"
+            },
+            {
+              "label": "Object",
+              "object": ""
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Strength",
+              "number": "1.00"
+            }
+          ]
+        }
+      },
+      {
+        "id": "s9",
+        "text": "In the Lattice panel, click the field beside Object and choose Lattice in the list. The tower is bound to the cage now. Nothing moves, because every point of the cage is still in its old place. That place is where bending starts from, so fit the cage first and bind after that.",
+        "menu": "Lattice panel > Object",
+        "model": "rows",
+        "mode": "object",
+        "active": "tower",
+        "select": [
+          "tower"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "Lattice"
+            },
+            {
+              "label": "Object",
+              "object": "Lattice",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Strength",
+              "number": "1.00"
+            }
+          ]
+        }
+      },
+      {
+        "id": "s10",
+        "text": "Click the line Lattice in the Outliner at the top right. Move the mouse over the viewport and press Tab for Edit Mode. The black dots are the points of the cage. You bend with these.",
+        "key": "Tab",
+        "menu": "Mode menu > Edit Mode",
+        "model": "rows",
+        "mode": "edit",
+        "active": "lattice",
+        "selectMode": "vertex",
+        "select": [],
+        "view": "front"
+      },
+      {
+        "id": "s11",
+        "text": "Drag a box over the middle row, from the left of the cage to the right of it. That selects the points at the back too. Press G, then X, type -1 and press Enter. The roof follows, but the wall stays stiff, and the windows slide out of place on it.",
+        "key": "G, X",
+        "menu": "Lattice > Transform > Move",
+        "model": "stiff",
+        "mode": "edit",
+        "active": "lattice",
+        "selectMode": "vertex",
+        "select": [
+          "row_3"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s12",
+        "text": "Why does the wall not bend? Press Tab, click the tower and press Tab again. In Edit Mode it stands straight, because the modifier rests there. Each face of the wall goes from the floor to the crown in one piece. A lattice moves only points, and there are none in between.",
+        "key": "Tab",
+        "menu": "Mode menu > Edit Mode",
+        "model": "opened",
+        "mode": "edit",
+        "active": "tower",
+        "selectMode": "vertex",
+        "select": [],
+        "view": "front"
+      },
+      {
+        "id": "s13",
+        "text": "Give the wall some loops. Hold the mouse over a long upright edge of the wall and press Ctrl + R. Type 7 and press Enter, then right-click so that the loops stay where they are. Stuck? Lesson 2-05.",
+        "key": "Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "model": "cut",
+        "mode": "edit",
+        "active": "tower",
+        "selectMode": "vertex",
+        "select": [
+          "loops"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s14",
+        "text": "Press Tab. Now the wall has points to bend at. It follows the cage in a soft curve, and the windows and the door stay on it. If a model breaks or stays stiff in a lattice, it needs more loops.",
+        "key": "Tab",
+        "menu": "Mode menu > Object Mode",
+        "model": "soft",
+        "mode": "object",
+        "active": "tower",
+        "select": [
+          "tower"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s15",
+        "text": "Back to the cage. Click Lattice in the Outliner and press Tab over the viewport. Drag a box over the two top rows. Press G, then X, type 1 and press Enter. The tower leans to the left and comes back to the right.",
+        "key": "G, X",
+        "menu": "Lattice > Transform > Move",
+        "model": "pushed",
+        "mode": "edit",
+        "active": "lattice",
+        "selectMode": "vertex",
+        "select": [
+          "row_4",
+          "row_5"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s16",
+        "text": "The two rows are still selected. Press R, type 20 and press Enter. The roof tips over to the right like an old hat. Turn whole rows and not single points. Then the model stays clean.",
+        "key": "R",
+        "menu": "Lattice > Transform > Rotate",
+        "model": "turned",
+        "mode": "edit",
+        "active": "lattice",
+        "selectMode": "vertex",
+        "select": [
+          "row_4",
+          "row_5"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s17",
+        "text": "Drag a box over the second row from below. Press S, type 0.7 and press Enter. The tower has a narrow waist now. Leave the lowest row alone, so the tower keeps its flat foot on the floor.",
+        "key": "S",
+        "menu": "Lattice > Transform > Scale",
+        "model": "crooked",
+        "mode": "edit",
+        "active": "lattice",
+        "selectMode": "vertex",
+        "select": [
+          "row_2"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s18",
+        "text": "Press Tab for Object Mode. See what happens when only the cage moves: press G, then X, type 2 and press Enter. The tower does not come along. It bends in another way, because it is in another part of the cage. To move a finished tower, select both, or apply the modifier first.",
+        "key": "G, X",
+        "menu": "Object > Transform > Move",
+        "model": "aside",
+        "mode": "object",
+        "active": "lattice",
+        "select": [
+          "lattice"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s19",
+        "text": "Press Ctrl + Z and click the tower. Strength says how much of the bend you see. Leave it at 1. Keep the modifier while you still try things, because the FBX export builds the bend in. Apply it only when you want to delete the cage. If you delete the cage first, the tower is straight again.",
+        "key": "Ctrl + Z",
+        "menu": "Lattice panel > Strength",
+        "model": "crooked",
+        "mode": "object",
+        "active": "tower",
+        "select": [
+          "tower"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "Lattice"
+            },
+            {
+              "label": "Object",
+              "object": "Lattice"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Strength",
+              "number": "1.00",
+              "point": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s20",
+        "text": "Choose File > Save As and save it as tower.blend. Now you know what every part does, there is a quick way too. Select a model and press Shift + A, then Lattice > Lattice Deform Selected. Blender adds a cage in the right size and binds it. You only set the resolution.",
+        "key": "Ctrl + S",
+        "menu": "File > Save As",
+        "model": "crooked",
+        "mode": "object",
+        "active": "tower",
+        "select": [
+          "tower"
+        ],
+        "view": "front"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "plain",
+        "label": "Wall in one piece",
+        "at": [
+          0,
+          -0.924,
+          1.5
+        ],
+        "models": [
+          "straight",
+          "added",
+          "scaled",
+          "opened"
+        ],
+        "faces": [
+          "stone"
+        ],
+        "how": "The wall has a ring of points at the floor and one below the crown, 4.4 m higher. That is enough for a straight tower, and it is light. To bend it needs more rings in between.",
+        "step": "s12"
+      },
+      {
+        "id": "cage",
+        "label": "The lattice",
+        "at": [
+          1.5,
+          -1.5,
+          6
+        ],
+        "models": [
+          "fitted",
+          "rows"
+        ],
+        "from": "s3",
+        "make": [
+          {
+            "text": "Press Shift + A and choose Lattice > Lattice.",
+            "keys": [
+              "Shift + A"
+            ],
+            "model": "added"
+          },
+          {
+            "text": "In the tab Object, set Scale to 3, 3 and 8.",
+            "keys": [
+              "3",
+              "3",
+              "8"
+            ],
+            "model": "scaled"
+          },
+          {
+            "text": "Set Location Z to 4.",
+            "keys": [
+              "4",
+              "Enter"
+            ],
+            "model": "fitted"
+          },
+          {
+            "text": "In the tab Data, set Resolution W to 5.",
+            "keys": [
+              "5",
+              "Enter"
+            ],
+            "model": "rows",
+            "main": true
+          }
+        ],
+        "how": "A lattice is only a helper. It never shows in a render, and the FBX export leaves its wires out. Rename it when a scene has several, so that you find the right one in the field Object.",
+        "key": "Shift + A",
+        "menu": "Add > Lattice > Lattice",
+        "step": "s7"
+      },
+      {
+        "id": "sunk",
+        "label": "Windows out of place",
+        "at": [
+          -0.578,
+          -0.974,
+          3.4
+        ],
+        "models": [
+          "stiff"
+        ],
+        "faces": [
+          "windows"
+        ],
+        "how": "The windows bend with the cage, because their points are in the middle of it. The wall has points only at its two ends, so between them it stays a straight line. So the windows slide along the wall, and the one on the side sinks into it.",
+        "step": "s11"
+      },
+      {
+        "id": "loops",
+        "label": "Loops for the bend",
+        "at": [
+          0,
+          -0.924,
+          4.125
+        ],
+        "models": [
+          "cut"
+        ],
+        "faces": [
+          "stone"
+        ],
+        "how": "Each loop is a ring of points that the cage can move. Loops at even distances bend best. A loop costs 16 triangles here, so add only as many as the bend needs.",
+        "key": "Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "step": "s13"
+      },
+      {
+        "id": "bend",
+        "label": "Soft bend",
+        "at": [
+          -0.55,
+          -0.91,
+          4.13
+        ],
+        "models": [
+          "soft",
+          "pushed",
+          "turned",
+          "crooked",
+          "finished"
+        ],
+        "faces": [
+          "stone"
+        ],
+        "from": "s9",
+        "make": [
+          {
+            "text": "In Edit Mode of the lattice, drag a box over the middle row. Press G, then X, type -1 and press Enter.",
+            "keys": [
+              "G",
+              "X",
+              "-1",
+              "Enter"
+            ],
+            "model": "stiff",
+            "mode": "edit",
+            "active": "lattice",
+            "selectMode": "vertex",
+            "select": [
+              "row_3"
+            ],
+            "view": "front"
+          },
+          {
+            "text": "In Edit Mode of the tower, hold the mouse over an upright edge. Press Ctrl + R, type 7 and press Enter. Then right-click.",
+            "keys": [
+              "Ctrl + R",
+              "7",
+              "Enter",
+              "Right Click"
+            ],
+            "model": "cut",
+            "mode": "edit",
+            "active": "tower",
+            "selectMode": "vertex",
+            "select": [
+              "loops"
+            ],
+            "view": "front"
+          },
+          {
+            "text": "Press Tab. The wall follows the cage.",
+            "keys": [
+              "Tab"
+            ],
+            "model": "soft",
+            "mode": "object",
+            "select": [
+              "tower"
+            ],
+            "view": "front",
+            "main": true
+          }
+        ],
+        "how": "The more loops, the rounder the bend. Seven are enough here: one about every half meter. Interpolation in the tab Data says how the cage works between its points. BSpline is soft, Linear makes a corner at each row.",
+        "key": "Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "step": "s14"
+      },
+      {
+        "id": "roof",
+        "label": "Tipped roof",
+        "at": [
+          0.374,
+          -0.923,
+          6.012
+        ],
+        "models": [
+          "turned",
+          "crooked",
+          "finished"
+        ],
+        "faces": [
+          "roof"
+        ],
+        "from": "s14",
+        "make": [
+          {
+            "text": "In Edit Mode of the lattice, drag a box over the two top rows. Press G, then X, type 1 and press Enter.",
+            "keys": [
+              "G",
+              "X",
+              "1",
+              "Enter"
+            ],
+            "model": "pushed",
+            "mode": "edit",
+            "active": "lattice",
+            "selectMode": "vertex",
+            "select": [
+              "row_4",
+              "row_5"
+            ],
+            "view": "front"
+          },
+          {
+            "text": "Press R, type 20 and press Enter.",
+            "keys": [
+              "R",
+              "20",
+              "Enter"
+            ],
+            "model": "turned",
+            "main": true
+          }
+        ],
+        "how": "The roof is between the third and the fifth row, so both rows must turn. With only the top row, the tip moves and the edge of the roof stays flat.",
+        "key": "R",
+        "menu": "Lattice > Transform > Rotate",
+        "step": "s16"
+      },
+      {
+        "id": "apart",
+        "label": "Cage moved away",
+        "at": [
+          -0.444,
+          -0.865,
+          3.617
+        ],
+        "models": [
+          "aside"
+        ],
+        "faces": [
+          "stone"
+        ],
+        "how": "The modifier looks where the tower is in the cage. When the two move apart, another part of the cage bends it. To keep them together, select the cage, then Shift + click the tower. Press Ctrl + P and choose Object. Now the cage goes wherever the tower goes.",
+        "step": "s18"
+      },
+      {
+        "id": "waist",
+        "label": "Narrow waist",
+        "at": [
+          -0.157,
+          -0.795,
+          1.925
+        ],
+        "models": [
+          "crooked",
+          "finished"
+        ],
+        "faces": [
+          "stone"
+        ],
+        "from": "s14",
+        "make": [
+          {
+            "text": "In Edit Mode of the lattice, move and turn the two top rows.",
+            "keys": [
+              "G",
+              "R"
+            ],
+            "model": "turned",
+            "mode": "edit",
+            "active": "lattice",
+            "selectMode": "vertex",
+            "select": [
+              "row_4",
+              "row_5"
+            ],
+            "view": "front"
+          },
+          {
+            "text": "Drag a box over the second row from below.",
+            "keys": [
+              "Drag"
+            ],
+            "mode": "edit",
+            "active": "lattice",
+            "selectMode": "vertex",
+            "select": [
+              "row_2"
+            ],
+            "view": "front"
+          },
+          {
+            "text": "Press S, type 0.7 and press Enter.",
+            "keys": [
+              "S",
+              "0.7",
+              "Enter"
+            ],
+            "model": "crooked",
+            "main": true
+          }
+        ],
+        "how": "A lattice can do more than bend. A row that gets smaller makes a waist, a larger one a belly. So one crate becomes ten different ones, each with a cage of its own.",
+        "key": "S",
+        "menu": "Lattice > Transform > Scale",
+        "step": "s17"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "You move points of the lattice, and the model stays as it is.",
+        "fix": "It is not bound. Click the model and look in the tab Modifiers. The Lattice panel must be there, with Lattice beside Object. Strength must be 1."
+      },
+      {
+        "problem": "The model jumps to another shape in the moment you bind it.",
+        "fix": "The lattice was bent already. Press Ctrl + Z until all its points are in their old place, or delete it and add a new one. Bind first and bend after that. Don't use Lattice > Make Regular: with more than 2 rows it makes the cage far too large."
+      },
+      {
+        "problem": "The model bends in Object Mode, but in its own Edit Mode it is straight.",
+        "fix": "That is right. In Edit Mode you work on the plain model, which is easier. To see the bend there too, turn on Edit Mode in the title of the Lattice panel, the small square with dots."
+      },
+      {
+        "problem": "Only a part of the model bends, or its end is pulled long.",
+        "fix": "It sticks out of the lattice, or you applied the scale of the lattice. Press Ctrl + Z until all points of the lattice are in their old place. Make the lattice larger in Object Mode and leave its scale as it is. Then bend again."
+      },
+      {
+        "problem": "Only the front of the model bends, and the back stays.",
+        "fix": "You clicked the points one by one and got only those in front. Press Ctrl + Z. Press Numpad 1 and drag a box over the whole row, so that the points behind are in it too."
+      },
+      {
+        "problem": "You deleted the lattice, and the tower is straight again.",
+        "fix": "The bend is in the lattice and not in the model. Press Ctrl + Z. Click the tower, hold the mouse over the Lattice panel and press Ctrl + A to apply it. After that you can delete the lattice."
+      }
+    ],
+    "exercise": "Now build a crooked chimney for the witch's house, without step-by-step help. Start a new Blender file.\n- Chimney is one tall block, about 1 m wide and 3 m high. It stands on the floor, and its scale is 1.\n- It has enough loops to bend softly.\n- A lattice of its own is around it, and Chimney is bound to it.\n- With the points of the lattice you bend it, best to both sides. Its foot stays flat on the floor.\n- Don't apply the Lattice modifier, so that it can be checked.",
+    "exerciseModel": "chimney",
+    "exerciseFromNothing": true,
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "Your model is named Chimney",
+        "name": "Chimney",
+        "mesh": true,
+        "hint": "In Object Mode, click the block and not the lattice. Move the mouse over the viewport, press F2, type Chimney and press Enter."
+      },
+      {
+        "rule": "scale_applied",
+        "label": "Its scale is 1",
+        "name": "Chimney",
+        "hint": "Click the chimney in Object Mode, press Ctrl + A with the mouse over the viewport and choose Scale."
+      },
+      {
+        "rule": "lattice_bound",
+        "label": "It is bound to a lattice",
+        "name": "Chimney",
+        "hint": "Click the chimney. In the tab Modifiers, choose Add Modifier > Deform > Lattice. Beside Object, choose your lattice. Leave Strength at 1 and don't apply the modifier."
+      },
+      {
+        "rule": "lattice_fits",
+        "label": "The lattice is around all of it",
+        "name": "Chimney",
+        "hint": "Click the lattice in Object Mode. In the tab Object, set Scale a little larger than the chimney and Location Z to half of its height. Don't apply the scale of the lattice. Move only points in Edit Mode after that, never the whole lattice."
+      },
+      {
+        "rule": "loops_for_bend",
+        "label": "It has enough loops to bend",
+        "name": "Chimney",
+        "parts": 5,
+        "hint": "Click the chimney and press Tab. Hold the mouse over an upright edge, press Ctrl + R, type 7 and press Enter. Then right-click."
+      },
+      {
+        "rule": "model_bent",
+        "label": "It is clearly bent",
+        "name": "Chimney",
+        "hint": "Click the lattice. In the tab Data, set Resolution W to 4 or more. Press Tab over the viewport, drag a box over one of the middle rows and move it with G, then X. If the points don't move the chimney, it is not bound."
+      },
+      {
+        "rule": "bend_soft",
+        "label": "It has no sharp kink and no squashed place",
+        "name": "Chimney",
+        "hint": "Two rows of the lattice are too far from each other, or one is too small. In Edit Mode of the lattice, move that row back a little, or scale it up."
+      },
+      {
+        "rule": "foot_flat",
+        "label": "Its foot stands flat on the floor",
+        "name": "Chimney",
+        "hint": "The lowest row of the lattice must stay in its place. Press Ctrl + Z until it is back. Turn and scale only the rows above it. The chimney itself must start at the floor: its lowest points are at Z 0."
+      },
+      {
+        "rule": "no_intersecting_faces",
+        "label": "No faces pass through each other",
+        "name": "Chimney",
+        "modifiers": true,
+        "hint": "A row of the lattice went through the one beside it. Press Ctrl + Z until the faces are clean, and move that row less far."
+      },
+      {
+        "rule": "triangles_at_most",
+        "label": "It is light: at most 1000 triangles",
+        "name": "Chimney",
+        "count": 1000,
+        "hint": "7 loops from the floor to the top are enough. Remove a Subdivision Surface modifier or some of the loops."
+      }
+    ],
+    "hints": [
+      "The order is always the same. First the model with its loops, then a lattice that fits around it, then the modifier. Only after that do you move the points.",
+      "Make a tall block from a cube and apply its scale. It needs about 7 loops, one above the other. Add a lattice, a little wider than the block and just as high. Give it 4 rows of points upward. Bind the chimney to it, and then move whole rows of the lattice to the left and to the right.",
+      "Click the gray cube. In the tab Object, set Scale to 0.4, 0.4 and 1.5 and Location Z to 1.5. Press Ctrl + A over the viewport and choose Scale. Press F2 and type Chimney. Press Tab, then Ctrl + R over an upright edge, type 7, press Enter and right-click. Press Tab. Add Lattice > Lattice: Scale 1, 1 and 3, Location Z 1.5, Resolution W 4. Bind it in the tab Modifiers of the chimney. In Edit Mode of the lattice, move the second row by 0.35 on X and the third by -0.45."
+    ],
+    "cards": [
+      {
+        "q": "What is a lattice?",
+        "a": "A cage of points that bends every model bound to it. It never shows in a game or a render."
+      },
+      {
+        "q": "Bind a model to a lattice",
+        "a": "On the model: Add Modifier > Deform > Lattice, then choose the lattice beside Object"
+      },
+      {
+        "q": "What must you do before you bind?",
+        "a": "Fit the lattice around the whole model. After that you move only its points."
+      },
+      {
+        "q": "What does Resolution W of a lattice do?",
+        "a": "It says how many rows of points there are from bottom to top"
+      },
+      {
+        "q": "A model in a lattice stays stiff or breaks. What is missing?",
+        "a": "Loops. A lattice moves only points, so there must be some where it bends."
+      },
+      {
+        "q": "How do you select a whole row of a lattice, the back too?",
+        "a": "Look from the front with Numpad 1 and drag a box over the row"
+      },
+      {
+        "q": "You delete the lattice. What happens to the model?",
+        "a": "It is straight again. Apply the modifier first with Ctrl + A over its panel."
+      },
+      {
+        "q": "What is the quick way to a lattice that fits and is bound?",
+        "a": "Select the model, then Shift + A > Lattice > Lattice Deform Selected"
+      }
+    ]
+  },
+  {
     "id": "13-01-grease-pencil",
     "level": 13,
     "order": 1,

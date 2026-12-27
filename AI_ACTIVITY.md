@@ -749,3 +749,4 @@ Tested:
 - The 3D view now gets ready beside the page, so the page can be used at once and the first animation does not stutter.
 - The owner wants the site online: a push to `main` now deploys it, and the extension sends results to its address.
 - Level 13 has begun: lesson 13-01 teaches drawing with Grease Pencil (an emblem with layers, ink and colors), and lesson 13-02 teaches a drawing that moves (a sword slash in six drawings). The extension checks both, and the lesson page can show the layer list and Draw Mode.
+- Level 11 has begun: lesson 11-01 teaches Solidify (armor from a thin sheet), and lesson 11-02 teaches the Lattice (a straight tower turns crooked). The site and the extension know 13 levels now.

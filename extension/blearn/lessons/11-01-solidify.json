@@ -1,0 +1,567 @@
+{
+  "id": "11-01-solidify",
+  "level": 11,
+  "order": 1,
+  "title": "Solidify: armor from a thin sheet",
+  "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/solidify.html",
+  "why": "Armor, a cape, a leaf and a tin roof are thin, but in a game you still see their edge. Building the inner side by hand is slow, and a change means doing it twice. Solidify makes the second side and the edge from a simple sheet.",
+  "goal": { "model": "wider", "caption": "A shoulder guard of iron, 2 cm thick, made from 8 faces of the fighter's own sleeve." },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The picture here already shows the fighter. You load it in step 2.",
+      "key": "Delete",
+      "menu": "Object > Delete",
+      "model": "fighter",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. It is the fighter of lesson 5-07 in one piece, without bones. Press N again to close the sidebar.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "fighter",
+      "mode": "object",
+      "active": "fighter",
+      "select": ["fighter"]
+    },
+    {
+      "id": "s3",
+      "text": "Armor fits best when you make it from the body itself. Move the mouse over the fighter and press the period key on the numpad. No numpad? Choose View > Frame Selected. Then press Tab for Edit Mode and 3 for face select.",
+      "key": "Tab, 3",
+      "model": "fighter",
+      "mode": "edit",
+      "active": "fighter",
+      "selectMode": "face",
+      "select": []
+    },
+    {
+      "id": "s4",
+      "text": "Look at the arm that comes toward you. On top of its sleeve are two long faces side by side. Click the left one. Press the period key on the numpad again to go there. Then roll the mouse wheel three notches toward you.",
+      "key": "Left Click",
+      "model": "fighter",
+      "mode": "edit",
+      "active": "fighter",
+      "selectMode": "face",
+      "select": ["arm_first"],
+      "closeup": ["arm_first", "arm_five", "arm_back"]
+    },
+    {
+      "id": "s5",
+      "text": "Hold Shift and click five more faces:\n- The other long face beside it.\n- The two small faces above them, on top of the shoulder.\n- The front of the sleeve, at the left.\n- The small face above that, at the front of the shoulder.\nSix faces are orange now.",
+      "key": "Shift + Left Click",
+      "model": "fighter",
+      "mode": "edit",
+      "active": "fighter",
+      "selectMode": "face",
+      "select": ["arm_first", "arm_five"],
+      "closeup": ["arm_first", "arm_five", "arm_back"]
+    },
+    {
+      "id": "s6",
+      "text": "Two faces at the back are still missing. Hold the middle mouse button and drag to the left until you see the back of the arm. Hold Shift and click the back of the sleeve and the small face above it. Now 8 faces cover the shoulder and the upper arm.",
+      "key": "Shift + Left Click",
+      "model": "fighter",
+      "mode": "edit",
+      "active": "fighter",
+      "selectMode": "face",
+      "select": ["arm_first", "arm_five", "arm_back"],
+      "closeup": ["arm_first", "arm_five", "arm_back"],
+      "turn": 100
+    },
+    {
+      "id": "s7",
+      "text": "With the mouse over the viewport, press Shift + D, then Enter. The copy lies in the same place, and it is selected. Now make it iron. In the Properties editor, click the tab Material, the red ball. In the list, click Iron and then the button Assign.",
+      "key": "Shift + D",
+      "menu": "Mesh > Duplicate",
+      "model": "fighter",
+      "mode": "edit",
+      "active": "fighter",
+      "selectMode": "face",
+      "select": ["arm_first", "arm_five", "arm_back"],
+      "closeup": ["arm_first", "arm_five", "arm_back"],
+      "panel": {
+        "tab": "Material",
+        "point": true,
+        "rows": [
+          { "slots": [{ "name": "Cloth", "color": "#A39B8B" }, { "name": "Skin", "color": "#C98A63" }, { "name": "Leather", "color": "#4A2A1E" }, { "name": "Fire", "color": "#F0641E" }, { "name": "Iron", "color": "#6B7078" }], "chosen": 4, "point": "Iron" },
+          { "material": "Iron" },
+          { "buttons": ["Assign", "Select", "Deselect"], "on": [], "point": "Assign" },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s8",
+      "text": "Move the mouse back over the viewport. Press P and choose Selection. The copy becomes an object of its own. Press Tab for Object Mode. Both objects are still selected.",
+      "key": "P",
+      "menu": "Mesh > Separate > Selection",
+      "model": "sheet",
+      "mode": "object",
+      "active": "fighter",
+      "select": ["fighter", "shoulderguard"],
+      "closeup": ["arm_first", "arm_five", "arm_back", "outside", "inside", "rim"]
+    },
+    {
+      "id": "s9",
+      "text": "In the Outliner at the top right, click the new line Fighter.001. Move the mouse over the viewport, press F2, type ShoulderGuard and press Enter. It is only a sheet now, thinner than paper. Iron and cloth lie in exactly the same place, so you may see only one of them, or both flicker.",
+      "key": "F2",
+      "menu": "Edit > Rename Active Item",
+      "model": "sheet",
+      "mode": "object",
+      "active": "shoulderguard",
+      "select": ["shoulderguard"],
+      "closeup": ["arm_first", "arm_five", "arm_back", "outside", "inside", "rim"]
+    },
+    {
+      "id": "s10",
+      "text": "A game shows a sheet only from its front. Its edge has no width, and from inside you look through it. In the Properties editor, click the blue wrench: the tab Modifiers. Click Add Modifier, go to Generate and click Solidify. The sheet has a wall of 1 cm now, but it goes into the arm.",
+      "menu": "Add Modifier > Generate > Solidify",
+      "model": "inward",
+      "mode": "object",
+      "active": "shoulderguard",
+      "select": ["shoulderguard"],
+      "closeup": ["arm_first", "arm_five", "arm_back", "outside", "inside", "rim"],
+      "panel": {
+        "tab": "Modifiers",
+        "point": true,
+        "rows": [
+          { "button": "Add Modifier", "point": true },
+          { "header": "Solidify" },
+          { "label": "Mode", "menu": "Simple" },
+          { "label": "Thickness", "number": "0.01 m" },
+          { "label": "Offset", "number": "-1.0000" },
+          { "name": "Even Thickness", "tick": false },
+          { "label": "Rim", "name": "Fill", "tick": true },
+          { "name": "Only Rim", "tick": false },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s11",
+      "text": "Offset says on which side of your sheet the wall grows. -1 is behind it, 1 is in front of it, and 0 is half and half. Click the middle of the number beside Offset, type 1 and press Enter.\nThen give Thickness 0.02 in the same way. The iron lies on the sleeve now, 2 cm thick.",
+      "menu": "Solidify panel > Offset, Thickness",
+      "model": "thick",
+      "mode": "object",
+      "active": "shoulderguard",
+      "select": ["shoulderguard"],
+      "closeup": ["arm_first", "arm_five", "arm_back", "outside", "inside", "rim"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "button": "Add Modifier" },
+          { "header": "Solidify" },
+          { "label": "Mode", "menu": "Simple" },
+          { "label": "Thickness", "number": "0.02 m", "point": true },
+          { "label": "Offset", "number": "1.0000", "point": true },
+          { "name": "Even Thickness", "tick": false },
+          { "label": "Rim", "name": "Fill", "tick": true },
+          { "name": "Only Rim", "tick": false },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s12",
+      "text": "With the mouse over the viewport, press Numpad 3 to see the lower end from the side. No numpad? Choose View > Viewpoint > Right. The wall is thinner than 2 cm where the top bends down. Tick Even Thickness. The corners move further out, and the wall is close to 2 cm everywhere. Use it for all sharp corners.",
+      "menu": "Solidify panel > Even Thickness",
+      "model": "even",
+      "mode": "object",
+      "active": "shoulderguard",
+      "select": ["shoulderguard"],
+      "closeup": ["arm_first", "arm_five", "arm_back", "outside", "inside", "rim"],
+      "view": "right",
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "button": "Add Modifier" },
+          { "header": "Solidify" },
+          { "label": "Mode", "menu": "Simple" },
+          { "label": "Thickness", "number": "0.02 m" },
+          { "label": "Offset", "number": "1.0000" },
+          { "name": "Even Thickness", "tick": true, "point": true },
+          { "label": "Rim", "name": "Fill", "tick": true },
+          { "name": "Only Rim", "tick": false },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s13",
+      "text": "The rim is the narrow strip that joins the outer side to the inner side. Click the box Fill beside Rim to turn it off. Now you see into the gap between two sheets.",
+      "menu": "Solidify panel > Rim > Fill",
+      "model": "hollow",
+      "mode": "object",
+      "active": "shoulderguard",
+      "select": ["shoulderguard"],
+      "closeup": ["arm_first", "arm_five", "arm_back", "outside", "inside", "rim"],
+      "view": "right",
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "button": "Add Modifier" },
+          { "header": "Solidify" },
+          { "label": "Mode", "menu": "Simple" },
+          { "label": "Thickness", "number": "0.02 m" },
+          { "label": "Offset", "number": "1.0000" },
+          { "name": "Even Thickness", "tick": true },
+          { "label": "Rim", "name": "Fill", "tick": false, "point": true },
+          { "name": "Only Rim", "tick": false },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s14",
+      "text": "Tick Fill again. The wall is closed. Only Rim, below it, makes the strip but leaves the second side out. That saves triangles when nobody can ever look at the inside. Here you can, so leave it off.",
+      "menu": "Solidify panel > Rim > Fill",
+      "model": "even",
+      "mode": "object",
+      "active": "shoulderguard",
+      "select": ["shoulderguard"],
+      "closeup": ["arm_first", "arm_five", "arm_back", "outside", "inside", "rim"],
+      "view": "right",
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "button": "Add Modifier" },
+          { "header": "Solidify" },
+          { "label": "Mode", "menu": "Simple" },
+          { "label": "Thickness", "number": "0.02 m" },
+          { "label": "Offset", "number": "1.0000" },
+          { "name": "Even Thickness", "tick": true },
+          { "label": "Rim", "name": "Fill", "tick": true, "point": true },
+          { "name": "Only Rim", "tick": false },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s15",
+      "text": "Now see what scale does. The guard's origin is still at the feet, so choose Object > Set Origin > Origin to Geometry first. Then move the mouse over the viewport, press S, type 1.5 and press Enter. The wall grows too: it is 3 cm thick, and Thickness still says 0.02 m.",
+      "key": "S",
+      "menu": "Object > Set Origin > Origin to Geometry",
+      "model": "scaled",
+      "mode": "object",
+      "active": "shoulderguard",
+      "select": ["shoulderguard"],
+      "closeup": ["outside", "rim", "arm"],
+      "view": "right",
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "button": "Add Modifier" },
+          { "header": "Solidify" },
+          { "label": "Mode", "menu": "Simple" },
+          { "label": "Thickness", "number": "0.02 m", "point": true },
+          { "label": "Offset", "number": "1.0000" },
+          { "name": "Even Thickness", "tick": true },
+          { "label": "Rim", "name": "Fill", "tick": true },
+          { "name": "Only Rim", "tick": false },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s16",
+      "text": "Press Ctrl + Z to take that back. To make armor wider, change the sheet and not the object. Press Tab, then A. Press S, type 1.1 and press Enter. There is a little air between iron and sleeve, and the wall is still 2 cm thick.",
+      "key": "S",
+      "menu": "Mesh > Transform > Scale",
+      "model": "wider",
+      "mode": "edit",
+      "active": "shoulderguard",
+      "selectMode": "face",
+      "select": ["inside"],
+      "closeup": ["outside", "rim", "arm"],
+      "view": "right"
+    },
+    {
+      "id": "s17",
+      "text": "The wall grows to the side that the faces look to, their normals. Press Alt + N and choose Flip. The faces look into the arm now, so the wall grows inward. When Solidify goes the wrong way although Offset is 1, this is why.",
+      "key": "Alt + N",
+      "menu": "Mesh > Normals > Flip",
+      "model": "flipped",
+      "mode": "edit",
+      "active": "shoulderguard",
+      "selectMode": "face",
+      "select": ["outside"],
+      "closeup": ["outside", "rim", "arm"],
+      "view": "right"
+    },
+    {
+      "id": "s18",
+      "text": "Press Shift + N. Recalculate Outside turns the faces outward again, and the wall is back on the right side. Press Tab for Object Mode.",
+      "key": "Shift + N",
+      "menu": "Mesh > Normals > Recalculate Outside",
+      "model": "wider",
+      "mode": "object",
+      "active": "shoulderguard",
+      "select": ["shoulderguard"],
+      "closeup": ["outside", "rim", "arm"],
+      "view": "right"
+    },
+    {
+      "id": "s19",
+      "text": "When do you apply it? Not yet. While the modifier is there, you can still change the thickness and the sheet. The FBX export builds the wall in by itself (lesson 8-01). Apply it only when you want to work on the wall: bevel its rim, or give the inside its own place on the UV map.",
+      "menu": "The small arrow of the Solidify panel > Apply",
+      "model": "wider",
+      "mode": "object",
+      "active": "shoulderguard",
+      "select": ["shoulderguard"],
+      "closeup": ["arm_first", "arm_five", "arm_back", "outside", "inside", "rim"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "button": "Add Modifier" },
+          { "header": "Solidify", "point": "menu" },
+          { "label": "Mode", "menu": "Simple" },
+          { "label": "Thickness", "number": "0.02 m" },
+          { "label": "Offset", "number": "1.0000" },
+          { "name": "Even Thickness", "tick": true },
+          { "label": "Rim", "name": "Fill", "tick": true },
+          { "name": "Only Rim", "tick": false },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s20",
+      "text": "Choose File > Save As and save it as armor.blend. The fighter wears its first piece of armor. Keep the file open. In Your turn you make the next piece for it.",
+      "key": "Ctrl + S",
+      "menu": "File > Save As",
+      "model": "wider",
+      "mode": "object",
+      "active": "shoulderguard",
+      "select": ["shoulderguard"],
+      "closeup": ["arm_first", "arm_five", "arm_back", "outside", "inside", "rim"]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "sheet",
+      "label": "Faces for the armor",
+      "at": [0.373, -0.034, 1.372],
+      "also": [[0.373, 0.034, 1.372], [0.253, 0, 1.448], [0.336, -0.068, 1.328]],
+      "models": ["fighter"],
+      "faces": ["arm_first", "arm_five", "arm_back"],
+      "how": "The armor starts as a copy of the body, so it follows every bend of it. You can leave out what the armor should not cover. Here the arm is free below, where it lies on the body.",
+      "step": "s5"
+    },
+    {
+      "id": "thin",
+      "label": "Sheet without a thickness",
+      "at": [0.373, -0.034, 1.372],
+      "also": [[0.373, 0.034, 1.372], [0.253, 0, 1.448], [0.336, -0.068, 1.328]],
+      "models": ["sheet", "inward"],
+      "faces": ["outside"],
+      "how": "A face has a front and a back, but no thickness. Game engines draw only the front, so from the inside a sheet is not there at all.",
+      "step": "s9"
+    },
+    {
+      "id": "wall",
+      "label": "Wall of 2 cm",
+      "at": [0.387, -0.034, 1.387], "also": [[0.387, 0.034, 1.387], [0.253, 0, 1.468], [0.336, -0.088, 1.328], [0.235, -0.094, 1.393]],
+      "models": ["thick", "even", "hollow"],
+      "faces": ["outside"],
+      "from": "s9",
+      "make": [
+        { "text": "In the tab Modifiers, choose Add Modifier > Generate > Solidify.", "keys": ["Click"], "model": "inward", "closeup": ["arm_first", "arm_five", "arm_back", "outside", "inside", "rim"] },
+        { "text": "Set Offset to 1 and Thickness to 0.02.", "keys": ["1", "Enter", "0.02", "Enter"], "model": "thick", "main": true }
+      ],
+      "how": "Solidify copies the sheet, moves the copy along the normals and joins both along the edge. Your own mesh stays 8 faces. With Offset 1 it is the inner side, so the armor never cuts into the arm.",
+      "menu": "Add Modifier > Generate > Solidify",
+      "step": "s11"
+    },
+    {
+      "id": "corner",
+      "label": "Even corner",
+      "at": [0.387, -0.082, 1.378],
+      "models": ["even"],
+      "from": "s11",
+      "make": [
+        { "text": "In the Solidify panel, tick Even Thickness.", "keys": ["Click"], "model": "even", "main": true, "closeup": ["arm_first", "arm_five", "arm_back", "outside", "inside", "rim"] }
+      ],
+      "how": "Without it, every point moves by the same way. At a sharp corner that way runs slanted, so the wall gets thinner there: at a right angle only 70% of what you typed. Even Thickness works out how far each point must go.",
+      "menu": "Solidify panel > Even Thickness",
+      "step": "s12"
+    },
+    {
+      "id": "gap",
+      "label": "Open edge",
+      "at": [0.457, 0, 1.316], "also": [[0.415, -0.078, 1.268]],
+      "models": ["hollow"],
+      "how": "Without the rim there are two loose sheets. In a game you look between them and see nothing. The Boolean modifier, a 3D printer and a light behind it have trouble with an open wall too.",
+      "step": "s13"
+    },
+    {
+      "id": "rim",
+      "label": "Rim",
+      "at": [0.457, 0, 1.316], "also": [[0.415, -0.078, 1.268]],
+      "models": ["thick", "even"],
+      "faces": ["rim"],
+      "from": "s13",
+      "make": [
+        { "text": "In the Solidify panel, tick Fill beside Rim.", "keys": ["Click"], "model": "even", "main": true, "closeup": ["arm_first", "arm_five", "arm_back", "outside", "inside", "rim"] }
+      ],
+      "how": "The rim is what makes armor look heavy, because it is the only place where you see how thick it is. For a round, shiny edge, apply the modifier and bevel the rim.",
+      "menu": "Solidify panel > Rim > Fill",
+      "step": "s14"
+    },
+    {
+      "id": "thicker",
+      "label": "Wall of 3 cm",
+      "at": [0.43, -0.05, 1.4],
+      "models": ["scaled"],
+      "faces": ["outside"],
+      "how": "The modifier works in the size that the mesh has without its scale. After that, the scale makes all of it larger, the wall too. With different scales on X, Y and Z the wall is even thicker on one side than on the other. Ctrl + A > Scale puts that right.",
+      "step": "s15"
+    },
+    {
+      "id": "air",
+      "label": "Armor with some air",
+      "at": [0.394, -0.037, 1.388],
+      "models": ["wider"],
+      "faces": ["outside", "rim"],
+      "from": "s14",
+      "make": [
+        { "text": "Click the guard. Press Tab, then A.", "keys": ["Tab", "A"], "mode": "edit", "selectMode": "face", "active": "shoulderguard", "select": ["inside"], "closeup": ["arm_first", "arm_five", "arm_back", "outside", "inside", "rim"] },
+        { "text": "Press S, type 1.1 and press Enter.", "keys": ["S", "1.1", "Enter"], "model": "wider", "main": true }
+      ],
+      "how": "In Edit Mode you change the sheet, and the modifier makes a new wall of 2 cm on it. The air keeps the sleeve from poking through when the arm bends.",
+      "key": "S",
+      "menu": "Mesh > Transform > Scale",
+      "step": "s16"
+    },
+    {
+      "id": "wrong_side",
+      "label": "Wall on the wrong side",
+      "at": [0.381, -0.037, 1.373],
+      "models": ["flipped"],
+      "faces": ["outside"],
+      "how": "Solidify asks only where the faces look. Faces that look inward turn Offset around. If only some of them are wrong, the wall jumps from one side to the other. Shift + N repairs both. If a sheet is so flat that Blender guesses wrong, use Alt + N > Flip.",
+      "key": "Alt + N",
+      "menu": "Mesh > Normals > Flip",
+      "step": "s17"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "You can't see the guard after you added Solidify.",
+      "fix": "It is inside the arm. In the Solidify panel, set Offset to 1. If it is still inside, press Tab, then A, then Shift + N with the mouse over the viewport."
+    },
+    {
+      "problem": "The wall is much thicker or thinner than the number beside Thickness.",
+      "fix": "The object has a scale. Click it, press Ctrl + A with the mouse over the viewport and choose Scale. The wall jumps to the right thickness. If it is too thin now, type a new number."
+    },
+    {
+      "problem": "The guard has the color of the sleeve.",
+      "fix": "It has not got the iron yet. Click the guard, press Tab, then A, with the mouse over the viewport. In the tab Material, click Iron and then Assign. Press Tab again."
+    },
+    {
+      "problem": "There are two walls with a gap between them.",
+      "fix": "The modifier is there twice, or it was applied and added again. In the tab Modifiers, close the second Solidify panel with its X. If you applied one already, press Ctrl + Z until its panel is back."
+    },
+    {
+      "problem": "A piece of the fighter is gone, and it is now in the new object.",
+      "fix": "You pressed P without Shift + D before it. Press Ctrl + Z until the piece is back. Then press Shift + D and Enter, and after that P."
+    },
+    {
+      "problem": "When you press Tab, you are in Edit Mode of the fighter and not of the guard.",
+      "fix": "Tab opens the active object. Press Tab again, click the line of the guard in the Outliner, move the mouse over the viewport and press Tab."
+    }
+  ],
+  "exercise": "Now make a bracer, the armor around a forearm, without step-by-step help. Stay in this file, on the same fighter.\n- Bracer goes all the way around one forearm, the left or the right one.\n- Its wall is 1 to 3 cm thick, and just as thick everywhere.\n- The wall lies on the arm and not in it.\n- It is one wall, and it is closed along its edges.\n- Its scale is 1. The modifier may stay, or you apply it.",
+  "exerciseModel": "bracer",
+  "exerciseContinues": true,
+  "starter": "starter.blend",
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "Your armor is named Bracer",
+      "name": "Bracer",
+      "mesh": true,
+      "hint": "In Object Mode, click its line in the Outliner. Move the mouse over the viewport, press F2, type Bracer and press Enter."
+    },
+    {
+      "rule": "wall_around",
+      "label": "It goes all the way around a forearm",
+      "name": "Bracer",
+      "other": "Fighter",
+      "part": "a forearm",
+      "lines": [[[0.413, 0, 1.264], [0.598, 0, 1.11]], [[-0.413, 0, 1.264], [-0.598, 0, 1.11]]],
+      "hint": "The forearm is the bare skin between the sleeve and the glove. It has 6 long faces. In face select, hold Alt and click the long edge between two of them: all 6 are selected. Copy them with Shift + D and Enter."
+    },
+    {
+      "rule": "scale_applied",
+      "label": "Its scale is 1",
+      "name": "Bracer",
+      "hint": "Click the bracer, press Ctrl + A with the mouse over the viewport and choose Scale. Then look at the thickness again."
+    },
+    {
+      "rule": "wall_single",
+      "label": "It is one wall, not two",
+      "name": "Bracer",
+      "high": 0.03,
+      "hint": "A sheet has no wall yet: choose Add Modifier > Generate > Solidify. For two walls, look in the tab Modifiers: there must be only one Solidify panel. Close the other one with its X. If you applied one before, press Ctrl + Z until its panel is back."
+    },
+    {
+      "rule": "wall_thick",
+      "label": "Its wall is 1 to 3 cm thick",
+      "name": "Bracer",
+      "low": 0.01,
+      "high": 0.03,
+      "hint": "Click the bracer. In the tab Modifiers, choose Add Modifier > Generate > Solidify and set Thickness to a number from 0.01 to 0.03."
+    },
+    {
+      "rule": "wall_even",
+      "label": "The wall is just as thick everywhere",
+      "name": "Bracer",
+      "high": 0.03,
+      "hint": "In the Solidify panel, tick Even Thickness. The arm has sharp corners, and without it the wall is thinner there."
+    },
+    {
+      "rule": "wall_outside",
+      "label": "The wall is outside the arm",
+      "name": "Bracer",
+      "other": "Fighter",
+      "hint": "In the Solidify panel, set Offset to 1. Does it still go into the arm? Click the bracer, press Tab, then A, then Shift + N with the mouse over the viewport."
+    },
+    {
+      "rule": "no_holes",
+      "label": "The wall is closed along its edges",
+      "name": "Bracer",
+      "modifiers": true,
+      "hint": "In the Solidify panel, tick Fill beside Rim and leave Only Rim off."
+    },
+    {
+      "rule": "faces_outward",
+      "label": "All its faces look outward",
+      "name": "Bracer",
+      "modifiers": true,
+      "hint": "Click the bracer, press Tab, then A, and press Shift + N with the mouse over the viewport."
+    },
+    {
+      "rule": "triangles_at_most",
+      "label": "It is light: at most 400 triangles",
+      "name": "Bracer",
+      "count": 400,
+      "hint": "Six faces around the arm are enough. Remove a Subdivision Surface modifier, or start from a cylinder with fewer Vertices."
+    }
+  ],
+  "hints": [
+    "It is the same work as with the shoulder guard: copy faces of the body, make them an object of their own, and give that sheet a wall. Only the faces are others, and they go around the arm in a ring.",
+    "Click the fighter and go to Edit Mode with face select. Select the ring of 6 long faces of bare skin on one forearm. Copy them, give the copy Iron and separate it. Name the new object Bracer and add Solidify. The wall must grow outward and be even in the corners.",
+    "Click the fighter. Press Tab, then 3. Hold Alt and click the long edge between two long faces of the forearm. All 6 are orange. Press Shift + D, then Enter. In the Material tab, click Iron and Assign. Press P and choose Selection, then Tab. Click Fighter.001 in the Outliner, press F2 over the viewport and name it Bracer. Add Modifier > Generate > Solidify: Offset 1, Thickness 0.02, Even Thickness on."
+  ],
+  "cards": [
+    { "q": "What does the Solidify modifier do?", "a": "It gives a thin sheet of faces a real thickness" },
+    { "q": "Solidify: what does Offset do?", "a": "It says on which side of the sheet the wall grows. -1 is behind the faces, 1 is in front of them, 0 is half and half." },
+    { "q": "Solidify: when do you need Even Thickness?", "a": "When the sheet has sharp corners. Without it the wall is thinner there." },
+    { "q": "What is the rim that Solidify makes?", "a": "The strip along the edge that joins the outer side to the inner side" },
+    { "q": "Thickness says 0.02 m, but the wall is 3 cm thick. Why?", "a": "The object has a scale of 1.5. Apply it with Ctrl + A > Scale." },
+    { "q": "The wall grows to the wrong side although Offset is right. Why?", "a": "The faces look the wrong way. Select all in Edit Mode and press Shift + N." },
+    { "q": "Make armor that fits a body", "a": "Copy faces of the body with Shift + D, separate them with P > Selection, then add Solidify" },
+    { "q": "When do you apply Solidify?", "a": "Only when you want to edit the wall itself, such as a bevel on its rim or its own place on the UV map" }
+  ]
+}

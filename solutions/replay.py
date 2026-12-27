@@ -144,12 +144,13 @@ class Replay:
     With `plain` the text also gives the keys without a number, such as Tab, 3 and A. `objects` then maps the objects
     of the build to their names in Blender, and what is selected in Object Mode is compared too. `shape` compares the
     shape in another way: it gets the build, the name of the shape and the object. That is for a model with a cage.
+    `near` is how far a corner may be off, for a build that is rounded to save room.
     """
 
-    def __init__(self, lesson: dict, build: dict | None, leave=(), then=None, plain=False, objects=None, shape=None):
+    def __init__(self, lesson: dict, build: dict | None, leave=(), then=None, plain=False, objects=None, shape=None, near=0.0003):
         self.steps = {step["id"]: step for step in lesson["steps"]}
         self.build, self.leave, self.then, self.seen, self.rows = build, set(leave), then, [], 0
-        self.plain, self.objects, self.shape = plain, objects, shape
+        self.plain, self.objects, self.shape, self.near = plain, objects, shape, near
         if plain:
             # Without a window Blender keeps nothing for Ctrl + Z by itself.
             bpy.ops.ed.undo_push(message="Before")
@@ -236,7 +237,7 @@ class Replay:
             # A circle has no faces. The page draws it as a band of some millimeters.
             made = [part for part in drawn if all(min((Vector(corner) - Vector(point)).length for point in points) < 0.005 for corner in part)]
         made = made if not doubled else list(set(made))
-        if not same(drawn, set(made), once=not doubled) or len(made) != len(set(made)):
+        if not same(drawn, set(made), self.near, once=not doubled) or len(made) != len(set(made)):
             common.fail(f"{name}: the shape {shape} draws {len(drawn)} faces and Blender has {len(made)}\n  only on the page: {sorted(drawn - set(made))[:4]}\n  only in Blender: {sorted(set(made) - drawn)[:4]}")
 
     def compare_selection(self, step, obj):
@@ -262,7 +263,7 @@ class Replay:
         # What is folded has no area or no length, and nothing of it shows.
         least = {"face": 3, "edge": 2, "vertex": 1}[kind]
         shown = {part for part in shown if len(part) >= least}
-        if not same(shown, picked):
+        if not same(shown, picked, self.near):
             common.fail(f"{name}: the page shows {len(shown)} selected {kind} parts and Blender has {len(picked)}\n  only on the page: {sorted(shown - picked)[:4]}\n  only in Blender: {sorted(picked - shown)[:4]}")
 
     def all_after(self, first: int):

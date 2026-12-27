@@ -547,6 +547,23 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - The Timelines of 13-02 are read from the scene of each step (`timeline_now` in the solution script), and the script fails if the lesson shows another one.
 - The film rules (`pencil_frames`, `pencil_timing`, `pencil_grows`, `pencil_gone`, `pencil_thickness`, `pencil_at`) go through the keyframes of all layers. A copied drawing counts only after a change, and a drawing holds until the next keyframe or the end of the scene.
 
+## A wall from a sheet: 11-01
+
+`modifier_rules.py` holds the rules of level 11. Those of this lesson measure the wall that is shown, in the world: a line goes from each face into the wall and comes out on its other side. So the modifier may stay, be applied or never have been there.
+
+- `wall_thick` takes the length that half of the wall lies below. A solid block is too thick, and an open sheet that finds its own far side counts as a sheet.
+- `wall_even` compares the thinnest tenth with the thickest. Lines from the rim run along the wall, so all that are longer than 2.2 walls are left out.
+- `wall_outside` asks how deep the middles of the faces are in the body. Whether a place is inside is the vote of three lines, because one can run exactly along an edge.
+- `wall_around` looks from the middle line of a forearm in 12 directions at 3 places.
+- In build.json each side of the wall has points of its own, so the rim folds away and the wall gets as thin as a sheet. The build is rounded to a millimeter, and to a centimeter at the legs and the hair. So `Replay` compares it with `near=0.0012`.
+
+## A model in a lattice: 11-02
+
+- The viewer has no lattice. `cage_mesh` in the solution draws it as a box of wires, with the points of each row in `vertexGroups`. A shape with fewer rows has the others folded onto its top, as the tower has its loops folded onto the edge of the wall. The goal has no cage, because the goal also shows as a ghost in every step.
+- `lattice_fits` compares the mesh with the lattice in its old shape, `point.co`. While the lattice is in Edit Mode, Blender gives any number there, so the rule takes the cube of 1 m that every lattice is at first. `co_deform` is as old as the last Tab, so all other rules look at what is shown.
+- `model_bent`, `bend_soft` and `foot_flat` cut the shown model at 9 heights. The middles of the cuts are the line that must bend.
+- Lattice > Make Regular puts the points 1 unit apart. With 5 rows and a scale of 8 the cage is 32 m high, so no text sends people there.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
@@ -630,7 +647,7 @@ A paint can also be a picture laid on the model with a UV map:
 - `steps[].download` is the name of a `.png`, of a `.cs` script for Unity or of a `.blend` with a part to append, in `lessons/assets/<id>/`. The step then has a button that saves the file, and the sync copies it to the site.
 - `steps[].outliner` is the list at the top right of the Blender window when the step is done, for a step that is about it. Each line has a `name`, a `kind` and a `depth`, and may be `selected`, `active`, `folded` or `hidden` (`"eye"` or `"tick"`). `point` puts a blue ring round what the learner uses: the `name`, the `arrow`, the `eye` or the `tick`. `Outliner.tsx` draws it under the text. `outliner_rows()` in `common.py` reads the lines from Blender, and `assert_outliner` proves that those of a step are the same. Which lines are folded is kept in the window, so `folded` comes from the step and is not proven.
 - `steps[].panel` is one tab of the Properties editor when the step is done, for a step that sets something in it. `PropertiesPanel.tsx` draws it under the text. For Unity's Inspector, see Into Unity: level 8. With the tab `Export FBX` it is the right side of the export window, and the caption says so.
-  - `tab` is the name that Blender shows when the mouse is over the tab: `Modifiers`, `Bone Constraints`, `Bone`, `Data`, `Material`, `Output`, `Render`, `World` or `Object`. The picture of `Data` changes with the active object, so there `kind` says which: `camera`, `light`, `armature` or `mesh`. `point: true` rings the tab itself. `before: true` is for a button that is gone after the click, such as Apply, New or the number of users: the panel is then as it was before the step.
+  - `tab` is the name that Blender shows when the mouse is over the tab: `Modifiers`, `Bone Constraints`, `Bone`, `Data`, `Material`, `Output`, `Render`, `World` or `Object`. The picture of `Data` changes with the active object, so there `kind` says which, such as `camera`, `armature`, `mesh` or `lattice`. `point: true` rings the tab itself. `before: true` is for a button that is gone after the click, such as Apply, New or the number of users: the panel is then as it was before the step.
   - Each of `rows` is a panel's title (`header`, with `closed`, a box as `tick`, and `inside` for a panel in a panel), a `button`, or a control: `number`, `tick`, `buttons` with those that are `on`, `menu`, `object`, `bone`, `color` (a hex color) or `node` (the name of the node that is connected to an input). `label` stands left of the control. `name` stands behind a box or before a number, as Min does in Limit Rotation.
   - `{ "more": true }` stands wherever Blender has rows that the picture leaves out. `point` on a row rings its control, or one button by its name. On the title of a modifier it is `"menu"` (the arrow with Apply) or `"cage"` (On Cage), and on any title of Blender `"arrow"`, for a step that opens the panel. A list of these gives a ring to each.
   - The tab `Object` can have the row of an `action`, with `shield` for Fake User, and the row of its `slot`. An empty `action` shows the button New. `point` is `"list"`, `"name"`, `"shield"` or `"X"`. An `item` under it is a line of the open list, as Blender writes it: F is for Fake User, 0 for no user. Blender opens that list over the panel, and the page puts it between the rows.
