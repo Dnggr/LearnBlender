@@ -917,6 +917,7 @@ WITH_A_PLACE = {
     "shaded", "bones_used", "stands_in_arena",
     "pencil_object", "pencil_layers", "pencil_lines", "pencil_fills", "pencil_fill_inside", "pencil_flat", "pencil_over",
     "pencil_frames", "pencil_timing", "pencil_grows", "pencil_gone", "pencil_thickness", "pencil_at",
+    "lineart_from", "lineart_draws", "lineart_kinds", "lineart_width", "lineart_ink",
 }  # fmt: skip
 # What such a rule says when the thing that it is about is not there, so that there is nothing to select.
 NOTHING_THERE = (

@@ -304,6 +304,100 @@ class PencilRuleTests(unittest.TestCase):
         bpy.context.view_layer.update()
         self.bad("in or behind the post", "pencil_at", other="Post", reach=0.3)
 
+    def lined(self, **settings):
+        """A cube before the camera with a Line Art drawing, and a ball without one."""
+        for name, make, x in (("Box", bpy.ops.mesh.primitive_cube_add, 0), ("Ball", bpy.ops.mesh.primitive_uv_sphere_add, 3)):
+            make(location=(x, 0, 0))
+            bpy.context.object.name = name
+        camera = bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera"))
+        camera.location, camera.rotation_euler = (0, -10, 0), (math.radians(90), 0, 0)
+        bpy.context.scene.collection.objects.link(camera)
+        bpy.context.scene.camera = camera
+        bpy.context.view_layer.objects.active = bpy.data.objects["Box"]
+        bpy.ops.object.grease_pencil_add(type="LINEART_OBJECT")
+        obj = bpy.context.object
+        obj.name = "Emblem"
+        for name, value in settings.items():
+            setattr(obj.modifiers[0], name, value)
+        bpy.context.view_layer.update()
+        return obj, obj.modifiers[0]
+
+    def test_what_gets_lines(self):
+        drawing()
+        self.bad("no Line Art modifier", "lineart_from", of=["Box"])
+        bpy.data.objects.remove(bpy.data.objects["Emblem"])
+        obj, art = self.lined()
+        box = {"of": ["Box"], "without": ["Ball"]}
+        self.good("lineart_from", **box)
+        self.bad('no lines for "Ball", but for "Box"', "lineart_from", of=["Ball"])
+        self.bad('no "Cone" in this scene', "lineart_from", of=["Cone"])
+        art.source_object = None
+        self.bad("field Object", "lineart_from", **box)
+        art.source_type = "SCENE"
+        self.bad('also makes lines for "Ball"', "lineart_from", **box)
+        art.source_type = "COLLECTION"
+        self.bad("field Collection", "lineart_from", **box)
+        held = bpy.data.collections.new("Held")
+        bpy.context.scene.collection.children.link(held)
+        held.objects.link(bpy.data.objects["Ball"])
+        art.source_collection = held
+        self.bad('also makes lines for "Ball"', "lineart_from", **box)
+        art.use_invert_collection = True
+        self.good("lineart_from", **box)
+        art.show_render = False
+        self.bad("turned off", "lineart_from", **box)
+
+    def test_the_camera_sees_the_lines(self):
+        obj, art = self.lined()
+        self.good("lineart_draws")
+        art.use_contour = art.use_crease = art.use_intersection = False
+        bpy.context.view_layer.update()
+        self.bad("makes no lines", "lineart_draws")
+        self.bad("First the camera", "lineart_width", share=[0.001, 0.9])
+        art.use_contour = True
+        art.target_layer = ""
+        self.bad("field Layer", "lineart_draws")
+        art.target_layer = "Layer"
+        kept_material, art.target_material = art.target_material, None
+        self.bad("field Material", "lineart_draws")
+        self.bad("field Material", "lineart_ink")
+        art.target_material = kept_material
+        bpy.context.scene.camera = None
+        self.bad("no active camera", "lineart_draws")
+        self.bad("First the camera", "lineart_width", share=[0.001, 0.9])
+
+    def test_the_kinds_of_lines(self):
+        obj, art = self.lined()
+        self.good("lineart_kinds", kinds=["contour", "crease"])
+        self.bad("Material Borders is not ticked", "lineart_kinds", kinds=["contour", "material"])
+        self.bad("Crease is still ticked", "lineart_kinds", kinds=[], without=["crease"])
+        bpy.ops.object.modifier_copy(modifier=art.name)
+        obj.modifiers[1].use_material, obj.modifiers[0].use_crease = True, False
+        self.good("lineart_kinds", kinds=["contour", "crease", "material"])
+        self.bad("Lineart.001", "lineart_kinds", kinds=[], without=["crease"])
+
+    def test_the_width_on_the_picture(self):
+        # A line of 0.1 m, 9 m away: a camera of 50 mm sees 36 / 50 * 9 * 1080 / 1920 = 3.645 m there from top to bottom.
+        _obj, art = self.lined(radius=0.1, use_crease=False)
+        share = 0.1 / 3.645
+        self.good("lineart_width", share=[share * 0.8, share * 1.05])
+        self.bad("Set a lower Line Radius", "lineart_width", share=[0.001, share * 0.8])
+        self.bad("Set a higher Line Radius", "lineart_width", share=[share * 1.05, 0.5])
+        bpy.context.scene.camera.data.lens = 70
+        bpy.context.view_layer.update()
+        self.good("lineart_width", share=[share * 1.2, share * 1.5])
+        camera = bpy.context.scene.camera
+        camera.data.type, camera.data.ortho_scale = "ORTHO", 16
+        bpy.context.view_layer.update()
+        self.good("lineart_width", share=[0.1 / 9 * 0.95, 0.1 / 9 * 1.05])
+
+    def test_the_ink(self):
+        obj, art = self.lined()
+        self.bad("are black", "lineart_ink")
+        for color, words in (((0.07, 0.04, 0.03, 1), None), ((0.02, 0.05, 0.2, 1), None), ((0.7, 0.6, 0.5, 1), "so light")):
+            art.target_material.grease_pencil.color = color
+            self.bad(words, "lineart_ink") if words else self.good("lineart_ink")
+
     def test_advice_stays_for_a_drawing(self):
         check = {"rule": "pencil_lines", "layer": "Ink", "at_least": 1, "low": 0.02, "high": 0.08, "label": "Lines", "hint": "Draw."}
         drawing()

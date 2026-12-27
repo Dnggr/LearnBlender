@@ -93,6 +93,22 @@ DRAWN_IN_C = {
         lambda out, mod: out.prop(mod, "use_custom_curve", text="Custom Curve"),
         lambda out, mod: out._add(None, other="curve"),
     ),
+    # As it is with Edge Types open. The field shows a radius with two places, and the silhouette and the angle are left out.
+    "LINEART": (
+        lambda out, mod: out.prop(mod, "use_cache") if mod != next(one for one in mod.id_data.modifiers if one.type == "LINEART") else None,
+        lambda out, mod: out.prop(mod, "source_type"),
+        lambda out, mod: out.prop(mod, f"source_{mod.source_type.lower()}") if mod.source_type != "SCENE" else None,
+        lambda out, mod: out._add(None, other="Layer and Material"),
+        lambda out, mod: out._add("Line Radius", number=f"{mod.radius:.2f}"),
+        lambda out, mod: out._add(None, other="Opacity and Fill Strokes"),
+        lambda out, mod: out.header("Edge Types", inside=True),
+        lambda out, mod: out._add(None, other="Illumination Filtering"),
+        lambda out, mod: out.prop(mod, "use_contour", text="Contour"),
+        lambda out, mod: out.prop(mod, "use_crease", text="Crease"),
+        lambda out, mod: out.prop(mod, "use_intersection", text="Intersections"),
+        lambda out, mod: out.prop(mod, "use_material", text="Material Borders"),
+        lambda out, mod: out._add(None, other="more kinds and closed panels"),
+    ),
 }
 # The panels inside Principled BSDF, each with its first input. All start closed. Python can't read them, so they are copied
 # from node_shader_bsdf_principled.cc.
@@ -197,6 +213,8 @@ class Layout:
         prop = owner.bl_rna.properties[name]
         value = not getattr(owner, name) if invert_checkbox else getattr(owner, name)
         label = prop.name if text is None else text
+        if expand and prop.type == "ENUM" and isinstance(owner, bpy.types.View3DShading):
+            label = None  # the panels of Workbench have no labels on the left. Seen in the window of 5.2.6
         if icon_only or (icon != "NONE" and not label):
             return  # only a small icon at the end of a row
         if index >= 0 and getattr(prop, "is_array", False):
@@ -443,7 +461,9 @@ def _modifiers(obj, rows):
     del rows[1:]  # Add Modifier. What comes under it is drawn in C++.
     for modifier in obj.modifiers:
         layout = Layout(rows)
-        layout.header(modifier.name)
+        layout.header(modifier.name, closed=not modifier.show_expanded)
+        if not modifier.show_expanded:
+            continue
         if modifier.type == "NODES":
             _inputs(layout, modifier)
         elif modifier.type in DRAWN_IN_C:
