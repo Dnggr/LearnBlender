@@ -80,7 +80,7 @@ For the owner to decide:
 
 Background mode cannot show these. Each takes a few minutes.
 
-Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and all 63 lessons, up to the export to Unity. Most lessons that had been corrected were then played a second time with the final texts. All their exercises pass. What did not match was corrected.
+Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and the lessons of levels 1 to 9, up to the export to Unity. Level 10 followed on 2026-12-27. Most lessons that had been corrected were then played a second time with the final texts. All their exercises pass. What did not match was corrected.
 
 Left there:
 
@@ -90,7 +90,7 @@ Left there:
 - [ ] A PC with a graphics card: choosing it in the Preferences, and GPU Compute (4-03)
 - [ ] The checks of 5-02 to 5-07 are kind on purpose: a cactus with long spikes and a small difference between left and right pass. The exercises do not forbid them. Look whether that is too kind
 
-Everything in Unity: level 8, steps 19 to 22 of lesson 9-07, the end of 9-08, steps 18 to 21 of 10-05, steps 12 to 20 of 10-07, and step 13 of 10-08. No Unity was available here, so these screens come from its manual:
+Everything in Unity: level 8, steps 19 to 22 of lesson 9-07, the end of 9-08, steps 18 to 21 of 10-05, steps 12 to 20 of 10-07, and step 14 of 10-08. No Unity was available here, so these screens come from its manual:
 
 Lesson 10-05, painted materials:
 
