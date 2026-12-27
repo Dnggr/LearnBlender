@@ -163,20 +163,22 @@ export interface PanelRow {
   chosen?: true | number;
   /** the material of the chosen slot; empty when it has none, and then Blender has the button New */
   material?: string;
-  /** with `material`: how many use it, when it is more than one */
+  /** the texture of a modifier, in the same way */
+  texture?: string;
+  /** with `material` and `texture`: how many use it, when it is more than one */
   users?: number;
   /** a field with a color, as a Hex code */
   color?: string;
   /** the node that an input of a material is connected to */
   node?: string;
-  /** what the learner uses in the step, or a list of that: the control of the row, or the name of one of its `buttons`; in a title "arrow", and in that of a modifier "menu" or "cage", its On Cage button; in an action "list", "name", "shield" or "X"; behind a menu "plus"; in `slots` "plus", "minus" or a name; in `layers` also "up", "down" and "the eye of Sketch"; in a `material` "name", "users" or "New"; before a color or a node "dot" */
+  /** what the learner uses in the step, or a list of that: the control of the row, or the name of one of its `buttons`; in a title "arrow", and in that of a modifier "menu", "cage", its On Cage button, or "dots", what it is dragged by; in an action "list", "name", "shield" or "X"; behind a menu "plus"; in `slots` "plus", "minus" or a name; in `layers` also "up", "down" and "the eye of Sketch"; in a `material` or a `texture` "name", "users" or "New"; before a color or a node "dot" */
   point?: true | string | string[];
 }
 
 /** One tab of the Properties editor, the settings at the right side of an export window, or Unity's Inspector. */
 export interface PanelPicture {
   /** as Blender calls it when the mouse is over it, the name of the button that exports, or "Inspector" */
-  tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output" | "Inspector" | "Render" | "World" | "Object" | "Export FBX" | "Material" | "Physics" | "Scene";
+  tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output" | "Inspector" | "Render" | "World" | "Object" | "Export FBX" | "Material" | "Physics" | "Scene" | "Texture";
   /** what the Inspector is about, as its top line says it */
   of?: string;
   /** for the Data tab: what the active object is, which gives the tab its picture */

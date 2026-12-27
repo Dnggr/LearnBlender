@@ -57,7 +57,7 @@ export const MODIFIER_GROUPS: ModifierGroup[] = [
       taught("Subdivision Surface", "Makes a coarse model round and smooth", "2-09", "subsurf smooth"),
       other("Triangulate", "Turns all faces into triangles, as a game does", "modeling/modifiers/generate/triangulate"),
       other("Weld", "Joins points that lie close together", "modeling/modifiers/generate/weld", "merge by distance"),
-      other("Wireframe", "Turns each edge into a bar: a cage or a grille", "modeling/modifiers/generate/wireframe", "cage grid"),
+      taught("Wireframe", "Turns each edge into a bar: a cage or a grille", "11-05", "cage grid"),
     ],
   },
   {
@@ -68,7 +68,7 @@ export const MODIFIER_GROUPS: ModifierGroup[] = [
       taught("Armature", "Lets bones move the mesh. Ctrl + P adds it for you", "6-02", "rig bones skeleton"),
       other("Cast", "Pushes a shape toward a ball, a cylinder or a cube", "modeling/modifiers/deform/cast", "sphere"),
       other("Curve", "Bends a model along a curve: a road, a snake or a rail", "modeling/modifiers/deform/curve", "path road"),
-      other("Displace", "Moves points in and out by a texture: a rough rock or a hilly ground", "modeling/modifiers/deform/displace", "rock noise height"),
+      taught("Displace", "Moves points in and out by a texture: a rough rock or a hilly ground", "11-05", "rock noise height"),
       other("Hook", "Ties some points to another object, which pulls them along", "modeling/modifiers/deform/hooks"),
       other("Laplacian Deform", "You move a few points, and the rest follows without losing its detail", "modeling/modifiers/deform/laplacian_deform"),
       taught("Lattice", "Bends a whole model with a few points of a cage", "11-02", "cage bend"),

@@ -101,6 +101,26 @@ DRAWN_IN_C = {
         lambda out, mod: out.prop(mod, "vertex_group_factor"),
         lambda out, mod: out.label(text="Face Count"),
     ),
+    # Displace and Wireframe are read from the window of 5.2.6.
+    "DISPLACE": (
+        lambda out, mod: out.template_ID(mod, "texture"),
+        lambda out, mod: out.prop(mod, "texture_coords", text="Coordinates"),
+        lambda out, mod: out.prop(mod, "texture_coords_object", text="Object") if mod.texture_coords == "OBJECT" else None,
+        lambda out, mod: out.prop(mod, "direction"),
+        lambda out, mod: out.prop(mod, "strength"),
+        lambda out, mod: out.prop(mod, "mid_level"),
+        lambda out, mod: out.prop(mod, "vertex_group"),
+    ),
+    "WIREFRAME": (
+        lambda out, mod: out.prop(mod, "thickness"),
+        lambda out, mod: out.prop(mod, "offset"),
+        lambda out, mod: out.prop(mod, "use_boundary", text="Boundary"),
+        lambda out, mod: out.prop(mod, "use_replace", text="Replace Original"),
+        lambda out, mod: out.ticks("Thickness", mod, use_even_offset="Even", use_relative_offset="Relative"),
+        lambda out, mod: out.ticked_number("Crease Edges", mod, "use_crease", "crease_weight"),
+        lambda out, mod: out.prop(mod, "material_offset", text="Material Offset"),
+        lambda out, mod: out.header("Vertex Group", inside=True, closed=True),
+    ),
     "ARMATURE": (
         lambda out, mod: out.prop(mod, "object"),
         lambda out, mod: out.prop(mod, "vertex_group"),
@@ -383,6 +403,11 @@ class Layout:
         It is a button with a list, the name, the number of users when there is more than one, the shield, New as a small sign
         for a copy, and X. Without a material it is the button with the list, and New.
         """
+        if name == "texture":  # of a modifier, with the same parts
+            texture = owner.texture
+            users = texture.users - texture.use_fake_user if texture else 0
+            self.rows.append({"texture": texture.name if texture else "", **({"users": users} if users > 1 else {})})
+            return
         if name != "active_material":
             self._add(None, other="template_ID")
             return
@@ -397,6 +422,10 @@ class Layout:
         """A panel that a script makes in its own layout. Its title comes later, so `_unfolded` works out whether its rows show."""
         self.rows.append({"title": [], "body": [], "default_closed": default_closed})
         return Layout(self.rows[-1]["title"]), Layout(self.rows[-1]["body"])
+
+    def template_texture_user(self):
+        """What the texture is for, as `template_texture_user` in buttons_texture.cc draws it: a menu with the name of the modifier."""
+        self._add(None, menu=bpy.context.object.modifiers.active.name)
 
     def template_action(self, owner, **_operators):
         """The action of an object, as `template_ID` in interface_template_id.cc draws it for `template_action`.
@@ -618,7 +647,7 @@ def _scripted(tab, open_panels, rows):
     bones = data.edit_bones if obj and obj.type == "ARMATURE" and obj.mode == "EDIT" else None
     seen = _Seen(
         scene=scene,
-        space_data=SimpleNamespace(type="PROPERTIES", use_pin_id=False),
+        space_data=SimpleNamespace(type="PROPERTIES", use_pin_id=False, pin_id=None),
         view_layer=bpy.context.view_layer,
         workspace=bpy.context.workspace,
         preferences=bpy.context.preferences,
@@ -642,6 +671,9 @@ def _scripted(tab, open_panels, rows):
         fluid=next((modifier for modifier in obj.modifiers if modifier.type == "FLUID"), None) if obj else None,
         grease_pencil=data if obj and obj.type == "GREASEPENCIL" else None,
     )
+    displaced = obj.modifiers.active if obj and obj.modifiers and obj.modifiers.active.type == "DISPLACE" else None
+    if displaced:
+        seen.texture, seen.texture_user, seen.texture_user_property = displaced.texture, displaced, displaced.bl_rna.properties["texture"]
     seen.path_resolve = lambda path: getattr(seen, path)  # how Custom Properties finds what it is about
     panels = sorted((panel for panel in bpy.types.Panel.__subclasses__() if getattr(panel, "bl_space_type", "") == "PROPERTIES"), key=_place)
 
@@ -669,6 +701,10 @@ def _scripted(tab, open_panels, rows):
                 add(panel.__name__, True)
 
     add("", False)
+    for row in rows:
+        # A word at the left of a split is the label of what comes after it, as Type in the Texture tab.
+        if row.keys() == {"other", "menu"}:
+            row["label"] = row.pop("other")
 
 
 def rows_of(tab: str, open_panels=(), settings=None) -> list[dict]:

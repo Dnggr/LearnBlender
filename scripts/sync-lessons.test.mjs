@@ -980,6 +980,8 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
   const slots = { slots: [{ name: "Wood", color: "#8A5A2B" }, { name: "" }], chosen: 1, point: "plus" };
   sync({ tab: "Material", point: true, rows: [slots, { material: "" }] });
   sync({ tab: "Material", rows: [{ slots: [] }, { material: "", point: "New" }] });
+  sync({ tab: "Modifiers", rows: [{ header: "Displace", point: "dots" }, { texture: "Texture", users: 2, point: "users" }] });
+  sync({ tab: "Texture", rows: [{ texture: "", point: "New" }] });
   sync({ tab: "Material", rows: [{ ...slots, point: "Wood" }, { material: "Wood", users: 2, point: "users" }, { label: "Base Color", color: "#8A5A2B", point: "dot" }, { label: "Base Color", node: "Image Texture", point: true }] });
   sync({ tab: "Data", kind: "mesh", point: true, rows: [{ header: "Vertex Groups" }, { more: true }] });
   const layers = { layers: [{ name: "Ink" }, { name: "Sketch", hidden: true }], chosen: 0, point: "plus" };
@@ -1000,7 +1002,7 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [change(3, { name: "Clipping", tick: "yes" }), /rows\[3\]\.tick must be true or false/],
     [change(1, { label: "Axis", buttons: ["X", "Y"], on: ["Z"] }), /rows\[1\] needs a list of buttons, and a list of those that are on/],
     [change(1, { label: "Axis", buttons: ["X", "Y"], on: [], point: "Z" }), /rows\[1\]\.point must be one of: true, X, Y/],
-    [change(0, { header: "Mirror", point: true }), /rows\[0\]\.point must be one of: menu, cage, arrow/],
+    [change(0, { header: "Mirror", point: true }), /rows\[0\]\.point must be one of: menu, cage, dots, arrow/],
     [change(6, { header: "Data", inside: true, point: "menu" }), /rows\[6\]\.point must be one of: arrow/],
     [{ tab: "Data", rows: [{ header: "Lens", tick: true, point: true }] }, /panel\.kind must be one of: camera, light, armature, mesh/],
     [{ tab: "World", kind: "light", rows: [{ label: "Strength", number: "0.000", point: true }] }, /and only the Data tab has it/],
@@ -1019,6 +1021,8 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [{ tab: "Material", rows: [{ ...slots, point: "Iron" }] }, /rows\[0\]\.point must be one of: plus, minus, Wood/],
     [{ tab: "Material", rows: [{ material: "Wood", point: "New" }] }, /rows\[0\]\.point must be one of: name/],
     [{ tab: "Material", rows: [{ material: "Wood", users: 1, point: "name" }] }, /rows\[0\]\.users must be a whole number above 1/],
+    [{ tab: "Texture", rows: [{ texture: "", point: "name" }] }, /rows\[0\]\.point must be one of: New/],
+    [{ tab: "Object", rows: [{ texture: "Texture", point: "name" }] }, /rows\[0\]/],
     [{ tab: "Material", rows: [{ label: "Base Color", color: "red", point: true }] }, /rows\[0\]\.color must be a color/],
     [{ tab: "Material", rows: [{ label: "Base Color", node: "", point: true }] }, /rows\[0\]\.node must be non-empty text/],
     [drawing({ chosen: 2 }), /rows\[1\]\.chosen must be the place of one of the layers/],

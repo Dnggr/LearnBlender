@@ -1,0 +1,713 @@
+{
+  "id": "11-05-displace-and-wireframe",
+  "level": 11,
+  "order": 5,
+  "title": "Displace and Wireframe: a rock and a cage",
+  "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/deform/displace.html",
+  "why": "A game world needs many rocks, and players notice when all of them are the same. Displace makes a rough rock from a plain ball, and a copy of it becomes another rock by itself. Wireframe turns the edges of a plain shape into iron bars, for a cage, a grille or a gate.",
+  "goal": {"model": "goal", "caption": "Two rocks from one ball, and a cage from a cylinder with 8 sides."},
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. The picture here already shows the two shapes. You load them in step 2.",
+      "key": "Delete",
+      "menu": "Object > Delete",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. You get a ball, an Ico Sphere with only 20 faces, and a cylinder with 8 sides. Press N again to close the sidebar.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "start",
+      "mode": "object",
+      "active": "cage",
+      "select": ["cage", "rock"]
+    },
+    {
+      "id": "s3",
+      "text": "Click the ball. Press the period key on the numpad to bring it close. No numpad? Choose View > Frame Selected. Then roll the mouse wheel three notches toward you, because the ball will grow.",
+      "key": "Numpad .",
+      "menu": "View > Frame Selected",
+      "model": "start",
+      "mode": "object",
+      "active": "rock",
+      "select": ["rock"]
+    },
+    {
+      "id": "s4",
+      "text": "In the Properties editor, click the blue wrench, the tab Modifiers. Choose Add Modifier > Deform > Displace. The ball gets larger. Displace moves each point straight out of the surface. There is no texture yet, so all points move equally far.",
+      "menu": "Add Modifier > Deform > Displace",
+      "model": "grown",
+      "mode": "object",
+      "active": "rock",
+      "select": ["rock"],
+      "panel": {
+        "tab": "Modifiers", "point": true,
+        "rows": [
+          {"button": "Add Modifier", "point": true},
+          {"header": "Displace"},
+          {"texture": ""},
+          {"label": "Coordinates", "menu": "Local"},
+          {"label": "Direction", "menu": "Normal"},
+          {"label": "Strength", "number": "1.000"},
+          {"label": "Midlevel", "number": "0.500"},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "text": "A texture tells each point how far to go. In the Displace panel, press New. Now the ball is small, because the new texture is still empty, and that counts as black. White pushes a point out, black pulls it in, and middle gray leaves it where it is.",
+      "menu": "Displace panel > New",
+      "model": "shrunk",
+      "mode": "object",
+      "active": "rock",
+      "select": ["rock"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier"},
+          {"header": "Displace"},
+          {"texture": "Texture", "point": "name"},
+          {"label": "Coordinates", "menu": "Local"},
+          {"label": "Direction", "menu": "Normal"},
+          {"label": "Strength", "number": "1.000"},
+          {"label": "Midlevel", "number": "0.500"},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s6",
+      "text": "Click the lowest tab, a red checkerboard. That is the tab Texture. At Type, choose Clouds. Preview shows soft dark and light spots. The ball only gets a little crooked. It has 12 points, and a texture can move nothing but points.",
+      "menu": "Texture tab > Type",
+      "model": "crooked",
+      "mode": "object",
+      "active": "rock",
+      "select": ["rock"],
+      "panel": {
+        "tab": "Texture", "point": true,
+        "rows": [
+          {"menu": "Displace"},
+          {"texture": "Texture"},
+          {"label": "Type", "menu": "Clouds", "point": true},
+          {"more": true},
+          {"header": "Clouds"},
+          {"more": true},
+          {"label": "Size", "number": "0.25"},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s7",
+      "text": "The ball needs more points. Click the tab Modifiers. Choose Add Modifier > Generate > Subdivision Surface.\n- Click Simple. It cuts each face into smaller ones and keeps the form.\n- At Levels Viewport, type 2 and press Enter.\nNow the ball looks as before. The new points come too late.",
+      "menu": "Add Modifier > Generate > Subdivision Surface",
+      "model": "crooked",
+      "mode": "object",
+      "active": "rock",
+      "select": ["rock"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier"},
+          {"header": "Displace"},
+          {"more": true},
+          {"header": "Subdivision"},
+          {"buttons": ["Catmull-Clark", "Simple"], "on": ["Simple"], "point": "Simple"},
+          {"label": "Levels Viewport", "number": "2", "point": true},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s8",
+      "text": "Blender works from the top panel to the lowest one (lesson 11-03). Hold the mouse on the dots at the top right of the Subdivision panel and drag it above the Displace panel. Now the ball is cut first, and then the texture moves 242 points.",
+      "menu": "Subdivision panel > the dots at its top right",
+      "model": "star",
+      "mode": "object",
+      "active": "rock",
+      "select": ["rock"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier"},
+          {"header": "Subdivision", "point": "dots"},
+          {"buttons": ["Catmull-Clark", "Simple"], "on": ["Simple"]},
+          {"label": "Levels Viewport", "number": "2"},
+          {"more": true},
+          {"header": "Displace"},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s9",
+      "text": "That is a star and not a rock. In the Displace panel, click the middle of the number beside Strength, type 0.5 and press Enter. Strength is the way from black to white, in meters. So each point now goes at most 25 cm out or in.",
+      "menu": "Displace panel > Strength",
+      "model": "calm",
+      "mode": "object",
+      "active": "rock",
+      "select": ["rock"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier"},
+          {"header": "Subdivision"},
+          {"more": true},
+          {"header": "Displace"},
+          {"texture": "Texture"},
+          {"label": "Coordinates", "menu": "Local"},
+          {"label": "Direction", "menu": "Normal"},
+          {"label": "Strength", "number": "0.500", "point": true},
+          {"label": "Midlevel", "number": "0.500"},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s10",
+      "text": "Click the tab Texture. In the panel Clouds, click the middle of the number beside Size, type 0.6 and press Enter. The spots get larger, and the spikes turn into broad bumps. A spot that is smaller than a face gets lost between the points.",
+      "menu": "Texture tab > Clouds > Size",
+      "model": "rock",
+      "mode": "object",
+      "active": "rock",
+      "select": ["rock"],
+      "panel": {
+        "tab": "Texture", "point": true,
+        "rows": [
+          {"menu": "Displace"},
+          {"texture": "Texture"},
+          {"label": "Type", "menu": "Clouds"},
+          {"more": true},
+          {"header": "Clouds"},
+          {"more": true},
+          {"label": "Size", "number": "0.60", "point": true},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s11",
+      "text": "Go back to the tab Modifiers. At Midlevel, type 0 and press Enter. Midlevel is the gray that leaves a point in its place. Now that is black, so every point moves out and the rock gets bigger. With 1 it would get smaller.",
+      "menu": "Displace panel > Midlevel",
+      "model": "fat",
+      "mode": "object",
+      "active": "rock",
+      "select": ["rock"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier"},
+          {"header": "Subdivision"},
+          {"more": true},
+          {"header": "Displace"},
+          {"texture": "Texture"},
+          {"label": "Coordinates", "menu": "Local"},
+          {"label": "Direction", "menu": "Normal"},
+          {"label": "Strength", "number": "0.500"},
+          {"label": "Midlevel", "number": "0.000", "point": true},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s12",
+      "text": "At Midlevel, type 0.5 and press Enter. Now try another texture: click the tab Texture and choose Voronoi at Type. It has hard ridges between its spots, so the rock looks chipped, as if somebody had worked on it with a hammer.",
+      "menu": "Texture tab > Type",
+      "model": "chipped",
+      "mode": "object",
+      "active": "rock",
+      "select": ["rock"],
+      "panel": {
+        "tab": "Texture", "point": true,
+        "rows": [
+          {"menu": "Displace"},
+          {"texture": "Texture"},
+          {"label": "Type", "menu": "Voronoi", "point": true},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s13",
+      "text": "Choose Clouds again. Now a second rock. In the tab Modifiers, at Coordinates, choose Global. The rock stays as it is, but now the texture is fixed to the world and no longer to the rock. Wherever the rock goes, it finds other spots.",
+      "menu": "Displace panel > Coordinates",
+      "model": "rock",
+      "mode": "object",
+      "active": "rock",
+      "select": ["rock"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier"},
+          {"header": "Subdivision"},
+          {"more": true},
+          {"header": "Displace"},
+          {"texture": "Texture"},
+          {"label": "Coordinates", "menu": "Global", "point": true},
+          {"label": "Direction", "menu": "Normal"},
+          {"label": "Strength", "number": "0.500"},
+          {"label": "Midlevel", "number": "0.500"},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s14",
+      "text": "Move the mouse over the viewport. Press Shift + D, then Y, type 3 and press Enter. Roll the mouse wheel two notches toward you to see both. The copy has the same numbers and the same texture, and yet it is a different rock.\nThe 2 beside the texture says that both rocks use it.",
+      "key": "Shift + D, Y",
+      "menu": "Object > Duplicate Objects",
+      "model": "pair",
+      "mode": "object",
+      "active": "rock2",
+      "select": ["rock2"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier"},
+          {"header": "Subdivision"},
+          {"more": true},
+          {"header": "Displace"},
+          {"texture": "Texture", "users": 2, "point": "users"},
+          {"label": "Coordinates", "menu": "Global"},
+          {"label": "Direction", "menu": "Normal"},
+          {"label": "Strength", "number": "0.500"},
+          {"label": "Midlevel", "number": "0.500"},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s15",
+      "text": "Make it lighter. Choose Add Modifier > Generate > Decimate. At Ratio, type 0.5 and press Enter (lesson 9-07). Of 480 triangles, 240 are left. Face Count says 176, because it counts a face with 4 corners once. 240 are good for a rock beside a path. For small ones that lie around in hundreds, 50 are enough.",
+      "menu": "Add Modifier > Generate > Decimate",
+      "model": "light",
+      "mode": "object",
+      "active": "rock2",
+      "select": ["rock2"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier"},
+          {"header": "Subdivision"},
+          {"more": true},
+          {"header": "Decimate"},
+          {"buttons": ["Collapse", "Un-Subdivide", "Planar"], "on": ["Collapse"]},
+          {"label": "Ratio", "number": "0.5000", "point": true},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s16",
+      "text": "Press G and move the mouse: the rock changes all the time. Right-click to put it back. When you like a rock, make its form final. Choose Object > Convert > Mesh. That applies all its modifiers at once, and now you can move it without a change.",
+      "menu": "Object > Convert > Mesh",
+      "model": "light",
+      "mode": "object",
+      "active": "rock2",
+      "select": ["rock2"]
+    },
+    {
+      "id": "s17",
+      "text": "Now the cage. Click the cylinder and press the period key on the numpad, or choose View > Frame Selected. In the tab Modifiers, choose Add Modifier > Generate > Wireframe. Each edge turns into a bar, and the faces are gone.",
+      "menu": "Add Modifier > Generate > Wireframe",
+      "model": "thin",
+      "mode": "object",
+      "active": "cage",
+      "select": ["cage"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier", "point": true},
+          {"header": "Wireframe"},
+          {"label": "Thickness", "number": "0.02 m"},
+          {"label": "Offset", "number": "0.0000"},
+          {"tick": false, "name": "Boundary"},
+          {"tick": true, "name": "Replace Original"},
+          {"label": "Thickness", "tick": true, "name": "Even"},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s18",
+      "text": "These are wires and not iron bars. Click the middle of the number beside Thickness, type 0.08 and press Enter. A bar grows to both sides of its edge, so the cage gets a little larger too.",
+      "menu": "Wireframe panel > Thickness",
+      "model": "thick",
+      "mode": "object",
+      "active": "cage",
+      "select": ["cage"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier"},
+          {"header": "Wireframe"},
+          {"label": "Thickness", "number": "0.08 m", "point": true},
+          {"label": "Offset", "number": "0.0000"},
+          {"tick": false, "name": "Boundary"},
+          {"tick": true, "name": "Replace Original"},
+          {"label": "Thickness", "tick": true, "name": "Even"},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s19",
+      "text": "The edges decide where the bars are. For an iron ring around the middle, press Tab. You see the plain cylinder again. Hold the mouse over an upright edge and press Ctrl + R. Click once, then right-click. Stuck? Lesson 2-05.",
+      "key": "Ctrl + R",
+      "menu": "Edge > Loop Cut and Slide",
+      "model": "ringed",
+      "mode": "edit",
+      "active": "cage",
+      "selectMode": "vertex",
+      "select": ["middle"]
+    },
+    {
+      "id": "s20",
+      "text": "The top is one large face, so nothing would hold a prisoner there. Press 3 and click the top face. Press I, type 0.5 and press Enter. Stuck? Lesson 2-04. Then press Tab for Object Mode. The inset gave you 8 spokes and a small ring.",
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "model": "cage",
+      "mode": "object",
+      "active": "cage",
+      "select": ["cage"]
+    },
+    {
+      "id": "s21",
+      "text": "Click the box before Replace Original to turn it off. The old faces are back between the bars. That makes a window, or a barrel with iron bands. A cage needs it on.",
+      "menu": "Wireframe panel > Replace Original",
+      "model": "plates",
+      "mode": "object",
+      "active": "cage",
+      "select": ["cage"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier"},
+          {"header": "Wireframe"},
+          {"label": "Thickness", "number": "0.08 m"},
+          {"label": "Offset", "number": "0.0000"},
+          {"tick": false, "name": "Boundary"},
+          {"tick": false, "name": "Replace Original", "point": true},
+          {"label": "Thickness", "tick": true, "name": "Even"},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s22",
+      "text": "Tick Replace Original again. Now click the box before Even to turn it off. The bars get thinner, most of all where the faces meet at a sharp corner. With Even they are as thick as you typed, on every corner.",
+      "menu": "Wireframe panel > Thickness > Even",
+      "model": "uneven",
+      "mode": "object",
+      "active": "cage",
+      "select": ["cage"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier"},
+          {"header": "Wireframe"},
+          {"label": "Thickness", "number": "0.08 m"},
+          {"label": "Offset", "number": "0.0000"},
+          {"tick": false, "name": "Boundary"},
+          {"tick": true, "name": "Replace Original"},
+          {"label": "Thickness", "tick": false, "name": "Even", "point": true},
+          {"more": true}
+        ]
+      }
+    },
+    {
+      "id": "s23",
+      "text": "Tick Even again. Each edge makes a bar of 8 triangles. With 56 edges, that is 448 triangles in all, nearly as many as the first rock has. So use few edges. For a grille far away, a game takes one flat face with a picture of bars.\nSave the file as rocks.blend.",
+      "key": "Ctrl + S",
+      "menu": "File > Save As",
+      "model": "goal",
+      "mode": "object",
+      "active": "cage",
+      "select": ["cage"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {"button": "Add Modifier"},
+          {"header": "Wireframe"},
+          {"label": "Thickness", "number": "0.08 m"},
+          {"label": "Offset", "number": "0.0000"},
+          {"tick": false, "name": "Boundary"},
+          {"tick": true, "name": "Replace Original"},
+          {"label": "Thickness", "tick": true, "name": "Even", "point": true},
+          {"more": true}
+        ]
+      }
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "faces",
+      "label": "Only 20 faces",
+      "at": [0.39, -0.284, 0.631],
+      "models": ["start"],
+      "how": "An Ico Sphere has triangles of one size, and no poles like a UV Sphere. So a rock made from it is equally rough on all sides. This one has a 1 at Subdivisions.",
+      "step": "s3"
+    },
+    {
+      "id": "drum",
+      "label": "8 sides",
+      "at": [-2.146, -0.354, 0],
+      "models": ["start"],
+      "how": "A cylinder with 8 at Vertices. Each of its edges will be a bar, so 8 sides give 8 upright bars. With the usual 32 sides, the bars would stand four times closer.",
+      "step": "s2"
+    },
+    {
+      "id": "out",
+      "label": "Everything moves out",
+      "at": [0.586, -0.425, 0.947],
+      "models": ["grown"],
+      "menu": "Add Modifier > Deform > Displace",
+      "how": "Without a texture, Displace treats every point as white. With a Strength of 1 and a Midlevel of 0.5, each point goes half a meter out.",
+      "step": "s4"
+    },
+    {
+      "id": "black",
+      "label": "Black pulls in",
+      "at": [0.195, -0.142, 0.316],
+      "models": ["shrunk"],
+      "menu": "Displace panel > New",
+      "how": "A new texture is of the type Image or Movie, and it has no picture yet. If your model suddenly shrinks, that is the reason.",
+      "step": "s5"
+    },
+    {
+      "id": "few",
+      "label": "Few points",
+      "at": [0.43, -0.226, 0.63],
+      "models": ["crooked"],
+      "how": "Between two points a face is always flat. All spots of the texture that lie there are lost.",
+      "step": "s6"
+    },
+    {
+      "id": "spikes",
+      "label": "Spikes",
+      "at": [0.8, -0.484, 0.224],
+      "models": ["star"],
+      "how": "The spots of the texture are about as large as the faces here. So one point goes out and its neighbor goes in. A larger Size or a smaller Strength makes it calm.",
+      "step": "s8"
+    },
+    {
+      "id": "strength",
+      "label": "Less far",
+      "at": [0.458, -0.474, 0.506],
+      "models": ["calm"],
+      "menu": "Displace panel > Strength",
+      "how": "The pattern is the same as before, only half as high. With a minus sign, bumps turn into dents and dents into bumps.",
+      "step": "s9"
+    },
+    {
+      "id": "bump",
+      "label": "Broad bumps",
+      "at": [0.406, -0.732, 0.346],
+      "models": ["rock", "pair", "light", "goal"],
+      "from": "s2",
+      "make": [
+        {"text": "Click the ball. Choose Add Modifier > Generate > Subdivision Surface, click Simple and type 2 at Levels Viewport.", "keys": ["2", "Enter"], "model": "start", "active": "rock", "select": ["rock"]},
+        {"text": "Choose Add Modifier > Deform > Displace, press New, and choose Clouds in the tab Texture.", "keys": ["Click"], "model": "star"},
+        {"text": "At Strength, type 0.5.", "keys": ["0.5", "Enter"], "model": "calm"},
+        {"text": "In the tab Texture, type 0.6 at Size.", "keys": ["0.6", "Enter"], "model": "rock", "main": true}
+      ],
+      "menu": "Texture tab > Clouds > Size",
+      "how": "Size is how large the spots are, in meters. Take about a third of the rock for its large form.",
+      "step": "s10"
+    },
+    {
+      "id": "more",
+      "label": "Bigger",
+      "at": [0.411, -0.793, 0.664],
+      "models": ["fat"],
+      "menu": "Displace panel > Midlevel",
+      "how": "0.5 keeps the rock about as large as the ball was. For ground or a wall, 0 is often better: then nothing sinks below the surface you made.",
+      "step": "s11"
+    },
+    {
+      "id": "ridge",
+      "label": "Hard ridge",
+      "at": [0.37, -0.735, 0.617],
+      "models": ["chipped"],
+      "menu": "Texture tab > Type",
+      "how": "Voronoi has one dark place in each spot, and the ridges are where two spots meet. Try Stucci and Musgrave too.",
+      "step": "s12"
+    },
+    {
+      "id": "other",
+      "label": "Another rock",
+      "at": [0.361, 2.36, 0.568],
+      "models": ["pair", "light", "goal"],
+      "from": "s13",
+      "make": [
+        {"text": "At Coordinates in the Displace panel, choose Global.", "keys": ["Click"], "model": "rock", "active": "rock", "select": ["rock"]},
+        {"text": "Press Shift + D, then Y, type 3 and press Enter.", "keys": ["Shift + D", "Y", "3", "Enter"], "model": "pair", "active": "rock2", "select": ["rock2"], "main": true}
+      ],
+      "how": "The texture is fixed to the world, and the copy stands somewhere else in it. Turn and stretch a copy as well, and nobody finds the twins.",
+      "step": "s14"
+    },
+    {
+      "id": "bar",
+      "label": "A bar on each edge",
+      "at": [-2.297, -0.722, 0],
+      "models": ["thin", "thick"],
+      "menu": "Add Modifier > Generate > Wireframe",
+      "how": "24 edges, so 24 bars. Where a face was, there is a hole now. A shape with other faces gives another cage.",
+      "step": "s17"
+    },
+    {
+      "id": "cut",
+      "label": "New edges",
+      "at": [-2.146, -0.354, 0],
+      "models": ["ringed"],
+      "key": "Ctrl + R",
+      "menu": "Edge > Loop Cut and Slide",
+      "how": "The cut goes all around, so it makes 8 new edges. In Object Mode, each of them is a bar.",
+      "step": "s19"
+    },
+    {
+      "id": "ring",
+      "label": "Iron ring",
+      "at": [-2.13, -0.361, 0.02],
+      "models": ["cage", "uneven", "goal"],
+      "from": "s18",
+      "make": [
+        {"text": "Click the cylinder and press Tab. Hold the mouse over an upright edge and press Ctrl + R. Click once, then right-click.", "keys": ["Tab", "Ctrl + R", "Click", "Right Click"], "model": "ringed", "mode": "edit", "active": "cage", "selectMode": "vertex", "select": ["middle"]},
+        {"text": "Press 3 and click the top face. Press I, type 0.5 and press Enter. Press Tab. With the Wireframe modifier, all edges are bars.", "keys": ["3", "Click", "I", "0.5", "Enter", "Tab"], "model": "cage", "mode": "object", "active": "cage", "select": ["cage"], "main": true}
+      ],
+      "key": "Ctrl + R",
+      "menu": "Edge > Loop Cut and Slide",
+      "how": "A loop cut makes new edges, and each new edge is a new bar. Too many bars? In Edit Mode, press 2, click an edge and press Ctrl + X. That joins its two faces, and the bar is gone.",
+      "step": "s19"
+    },
+    {
+      "id": "spokes",
+      "label": "Spokes",
+      "at": [-2.59, -0.17, 1.02],
+      "models": ["cage", "plates", "goal"],
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "how": "The inset cut the one large face into 9 smaller ones. So the hole at the top is small enough now.",
+      "step": "s20"
+    },
+    {
+      "id": "sheet",
+      "label": "Old faces",
+      "at": [-2.146, -0.354, 0.5],
+      "models": ["plates"],
+      "menu": "Wireframe panel > Replace Original",
+      "how": "They are sheets without a thickness in the middle of the bars. For a window, give these faces a material like glass.",
+      "step": "s21"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "You choose a texture, and nothing changes.",
+      "fix": "The model has too few points. Add a Subdivision Surface with Simple and drag it above Displace. Is it there already? Then look at Strength."
+    },
+    {
+      "problem": "You started from the gray cube, and the texture still does nothing.",
+      "fix": "At a Size of 0.25 all points of such a cube lie in places where Clouds is middle gray. Type 0.6 at Size."
+    },
+    {
+      "problem": "The rock looks like a star or like crumpled paper.",
+      "fix": "Strength is too high for its size. A third to a quarter of the width of the rock is enough. Or the spots are too small: raise Size."
+    },
+    {
+      "problem": "You move a rock, and it changes its form.",
+      "fix": "Coordinates is on Global. Set it to Local, or choose Object > Convert > Mesh when you like the rock."
+    },
+    {
+      "problem": "You change the texture of one rock, and the other one changes too.",
+      "fix": "Both use the same texture. Press the 2 beside its name in the Displace panel. That rock gets a texture of its own."
+    },
+    {
+      "problem": "The cage is a solid block with bars on it.",
+      "fix": "Replace Original is off in the Wireframe panel. Tick it."
+    },
+    {
+      "problem": "The cage has far too many bars.",
+      "fix": "The shape has too many edges. Start with a cylinder that has 6 to 10 at Vertices, not 32, and put no Subdivision Surface above Wireframe."
+    }
+  ],
+  "exercise": "Now build a magic stone in an iron cage, without step-by-step help. Start a new Blender file.\n- Stone is a rough stone with bumps and dents.\n- Cage goes around it. Take any shape you like. Its bars are 1 to 8 cm thick.\n- The stone floats in the cage. It touches no bar, and no hole is so wide that it could fall out.\n- Each of the two has at most 1000 triangles and a scale of 1.\n- The modifiers may stay, or you apply them.",
+  "exerciseModel": "prize",
+  "exerciseFromNothing": true,
+  "starter": "starter.blend",
+  "checks": [
+    {
+      "rule": "objects_named",
+      "label": "Your two models are named Stone and Cage",
+      "wanted": ["Stone", "Cage"],
+      "hint": "In Object Mode, click the model. Move the mouse over the viewport, press F2, type the name and press Enter."
+    },
+    {
+      "rule": "each",
+      "label": "Both have a scale of 1",
+      "names": ["Stone", "Cage"],
+      "check": "scale_applied",
+      "hint": "Click the model in Object Mode, press Ctrl + A with the mouse over the viewport and choose Scale. After that, look at the bars and the bumps again, because they change too."
+    },
+    {
+      "rule": "rock_rough",
+      "label": "Stone has bumps and dents",
+      "name": "Stone",
+      "hint": "Add a Subdivision Surface with Simple and 2 at Levels Viewport, and under it a Displace with a texture of the type Clouds. Strength is about a quarter of the width of the stone, and Size about a third."
+    },
+    {
+      "rule": "no_intersecting_faces",
+      "label": "No faces of Stone pass through each other",
+      "name": "Stone",
+      "modifiers": true,
+      "hint": "Displace moves the points too far. Make Strength smaller, or Size in the tab Texture larger."
+    },
+    {
+      "rule": "cage_open",
+      "label": "You can look into Cage from all sides",
+      "name": "Cage",
+      "hint": "Add a Wireframe modifier and leave Replace Original ticked. If the bars stand too close, use a shape with fewer edges."
+    },
+    {
+      "rule": "cage_bars",
+      "label": "The bars of Cage are 1 to 8 cm thick",
+      "name": "Cage",
+      "low": 0.006,
+      "high": 0.08,
+      "hint": "In the Wireframe panel, type 0.04 at Thickness."
+    },
+    {
+      "rule": "cage_holds",
+      "label": "Stone is inside Cage, touches no bar and can't fall out",
+      "name": "Stone",
+      "other": "Cage",
+      "hint": "Put both in one place with Location in the tab Object. If the stone is too large or too small, press S, and then Ctrl + A > Scale. If a hole is too wide, give the cage more edges there: Ctrl + R for rings, I on a large face."
+    },
+    {
+      "rule": "each",
+      "label": "Each has at most 1000 triangles",
+      "names": ["Stone", "Cage"],
+      "check": "triangles_at_most",
+      "count": 1000,
+      "hint": "For the stone, take one level less at Levels Viewport or add Decimate. For the cage, take a shape with fewer edges."
+    }
+  ],
+  "hints": [
+    "Both models can begin as an Ico Sphere. One needs many small faces before a texture can move them. The other one needs few edges, because each of them turns into a bar.",
+    "For the stone, take a small Ico Sphere, a Subdivision Surface with Simple, and under it Displace with Clouds. Strength and Size are in meters, so a small stone needs small numbers. For the cage, take a larger Ico Sphere in the same place, and a Wireframe modifier.",
+    "Click the gray cube and press Delete. Press Shift + A and choose Mesh > Ico Sphere. In the small panel at the bottom left, set Subdivisions 1 and Radius 0.3. Press F2 and type Stone. Add Subdivision Surface: Simple, Levels Viewport 2. Under it add Displace. The stone gets huge until you press New. Set Strength 0.15, and in the tab Texture Clouds with Size 0.2. Add a second Ico Sphere: Subdivisions 1, Radius 0.5. Name it Cage. Add Wireframe: Thickness 0.04."
+  ],
+  "cards": [
+    {"q": "What does Displace do?", "a": "It moves each point out or in, as far as a texture says"},
+    {"q": "Displace: what do white, black and middle gray do?", "a": "White pushes out, black pulls in, and middle gray leaves the point where it is"},
+    {"q": "Displace shows nothing. What is missing first?", "a": "Points. Add a Subdivision Surface with Simple above it."},
+    {"q": "Where do you set the size of the bumps?", "a": "In the tab Texture, at Size. Strength in the Displace panel is only their height."},
+    {"q": "How do you get a different rock from the same one?", "a": "Set Coordinates to Global and move a copy. Or give it a texture of its own."},
+    {"q": "How do you apply all modifiers at once?", "a": "Object > Convert > Mesh"},
+    {"q": "What decides where Wireframe puts its bars?", "a": "The edges of the mesh. Each edge becomes one bar."},
+    {"q": "How many triangles does Wireframe make for each edge?", "a": "8"}
+  ]
+}

@@ -386,5 +386,121 @@ class Limb(unittest.TestCase):
             self.assertFalse(checker._run_check(bpy.context, {"rule": rule, "label": "", "hint": "", "name": "Horn"})[0])
 
 
+class RockAndCageTests(unittest.TestCase):
+    """The rules about a rough stone and the cage around it."""
+
+    def build(self, strength=0.15, levels=2, thickness=0.04, stone=0.3, cage=0.5, shape=None, replace=True):
+        scenes.reset()
+        for name, radius in (("Stone", stone), ("Cage", cage)):
+            bm = bmesh.new()
+            if shape and name == "Cage":
+                shape(bm)
+            else:
+                bmesh.ops.create_icosphere(bm, subdivisions=1, radius=radius)
+            scenes._placed(bm, name, (0, 0, 0))
+        self.stone, self.cage = bpy.data.objects["Stone"], bpy.data.objects["Cage"]
+        if levels:
+            fine = self.stone.modifiers.new("Subdivision", "SUBSURF")
+            fine.subdivision_type, fine.levels = "SIMPLE", levels
+        push = self.stone.modifiers.new("Displace", "DISPLACE")
+        push.texture, push.strength = bpy.data.textures.new("Texture", "CLOUDS"), strength
+        push.texture.noise_scale = 0.2
+        if thickness:
+            wire = self.cage.modifiers.new("Wireframe", "WIREFRAME")
+            wire.thickness, wire.use_replace = thickness, replace
+
+    def check(self, rule, start=""):
+        more = {"rock_rough": {"name": "Stone"}, "cage_open": {"name": "Cage"}, "cage_bars": {"name": "Cage", "low": 0.006, "high": 0.08}, "cage_holds": {"name": "Stone", "other": "Cage"}}[rule]
+        bpy.context.view_layer.update()
+        ok, detail = checker._run_check(bpy.context, {"rule": rule, "label": "", "hint": "", **more})
+        self.assertEqual(ok, not start, detail)
+        self.assertTrue(detail.startswith(start), detail)
+
+    def all_good(self):
+        for rule in ("rock_rough", "cage_open", "cage_bars", "cage_holds"):
+            self.check(rule)
+
+    def test_good(self):
+        self.build()
+        self.all_good()
+        for obj in (self.stone, self.cage):
+            obj.location = (4, -2, 1)
+            obj.scale = (-1, 1, 1)
+        self.all_good()
+        apply(self.stone)
+        apply(self.cage)
+        self.all_good()
+
+    def test_stone(self):
+        self.build(strength=0)
+        self.check("rock_rough", '"Stone" is smooth')
+        self.build(levels=0)
+        self.check("rock_rough", '"Stone" has only 20 triangles')
+        self.build(strength=0.04)
+        self.check("rock_rough", '"Stone" is')
+        for vert in self.stone.data.vertices:
+            vert.co.z = 0
+        self.stone.modifiers.remove(self.stone.modifiers["Displace"])
+        self.check("rock_rough", '"Stone" is flat')
+
+    def test_cage(self):
+        self.build(thickness=0)
+        self.check("cage_open", '"Cage" is closed on all sides')
+        self.check("cage_bars", '"Cage" has no bars yet')
+        self.build(replace=False)
+        self.check("cage_open", '"Cage" is closed on all sides')
+        self.check("cage_bars", '"Cage" has no bars yet')
+        self.build(thickness=0.005)
+        self.check("cage_bars", 'The bars of "Cage" are too thin')
+        self.build(thickness=0.2, cage=1)
+        self.check("cage_bars", 'The bars of "Cage" are too thick')
+        self.build(thickness=0.2)
+        self.check("cage_open", "Only ")
+
+    def test_stone_in_cage(self):
+        for x, start in ((0.3, '"Stone" sticks out of "Cage"'), (2, '"Stone" is outside of "Cage"')):
+            self.build()
+            self.stone.location.x = x
+            self.check("cage_holds", start)
+        self.build(thickness=0.3)
+        self.check("cage_holds", '"Stone" touches the bars of "Cage"')
+        self.build(shape=lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=0.5, radius2=0.5, depth=1))
+        self.check("cage_holds", '"Stone" can fall out of "Cage": a gap at the ')
+        self.build(stone=0.1, strength=0.03)
+        self.check("cage_holds", '"Stone" can fall out of "Cage"')
+
+    def test_edit_mode(self):
+        self.build()
+        bpy.context.view_layer.objects.active = self.cage
+        bpy.ops.object.mode_set(mode="EDIT")
+        for rule in ("cage_open", "cage_bars", "cage_holds"):
+            self.check(rule, 'In its Edit Mode "Cage" is shown without Wireframe')
+        self.cage.modifiers["Wireframe"].show_in_editmode = True
+        self.all_good()
+        bpy.ops.object.mode_set(mode="OBJECT")
+        bpy.context.view_layer.objects.active = self.stone
+        bpy.ops.object.mode_set(mode="EDIT")
+        self.check("rock_rough", 'In its Edit Mode "Stone" is shown without Displace')
+
+    def test_odd_meshes_are_no_error(self):
+        rules = ("rock_rough", "cage_open", "cage_bars", "cage_holds")
+        self.build()
+        for obj in (self.stone, self.cage):
+            obj.modifiers.clear()
+            for vert in obj.data.vertices:
+                vert.co.z = 0
+            obj.data.update()
+        for rule in rules:
+            self.check(rule, '"')
+        self.build()
+        for obj in (self.cage, self.stone):
+            obj.data.clear_geometry()
+            for rule in rules[1:] if obj is self.cage else rules:
+                self.check(rule, '"')
+        bpy.data.objects.remove(self.cage)
+        for rule in rules[1:]:
+            self.check(rule, '"Stone" has no faces' if rule == "cage_holds" else "No object named")
+
+
 if __name__ == "__main__":
     unittest.main()

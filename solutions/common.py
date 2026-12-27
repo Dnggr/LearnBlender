@@ -329,6 +329,27 @@ def _moves(build: dict, start: list, end: list, bends: bool, exact: float = 2e-3
     return found
 
 
+def shorten(path: Path, start: str):
+    """Writes build.json again with every shape but `start` as what moves from it, one group of faces at a time.
+
+    So a part that a shape does not have costs one point, and one that is as in `start` costs nothing. It is for a build
+    in which most shapes show only a few of many layers. Places are in whole millimeters. No two groups may share points.
+    """
+    build = json.loads(path.read_text(encoding="utf-8"))
+    base = np.array(build["shapes"][start]).reshape(-1, 3)
+    apart = {"objects": list(build["groups"]), "groups": build["groups"], "faces": build["faces"]}
+    if len({corner for name in build["groups"] for corner in corners_of(apart, name)}) != sum(len(corners_of(apart, name)) for name in build["groups"]):
+        fail("two groups share points, so they can't move on their own")
+    paints = build.get("paints", {})
+    for name in [name for name in build["shapes"] if name != start]:
+        if paints.get(name) != paints.get(start):
+            fail(f"{name} has other paints than {start}")
+        build.setdefault("moved", {})[name] = {"from": start, "to": _moves(apart, base, np.array(build["shapes"].pop(name)).reshape(-1, 3), True)}
+        paints.pop(name, None)
+    text = json.dumps(build, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    path.write_bytes(re.sub(r"(\d)\.0(?=[,\]])", r"\1", text).encode() + b"\n")
+
+
 def shape_of(build: dict, name: str) -> list[float]:
     """The points of a shape of a build.json one after another, also when `moved` holds it, as `expandMoved` in the site makes them."""
     if name in build["shapes"]:

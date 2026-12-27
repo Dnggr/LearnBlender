@@ -9,6 +9,9 @@ in what is shown: the middle of the model at some heights is the line that must 
 
 Those that start with `limb` are about something long that stands on the floor and can bend as far as it likes, such as a
 horn. It is cut at even distances along its own surface, counted from its foot, so it does not matter which way it goes.
+
+The last ones are about a rough stone and a cage. A stone is rough when many of its edges point inwards. A cage is looked
+at from its middle in many directions: a bar is in some of them, and nothing in the others.
 """
 
 import heapq
@@ -16,6 +19,8 @@ import math
 from statistics import median
 from typing import NamedTuple
 
+import bmesh
+import numpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
@@ -568,6 +573,185 @@ def limb_smooth(context, name: str, parts: int = 6, sharpest: float = 50.0) -> R
     return OK
 
 
+# Evenly spread directions, by the angle that puts the seeds in a sunflower.
+_AROUND = [
+    Vector((math.sqrt(1 - z * z) * math.cos(turn), math.sqrt(1 - z * z) * math.sin(turn), z))
+    for number in range(400)
+    for z, turn in [(1 - (2 * number + 1) / 400, number * math.pi * (3 - math.sqrt(5)))]
+]
+
+
+def _without_it(obj, kind: str, title: str) -> Fault | None:
+    """In Edit Mode most modifiers don't show, and then nothing else is worth saying."""
+    if obj.mode == "EDIT" and any(modifier.type == kind and not modifier.show_in_editmode for modifier in obj.modifiers):
+        return Fault(f'In its Edit Mode "{obj.name}" is shown without {title}. Press Tab over the viewport and check again', objects_at(obj))
+    return None
+
+
+def _depths(points: list, around: list) -> numpy.ndarray | None:
+    """How deep each point is under the tightest shape without dents that goes around the points of `around`. Outside it is below zero. None when that shape is flat."""
+    spread = numpy.array(around) - numpy.mean(around, axis=0)
+    if numpy.linalg.svd(spread, compute_uv=False)[-1] < 1e-5 * math.sqrt(len(spread)):
+        return None
+    bm = bmesh.new()
+    try:
+        for point in around:
+            bm.verts.new(point)
+        bmesh.ops.convex_hull(bm, input=bm.verts)
+        # A face as thin as a hair doesn't know where it looks. It lies in the plane of its neighbors.
+        faces = [face for face in bm.faces if face.calc_area() > 1e-4 * max(edge.calc_length() for edge in face.edges) ** 2]
+        if len(faces) < 4:
+            return None
+        middle = sum((face.calc_center_median() for face in faces), Vector()) / len(faces)
+        places, ways = [], []
+        for face in faces:
+            place, out = face.calc_center_median(), face.normal.copy()
+            places.append(place)
+            ways.append(out if out.dot(place - middle) >= 0 else -out)
+    finally:
+        bm.free()
+    ways = numpy.array(ways)
+    levels = (numpy.array(places) * ways).sum(axis=1)
+    deep = [(levels - numpy.array(part) @ ways.T).min(axis=1) for part in (points[at : at + 2000] for at in range(0, len(points), 2000))]
+    return numpy.concatenate(deep)
+
+
+def rock_rough(context, name: str, share: float = 0.1, deep: float = 0.025, least: int = 100) -> Result:
+    """The surface has bumps and dents, as Displace makes them.
+
+    At least this share of the length of all edges points inwards, and the deepest dent is at least this share of the
+    size of the model. A ball, a box and a ball that is only pressed crooked have no edge that points inwards.
+    """
+    with rules._open_shown(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        triangles = rules._triangles(bm)
+        places = [obj.matrix_world @ vert.co for vert in bm.verts if vert.link_faces]
+        flip = -1 if obj.matrix_world.determinant() < 0 else 1
+        inwards = total = 0.0
+        for edge in bm.edges:
+            if len(edge.link_faces) != 2:
+                continue
+            length = (obj.matrix_world.to_3x3() @ (edge.verts[1].co - edge.verts[0].co)).length
+            total += length
+            if edge.calc_face_angle_signed(0) * flip < -math.radians(8):
+                inwards += length
+    place = objects_at(obj)
+    if hidden := _without_it(obj, "DISPLACE", "Displace"):
+        return hidden
+    if not places:
+        return False, f'"{name}" has no faces'
+    if triangles < least:
+        return Fault(f'"{name}" has only {triangles} triangles, too few to show bumps', place)
+    size = max(max(point[axis] for point in places) - min(point[axis] for point in places) for axis in range(3))
+    deeps = _depths(places, places)
+    if deeps is None:
+        return Fault(f'"{name}" is flat', place)
+    dent = float(deeps.max())
+    if total and inwards >= share * total and dent >= deep * size:
+        return OK
+    if inwards < 0.01 * total:
+        return Fault(f'"{name}" is smooth: it has no dents', place)
+    return Fault(f'"{name}" is hardly rough: its deepest dent is {_cm(max(dent, 0))}', place)
+
+
+def _middle(points: list) -> Vector:
+    return Vector([(min(point[axis] for point in points) + max(point[axis] for point in points)) / 2 for axis in range(3)])
+
+
+def _free(points: list, tree: BVHTree) -> float:
+    """In which share of all directions nothing is in the way, seen from the middle."""
+    middle = _middle(points)
+    return sum(tree.ray_cast(middle, way)[0] is None for way in _AROUND) / len(_AROUND)
+
+
+def cage_open(context, name: str, share: float = 0.35) -> Result:
+    """From its middle one looks out between the bars: at least this share of all directions is free, but not every one."""
+    points, _faces, tree, _open, failure = _tree(context, name)
+    if failure:
+        return failure
+    obj = context.scene.objects[name]
+    if hidden := _without_it(obj, "WIREFRAME", "Wireframe"):
+        return hidden
+    free = _free(points, tree)
+    if free == 1:
+        return Fault(f'"{name}" has no bars around its middle', objects_at(obj))
+    if free < 0.03:
+        return Fault(f'"{name}" is closed on all sides, so nobody can look in', objects_at(obj))
+    if free < share:
+        return Fault(f'Only {free * 100:.0f}% of "{name}" is open, needs {share * 100:.0f}%', objects_at(obj))
+    return OK
+
+
+def cage_bars(context, name: str, low: float, high: float) -> Result:
+    """Most bars are from `low` to `high` meters thick, in the world.
+
+    It is measured from one face to the opposite one. A bar of Wireframe stands on its corner, and its Thickness goes
+    from corner to corner, so it is 0.7 times as thick here.
+    """
+    wall, failure = _wall(context, name)
+    if failure:
+        return failure
+    if hidden := _without_it(wall.obj, "WIREFRAME", "Wireframe"):
+        return hidden
+    place = objects_at(wall.obj)
+    if wall.thick is None:
+        return Fault(f'"{name}" is made of thin sheets, not of bars', place)
+    points, _faces, tree, _open, _failure = _tree(context, name)
+    if _free(points, tree) < 0.03:
+        return Fault(f'"{name}" has no bars yet', place)
+    if low <= wall.thick <= high:
+        return OK
+    return Fault(f'The bars of "{name}" are too {"thin" if wall.thick < low else "thick"}: {_cm(wall.thick)} from one face to the other', place)
+
+
+_SIDES = (("right", Vector((1, 0, 0))), ("left", Vector((-1, 0, 0))), ("back", Vector((0, 1, 0))), ("front", Vector((0, -1, 0))), ("top", Vector((0, 0, 1))), ("bottom", Vector((0, 0, -1))))
+
+
+def cage_holds(context, name: str, other: str) -> Result:
+    """The model is inside the cage `other`, touches no bar, and is wider than each gap that it could fall through."""
+    points, _faces, tree, _open, failure = _tree(context, name)
+    if failure:
+        return failure
+    bars, sides, cage, _open, failure = _tree(context, other)
+    if failure:
+        return failure
+    obj, around = context.scene.objects[name], context.scene.objects[other]
+    if hidden := _without_it(around, "WIREFRAME", "Wireframe"):
+        return hidden
+    both = objects_at(obj, around)
+    deeps = _depths([*points, _middle(points)], bars)
+    if deeps is None:
+        return Fault(f'"{other}" is flat, so nothing can be in it', objects_at(around))
+    if (out := -float(deeps.min())) > 0:
+        return Fault(f'"{name}" is outside of "{other}"' if deeps[-1] < 0 else f'"{name}" sticks out of "{other}" by {_cm(out)}', both)
+    if tree.overlap(cage):
+        return Fault(f'"{name}" touches the bars of "{other}"', both)
+    # It leaves the middle of the model in a straight line. Points along all edges of the bars stand for the bars.
+    corners = numpy.array(points)
+    ways = numpy.array(_AROUND)
+    across = corners @ ways.T
+    thin = float((across.max(axis=0) - across.min(axis=0)).min()) / 2
+    if thin < 1e-5:
+        return Fault(f'"{name}" is flat', objects_at(obj))
+    places = numpy.array(bars)
+    ends = numpy.array(sorted({tuple(sorted(pair)) for face in sides for pair in zip(face, [*face[1:], face[0]])}))
+    ends = ends[:: len(ends) // 10000 + 1]
+    one, two = places[ends[:, 0]], places[ends[:, 1]]
+    # At most about 20000 places, so that a very dense cage answers too.
+    steps = min(max(2, math.ceil(float(numpy.linalg.norm(two - one, axis=1).max()) / (thin / 2))), max(2, 20000 // len(ends)))
+    along = numpy.linspace(0, 1, steps)[:, None, None]
+    spots = (one[None] * (1 - along) + two[None] * along).reshape(-1, 3) - corners.mean(axis=0)
+    far = (spots**2).sum(axis=1)
+    for way in ways:
+        ahead = spots @ way
+        before = ahead > 0
+        if not before.any() or math.sqrt(max(0.0, float((far[before] - ahead[before] ** 2).min()))) > 0.9 * thin:
+            side = max(_SIDES, key=lambda side: side[1].dot(Vector(way)))[0]
+            return Fault(f'"{name}" can fall out of "{other}": a gap at the {side} is wider than the stone', both)
+    return OK
+
+
 MODIFIER_RULES = {
     "wall_thick": wall_thick,
     "wall_even": wall_even,
@@ -584,5 +768,9 @@ MODIFIER_RULES = {
     "limb_tapers": limb_tapers,
     "limb_bends": limb_bends,
     "limb_smooth": limb_smooth,
+    "rock_rough": rock_rough,
+    "cage_open": cage_open,
+    "cage_bars": cage_bars,
+    "cage_holds": cage_holds,
 }
 rules.RULES |= MODIFIER_RULES

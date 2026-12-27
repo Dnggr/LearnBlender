@@ -21,6 +21,11 @@ describe("expandMoved", () => {
     expect(built.shapes.bent).toEqual([0, 0, 0.1, 0, 0, 0.1, 0, 0, 0.1, 1, 0, 0, 0, 2.5, 0, 0, 0, -0.003]);
   });
 
+  it("moves one group of an object that has more than one", () => {
+    const built = expandMoved({ ...box, objects: ["both"], objectGroups: { both: ["one", "two"] }, moved: { half: { from: "rest", to: { two: [1, 2, 3] } } } }) as { shapes: Record<string, number[]> };
+    expect(built.shapes.half).toEqual([...box.shapes.rest.slice(0, 9), 1, 2, 3, 1, 2, 3, 1, 2, 3]);
+  });
+
   it("says what is wrong", () => {
     for (const moved of [3, { rest: { from: "rest", to: {} } }, { up: { from: "gone", to: {} } }, { up: { from: "rest", to: { three: [0, 0, 0, 1, 0, 0, 0] } } }, { up: { from: "rest", to: { two: [0, 0, 0, 1] } } }, { up: { from: "rest", to: { two: [0, 0, 0, 0, 0, 0, 0] } } }]) {
       expect(typeof expandMoved({ ...box, moved })).toBe("string");

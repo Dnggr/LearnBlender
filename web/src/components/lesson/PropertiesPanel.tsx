@@ -22,6 +22,8 @@ const TABS: Record<Exclude<PanelPicture["tab"], "Data">, React.ReactNode> = {
   Physics: <><path d="M8 2.4a5.6 5.6 0 1 1-5.4 4.1" /><path d="M8 6.4a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z" fill="currentColor" /><path d="M4 3.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z" /></>,
   // a cone, a ball and a light
   Scene: <path d="M5.6 3.4L2.4 12h6.4zM11 8.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM11.6 2.6v2.6M10.3 3.9h2.6" />,
+  // a checkerboard
+  Texture: <><path d="M2.5 2.5h11v11h-11z" /><path d="M2.5 2.5h3.7v3.7H2.5zM9.8 2.5h3.7v3.7H9.8zM6.2 6.2h3.6v3.6H6.2zM2.5 9.8h3.7v3.7H2.5zM9.8 9.8h3.7v3.7H9.8z" fill="currentColor" stroke="none" /></>,
   "Export FBX": <path d="M3 8.5v5h9v-5M7.5 10.5V2.5M4.5 5.5l3-3 3 3" />,
 };
 /** The Data tab has another picture for each kind of object. */
@@ -42,6 +44,8 @@ const OBJECT = <path d="M3 3h10v10H3z" />;
 const DOWN = <path d="M4.5 6.5L8 10l3.5-3.5" />;
 const RIGHT = <path d="M6 4.5L9.5 8 6 11.5" />;
 const CAGE = <path d="M8 3.5L3.5 12h9zM8 2.2v2.6M2.2 12h2.6M11.2 12h2.6" strokeWidth="1.6" />;
+// what a modifier is dragged by
+const GRIP = <path d="M4 5.8h.01M8 5.8h.01M12 5.8h.01M4 10.2h.01M8 10.2h.01M12 10.2h.01" strokeWidth="2.2" strokeLinecap="round" />;
 const CROSS = <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />;
 const PLUS = <path d="M8 3.5v9M3.5 8h9" />;
 const MINUS = <path d="M3.5 8h9" />;
@@ -92,6 +96,7 @@ function Header({ row, tools }: { row: PanelRow; tools: boolean }) {
           …
           <span className={pointsAt(row, "menu") ? `text-fg ${ring(true)}` : ""}><Mark>{DOWN}</Mark></span>
           <Mark>{CROSS}</Mark>
+          {pointsAt(row, "dots") && <span className={`text-fg ${ring(true)}`}><Mark>{GRIP}</Mark></span>}
         </span>
       )}
     </div>
@@ -200,15 +205,16 @@ function Layers({ row }: { row: PanelRow }) {
   );
 }
 
-/** The material of the chosen slot: a button with a list, the name, how many use it, and small buttons. */
+/** The material of the chosen slot, or the texture of a modifier: a button with a list, the name, how many use it, and small buttons. */
 function Material({ row }: { row: PanelRow }) {
   const part = "flex h-5 shrink-0 items-center bg-field px-0.5";
+  const name = row.material ?? row.texture;
   return (
     <div className="flex h-6 items-center gap-px px-3">
-      <span className={`${part} rounded-l-[3px]`}><Mark>{TABS.Material}</Mark><Mark>{DOWN}</Mark></span>
-      {row.material ? (
+      <span className={`${part} rounded-l-[3px]`}><Mark>{row.material === undefined ? TABS.Texture : TABS.Material}</Mark><Mark>{DOWN}</Mark></span>
+      {name ? (
         <>
-          <span className={`${part} min-w-0 flex-1 px-1.5 ${partRing(pointsAt(row, "name"))}`}><span className="truncate">{row.material}</span></span>
+          <span className={`${part} min-w-0 flex-1 px-1.5 ${partRing(pointsAt(row, "name"))}`}><span className="truncate">{name}</span></span>
           {row.users && <span className={`${part} px-2 ${partRing(pointsAt(row, "users"))}`}>{row.users}</span>}
           <span className={part}><Mark>{SHIELD}</Mark></span>
           <span className={part}><Mark>{COPY}</Mark></span>
@@ -259,7 +265,7 @@ function Dot({ row }: { row: PanelRow }) {
 function Row({ row, tools, unity, dots }: { row: PanelRow; tools: boolean; unity: boolean; dots: boolean }) {
   if (row.slots) return <Slots row={row} />;
   if (row.layers) return <Layers row={row} />;
-  if (row.material !== undefined) return <Material row={row} />;
+  if (row.material !== undefined || row.texture !== undefined) return <Material row={row} />;
   if (row.more) return <div className="h-4 text-center leading-3 text-muted">…</div>;
   if (row.header) return <Header row={row} tools={tools} />;
   if (row.button) return <div className="px-3 py-0.5"><div className={`h-5 rounded-[3px] bg-field text-center ${ring(pointsAt(row, true))}`}>{row.button}</div></div>;
