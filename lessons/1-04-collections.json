@@ -663,8 +663,8 @@
       "a": "Right-click its name in the Outliner, then Select Objects"
     },
     {
-      "q": "You drop a name on another object in the Outliner. What happens?",
-      "a": "It goes into the collection of that object. If you hold Shift, it becomes a child of that object. Take that back with Alt + P, Clear and Keep Transformation."
+      "q": "You hold Shift and drop a name on another object in the Outliner. What happens?",
+      "a": "It becomes a child of that object and moves with it. Take that back with Alt + P, Clear and Keep Transformation."
     },
     {
       "q": "Into which collection does a new object go?",

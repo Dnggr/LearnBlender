@@ -733,3 +733,4 @@ Tested:
 - Check my work is much faster on sculpts: the rules of one press share the meshes they open, and count with numpy. A lesson that froze Blender for 25 seconds now takes 1 to 3.
 - The home page shows the finished fighter as the goal of the course, and a shared link has a preview picture.
 - Levels 6 to 10 were read in one go: models that landed inside each other in Unity have their own places, and files that later lessons need are kept.
+- Levels 1 to 5 were read in one go: lesson 4-03 now teaches light from a material before the embers need it, and every key of the numpad has another way.

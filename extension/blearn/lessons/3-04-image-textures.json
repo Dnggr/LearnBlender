@@ -157,7 +157,7 @@
     },
     {
       "id": "s15",
-      "text": "At the bottom left of the viewport is a small panel, Cube Projection. Is it closed? Click the arrow beside its name. Click the middle of the number beside Cube Size, type 1 and press Enter. One picture now covers 1 meter of the wall, which is what it shows. Blender took 2, because the wall is 2 meters long.",
+      "text": "At the bottom left of the viewport is a small panel, Cube Projection. Is it closed? Click its name. Click the middle of the number beside Cube Size, type 1 and press Enter. One picture now covers 1 meter of the wall, which is what it shows. Blender took 2, because the wall is 2 meters long.",
       "key": "Left Click",
       "menu": "Cube Projection > Cube Size",
       "model": "bricks",
@@ -220,7 +220,7 @@
     },
     {
       "id": "s20",
-      "text": "Your Blender file does not hold the picture. It only knows in which folder the picture is. If you clean up Downloads, the wall loses its bricks and turns pink. Choose File > External Data > Pack Resources. Now the picture is inside the Blender file. Save the file, and go on to Your turn.",
+      "text": "Your Blender file does not hold the picture. It only knows in which folder the picture is. If you clean up Downloads, the wall loses its bricks and turns pink. Choose File > External Data > Pack Resources. Now the picture is inside the Blender file. Press Ctrl + S to save the file, and go on to Your turn.",
       "menu": "File > External Data > Pack Resources",
       "model": "done",
       "mode": "object"

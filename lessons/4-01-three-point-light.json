@@ -32,7 +32,7 @@
     },
     {
       "id": "s3",
-      "text": "Look through the camera. What you see inside the frame is what a render shows. Press the same key again to go back out.",
+      "text": "Look through the camera. What you see inside the frame is what a render shows. A render is the finished picture that Blender makes. Press the same key again to go back out. No numpad? Choose View > Cameras > Active Camera.",
       "key": "Numpad 0",
       "menu": "View > Cameras > Active Camera",
       "model": "start",
@@ -99,8 +99,7 @@
     },
     {
       "id": "s7",
-      "text": "The key light is the main light. It belongs in front of the model, to the left, and higher than the model. In the Item tab, set:\n- Location: X -2, Y -2, Z 2.5\nThe lamp points straight down, and it is still very weak.",
-      "key": "N",
+      "text": "The key light is the main light. It belongs in front of the model, to the left, and higher than the model. Click the Item tab in the sidebar and set:\n- Location: X -2, Y -2, Z 2.5\nThe lamp points straight down, and it is still very weak.",
       "menu": "View > Sidebar > Item",
       "model": "key_placed",
       "mode": "object",
@@ -501,7 +500,7 @@
     },
     {
       "problem": "You see no light at all, only gray models.",
-      "fix": "The viewport is in Solid mode, which never shows your lamps. Press Z and choose Rendered."
+      "fix": "You are in Solid view, which never shows your lamps. Press Z and choose Rendered."
     },
     {
       "problem": "The numbers of the lamp are right, but the light comes from another place.",

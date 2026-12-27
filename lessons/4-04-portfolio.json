@@ -10,13 +10,13 @@
     "caption": "A brazier at night, ready for a portfolio.",
     "render": {
       "file": "final.webp",
-      "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+      "label": "A brazier full of glowing embers at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
     }
   },
   "steps": [
     {
       "id": "s1",
-      "text": "Each screen is one stage of the plan, with the lesson to go back to. In a new file, press A and then Delete. Pick this lesson in the Blearn tab and load its starter file. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp.",
+      "text": "Each screen is one stage of the plan, with the lesson to go back to. In a new file, press A and then Delete. Pick this lesson in the Blearn tab and load its starter file. You get the brazier and the crate from level 3, with glowing embers, and a dark backdrop. There is no camera and no lamp.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "start",
@@ -39,13 +39,13 @@
     },
     {
       "id": "s2",
-      "text": "First decide what the picture is about, before you place anything. Here it is the fire: a brazier at night. So the coals are the brightest and the warmest thing. All other light is weak and cold, like the moon. Say it in one sentence for each picture you make. Then every choice after it is easy.",
+      "text": "First decide what the picture is about, before you place anything. Here it is the fire: a brazier at night. So the embers are the brightest and the warmest thing. All other light is weak and cold, like the moon. Say it in one sentence for each picture you make. Then every choice after it is easy.",
       "model": "start",
       "mode": "object"
     },
     {
       "id": "s3",
-      "text": "Add a camera. In the Item tab, set:\n- Location: X 2.2, Y -3.8, Z 2.2\n- Rotation: X 72, Y 0, Z 30\nThe camera is high enough to see the coals in the bowl. Stuck? Lesson 4-02.",
+      "text": "Add a camera. In the Item tab, set:\n- Location: X 2.2, Y -3.8, Z 2.2\n- Rotation: X 72, Y 0, Z 30\nThe camera is high enough to see the embers in the bowl. Stuck? Lesson 4-02.",
       "key": "Shift + A",
       "menu": "Add > Camera",
       "model": "aimed",
@@ -117,14 +117,14 @@
     },
     {
       "id": "s5b",
-      "text": "Look through the camera with Numpad 0. Then press Z and choose Rendered. The coals already light the inside of the bowl, without any lamp. All the rest is still black. That is right. Stuck? Lesson 4-03.",
+      "text": "Look through the camera with Numpad 0. Then press Z and choose Rendered. The embers already light the inside of the bowl, without any lamp. All the rest is still black. That is right. Stuck? Lesson 4-03.",
       "key": "Numpad 0, Z",
       "menu": "View > Cameras > Active Camera",
       "model": "camera",
       "mode": "object",
       "render": {
         "file": "fire.webp",
-        "label": "A black picture. Only the coals glow, and they light the bowl from inside"
+        "label": "A black picture. Only the embers glow, and they light the bowl from inside"
       }
     },
     {
@@ -271,7 +271,7 @@
       "mode": "object",
       "render": {
         "file": "final.webp",
-        "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+        "label": "A brazier full of glowing embers at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
       },
       "panel": {
         "tab": "Render",
@@ -295,7 +295,7 @@
       "mode": "object",
       "render": {
         "file": "final.webp",
-        "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+        "label": "A brazier full of glowing embers at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
       },
       "panel": {
         "tab": "Output",
@@ -317,7 +317,7 @@
       "mode": "object",
       "render": {
         "file": "final.webp",
-        "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+        "label": "A brazier full of glowing embers at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
       },
       "panel": {
         "tab": "Output",
@@ -339,18 +339,18 @@
       "mode": "object",
       "render": {
         "file": "final.webp",
-        "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+        "label": "A brazier full of glowing embers at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
       }
     }
   ],
   "hotspots": [
     {
       "id": "coals",
-      "label": "Coals",
+      "label": "Embers",
       "at": [-0.1199, 0.0256, 1.1409],
       "models": ["start", "aimed", "lens", "camera", "key", "fill_aimed", "fill", "rim_aimed", "lit"],
       "faces": ["embers"],
-      "how": "The coals are the reason for the whole picture. Their material glows in some places and is black in others, so they look hot and not like a lamp. In Cycles they light the bowl. Keep them the brightest thing in the picture.",
+      "how": "The embers are the reason for the whole picture. Their material glows in some places and is black in others, so they look hot and not like a lamp. In Cycles they light the bowl. Keep them the brightest thing in the picture.",
       "menu": "Material tab > Emission",
       "step": "s2"
     },
@@ -371,7 +371,7 @@
           "main": true
         }
       ],
-      "how": "It is just high enough to look into the bowl. A lower camera would hide the coals, and then the picture has no subject.",
+      "how": "It is just high enough to look into the bowl. A lower camera would hide the embers, and then the picture has no subject.",
       "key": "Shift + A",
       "menu": "Add > Camera",
       "step": "s3"
@@ -461,7 +461,7 @@
       "fix": "Too many things are bright. Turn off all lamps with the eye in the Outliner. Then turn them on one after another, and make each only as strong as it must be. The subject stays the brightest."
     },
     {
-      "problem": "The coals are white and not orange.",
+      "problem": "The embers are white and not orange.",
       "fix": "They are too bright for the picture. Click the brazier. In the Material tab, choose Embers and set the Strength under Emission lower."
     },
     {
@@ -477,7 +477,7 @@
       "fix": "The percentage under Resolution is still at 50 from the test. Set it to 100, press F12 and save again."
     }
   ],
-  "exercise": "Now make a picture of your own. You can change the one you made with the plan. Choose another mood first: an evening sun, a cold morning, a blacksmith's shop.\nThese things must be true:\n- The brazier is the subject: all of it is on the picture, it is sharp, and nothing stands in front of it.\n- The lens is 50 to 135 mm.\n- Three lamps named Key, Fill and Rim light it, and no other lamp does.\n- The picture is 1080 x 1350, made with Cycles and Denoise.\n- It is saved as a .png beside the Blender file.\nThe rest is up to you: the angle, the colors, how dark it is, and what else stands there.\nDo you want to show the brazier you painted in lesson 3-08? Open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and keep yours. Delete your old Crate too, and keep Crate.001: it stands in the right place for the picture.",
+  "exercise": "Now make a picture of your own. You can change the one you made with the plan. Choose another mood first: an evening sun, a cold morning, a blacksmith's shop.\nThese things must be true:\n- The brazier is the subject: all of it is on the picture, it is sharp, and nothing stands in front of it.\n- The lens is 50 to 135 mm.\n- Three lamps named Key, Fill and Rim light it, and no other lamp does.\n- The picture is 1080 x 1350, made with Cycles and Denoise.\n- It is saved as a .png beside the Blender file.\nThe rest is up to you: the angle, the colors, how dark it is, and what else stands there.\nDo you want to show the brazier you painted in lesson 3-08? Open that file and load the starter file there. Delete the new brazier, which is called Brazier.001. Delete your old Crate, and also the light and the camera of your file. Crate.001 stays, because it stands in the right place for the picture. Your embers do not glow yet: click your brazier, and in the Material tab click the row Embers. Open Emission, set Color to D9481C and Strength to 0.5. With much more, they turn white.",
   "exerciseModel": "own",
   "exerciseRender": {
     "file": "own.webp",
@@ -608,7 +608,7 @@
       "rule": "only_lights",
       "label": "No other light shines, and the world is dark",
       "lights": ["Key", "Fill", "Rim"],
-      "hint": "Click other lamps in the Outliner and press Delete. In the World tab, the red globe, set Strength under Surface to 0. The glow of the coals does not count as a lamp."
+      "hint": "Click other lamps in the Outliner and press Delete. In the World tab, the red globe, set Strength under Surface to 0. The glow of the embers does not count as a lamp."
     },
     {
       "rule": "render_engine",

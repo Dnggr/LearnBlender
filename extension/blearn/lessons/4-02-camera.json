@@ -49,7 +49,7 @@
     },
     {
       "id": "s3",
-      "text": "Look through it. It is the only camera here, so it is also the active camera: the one that renders. The picture shows nothing useful yet, because the camera stands inside the brazier. Press the same key again to leave it.",
+      "text": "Look through it. It is the only camera here, so it is also the active camera: the one that renders. The picture shows nothing useful yet, because the camera stands inside the brazier. Press the same key again to leave it. No numpad? Choose View > Cameras > Active Camera.",
       "key": "Numpad 0",
       "menu": "View > Cameras > Active Camera",
       "model": "new",
@@ -59,8 +59,7 @@
     },
     {
       "id": "s4",
-      "text": "The camera is still selected. In the Item tab, set:\n- Location: X 2, Y -3.6, Z 1.8\nNow it stands in front of the brazier, a bit to the right and higher. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
-      "key": "N",
+      "text": "The camera is still selected. Click the Item tab in the sidebar and set:\n- Location: X 2, Y -3.6, Z 1.8\nNow it stands in front of the brazier, a bit to the right and higher. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
       "menu": "View > Sidebar > Item",
       "model": "placed",
       "mode": "object",
@@ -93,7 +92,6 @@
     {
       "id": "s7",
       "text": "You can also fly the camera by hand. In the sidebar, click the View tab. Under View Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you.",
-      "key": "N",
       "menu": "View > Sidebar > View > View Lock",
       "model": "aimed",
       "mode": "object",

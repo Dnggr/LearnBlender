@@ -119,7 +119,7 @@
     },
     {
       "id": "s13",
-      "text": "At the bottom left of the viewport is a small panel called Bevel. If you only see its name, click the arrow beside it. The panel changes the last thing you did, for as long as you do nothing else. F9 opens the same settings at the mouse.",
+      "text": "At the bottom left of the viewport is a small panel called Bevel. If you only see its name, click the name. The panel changes the last thing you did, for as long as you do nothing else. F9 opens the same settings at the mouse.",
       "key": "F9",
       "menu": "Edit > Adjust Last Operation",
       "model": "rounded",
