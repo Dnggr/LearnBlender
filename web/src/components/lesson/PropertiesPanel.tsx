@@ -23,6 +23,7 @@ const DATA: Record<NonNullable<PanelPicture["kind"]>, React.ReactNode> = {
   light: <path d="M8 2.2a4 4 0 0 1 2.2 7.3v1.7H5.8V9.5A4 4 0 0 1 8 2.2zM6.3 13.6h3.4" />,
   armature: <path d="M8 4.6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM3 6h10M8 6v4M8 10l-2.6 4.4M8 10l2.6 4.4" />,
   empty: <path d="M6 2v8.5h8M6 10.5L2.5 14" />,
+  lattice: <path d="M4.6 2.4h9.6L11.4 13.6H1.8zM3.2 8h9.6M9.4 2.4L6.6 13.6" />,
   curve: <path d="M3.2 12.6C3.2 5.5 12.8 12 12.8 4.2M2.2 11.6h2v2h-2zM11.8 2.4h2v2h-2z" />,
   // an empty that shows a picture, as a reference picture does
   image: <path d="M2.5 3h11v10h-11zM2.5 11l3.2-3.6 2.6 2.8 1.9-1.7 3.3 3.2M10.4 5.8v.1" />,

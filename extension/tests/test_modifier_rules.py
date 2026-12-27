@@ -193,5 +193,127 @@ def corner():
     return scenes._placed(bm, "Corner", (0, 0, 0))
 
 
+def block(cuts=7, tall=3.0, wide=0.8):
+    """A tall block from the floor up, with loops at even heights."""
+    bm = bmesh.new()
+    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=wide / 2)
+    faces = list(bm.faces)
+    for _ in range(cuts + 1):
+        made = bmesh.ops.extrude_face_region(bm, geom=faces)["geom"]
+        faces = [part for part in made if isinstance(part, bmesh.types.BMFace)]
+        bmesh.ops.translate(bm, vec=(0, 0, tall / (cuts + 1)), verts=[part for part in made if isinstance(part, bmesh.types.BMVert)])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return scenes._placed(bm, "Tower", (0, 0, 0))
+
+
+class LatticeRuleTests(unittest.TestCase):
+    """A block of 3 m in a lattice of 4 rows, with the second row moved."""
+
+    def setUp(self):
+        scenes.reset()
+        self.build()
+
+    def build(self, move=0.6, **own):
+        for obj in [obj for obj in bpy.data.objects if obj.type in ("MESH", "LATTICE")]:
+            bpy.data.objects.remove(obj)
+        self.obj = block(**own)
+        self.cage = bpy.data.objects.new("Lattice", bpy.data.lattices.new("Lattice"))
+        bpy.context.scene.collection.objects.link(self.cage)
+        self.cage.data.points_w = 4
+        self.cage.scale, self.cage.location = (1, 1, 3), (0, 0, 1.5)
+        self.modifier = self.obj.modifiers.new("Lattice", "LATTICE")
+        self.modifier.object = self.cage
+        self.shift(1, move)
+
+    def shift(self, row, x=0.0, z=0.0):
+        for point in list(self.cage.data.points)[4 * row : 4 * row + 4]:
+            point.co_deform += Vector((x, 0, z / 3))
+        self.cage.data.update_tag()
+
+    def edit(self, obj):
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.mode_set(mode="EDIT")
+        self.addCleanup(bpy.ops.object.mode_set, mode="OBJECT")
+
+    def check(self, rule, detail="", **options):
+        bpy.context.view_layer.update()
+        [result] = checker.run_checks(bpy.context, {"checks": [{"rule": rule, "label": "", "hint": "Do this.", "name": "Tower", **options}]})
+        self.assertEqual((result["ok"], result["detail"][: len(detail)] if detail else result["detail"]), (not detail, detail))
+
+    def test_a_bent_model_passes(self):
+        for rule in ("lattice_bound", "lattice_fits", "model_bent", "bend_soft", "foot_flat"):
+            with self.subTest(rule):
+                self.check(rule)
+        self.check("loops_for_bend", parts=5)
+
+    def test_bound(self):
+        self.modifier.strength = 0.2
+        self.check("lattice_bound", "Strength of the Lattice modifier is 0.20")
+        self.modifier.strength, self.modifier.show_viewport = 1, False
+        self.check("lattice_bound", 'The Lattice modifier of "Tower" is turned off')
+        self.modifier.object = None
+        self.check("lattice_bound", 'The Lattice modifier of "Tower" has no lattice yet')
+        self.obj.modifiers.clear()
+        self.check("lattice_bound", '"Tower" has no Lattice modifier')
+        self.check("lattice_fits", '"Tower" has no Lattice modifier')
+
+    def test_fits(self):
+        self.cage.location.z = 2
+        self.check("lattice_fits", '"Tower" sticks out of the lattice by 50 cm at the bottom')
+        self.cage.location.z, self.cage.location.x = 1.5, 0.4
+        self.check("lattice_fits", '"Tower" sticks out of the lattice by 30 cm at the left side')
+        self.cage.location.x, self.cage.scale.z = 0, 7
+        self.check("lattice_fits", "The lattice is more than 2 times as large")
+
+    def test_fits_in_edit_mode_of_the_lattice(self):
+        self.edit(self.cage)
+        self.check("lattice_fits")
+        self.cage.location.z = 2
+        self.check("lattice_fits", '"Tower" sticks out of the lattice by 50 cm at the bottom')
+
+    def test_loops(self):
+        self.build(cuts=2)
+        self.check("loops_for_bend", 'Some faces of "Tower" are', parts=5)
+
+    def test_bent(self):
+        self.build(move=0)
+        self.check("model_bent", '"Tower" is still straight')
+        for row in range(4):
+            self.shift(row, row * 0.4)
+        self.check("model_bent", '"Tower" leans, but it is still straight')
+
+    def test_bent_in_edit_mode_of_the_model(self):
+        self.edit(self.obj)
+        self.check("model_bent", 'In its Edit Mode "Tower" is shown without the bend')
+
+    def test_soft(self):
+        self.build(move=2.5)
+        self.shift(2, -2.5)
+        self.check("bend_soft", '"Tower" has a sharp kink')
+
+    def test_squashed(self):
+        self.build(move=0, cuts=15)
+        self.cage.data.points_w = 9
+        self.cage.data.interpolation_type_w = "KEY_LINEAR"
+        for row in (3, 4, 5):
+            for point in list(self.cage.data.points)[4 * row : 4 * row + 4]:
+                point.co_deform.xy *= 0
+        self.cage.data.update_tag()
+        self.check("bend_soft", 'A part of "Tower" is squashed')
+
+    def test_foot(self):
+        self.shift(0, z=0.5)
+        self.check("foot_flat", '"Tower" floats')
+        self.shift(0, z=-1.0)
+        self.check("foot_flat", '"Tower" is in the ground')
+
+    def test_a_flat_model_is_no_error(self):
+        for vert in self.obj.data.vertices:
+            vert.co.z = 0
+        self.modifier.object = None
+        self.check("model_bent", '"Tower" is flat')
+        self.check("foot_flat", '"Tower" is flat')
+
+
 if __name__ == "__main__":
     unittest.main()

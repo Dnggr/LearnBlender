@@ -67,7 +67,12 @@ DRAWN_IN_C = {
         lambda out, mod: out.toggles("Solver", *_choices(mod, "solver")),
         lambda out, mod: out.header("Solver Options", inside=True, closed=True),
     ),
-    # As it is with Mode Simple. Its rows are read from the window of 5.2.6.
+    # Lattice and Solidify are read from the window of 5.2.6. Solidify is as it is with Mode Simple.
+    "LATTICE": (
+        lambda out, mod: out.prop(mod, "object"),
+        lambda out, mod: out.prop(mod, "vertex_group"),
+        lambda out, mod: out.prop(mod, "strength"),
+    ),
     "SOLIDIFY": (
         lambda out, mod: out.prop(mod, "solidify_mode"),
         lambda out, mod: out.prop(mod, "thickness"),
@@ -541,6 +546,7 @@ def _scripted(tab, open_panels, rows):
         camera=data if obj and obj.type == "CAMERA" else None,
         light=data if obj and obj.type == "LIGHT" else None,
         armature=data if obj and obj.type == "ARMATURE" else None,
+        lattice=data if obj and obj.type == "LATTICE" else None,
         edit_bone=bones.active if bones else None,
         bone=data.bones.active if obj and obj.type == "ARMATURE" and not bones else None,
         material=obj.active_material if obj else None,

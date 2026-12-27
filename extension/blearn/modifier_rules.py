@@ -3,8 +3,13 @@
 The first ones are about a wall with a real thickness, as Solidify makes it from a thin sheet. They measure what is shown,
 so it does not matter whether the modifier is still there, was applied, or was never used. A straight line goes from
 each face into the wall and comes out on its other side: the way between is how thick the wall is there.
+
+The others are about a model in a lattice. They compare the mesh with the lattice in its old shape, and look at the bend
+in what is shown: the middle of the model at some heights is the line that must bend.
 """
 
+import math
+from statistics import median
 from typing import NamedTuple
 
 from mathutils import Vector
@@ -228,11 +233,182 @@ def wall_around(context, name: str, other: str, part: str, lines: list, reach: f
     return Fault(f'"{name}" goes around only {best * 100:.0f}% of {part}', objects_at(obj))
 
 
+def _bound(context, name: str) -> tuple:
+    """The model, the Lattice modifier that bends it, the lattice, and a failure."""
+    if problem := rules.not_a_mesh(context, name):
+        return None, None, None, (False, problem)
+    obj = context.scene.objects[name]
+    found = [modifier for modifier in obj.modifiers if modifier.type == "LATTICE"]
+    if not found:
+        return None, None, None, Fault(f'"{name}" has no Lattice modifier', objects_at(obj))
+    modifier = next((modifier for modifier in found if modifier.object), None)
+    if modifier is None:
+        return None, None, None, Fault(f'The Lattice modifier of "{name}" has no lattice yet, because its field Object is empty', objects_at(obj))
+    return obj, modifier, modifier.object, None
+
+
+def lattice_bound(context, name: str) -> Result:
+    """A Lattice modifier on the model follows a lattice, is on, and works with at least half of its Strength."""
+    obj, modifier, _cage, failure = _bound(context, name)
+    if failure:
+        return failure
+    if not modifier.show_viewport:
+        return Fault(f'The Lattice modifier of "{name}" is turned off in the viewport', objects_at(obj))
+    if modifier.strength < 0.5:
+        return Fault(f"Strength of the Lattice modifier is {modifier.strength:.2f}, so the lattice hardly bends the model", objects_at(obj))
+    return OK
+
+
+def lattice_fits(context, name: str, slack: float = 0.02, most: float = 2.0) -> Result:
+    """The lattice in its old shape has the mesh inside it, and is at most `most` times as large in each direction."""
+    obj, _modifier, cage, failure = _bound(context, name)
+    if failure:
+        return failure
+    with rules._open_mesh(context, name) as (_obj, bm, problem):
+        if problem:
+            return problem
+        into = cage.matrix_world.inverted_safe() @ obj.matrix_world
+        points = [into @ vert.co for vert in bm.verts]
+    rest = _old_shape(cage)
+    out, side, large = 0.0, "", False
+    for axis in range(3):
+        low, high = (pick(point[axis] for point in rest) for pick in (min, max))
+        first, last = (pick(point[axis] for point in points) for pick in (min, max))
+        way = cage.matrix_world.col[axis].to_3d()
+        size = way.length
+        if last - first > 1e-6 and high - low > most * (last - first):
+            large = True
+        for over, sign in ((low - first, -1), (last - high, 1)):
+            if over * size > max(slack, 0.01 * (high - low) * size, out):
+                out, side = over * size, _side_of(way * sign)
+    if out:
+        return Fault(f'"{name}" sticks out of the lattice by {_cm(out)} at {side}', objects_at(cage))
+    if large:
+        return Fault(f'The lattice is more than {most:g} times as large as "{name}", so its points are too far from the model', objects_at(cage))
+    return OK
+
+
+def _old_shape(cage) -> list:
+    """Where the points of a lattice were before anybody moved them, in its own space."""
+    data = cage.data
+    if cage.mode != "EDIT":
+        return [point.co.copy() for point in data.points]
+    # In its Edit Mode Blender works `co` out from the wrong list, and it is any number. Every lattice is a cube of 1 m at first,
+    # and more points don't change that. Only Make Regular does, and that is seen again in Object Mode.
+    sizes = [0.0 if count == 1 else 0.5 for count in (data.points_u, data.points_v, data.points_w)]
+    return [Vector((x * sizes[0], y * sizes[1], z * sizes[2])) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+
+
+def _side_of(way: Vector) -> str:
+    axis = max(range(3), key=lambda axis: abs(way[axis]))
+    return (("the right side", "the left side"), ("the back", "the front"), ("the top", "the bottom"))[axis][way[axis] < 0]
+
+
+def loops_for_bend(context, name: str, parts: int) -> Result:
+    """No face of the model reaches over more than one of `parts` equal parts of its height, so it can follow a bend."""
+    points, faces, _tree_of, _open, failure = _tree(context, name)
+    if failure:
+        return failure
+    low, high = _heights(points)
+    longest = max(max(points[vert].z for vert in face) - min(points[vert].z for vert in face) for face in faces)
+    if longest <= 1.3 * (high - low) / parts:
+        return OK
+    return Fault(f'Some faces of "{name}" are {_cm(longest)} high without a loop in between, so they stay straight', objects_at(context.scene.objects[name]))
+
+
+def _heights(points: list) -> tuple[float, float]:
+    return min(point.z for point in points), max(point.z for point in points)
+
+
+@kept
+def _spine(context, name: str) -> tuple[list, Result | None]:
+    """The middle of what is shown at 9 heights, each with how wide the model is there. The top may be tilted, so it is left out."""
+    points, faces, _tree_of, _open, failure = _tree(context, name)
+    if failure:
+        return [], failure
+    low, high = _heights(points)
+    if high - low < 1e-4:
+        return [], Fault(f'"{name}" is flat', objects_at(context.scene.objects[name]))
+    edges = {tuple(sorted(pair)) for face in faces for pair in zip(face, [*face[1:], face[0]])}
+    line = []
+    for number in range(9):
+        height = low + (high - low) * (0.04 + 0.1 * number)
+        cut = []
+        for one, two in edges:
+            a, b = points[one], points[two]
+            if (a.z - height) * (b.z - height) < 0:
+                cut.append(a.lerp(b, (height - a.z) / (b.z - a.z)))
+        if not cut:
+            return [], Fault(f'"{name}" has a gap in it', objects_at(context.scene.objects[name]))
+        sides = [(min(point[axis] for point in cut), max(point[axis] for point in cut)) for axis in range(2)]
+        line.append((Vector((sum(sides[0]) / 2, sum(sides[1]) / 2, height)), max(end - start for start, end in sides)))
+    return line, None
+
+
+def model_bent(context, name: str, share: float = 0.03) -> Result:
+    """The middle of the model leaves the straight line from its foot to its top by this share of its height."""
+    line, failure = _spine(context, name)
+    if failure:
+        return failure
+    foot, top = line[0][0], line[-1][0]
+    along = (top - foot).normalized()
+    away = max((middle - foot).cross(along).length for middle, _wide in line)
+    if away >= share * (top - foot).length:
+        return OK
+    obj = context.scene.objects[name]
+    if obj.mode == "EDIT" and any(modifier.type == "LATTICE" and not modifier.show_in_editmode for modifier in obj.modifiers):
+        return Fault(f'In its Edit Mode "{name}" is shown without the bend. Press Tab over the viewport and check again', objects_at(obj))
+    leans = (top - foot).to_2d().length > 0.05 * (top - foot).length
+    return Fault(f'"{name}" {"leans, but it is still straight" if leans else "is still straight"}: it bends by {_cm(away)}, and needs {_cm(share * (top - foot).length)}', objects_at(context.scene.objects[name]))
+
+
+def bend_soft(context, name: str, steepest: float = 40.0, thinnest: float = 0.35) -> Result:
+    """The model has no kink and no squashed place: the line of its middle turns by at most `steepest` degrees from one height to the next, and no height is thinner than this share of the usual width."""
+    line, failure = _spine(context, name)
+    if failure:
+        return failure
+    place = objects_at(context.scene.objects[name])
+    ways = [two[0] - one[0] for one, two in zip(line, line[1:])]
+    turn = max(one.angle(two) for one, two in zip(ways, ways[1:]))
+    if turn > steepest * math.pi / 180:
+        return Fault(f'"{name}" has a sharp kink of {turn * 180 / math.pi:.0f} degrees', place)
+    if max(way.angle(Vector((0, 0, 1))) for way in ways) > 65 * math.pi / 180:
+        return Fault(f'A part of "{name}" is bent so far that it lies almost flat', place)
+    usual = median(wide for _middle, wide in line)
+    if min(wide for _middle, wide in line) < thinnest * usual:
+        return Fault(f'A part of "{name}" is squashed to less than {thinnest * 100:.0f}% of its usual width', place)
+    return OK
+
+
+def foot_flat(context, name: str, tolerance: float = 0.02) -> Result:
+    """The lowest part of what is shown is on Z 0, and lies flat there with at least 60% of the width of the model above it."""
+    points, _faces, _tree_of, _open, failure = _tree(context, name)
+    if failure:
+        return failure
+    line, failure = _spine(context, name)
+    if failure:
+        return failure
+    place, low = objects_at(context.scene.objects[name]), _heights(points)[0]
+    if abs(low) > tolerance:
+        return Fault(f'"{name}" {"floats" if low > 0 else "is in the ground"}: its lowest point is {_cm(abs(low))} {"above" if low > 0 else "below"} the floor', place)
+    foot = [point for point in points if point.z < low + tolerance]
+    wide = max(max(point[axis] for point in foot) - min(point[axis] for point in foot) for axis in range(2))
+    if wide < 0.6 * line[0][1]:
+        return Fault(f'"{name}" stands on an edge, because its foot is tilted', place)
+    return OK
+
+
 MODIFIER_RULES = {
     "wall_thick": wall_thick,
     "wall_even": wall_even,
     "wall_single": wall_single,
     "wall_outside": wall_outside,
     "wall_around": wall_around,
+    "lattice_bound": lattice_bound,
+    "lattice_fits": lattice_fits,
+    "loops_for_bend": loops_for_bend,
+    "model_bent": model_bent,
+    "bend_soft": bend_soft,
+    "foot_flat": foot_flat,
 }
 rules.RULES |= MODIFIER_RULES
