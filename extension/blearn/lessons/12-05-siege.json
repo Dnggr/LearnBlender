@@ -125,7 +125,7 @@
     },
     {
       "id": "s12",
-      "text": "The flag needs a color. In the Material tab, click New. Click the color beside Base Color, type C0392B beside Hex and press Enter. Then right-click the flag in the viewport and choose Shade Smooth, so that it looks like cloth and not like paper. Stuck? Lesson 3-02.",
+      "text": "The flag needs a color. In the Material tab, click New. Click the color beside Base Color, type C0392B beside Hex and press Enter. Click an empty place in the viewport: that closes the colors. Then right-click the flag and choose Shade Smooth, so that it looks like cloth, not paper. Stuck? Lesson 3-02.",
       "menu": "Material tab > New > Base Color",
       "model": "flag",
       "mode": "object",
@@ -216,7 +216,7 @@
     },
     {
       "id": "s21",
-      "text": "Click the camera in the Outliner. In the Object tab, set:\n- Location: X 2.6, Y 6.2, Z 1.2\n- Rotation: X 92, Y 0, Z 156\nIn the Data tab, set Focal Length to 35 mm. Over the viewport, press Numpad 0. It is as low as a soldier who kneels, so the wall looks large. Stuck? Lesson 4-02.",
+      "text": "Click the camera in the Outliner. In the Object tab, set:\n- Location: X 2.6, Y 6.2, Z 1.2\n- Rotation: X 92, Y 0, Z 156\nIn the Data tab, set Focal Length to 35 mm. Over the viewport, press Numpad 0. No numpad? Click the camera icon at its right edge. From below, walls look large. Stuck? Lesson 4-02.",
       "key": "Numpad 0",
       "menu": "Data tab > Focal Length",
       "model": "moment",
