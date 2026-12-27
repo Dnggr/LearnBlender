@@ -754,3 +754,4 @@ Tested:
 - A new page lists all modifiers of Blender with one line each. The number beside a modifier opens the lesson that teaches it, and the others link to Blender's manual. A test compares the names with Blender.
 - Lesson 12-03 teaches liquid (water runs into a fountain), and lesson 12-04 teaches smoke and fire (a burning brazier). Both are baked in the folder of the learner's file, and the extension reads the saved frames.
 - Lesson 11-03 teaches Simple Deform (a twisted post and a bent arch), and lesson 13-03 teaches Line Art (comic lines that Blender draws by itself). 81 lessons exist now.
+- Lesson 13-04, the project of level 13, is written: a comic panel with the fighter, the word KLANG!, Line Art, speed lines and a frame. Level 13 is complete.

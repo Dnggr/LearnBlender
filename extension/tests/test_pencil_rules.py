@@ -1,6 +1,8 @@
 """Tests of the rules about drawings with Grease Pencil. The solution scripts of level 13 try whole drawings."""
 
 import math
+import os
+import tempfile
 import unittest
 
 import bpy
@@ -403,6 +405,141 @@ class PencilRuleTests(unittest.TestCase):
         drawing()
         self.assertEqual(checker.run_checks(bpy.context, {"checks": [{**check, **NAME}]})[0]["hint"], "Draw.")
         self.assertTrue(pencil_rules.is_a_drawing(bpy.context, {**check, **NAME}))
+
+    # A comic panel. The camera of 50 mm sees 7.2 x 4.05 m of the plane that the drawings lie on.
+
+    def camera(self):
+        camera = bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera"))
+        camera.location, camera.rotation_euler = (0, -10, 0), (math.radians(90), 0, 0)
+        bpy.context.scene.collection.objects.link(camera)
+        bpy.context.scene.camera = camera
+        bpy.context.view_layer.update()
+        return camera
+
+    def test_speed_lines(self):
+        many = {"at_least": 3, "long": 0.2}
+        self.bad('No object named "Emblem"', "speed_lines", **many)
+        obj = drawing()
+        self.bad("no active camera", "speed_lines", **many)
+        camera = self.camera()
+        self.bad("shows 0 long lines", "speed_lines", **many)
+        for x in (-1, 0, 1):
+            stroke(obj, "Ink", [(x, 0, 1), (x, 0, 3)], closed=False)
+        self.good("speed_lines", **many)
+        self.bad("shows 3 long lines", "speed_lines", at_least=4, long=0.2)
+        # 1.02 of the 4.05 m are on the picture. The rest is past its edge.
+        self.good("speed_lines", at_least=3, long=0.24)
+        self.bad("3 more are too short: a speed line is as long as 27% of the height", "speed_lines", at_least=3, long=0.27)
+        obj.hide_render = True
+        self.bad("off in the render", "speed_lines", **many)
+        obj.hide_render = False
+        camera.rotation_euler.x = math.radians(-90)
+        bpy.context.view_layer.update()
+        self.bad("shows 0 long lines", "speed_lines", **many)
+
+    def test_a_drawing_that_begins_later(self):
+        self.camera()
+        obj = drawing()
+        stroke(obj, "Ink", [(0, 0, 1), (0, 0, 3)], closed=False)
+        for layer in obj.data.layers:
+            layer.frames.remove(1)
+            layer.frames.new(9)
+        self.bad("begins in frame 9, and you are in frame 1", "speed_lines", at_least=1, long=0.1)
+        self.bad("begins in frame 9, and you are in frame 1", "panel_frame", reach=0.1)
+        bpy.context.scene.frame_set(9)
+        self.bad("shows 0 long lines", "speed_lines", at_least=1, long=0.1)
+
+    def test_a_frame_around_the_picture(self):
+        self.camera()
+        obj = drawing()
+        self.bad("shows no line", "panel_frame", reach=0.1)
+        box = lambda x, z: [(-x, 0, -z), (x, 0, -z), (x, 0, z), (-x, 0, z)]  # noqa: E731
+        stroke(obj, "Ink", box(2.8, 1.5))
+        self.bad("no line along the left edge", "panel_frame", reach=0.1)
+        self.good("panel_frame", reach=0.15, cover=0.6)
+        stroke(obj, "Color", box(3.4, 1.9)[:3], closed=False)
+        self.bad("no line along the left edge", "panel_frame", reach=0.1)
+        stroke(obj, "Color", [(-3.4, 0, 1.9), (-3.4, 0, -1.9)], closed=False)
+        self.bad("no line along the upper edge", "panel_frame", reach=0.1)
+        stroke(obj, "Color", [(-3.4, 0, 1.9), (3.4, 0, 1.8)], closed=False)
+        self.good("panel_frame", reach=0.1)
+
+    def test_a_frame_past_the_edge(self):
+        self.camera()
+        stroke(drawing(), "Ink", [(-4, 0, -3), (4, 0, -3), (4, 0, 3), (-4, 0, 3)])
+        self.bad("too far away from the edge", "panel_frame", reach=0.1)
+
+    def test_flat_colors(self):
+        self.bad('No object named "Emblem"', "flat_look")
+        bpy.ops.mesh.primitive_cube_add()
+        bpy.context.object.name = "Emblem"
+        scene = bpy.context.scene
+        scene.render.engine, look = "BLENDER_WORKBENCH", scene.display.shading
+        look.light, look.color_type = "STUDIO", "MATERIAL"
+        self.bad("click Flat", "flat_look")
+        look.light = "FLAT"
+        self.good("flat_look")
+        look.color_type = "SINGLE"
+        self.bad("one color", "flat_look")
+        scene.render.engine = "BLENDER_EEVEE"
+        self.bad("has no material", "flat_look")
+        material = bpy.data.materials.new("Skin")
+        bpy.context.object.data.materials.append(material)
+        self.bad("soft light", "flat_look")
+        material.node_tree.nodes.new("ShaderNodeEmission")
+        self.good("flat_look")
+
+    def test_another_moment(self):
+        options = {"rig": "Rig", "seen": {"A": [0.7071, 0.7071, 0, 0], "B": [0.7071, 0, 0.7071, 0]}, "posed": 2}
+        ask = lambda: checker.check_now(bpy.context, {"rule": "other_moment", **options})[:2]  # noqa: E731
+        self.assertIn('no bones named "Rig"', ask()[1])
+        bpy.ops.object.armature_add()
+        rig = bpy.context.object
+        rig.name = "Rig"
+        bpy.ops.object.mode_set(mode="EDIT")
+        rig.data.edit_bones[0].name = "A"
+        bone = rig.data.edit_bones.new("B")
+        bone.head, bone.tail = (1, 0, 0), (1, 0, 1)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        self.assertIn("Choose a clip and a frame", ask()[1])
+
+        def turn(name, x, y=0.0):
+            bone = rig.pose.bones[name]
+            bone.rotation_mode = "XYZ"
+            bone.rotation_euler = math.radians(x), math.radians(y), 0
+            bpy.context.view_layer.update()
+
+        turn("A", 90)
+        turn("B", 0, 90)
+        self.assertIn("still the blow of the steps", ask()[1])
+        turn("A", 20)
+        self.assertIn("still the blow of the steps", ask()[1])
+        turn("B", 0, -40)
+        self.assertEqual(ask(), (True, ""))
+        options["seen"] = {"C": [1, 0, 0, 0]}
+        self.assertIn('no bone named "C"', ask()[1])
+
+    def test_the_picture_beside_the_file(self):
+        ask = lambda: checker.check_now(bpy.context, {"rule": "panel_picture", "long": 100, "widest": 1.0})[:2]  # noqa: E731
+        render = bpy.context.scene.render
+        self.assertIn("wider than it is high", ask()[1])
+        render.resolution_x, render.resolution_y = 80, 100
+        self.assertIn("never saved", ask()[1])
+        with tempfile.TemporaryDirectory() as folder:
+            bpy.ops.wm.save_as_mainfile(filepath=os.path.join(folder, "panel.blend"))
+            self.assertIn("no rendered .png in this form", ask()[1])
+
+            def picture(wide, high):
+                image = bpy.data.images.new("Panel", wide, high)
+                image.filepath_raw, image.file_format = os.path.join(folder, f"{wide}.png"), "PNG"
+                image.save()
+
+            picture(160, 90)
+            self.assertIn("no rendered .png in this form", ask()[1])
+            picture(40, 50)
+            self.assertIn('"40.png" is 40 x 50 pixels', ask()[1])
+            picture(120, 150)
+            self.assertEqual(ask(), (True, ""))
 
 
 if __name__ == "__main__":

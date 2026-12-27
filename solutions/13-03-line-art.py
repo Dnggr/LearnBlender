@@ -170,7 +170,7 @@ def lines_of_brazier(radius=THIN, code: str | None = SOFT_INK, kinds=("contour",
 # The shapes for the site: the evaluated strokes as ribbons that look at the camera.
 
 
-def _simple(points: list, by: float = 0.008) -> list:
+def _simple(points: list, by: float) -> list:
     """The numbers of the points that a line needs. Those on the straight way between two others can go."""
     kept, stack = {0, len(points) - 1}, [(0, len(points) - 1)]
     while stack:
@@ -184,7 +184,7 @@ def _simple(points: list, by: float = 0.008) -> list:
     return sorted(kept)
 
 
-def ribbons(obj) -> list:
+def ribbons(obj, by: float = 0.008, short: float = SHORT) -> list:
     """For each stroke the two sides of a ribbon, a little before the model as the camera sees it."""
     eye = bpy.context.scene.camera.matrix_world.translation
     found = []
@@ -194,9 +194,9 @@ def ribbons(obj) -> list:
                 continue
             points = [*one["points"], one["points"][0]] if one["closed"] else one["points"]
             thick = [*one["thickness"], one["thickness"][0]] if one["closed"] else one["thickness"]
-            keep = _simple(points)
+            keep = _simple(points, by)
             points, thick = [points[i] for i in keep], [thick[i] for i in keep]
-            if sum((end - start).length for start, end in zip(points, points[1:])) < SHORT:
+            if sum((end - start).length for start, end in zip(points, points[1:])) < short:
                 continue
             sides = []
             for i, point in enumerate(points):

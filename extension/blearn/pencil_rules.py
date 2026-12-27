@@ -5,6 +5,7 @@ A hand with a mouse is not steady. So nothing here asks for a straight line, a c
 sizes and distances have wide limits, and a tiny dot that a slip of the hand left counts as nothing.
 """
 
+import os
 from typing import NamedTuple
 
 import bpy
@@ -671,6 +672,166 @@ def lineart_ink(context, name: str) -> Result:
     return OK
 
 
+# A comic panel
+
+
+def _placed(context, points: numpy.ndarray) -> tuple[numpy.ndarray, numpy.ndarray]:
+    """(where points are on the picture of the active camera, which of them are before it). 0 to 1 is the picture, from the lower left corner."""
+    camera = context.scene.camera
+    corners = numpy.array(camera.data.view_frame(scene=context.scene))
+    low, high = corners[:, :2].min(axis=0), corners[:, :2].max(axis=0)
+    turned = numpy.array(camera.matrix_world.normalized().inverted())
+    seen = points @ turned[:3, :3].T + turned[:3, 3]
+    ahead = -seen[:, 2] > max(camera.data.clip_start, 1e-4)
+    far = numpy.where(ahead, seen[:, 2] / corners[0, 2], 1.0) if camera.data.type != "ORTHO" else numpy.ones(len(seen))
+    return (seen[:, :2] / far[:, None] - low) / (high - low), ahead
+
+
+def _filled_in(points: numpy.ndarray, closed: bool, pieces: int = 24) -> numpy.ndarray:
+    """More points on a line: a straight one may have only its two ends."""
+    ends = numpy.vstack([points, points[:1]]) if closed else points
+    if len(ends) < 2:
+        return ends
+    steps = numpy.linspace(0, 1, pieces, endpoint=False)[None, :, None]
+    return numpy.vstack([(ends[:-1, None] * (1 - steps) + ends[1:, None] * steps).reshape(-1, ends.shape[1]), ends[-1:]])
+
+
+def _not_begun(context, obj) -> Fault | None:
+    """A drawing is empty before its first keyframe, and nothing in the window says so."""
+    frame = context.scene.frame_current
+    begins = [key.frame_number for layer in obj.data.layers for key in layer.frames]
+    if not begins or min(begins) <= frame:
+        return None
+    return Fault(f"This drawing begins in frame {min(begins)}, and you are in frame {frame}. Click it, choose Draw Mode, press Shift + I and draw a new one here", objects_at(obj))
+
+
+def _on_the_picture(context, name: str):
+    """(drawing, its lines now, None), or (None, None, what is wrong). There is a camera, and the drawing is in the render."""
+    obj, problem = _drawing(context, name)
+    if problem:
+        return None, None, problem
+    camera, problem = rules._active_camera(context)
+    if not camera:
+        return None, None, (False, problem)
+    if problem := rules._why_not_rendered(context, obj):
+        return None, None, Fault(problem, objects_at(obj))
+    if early := _not_begun(context, obj):
+        return None, None, early
+    return obj, _ink(_shown_lines(context, obj)), None
+
+
+def speed_lines(context, name: str, at_least: int, long: float) -> Result:
+    """The picture must show this many lines of the drawing. Each is `long` times as long as the picture is high, or more."""
+    obj, lines, problem = _on_the_picture(context, name)
+    if problem:
+        return problem
+    render = context.scene.render
+    wide = render.resolution_x * render.pixel_aspect_x / (render.resolution_y * render.pixel_aspect_y)
+    short = 0
+    counted = 0
+    for line in lines:
+        places, ahead = _placed(context, _filled_in(line.points, line.closed))
+        inside = ahead & (places >= 0).all(axis=1) & (places <= 1).all(axis=1)
+        if inside.sum() < 2:
+            continue
+        both = inside[1:] & inside[:-1]
+        seen = float(numpy.linalg.norm(numpy.diff(places * (wide, 1), axis=0), axis=1)[both].sum())
+        counted += seen >= long
+        short += seen < long
+    if counted >= at_least:
+        return OK
+    more = f". {short} more {'is' if short == 1 else 'are'} too short: a speed line is as long as {long:.0%} of the height of the picture or more" if short else ""
+    return Fault(f"The picture shows {counted} long {'line' if counted == 1 else 'lines'} of this drawing, and it needs {at_least} or more{more}", objects_at(obj))
+
+
+def panel_frame(context, name: str, reach: float, cover: float = 0.75) -> Result:
+    """The drawing must have a line along each side of the picture, at most `reach` of its width or height away from the edge."""
+    obj, lines, problem = _on_the_picture(context, name)
+    if problem:
+        return problem
+    here = objects_at(obj)
+    if not lines:
+        return Fault("This drawing shows no line. Draw a box along the edge of the picture with the tool Box, and press Enter", here)
+    found = [_placed(context, _filled_in(line.points, line.closed)) for line in lines]
+    places = numpy.vstack([where[ahead] for where, ahead in found])
+    places = places[(places >= 0).all(axis=1) & (places <= 1).all(axis=1)]
+    for side, axis, end in (("left", 0, 0), ("right", 0, 1), ("lower", 1, 0), ("upper", 1, 1)):
+        near = places[numpy.abs(places[:, axis] - end) <= reach]
+        covered = len(set((near[:, 1 - axis] * 20).astype(int).clip(0, 19))) / 20
+        if covered < cover:
+            return Fault(f"The frame has no line along the {side} edge of the picture, or it is too far away from the edge. Look through the camera and draw it there", here)
+    return OK
+
+
+def flat_look(context, name: str) -> Result:
+    """The render must show an object in flat colors: with Workbench and the light Flat, or with materials that take no soft light."""
+    scene = context.scene
+    if name not in scene.objects:
+        return False, f'No object named "{name}" in this scene'
+    if scene.render.engine == "BLENDER_WORKBENCH":
+        look = scene.display.shading
+        if look.light != "FLAT":
+            return False, "Workbench still shades the bodies. In the Render tab, open Lighting and click Flat"
+        if look.color_type not in {"MATERIAL", "TEXTURE", "VERTEX"}:
+            return False, "All parts have one color now. In the Render tab, open Object Color and click Material"
+        return OK
+    obj = scene.objects[name]
+    hard = {"EMISSION", "SHADERTORGB", "BSDF_TOON", "BACKGROUND"}
+    for slot in obj.material_slots:
+        nodes = slot.material.node_tree.nodes if slot.material and slot.material.node_tree else ()
+        if not any(node.type in hard for node in nodes):
+            return False, "The render has soft light and shade. In the Render tab, set Render Engine to Workbench, and click Flat under Lighting"
+    return OK if obj.material_slots else (False, f'"{name}" has no material')
+
+
+def other_moment(context, rig: str, seen: dict, count: int = 2, degrees: float = 25, posed: int = 4) -> Result:
+    """The rig must have a pose, and not the one of the steps: `count` of the bones in `seen` are turned otherwise. `seen` has the turn of each bone there, as w, x, y, z."""
+    bones = context.scene.objects.get(rig)
+    if bones is None or bones.type != "ARMATURE":
+        return False, f'There are no bones named "{rig}" in this scene. Load the starter file again'
+    here = objects_at(bones)
+    problem = rules.RULES["bones_posed"](context, rig, posed)
+    if not problem[0]:
+        return Fault(f"{problem[1]}. Choose a clip and a frame, or turn some bones in Pose Mode", here)
+    other = 0
+    for name, turn in seen.items():
+        bone = bones.pose.bones.get(name)
+        if bone is None:
+            return Fault(f'There is no bone named "{name}"', here)
+        now = numpy.array(bone.matrix_basis.to_quaternion())
+        apart = 2 * numpy.degrees(numpy.arccos(min(1.0, abs(float(now @ numpy.array(turn))))))
+        other += apart >= degrees
+    if other >= count:
+        return OK
+    return Fault("This is still the blow of the steps. Choose another moment: another clip, another frame, or a pose of your own", here)
+
+
+def panel_picture(context, long: int, widest: float) -> Result:
+    """The picture must be at most `widest` times as wide as high, and a .png with that form lies beside the open file, `long` pixels or more along its longer side."""
+    render = context.scene.render
+    size = render.resolution_x * render.pixel_aspect_x, render.resolution_y * render.pixel_aspect_y
+    form = size[0] / size[1]
+    if form > widest * 1.01:
+        return False, f"Resolution is {render.resolution_x} x {render.resolution_y}, so the picture is wider than it is high. In the Output tab, type 1080 and 1350"
+    path = context.blend_data.filepath
+    if not path:
+        return False, rules._NEVER_SAVED
+    folder = os.path.dirname(path)
+    try:
+        files = sorted(file for file in os.listdir(folder) if file.casefold().endswith(".png"))
+    except OSError:
+        return False, f'The folder "{os.path.basename(folder) or folder}" of this file is not there any more. Save the file again'
+    say = ""
+    for file in files:
+        found = rules._png_size(os.path.join(folder, file))
+        if not found or abs(found[0] / found[1] / form - 1) > 0.01:
+            continue
+        if max(found[:2]) >= long:
+            return OK
+        say = f'"{file}" is {found[0]} x {found[1]} pixels, and one side needs {long} or more'
+    return False, say or "There is no rendered .png in this form beside the file yet. Press F12, then choose Image > Save As and save it in the folder of your .blend"
+
+
 PENCIL_RULES = {
     "pencil_object": pencil_object,
     "pencil_layers": pencil_layers,
@@ -690,5 +851,10 @@ PENCIL_RULES = {
     "lineart_kinds": lineart_kinds,
     "lineart_width": lineart_width,
     "lineart_ink": lineart_ink,
+    "speed_lines": speed_lines,
+    "panel_frame": panel_frame,
+    "flat_look": flat_look,
+    "other_moment": other_moment,
+    "panel_picture": panel_picture,
 }
 rules.RULES |= PENCIL_RULES

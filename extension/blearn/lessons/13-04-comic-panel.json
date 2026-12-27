@@ -1,0 +1,627 @@
+{
+  "id": "13-04-comic-panel",
+  "level": 13,
+  "order": 4,
+  "title": "Project: a comic panel",
+  "manual": "https://docs.blender.org/manual/en/5.2/render/workbench/index.html",
+  "why": "You can draw in Blender, and Blender can draw for you. Together that makes a comic: your 3D fighter, one strong moment, ink around it, and lines from your own hand.",
+  "goal": {
+    "model": "panel",
+    "caption": "One panel: pose, flat colors, Line Art, a word, speed lines and a frame.",
+    "render": {
+      "file": "final.webp",
+      "label": "A comic panel: a fighter strikes with a sword, bright speed lines point to it, and beside it stands KLANG!"
+    }
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "One panel tells one moment. You know its tools, so each screen names its lesson.\n- In a new file, press A, then Delete.\n- Press N, pick this lesson in the Blearn tab and load its starter file.\n- Choose File > Save As, make a new folder and save it there as strike.blend.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "start",
+      "mode": "object",
+      "select": [
+        "fighter",
+        "sword",
+        "shield"
+      ],
+      "active": "fighter"
+    },
+    {
+      "id": "s2",
+      "text": "First the moment. A picture has no before and after, so take the frame where the blow is strongest.\n- Click a bone. In the Object tab, open Animation and choose the clip Attack.\n- Go to frame 12.\n- In the Item tab, set Rotation Z to -60.\nStay in frame 12 from now on. Stuck? Lesson 7-08.",
+      "menu": "Object tab > Animation",
+      "model": "strike",
+      "mode": "object",
+      "select": []
+    },
+    {
+      "id": "s3",
+      "text": "Now the place that the reader looks from. Press Shift + A and choose Camera. Set these numbers:\n- Item tab: Location 0, -6, 1 and Rotation 90, 0, 0\n- Data tab: Focal Length 45 mm\nPress 0 on the numpad, or choose View > Cameras > Active Camera. It looks straight from the front. Stuck? Lesson 4-02.",
+      "key": "Shift + A",
+      "menu": "Add > Camera",
+      "model": "strike",
+      "mode": "object",
+      "view": "front",
+      "select": []
+    },
+    {
+      "id": "s4",
+      "text": "Click a bone and press H, so that no bone is in your way. Is the body gone instead? Ctrl + Z, and aim again.\nNow step back two meters. Do you still see who strikes, and where to? The arm with the sword stands free, not in front of the body. Artists call that a clear outline.",
+      "key": "H",
+      "menu": "Object > Show/Hide > Hide Selected",
+      "model": "strike",
+      "mode": "object",
+      "view": "front",
+      "select": []
+    },
+    {
+      "id": "s5",
+      "text": "Flat colors:\n- Render tab: Render Engine Workbench, Lighting Flat.\n- At the bottom, open Color Management and set View to Standard. Now a color looks in the picture as you picked it.\n- World tab: open Viewport Display and take EFB64A as Color.\nPress F12 for a first look. Stuck? Lesson 13-03.",
+      "key": "F12",
+      "menu": "Render > Render Image",
+      "model": "strike",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          {
+            "label": "Render Engine",
+            "menu": "Workbench",
+            "point": true
+          },
+          {
+            "more": true
+          },
+          {
+            "header": "Lighting"
+          },
+          {
+            "buttons": [
+              "Studio",
+              "MatCap",
+              "Flat"
+            ],
+            "on": [
+              "Flat"
+            ],
+            "point": "Flat"
+          },
+          {
+            "header": "Object Color"
+          },
+          {
+            "more": true
+          }
+        ]
+      },
+      "render": {
+        "file": "flat.webp",
+        "label": "The rendered picture: the fighter in flat colors without lines, on a warm yellow"
+      }
+    },
+    {
+      "id": "s6",
+      "text": "A comic is loud. This one is new: with the mouse over the viewport, press Shift + A and choose Text. Press Tab. Press Backspace four times, type KLANG! and press Tab again. In the Item tab, set:\n- Location 0.4, -0.8, 1.45\n- Rotation 90, -10, 0\n- Scale 0.42 in all three fields",
+      "key": "Shift + A",
+      "menu": "Add > Text",
+      "model": "strike",
+      "mode": "object",
+      "view": "front",
+      "select": []
+    },
+    {
+      "id": "s7",
+      "text": "Thin letters are quiet. Open the Data tab, a green letter a. Open Geometry and set Offset to 0.02: the letters get fat.\nThen open the Material tab and click New. Open Viewport Display and take FAF5E6 as Color. Click outside to close the window with the colors.",
+      "menu": "Data tab > Geometry > Offset",
+      "model": "strike",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "render": {
+        "file": "word.webp",
+        "label": "The word KLANG! in white letters, tilted, at the upper right of the fighter"
+      }
+    },
+    {
+      "id": "s8",
+      "text": "Now the ink. Press Shift + A, choose Grease Pencil > Scene Line Art and name it Lines. Scene means all models, so the word gets lines too.\n- Line Radius 0.01, Material Borders on\n- Duplicate the modifier: Use Cache, only Contour, 0.02\n- In the first one: Contour off\n- Stroke color 24140E\nStuck? Lesson 13-03.",
+      "key": "Shift + A",
+      "menu": "Add > Grease Pencil > Scene Line Art",
+      "model": "strike",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {
+            "header": "Lineart"
+          },
+          {
+            "label": "Source Type",
+            "menu": "Scene",
+            "point": true
+          },
+          {
+            "more": true
+          },
+          {
+            "label": "Line Radius",
+            "number": "0.01"
+          },
+          {
+            "more": true
+          },
+          {
+            "header": "Lineart.001",
+            "closed": true
+          }
+        ]
+      },
+      "render": {
+        "file": "lines.webp",
+        "label": "Fighter and word have dark lines now, thick outside and thin inside"
+      }
+    },
+    {
+      "id": "s9",
+      "text": "Speed lines come from your hand. Add Grease Pencil > Blank and name it Speed.\n- Item tab: Location Y 1, behind the fighter\n- Material tab: under Stroke, Base Color FFF3C4\n- Data tab: under Layers, take the tick away from Lights\nWith it, bright ink needs a lamp, and here is none.",
+      "key": "Shift + A",
+      "menu": "Add > Grease Pencil > Blank",
+      "model": "strike",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "render": {
+        "file": "lines.webp",
+        "label": "The picture so far: fighter and word with dark lines"
+      }
+    },
+    {
+      "id": "s10",
+      "text": "Change Object Mode to Draw Mode. At the top, click View beside Origin and choose Front (X-Z). Set Size to 0.02 and Strength to 1. Hold the mouse button on the square at the left, until its list opens, and choose Line. Drag from near the fighter outward, past the edge of the picture. Press Enter. Stuck? Lesson 13-01.",
+      "menu": "Draw Mode > tool Line",
+      "model": "strike",
+      "mode": "draw",
+      "view": "front",
+      "render": {
+        "file": "lines.webp",
+        "label": "The picture so far: fighter and word with dark lines"
+      }
+    },
+    {
+      "id": "s11",
+      "text": "Draw 12 lines or more, all around. Each points to the fighter, as if it had just rushed in. Long and short ones look more alive.\nLeave a hand of free space around fighter and word. In a render with Workbench, a drawing always lies on top of the models, even when it stands behind them.",
+      "model": "strike",
+      "mode": "draw",
+      "view": "front",
+      "render": {
+        "file": "speed.webp",
+        "label": "Bright lines around the fighter. They get their points in the next step"
+      }
+    },
+    {
+      "id": "s12",
+      "text": "Change back to Object Mode. In the Modifiers tab, choose Add Modifier > Deform > Thickness.\n- Thickness Factor: 6\n- Influence: open it and tick Custom Curve\nEach line now begins like a needle and gets wide at the edge of the picture. Is one the wrong way around? Draw it again from the inside. Stuck? Lesson 13-02.",
+      "menu": "Add Modifier > Deform > Thickness",
+      "model": "strike",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {
+            "header": "Thickness"
+          },
+          {
+            "more": true
+          },
+          {
+            "label": "Thickness Factor",
+            "number": "6.000",
+            "point": true
+          },
+          {
+            "header": "Influence",
+            "inside": true
+          },
+          {
+            "more": true
+          },
+          {
+            "tick": true,
+            "name": "Custom Curve",
+            "point": true
+          },
+          {
+            "more": true
+          }
+        ]
+      },
+      "render": {
+        "file": "speed.webp",
+        "label": "Bright pointed lines come from all sides and point to the fighter"
+      }
+    },
+    {
+      "id": "s13",
+      "text": "The frame holds it all together. Add one more Blank and name it Frame, with Location Y -1.\n- Data tab: name its layer Paper. With the plus, add one named Ink. Take the tick away from Lights in both.\n- Material tab: FFFFFF as Stroke color. With plus and New, add Ink with 24140E as Stroke color.",
+      "key": "Shift + A",
+      "menu": "Add > Grease Pencil > Blank",
+      "model": "strike",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "render": {
+        "file": "speed.webp",
+        "label": "The picture so far, with the speed lines"
+      }
+    },
+    {
+      "id": "s14",
+      "text": "Click the layer Paper and the white material. In Draw Mode, Front (X-Z) is still on. Set Size to 0.2 and take the tool Box from the list of the square. Drag from one corner of the dashed camera frame to the opposite one. Press Enter. The white border hides where your speed lines end.",
+      "menu": "Draw Mode > tool Box",
+      "model": "strike",
+      "mode": "draw",
+      "view": "front",
+      "render": {
+        "file": "speed.webp",
+        "label": "The picture so far, with the speed lines"
+      }
+    },
+    {
+      "id": "s15",
+      "text": "Click the layer Ink and the material Ink. Set Size to 0.03. Drag a second box, just on the inner edge of the white one, and press Enter. Change to Object Mode.\nToo far away from the edge? Ctrl + Z, and once more.",
+      "menu": "Draw Mode > tool Box",
+      "model": "panel",
+      "mode": "draw",
+      "view": "front",
+      "render": {
+        "file": "final.webp",
+        "label": "The finished panel: a dark frame with a white border, and in it fighter, word and speed lines"
+      }
+    },
+    {
+      "id": "s16",
+      "text": "Press Ctrl + S, then F12. Choose Image > Save As and save strike.png beside the .blend.\nBe honest about it: a game can't use this scene live, neither Line Art nor your drawings. But it shows the picture everywhere: in a story between two fights, on a loading screen, in the shop.",
+      "key": "F12",
+      "menu": "Render > Render Image",
+      "model": "panel",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "render": {
+        "file": "final.webp",
+        "label": "The finished panel, 1920 x 1080 pixels"
+      }
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "guard",
+      "label": "Guard",
+      "at": [
+        0.009,
+        -0.116,
+        1.232
+      ],
+      "models": [
+        "start"
+      ],
+      "faces": [
+        "shirt"
+      ],
+      "how": "The clip Idle: the fighter waits. Nothing happens here, so it is no moment for a panel.",
+      "step": "s1"
+    },
+    {
+      "id": "arm",
+      "label": "Pose",
+      "at": [
+        -0.772,
+        -0.321,
+        1.077
+      ],
+      "models": [
+        "strike"
+      ],
+      "faces": [
+        "sword"
+      ],
+      "how": "The arm stands free of the body. So one sees the blow even when the picture is as small as a stamp.",
+      "step": "s4"
+    },
+    {
+      "id": "word",
+      "label": "Word",
+      "at": [
+        0.973,
+        -0.8,
+        1.665
+      ],
+      "models": [
+        "panel"
+      ],
+      "faces": [
+        "word"
+      ],
+      "from": "s4",
+      "make": [
+        {
+          "text": "Add > Text. Tab, type the word, Tab. Turn it upright with Rotation X 90, and tilt it with Rotation Y -10.",
+          "model": "panel",
+          "mode": "object",
+          "view": "front",
+          "select": [
+            "word"
+          ],
+          "active": "word",
+          "main": true
+        }
+      ],
+      "how": "It is tilted, so it looks like movement. It stands in front of the fighter, but it covers nothing important.",
+      "step": "s6"
+    },
+    {
+      "id": "ink",
+      "label": "Line Art",
+      "at": [
+        -0.224,
+        -0.203,
+        0.794
+      ],
+      "models": [
+        "panel"
+      ],
+      "faces": [
+        "ink"
+      ],
+      "how": "Scene Line Art draws around each model in the scene, also around the letters.",
+      "step": "s8"
+    },
+    {
+      "id": "speed",
+      "label": "Speed lines",
+      "at": [
+        1.74,
+        1.0,
+        0.979
+      ],
+      "models": [
+        "panel"
+      ],
+      "faces": [
+        "speed"
+      ],
+      "from": "s4",
+      "make": [
+        {
+          "text": "Add a blank drawing behind the fighter. With the tool Line, drag from the inside outward, all around.",
+          "model": "panel",
+          "mode": "object",
+          "view": "front",
+          "select": [
+            "speed"
+          ],
+          "active": "speed",
+          "main": true
+        }
+      ],
+      "how": "All of them point to one place. The eye follows them and lands at the fighter.",
+      "key": "Enter",
+      "step": "s11"
+    },
+    {
+      "id": "frame",
+      "label": "Frame",
+      "at": [
+        2.0,
+        -1.0,
+        1.0
+      ],
+      "models": [
+        "panel"
+      ],
+      "faces": [
+        "paper"
+      ],
+      "from": "s4",
+      "make": [
+        {
+          "text": "Add a drawing in front of all, with two layers. A wide white box at the edge of the picture, then a thin dark one on it.",
+          "model": "panel",
+          "mode": "object",
+          "view": "front",
+          "select": [
+            "frame"
+          ],
+          "active": "frame",
+          "main": true
+        }
+      ],
+      "how": "The white border hides the ends of the speed lines. On a comic page it is the gap to the next panel.",
+      "step": "s14"
+    }
+  ],
+  "exerciseContinues": true,
+  "exerciseRender": {
+    "file": "own.webp",
+    "label": "One of many ways: a tall blue panel. The fighter is hit and falls back, and above it stands OOF!"
+  },
+  "exercise": "Every blow has an answer. Draw the next panel of your comic, tall this time: another moment, your own colors, your own word or none.\nSave strike.blend, then choose File > Save As: answer.blend, in the same folder. Keep the names Fighter, Rig, Lines, Speed and Frame.\n- The fighter has another pose: another clip, another frame, or one that you made.\n- The picture is taller than it is wide, such as 1080 x 1350.\n- The camera sees the whole fighter, large enough.\n- The colors are flat, and Line Art draws fighter, sword and shield.\n- Speed shows at least 8 long lines.\n- Frame runs along all four edges.\n- The new picture lies beside the file as answer.png, 1280 pixels or more high.",
+  "mistakes": [
+    {
+      "problem": "You went to another frame, and speed lines and frame are gone.",
+      "fix": "A drawing begins in the frame where you made it, here 12. Before it, Blender says: No Grease Pencil frame to draw on. Press Shift + I in Draw Mode for a new, empty drawing, as in lesson 13-02. Do that in each layer."
+    },
+    {
+      "problem": "Your bright lines look dark or don't show in the picture.",
+      "fix": "In the Data tab, take the tick away from Lights, for each layer. In the Material tab, look at Base Color under Stroke, not under Fill."
+    },
+    {
+      "problem": "Speed lines lie over the fighter or the word.",
+      "fix": "In the viewport they are behind, but not in the render. Rub them away with the tool Erase, or draw them again from further out."
+    },
+    {
+      "problem": "The word lies on the floor.",
+      "fix": "New text always lies flat. Set Rotation X to 90 in the Item tab."
+    },
+    {
+      "problem": "The frame doesn't fit after you changed Resolution.",
+      "fix": "The picture has a new form, so the frame needs a new drawing. In Draw Mode, click the layer Paper, press Shift + I and draw the box. Then the same for Ink."
+    },
+    {
+      "problem": "Your lines hang somewhere in the room.",
+      "fix": "Choose Front (X-Z) at the top before you draw. With View, your lines follow the way you look."
+    }
+  ],
+  "checks": [
+    {
+      "rule": "other_moment",
+      "label": "The fighter shows another moment",
+      "rig": "Rig",
+      "seen": {
+        "Upper Arm.R": [
+          0.662,
+          -0.466,
+          -0.407,
+          0.423
+        ],
+        "Hand.R": [
+          0.734,
+          -0.358,
+          0.185,
+          -0.547
+        ],
+        "Upper Arm.L": [
+          0.966,
+          0.064,
+          0.109,
+          0.227
+        ],
+        "Lower Arm.R": [
+          0.998,
+          -0.016,
+          -0.059,
+          -0.002
+        ]
+      },
+      "hint": "Press Alt + H to see the bones and click Rig in the Outliner. In the Object tab, open Animation, choose another clip, such as Hit, and go to its strongest frame. Or turn at least four bones in Pose Mode."
+    },
+    {
+      "rule": "camera_frames",
+      "label": "The camera sees the whole fighter, large enough",
+      "name": "Fighter",
+      "fills": [
+        0.45,
+        0.97
+      ],
+      "off_center": 0.3,
+      "hint": "Look through the camera with Numpad 0. A higher Focal Length makes the fighter larger. G moves the camera."
+    },
+    {
+      "rule": "flat_look",
+      "label": "The colors are flat",
+      "name": "Fighter",
+      "hint": "In the Render tab, set Render Engine to Workbench and click Flat under Lighting."
+    },
+    {
+      "rule": "lineart_from",
+      "label": "Line Art draws fighter, sword and shield",
+      "name": "Lines",
+      "of": [
+        "Fighter",
+        "Sword",
+        "Shield"
+      ],
+      "hint": "The drawing is named Lines and has the modifier Line Art. Its Source Type is Scene, or a collection with all three."
+    },
+    {
+      "rule": "lineart_draws",
+      "label": "The camera sees the lines of Line Art",
+      "name": "Lines",
+      "hint": "Look at the top of the modifier: is its small picture red? Then a field is empty. Contour needs a tick in one of the modifiers."
+    },
+    {
+      "rule": "speed_lines",
+      "label": "At least 8 long speed lines",
+      "name": "Speed",
+      "at_least": 8,
+      "long": 0.1,
+      "hint": "The drawing is named Speed. In Draw Mode, press Shift + I for a new drawing. Take the tool Line and drag from near the fighter past the edge of the picture. Press Enter after each line."
+    },
+    {
+      "rule": "panel_frame",
+      "label": "A frame runs along all four edges",
+      "name": "Frame",
+      "reach": 0.1,
+      "hint": "The drawing is named Frame. Look through the camera. In Draw Mode, press Shift + I, take the tool Box and drag from one corner of the dashed frame to the opposite one. Press Enter."
+    },
+    {
+      "rule": "panel_picture",
+      "label": "A tall picture lies beside the file",
+      "long": 1280,
+      "widest": 1.0,
+      "hint": "In the Output tab, set Resolution X to 1080 and Y to 1350. Save the file, press F12, then Image > Save As in the same folder. Give it a new name, or it replaces your first panel."
+    }
+  ],
+  "hints": [
+    "Begin with the moment, not with the lines. Play all clips and stop where the outline is clearest. Then set Resolution, then the camera, and only then draw: frame and speed lines depend on all three.",
+    "Keep Lines as it is: it draws every new pose by itself. For Speed and Frame, click the drawing, choose Draw Mode and press Shift + I: that is a new, empty drawing in this frame. Frame needs it twice, once in Paper and once in Ink.",
+    "One way: clip Hit, frame 4, Rotation Z of the rig 60. Resolution 1080 x 1350. Camera at -0.12, -6, 1.12 with 62 mm. 5FB3C9 as World color. The word OOF! at -0.62, -0.8, 1.88. Then 12 speed lines, both boxes of the frame, F12 and Save As."
+  ],
+  "selfCheck": [
+    {
+      "ask": "Look at the picture as small as a stamp. Do you still see what happens?",
+      "fix": "Choose a pose where arms and weapon stand free of the body, or turn the rig a bit."
+    },
+    {
+      "ask": "What do you see first? Is it the fighter?",
+      "fix": "Make the speed lines paler, or fewer. They lead to the fighter and must not be louder."
+    },
+    {
+      "ask": "Does a line of Speed cross the fighter or the word?",
+      "fix": "Rub it away with the tool Erase, or begin it further out."
+    },
+    {
+      "ask": "Do both panels look like one comic?",
+      "fix": "Use the same ink and the same width of frame in both. The color behind may change."
+    }
+  ],
+  "cards": [
+    {
+      "q": "Which moment is right for a panel?",
+      "a": "The one where the pose is strongest and its outline is clear"
+    },
+    {
+      "q": "Which source of Line Art takes all models, also text?",
+      "a": "Scene Line Art"
+    },
+    {
+      "q": "Why does bright ink look dark in a scene without lamps?",
+      "a": "Lights is on in the layer. Take the tick away in the Data tab"
+    },
+    {
+      "q": "Where does a drawing lie in a render with Workbench?",
+      "a": "On top of the models, even when it stands behind them"
+    },
+    {
+      "q": "How do you make speed lines pointed?",
+      "a": "Modifier Thickness with a high factor and a tick at Custom Curve"
+    },
+    {
+      "q": "You are in frame 4 and a drawing is gone. Why?",
+      "a": "It begins in a later frame. Draw Mode, Shift + I, and draw a new one"
+    },
+    {
+      "q": "What can a game use of a comic panel?",
+      "a": "The rendered picture. Line Art and drawings stay in Blender"
+    }
+  ]
+}
