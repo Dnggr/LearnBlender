@@ -14,7 +14,7 @@ export default function KeysPage() {
   return (
     <>
       <SiteNav active="/keys" />
-      <main className="area pt-8 md:pt-12 pb-28 md:pb-16">
+      <main id="content" className="area pt-8 md:pt-12 pb-28 md:pb-16">
         <h1 className="font-display text-4xl md:text-5xl font-semibold">Keys</h1>
         <p className="mt-4 text-muted leading-relaxed">
           Forgot a key? Look it up here. The number at the right opens the lesson that teaches it. No numpad? The front, right, top and bottom views are also in the menu View &gt; Viewpoint, at the top of the viewport.

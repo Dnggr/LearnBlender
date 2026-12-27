@@ -3,24 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { findKeys } from "@/lib/keyList";
+import { Combination } from "./LessonParts";
 import SearchField from "./SearchField";
-
-/** The keys as keycaps, in one line. */
-const Caps = ({ keys }: { keys: string }) => (
-  <span className="inline-flex flex-wrap items-center gap-1">
-    {keys.split(/( \+ |, )/).map((part, i) =>
-      i % 2 === 0 ? (
-        <kbd key={i} className="key-chip">
-          {part}
-        </kbd>
-      ) : (
-        <span key={i} className="text-sm text-muted">
-          {part === ", " ? "then" : "+"}
-        </span>
-      ),
-    )}
-  </span>
-);
 
 /** Every key of `KEY_GROUPS` with what it does and the lesson that teaches it. `lessons` maps "2-05" to its id and title. */
 export default function KeyList({ lessons }: { lessons: Record<string, { id: string; title: string }> }) {
@@ -45,7 +29,9 @@ export default function KeyList({ lessons }: { lessons: Record<string, { id: str
             <ul className="p-1">
               {group.rows.map((row) => (
                 <li key={row.keys} className="grid grid-cols-[13.5rem_1fr_auto] items-center gap-x-3 px-2 py-1.5 max-sm:grid-cols-[1fr_auto]">
-                  <Caps keys={row.keys} />
+                  <span className="flex">
+                    <Combination keys={row.keys} className="text-sm text-muted" />
+                  </span>
                   <span className="leading-snug max-sm:order-last max-sm:col-span-2">{row.does}</span>
                   <Link
                     href={`/learn/${lessons[row.lesson].id}`}

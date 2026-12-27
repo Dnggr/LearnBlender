@@ -17,7 +17,8 @@ export default function EditorStrip({ bounds, words, hidden = false, children }:
   return (
     <div className={`shrink-0 overflow-x-auto border-t border-gap bg-card ${hidden ? "invisible" : ""}`}>
       <svg viewBox={`${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`} role="img" aria-label={words} className={`mx-auto block ${room} w-full min-w-[38rem] fill-fg`} fontSize="11.5" dominantBaseline="central">
-        {children}
+        {/* A screen reader that goes into a picture would find all its words, in no order. */}
+        <g aria-hidden>{children}</g>
       </svg>
     </div>
   );

@@ -118,6 +118,8 @@ export default function TimeStrip({ picture, clip, player, graph, layout, hidden
   const number = useRef<HTMLSpanElement>(null);
   const field = useRef<HTMLSpanElement>(null);
   const slider = useRef<HTMLInputElement>(null);
+  /** the frame on show, which the slider does not follow while it plays */
+  const now = useRef(0);
   const subscribe = player?.subscribe;
   const playing = player?.playing ?? false;
   const end = clip ? endFrame(clip) : last;
@@ -136,9 +138,10 @@ export default function TimeStrip({ picture, clip, player, graph, layout, hidden
       const whole = Math.min(end, Math.floor(frame));
       strip.current!.style.setProperty("--at", String((Math.min(last, frame) - first) / (last - first)));
       for (const place of [number.current, field.current]) if (place) place.textContent = String(whole);
+      now.current = whole;
       if (!slider.current) return;
-      slider.current.value = String(whole);
-      // A screen reader would read out every frame while it plays.
+      // A screen reader would read out every frame while it plays. It speaks at each new value, also with the same words.
+      if (!playing) slider.current.value = String(whole);
       slider.current.setAttribute("aria-valuetext", playing ? "Playing" : `Frame ${whole} of ${end}`);
     };
     if (subscribe) return subscribe(show);
@@ -149,7 +152,7 @@ export default function TimeStrip({ picture, clip, player, graph, layout, hidden
   return (
     <div className={`shrink-0 border-t border-gap bg-panel text-xs whitespace-nowrap select-none ${hidden ? "invisible" : ""}`}>
       <div className="grid h-[30px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-2">
-        <p className="flex min-w-0 items-center gap-2.5 overflow-hidden py-1 pl-0.5">
+        <p aria-hidden className="flex min-w-0 items-center gap-2.5 overflow-hidden py-1 pl-0.5">
           {picture && (
             <>
               <span className="font-semibold">{graph ? "Graph Editor" : "Timeline"}</span>
@@ -169,7 +172,7 @@ export default function TimeStrip({ picture, clip, player, graph, layout, hidden
           <span className="grid h-7 w-12 place-items-center text-fg/30">{shown && <Icon.Play aria-hidden />}</span>
         )}
         {picture && !graph && (
-          <p className="flex items-center justify-end gap-2">
+          <p aria-hidden className="flex items-center justify-end gap-2">
             <span ref={field} className={`min-w-9 text-center ${box} ${ring(point.includes("frame"))}`}>
               {first}
             </span>
@@ -191,12 +194,12 @@ export default function TimeStrip({ picture, clip, player, graph, layout, hidden
           <div className="absolute inset-x-0 top-0 bg-card" style={{ height: NUMBERS }} />
           {shown &&
             frameNumbers(first, last).map((frame) => (
-              <span key={frame} className="absolute inset-y-0 w-px bg-white/10" style={{ left: across(part(frame)) }}>
+              <span key={frame} aria-hidden className="absolute inset-y-0 w-px bg-white/10" style={{ left: across(part(frame)) }}>
                 <span className="absolute top-1 -translate-x-1/2 bg-card px-0.5 leading-none text-muted tabular-nums">{frame}</span>
               </span>
             ))}
           {!graph && shown && shown.end! < last && <span className="absolute inset-y-0 right-0 border-l border-black/60 bg-black/35" style={{ left: across(part(shown.end!)) }} />}
-          <div className="absolute inset-x-0 bottom-0" style={{ top: NUMBERS }}>
+          <div aria-hidden className="absolute inset-x-0 bottom-0" style={{ top: NUMBERS }}>
             {graph ? (
               curves.length > 0 && <Graph curves={curves} part={part} selected={picture?.selected} point={point} />
             ) : rows.length > 0 ? (
@@ -228,6 +231,13 @@ export default function TimeStrip({ picture, clip, player, graph, layout, hidden
               step={1}
               defaultValue={first}
               aria-label="Frame"
+              // A key and a press count from the frame on show.
+              onPointerDown={(e) => {
+                e.currentTarget.value = String(now.current);
+              }}
+              onKeyDown={(e) => {
+                e.currentTarget.value = String(now.current);
+              }}
               onChange={(e) => player.seek(Math.min(end, Number(e.currentTarget.value)))}
               className="absolute inset-y-0 right-2.5 left-2.5 m-0 h-full w-[calc(100%-1.25rem)] cursor-ew-resize opacity-0 [touch-action:pan-y]"
             />

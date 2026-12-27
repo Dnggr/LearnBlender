@@ -15,7 +15,7 @@ export default function ReviewPage() {
   return (
     <>
       <SiteNav active="/review" />
-      <main className="area pt-8 md:pt-12 pb-28 md:pb-16">
+      <main id="content" className="area pt-8 md:pt-12 pb-28 md:pb-16">
         <h1 className="font-display text-4xl md:text-5xl font-semibold">Review</h1>
         <p className="mt-4 text-muted leading-relaxed">Keys and words from the lessons you passed. Answer in your head, then look. What you know comes back later each time, and what you don&apos;t know comes back at once.</p>
         <ReviewApp groups={GROUPS} />

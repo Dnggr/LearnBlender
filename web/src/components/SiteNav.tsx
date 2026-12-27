@@ -72,6 +72,10 @@ const LINKS: { href: string; label: string; icon: (p: IconProps) => React.ReactN
 export default function SiteNav({ active, children, tabs = true }: { active?: string; children?: React.ReactNode; tabs?: boolean }) {
   return (
     <>
+      {/* Seen only with the keyboard: the first Tab of a page jumps over the links. */}
+      <a href="#content" className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:top-1 focus:left-1 focus:z-50 focus:px-4 focus:py-2">
+        Skip to content
+      </a>
       <header className="shrink-0 bg-head pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex h-12 w-full max-w-6xl items-center justify-between gap-3 px-5">
           <Logo />
@@ -96,7 +100,7 @@ export default function SiteNav({ active, children, tabs = true }: { active?: st
       {tabs && (
         <nav
           aria-label="Main"
-          className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-gap bg-head pb-[env(safe-area-inset-bottom)] md:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-gap bg-head pb-[env(safe-area-inset-bottom)] md:hidden low:static low:overflow-clip"
         >
           <ul className="grid grid-cols-6">
             {LINKS.map((l) => {

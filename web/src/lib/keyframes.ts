@@ -1,5 +1,6 @@
 import { endFrame, firstFrame, lastFrame, type Clip } from "./clip";
 import type { ChannelRow, Lesson, TimelinePicture } from "./lessons";
+import { USED } from "./spoken";
 
 // The sizes of the drawn Timeline, in pixels.
 /** The line with the frame numbers. */
@@ -41,10 +42,12 @@ export function spanOf(layout: Layout | null, picture: TimelinePicture | undefin
 /** A clip that no step stands for has no more than its keyframes. */
 export const pictureOf = (clip: Clip): TimelinePicture => ({ start: firstFrame(clip), end: endFrame(clip), keys: clip.keys });
 
+const POINTED = { start: "The field Start", end: "The field End", frame: "The field of the frame", playhead: "The playhead", view: "The menu View", marker: "The menu Marker" };
+
 /** What the picture shows, in words. */
-export function timelineInWords({ frame, start, end, keys, selected = [], holds = [], rows = [], markers = [] }: TimelinePicture, graph: boolean): string {
+export function timelineInWords({ frame, start, end, keys, selected = [], holds = [], rows = [], markers = [], point = [] }: TimelinePicture, graph: boolean): string {
   const list = (frames: number[]) => (frames.length === 1 ? `frame ${frames[0]}` : `the frames ${frames.join(", ")}`);
-  const line = (row: ChannelRow) => `${row.name}: ${[row.open === false && "closed", row.hidden && "hidden", row.lit && "selected", row.keys && list(row.keys)].filter(Boolean).join(", ") || "open"}`;
+  const line = (row: ChannelRow) => `${row.name}: ${[row.open === false && "closed", row.hidden && "hidden", row.lit && "selected", row.keys && list(row.keys), row.point && `its ${row.point} is ${USED}`].filter(Boolean).join(", ") || "open"}`;
   return [
     graph ? "Graph Editor" : `Timeline from ${start} to ${end}`,
     frame !== undefined && `The playhead is at ${frame}`,
@@ -53,6 +56,7 @@ export function timelineInWords({ frame, start, end, keys, selected = [], holds 
     ...holds.map(([from, to]) => `Nothing moves from ${from} to ${to}`),
     ...rows.map(line),
     ...markers.map((marker) => `Marker ${marker.name} at ${marker.frame}`),
+    ...point.map((what) => `${typeof what === "number" ? `The keyframe at ${what}` : POINTED[what]} is ${USED}`),
   ]
     .filter(Boolean)
     .join(". ")

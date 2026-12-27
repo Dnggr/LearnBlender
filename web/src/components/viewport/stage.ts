@@ -32,6 +32,8 @@ export interface Stage {
   turn(from: Shot | null, to?: Shot, mix?: number, fromHere?: boolean): void;
   /** Turns the camera slowly around the model, until the learner turns it. */
   setSpin(on: boolean): void;
+  /** Turns the model with the keyboard, in degrees to the right and up, or comes `closer`: 0.8 is a fifth nearer. */
+  nudge(right: number, up: number, closer?: number): void;
   /** Whether the learner has turned or zoomed the model since the camera last went to a view by itself. */
   isTurned(): boolean;
   /** Where a point is on screen, and whether the model is in front of it. */
@@ -94,6 +96,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(COLOR.background);
   canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
+  canvas.setAttribute("aria-hidden", "true"); // the host has the words for it, and some screen readers skip a picture with a canvas in it
   host.appendChild(canvas);
 
   const scene = new THREE.Scene();
@@ -460,6 +463,14 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     },
     setSpin(on) {
       spin = on;
+      requestDraw();
+    },
+    nudge(right, up, closer = 1) {
+      takeOver();
+      const from = currentPose();
+      const { degToRad, clamp } = THREE.MathUtils;
+      const at = new THREE.Spherical(from.at.radius * closer, clamp(from.at.phi - degToRad(up), 0.001, Math.PI - 0.001), from.at.theta + degToRad(right));
+      setPose(from, { ...from, at }, 1);
       requestDraw();
     },
     isTurned: () => turned,

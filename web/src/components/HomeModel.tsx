@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import type { Build } from "@/lib/build";
 import { buildUrl, frameForStep } from "@/lib/frames";
 import { hotspotsForModel } from "@/lib/hotspots";
@@ -90,7 +91,11 @@ export default function HomeModel({ lesson, number }: { lesson: Lesson; number: 
         ref={text}
         tabIndex={-1}
         onKeyDown={(e) => {
-          if (e.key === "Escape") setOpen(null);
+          if (e.key !== "Escape" || !open) return;
+          // What had the focus goes, so it goes back to the number of the part.
+          const number = text.current!.parentElement!.querySelector<HTMLElement>("[aria-pressed=true]");
+          flushSync(() => setOpen(null));
+          number?.focus({ preventScroll: true });
         }}
         className="h-[9.5rem] outline-none shrink-0 overflow-y-auto bg-card px-4 py-3 text-sm leading-relaxed"
       >

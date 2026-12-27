@@ -72,6 +72,16 @@ interface ViewportProps {
 const DOT_SIZE = 44;
 /** How far from a pick point a click on the model still counts, in metres. */
 const PICK_DISTANCE = 0.5;
+/** What the keys do to the model: degrees to the right and up, and how much nearer. The arrows turn the view as Numpad 4, 6, 8 and 2 do in Blender. */
+const KEY_TURNS: Record<string, [number, number, number?]> = {
+  ArrowLeft: [-15, 0],
+  ArrowRight: [15, 0],
+  ArrowUp: [0, 15],
+  ArrowDown: [0, -15],
+  "+": [0, 0, 0.8],
+  "=": [0, 0, 0.8],
+  "-": [0, 0, 1.25],
+};
 /** How often the viewer starts again by itself after the browser takes its WebGL context away. */
 const MAX_RESTARTS = 3;
 
@@ -319,10 +329,20 @@ export default function Viewport({
           ref={hostRef}
           role="img"
           aria-label={label}
-          tabIndex={-1}
+          tabIndex={ready && !covered ? 0 : -1}
           hidden={status === "failed"}
-          className="absolute inset-0 cursor-grab pt-2 pb-10 active:cursor-grabbing"
+          onKeyDown={(e) => {
+            const move = KEY_TURNS[e.key];
+            if (!move || e.ctrlKey || e.metaKey || e.altKey || covered) return;
+            e.preventDefault();
+            stage.current?.nudge(...move);
+          }}
+          className="peer absolute inset-0 cursor-grab pt-2 pb-10 active:cursor-grabbing"
         />
+        {/* Only with the keyboard: a mouse shows by itself that the model turns. The canvas covers a ring of the host itself. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 hidden outline-2 -outline-offset-2 outline-accent-text peer-focus-visible:block">
+          <p className="absolute top-2 left-2 rounded-sm bg-gap px-2 py-1 text-sm text-fg">Arrow keys turn, + and - zoom</p>
+        </div>
         {ready &&
           hotspots.map((h, i) => {
             const selected = h.id === selectedId;

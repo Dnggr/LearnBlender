@@ -49,7 +49,10 @@ export default function ReviewApp({ groups }: { groups: CardGroup[] }) {
   return (
     <>
       <p className="mt-4 text-muted" role="status">
-        {queue.length} {queue.length === 1 ? "card" : "cards"} left
+        {/* One text, because a screen reader may say only the part that is new. */}
+        {`${queue.length} ${queue.length === 1 ? "card" : "cards"} left`}
+        {/* After an answer the focus is on the button under the next question, and nothing else says what is asked. */}
+        <span className="sr-only">. {card.q}</span>
       </p>
       {/* The key also counts how often it was not known, so that the only card left is asked afresh too. */}
       <Question key={`${id} ${deck[id]?.lapses}`} card={card} group={group} gap={(grade) => formatGap(review(deck[id], grade, 0).due)} onAnswer={answer} />

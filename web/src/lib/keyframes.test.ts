@@ -45,5 +45,6 @@ describe("the picture of the Timeline", () => {
     );
     expect(timelineInWords({ keys: [], markers: [{ frame: 12, name: "Attack" }] }, false)).toContain("Marker Attack at 12.");
     expect(timelineInWords({ keys: [], rows: [{ name: "Coin", depth: 0, open: true }, { name: "X Location", depth: 1, axis: "x", hidden: true }] }, true)).toBe("Graph Editor. No keyframes. Coin: open. X Location: hidden.");
+    expect(timelineInWords({ keys: [], rows: [{ name: "Coin", depth: 0, open: false, point: "arrow" }], point: ["view", 12] }, true)).toBe("Graph Editor. No keyframes. Coin: closed, its arrow is used in this step. The menu View is used in this step. The keyframe at 12 is used in this step.");
   });
 });

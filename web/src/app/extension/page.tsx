@@ -49,7 +49,7 @@ export default function ExtensionPage() {
   return (
     <>
       <SiteNav active="/extension" />
-      <main className="area pt-8 md:pt-16 pb-28 md:pb-16">
+      <main id="content" className="area pt-8 md:pt-16 pb-28 md:pb-16">
         <h1 className="font-display text-4xl md:text-5xl font-semibold">Install the extension</h1>
         <p className="mt-4 text-muted leading-relaxed">
           The extension adds a Blearn tab to Blender. It loads the starter file for a lesson, checks your work without the internet and tells you what to fix.

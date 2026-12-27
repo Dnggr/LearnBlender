@@ -43,7 +43,7 @@ export default function ResourcesPage() {
   return (
     <>
       <SiteNav active="/resources" />
-      <main className="area pt-8 md:pt-12 pb-28 md:pb-16">
+      <main id="content" className="area pt-8 md:pt-12 pb-28 md:pb-16">
         <h1 className="font-display text-4xl md:text-5xl font-semibold">Free resources</h1>
         <p className="mt-4 text-muted leading-relaxed">
           Free things from other sites that help while you learn. You don&apos;t need any of them for the lessons, except Blender itself. The links open in a new tab.

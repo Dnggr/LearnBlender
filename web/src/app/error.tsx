@@ -8,7 +8,7 @@ export default function ErrorPage({ retry }: { error: unknown; retry: () => void
   return (
     <>
       <SiteNav />
-      <main className="area pt-8 md:pt-16 pb-28 md:pb-16">
+      <main id="content" className="area pt-8 md:pt-16 pb-28 md:pb-16">
         <h1 className="font-display text-4xl md:text-5xl font-semibold">This page stopped working</h1>
         <p className="mt-4 text-muted leading-relaxed">Something went wrong on this page. Your progress is still saved in this browser.</p>
         <div className="mt-8 flex flex-wrap gap-3">

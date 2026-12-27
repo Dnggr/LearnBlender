@@ -13,7 +13,7 @@ export default function ResultPage() {
   return (
     <>
       <SiteNav />
-      <main className="area pt-8 md:pt-16 pb-28 md:pb-16">
+      <main id="content" className="area pt-8 md:pt-16 pb-28 md:pb-16">
         <ResultApp lessons={RESULT_LESSONS} />
       </main>
     </>

@@ -749,6 +749,14 @@ What a tap does:
 - Each screen is an entry in the browser's history (`placeInHistory` in `flow.ts`), so Back and Forward of the browser go through the screens. The address stays that of the lesson. An address with a step after `#`, such as `/learn/2-03-extrude#s5`, opens at that step.
 - Move the focus only when it was lost, and only when something had it. Safari gives a tapped button no focus, and focusing the text then draws a blue ring round it.
 
+## Screen reader and keyboard
+
+- `web/src/lib/spoken.ts` turns what the page draws into words: keys, the rows of a panel, nodes, the Timeline. A new kind of row or picture needs its words there, and `reader.test.tsx` listens to the pages.
+- After Next, the `role="status"` line at the end of `LessonView` says the whole step, because the focus stays on Next.
+- The model takes the focus: arrow keys turn it, + and - zoom.
+- The Tailwind variant `low` is for a narrow and low window, such as a page at 400%. There a lesson scrolls instead of filling the window.
+- The first Tab of a page shows "Skip to content". So each page with `SiteNav` has `id="content"` on its `main`.
+
 ## Rules worth knowing
 
 - One press of Check my work is one `one_press()` (`extension/blearn/press.py`). In it a mesh that a rule opened stays open for the next rule, and what a function marked `@kept` worked out is not worked out again. So a rule must never change a mesh it got from `_open_mesh` or `_open_shown`, must not move the timeline, and must copy what it needs from `to_mesh()` before the next call. Outside a press nothing is kept.

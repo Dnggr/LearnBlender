@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <>
       <SiteNav active="/" />
-      <main className="area area-wide grid content-center items-center gap-12 py-10 lg:grid-cols-2">
+      <main id="content" className="area area-wide grid content-center items-center gap-12 py-10 lg:grid-cols-2">
         <div>
           <h1 className="font-display text-[2.6rem] sm:text-6xl xl:text-7xl font-semibold leading-none">
             Learn Blender
