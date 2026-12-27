@@ -758,3 +758,4 @@ Tested:
 - Lesson 11-05 teaches Displace and Wireframe: a rough rock, a second one from the same settings, and an iron cage. The lesson page can show the Texture tab.
 - Lesson 11-04 teaches Screw and Skin: the thread of a big bolt and a dead tree, both from a few lines.
 - Lesson 12-05, the project of level 12, is written: the siege, in which a wall breaks, a flag flies and a fire burns in one night picture.
+- Lesson 11-06, the project of level 11, is written: a lantern on a crooked post, with six modifiers. All 86 lessons in 13 levels exist. README, STATUS and PLAN say so.

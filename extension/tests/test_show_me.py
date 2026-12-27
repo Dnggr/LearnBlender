@@ -927,6 +927,7 @@ WITH_A_PLACE = {
     "limb_slim", "limb_tapers", "limb_bends", "limb_smooth",
     "rock_rough", "cage_open", "cage_bars", "cage_holds",
     "limb_slim", "limb_tapers", "limb_bends", "limb_smooth", "limb_tips", "limb_tips_thin", "coil_turns", "coil_closed", "coil_outward",
+    "stack_kinds", "stack_order", "parts_joined", "model_size", "parts_closed", "parts_colored",
     "lineart_from", "lineart_draws", "lineart_kinds", "lineart_width", "lineart_ink",
     "speed_lines", "panel_frame", "other_moment",
 }  # fmt: skip

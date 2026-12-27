@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Semi_Condensed, Inter } from "next/font/google";
 import { COLORS } from "@/lib/ui/colors";
+import { LESSON_ROWS } from "@/lib/allLessons";
 import { siteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
@@ -10,7 +11,7 @@ const barlow = Barlow_Semi_Condensed({ variable: "--font-barlow", subsets: ["lat
 
 export const metadata: Metadata = {
   title: { default: "Blearn: learn Blender by building", template: "%s | Blearn" },
-  description: "75 Blender lessons with a 3D model you can click, and an extension that checks your work inside Blender.",
+  description: `${LESSON_ROWS.length} Blender lessons with a 3D model you can click, and an extension that checks your work inside Blender.`,
   applicationName: "Blearn",
   metadataBase: new URL(siteUrl()),
   // Next fills in the title and the description of each page.

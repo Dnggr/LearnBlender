@@ -10,8 +10,10 @@ in what is shown: the middle of the model at some heights is the line that must 
 Those that start with `limb` are about something long that stands on the floor and can bend as far as it likes, such as a
 horn. It is cut at even distances along its own surface, counted from its foot, so it does not matter which way it goes.
 
-The last ones are about a rough stone and a cage. A stone is rough when many of its edges point inwards. A cage is looked
+Some are about a rough stone and a cage. A stone is rough when many of its edges point inwards. A cage is looked
 at from its middle in many directions: a bar is in some of them, and nothing in the others.
+
+The last ones are for the project of the level: a model of several parts in one collection.
 """
 
 import heapq
@@ -24,7 +26,7 @@ import numpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-from . import rules
+from . import arena_rules, fbx_rules, rules
 from .places import Fault, objects_at
 from .press import kept
 from .rules import OK, Result
@@ -934,6 +936,197 @@ def coil_outward(context, name: str) -> Result:
     return Fault(f'The faces of "{name}" look inward', objects_at(context.scene.objects[name]))
 
 
+# The modifiers that this level teaches, as Blender writes them.
+TAUGHT = {"SOLIDIFY": "Solidify", "LATTICE": "Lattice", "SIMPLE_DEFORM": "Simple Deform", "SCREW": "Screw", "SKIN": "Skin", "DISPLACE": "Displace", "WIREFRAME": "Wireframe"}
+
+
+def _idle(modifier) -> str:
+    """Why a modifier changes nothing, or nothing if it works."""
+    if not (modifier.show_viewport and modifier.show_render):
+        return "is switched off"
+    kind = modifier.type
+    if kind == "SIMPLE_DEFORM":
+        turns = modifier.deform_method in {"TWIST", "BEND"}
+        if abs(modifier.angle if turns else modifier.factor) < 0.01:
+            return f"has {'Angle' if turns else 'Factor'} at 0"
+    elif kind == "DISPLACE" and abs(modifier.strength) < 1e-4:
+        return "has Strength at 0"
+    elif kind == "LATTICE" and (modifier.object is None or modifier.strength < 0.01):
+        return "has no lattice at Object" if modifier.object is None else "has Strength at 0"
+    elif kind in {"SOLIDIFY", "WIREFRAME"} and abs(modifier.thickness) < 1e-5:
+        return "has Thickness at 0"
+    return ""
+
+
+def stack_kinds(context, collection: str, count: int = 4) -> Result:
+    """The parts have at least so many different modifiers of this level, and each of those does something."""
+    pieces, failure = arena_rules._pieces(context, collection)
+    if failure:
+        return failure
+    there = [(obj, modifier) for obj in pieces for modifier in obj.modifiers if modifier.type in TAUGHT]
+    works = {modifier.type for _obj, modifier in there if not _idle(modifier)}
+    if len(works) >= count:
+        return OK
+    for obj, modifier in there:
+        if modifier.type not in works:
+            return Fault(f'{TAUGHT[modifier.type]} on "{obj.name}" {_idle(modifier)}, so it changes nothing', objects_at(obj))
+    names = ", ".join(name for kind, name in TAUGHT.items() if kind in works)
+    return False, f"There {'is' if len(works) == 1 else 'are'} {len(works)} of the modifiers of this level{': ' + names if names else ''}. It needs {count} different ones"
+
+
+def _step(modifier) -> str:
+    return modifier.deform_method if modifier.type == "SIMPLE_DEFORM" else modifier.type
+
+
+# The first must be over the second, and what happens if it is not.
+ORDER = (
+    ("SKIN", "SUBSURF", "Skin must be above Subdivision. Skin makes the faces that Subdivision rounds"),
+    ("TWIST", "BEND", "Twist must be above Bend. If not, the twist turns the bend out of its way"),
+    ("TAPER", "BEND", "Taper must be above Bend. If not, it works on a model that is no longer straight"),
+    ("SOLIDIFY", "WIREFRAME", "Solidify must be above Wireframe. If not, each bar gets a second wall"),
+    ("SCREW", "SOLIDIFY", "Screw must be above Solidify. There is no sheet yet that could get thicker"),
+)
+
+
+def stack_order(context, collection: str) -> Result:
+    """In no stack is a modifier over one that has to come first."""
+    pieces, failure = arena_rules._pieces(context, collection)
+    if failure:
+        return failure
+    for obj in pieces:
+        steps = [_step(modifier) for modifier in obj.modifiers if not _idle(modifier)]
+        for first, then, why in ORDER:
+            if first in steps and then in steps and steps.index(then) < steps.index(first):
+                return Fault(f'"{obj.name}": {why}', objects_at(obj))
+    return OK
+
+
+@kept
+def _parts(context, collection: str) -> tuple[list, Result | None]:
+    """The parts of a model as they are shown, or why they can't be measured."""
+    pieces, failure = arena_rules._pieces(context, collection)
+    if failure:
+        return [], failure
+    found = []
+    for obj in pieces:
+        part = arena_rules._thing(context, obj)
+        if part is None:
+            return [], Fault(f'"{obj.name}" has no faces', objects_at(obj))
+        found.append(part)
+    return found, None
+
+
+def _near(one, two, near: float) -> bool:
+    """Whether two parts touch, or nearly. What lies in the box of another counts too, such as a flame in a cage."""
+    if any(one.low[axis] - near > two.high[axis] or two.low[axis] - near > one.high[axis] for axis in range(3)):
+        return False
+    for small, large in ((one, two), (two, one)):
+        if all(large.low[axis] - 1e-4 <= small.low[axis] and small.high[axis] <= large.high[axis] + 1e-4 for axis in range(3)):
+            return True
+    if one.tree.overlap(two.tree):
+        return True
+    return any(other.tree.find_nearest(point, near)[0] is not None for some, other in ((one, two), (two, one)) for point in some.points)
+
+
+def parts_joined(context, collection: str, near: float = 0.03) -> Result:
+    """No part hangs in the air: from the one that stands lowest, all others can be reached over parts that touch."""
+    parts, failure = _parts(context, collection)
+    if failure:
+        return failure
+    held, open_ = [min(parts, key=lambda part: part.low.z)], list(parts)
+    open_.remove(held[0])
+    for part in held:
+        more = [other for other in open_ if _near(part, other, near)]
+        held += more
+        open_ = [other for other in open_ if other not in more]
+    if not open_:
+        return OK
+    more = f" and {len(open_) - 1} more" if len(open_) > 1 else ""
+    return Fault(f'"{open_[0].obj.name}"{more} {"touch" if more else "touches"} no other part that is held', objects_at(*(part.obj for part in open_)))
+
+
+def model_size(context, collection: str, height: list, width: float, over: float = 0.02, under: float = 0.1) -> Result:
+    """All parts together stand on Z 0, are `height` from and to meters high and at most `width` wide. A stone may lie a bit in the ground."""
+    parts, failure = _parts(context, collection)
+    if failure:
+        return failure
+    low, high = (Vector([pick(getattr(part, end)[axis] for part in parts) for axis in range(3)]) for pick, end in ((min, "low"), (max, "high")))
+    foot = min(parts, key=lambda part: part.low.z).obj
+    if not -under <= low.z <= over:
+        return Fault(f'The lowest part, "{foot.name}", {"starts" if low.z > 0 else "goes down to"} {abs(low.z) * 100:.0f} cm {"over" if low.z > 0 else "under"} the floor', objects_at(foot))
+    size = high - low
+    if not height[0] - 0.005 <= size.z <= height[1] + 0.005:
+        return False, f"It is {size.z:.2f} m high, needs {height[0]:g} to {height[1]:g} m"
+    if max(size.x, size.y) > width + 0.005:
+        return False, f"It is {max(size.x, size.y):.2f} m wide, needs {width:g} m or less"
+    return OK
+
+
+def parts_closed(context, collection: str) -> Result:
+    """Every part is closed and shows its outside. The wire of a Screw may be open at its two ends."""
+    pieces, failure = arena_rules._pieces(context, collection)
+    if failure:
+        return failure
+    for obj in pieces:
+        turned = any(modifier.type == "SCREW" and not _idle(modifier) for modifier in obj.modifiers)
+        for rule in (rules.faces_outward,) if turned else (rules.no_holes, rules.faces_outward):
+            result = rule(context, obj.name, modifiers=True)
+            if not result[0]:
+                name = f'"{obj.name}"'
+                detail = result[1] if name in result[1] else f"{name}: {result[1]}"
+                return Fault(detail, objects_at(obj))
+    return OK
+
+
+def parts_fbx(context, file: str, collection: str) -> Result:
+    """The file holds every part in its place, and each has the shape it has now: a new Bend keeps the place and the triangles."""
+    held = arena_rules.arena_fbx(context, file, collection, [])
+    if not held[0]:
+        return held
+    pieces, failure = arena_rules._pieces(context, collection)
+    if failure:
+        return failure
+    for obj in pieces:
+        result = fbx_rules.fbx_same_size(context, file, obj.name)
+        if not result[0]:
+            return Fault(result[1], objects_at(obj))
+    return OK
+
+
+def _glows(material) -> bool:
+    """Whether its surface gives light of its own."""
+    tree = material.node_tree
+    output = tree and rules._output_node(tree)
+    if not output:
+        return False
+    for node in rules._nodes_behind(output.inputs["Surface"], through_shaders=True):
+        color, strength = (("Color", "Strength") if node.bl_idname == "ShaderNodeEmission" else ("Emission Color", "Emission Strength"))
+        if color not in node.inputs or strength not in node.inputs:
+            continue
+        lit = rules._live_links(node.inputs[strength]) or node.inputs[strength].default_value > 0.01
+        if lit and (rules._live_links(node.inputs[color]) or max(node.inputs[color].default_value[:3]) > 0.01):
+            return True
+    return False
+
+
+def parts_colored(context, collection: str) -> Result:
+    """Every part has a material on all its faces, and one of them glows."""
+    pieces, failure = arena_rules._pieces(context, collection)
+    if failure:
+        return failure
+    glows = False
+    for obj in pieces:
+        slots = [slot.material for slot in obj.material_slots]
+        if not any(slots):
+            return Fault(f'"{obj.name}" has no material yet', objects_at(obj))
+        shown = obj.evaluated_get(context.evaluated_depsgraph_get()).data
+        used = {min(face.material_index, len(slots) - 1) for face in getattr(shown, "polygons", ())} or set(range(len(slots)))
+        if any(slots[number] is None for number in used):
+            return Fault(f'Some faces of "{obj.name}" use a material slot that is empty', objects_at(obj))
+        glows = glows or any(_glows(slots[number]) for number in used)
+    return OK if glows else (False, "No part glows. Its material needs an Emission Strength above 0")
+
+
 MODIFIER_RULES = {
     "wall_thick": wall_thick,
     "wall_even": wall_even,
@@ -959,5 +1152,12 @@ MODIFIER_RULES = {
     "coil_turns": coil_turns,
     "coil_closed": coil_closed,
     "coil_outward": coil_outward,
+    "stack_kinds": stack_kinds,
+    "stack_order": stack_order,
+    "parts_joined": parts_joined,
+    "model_size": model_size,
+    "parts_closed": parts_closed,
+    "parts_fbx": parts_fbx,
+    "parts_colored": parts_colored,
 }
 rules.RULES |= MODIFIER_RULES

@@ -15,7 +15,7 @@ Blearn is a free site that teaches Blender from first cube to an animated charac
 | Blender to website | A result link opens the site and ticks the lesson | A live connection to localhost triggers a [browser permission prompt](https://developer.chrome.com/blog/local-network-access) and needs a server inside Blender |
 | Projects | Props and a character for Elemental Bound | Most levels end with something your game can use |
 
-**Not in version 1:** AI grading, video hosting, logins, leaderboards, geometry nodes, simulations and video editing.
+**Not in version 1:** AI grading, video hosting, logins, leaderboards and video editing. Geometry nodes (lesson 9-05) and simulations (level 12) were left out too, and came later.
 
 “Blearn” is a working name. Rename it before you buy a domain or publish the extension.
 
@@ -36,7 +36,7 @@ The lesson text and its checks can’t drift apart, because both come from the s
 
 ## Curriculum
 
-There are 10 levels and 71 lessons (the first plan had 8 levels and 53 lessons). Each level ends in a project, and passing the project unlocks the next level.
+There are 13 levels and 86 lessons (the first plan had 8 levels and 53 lessons). Each level ends in a project, and passing the project unlocks the next level.
 
 | Level | Lessons | You learn | Project | What the extension checks |
 | --- | --- | --- | --- | --- |

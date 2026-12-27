@@ -92967,6 +92967,895 @@
     ]
   },
   {
+    "id": "11-06-crooked-lantern",
+    "level": 11,
+    "order": 6,
+    "title": "Project: a lantern on a crooked post",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/introduction.html",
+    "why": "This is a project. It brings the modifiers of this level together on one prop: a crooked post with an iron lantern. Such a light shows the player where to go, and it makes a dark place feel old and strange.",
+    "goal": {
+      "model": "lantern",
+      "caption": "A crooked lantern from five simple parts: two cylinders, a bent post, a cone and three points. Modifiers do the rest."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Each screen is one stage of the plan. In a new file, delete the gray cube. Press Shift + A and choose Mesh > Cylinder. In the panel at the lower left, set Vertices to 4, Radius to 0.14, Depth to 3 and Location Z to 1.5. The page already shows the colors. You add them at the end.",
+        "key": "Shift + A",
+        "menu": "Add > Mesh > Cylinder",
+        "model": "straight",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ]
+      },
+      {
+        "id": "s2",
+        "text": "A bend starts at the origin, so the origin must be at the foot. Choose Object > Set Origin > Origin to 3D Cursor. Press F2, type Post and press Enter. Now press Numpad 1 and the period key on the numpad. No numpad? Choose View > Viewpoint > Front, then View > Frame Selected. Stuck? Lesson 11-03.",
+        "menu": "Object > Set Origin > Origin to 3D Cursor",
+        "model": "straight",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s3",
+        "text": "The post can only bend where it has points. Press Tab. Hold the mouse over a long upright edge and press Ctrl + R. Type 11 and press Enter, then right-click. Press Tab again. Stuck? Lesson 2-05.",
+        "key": "Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "model": "cut",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s4",
+        "text": "Twist the post. In the tab Modifiers, choose Add Modifier > Deform > Simple Deform. At Axis click Z, and at Angle type 90. The wood looks as if it had grown that way. Then close this panel with the small arrow at its left end, so that the next one has room.",
+        "menu": "Add Modifier > Deform > Simple Deform",
+        "model": "twisted",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "SimpleDeform"
+            },
+            {
+              "buttons": [
+                "Twist",
+                "Bend",
+                "Taper",
+                "Stretch"
+              ],
+              "on": [
+                "Twist"
+              ],
+              "point": "Twist"
+            },
+            {
+              "label": "Angle",
+              "number": "90°",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "Z"
+              ],
+              "point": "Z"
+            },
+            {
+              "header": "Restrictions",
+              "inside": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "text": "Now make it crooked. Add a second Simple Deform. Click Bend, at Axis click Y, and at Angle type 60. The post leans to the right like a tree in the wind. Its foot stays flat on the floor, because the origin is there.",
+        "menu": "Simple Deform panel > Bend",
+        "model": "bent",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "SimpleDeform"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "SimpleDeform.001"
+            },
+            {
+              "buttons": [
+                "Twist",
+                "Bend",
+                "Taper",
+                "Stretch"
+              ],
+              "on": [
+                "Bend"
+              ],
+              "point": "Bend"
+            },
+            {
+              "label": "Angle",
+              "number": "60°",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "Y"
+              ],
+              "point": "Y"
+            },
+            {
+              "header": "Restrictions",
+              "inside": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s6",
+        "text": "Does the order matter? Hold the mouse on the dots at the right end of the lower panel and drag it above the other one. Now Bend comes first, and the twist turns the bent top around Z. The post ends somewhere else.",
+        "menu": "Simple Deform panel > dots at the right end",
+        "model": "wrong",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s7",
+        "text": "Move the mouse over the viewport and press Ctrl + Z. Twist is on top again and Bend below it. Blender works from top to bottom. So first shape a model while it is straight, and bend it last.",
+        "key": "Ctrl + Z",
+        "menu": "Edit > Undo",
+        "model": "bent",
+        "mode": "object",
+        "active": "post",
+        "select": [
+          "post"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s8",
+        "text": "Now an iron hook from three points. Add a Plane with Location X 1.4 and Z 2.46. Press Tab, then M, and choose At Center. One point is left, inside the end of the post. Press E, X, type 0.3, Enter. Press E, Z, type -0.3, Enter. Stuck? Lesson 11-04.",
+        "key": "E, X",
+        "menu": "Mesh > Extrude > Extrude Vertices",
+        "model": "lines",
+        "mode": "edit",
+        "active": "hook",
+        "selectMode": "vertex",
+        "select": [
+          "hook_end"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s9",
+        "text": "Press Tab. Choose Add Modifier > Generate > Skin. With the mouse over the viewport, press Tab, then A. Press Ctrl + A, type 0.15 and press Enter. Press Tab again.\nNow choose Add Modifier > Generate > Subdivision Surface. Leave it below Skin. Press F2 and name it Hook.",
+        "key": "Ctrl + A",
+        "menu": "Mesh > Transform > Skin Resize",
+        "model": "hook",
+        "mode": "object",
+        "active": "hook",
+        "select": [
+          "hook"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "Skin"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Subdivision"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Levels Viewport",
+              "number": "1"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s10",
+        "text": "The cage starts as a plain block. Add a Cylinder: Vertices 6, Radius 0.18, Depth 0.44, Location X 1.7 and Z 1.78. Name it Cage. Press the period key on the numpad to see it larger. It hangs too low, but the roof will close the gap.",
+        "key": "Shift + A",
+        "menu": "Add > Mesh > Cylinder",
+        "model": "block",
+        "mode": "object",
+        "active": "cage",
+        "select": [
+          "cage"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s11",
+        "text": "Choose Add Modifier > Generate > Wireframe. It turns each edge into a bar and takes the faces away. At Thickness, type 0.03. A block with few edges gives a clean cage with few bars. Stuck? Lesson 11-05.",
+        "menu": "Add Modifier > Generate > Wireframe",
+        "model": "cage",
+        "mode": "object",
+        "active": "cage",
+        "select": [
+          "cage"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "Wireframe"
+            },
+            {
+              "label": "Thickness",
+              "number": "0.03 m",
+              "point": true
+            },
+            {
+              "label": "Offset",
+              "number": "0.0000"
+            },
+            {
+              "tick": false,
+              "name": "Boundary"
+            },
+            {
+              "tick": true,
+              "name": "Replace Original"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "text": "The roof is a cone without a base. Choose Shift + A > Mesh > Cone. Set Vertices to 6, Radius 1 to 0.26, Depth to 0.2 and Base Fill Type to Nothing. Set Location X to 1.7 and Z to 2.08. Name it Roof. Now it touches the hook and the cage.",
+        "key": "Shift + A",
+        "menu": "Add > Mesh > Cone",
+        "model": "sheet",
+        "mode": "object",
+        "active": "roof",
+        "select": [
+          "roof"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s13",
+        "text": "From below you would look through the roof, because its sheet has no thickness. Choose Add Modifier > Generate > Solidify. At Thickness, type 0.02. Now it has an inside too, and a game shows it from below. Stuck? Lesson 11-01.",
+        "menu": "Add Modifier > Generate > Solidify",
+        "model": "roof",
+        "mode": "object",
+        "active": "roof",
+        "select": [
+          "roof"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "Solidify"
+            },
+            {
+              "label": "Mode",
+              "menu": "Simple"
+            },
+            {
+              "label": "Thickness",
+              "number": "0.02 m",
+              "point": true
+            },
+            {
+              "label": "Offset",
+              "number": "-1.0000"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s14",
+        "text": "The light is a small block inside the cage. Add a Cylinder: Vertices 6, Radius 0.13, Depth 0.42, Location X 1.7 and Z 1.78. Name it Glow. This part needs no modifier. Not everything does.",
+        "key": "Shift + A",
+        "menu": "Add > Mesh > Cylinder",
+        "model": "lantern",
+        "mode": "object",
+        "active": "glow",
+        "select": [
+          "glow"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s15",
+        "text": "Put all parts into one collection. In the Outliner, click Post. Hold Ctrl and click Hook, Cage, Roof and Glow. Move the mouse over the viewport and press M. Choose New Collection, type Lantern and click Create. Stuck? Lesson 1-04.",
+        "key": "M",
+        "menu": "Object > Collection > Move to Collection",
+        "model": "lantern",
+        "mode": "object",
+        "active": "glow",
+        "select": [
+          "glow",
+          "post",
+          "hook",
+          "cage",
+          "roof"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s16",
+        "text": "Click only Post. In the tab Material, click New. Call it Wood. Click Base Color and type 7A5230 at Hex.\nClick Hook and make a material Iron with 5B6068 at Hex. Then click Cage, hold Ctrl and click Roof and, last, Hook. Press Ctrl + L and choose Link Materials. Stuck? Lesson 3-01.",
+        "key": "Ctrl + L",
+        "menu": "Object > Link/Transfer Data > Link Materials",
+        "model": "lantern",
+        "mode": "object",
+        "active": "hook",
+        "select": [
+          "hook",
+          "cage",
+          "roof"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s17",
+        "text": "Click only Glow and make a material Glow. Scroll down in the tab Material and open Emission. Click Color and type FFB347 at Hex. At Strength, type 5. Press Z and choose Material Preview. The part inside the cage shines now. Stuck? Lesson 3-01.",
+        "menu": "Material tab > Emission",
+        "model": "lantern",
+        "mode": "object",
+        "active": "glow",
+        "select": [
+          "glow"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s18",
+        "text": "Look at the cost. In Viewport Overlays, the two circles at the top right of the viewport, tick Statistics. All five parts have 624 triangles, and 336 of them are in the hook. If you need many lanterns, take the Subdivision Surface away first. Nobody looks that closely at a hook.",
+        "menu": "Viewport Overlays > Statistics",
+        "model": "lantern",
+        "mode": "object",
+        "active": "hook",
+        "select": [
+          "hook"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s19",
+        "text": "Save the file as lantern.blend. Select all five parts in the Outliner, as in step 15. Choose File > Export > FBX (.fbx). Take the preset Unity Prop. Selected Objects must have a tick. The name must be lantern.fbx. The modifiers are built into the .fbx, and your .blend keeps them. Stuck? Lesson 8-02.",
+        "menu": "File > Export > FBX (.fbx)",
+        "model": "lantern",
+        "mode": "object",
+        "active": "glow",
+        "select": [
+          "glow",
+          "post",
+          "hook",
+          "cage",
+          "roof"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s20",
+        "text": "Drag lantern.fbx into the folder Assets in Unity, and from there into the scene. It comes with its five parts. A glowing material lights up nothing around it in a game. So right-click the lantern in the Hierarchy window, choose Light > Point Light, and move that light into the cage.",
+        "model": "lantern",
+        "mode": "object",
+        "active": "glow",
+        "select": [
+          "glow"
+        ],
+        "view": "front"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "plain",
+        "label": "Square post",
+        "at": [
+          0.05,
+          -0.05,
+          1.5
+        ],
+        "models": [
+          "straight"
+        ],
+        "key": "Shift + A",
+        "menu": "Add > Mesh > Cylinder",
+        "how": "A cylinder with four sides is a square post. It has eight points, four at the foot and four at the top.",
+        "step": "s1"
+      },
+      {
+        "id": "loops",
+        "label": "Loops in the post",
+        "at": [
+          0.05,
+          -0.075,
+          1.5
+        ],
+        "models": [
+          "cut",
+          "twisted"
+        ],
+        "key": "Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "how": "Each loop is a place where the post can bend. Eleven loops give twelve straight pieces, and for a post that is round enough. More loops cost more triangles, and nobody sees them.",
+        "step": "s3"
+      },
+      {
+        "id": "bend",
+        "label": "Twist, then bend",
+        "at": [
+          0.41,
+          -0.1,
+          1.5
+        ],
+        "models": [
+          "bent",
+          "lines",
+          "hook",
+          "block",
+          "cage",
+          "sheet",
+          "roof",
+          "lantern"
+        ],
+        "from": "s3",
+        "make": [
+          {
+            "text": "Click the post. Add a Simple Deform, click Z at Axis and type 90 at Angle.",
+            "keys": [
+              "90",
+              "Enter"
+            ],
+            "model": "twisted",
+            "mode": "object",
+            "active": "post",
+            "select": [
+              "post"
+            ],
+            "view": "front"
+          },
+          {
+            "text": "Add a second Simple Deform. Click Bend, click Y at Axis and type 60 at Angle.",
+            "keys": [
+              "60",
+              "Enter"
+            ],
+            "model": "bent",
+            "main": true
+          }
+        ],
+        "menu": "Add Modifier > Deform > Simple Deform",
+        "how": "Two Simple Deform modifiers on one straight block. Twist is on top and turns it while it is straight. Bend is below and works on the twisted post.",
+        "step": "s5"
+      },
+      {
+        "id": "turned",
+        "label": "Bend first",
+        "at": [
+          0.16,
+          0.04,
+          1.123
+        ],
+        "models": [
+          "wrong"
+        ],
+        "menu": "Simple Deform panel > dots at the right end",
+        "how": "The same two modifiers with the same numbers, only in the other order. The twist now turns a post that is already bent, and the top swings around Z.",
+        "step": "s6"
+      },
+      {
+        "id": "hook",
+        "label": "Hook",
+        "at": [
+          1.63,
+          -0.03,
+          2.46
+        ],
+        "models": [
+          "hook",
+          "block",
+          "cage",
+          "sheet",
+          "roof",
+          "lantern"
+        ],
+        "from": "s7",
+        "make": [
+          {
+            "text": "Add a plane at X 1.4 and Z 2.46. Press Tab, then M, and choose At Center. Press E, X, 0.3, Enter and E, Z, -0.3, Enter.",
+            "keys": [
+              "M",
+              "E",
+              "X",
+              "0.3",
+              "Enter",
+              "E",
+              "Z",
+              "-0.3",
+              "Enter"
+            ],
+            "model": "lines",
+            "mode": "edit",
+            "active": "hook",
+            "selectMode": "vertex",
+            "select": [
+              "hook_end"
+            ],
+            "view": "front"
+          },
+          {
+            "text": "Press Tab. Add a Skin. Press Tab and A, then Ctrl + A, type 0.15 and press Enter. Press Tab and add a Subdivision Surface.",
+            "keys": [
+              "Tab",
+              "A",
+              "Ctrl + A",
+              "0.15",
+              "Enter",
+              "Tab"
+            ],
+            "model": "hook",
+            "mode": "object",
+            "active": "hook",
+            "select": [
+              "hook"
+            ],
+            "main": true
+          }
+        ],
+        "menu": "Add Modifier > Generate > Skin",
+        "how": "Three points and two lines with a Skin around them. The first point is inside the post, so there is no gap between the wood and the iron.",
+        "step": "s9"
+      },
+      {
+        "id": "cage",
+        "label": "Cage",
+        "at": [
+          1.7,
+          -0.17,
+          1.565
+        ],
+        "models": [
+          "cage",
+          "sheet",
+          "roof",
+          "lantern"
+        ],
+        "from": "s9",
+        "make": [
+          {
+            "text": "Add a cylinder: Vertices 6, Radius 0.18, Depth 0.44, Location X 1.7 and Z 1.78.",
+            "keys": [
+              "Shift + A"
+            ],
+            "model": "block",
+            "mode": "object",
+            "active": "cage",
+            "select": [
+              "cage"
+            ],
+            "view": "front"
+          },
+          {
+            "text": "Choose Add Modifier > Generate > Wireframe and type 0.03 at Thickness.",
+            "keys": [
+              "0.03",
+              "Enter"
+            ],
+            "model": "cage",
+            "main": true
+          }
+        ],
+        "menu": "Add Modifier > Generate > Wireframe",
+        "how": "A cylinder with six sides has only 18 edges, so the cage has 18 bars. If you subdivide it first, you get hundreds of bars and a net instead of a cage.",
+        "step": "s11"
+      },
+      {
+        "id": "roof",
+        "label": "Roof",
+        "at": [
+          1.78,
+          -0.11,
+          2.08
+        ],
+        "models": [
+          "sheet",
+          "roof",
+          "lantern"
+        ],
+        "from": "s11",
+        "make": [
+          {
+            "text": "Add a cone: Vertices 6, Radius 1 0.26, Depth 0.2, Base Fill Type Nothing, Location X 1.7 and Z 2.08.",
+            "keys": [
+              "Shift + A"
+            ],
+            "model": "sheet",
+            "mode": "object",
+            "active": "roof",
+            "select": [
+              "roof"
+            ],
+            "view": "front"
+          },
+          {
+            "text": "Choose Add Modifier > Generate > Solidify and type 0.02 at Thickness.",
+            "keys": [
+              "0.02",
+              "Enter"
+            ],
+            "model": "roof",
+            "main": true
+          }
+        ],
+        "menu": "Add Modifier > Generate > Solidify",
+        "how": "A cone without a base is a thin sheet. Solidify gives it a second side below. Without that, Unity shows nothing when the player looks up at it.",
+        "step": "s13"
+      },
+      {
+        "id": "glow",
+        "label": "Glow",
+        "at": [
+          1.75,
+          -0.1,
+          1.78
+        ],
+        "models": [
+          "lantern"
+        ],
+        "key": "Shift + A",
+        "menu": "Add > Mesh > Cylinder",
+        "how": "A plain block with a material that has Emission. It is the brightest spot of the model, so the eye goes there first.",
+        "step": "s14"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "The post twists into a flat, torn shape.",
+        "fix": "The axis is wrong. A post that stands upright twists around Z. For a bend to the side, take Y in the front view."
+      },
+      {
+        "problem": "The post bends, but its foot leaves the floor.",
+        "fix": "Its origin is in the middle. Choose Object > Set Origin > Origin to 3D Cursor while the 3D cursor is in the center of the world. Is the cursor somewhere else? Press Shift + C first."
+      },
+      {
+        "problem": "The second Simple Deform does the wrong thing.",
+        "fix": "Look at which panel you change. A new modifier is always at the bottom of the list. Close the upper panel with its small arrow."
+      },
+      {
+        "problem": "The cage is a thick block or full of holes.",
+        "fix": "The bars are thicker than the faces between them. Type a smaller number at Thickness, such as 0.02. Also look at Scale in the Object tab: it must be 1."
+      },
+      {
+        "problem": "In Unity the roof disappears when you look at it from below.",
+        "fix": "It has no Solidify, or you exported before you added it. Export again under the same name."
+      },
+      {
+        "problem": "The .fbx has a camera and a lamp in it.",
+        "fix": "Tick Selected Objects in the export window, and select only the parts of the lantern before you export."
+      }
+    ],
+    "exercise": "Now build a lantern of your own. Change the one from the plan, or start again in a new file: a street lamp, a lamp in a dead tree, one on a chain.\n- All its parts are in the collection Lantern, and the post has the name Post.\n- At least 4 different modifiers of this level are at work: Solidify, Lattice, Simple Deform, Screw, Skin, Displace, Wireframe. Don't apply them.\n- The post stands on the floor and is crooked, with loops for the bend.\n- It is 1.8 to 4 m high and at most 2.5 m wide.\n- No part hangs in the air. Every part is closed and has the scale 1.\n- Every part has a material, and one part glows.\n- All together have 3000 triangles or fewer.\nSave it as lantern.blend and export all parts as lantern.fbx beside it, with your preset Unity Prop.",
+    "exerciseModel": "lantern",
+    "checks": [
+      {
+        "rule": "stack_kinds",
+        "label": "4 different modifiers of this level are at work",
+        "collection": "Lantern",
+        "count": 4,
+        "hint": "Put all parts into a collection with the name Lantern. Count the kinds, not the modifiers: two times Simple Deform is one kind. For one more, make a rough stone at the foot with Displace, or a spring with Screw."
+      },
+      {
+        "rule": "stack_order",
+        "label": "The modifiers are in a good order",
+        "collection": "Lantern",
+        "hint": "Hold the mouse on the dots at the right end of a panel and drag it up or down. Blender works from top to bottom."
+      },
+      {
+        "rule": "model_bent",
+        "label": "The post is crooked",
+        "name": "Post",
+        "hint": "Click the post, press F2 and name it Post. Bend it with a Simple Deform: Bend at Axis Y or X, with 30 or more at Angle. A Lattice or a Skin around crooked lines works too."
+      },
+      {
+        "rule": "limb_smooth",
+        "label": "The post has loops and no kink",
+        "name": "Post",
+        "parts": 6,
+        "hint": "In Edit Mode, hold the mouse over a long edge of the post, press Ctrl + R, type 11, press Enter and right-click."
+      },
+      {
+        "rule": "model_size",
+        "label": "It stands on the floor, 1.8 to 4 m high and at most 2.5 m wide",
+        "collection": "Lantern",
+        "height": [
+          1.8,
+          4
+        ],
+        "width": 2.5,
+        "hint": "Select all parts and move them with G, then Z, until the foot is on the red line of the front view. If the size is wrong, press S, type a number, press Enter, then press Ctrl + A and choose Scale."
+      },
+      {
+        "rule": "parts_joined",
+        "label": "No part hangs in the air",
+        "collection": "Lantern",
+        "hint": "Every part must touch another one, and in the end the post. Press Numpad 1 and move the part until it goes a little into the next one. Look from the side with Numpad 3 too."
+      },
+      {
+        "rule": "parts_closed",
+        "label": "Every part is closed and shows its outside",
+        "collection": "Lantern",
+        "hint": "An open sheet, such as a roof, needs a Solidify modifier. If faces look inward, select all in Edit Mode and press Shift + N."
+      },
+      {
+        "rule": "arena_scale",
+        "label": "Every part has the scale 1",
+        "collection": "Lantern",
+        "names": [],
+        "hint": "In Object Mode, click the part, press Ctrl + A with the mouse over the viewport and choose Scale. Then look at Thickness again, because it can look different now."
+      },
+      {
+        "rule": "parts_colored",
+        "label": "Every part has a material, and one glows",
+        "collection": "Lantern",
+        "hint": "In the tab Material, click New. For the part that glows, open Emission in its material, give Color a warm tone and type 5 at Strength."
+      },
+      {
+        "rule": "arena_triangles",
+        "label": "3000 triangles or fewer",
+        "at_most": 3000,
+        "hint": "Turn on Statistics in Viewport Overlays. Look at the Subdivision modifier first: each level has four times as many. 1 at Levels Viewport is enough, or none at all. Other models in this file count too."
+      },
+      {
+        "rule": "file_beside",
+        "label": "lantern.fbx is in the folder of your .blend",
+        "file": "lantern.fbx",
+        "hint": "Save your .blend. Then choose File > Export > FBX (.fbx), go to the same folder and export with the name lantern.fbx."
+      },
+      {
+        "rule": "parts_fbx",
+        "label": "lantern.fbx holds all parts as they are now",
+        "file": "lantern.fbx",
+        "collection": "Lantern",
+        "hint": "Right-click the collection Lantern in the Outliner and choose Select Objects. Export again with Selected Objects ticked. Do that after every change."
+      },
+      {
+        "rule": "fbx_scale",
+        "label": "In the file, every part has the scale 1",
+        "file": "lantern.fbx",
+        "hint": "In the export window, take the preset Unity Prop. It sets Apply Scalings to FBX All, as in lesson 8-02."
+      },
+      {
+        "rule": "fbx_straight",
+        "label": "In the file, no part is turned",
+        "file": "lantern.fbx",
+        "hint": "In Blender, select all parts, press Ctrl + A and choose Rotation. In the export window, take the preset Unity Prop. It ticks Apply Transform."
+      }
+    ],
+    "hints": [
+      "Start with the post, because everything hangs on it. Shape it while it is straight, and bend it last. Then add one part after the other from top to bottom, and let each go a little into the next one.",
+      "For each part, ask what it is in its simplest form. A chain or a spring is a line that Screw turns. A branch is a Skin around lines. A cage is a block with a Wireframe. A roof or a shade is a sheet with Solidify. A stone at the foot is a ball with Displace.",
+      "The shortest way: do the plan up to step 17. Then make it yours: type 45 instead of 60 at the Bend. Select Hook, Cage, Roof and Glow, press G, X, type -0.31 and press Enter, then G, Z, 0.22, Enter. Save, select all parts, export lantern.fbx again and press Check my work."
+    ],
+    "cards": [
+      {
+        "q": "In which order does Blender work through modifiers?",
+        "a": "From the top of the list to the bottom"
+      },
+      {
+        "q": "Twist and Bend on one post. Which comes first?",
+        "a": "Twist. Shape a model while it is straight, and bend it last."
+      },
+      {
+        "q": "How do you change the order of modifiers?",
+        "a": "Drag the dots at the right end of the panel"
+      },
+      {
+        "q": "Why must the origin of a post be at its foot?",
+        "a": "Because bend and twist start there. The foot stays where it is."
+      },
+      {
+        "q": "Which modifier makes a cage from a block?",
+        "a": "Wireframe. Each edge becomes a bar."
+      },
+      {
+        "q": "Does a glowing material light up its surroundings in Unity?",
+        "a": "No. Put a Point Light beside it."
+      },
+      {
+        "q": "What does the FBX export do with modifiers?",
+        "a": "It builds them into the .fbx. The .blend keeps them."
+      }
+    ]
+  },
+  {
     "id": "12-01-rigid-body",
     "level": 12,
     "order": 1,

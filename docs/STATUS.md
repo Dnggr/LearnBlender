@@ -1,23 +1,24 @@
 # Blearn status
 
-What works, what is wrong, what is left, and what only a person can check. What changed and when is in [AI_ACTIVITY.md](../AI_ACTIVITY.md). Updated 2026-12-26.
+What works, what is wrong, what is left, and what only a person can check. What changed and when is in [AI_ACTIVITY.md](../AI_ACTIVITY.md). Updated 2026-12-27.
 
 The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are not tested and phone problems are not listed.
 
 ## What works
 
-Lessons: all 71 lessons of levels 1 to 10 in `PLAN.md`. Each has steps with a 3D model, an exercise with checks, three hints, common mistakes and review cards.
+Lessons: all 86 lessons of levels 1 to 13 in `PLAN.md`. Each has steps with a 3D model, an exercise with checks, three hints, common mistakes and review cards.
 
 - [x] Every step gives one action, or a short list of them, in about 60 words or fewer. "Your turn" is a list too
 - [x] A script in `solutions/` does each lesson in Blender 5.2.6, proves that the numbers in the text give the picture, and passes every check
 - [x] Each step was looked at in a browser, its picture against its text
-- [x] Every lesson was played with real clicks in a Blender 5.2.6 window. All 49 links to Blender's manual open
+- [x] Every lesson was played with real clicks in a Blender 5.2.6 window. All links to Blender's manual open
 
 Site:
 
 - [x] Home, lessons, review, extension and free resources
 - [x] One screen for each step. A click on a number plays how that part is made
 - [x] The picture shows what Blender shows for that step: the selection and its mode, the 3D view, and where they matter the Outliner, the Properties editor, the Shader Editor, the UV Editor, the Timeline, the Graph Editor, a render, and Unity's Animator and Inspector
+- [x] The page Modifiers lists every modifier of Blender with one line, and leads to the lesson or to the manual. A test compares the names with Blender
 - [x] Review asks the cards of passed lessons again when they are due, and the home page says how many
 - [x] Progress stays in the browser. "Keep your progress" on the page Lessons saves it to a file and loads it again
 - [x] "Compare it yourself": the learner's own picture beside the model of the lesson, with yes/no questions, in lessons where a check can't see whether it looks good
@@ -38,6 +39,8 @@ Lesson screen and viewer:
 Checkers, wrong results that still pass:
 
 - [ ] Look around: a lucky guess of the box (1 in 4)
+- [ ] Arena project (9-08): a piece that got another form after the export, with the same place and as many triangles, still passes with the old .fbx
+- [ ] Displace and Wireframe: a stone that must turn or slide around a bar to get out of its cage counts as held
 
 Checkers, right results that fail:
 
@@ -64,8 +67,9 @@ Nothing of the plan is left to build. New lessons are the owner's choice.
 
 Checks nobody has done:
 
-- [ ] A person who is new to Blender follows the lessons. All 71 were played with real clicks in a real Blender window, but by an AI on Linux, in a window of 1600 x 900. Most screens of the lessons were also looked at as on a small laptop (1366 x 768) and with Resolution Scale 1.5, but not played in that size. A learner may stumble elsewhere
-- [ ] Level 8 in Unity. No lesson was tried in Unity: the names of its windows and buttons were compared with Unity's manual for 2022.3 and 6.2 (Make Transition and Install Editor in the Hub only with search results, and some versions of Unity 6 may group menus differently), and FighterMove.cs was only run with stand-ins for Unity's classes
+- [ ] A person who is new to Blender follows the lessons. All 86 were played with real clicks in a real Blender window (in levels 11 to 13 some last words changed after that), but by an AI on Linux, in a window of 1600 x 900. Most screens of the lessons were also looked at as on a small laptop (1366 x 768) and with Resolution Scale 1.5, but not played in that size. A learner may stumble elsewhere
+- [ ] The simulations of level 12 on a weak PC. They take seconds to a minute on 4 cores without a graphics card
+- [ ] Level 8 in Unity, and the last steps of 11-06. No lesson was tried in Unity: the names of its windows and buttons were compared with Unity's manual for 2022.3 and 6.2 (Make Transition and Install Editor in the Hub only with search results, and some versions of Unity 6 may group menus differently), and FighterMove.cs was only run with stand-ins for Unity's classes
 - [ ] Safari on a real Mac, and a person who uses a screen reader. The site was read with Orca 46 in Firefox on 2026-12-27, without sound: each step, picture and key is said. NVDA, JAWS and VoiceOver were not tried. On 2026-12-27 every screen of all 71 lessons was opened in Firefox 162 and in WebKitGTK 2.52, which has the engine of Safari: no error, nothing too wide. In both, the pictures, turning a model, playing a part, the result link and the saved progress work
 
 For the owner to decide:
