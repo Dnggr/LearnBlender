@@ -87726,5 +87726,920 @@
         "a": "Pose and outline are clear even when it is as small as a stamp"
       }
     ]
+  },
+  {
+    "id": "13-01-grease-pencil",
+    "level": 13,
+    "order": 1,
+    "title": "Drawing with Grease Pencil",
+    "manual": "https://docs.blender.org/manual/en/5.2/grease_pencil/introduction.html",
+    "why": "Blender can draw, too. With Grease Pencil you make an emblem, a sketch of your next model, or a cartoon, right in the 3D room. Unity can't read these drawings. You bring them into a game as a picture, or as a mesh.",
+    "goal": {
+      "model": "night",
+      "caption": "A fire emblem on a banner of cloth: three lines in ink, and three colors on a layer of their own."
+    },
+    "starter": "starter.blend",
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new file, delete the gray cube. Press N, open the tab Blearn, pick this lesson and click Load starter file. Click the banner. With the mouse over the viewport, press 1 on the numpad, then the period key on the numpad. No numpad? Choose View > Viewpoint > Front, then View > Frame Selected.",
+        "key": "Numpad 1, Numpad .",
+        "menu": "View > Viewpoint > Front",
+        "model": "start",
+        "mode": "object",
+        "view": "front",
+        "select": [
+          "banner"
+        ],
+        "active": "banner"
+      },
+      {
+        "id": "s2",
+        "text": "Grease Pencil is Blender's drawing pencil. Hold the mouse over the viewport, press Shift + A and choose Grease Pencil > Blank. Blank is an empty sheet, so you see nothing yet. Only the Outliner has a new line: GPencil. Press F2, type Flame and press Enter.",
+        "key": "Shift + A",
+        "menu": "Add > Grease Pencil > Blank",
+        "model": "banner",
+        "mode": "object",
+        "view": "front",
+        "select": [
+          "drawing"
+        ],
+        "active": "drawing"
+      },
+      {
+        "id": "s3",
+        "text": "At the top left of the viewport, click Object Mode and choose Draw Mode. The first time, it can take a few seconds. Now you have a small studio:\n- At the left are the drawing tools.\n- At the top are the settings of your brush.\n- At the bottom are all brushes.\nA mouse is enough.",
+        "menu": "Object Mode > Draw Mode",
+        "model": "banner",
+        "mode": "draw",
+        "view": "front"
+      },
+      {
+        "id": "s4",
+        "text": "A line in a 3D room needs a surface to lie on. At the top, in the middle, are the buttons Origin and View. Click this View and choose Front (X-Z). From now on, all lines lie on one upright, invisible sheet of glass. It goes through the origin of your drawing, a hand in front of the banner.",
+        "menu": "Drawing Plane > Front (X-Z)",
+        "model": "banner",
+        "mode": "draw",
+        "view": "front"
+      },
+      {
+        "id": "s5",
+        "text": "Open the green Data tab at the right: a curly line. In the panel Layers is one line with the name Layer. A layer is a sheet of clear film. You draw on one, and the others stay as they are. Double-click the name, type Sketch and press Enter.",
+        "model": "banner",
+        "mode": "draw",
+        "view": "front",
+        "panel": {
+          "tab": "Data",
+          "kind": "greasepencil",
+          "point": true,
+          "rows": [
+            {
+              "header": "Layers"
+            },
+            {
+              "layers": [
+                {
+                  "name": "Sketch"
+                }
+              ],
+              "chosen": 0,
+              "point": "Sketch"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s6",
+        "text": "Click the plus beside the list. A new layer is on top. Double-click its name, type Ink and press Enter. Click the plus again and name that layer Color. The top of the list is in front, and color must not cover the ink. So click the arrow down beside the list two times, until Color is at the bottom.",
+        "model": "banner",
+        "mode": "draw",
+        "view": "front",
+        "panel": {
+          "tab": "Data",
+          "kind": "greasepencil",
+          "rows": [
+            {
+              "header": "Layers"
+            },
+            {
+              "layers": [
+                {
+                  "name": "Ink"
+                },
+                {
+                  "name": "Sketch"
+                },
+                {
+                  "name": "Color"
+                }
+              ],
+              "chosen": 2,
+              "point": [
+                "plus",
+                "down"
+              ]
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s7",
+        "text": "You always draw on the layer that is selected in the list. Click Sketch. Then change two numbers at the top of the viewport:\n- Size: click the middle of the number, type 0.02 and press Enter.\n- Strength: type 0.3 in the same way.\nThin and pale is right for a sketch.",
+        "model": "banner",
+        "mode": "draw",
+        "view": "front",
+        "panel": {
+          "tab": "Data",
+          "kind": "greasepencil",
+          "rows": [
+            {
+              "header": "Layers"
+            },
+            {
+              "layers": [
+                {
+                  "name": "Ink"
+                },
+                {
+                  "name": "Sketch"
+                },
+                {
+                  "name": "Color"
+                }
+              ],
+              "chosen": 1,
+              "point": "Sketch"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s8",
+        "text": "For a ring, hold the mouse button on the square at the left, the tool Box, until a list opens. Move to Circle and let go. Hold Alt and drag from the middle of the banner toward a lower corner. While dragging, hold Shift too, and it gets round. When it is nearly as wide as the banner, let go and press Enter.",
+        "key": "Alt",
+        "model": "ring",
+        "mode": "draw",
+        "view": "front"
+      },
+      {
+        "id": "s9",
+        "text": "Now the flame. Click the pencil at the left, the tool Brush. Hold the mouse button and draw in one go: from the bottom up the left side, three tips, and down the right side. Leave some room to the ring. It does not have to be good. A sketch is there to find the shape.",
+        "model": "sketch",
+        "mode": "draw",
+        "view": "front"
+      },
+      {
+        "id": "s10",
+        "text": "You don't like a line? There are two ways:\n- Ctrl + Z takes back the last line.\n- The eraser at the left is the tool Erase. Tick Active Layer at the top and drag over a line: only that piece goes away.\nTry both. Then click the tool Brush again and repair your sketch.",
+        "key": "Ctrl + Z",
+        "menu": "Edit > Undo",
+        "model": "sketch",
+        "mode": "draw",
+        "view": "front"
+      },
+      {
+        "id": "s11",
+        "text": "Now with ink. Click the layer Ink. At the top of the viewport, set Size to 0.04 and Strength to 1. The line is now two times as thick, and really black. Ink lies on a layer of its own, so you can follow the lines of your sketch and still take the sketch away later.",
+        "model": "sketch",
+        "mode": "draw",
+        "view": "front",
+        "panel": {
+          "tab": "Data",
+          "kind": "greasepencil",
+          "rows": [
+            {
+              "header": "Layers"
+            },
+            {
+              "layers": [
+                {
+                  "name": "Ink"
+                },
+                {
+                  "name": "Sketch"
+                },
+                {
+                  "name": "Color"
+                }
+              ],
+              "chosen": 0,
+              "point": "Ink"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "text": "Take the tool Circle and draw the ring again, over the one of your sketch. Press Enter. Then take the tool Brush and draw the flame: in one go, or with a new line from tip to tip. All lines must touch, and the last one ends where the first began. A very small gap does no harm.",
+        "key": "Alt",
+        "model": "ink",
+        "mode": "draw",
+        "view": "front"
+      },
+      {
+        "id": "s13",
+        "text": "The sketch has done its work. In the panel Layers, click the eye behind the name Sketch. The layer is hidden, and you can get it back at any time. Always do this before you fill with color. If not, the color would stop at the lines of the sketch.",
+        "model": "clean",
+        "mode": "draw",
+        "view": "front",
+        "panel": {
+          "tab": "Data",
+          "kind": "greasepencil",
+          "rows": [
+            {
+              "header": "Layers"
+            },
+            {
+              "layers": [
+                {
+                  "name": "Ink"
+                },
+                {
+                  "name": "Sketch",
+                  "hidden": true
+                },
+                {
+                  "name": "Color"
+                }
+              ],
+              "chosen": 0,
+              "point": "the eye of Sketch"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s14",
+        "text": "A color is a material. Open the red Material tab. Click the plus beside the list, then New. Double-click the new name, type Fire and press Enter. It has two colors: Stroke for lines, Fill for areas. Under Fill, click Base Color. Click the field Hex, type E0531F and press Enter. Click outside to close.",
+        "model": "clean",
+        "mode": "draw",
+        "view": "front",
+        "panel": {
+          "tab": "Material",
+          "point": true,
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Black",
+                  "color": "#000000"
+                },
+                {
+                  "name": "Fire",
+                  "color": "#E0531F"
+                }
+              ],
+              "chosen": 1,
+              "point": [
+                "plus",
+                "Fire"
+              ]
+            },
+            {
+              "material": "Fire"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Fill",
+              "inside": true
+            },
+            {
+              "label": "Style",
+              "menu": "Solid"
+            },
+            {
+              "label": "Base Color",
+              "color": "#E0531F",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s15",
+        "text": "Go back to the green Data tab and click the layer Color. At the left, click the bucket, the tool Fill. Now click inside the flame. The color runs to the ink and stops there. It is empty in one corner? Click there too: Fill doesn't pass through a narrow place.",
+        "model": "fire",
+        "mode": "draw",
+        "view": "front",
+        "panel": {
+          "tab": "Data",
+          "kind": "greasepencil",
+          "rows": [
+            {
+              "header": "Layers"
+            },
+            {
+              "layers": [
+                {
+                  "name": "Ink"
+                },
+                {
+                  "name": "Sketch",
+                  "hidden": true
+                },
+                {
+                  "name": "Color"
+                }
+              ],
+              "chosen": 2,
+              "point": "Color"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s16",
+        "text": "The heart of the flame is brighter. Click the layer Ink and the tool Brush. Draw a small flame with one tip inside the big one, and close it. Your material is Fire now, and the line is black all the same: the color under Stroke is still black.",
+        "model": "heart",
+        "mode": "draw",
+        "view": "front",
+        "panel": {
+          "tab": "Data",
+          "kind": "greasepencil",
+          "rows": [
+            {
+              "header": "Layers"
+            },
+            {
+              "layers": [
+                {
+                  "name": "Ink"
+                },
+                {
+                  "name": "Sketch",
+                  "hidden": true
+                },
+                {
+                  "name": "Color"
+                }
+              ],
+              "chosen": 0,
+              "point": "Ink"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s17",
+        "text": "In the Material tab, make one more material as before: the plus, New, the name Glow, and F2B632 as Base Color under Fill. Go back to the Data tab and click the layer Color. With the tool Fill, click inside the small flame. The new color lies over the old one, because you filled it later.",
+        "model": "glow",
+        "mode": "draw",
+        "view": "front",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Black",
+                  "color": "#000000"
+                },
+                {
+                  "name": "Fire",
+                  "color": "#E0531F"
+                },
+                {
+                  "name": "Glow",
+                  "color": "#F2B632"
+                }
+              ],
+              "chosen": 2,
+              "point": [
+                "plus",
+                "Glow"
+              ]
+            },
+            {
+              "material": "Glow"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Fill",
+              "inside": true
+            },
+            {
+              "label": "Style",
+              "menu": "Solid"
+            },
+            {
+              "label": "Base Color",
+              "color": "#F2B632",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s18",
+        "text": "Fire needs a dark night. Make a third material: the plus, New, the name Night, and 2B3A55 as Base Color under Fill. The layer Color is still selected. With the tool Fill, click between the flame and the ring. The flame stays as it is: Fill leaves a hole for it.",
+        "model": "night",
+        "mode": "draw",
+        "view": "front",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Black",
+                  "color": "#000000"
+                },
+                {
+                  "name": "Fire",
+                  "color": "#E0531F"
+                },
+                {
+                  "name": "Glow",
+                  "color": "#F2B632"
+                },
+                {
+                  "name": "Night",
+                  "color": "#2B3A55"
+                }
+              ],
+              "chosen": 3,
+              "point": [
+                "plus",
+                "Night"
+              ]
+            },
+            {
+              "material": "Night"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Fill",
+              "inside": true
+            },
+            {
+              "label": "Style",
+              "menu": "Solid"
+            },
+            {
+              "label": "Base Color",
+              "color": "#2B3A55",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s19",
+        "text": "You are done. At the top left, change Draw Mode to Object Mode. Turn the view with the middle mouse button: your emblem is flat, and it stands in front of the banner like a sheet of glass. It is an object like any other. You can move it with G and turn it with R. Save your file.",
+        "menu": "Draw Mode > Object Mode",
+        "model": "night",
+        "mode": "object",
+        "select": [
+          "drawing"
+        ],
+        "active": "drawing"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "banner",
+        "label": "Banner",
+        "at": [
+          0.7,
+          0.05,
+          0.35
+        ],
+        "models": [
+          "start",
+          "banner",
+          "ring",
+          "sketch",
+          "ink",
+          "clean",
+          "fire",
+          "heart",
+          "glow",
+          "night"
+        ],
+        "faces": [
+          "cloth",
+          "pole"
+        ],
+        "how": "An ordinary mesh. It is there so that you see your lines: black ink on Blender's dark gray is hard to see.",
+        "step": "s1"
+      },
+      {
+        "id": "shield",
+        "label": "Shield",
+        "at": [
+          3.2,
+          0.05,
+          1.2
+        ],
+        "models": [
+          "start"
+        ],
+        "faces": [
+          "wood",
+          "rim"
+        ],
+        "how": "This one is for Your turn.",
+        "step": "s1"
+      },
+      {
+        "id": "pale_ring",
+        "label": "Ring of the sketch",
+        "at": [
+          0.66,
+          -0.006,
+          1.2
+        ],
+        "also": [
+          [
+            -0.66,
+            -0.006,
+            1.2
+          ],
+          [
+            0,
+            -0.006,
+            1.86
+          ]
+        ],
+        "models": [
+          "ring",
+          "sketch"
+        ],
+        "faces": [
+          "sketch_ring"
+        ],
+        "how": "Alt makes the ring grow from its middle, on all sides. Without Alt you drag it from corner to corner. With Shift it stays round. Until you press Enter you can still move it with G.",
+        "key": "Alt",
+        "step": "s8"
+      },
+      {
+        "id": "pale_flame",
+        "label": "Flame of the sketch",
+        "at": [
+          -0.338,
+          -0.006,
+          1.341
+        ],
+        "models": [
+          "sketch"
+        ],
+        "faces": [
+          "sketch_flame"
+        ],
+        "how": "A line that is thin and pale. Later nobody sees it, so you can draw it five times until you like it.",
+        "step": "s9"
+      },
+      {
+        "id": "ring",
+        "label": "Ring",
+        "at": [
+          0.66,
+          -0.009,
+          1.2
+        ],
+        "also": [
+          [
+            -0.66,
+            -0.009,
+            1.2
+          ],
+          [
+            0,
+            -0.009,
+            1.86
+          ]
+        ],
+        "models": [
+          "ink",
+          "clean",
+          "fire",
+          "heart",
+          "glow",
+          "night"
+        ],
+        "faces": [
+          "ink_ring"
+        ],
+        "how": "The same tool and the same drag as in the sketch, but on the layer Ink, with a Size of 0.04 and a Strength of 1.",
+        "step": "s12"
+      },
+      {
+        "id": "line",
+        "label": "Outline",
+        "at": [
+          0.03,
+          -0.009,
+          1.7
+        ],
+        "models": [
+          "ink",
+          "clean"
+        ],
+        "faces": [
+          "ink_flame"
+        ],
+        "how": "One line in one go. Its Size is in meters, because it lies in the room. So it gets thicker on the screen when you come closer.",
+        "step": "s12"
+      },
+      {
+        "id": "flame",
+        "label": "Flame",
+        "at": [
+          -0.33,
+          -0.003,
+          1.05
+        ],
+        "models": [
+          "fire",
+          "heart",
+          "glow",
+          "night"
+        ],
+        "faces": [
+          "fill_flame"
+        ],
+        "from": "s2",
+        "make": [
+          {
+            "text": "In Draw Mode, click the layer Ink. Draw the ring and the flame.",
+            "model": "clean",
+            "mode": "draw",
+            "select": [],
+            "view": "front"
+          },
+          {
+            "text": "Make a material and give it orange as Base Color under Fill.",
+            "model": "clean"
+          },
+          {
+            "text": "Click the layer Color, take the tool Fill and click inside the flame.",
+            "model": "fire",
+            "main": true
+          }
+        ],
+        "how": "Fill looks for the lines around the place where you click, on all layers that show. It puts its own flat shape on the layer that is selected.",
+        "step": "s15"
+      },
+      {
+        "id": "heart",
+        "label": "Heart of the flame",
+        "at": [
+          0,
+          -0.006,
+          1.05
+        ],
+        "models": [
+          "glow",
+          "night"
+        ],
+        "faces": [
+          "fill_heart"
+        ],
+        "from": "s2",
+        "make": [
+          {
+            "text": "Draw the ring and the flame in ink and fill the flame.",
+            "model": "fire",
+            "mode": "draw",
+            "select": [],
+            "view": "front"
+          },
+          {
+            "text": "Click the layer Ink and draw the small flame.",
+            "model": "heart"
+          },
+          {
+            "text": "Click the layer Color, choose the material Glow and fill the small flame.",
+            "model": "glow",
+            "main": true
+          }
+        ],
+        "how": "On one layer, the later stroke lies over the earlier one. So the yellow covers the orange under it.",
+        "step": "s17"
+      },
+      {
+        "id": "night",
+        "label": "Night",
+        "at": [
+          0,
+          0,
+          0.62
+        ],
+        "models": [
+          "night"
+        ],
+        "faces": [
+          "fill_ring"
+        ],
+        "from": "s2",
+        "make": [
+          {
+            "text": "Draw and fill the flame and its heart.",
+            "model": "glow",
+            "mode": "draw",
+            "select": [],
+            "view": "front"
+          },
+          {
+            "text": "Choose the material Night, take the tool Fill and click between the flame and the ring.",
+            "model": "night",
+            "main": true
+          }
+        ],
+        "how": "Bright next to dark: that is why the flame glows. The same trick works in the arena.",
+        "step": "s18"
+      }
+    ],
+    "exerciseModel": "emblem",
+    "exerciseContinues": true,
+    "exercise": "Draw your own emblem on the shield. A sword in front of the sun is one idea. Yours can be a moon, an eye, a wolf.\nIn Object Mode, click the shield. On the numpad, press 1 and then the period key. Then add a new Grease Pencil > Blank.\n- Its name is Emblem.\n- It has the three layers Sketch, Ink and Color. Ink is in front of Color, and Sketch is hidden.\n- Ink has 4 lines or more, 2 to 8 cm thick.\n- Color has 3 filled areas or more, in 3 different colors.\n- It is flat, on the shield, and at least half as high or half as wide.",
+    "mistakes": [
+      {
+        "problem": "The color goes over the whole ring, or nothing happens when you click with Fill.",
+        "fix": "There is a gap in a line. Press Ctrl + Z, click the layer Ink and close the gap with a short line of the tool Brush. Then fill again."
+      },
+      {
+        "problem": "Only a part of the flame has color.",
+        "fix": "The sketch still shows, and the color stopped at its line. Press Ctrl + Z, close the eye of Sketch and fill again. Or the shape is narrow there: then just click the empty part too."
+      },
+      {
+        "problem": "The color lies over the ink.",
+        "fix": "In the panel Layers, click Color and then the arrow down, until it is under Ink. If the color is on the layer Ink itself, press Ctrl + Z, click Color and fill again."
+      },
+      {
+        "problem": "The area is black.",
+        "fix": "You set the Base Color under Stroke. Fill has a Base Color of its own, further down. Areas that are already there change with their material."
+      },
+      {
+        "problem": "Seen from the side, the lines stand crooked in the room.",
+        "fix": "The Drawing Plane was still View, and you had turned the view. Press Ctrl + Z, choose Front (X-Z) and draw the lines again."
+      },
+      {
+        "problem": "All brushes are gone, and the lines have small dots.",
+        "fix": "You pressed Tab and are in Edit Mode. At the top left, choose Draw Mode again."
+      }
+    ],
+    "checks": [
+      {
+        "rule": "pencil_object",
+        "label": "There is a drawing named Emblem",
+        "name": "Emblem",
+        "hint": "In Object Mode, press Shift + A and choose Grease Pencil > Blank. Press F2, type Emblem and press Enter."
+      },
+      {
+        "rule": "pencil_layers",
+        "label": "Ink is in front of Color, and Sketch is hidden",
+        "name": "Emblem",
+        "order": [
+          "Ink",
+          "Color"
+        ],
+        "hidden": [
+          "Sketch"
+        ],
+        "shown": [
+          "Ink",
+          "Color"
+        ],
+        "hint": "Click the drawing and open the green Data tab. Double-click a layer to give it a name, and use the arrows beside the list to move it. The eye hides a layer."
+      },
+      {
+        "rule": "pencil_lines",
+        "label": "Ink has 4 clear lines or more, 2 to 8 cm thick",
+        "name": "Emblem",
+        "layer": "Ink",
+        "at_least": 4,
+        "low": 0.02,
+        "high": 0.08,
+        "hint": "In Draw Mode, click the layer Ink and the tool Brush. At the top, set Size to 0.04 and Strength to 1. Each time you press the mouse button, a new line begins."
+      },
+      {
+        "rule": "pencil_fills",
+        "label": "Color has 3 filled areas or more, in 3 colors",
+        "name": "Emblem",
+        "layer": "Color",
+        "at_least": 3,
+        "colors": 3,
+        "hint": "Make a material for each color and set its Base Color under Fill. Click the layer Color, take the tool Fill and click inside your lines."
+      },
+      {
+        "rule": "pencil_fill_inside",
+        "label": "The color ends at the ink",
+        "name": "Emblem",
+        "layer": "Color",
+        "lines": "Ink",
+        "hint": "Press Ctrl + Z until the wrong color is gone. Close the gaps in your lines on the layer Ink, close the eye of Sketch, and fill again."
+      },
+      {
+        "rule": "pencil_flat",
+        "label": "It is flat, as on a sheet of glass",
+        "name": "Emblem",
+        "layers": [
+          "Ink",
+          "Color"
+        ],
+        "hint": "In Draw Mode, set the Drawing Plane at the top to Front (X-Z). It stands behind Origin. Lines that are already there do not change, so draw them again."
+      },
+      {
+        "rule": "pencil_over",
+        "label": "It is on the shield and big enough",
+        "name": "Emblem",
+        "other": "Shield",
+        "layers": [
+          "Ink",
+          "Color"
+        ],
+        "hint": "In Object Mode, click the drawing. S makes it bigger or smaller, G moves it. Look from the front with 1 on the numpad, or View > Viewpoint > Front."
+      }
+    ],
+    "hints": [
+      "Work in the same order as in the steps: a pale sketch, then ink, then hide the sketch, then color. The color is quick when the lines are closed.",
+      "Simple shapes that lie over each other look best from far away. Begin with the largest one. For straight lines there is the tool Line, in the same list as Circle and Box.",
+      "Sword and sun: a large Circle for the sun, and the whole sword inside it. A long, narrow outline with a tip is the blade. A Box lies across under it, and a small Box under that is the grip. Fill the sun yellow, the blade gray and the two boxes brown. Fill stops at the narrow places beside the sword, so click the other side of the sun too."
+    ],
+    "selfCheck": [
+      {
+        "ask": "Do you still know what it is when you turn the mouse wheel until it is as small as a coin?",
+        "fix": "Leave out small things, and make the lines thicker."
+      },
+      {
+        "ask": "Is there one bright color and one dark one?",
+        "fix": "Change the Base Color under Fill of one material. All its areas change at once."
+      },
+      {
+        "ask": "Do the lines look calm?",
+        "fix": "Draw long lines faster and in one go. For round shapes, open Stroke at the top and tick Stabilize Stroke: the line follows your mouse a little later and gets smooth. Turn it off for tips, because it rounds them."
+      },
+      {
+        "ask": "Does the emblem sit in the middle of the shield?",
+        "fix": "In Object Mode, move it with G and look from the front."
+      }
+    ],
+    "cards": [
+      {
+        "q": "How do you begin an empty drawing in Blender?",
+        "a": "Shift + A > Grease Pencil > Blank, then Draw Mode"
+      },
+      {
+        "q": "What does the Drawing Plane Front (X-Z) do?",
+        "a": "All lines lie on one upright, flat sheet, however you turn the view"
+      },
+      {
+        "q": "Which layer of a drawing is in front?",
+        "a": "The one at the top of the list in the panel Layers"
+      },
+      {
+        "q": "Which two colors does a material for Grease Pencil have?",
+        "a": "Stroke for lines and Fill for areas"
+      },
+      {
+        "q": "What do you do with the sketch before you fill?",
+        "a": "Close its eye, or the color stops at its lines"
+      },
+      {
+        "q": "How do you draw a circle from its middle?",
+        "a": "Tool Circle, hold Alt and drag, then Enter"
+      },
+      {
+        "q": "How do you take a drawing into Unity?",
+        "a": "As a picture or as a mesh. Unity can't read Grease Pencil"
+      }
+    ]
   }
 ]
