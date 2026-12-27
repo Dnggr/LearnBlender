@@ -2,7 +2,7 @@ import { modelForStep } from "./hotspots";
 import type { Lesson, UvPicture } from "./lessons";
 
 /** "unity" is no mode of Blender: the learner works in Unity, and the picture is what they see there. */
-export type Mode = "object" | "edit" | "paint" | "sculpt" | "pose" | "weight" | "unity";
+export type Mode = "object" | "edit" | "paint" | "sculpt" | "draw" | "pose" | "weight" | "unity";
 /** What a click selects in Edit Mode: the 1, 2 and 3 keys. */
 export type SelectMode = "vertex" | "edge" | "face";
 /** Where the camera is. "front", "right", "top" and "bottom" look straight at that side, as Blender's Numpad 1, 3, 7 and Ctrl + Numpad 7 do. */

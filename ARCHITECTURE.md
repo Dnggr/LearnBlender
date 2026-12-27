@@ -67,7 +67,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 
 - Every `model`, `models` and `exerciseModel` value is the name of a shape in the lesson's `build.json`, made of a-z, 0-9 and _.
 - `key` and `menu` are optional on steps and hotspots. In `key`, `Ctrl + A` is keys held together and `Tab, 3` is keys pressed one after the other.
-- `steps[].mode` is required: `"object"`, `"edit"`, `"paint"` (Texture Paint) or `"sculpt"` (Sculpt Mode), the mode Blender is in when the step is done. The viewer draws an Object Mode step with the orange outline of a selected object, and an Edit Mode step with points on the corners. A step in Texture Paint or Sculpt Mode has neither, and no `select`.
+- `steps[].mode` is required: `"object"`, `"edit"`, `"paint"` (Texture Paint), `"sculpt"` (Sculpt Mode) or `"draw"` (Draw Mode of Grease Pencil), the mode Blender is in when the step is done. The viewer draws an Object Mode step with the orange outline of a selected object, and an Edit Mode step with points on the corners. A step in Texture Paint, Sculpt Mode or Draw Mode has neither, and no `select`.
 - `steps[].select` is an optional list of groups from `build.json`, shown selected. On Edit Mode steps, and on Object Mode steps of a build that names its objects (see Several objects). An empty list is the same as none.
 - `steps[].selectMode` is optional: `"vertex"`, `"edge"` or `"face"`, what a click selects at the end of the step. Only on Edit Mode steps. If one step or action of a lesson has it, every Edit Mode step must have it, and in every part the first action in Edit Mode. Vertex mode shows the points on the corners, and edge and face mode don't. Without it the step has the points and can only select groups of faces.
 - What `select` can name depends on the select mode: in face mode groups of faces, in edge mode also groups of edges, in vertex mode groups of any kind. As in Blender, a face also turns orange when all its edges (edge mode) or corners (vertex mode) are selected.
@@ -555,6 +555,51 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - Material Preview shows no fire, also with the right material, and Rendered does. Tried in 5.2.6. A surface shader on the box hides the cloud.
 - `picture_burns` reads a .png beside the .blend with `OpenImageIO` and looks for pixels in the color of fire. Where that is missing, as in the `bpy` module, any picture counts.
 
+### Grease Pencil for level 13
+
+- A brush needs a window, so `solutions/pencil.py` makes strokes from points, with the attributes that a brush stroke has in 5.2.6: `radius` is half the Size, and a filled area is a closed stroke with a `fill_id` and `hide_stroke`. All outlines with one `fill_id` are one area, the later ones its holes. A slow wave (`by_hand`) stands for the hand. Layers, colors and modifiers are Blender's own.
+- On the site a line is a ribbon with two points for each place, and an area is one face. They come from the evaluated strokes. In Blender all lie in one plane, here each layer stands 3 mm before the last. A stroke that is not there yet is one point, with few digits, because most of a build is such points.
+- `pencil_rules.py` reads `layer.get_frame_at(frame)` of the data, so the frame of the scene never changes. It takes medians for thickness and strength, and leaves out lines under 5 cm and areas under 10 square cm: slips of the hand. `pencil_fill_inside` measures how much of the edge of the colors is near ink. A Fill that stops at a narrow place leaves a short seam, so 30% may be off.
+- A panel can have `layers`, the list of the Data tab of a drawing, with the front one first. Its `point` is `plus`, `minus`, `up`, `down`, a name or `the eye of Sketch`.
+- In 13-02 each keyframe of a drawing is one shape, and a clip jumps from shape to shape without blending. Slash, onion skin and the hit of the exercise share the same ribbons, with fewer sections in the far part of a line, so that the file stays under 80 kB. `clay` and `clay_groups` hide the lines between the sections, which are no edges in Blender.
+- The Timelines of 13-02 are read from the scene of each step (`timeline_now` in the solution script), and the script fails if the lesson shows another one.
+- The film rules (`pencil_frames`, `pencil_timing`, `pencil_grows`, `pencil_gone`, `pencil_thickness`, `pencil_at`) go through the keyframes of all layers. A copied drawing counts only after a change, and a drawing holds until the next keyframe or the end of the scene.
+
+## A wall from a sheet: 11-01
+
+`modifier_rules.py` holds the rules of level 11. Those of this lesson measure the wall that is shown, in the world: a line goes from each face into the wall and comes out on its other side. So the modifier may stay, be applied or never have been there.
+
+- `wall_thick` takes the length that half of the wall lies below. A solid block is too thick, and an open sheet that finds its own far side counts as a sheet.
+- `wall_even` compares the thinnest tenth with the thickest. Lines from the rim run along the wall, so all that are longer than 2.2 walls are left out.
+- `wall_outside` asks how deep the middles of the faces are in the body. Whether a place is inside is the vote of three lines, because one can run exactly along an edge.
+- `wall_around` looks from the middle line of a forearm in 12 directions at 3 places.
+- In build.json each side of the wall has points of its own, so the rim folds away and the wall gets as thin as a sheet. The build is rounded to a millimeter, and to a centimeter at the legs and the hair. So `Replay` compares it with `near=0.0012`.
+
+## A model in a lattice: 11-02
+
+- The viewer has no lattice. `cage_mesh` in the solution draws it as a box of wires, with the points of each row in `vertexGroups`. A shape with fewer rows has the others folded onto its top, as the tower has its loops folded onto the edge of the wall. The goal has no cage, because the goal also shows as a ghost in every step.
+- `lattice_fits` compares the mesh with the lattice in its old shape, `point.co`. While the lattice is in Edit Mode, Blender gives any number there, so the rule takes the cube of 1 m that every lattice is at first. `co_deform` is as old as the last Tab, so all other rules look at what is shown.
+- `model_bent`, `bend_soft` and `foot_flat` cut the shown model at 9 heights. The middles of the cuts are the line that must bend.
+- Lattice > Make Regular puts the points 1 unit apart. With 5 rows and a scale of 8 the cage is 32 m high, so no text sends people there.
+
+## Lesson 12-01: rigid bodies
+
+- A check never plays and never bakes. So `physics_rules.py` judges the fall by its keyframes: `_Move.at` works out where an object is in any frame from its curves and leaves the frame of the scene alone. Before Bake to Keyframes the rules look at the bodies instead (mass, Shape, Passive), and what can't be seen yet says so. `nothing_moved_yet` keeps the advice of those checks away, so only one tells what to do.
+- How deep two bodies are in each other is worked out for their convex skins, because that is what Convex Hull uses. A hollow closed mesh, such as the ramp, is looked at point by point. Touching is allowed: 2 % of the smaller body.
+- `solutions/knocking.py` builds the wall, the ramp and the tower. Blender's own simulation makes every clip. The order of the objects in the scene decides how the stones land, so the clips start from the starter file, as the learner does.
+- `moved` in build.json keeps these clips small. A shape in it says only where each object is: seven numbers, the middle and a quaternion, from another shape. `expandMoved` in `web/src/lib/moved.ts` writes the points out before anything else reads the build, and `scripts/sync-lessons.mjs` has the same function. `Show.write(path, stiff=True)` uses it, and stops when an object changes its form.
+- What flies away is in `apart`, so that the camera does not make room for it in all other steps.
+- A clip may have no keyframes: `keys` is an empty list while a simulation plays.
+
+## Lesson 12-02: cloth
+
+- A check looks at the settings of the cloth, the pole and the wind, and at the still mesh that the learner made of one frame. It never plays. `still_carried` and `still_apart` need a still mesh that is not flat. Until then only `still_mesh` gives advice (`WAITS` in `physics_rules.py`).
+- Whether the wind is strong enough shows only in the still mesh: a cloth with more points is heavier, so no Strength is right for all.
+- `_inside` sends three lines from a point, because one line that meets an edge counts wrong. It is for the closed body only.
+- `solutions/weaving.py` makes the cape and the flag with Blender's own cloth. `weaving.Show` gives the fighter one group for each color and the cape another part before and after Subdivide.
+- In `moved` of build.json a cloth has three numbers for each point: how far it is from the point before it, in millimeters. A part that a shape does not have is folded to one point, with three numbers in all. `Show.write(path, bends=True)` writes every shape but the first one this way. `common.shape_of` reads it back.
+- `Show.rims` names edges that a step selects. A row `group` in the picture of a panel is the field for a vertex group.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
@@ -638,7 +683,7 @@ A paint can also be a picture laid on the model with a UV map:
 - `steps[].download` is the name of a `.png`, of a `.cs` script for Unity or of a `.blend` with a part to append, in `lessons/assets/<id>/`. The step then has a button that saves the file, and the sync copies it to the site.
 - `steps[].outliner` is the list at the top right of the Blender window when the step is done, for a step that is about it. Each line has a `name`, a `kind` and a `depth`, and may be `selected`, `active`, `folded` or `hidden` (`"eye"` or `"tick"`). `point` puts a blue ring round what the learner uses: the `name`, the `arrow`, the `eye` or the `tick`. `Outliner.tsx` draws it under the text. `outliner_rows()` in `common.py` reads the lines from Blender, and `assert_outliner` proves that those of a step are the same. Which lines are folded is kept in the window, so `folded` comes from the step and is not proven.
 - `steps[].panel` is one tab of the Properties editor when the step is done, for a step that sets something in it. `PropertiesPanel.tsx` draws it under the text. For Unity's Inspector, see Into Unity: level 8. With the tab `Export FBX` it is the right side of the export window, and the caption says so.
-  - `tab` is the name that Blender shows when the mouse is over the tab: `Modifiers`, `Bone Constraints`, `Bone`, `Data`, `Material`, `Output`, `Render`, `World` or `Object`. The picture of `Data` changes with the active object, so there `kind` says which: `camera`, `light`, `armature` or `mesh`. `point: true` rings the tab itself. `before: true` is for a button that is gone after the click, such as Apply, New or the number of users: the panel is then as it was before the step.
+  - `tab` is the name that Blender shows when the mouse is over the tab: `Modifiers`, `Bone Constraints`, `Bone`, `Data`, `Material`, `Output`, `Render`, `World` or `Object`. The picture of `Data` changes with the active object, so there `kind` says which, such as `camera`, `armature`, `mesh` or `lattice`. `point: true` rings the tab itself. `before: true` is for a button that is gone after the click, such as Apply, New or the number of users: the panel is then as it was before the step.
   - Each of `rows` is a panel's title (`header`, with `closed`, a box as `tick`, and `inside` for a panel in a panel), a `button`, or a control: `number`, `tick`, `buttons` with those that are `on`, `menu`, `object`, `bone`, `color` (a hex color) or `node` (the name of the node that is connected to an input). `label` stands left of the control. `name` stands behind a box or before a number, as Min does in Limit Rotation.
   - `{ "more": true }` stands wherever Blender has rows that the picture leaves out. `point` on a row rings its control, or one button by its name. On the title of a modifier it is `"menu"` (the arrow with Apply) or `"cage"` (On Cage), and on any title of Blender `"arrow"`, for a step that opens the panel. A list of these gives a ring to each.
   - The tab `Object` can have the row of an `action`, with `shield` for Fake User, and the row of its `slot`. An empty `action` shows the button New. `point` is `"list"`, `"name"`, `"shield"` or `"X"`. An `item` under it is a line of the open list, as Blender writes it: F is for Fake User, 0 for no user. Blender opens that list over the panel, and the page puts it between the rows.

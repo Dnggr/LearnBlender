@@ -917,6 +917,12 @@ WITH_A_PLACE = {
     "shaded", "bones_used", "stands_in_arena",
     "fluid_domain", "fluid_flow", "fluid_effector", "fluid_size", "fluid_baked", "liquid_stays", "liquid_look",
     "gas_burns", "gas_dissolves", "fire_look",
+    "pencil_object", "pencil_layers", "pencil_lines", "pencil_fills", "pencil_fill_inside", "pencil_flat", "pencil_over",
+    "pencil_frames", "pencil_timing", "pencil_grows", "pencil_gone", "pencil_thickness", "pencil_at",
+    "wall_thick", "wall_even", "wall_single", "wall_outside", "wall_around",
+    "lattice_bound", "lattice_fits", "loops_for_bend", "model_bent", "bend_soft", "foot_flat",
+    "body_holds", "bodies_apart", "fall_saved", "stands_first", "falls_down", "lies_on_ground",
+    "cloth_pinned", "cloth_fine", "collides", "wind_blows", "still_mesh", "still_carried", "still_apart",
 }  # fmt: skip
 # What such a rule says when the thing that it is about is not there, so that there is nothing to select.
 NOTHING_THERE = (
@@ -925,6 +931,7 @@ NOTHING_THERE = (
     "has no points where", "is a mesh, not a light", "All faces lie on one point",
     "There is no copy", "so no copy stands on it",
     "No collection named", "has no piece that is shown", "There is no surface to walk on", "No reference picture",
+    "with a name that starts with", "This can be seen only when", "There is no Wind in this scene",
     "No collection named", "No armature named", "has no piece that is shown", "There is no surface to walk on",
     "There is no fluid domain", "Nothing gives off", "There is no water", "This file has never been saved",
 )  # fmt: skip

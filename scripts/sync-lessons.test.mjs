@@ -6,7 +6,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { DOWNLOADS, hashExtension, ZIP_FILES_LIST } from "./extension-zip.mjs";
-import { syncLessons, validateBuild, validateLesson, validateLessonBuild } from "./sync-lessons.mjs";
+import { syncLessons, expandMoved, validateBuild, validateLesson, validateLessonBuild } from "./sync-lessons.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LESSON_ID = "2-03-extrude";
@@ -982,6 +982,9 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
   sync({ tab: "Material", rows: [{ slots: [] }, { material: "", point: "New" }] });
   sync({ tab: "Material", rows: [{ ...slots, point: "Wood" }, { material: "Wood", users: 2, point: "users" }, { label: "Base Color", color: "#8A5A2B", point: "dot" }, { label: "Base Color", node: "Image Texture", point: true }] });
   sync({ tab: "Data", kind: "mesh", point: true, rows: [{ header: "Vertex Groups" }, { more: true }] });
+  const layers = { layers: [{ name: "Ink" }, { name: "Sketch", hidden: true }], chosen: 0, point: "plus" };
+  const drawing = (row) => ({ tab: "Data", kind: "greasepencil", rows: [{ header: "Layers" }, { ...layers, ...row }] });
+  sync(drawing({ point: ["down", "Ink", "the eye of Sketch"] }));
   sync({ tab: "Inspector", of: "Idle -> Walk", rows: [{ typed: "" }, { label: "Position", xyz: ["0", "2", "-4"], point: true }, { header: "Settings", point: true }, { header: "Conditions", list: true }, { menu: "Walking", is: "true" }, { item: "Rig|Idle", chosen: true }, { plus: true, point: true }] });
   sync({ tab: "Object", point: true, rows: [{ header: "Animation", point: "arrow" }, { action: "Idle", shield: true, point: ["name", "shield"] }, { item: "F Idle" }, { slot: "Rig" }] });
   sync({ tab: "Object", rows: [{ header: "Animation", point: "arrow" }, { action: "" }] });
@@ -1001,7 +1004,7 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [change(6, { header: "Data", inside: true, point: "menu" }), /rows\[6\]\.point must be one of: arrow/],
     [{ tab: "Data", rows: [{ header: "Lens", tick: true, point: true }] }, /panel\.kind must be one of: camera, light, armature, mesh/],
     [{ tab: "World", kind: "light", rows: [{ label: "Strength", number: "0.000", point: true }] }, /and only the Data tab has it/],
-    [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, mesh, curve, empty, image, and only the Data tab has it/],
+    [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, mesh, curve, lattice, empty, image, greasepencil, and only the Data tab has it/],
     [{ tab: "Data", kind: "camera", rows: [{ header: "Lens", point: "menu" }] }, /rows\[0\]\.point must be one of: arrow/],
     [change(3, { more: true }), /rows\[2\] is there twice in a row/],
     [{ tab: "Modifiers", rows: [{ header: "Mirror" }] }, /panel points at nothing/],
@@ -1018,6 +1021,10 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [{ tab: "Material", rows: [{ material: "Wood", users: 1, point: "name" }] }, /rows\[0\]\.users must be a whole number above 1/],
     [{ tab: "Material", rows: [{ label: "Base Color", color: "red", point: true }] }, /rows\[0\]\.color must be a color/],
     [{ tab: "Material", rows: [{ label: "Base Color", node: "", point: true }] }, /rows\[0\]\.node must be non-empty text/],
+    [drawing({ chosen: 2 }), /rows\[1\]\.chosen must be the place of one of the layers/],
+    [drawing({ layers: [{ name: "Ink", hidden: false }] }), /rows\[1\]\.layers must be a list/],
+    [drawing({ point: "the eye of Color" }), /rows\[1\]\.point must be one of: plus, minus, up, down, Ink, the eye of Ink/],
+    [change(1, layers), /rows\[1\]\.layers is only in the Data/],
     [change(1, slots), /rows\[1\]\.slots is only in the Material/],
     [{ tab: "Object", rows: [{ action: "Idle", point: "name" }] }, /rows\[0\]\.shield must be true or false/],
     [{ tab: "Object", rows: [{ action: "", shield: true, point: "list" }] }, /rows\[0\]\.shield must be .* left out when there is no action/],
@@ -1432,4 +1439,16 @@ test("validateLessonBuild wants the map and the picture of the UV Editor in the 
   assert.match(problems({ uv: { map: "islands" } }).join(), /uv\.map names "islands", which the uvs of build\.json do not have/);
   assert.match(problems({ uv: { image: "wood" } }).join(), /uv\.image names "wood", which the images of build\.json do not have/);
   assert.match(problems({ mode: "paint", uv: {} }).join(), /uv has no meaning in Texture Paint/);
+});
+
+test("shapes that only say where each object is become lists of points", () => {
+  const build = { v: 1, faces: [[0, 1, 2]], groups: { one: [0] }, objects: ["one"], shapes: { rest: [0, 0, 0, 3, 0, 0, 0, 3, 0] }, paints: { rest: { one: { color: "#FFFFFF" } } } };
+  const half = Math.SQRT1_2;
+  const { shapes, paints, moved } = expandMoved({ ...build, moved: { up: { from: "rest", to: { one: [1, 1, 5, half, 0, 0, half] } } } });
+  // a quarter turn round Z brings X to Y, and the middle (1, 1, 0) goes to (1, 1, 5)
+  assert.deepEqual(shapes.up.map((value) => Math.round(value * 1e6) / 1e6 + 0), [2, 0, 5, 2, 3, 5, -1, 0, 5]);
+  assert.deepEqual(paints.up, paints.rest);
+  assert.equal(moved, undefined);
+  assert.match(expandMoved({ ...build, moved: { up: { from: "gone", to: {} } } }), /moved\.up/);
+  assert.match(expandMoved({ ...build, moved: { up: { from: "rest", to: { two: [0, 0, 0, 1, 0, 0, 0] } } } }), /moved\.up\.two/);
 });

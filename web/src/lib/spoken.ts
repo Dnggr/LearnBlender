@@ -31,6 +31,8 @@ export function stepInWords({ text, key, menu }: Pick<Step, "text" | "key" | "me
 const PARTS: Record<string, string> = {
   plus: "the plus",
   minus: "the minus",
+  up: "the arrow up",
+  down: "the arrow down",
   arrow: "its arrow",
   menu: "its small menu",
   cage: "the button On Cage",
@@ -45,6 +47,7 @@ const onOff = (on: boolean) => (on ? "on" : "off");
 
 function contentOf(row: PanelRow): (string | false | undefined)[] {
   if (row.slots) return ["Material slots", ...row.slots.map(({ name }, i) => `${name || "empty slot"}${i === row.chosen ? ", selected" : ""}`)];
+  if (row.layers) return ["Layers, from the top", ...row.layers.map(({ name, hidden }, i) => `${name}${i === row.chosen ? ", selected" : ""}${hidden ? ", hidden" : ""}`)];
   if (row.material !== undefined) return ["Material", row.material || "none, with a button New", row.users !== undefined && `${row.users} users`];
   if (row.header) return [`${row.list ? "List" : "Panel"} ${row.header}`, row.tick !== undefined && onOff(row.tick), row.closed && "folded"];
   if (row.button) return [`Button ${row.button}`];
@@ -65,8 +68,8 @@ function contentOf(row: PanelRow): (string | false | undefined)[] {
     ...(row.xyz ?? []).map((number, i) => `${"XYZ"[i]} ${number}`),
     row.color && `color ${row.color}`,
     row.node,
-    row.object ?? row.bone,
-    (row.object === "" || row.bone === "") && "empty",
+    row.object ?? row.bone ?? row.group,
+    (row.object === "" || row.bone === "" || row.group === "") && "empty",
     row.plus && "a plus and a minus",
   ];
 }

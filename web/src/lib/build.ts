@@ -1,6 +1,7 @@
 import { EVERY_FACE, imageProblem, paintProblem, type Paint, type Picture } from "./paint";
 import { clipProblem, type Clip } from "./clip";
 import type { Rig } from "./rig";
+import { expandMoved } from "./moved";
 import { turnsBetween, withTurns } from "./turns";
 
 /**
@@ -101,11 +102,13 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 const isIndex = (value: unknown, count: number) => Number.isInteger(value) && (value as number) >= 0 && (value as number) < count;
 
 /** Checks a parsed build.json. `validateBuild` in scripts/sync-lessons.mjs checks the same rules before it is copied. */
-export function parseBuild(value: unknown): Build {
+export function parseBuild(file: unknown): Build {
   const fail = (problem: string): never => {
     throw new Error(`The model file is damaged: ${problem}`);
   };
-  if (!isObject(value)) return fail("it is not an object");
+  if (!isObject(file)) return fail("it is not an object");
+  const value = expandMoved(file);
+  if (typeof value === "string") return fail(value);
   const { v, faces, groups, shapes } = value;
   if (v !== 1) return fail(`its version is ${JSON.stringify(v)}, expected 1`);
 

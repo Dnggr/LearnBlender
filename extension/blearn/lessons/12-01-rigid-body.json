@@ -1,0 +1,446 @@
+{
+  "id": "12-01-rigid-body",
+  "level": 12,
+  "order": 1,
+  "title": "Rigid Body: knock down a wall",
+  "manual": "https://docs.blender.org/manual/en/5.2/physics/rigid_body/index.html",
+  "why": "Nobody wants to animate 14 falling stones by hand. You say what is heavy and what holds still, Blender works out the fall, and you save it as keyframes: for a gate that breaks in a cutscene or a tower that collapses far away.",
+  "goal": { "model": "rest", "caption": "A ball rolls down the ramp and breaks the wall. In the end the fall is an ordinary animation with keyframes.", "clip": "breaks_keys" },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In a new file, delete the gray cube, pick this lesson in the Blearn tab and load its starter file. You see a wall of 14 loose stones, a wooden ramp and an iron ball. Save the file as wall.blend. All that you loaded is still selected. Leave it so.",
+      "model": "rest",
+      "mode": "object",
+      "select": ["floor", "ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"],
+      "active": "ball",
+      "timeline": { "frame": 1, "start": 1, "end": 250, "keys": [] }
+    },
+    {
+      "id": "s2",
+      "text": "A simulation is worked out frame by frame, so first say how long it is. At the right of the Timeline, click the middle of the number beside End, type 80 and press Enter. That is a bit more than three seconds.",
+      "model": "rest",
+      "mode": "object",
+      "select": ["floor", "ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"],
+      "active": "ball",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [], "point": ["end"] }
+    },
+    {
+      "id": "s3",
+      "text": "Choose Object > Rigid Body > Add Active. Now all 17 objects are bodies. An active body has a weight. It falls, rolls and pushes others. Nothing looks different yet, because you have not played it.",
+      "menu": "Object > Rigid Body > Add Active",
+      "model": "rest",
+      "mode": "object",
+      "select": ["floor", "ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"],
+      "active": "ball",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] }
+    },
+    {
+      "id": "s4",
+      "text": "Hold the mouse over the viewport. Press Shift + Left Arrow to go to frame 1, then Space to play. Everything falls, the floor too, because nothing holds it. Press Space to stop, and Shift + Left Arrow to go back to frame 1. All stands in its old place again.",
+      "key": "Shift + Left Arrow, Space",
+      "model": "rest",
+      "mode": "object",
+      "select": ["floor", "ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"],
+      "active": "ball",
+      "clip": "falls"
+    },
+    {
+      "id": "s5",
+      "text": "Click the floor. In the Properties editor, open the Physics tab: hold the mouse over the small pictures to read their names. In the panel Rigid Body, set Type to Passive. A passive body holds still, and others land on it.",
+      "menu": "Physics tab > Rigid Body > Type",
+      "model": "rest",
+      "mode": "object",
+      "select": ["floor"],
+      "active": "floor",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] },
+      "panel": { "tab": "Physics", "point": true, "rows": [{ "header": "Rigid Body" }, { "label": "Type", "menu": "Passive", "point": true }, { "header": "Settings", "inside": true }, { "more": true }] }
+    },
+    {
+      "id": "s6",
+      "text": "Click the ramp and set its Type to Passive too. Play again: Shift + Left Arrow, then Space. The ball shoots away! Under Collisions, Shape is Convex Hull. That is a skin pulled tight around the ramp, so it closes the hollow. The ball starts inside it and is pushed out.",
+      "menu": "Physics tab > Rigid Body > Type",
+      "model": "rest",
+      "mode": "object",
+      "select": ["ramp"],
+      "active": "ramp",
+      "clip": "shot",
+      "panel": { "tab": "Physics", "rows": [{ "header": "Rigid Body" }, { "label": "Type", "menu": "Passive", "point": true }, { "more": true }, { "header": "Collisions", "inside": true }, { "label": "Shape", "menu": "Convex Hull" }, { "more": true }] },
+      "closeup": ["ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"]
+    },
+    {
+      "id": "s7",
+      "text": "Stop with Space and go back to frame 1 with Shift + Left Arrow. The ramp is still selected. Set Shape to Mesh. Now its real faces count, with the hollow. Take Mesh only for passive bodies with a hollow, because it is slow. Convex Hull is right for stones and crates.",
+      "menu": "Physics tab > Rigid Body > Collisions > Shape",
+      "model": "rest",
+      "mode": "object",
+      "select": ["ramp"],
+      "active": "ramp",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] },
+      "panel": { "tab": "Physics", "rows": [{ "header": "Rigid Body" }, { "label": "Type", "menu": "Passive" }, { "more": true }, { "header": "Collisions", "inside": true }, { "label": "Shape", "menu": "Mesh", "point": true }, { "more": true }] },
+      "closeup": ["ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"]
+    },
+    {
+      "id": "s8",
+      "text": "Click the ball and set its Shape to Sphere. The ball is made of flat faces. As a Sphere it rolls as if it were perfectly round. Box, Cylinder and Sphere are also the fastest shapes.",
+      "menu": "Physics tab > Rigid Body > Collisions > Shape",
+      "model": "rest",
+      "mode": "object",
+      "select": ["ball"],
+      "active": "ball",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] },
+      "panel": { "tab": "Physics", "rows": [{ "header": "Rigid Body" }, { "label": "Type", "menu": "Active" }, { "more": true }, { "header": "Collisions", "inside": true }, { "label": "Shape", "menu": "Sphere", "point": true }, { "more": true }] },
+      "closeup": ["ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"]
+    },
+    {
+      "id": "s9",
+      "text": "With the mouse over the viewport, press Shift + Left Arrow and Space. The ball rolls down, bumps against the wall and stops. The wall only shakes. Ball and stones all weigh 1 kg, whatever their size. Stop, and go back to frame 1.",
+      "key": "Shift + Left Arrow, Space",
+      "model": "rest",
+      "mode": "object",
+      "select": ["ball"],
+      "active": "ball",
+      "clip": "stops",
+      "timeline": { "start": 1, "end": 80, "keys": [] },
+      "closeup": ["ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"]
+    },
+    {
+      "id": "s10",
+      "text": "The ball is still selected. Under Settings, click the middle of the number beside Mass, type 10 and press Enter. What counts is how much heavier it is than the stones. From 5 to 20 times works well. If the ball weighs too much, it throws the stones far away.",
+      "menu": "Physics tab > Rigid Body > Settings > Mass",
+      "model": "rest",
+      "mode": "object",
+      "select": ["ball"],
+      "active": "ball",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] },
+      "panel": { "tab": "Physics", "rows": [{ "header": "Rigid Body" }, { "label": "Type", "menu": "Active" }, { "header": "Settings", "inside": true }, { "label": "Mass", "number": "10 kg", "point": true }, { "more": true }] },
+      "closeup": ["ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"]
+    },
+    {
+      "id": "s11",
+      "text": "Play it from frame 1. The wall stands until the ball comes, and then it breaks. On your computer the stones may land a little differently. Always start at frame 1: Blender works out each frame from the one before.",
+      "key": "Shift + Left Arrow, Space",
+      "model": "rest",
+      "mode": "object",
+      "select": ["ball"],
+      "active": "ball",
+      "clip": "breaks",
+      "timeline": { "start": 1, "end": 80, "keys": [] }
+    },
+    {
+      "id": "s12",
+      "text": "This goes wrong most often. At frame 1, click the top stone at the end of the wall nearest to you. Press G, then Z, -0.1 and Enter: it is now 10 cm inside the one below. Play. The stone is thrown out before the ball even comes, because two bodies can't be in one place.",
+      "key": "G, Z, -0.1, Enter",
+      "model": "sunk",
+      "mode": "object",
+      "select": ["stone_14"],
+      "active": "stone_14",
+      "clip": "pops",
+      "closeup": ["ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"]
+    },
+    {
+      "id": "s13",
+      "text": "Stop and go to frame 1. The stone is still selected. Press G, then Z, 0.1 and Enter, and it is in its old place. The rule: at the start, bodies may touch but not overlap. Play once more to see that the wall stands again. Then go back to frame 1.",
+      "key": "G, Z, 0.1, Enter",
+      "model": "rest",
+      "mode": "object",
+      "select": ["stone_14"],
+      "active": "stone_14",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] },
+      "closeup": ["ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"]
+    },
+    {
+      "id": "s14",
+      "text": "Open the Scene tab, the panel Rigid Body World and, further down in it, Cache. The simulation goes from Simulation Start to End, up to 250. Your 80 frames fit in. For a longer Timeline this End has to grow too, or all bodies freeze at frame 250.",
+      "menu": "Scene tab > Rigid Body World > Cache",
+      "model": "rest",
+      "mode": "object",
+      "select": ["stone_14"],
+      "active": "stone_14",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] },
+      "panel": { "tab": "Scene", "point": true, "rows": [{ "header": "Rigid Body World", "tick": true, "point": "arrow" }, { "more": true }, { "header": "Cache", "inside": true, "point": "arrow" }, { "label": "Simulation Start", "number": "1" }, { "label": "End", "number": "250", "point": true }, { "more": true }] },
+      "closeup": ["ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"]
+    },
+    {
+      "id": "s15",
+      "text": "A game can't play this simulation, but it can play keyframes. The next step makes them and removes the bodies, so keep a copy. Press Ctrl + S. Then choose File > Save As. Click the name at the bottom, type wall-keys.blend, press Enter and click Save As. You go on in the copy.",
+      "menu": "File > Save As",
+      "model": "rest",
+      "mode": "object",
+      "select": ["stone_14"],
+      "active": "stone_14",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [] }
+    },
+    {
+      "id": "s16",
+      "text": "Click the ball. Press A to select everything. Choose Object > Rigid Body > Bake to Keyframes. A small window shows Start Frame 1 and End Frame 80. Click OK and wait a few seconds. Blender plays all of it and saves the place of each body in every frame.",
+      "menu": "Object > Rigid Body > Bake to Keyframes",
+      "model": "rest",
+      "mode": "object",
+      "select": ["stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"],
+      "active": "ball",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80], "selected": [80] }
+    },
+    {
+      "id": "s17",
+      "text": "The Timeline is full of diamonds. If it cuts them off, drag the line above it up. Drag the playhead back and forth: the wall falls and builds itself up again. The ball and the stones are no bodies any more, only the floor and the ramp are. It breaks the same way every time now, on every computer.",
+      "model": "rest",
+      "mode": "object",
+      "select": ["stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"],
+      "active": "ball",
+      "clip": "breaks_keys",
+      "timeline": { "start": 1, "end": 80, "keys": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80], "selected": [80], "point": ["playhead"] }
+    },
+    {
+      "id": "s18",
+      "text": "For Unity, choose File > Export > FBX (.fbx) as in lesson 8-03. In the panel Animation, take the ticks away at NLA Strips and at All Actions. Then all 15 objects are in one clip, with the name Scene. With All Actions you would get 225 clips, one for each object with each action.",
+      "menu": "File > Export > FBX (.fbx)",
+      "model": "rest",
+      "mode": "object",
+      "select": ["stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"],
+      "active": "ball",
+      "timeline": { "frame": 1, "start": 1, "end": 80, "keys": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80], "selected": [80] },
+      "panel": { "tab": "Export FBX", "rows": [{ "header": "Animation", "tick": true, "point": "arrow" }, { "tick": true, "name": "Key All Bones" }, { "tick": false, "name": "NLA Strips", "point": true }, { "tick": false, "name": "All Actions", "point": true }, { "more": true }] }
+    },
+    {
+      "id": "s19",
+      "text": "When is this good for a game? For something that breaks once and always the same: a gate in a cutscene, a tower far away. It costs little, because nothing is worked out. For stones that the player pushes, Unity has bodies of its own. They have the same ideas: mass, shape and no overlap.",
+      "model": "fallen",
+      "mode": "object",
+      "select": ["stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"],
+      "active": "ball",
+      "timeline": { "frame": 80, "start": 1, "end": 80, "keys": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80], "selected": [80] }
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "floor",
+      "label": "Floor",
+      "at": [2, -1, 0],
+      "also": [[-2, 4, 0], [2, 5, 0], [-2.5, -2, 0]],
+      "models": ["rest", "sunk", "fallen"],
+      "how": "A passive body holds still and carries the others. It needs no weight.",
+      "menu": "Physics tab > Rigid Body > Type",
+      "faces": ["floor"],
+      "step": "s5",
+      "make": [
+        {
+          "text": "Click the floor.",
+          "model": "rest",
+          "mode": "object",
+          "select": ["floor"],
+          "active": "floor"
+        },
+        {
+          "text": "In the Physics tab, set Type to Passive.",
+          "model": "rest",
+          "mode": "object",
+          "select": ["floor"],
+          "active": "floor",
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "ramp",
+      "label": "Ramp",
+      "at": [0.5, -2.8, 0.6],
+      "also": [[0, -1.7654, 0.1522]],
+      "models": ["rest", "sunk", "fallen"],
+      "how": "With Convex Hull the hollow would be closed. Mesh takes the real faces, so the ball can roll in it.",
+      "menu": "Physics tab > Rigid Body > Collisions > Shape",
+      "faces": ["ramp"],
+      "step": "s7",
+      "make": [
+        {
+          "text": "Click the ramp and set Type to Passive.",
+          "model": "rest",
+          "mode": "object",
+          "select": ["ramp"],
+          "active": "ramp"
+        },
+        {
+          "text": "Set Shape to Mesh.",
+          "model": "rest",
+          "mode": "object",
+          "select": ["ramp"],
+          "active": "ramp",
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "ball",
+      "label": "Ball",
+      "at": [0.1127, -2.6684, 1.3937],
+      "models": ["rest", "sunk"],
+      "how": "Ten times the weight of a stone is enough to break the wall. Mass is all that counts, not the size.",
+      "menu": "Physics tab > Rigid Body > Settings > Mass",
+      "faces": ["ball"],
+      "step": "s10",
+      "make": [
+        {
+          "text": "Click the ball and set Shape to Sphere.",
+          "model": "rest",
+          "mode": "object",
+          "select": ["ball"],
+          "active": "ball"
+        },
+        {
+          "text": "Click Mass, type 10 and press Enter.",
+          "keys": ["10", "Enter"],
+          "model": "rest",
+          "mode": "object",
+          "select": ["ball"],
+          "active": "ball",
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "stone",
+      "label": "Stones",
+      "at": [0.3, -0.15, 0.45],
+      "also": [[-0.6, -0.15, 0.15], [0.6, -0.15, 0.75]],
+      "models": ["rest", "sunk"],
+      "how": "Each stone is an object of its own and an active body. They touch, and none is inside another, so the wall stands.",
+      "menu": "Object > Rigid Body > Add Active",
+      "faces": ["stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14"],
+      "step": "s3",
+      "make": [
+        {
+          "text": "All of the starter file is selected.",
+          "model": "rest",
+          "mode": "object",
+          "select": ["floor", "ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"],
+          "active": "ball"
+        },
+        {
+          "text": "Choose Object > Rigid Body > Add Active.",
+          "model": "rest",
+          "mode": "object",
+          "select": ["floor", "ramp", "stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14", "ball"],
+          "active": "ball",
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "overlap",
+      "label": "Inside another",
+      "at": [0.9, 0, 0.95],
+      "models": ["sunk"],
+      "how": "Two bodies in one place push each other out in the first frames, often very fast.",
+      "key": "G, Z, 0.1, Enter",
+      "faces": ["stone_14"],
+      "step": "s12"
+    },
+    {
+      "id": "heap",
+      "label": "The heap",
+      "at": [-0.2696, 0.4319, 0.4112],
+      "models": ["fallen"],
+      "how": "This is the last frame, and nothing hangs in the air. Set End so that all has come to rest by then.",
+      "faces": ["stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6", "stone_7", "stone_8", "stone_9", "stone_10", "stone_11", "stone_12", "stone_13", "stone_14"],
+      "step": "s19"
+    }
+  ],
+  "exerciseModel": "tower",
+  "exerciseClip": "topples",
+  "exercise": "Knock down a tower of crates. Start with a new file, load the starter again and delete the 14 stones.\n- Build a tower of 6 crates or more in the way of the ball. Name the first cube Crate. Blender names its copies Crate.001 and so on.\n- The tower stands on the floor, and no crate is inside another.\n- Floor and Ramp hold still. The ball breaks at least half of the tower, and before that the tower stands.\n- The fall is saved as keyframes, and the Timeline is as long as they are: 48 to 160 frames.\nIf Check my work finds something after the bake, press Ctrl + Z to get the bodies back.",
+  "mistakes": [
+    { "problem": "Everything falls into nothing.", "fix": "The floor is Active too, or it is no body at all. Click it, open the Physics tab and set Type to Passive. If there is no panel Rigid Body, press the button Rigid Body first." },
+    { "problem": "The stones burst apart in the first frames.", "fix": "Some of them overlap. Go to frame 1 and look from the front and from the side. Move them so that they only touch. Stones that were scaled up are often inside their neighbors." },
+    { "problem": "You changed a setting, and the movement is still the old one, or it is strange.", "fix": "You were not at frame 1. Press Shift + Left Arrow with the mouse over the viewport, then Space. After each change Blender must begin again at the first frame." },
+    { "problem": "The ball rolls over the ramp as if the hollow were not there, or it shoots away.", "fix": "The Shape of the ramp is Convex Hull. Set it to Mesh." },
+    { "problem": "Bake to Keyframes is gray in the menu.", "fix": "The active object is not a body, for example the camera. Click the ball first, and then press A." },
+    { "problem": "After Add Active a red message speaks of a non mesh object.", "fix": "The camera or the light was selected too. They can't be bodies. All others are bodies now, so you can go on." }
+  ],
+  "checks": [
+    {
+      "rule": "body_holds",
+      "label": "The floor holds still",
+      "name": "Floor",
+      "hint": "Click the floor. In the Physics tab, press Rigid Body if there is no panel with this name, and set Type to Passive. Its Shape is Box or Convex Hull."
+    },
+    {
+      "rule": "body_holds",
+      "label": "The ramp holds still and keeps its hollow",
+      "name": "Ramp",
+      "hint": "Click the ramp. In the Physics tab, set Type to Passive and, under Collisions, Shape to Mesh."
+    },
+    {
+      "rule": "bodies_apart",
+      "label": "At the start no body is inside another",
+      "pieces": "Crate",
+      "names": ["Floor", "Ramp", "Ball"],
+      "least": 6,
+      "hint": "The tower needs 6 cubes named Crate, Crate.001 and so on. Move them so that they touch. After the bake, press Ctrl + Z first, repair it, and bake again."
+    },
+    {
+      "rule": "fall_saved",
+      "label": "The fall is saved as keyframes",
+      "pieces": "Crate",
+      "name": "Ball",
+      "least": 6,
+      "hint": "All crates and the ball must be Active rigid bodies: Object > Rigid Body > Add Active. Then click the ball, press A and choose Object > Rigid Body > Bake to Keyframes."
+    },
+    {
+      "rule": "stands_first",
+      "label": "The tower stands until the ball hits it",
+      "pieces": "Crate",
+      "name": "Ball",
+      "least": 6,
+      "hint": "Each crate must stand on the floor or on another crate, without a gap and without an overlap, and not on the foot of the ramp. Press Ctrl + Z until the bodies are back, repair the tower and bake again."
+    },
+    {
+      "rule": "falls_down",
+      "label": "The ball knocks down at least half of it",
+      "pieces": "Crate",
+      "name": "Ball",
+      "least": 6,
+      "part": 0.5,
+      "hint": "The tower must stand in the way of the ball, in front of the ramp. Give the ball a Mass of 10. If the bake is done already, press Ctrl + Z until the Physics tab of the ball has its panel Rigid Body again."
+    },
+    {
+      "rule": "lies_on_ground",
+      "label": "In the end the crates lie on the floor",
+      "pieces": "Crate",
+      "name": "Ball",
+      "least": 6,
+      "on": "Floor",
+      "hint": "Crates need the Shape Convex Hull or Box. If one flies off the floor, give the ball less Mass, for example 10. If one is still in the air, set End later and bake again."
+    },
+    {
+      "rule": "fall_fits",
+      "label": "The Timeline is as long as the keyframes",
+      "pieces": "Crate",
+      "name": "Ball",
+      "least": 6,
+      "shortest": 48,
+      "longest": 160,
+      "hint": "Set End in the Timeline first, for example to 100. Bake to Keyframes then takes the same End. When the keyframes are there already, set End to the last diamond."
+    }
+  ],
+  "hints": [
+    "Build the tower first, then make the bodies, play, and bake at the very end. To delete the stones, click Stone in the Outliner, hold Shift and click Stone.013, the last one. Hold the mouse over the viewport and press Delete.",
+    "Add a cube. In the panel Add Cube at the bottom left set Size to 0.5 m and Location to X 0.25, Y 0, Z 0.25. Press F2 and name it Crate. Press Shift + D, X, -0.5 and Enter. Select both. Press Shift + D, Z, 0.5 and Enter, three times. That is a tower of 8 crates that only touch.",
+    "Set End to 100. Click the ball, press A and choose Object > Rigid Body > Add Active. A red message about a non mesh object only means the camera and the light. Floor: Type Passive. Ramp: Type Passive, Shape Mesh. Ball: Shape Sphere, Mass 10. Play from frame 1. Go back to frame 1, click the ball, press A, choose Object > Rigid Body > Bake to Keyframes and click OK."
+  ],
+  "selfCheck": [
+    { "ask": "Can you see the tower stand before it falls?", "fix": "Move the tower further from the ramp. The eye needs a moment to see what will break." },
+    { "ask": "Does it fall as heavy crates do, and not as empty boxes?", "fix": "A ball that is too heavy throws them far away. Try half of its Mass." },
+    { "ask": "Is all at rest in the last frame?", "fix": "Set End later, up to 160, and bake again. Or cut the end where nothing happens any more." },
+    { "ask": "Does no crate sink into the floor or into another one?", "fix": "Set the Shape of the crates to Convex Hull or Box." }
+  ],
+  "cards": [
+    { "q": "Active or Passive: which one is the floor?", "a": "Passive. It holds still, and active bodies land on it" },
+    { "q": "What does the Shape Convex Hull do with a hollow?", "a": "It closes it, like a skin that is pulled tight. Mesh keeps the hollow" },
+    { "q": "Why do the bodies burst apart at the start?", "a": "Some of them overlap. They may only touch" },
+    { "q": "A ball bumps against a wall and nothing falls. What do you change?", "a": "The Mass of the ball, to about ten times that of a stone" },
+    { "q": "At which frame do you start to play a simulation?", "a": "At the first one. Each frame is worked out from the one before" },
+    { "q": "How does the fall get into a game?", "a": "Object > Rigid Body > Bake to Keyframes, and then the export as FBX" },
+    { "q": "Which ticks do you take away in the FBX export for a baked fall?", "a": "NLA Strips and All Actions, so that all objects are in one clip" }
+  ]
+}

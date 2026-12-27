@@ -150,12 +150,16 @@ export interface PanelRow {
   /** the name in a field for an object or a bone; empty when nothing is chosen */
   object?: string;
   bone?: string;
+  /** The field for a vertex group. */
+  group?: string;
   button?: string;
   /** a sign that Blender has more rows here */
   more?: true;
   /** the list of material slots, with the plus and the minus beside it; an empty slot has an empty name */
   slots?: { name: string; color?: string }[];
-  /** with `slots`: which of them is chosen, counted from 0 */
+  /** the list of layers of a drawing, from the top, with its small buttons beside it */
+  layers?: { name: string; hidden?: true }[];
+  /** with `slots` and `layers`: which of them is chosen, counted from 0 */
   chosen?: true | number;
   /** the material of the chosen slot; empty when it has none, and then Blender has the button New */
   material?: string;
@@ -165,18 +169,18 @@ export interface PanelRow {
   color?: string;
   /** the node that an input of a material is connected to */
   node?: string;
-  /** what the learner uses in the step, or a list of that: the control of the row, or the name of one of its `buttons`; in a title "arrow", and in that of a modifier "menu" or "cage", its On Cage button; in an action "list", "name", "shield" or "X"; behind a menu "plus"; in `slots` "plus", "minus" or a name; in a `material` "name", "users" or "New"; before a color or a node "dot" */
+  /** what the learner uses in the step, or a list of that: the control of the row, or the name of one of its `buttons`; in a title "arrow", and in that of a modifier "menu" or "cage", its On Cage button; in an action "list", "name", "shield" or "X"; behind a menu "plus"; in `slots` "plus", "minus" or a name; in `layers` also "up", "down" and "the eye of Sketch"; in a `material` "name", "users" or "New"; before a color or a node "dot" */
   point?: true | string | string[];
 }
 
 /** One tab of the Properties editor, the settings at the right side of an export window, or Unity's Inspector. */
 export interface PanelPicture {
   /** as Blender calls it when the mouse is over it, the name of the button that exports, or "Inspector" */
-  tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output" | "Inspector" | "Render" | "World" | "Object" | "Physics" | "Export FBX" | "Material";
+  tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output" | "Inspector" | "Render" | "World" | "Object" | "Export FBX" | "Material" | "Physics" | "Scene";
   /** what the Inspector is about, as its top line says it */
   of?: string;
   /** for the Data tab: what the active object is, which gives the tab its picture */
-  kind?: "camera" | "light" | "armature" | "mesh" | "curve" | "empty" | "image";
+  kind?: "camera" | "light" | "armature" | "mesh" | "curve" | "lattice" | "empty" | "image" | "greasepencil";
   /** the learner clicks the tab itself in the step */
   point?: true;
   /** the step takes away what the learner clicks, so the panel is shown as it was before */

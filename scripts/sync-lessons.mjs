@@ -26,16 +26,16 @@ const MAX_ACTIONS = 5;
 /** What a shape or a group of faces in a build.json can be called. */
 const isShapeName = (value) => isText(value) && /^[a-z0-9_]+$/.test(value);
 /** The modes a step or an action can be in. */
-const MODES = ["object", "edit", "paint", "sculpt", "pose", "weight", "unity"];
+const MODES = ["object", "edit", "paint", "sculpt", "draw", "pose", "weight", "unity"];
 /** The modes in which a brush works and nothing is selected. */
-const BRUSH_MODES = ["paint", "sculpt"];
+const BRUSH_MODES = ["paint", "sculpt", "draw"];
 /** Not a mode of Blender: the learner works in Unity, where the site shows nothing as selected. */
 const UNITY = "unity";
 /** The modes in which a step has nothing to select. */
 const BARE_MODES = [...BRUSH_MODES, UNITY];
 /** The modes that need a rig. In them, and in Edit Mode of a build with a rig, a step selects bones. */
 const RIG_MODES = ["pose", "weight"];
-const MODE_NAMES = { object: "Object Mode", edit: "Edit Mode", paint: "Texture Paint", sculpt: "Sculpt Mode", pose: "Pose Mode", weight: "Weight Paint", unity: "Unity" };
+const MODE_NAMES = { object: "Object Mode", edit: "Edit Mode", paint: "Texture Paint", sculpt: "Sculpt Mode", draw: "Draw Mode", pose: "Pose Mode", weight: "Weight Paint", unity: "Unity" };
 /** What a click can select in Edit Mode. */
 const SELECT_MODES = ["vertex", "edge", "face"];
 /** The maps of a build.json that name groups, with the select modes that can hold what is in them. */
@@ -170,9 +170,9 @@ function animatorProblems({ animator: picture, mode, nodes, timeline }, where) {
   return problems;
 }
 
-const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector", "Render", "World", "Object", "Physics", "Export FBX", "Material"];
+const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector", "Render", "World", "Object", "Export FBX", "Material", "Physics", "Scene"];
 /** Blender gives the Data tab another picture for each kind of object. */
-const DATA_KINDS = ["camera", "light", "armature", "mesh", "curve", "empty", "image"];
+const DATA_KINDS = ["camera", "light", "armature", "mesh", "curve", "lattice", "empty", "image", "greasepencil"];
 /** What a row of a panel can hold, and what may stand beside it. */
 const PANEL_ROWS = {
   header: ["inside", "closed", "tick", "list"],
@@ -182,6 +182,7 @@ const PANEL_ROWS = {
   menu: ["label", "is", "plus"],
   object: ["label"],
   bone: ["label"],
+  group: ["label"],
   number: ["label", "name", "tick"],
   tick: ["label", "name", "warning"],
   typed: ["label"],
@@ -189,6 +190,7 @@ const PANEL_ROWS = {
   item: ["chosen"],
   plus: [],
   slots: ["chosen"],
+  layers: ["chosen"],
   material: ["users"],
   color: ["label"],
   node: ["label"],
@@ -206,6 +208,7 @@ const TABS_WITH = {
   action: ["Object"],
   slot: ["Object"],
   slots: ["Material"],
+  layers: ["Data"],
   material: ["Material"],
 };
 
@@ -227,6 +230,14 @@ function materialRow(row, line) {
   }
   if (row.slots.length ? !(Number.isInteger(row.chosen) && row.slots[row.chosen]) : row.chosen !== undefined) problems.push(`${line}.chosen must be the place of one of the slots, counted from 0`);
   return { problems, points: ["plus", "minus", ...row.slots.map((slot) => slot.name).filter(Boolean)] };
+}
+
+/** The same for the list of layers of a drawing. Its rings are its small buttons, the name of a layer, and the eye of one. */
+function layersRow(row, line) {
+  if (row.layers === undefined) return { problems: [] };
+  if (!Array.isArray(row.layers) || !row.layers.length || !row.layers.every((layer) => isText(layer?.name) && [undefined, true].includes(layer.hidden))) return { problems: [`${line}.layers must be a list, and each needs a name and may be hidden`], points: [] };
+  const problems = Number.isInteger(row.chosen) && row.layers[row.chosen] ? [] : [`${line}.chosen must be the place of one of the layers, counted from 0`];
+  return { problems, points: ["plus", "minus", "up", "down", ...row.layers.flatMap(({ name }) => [name, `the eye of ${name}`])] };
 }
 
 /** What can have a ring in a row of a panel. */
@@ -260,15 +271,16 @@ function panelProblems(panel, where) {
     for (const [key, tabs] of Object.entries(TABS_WITH)) if (row[key] !== undefined && !tabs.includes(panel.tab)) problems.push(`${line}.${key} is only in the ${tabs.join(" or the ")}`);
     for (const key of ["header", "button", "label", "name", "menu", "number", "is", "item", "slot"]) if (row[key] !== undefined && !isText(row[key])) problems.push(`${line}.${key} must be non-empty text`);
     // These fields can be empty.
-    for (const key of ["object", "bone", "typed", "action"]) if (row[key] !== undefined && typeof row[key] !== "string") problems.push(`${line}.${key} must be text`);
+    for (const key of ["object", "bone", "group", "typed", "action"]) if (row[key] !== undefined && typeof row[key] !== "string") problems.push(`${line}.${key} must be text`);
     const material = materialRow(row, line);
-    problems.push(...material.problems);
-    for (const key of ["more", "inside", "closed", "list", "chosen", "plus", "stacked", "warning"]) if (!(key === "chosen" && kind === "slots") && row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
+    const layers = layersRow(row, line);
+    problems.push(...material.problems, ...layers.problems);
+    for (const key of ["more", "inside", "closed", "list", "chosen", "plus", "stacked", "warning"]) if (!(key === "chosen" && ["slots", "layers"].includes(kind)) && row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
     if (row.xyz !== undefined && !(Array.isArray(row.xyz) && row.xyz.length === 3 && row.xyz.every(isText))) problems.push(`${line}.xyz must be three numbers, each as text`);
     if (row.tick !== undefined && typeof row.tick !== "boolean") problems.push(`${line}.tick must be true or false`);
     if (kind === "buttons" && !(Array.isArray(row.buttons) && row.buttons.every(isText) && Array.isArray(row.on) && row.on.every((name) => row.buttons.includes(name)))) problems.push(`${line} needs a list of buttons, and a list of those that are on`);
     if (kind === "action" && typeof row.shield !== (row.action ? "boolean" : "undefined")) problems.push(`${line}.shield must be true or false, and left out when there is no action`);
-    const points = material.points ?? pointsOf(kind, row, panel.tab);
+    const points = material.points ?? layers.points ?? pointsOf(kind, row, panel.tab);
     const pointed = [row.point].flat();
     if (row.point !== undefined && !(pointed.length > 0 && pointed.every((point) => points.includes(point)))) problems.push(`${line}.point ${points.length ? `must be one of: ${points.join(", ")}` : "has nothing to point at"}`);
     if (kind === "more" && panel.rows[index + 1]?.more) problems.push(`${line} is there twice in a row`);
@@ -584,7 +596,7 @@ function clipProblem(clip, shapes) {
     before = entry[0];
   }
   if (end !== undefined && !(Number.isInteger(end) && end > frames[0][0] && end < before)) return "needs an end before its last frame, or none";
-  if (!Array.isArray(keys) || keys.length === 0 || !keys.every((frame) => Number.isFinite(frame) && frame >= frames[0][0] && frame <= before)) return "needs keys, each a frame of the clip";
+  if (!Array.isArray(keys) || !keys.every((frame) => Number.isFinite(frame) && frame >= frames[0][0] && frame <= before)) return "needs keys, each a frame of the clip";
   if (curves === undefined) return null;
   const isPlace = (value) => Array.isArray(value) && value.length === 2 && value.every(Number.isFinite);
   if (!Array.isArray(curves) || curves.length === 0) return "has curves that are not a list";
@@ -631,12 +643,64 @@ function paintProblem(paint) {
   return null;
 }
 
+/** Writes the shapes of `moved` out as lists of points, as `expandMoved` in web/src/lib/moved.ts does. Returns the build, or the problem in one of them. */
+export function expandMoved(build) {
+  const { moved, ...rest } = build;
+  if (moved === undefined) return build;
+  const { shapes, groups, faces, objects, objectGroups } = rest;
+  if (!isObject(moved) || !isObject(shapes) || !isObject(groups) || !Array.isArray(faces) || !Array.isArray(objects)) return "moved needs shapes, groups, faces and objects";
+  const all = { ...shapes };
+  const paints = isObject(rest.paints) ? { ...rest.paints } : undefined;
+  for (const [name, move] of Object.entries(moved)) {
+    const { from, to } = isObject(move) ? move : {};
+    const start = typeof from === "string" && Object.hasOwn(shapes, from) ? shapes[from] : undefined;
+    if (Object.hasOwn(shapes, name) || !Array.isArray(start) || !isObject(to)) return `moved.${name} needs a name of its own, a shape that is there and objects`;
+    const points = [...start];
+    for (const [object, place] of Object.entries(to)) {
+      if (!objects.includes(object) || !Array.isArray(place) || !place.every(Number.isFinite)) return `moved.${name}.${object} is not an object with a list of numbers`;
+      const own = isObject(objectGroups) && Array.isArray(objectGroups[object]) ? objectGroups[object] : [object];
+      const corners = [...new Set(own.flatMap((group) => groups[group] ?? []).flatMap((face) => faces[face]))];
+      if (place.length === 3 || (place.length === corners.length * 3 && corners.length > 1)) {
+        // one point for all corners, or how far each is from the one before it in whole millimeters, in the order of their numbers
+        corners.sort((one, other) => one - other);
+        const at = [0, 0, 0];
+        corners.forEach((corner, index) =>
+          at.forEach((_value, axis) => {
+            at[axis] += place[index * 3 + axis];
+            points[corner * 3 + axis] = place.length === 3 ? place[axis] : at[axis] / 1000;
+          }),
+        );
+        continue;
+      }
+      if (place.length !== 7) return `moved.${name}.${object} needs 3 or 7 numbers, or 3 for each of its ${corners.length} points`;
+      const middle = [0, 1, 2].map((axis) => corners.reduce((sum, corner) => sum + start[corner * 3 + axis], 0) / corners.length);
+      const [x, y, z, w, i, j, k] = place;
+      const size = Math.hypot(w, i, j, k);
+      if (size < 0.5) return `moved.${name}.${object} has no turn`;
+      for (const corner of corners) {
+        const [a, b, c] = middle.map((value, axis) => start[corner * 3 + axis] - value);
+        // twice the cross product of the axis and the point, then once more
+        const [p, q, r] = [2 * (j * c - k * b), 2 * (k * a - i * c), 2 * (i * b - j * a)].map((value) => value / size);
+        const [l, m, n, o] = [w, i, j, k].map((value) => value / size);
+        points[corner * 3] = x + a + l * p + (n * r - o * q);
+        points[corner * 3 + 1] = y + b + l * q + (o * p - m * r);
+        points[corner * 3 + 2] = z + c + l * r + (m * q - n * p);
+      }
+    }
+    all[name] = points;
+    if (paints && paints[from] !== undefined) paints[name] = paints[from];
+  }
+  return { ...rest, shapes: all, ...(paints && { paints }) };
+}
+
 /**
  * Returns every problem found in a lesson's build.json. An empty array means it is valid.
  * `parseBuild` in web/src/lib/build.ts checks the same rules in the browser.
  */
-export function validateBuild(build) {
-  if (!isObject(build)) return ["build must be a JSON object"];
+export function validateBuild(file) {
+  if (!isObject(file)) return ["build must be a JSON object"];
+  const build = expandMoved(file);
+  if (typeof build === "string") return [build];
   const problems = [];
   if (build.v !== 1) problems.push("v must be 1");
 
@@ -1163,7 +1227,7 @@ function buildProblems(root, lesson) {
     found = [error.message];
   }
   if (found.length > 0) return found.map((problem) => `${relative}: ${problem}`);
-  return validateLessonBuild(lesson, build).map((problem) => `lessons/${lesson.id}.json: ${problem}`);
+  return validateLessonBuild(lesson, expandMoved(build)).map((problem) => `lessons/${lesson.id}.json: ${problem}`);
 }
 
 /** Reads and validates every lesson and its build.json, throwing one error that lists all problems. */

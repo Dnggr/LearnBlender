@@ -6,7 +6,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 import scenes
-from blearn import animation_rules, arena_rules, body_rules, curve_rules, fbx_rules, finish_rules, fluid_rules, ground_rules, hit_rules, join_rules, kit_rules, lod_rules, node_rules, paint_rules, palette_rules, reference_rules, rig_rules, rules, texture_export_rules, unwrap_rules, video_rules
+from blearn import animation_rules, arena_rules, body_rules, curve_rules, fbx_rules, finish_rules, fluid_rules, ground_rules, hit_rules, join_rules, kit_rules, lod_rules, modifier_rules, node_rules, paint_rules, palette_rules, pencil_rules, physics_rules, reference_rules, rig_rules, rules, texture_export_rules, unwrap_rules, video_rules
 
 NAME = "Table"
 MISSING = 'No object named "Table" in this scene'
@@ -226,9 +226,11 @@ class RuleTests(unittest.TestCase):
             | ground_rules.GROUND_RULES
             | kit_rules.KIT_RULES
             | palette_rules.PALETTE_RULES
+            | pencil_rules.PENCIL_RULES
             | unwrap_rules.UNWRAP_RULES
             | paint_rules.FIGHTER_PAINT_RULES
             | lod_rules.LOD_RULES
+            | modifier_rules.MODIFIER_RULES
             | arena_rules.ARENA_RULES
             | hit_rules.HIT_RULES
             | finish_rules.FINISH_RULES
@@ -236,6 +238,7 @@ class RuleTests(unittest.TestCase):
             | join_rules.JOIN_RULES
             | video_rules.VIDEO_RULES
             | texture_export_rules.TEXTURE_EXPORT_RULES
+            | physics_rules.PHYSICS_RULES
             | fluid_rules.FLUID_RULES,
         )
 

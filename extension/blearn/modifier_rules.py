@@ -1,0 +1,414 @@
+"""The rules of level 11: models that a modifier makes of a simpler one.
+
+The first ones are about a wall with a real thickness, as Solidify makes it from a thin sheet. They measure what is shown,
+so it does not matter whether the modifier is still there, was applied, or was never used. A straight line goes from
+each face into the wall and comes out on its other side: the way between is how thick the wall is there.
+
+The others are about a model in a lattice. They compare the mesh with the lattice in its old shape, and look at the bend
+in what is shown: the middle of the model at some heights is the line that must bend.
+"""
+
+import math
+from statistics import median
+from typing import NamedTuple
+
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+from . import rules
+from .places import Fault, objects_at
+from .press import kept
+from .rules import OK, Result
+
+# A way of less than this through a wall is no thickness, in meters. It is also how far a line starts under a face.
+SKIN = 1e-4
+# So many faces are measured of a dense mesh. They are spread over all of it.
+MOST = 1500
+
+
+class _Look(NamedTuple):
+    """One line into the wall. `through` is how long it is in there, and `space` how far the next wall is behind that."""
+
+    through: float | None
+    space: float | None
+    middle: bool
+    area: float
+
+
+class _Wall(NamedTuple):
+    obj: object
+    looks: list
+    # Whether some edges have only one face.
+    open: bool
+    # The middle of each measured face with its area.
+    middles: list
+
+    @property
+    def thick(self) -> float | None:
+        """How thick most of the wall is, or None for a sheet."""
+        found = sorted((look.through, look.area) for look in self.looks if look.middle and look.through)
+        if sum(area for _through, area in found) < 0.3 * sum(look.area for look in self.looks if look.middle) or not found:
+            return None
+        return _from_below(found, 0.5)
+
+
+def _from_below(found: list, share: float) -> float:
+    """The length that this share of the area lies below, from sorted pairs of a length and its area."""
+    left = share * sum(area for _length, area in found)
+    for length, area in found:
+        left -= area
+        if left <= 0:
+            return length
+    return found[-1][0]
+
+
+def _cm(length: float) -> str:
+    return f"{length * 100:.1f}".rstrip("0").rstrip(".") + " cm"
+
+
+@kept
+def _tree(context, name: str) -> tuple:
+    """What is shown of a mesh in the world: its points, its faces, a tree of them, whether it is open, and a failure."""
+    with rules._open_shown(context, name) as (obj, bm, failure):
+        if failure:
+            return None, None, None, None, failure
+        points = [obj.matrix_world @ vert.co for vert in bm.verts]
+        faces = [[vert.index for vert in face.verts] for face in bm.faces]
+        is_open = any(len(edge.link_faces) == 1 for edge in bm.edges)
+    return points, faces, BVHTree.FromPolygons(points, faces), is_open, None
+
+
+def _normal(corners: list) -> Vector:
+    """The normal of a face by Newell's way, as long as the area is large."""
+    total = Vector()
+    for one, two in zip(corners, [*corners[1:], corners[0]]):
+        total += one.cross(two) / 2
+    return total
+
+
+@kept
+def _wall(context, name: str) -> tuple[_Wall | None, Result | None]:
+    points, faces, tree, is_open, failure = _tree(context, name)
+    if failure:
+        return None, failure
+    origin = points[faces[0][0]]
+    sides = [_normal([points[vert] - origin for vert in face]) for face in faces]
+    # A closed model that is inside out has a volume below zero. That is a mistake of its own.
+    volume = sum((points[face[0]] - origin).dot(side) for face, side in zip(faces, sides))
+    way = 1 if is_open or volume >= 0 else -1
+    looks, middles = [], []
+    for number in range(0, len(faces), max(1, len(faces) // MOST)):
+        area = sides[number].length
+        if area < 1e-9:
+            continue
+        into = -way * sides[number].normalized()
+        corners = [points[vert] for vert in faces[number]]
+        middle = sum(corners, Vector()) / len(corners)
+        middles.append((middle, area))
+        for place in (middle, *(middle.lerp(corner, 0.8) for corner in corners)):
+            looks.append(_Look(*_look(tree, place, into, way), place is middle, area))
+    if not looks:
+        return None, (False, f'"{name}" has no faces with an area')
+    return _Wall(context.scene.objects[name], looks, is_open, middles), None
+
+
+def _look(tree: BVHTree, place: Vector, into: Vector, way: int) -> tuple[float | None, float | None]:
+    out, normal, _face, far = tree.ray_cast(place + into * SKIN, into)
+    # The line must come out of the wall. A face that looks towards it is the front of another one.
+    if out is None or way * normal.dot(into) < 0.1:
+        return None, None
+    after = tree.ray_cast(out + into * SKIN, into)[3]
+    return far + SKIN, None if after is None else after + SKIN
+
+
+def _measured(context, name: str, high: float) -> tuple[_Wall | None, Result | None]:
+    """The wall, or why there is none. An open sheet that goes around something has its other side far away."""
+    wall, failure = _wall(context, name)
+    if failure:
+        return None, failure
+    if wall.thick is None or (wall.open and wall.thick > high):
+        return None, Fault(f'"{name}" is still a thin sheet without a thickness', objects_at(wall.obj))
+    if _doubled(wall):
+        return None, Fault(f'"{name}" has two walls, one on top of the other', objects_at(wall.obj))
+    return wall, None
+
+
+def _doubled(wall: _Wall, near: float = 0.025) -> bool:
+    """Whether a second wall lies less than `near` behind the first one, or in the same place."""
+    middles = [look for look in wall.looks if look.middle and look.through and look.through < 2.2 * wall.thick]
+    double, seen = sum(look.area for look in middles if look.space and look.space < near), set()
+    for middle, area in wall.middles:
+        key = tuple(round(value, 4) for value in middle)
+        double += area if key in seen else 0
+        seen.add(key)
+    return double > 0.2 * sum(look.area for look in middles)
+
+
+def wall_thick(context, name: str, low: float, high: float) -> Result:
+    """Most of the wall is from `low` to `high` meters thick, in the world."""
+    wall, failure = _measured(context, name, high)
+    if failure:
+        return failure
+    if low - 1e-4 <= wall.thick <= high + 1e-4:
+        return OK
+    scaled = [axis for axis in wall.obj.scale if abs(axis - 1) > 0.001]
+    why = ". It has a scale of its own, and that changes the thickness too" if scaled else ""
+    return Fault(f'The wall of "{name}" is {_cm(wall.thick)} thick, needs {_cm(low)} to {_cm(high)}{why}', objects_at(wall.obj))
+
+
+def wall_even(context, name: str, high: float, share: float = 0.15) -> Result:
+    """No part of the wall is thinner than the rest by more than this share. The narrow faces along its edges don't count."""
+    wall, failure = _measured(context, name, high)
+    if failure:
+        return failure
+    # A line from a rim, or from close to a corner, runs along the wall and not through it.
+    found = sorted((look.through, look.area) for look in wall.looks if look.through and look.through < 2.2 * wall.thick)
+    thin, thick = _from_below(found, 0.1), _from_below(found, 0.9)
+    if thin >= (1 - share) * thick:
+        return OK
+    return Fault(f'The wall of "{name}" is {_cm(thick)} thick in some places and only {_cm(thin)} in others', objects_at(wall.obj))
+
+
+def wall_single(context, name: str, high: float) -> Result:
+    """There is one wall, not two with a gap between them or in one place. A wall can also be measured only then."""
+    _wall_found, failure = _measured(context, name, high)
+    return failure or OK
+
+
+def wall_outside(context, name: str, other: str, slack: float = 0.004, share: float = 0.12) -> Result:
+    """The wall lies on `other` and not in it. A small part of it may go in."""
+    wall, failure = _wall(context, name)
+    if failure:
+        return failure
+    _points, _faces, tree, _open, problem = _tree(context, other)
+    if problem:
+        return problem
+    deep = [(_depth(tree, middle), area) for middle, area in wall.middles]
+    inside = sum(area for depth, area in deep if depth > slack)
+    if inside <= share * sum(area for _depth_of, area in deep):
+        return OK
+    return Fault(f'The wall of "{name}" goes {_cm(max(deep)[0])} into "{other}"', objects_at(wall.obj))
+
+
+def _depth(tree: BVHTree, place: Vector) -> float:
+    """How far a place is inside a closed model, or 0 outside of it."""
+    near, _normal_there, _face, far = tree.find_nearest(place)
+    if near is None or far < SKIN:
+        return 0.0
+    # The odd one out of three lines, because one of them can run exactly along an edge.
+    votes = 0
+    for way in (Vector((0.13, 0.31, 0.94)), Vector((-0.71, 0.29, -0.64)), Vector((0.37, -0.88, 0.3))):
+        crossed, at, step = 0, place, way.normalized()
+        while crossed < 60 and (hit := tree.ray_cast(at, step)[0]) is not None:
+            crossed, at = crossed + 1, hit + step * 1e-5
+        votes += crossed % 2
+    return far if votes >= 2 else 0.0
+
+
+def wall_around(context, name: str, other: str, part: str, lines: list, reach: float = 0.16) -> Result:
+    """The model goes all the way around a part of `other`, such as a forearm.
+
+    `lines` are the middle of that part, each as two places in the axes of `other`: one for the left and one for the
+    right. `reach` is how far from it the model may be.
+    """
+    points, faces, tree, _open, failure = _tree(context, name)
+    if failure:
+        return failure
+    if problem := rules.not_a_mesh(context, other):
+        return False, problem
+    obj, body = context.scene.objects[name], context.scene.objects[other]
+    best = 0.0
+    for line in lines:
+        one, two = (body.matrix_world @ Vector(place) for place in line)
+        along = (two - one).normalized()
+        across = along.orthogonal().normalized()
+        up = along.cross(across)
+        ways = [across * a + up * b for a, b in ((1, 0), (0.87, 0.5), (0.5, 0.87), (0, 1), (-0.5, 0.87), (-0.87, 0.5), (-1, 0), (-0.87, -0.5), (-0.5, -0.87), (0, -1), (0.5, -0.87), (0.87, -0.5))]
+        hits = [tree.ray_cast(one.lerp(two, share), way, reach)[0] is not None for share in (0.3, 0.5, 0.7) for way in ways]
+        best = max(best, sum(hits) / len(hits))
+    if best > 0.99:
+        return OK
+    if best < 0.05:
+        return Fault(f'"{name}" is not around {part} of "{other}"', objects_at(obj))
+    return Fault(f'"{name}" goes around only {best * 100:.0f}% of {part}', objects_at(obj))
+
+
+def _bound(context, name: str) -> tuple:
+    """The model, the Lattice modifier that bends it, the lattice, and a failure."""
+    if problem := rules.not_a_mesh(context, name):
+        return None, None, None, (False, problem)
+    obj = context.scene.objects[name]
+    found = [modifier for modifier in obj.modifiers if modifier.type == "LATTICE"]
+    if not found:
+        return None, None, None, Fault(f'"{name}" has no Lattice modifier', objects_at(obj))
+    modifier = next((modifier for modifier in found if modifier.object), None)
+    if modifier is None:
+        return None, None, None, Fault(f'The Lattice modifier of "{name}" has no lattice yet, because its field Object is empty', objects_at(obj))
+    return obj, modifier, modifier.object, None
+
+
+def lattice_bound(context, name: str) -> Result:
+    """A Lattice modifier on the model follows a lattice, is on, and works with at least half of its Strength."""
+    obj, modifier, _cage, failure = _bound(context, name)
+    if failure:
+        return failure
+    if not modifier.show_viewport:
+        return Fault(f'The Lattice modifier of "{name}" is turned off in the viewport', objects_at(obj))
+    if modifier.strength < 0.5:
+        return Fault(f"Strength of the Lattice modifier is {modifier.strength:.2f}, so the lattice hardly bends the model", objects_at(obj))
+    return OK
+
+
+def lattice_fits(context, name: str, slack: float = 0.02, most: float = 2.0) -> Result:
+    """The lattice in its old shape has the mesh inside it, and is at most `most` times as large in each direction."""
+    obj, _modifier, cage, failure = _bound(context, name)
+    if failure:
+        return failure
+    with rules._open_mesh(context, name) as (_obj, bm, problem):
+        if problem:
+            return problem
+        into = cage.matrix_world.inverted_safe() @ obj.matrix_world
+        points = [into @ vert.co for vert in bm.verts]
+    rest = _old_shape(cage)
+    out, side, large = 0.0, "", False
+    for axis in range(3):
+        low, high = (pick(point[axis] for point in rest) for pick in (min, max))
+        first, last = (pick(point[axis] for point in points) for pick in (min, max))
+        way = cage.matrix_world.col[axis].to_3d()
+        size = way.length
+        if last - first > 1e-6 and high - low > most * (last - first):
+            large = True
+        for over, sign in ((low - first, -1), (last - high, 1)):
+            if over * size > max(slack, 0.01 * (high - low) * size, out):
+                out, side = over * size, _side_of(way * sign)
+    if out:
+        return Fault(f'"{name}" sticks out of the lattice by {_cm(out)} at {side}', objects_at(cage))
+    if large:
+        return Fault(f'The lattice is more than {most:g} times as large as "{name}", so its points are too far from the model', objects_at(cage))
+    return OK
+
+
+def _old_shape(cage) -> list:
+    """Where the points of a lattice were before anybody moved them, in its own space."""
+    data = cage.data
+    if cage.mode != "EDIT":
+        return [point.co.copy() for point in data.points]
+    # In its Edit Mode Blender works `co` out from the wrong list, and it is any number. Every lattice is a cube of 1 m at first,
+    # and more points don't change that. Only Make Regular does, and that is seen again in Object Mode.
+    sizes = [0.0 if count == 1 else 0.5 for count in (data.points_u, data.points_v, data.points_w)]
+    return [Vector((x * sizes[0], y * sizes[1], z * sizes[2])) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+
+
+def _side_of(way: Vector) -> str:
+    axis = max(range(3), key=lambda axis: abs(way[axis]))
+    return (("the right side", "the left side"), ("the back", "the front"), ("the top", "the bottom"))[axis][way[axis] < 0]
+
+
+def loops_for_bend(context, name: str, parts: int) -> Result:
+    """No face of the model reaches over more than one of `parts` equal parts of its height, so it can follow a bend."""
+    points, faces, _tree_of, _open, failure = _tree(context, name)
+    if failure:
+        return failure
+    low, high = _heights(points)
+    longest = max(max(points[vert].z for vert in face) - min(points[vert].z for vert in face) for face in faces)
+    if longest <= 1.3 * (high - low) / parts:
+        return OK
+    return Fault(f'Some faces of "{name}" are {_cm(longest)} high without a loop in between, so they stay straight', objects_at(context.scene.objects[name]))
+
+
+def _heights(points: list) -> tuple[float, float]:
+    return min(point.z for point in points), max(point.z for point in points)
+
+
+@kept
+def _spine(context, name: str) -> tuple[list, Result | None]:
+    """The middle of what is shown at 9 heights, each with how wide the model is there. The top may be tilted, so it is left out."""
+    points, faces, _tree_of, _open, failure = _tree(context, name)
+    if failure:
+        return [], failure
+    low, high = _heights(points)
+    if high - low < 1e-4:
+        return [], Fault(f'"{name}" is flat', objects_at(context.scene.objects[name]))
+    edges = {tuple(sorted(pair)) for face in faces for pair in zip(face, [*face[1:], face[0]])}
+    line = []
+    for number in range(9):
+        height = low + (high - low) * (0.04 + 0.1 * number)
+        cut = []
+        for one, two in edges:
+            a, b = points[one], points[two]
+            if (a.z - height) * (b.z - height) < 0:
+                cut.append(a.lerp(b, (height - a.z) / (b.z - a.z)))
+        if not cut:
+            return [], Fault(f'"{name}" has a gap in it', objects_at(context.scene.objects[name]))
+        sides = [(min(point[axis] for point in cut), max(point[axis] for point in cut)) for axis in range(2)]
+        line.append((Vector((sum(sides[0]) / 2, sum(sides[1]) / 2, height)), max(end - start for start, end in sides)))
+    return line, None
+
+
+def model_bent(context, name: str, share: float = 0.03) -> Result:
+    """The middle of the model leaves the straight line from its foot to its top by this share of its height."""
+    line, failure = _spine(context, name)
+    if failure:
+        return failure
+    foot, top = line[0][0], line[-1][0]
+    along = (top - foot).normalized()
+    away = max((middle - foot).cross(along).length for middle, _wide in line)
+    if away >= share * (top - foot).length:
+        return OK
+    obj = context.scene.objects[name]
+    if obj.mode == "EDIT" and any(modifier.type == "LATTICE" and not modifier.show_in_editmode for modifier in obj.modifiers):
+        return Fault(f'In its Edit Mode "{name}" is shown without the bend. Press Tab over the viewport and check again', objects_at(obj))
+    leans = (top - foot).to_2d().length > 0.05 * (top - foot).length
+    return Fault(f'"{name}" {"leans, but it is still straight" if leans else "is still straight"}: it bends by {_cm(away)}, and needs {_cm(share * (top - foot).length)}', objects_at(context.scene.objects[name]))
+
+
+def bend_soft(context, name: str, steepest: float = 40.0, thinnest: float = 0.35) -> Result:
+    """The model has no kink and no squashed place: the line of its middle turns by at most `steepest` degrees from one height to the next, and no height is thinner than this share of the usual width."""
+    line, failure = _spine(context, name)
+    if failure:
+        return failure
+    place = objects_at(context.scene.objects[name])
+    ways = [two[0] - one[0] for one, two in zip(line, line[1:])]
+    turn = max(one.angle(two) for one, two in zip(ways, ways[1:]))
+    if turn > steepest * math.pi / 180:
+        return Fault(f'"{name}" has a sharp kink of {turn * 180 / math.pi:.0f} degrees', place)
+    if max(way.angle(Vector((0, 0, 1))) for way in ways) > 65 * math.pi / 180:
+        return Fault(f'A part of "{name}" is bent so far that it lies almost flat', place)
+    usual = median(wide for _middle, wide in line)
+    if min(wide for _middle, wide in line) < thinnest * usual:
+        return Fault(f'A part of "{name}" is squashed to less than {thinnest * 100:.0f}% of its usual width', place)
+    return OK
+
+
+def foot_flat(context, name: str, tolerance: float = 0.02) -> Result:
+    """The lowest part of what is shown is on Z 0, and lies flat there with at least 60% of the width of the model above it."""
+    points, _faces, _tree_of, _open, failure = _tree(context, name)
+    if failure:
+        return failure
+    line, failure = _spine(context, name)
+    if failure:
+        return failure
+    place, low = objects_at(context.scene.objects[name]), _heights(points)[0]
+    if abs(low) > tolerance:
+        return Fault(f'"{name}" {"floats" if low > 0 else "is in the ground"}: its lowest point is {_cm(abs(low))} {"above" if low > 0 else "below"} the floor', place)
+    foot = [point for point in points if point.z < low + tolerance]
+    wide = max(max(point[axis] for point in foot) - min(point[axis] for point in foot) for axis in range(2))
+    if wide < 0.6 * line[0][1]:
+        return Fault(f'"{name}" stands on an edge, because its foot is tilted', place)
+    return OK
+
+
+MODIFIER_RULES = {
+    "wall_thick": wall_thick,
+    "wall_even": wall_even,
+    "wall_single": wall_single,
+    "wall_outside": wall_outside,
+    "wall_around": wall_around,
+    "lattice_bound": lattice_bound,
+    "lattice_fits": lattice_fits,
+    "loops_for_bend": loops_for_bend,
+    "model_bent": model_bent,
+    "bend_soft": bend_soft,
+    "foot_flat": foot_flat,
+}
+rules.RULES |= MODIFIER_RULES
