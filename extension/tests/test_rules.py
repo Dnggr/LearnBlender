@@ -6,7 +6,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 import scenes
-from blearn import animation_rules, arena_rules, body_rules, curve_rules, fbx_rules, finish_rules, ground_rules, hit_rules, join_rules, kit_rules, lod_rules, node_rules, paint_rules, palette_rules, reference_rules, rig_rules, rules, texture_export_rules, unwrap_rules, video_rules
+from blearn import animation_rules, arena_rules, body_rules, curve_rules, fbx_rules, finish_rules, ground_rules, hit_rules, join_rules, kit_rules, lod_rules, modifier_rules, node_rules, paint_rules, palette_rules, reference_rules, rig_rules, rules, texture_export_rules, unwrap_rules, video_rules
 
 NAME = "Table"
 MISSING = 'No object named "Table" in this scene'
@@ -229,6 +229,7 @@ class RuleTests(unittest.TestCase):
             | unwrap_rules.UNWRAP_RULES
             | paint_rules.FIGHTER_PAINT_RULES
             | lod_rules.LOD_RULES
+            | modifier_rules.MODIFIER_RULES
             | arena_rules.ARENA_RULES
             | hit_rules.HIT_RULES
             | finish_rules.FINISH_RULES

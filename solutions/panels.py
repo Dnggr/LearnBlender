@@ -67,6 +67,17 @@ DRAWN_IN_C = {
         lambda out, mod: out.toggles("Solver", *_choices(mod, "solver")),
         lambda out, mod: out.header("Solver Options", inside=True, closed=True),
     ),
+    # As it is with Mode Simple. Its rows are read from the window of 5.2.6.
+    "SOLIDIFY": (
+        lambda out, mod: out.prop(mod, "solidify_mode"),
+        lambda out, mod: out.prop(mod, "thickness"),
+        lambda out, mod: out.prop(mod, "offset"),
+        lambda out, mod: out.prop(mod, "use_even_offset", text="Even Thickness"),
+        lambda out, mod: out.ticks("Rim", mod, use_rim="Fill", use_rim_only="Only Rim"),
+        lambda out, mod: out.prop(mod, "vertex_group"),
+        lambda out, mod: out.prop(mod, "thickness_vertex_group", text="Factor"),
+        *(lambda out, mod, name=name: out.header(name, inside=True, closed=True) for name in ("Normals", "Materials", "Edge Data", "Thickness Clamp", "Output Vertex Groups")),
+    ),
     # As it is with Collapse.
     "DECIMATE": (
         lambda out, mod: out.toggles(None, *_choices(mod, "decimate_type")),

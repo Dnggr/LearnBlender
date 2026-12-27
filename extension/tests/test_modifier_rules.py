@@ -1,0 +1,197 @@
+"""Tests of the rules about models that a modifier makes of a simpler one."""
+
+import math
+import unittest
+
+import bmesh
+import bpy
+import scenes
+from blearn import checker
+from mathutils import Matrix, Vector
+
+RADIUS = 0.08
+LINES = [[[0, 0, 0], [0, 0, 1]], [[1, 0, 0], [1, 0, 1]]]
+SHEET = '"Bracer" is still a thin sheet without a thickness'
+TWO = '"Bracer" has two walls, one on top of the other'
+
+
+def tube(name="Bracer", sides=12, radius=0.1, at=(0, 0, 0), share=1.0, ends=False):
+    """A ring of faces around the Z axis, from 0.2 to 0.8. With a smaller `share` it goes only part of the way."""
+    bm = bmesh.new()
+    count = round(sides * share)
+    rings = [[bm.verts.new((radius * math.cos(k * math.tau / sides), radius * math.sin(k * math.tau / sides), z)) for k in range(count if share == 1 else count + 1)] for z in (0.2, 0.8)]
+    for k in range(count):
+        after = (k + 1) % sides if share == 1 else k + 1
+        bm.faces.new((rings[0][k], rings[0][after], rings[1][after], rings[1][k]))
+    if ends:
+        bm.faces.new(rings[0][::-1])
+        bm.faces.new(rings[1])
+    return scenes._placed(bm, name, at)
+
+
+def solidify(obj, thickness=0.02, offset=1.0, even=True):
+    modifier = obj.modifiers.new("Solidify", "SOLIDIFY")
+    modifier.thickness, modifier.offset, modifier.use_even_offset = thickness, offset, even
+    return modifier
+
+
+def apply(obj):
+    bpy.context.view_layer.update()
+    obj.data = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    obj.modifiers.clear()
+
+
+class ModifierRuleTests(unittest.TestCase):
+    def setUp(self):
+        scenes.reset()
+        self.obj = tube()
+        self.wall = solidify(self.obj)
+
+    def check(self, rule, detail="", **options):
+        bpy.context.view_layer.update()
+        [result] = checker.run_checks(bpy.context, {"checks": [{"rule": rule, "label": "", "hint": "Do this.", "name": "Bracer", **options}]})
+        self.assertEqual((result["ok"], result["detail"][: len(detail)] if detail else result["detail"]), (not detail, detail))
+
+    def thick(self, detail=""):
+        self.check("wall_thick", detail, low=0.01, high=0.03)
+
+    def even(self, detail=""):
+        self.check("wall_even", detail, high=0.03)
+
+    def single(self, detail=""):
+        self.check("wall_single", detail, high=0.03)
+
+    def outside(self, detail=""):
+        self.check("wall_outside", detail, other="Arm")
+
+    def around(self, detail=""):
+        self.check("wall_around", detail, other="Arm", part="a forearm", lines=LINES)
+
+    def use(self, obj, *modifier, **settings):
+        """Another model with the name Bracer."""
+        bpy.data.objects.remove(self.obj)
+        self.obj, obj.name = obj, "Bracer"
+        return solidify(obj, *modifier, **settings)
+
+    # wall_thick
+
+    def test_a_wall_passes_with_the_modifier_applied_and_in_edit_mode(self):
+        self.thick()
+        bpy.context.view_layer.objects.active = self.obj
+        bpy.ops.object.mode_set(mode="EDIT")
+        self.thick()
+        bpy.ops.object.mode_set(mode="OBJECT")
+        apply(self.obj)
+        self.thick()
+
+    def test_the_thickness_is_measured_in_the_world(self):
+        self.wall.thickness = 0.05
+        self.thick('The wall of "Bracer" is 5 cm thick, needs 1 cm to 3 cm')
+        self.wall.thickness = 0.005
+        self.thick('The wall of "Bracer" is 0.5 cm thick, needs 1 cm to 3 cm')
+        self.obj.scale = [3] * 3
+        self.thick()
+        self.obj.scale = [10] * 3
+        self.thick('The wall of "Bracer" is 5 cm thick, needs 1 cm to 3 cm. It has a scale of its own')
+
+    def test_a_sheet_and_a_wall_with_only_its_rim_have_no_thickness(self):
+        self.wall.use_rim_only = True
+        self.thick(SHEET)
+        self.obj.modifiers.clear()
+        self.thick(SHEET)
+        self.even(SHEET)
+        self.single(SHEET)
+
+    def test_a_wall_without_a_rim_still_has_a_thickness(self):
+        self.wall.use_rim = False
+        self.thick()
+        self.even()
+
+    def test_a_solid_block_is_too_thick(self):
+        self.use(tube("Solid", ends=True)).show_viewport = False
+        self.thick('The wall of "Bracer" is 19.3 cm thick')
+
+    def test_a_wall_that_is_inside_out_is_still_measured(self):
+        apply(self.obj)
+        self.obj.data.flip_normals()
+        self.thick()
+        self.even()
+
+    def test_a_missing_model_and_one_without_faces_get_words(self):
+        self.obj.name = "Cube"
+        self.thick('No object named "Bracer"')
+        self.obj.name = "Bracer"
+        self.obj.data.clear_geometry()
+        for run in (self.thick, self.even, self.single, self.outside):
+            run('"Bracer" has no faces')
+
+    # wall_even
+
+    def test_a_sharp_corner_needs_even_thickness(self):
+        self.use(tube("Square", sides=4), even=False)
+        self.even()
+        self.use(corner(), even=False)
+        self.even('The wall of "Bracer" is ')
+        self.obj.modifiers["Solidify"].use_even_offset = True
+        self.even()
+
+    # wall_single
+
+    def test_two_walls_are_found(self):
+        self.single()
+        solidify(self.obj, 0.01)
+        self.single(TWO)
+
+    def test_two_walls_in_one_place_are_found(self):
+        apply(self.obj)
+        twice = bmesh.new()
+        twice.from_mesh(self.obj.data)
+        twice.from_mesh(self.obj.data)
+        twice.to_mesh(self.obj.data)
+        twice.free()
+        self.single(TWO)
+
+    # wall_outside
+
+    def test_the_wall_must_lie_on_the_other_model(self):
+        self.outside('No object named "Arm"')
+        tube("Arm", radius=0.0999, ends=True)
+        self.outside()
+        self.wall.offset = -1
+        self.outside('The wall of "Bracer" goes 2 cm into "Arm"')
+
+    # wall_around
+
+    def test_it_goes_around_either_side(self):
+        self.around('No object named "Arm"')
+        tube("Arm", radius=RADIUS, ends=True)
+        self.around()
+        self.obj.location.x = 1
+        self.around()
+        self.obj.location.x = 0.5
+        self.around('"Bracer" is not around a forearm of "Arm"')
+
+    def test_half_of_the_way_is_not_around(self):
+        tube("Arm", radius=RADIUS, ends=True)
+        self.use(tube("Half", share=0.5))
+        self.around('"Bracer" goes around only 5')
+
+    def test_it_moves_with_the_other_model(self):
+        tube("Arm", radius=RADIUS, ends=True)
+        for obj in (bpy.data.objects["Arm"], self.obj):
+            obj.matrix_world = Matrix.Translation(Vector((3, 0, 0))) @ Matrix.Rotation(1, 4, "X")
+        self.around()
+
+
+def corner():
+    """Three square sheets that meet in one point, as at the shoulder."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=0.2)
+    bm.faces.ensure_lookup_table()
+    away = [face for face in bm.faces if face.normal.x + face.normal.y + face.normal.z < 0]
+    bmesh.ops.delete(bm, geom=away, context="FACES")
+    return scenes._placed(bm, "Corner", (0, 0, 0))
+
+
+if __name__ == "__main__":
+    unittest.main()

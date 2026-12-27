@@ -915,6 +915,7 @@ WITH_A_PLACE = {
     "reference_pictures", "reference_lined_up", "reference_locked", "outline_fits", "hand_like_other",
     "turntable_round", "turntable_even", "turntable_sees", "clip_in_video",
     "shaded", "bones_used", "stands_in_arena",
+    "wall_thick", "wall_even", "wall_single", "wall_outside", "wall_around",
 }  # fmt: skip
 # What such a rule says when the thing that it is about is not there, so that there is nothing to select.
 NOTHING_THERE = (

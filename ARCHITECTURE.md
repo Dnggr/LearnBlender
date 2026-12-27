@@ -537,6 +537,16 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 
 - `arms_in_given_body` in `rig_rules.py` knows the body that 10-04 hands out by some of its corners, and fails when both twins of an arm bone reach out of it by more than 3% of its height. Every other body passes: hands that are objects of their own leave the bones outside too, up to 12.7% in right fighters, so a rule for all bodies would fail correct work.
 
+## A wall from a sheet: 11-01
+
+`modifier_rules.py` holds the rules of level 11. Those of this lesson measure the wall that is shown, in the world: a line goes from each face into the wall and comes out on its other side. So the modifier may stay, be applied or never have been there.
+
+- `wall_thick` takes the length that half of the wall lies below. A solid block is too thick, and an open sheet that finds its own far side counts as a sheet.
+- `wall_even` compares the thinnest tenth with the thickest. Lines from the rim run along the wall, so all that are longer than 2.2 walls are left out.
+- `wall_outside` asks how deep the middles of the faces are in the body. Whether a place is inside is the vote of three lines, because one can run exactly along an edge.
+- `wall_around` looks from the middle line of a forearm in 12 directions at 3 places.
+- In build.json each side of the wall has points of its own, so the rim folds away and the wall gets as thin as a sheet. The build is rounded to a millimeter, and to a centimeter at the legs and the hair. So `Replay` compares it with `near=0.0012`.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
