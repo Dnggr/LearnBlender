@@ -265,7 +265,7 @@
     },
     {
       "id": "s24",
-      "text": "Move the mouse back over the viewport and press Ctrl + Tab for Pose Mode. In the Item tab beside the viewport, find Rig Layers. No Item tab? Press N.\n- Turn off each (FK).\n- Turn off each (Tweak).\nNow it looks like the picture, with a few small handles more. Each handle is a control.",
+      "text": "Move the mouse back over the viewport and press Ctrl + Tab for Pose Mode. In the Item tab, find Rig Layers. No Item tab? Press N. Roll the mouse wheel there to see its buttons.\nTurn off each (FK) and each (Tweak).\nNow it looks like the picture, with a few more handles. Each handle is a control.",
       "key": "Ctrl + Tab",
       "model": "rig",
       "mode": "pose",
