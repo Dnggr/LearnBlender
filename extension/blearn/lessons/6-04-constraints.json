@@ -108,7 +108,7 @@
     },
     {
       "id": "s10",
-      "text": "In the Properties editor, open the Bone Constraints tab. There is your Damped Track. At Track Axis you say which side of the bone looks at the target. The face of this fighter is on the side -Z. Click -Z.",
+      "text": "In the Properties editor, open the Bone Constraints tab. At Track Axis you say which side of the bone looks at the target. The face of this fighter is on the side -Z. Click -Z, the last of the six buttons. Can't read their names? Drag the left edge of the Properties editor to the left.",
       "model": "tracked",
       "mode": "pose",
       "select": ["look", "head"],
@@ -190,7 +190,7 @@
     },
     {
       "id": "s16",
-      "text": "Set the limit:\n- Turn on Limit X. Leave Min at 0. Click the middle of the number beside Max, type 150 and press Enter.\n- Turn on Affect Transform, so that the key R itself stops at the limit.\nYou see no change yet, because the knee is straight.",
+      "text": "Set the limit:\n- Turn on Limit X. Leave Min at 0. It is the upper number. Click the middle of the number beside Max, type 150 and press Enter.\n- Turn on Affect Transform, so that the key R itself stops at the limit.\nYou see no change yet, because the knee is straight.",
       "model": "aside",
       "mode": "pose",
       "select": ["lower_leg_l"],

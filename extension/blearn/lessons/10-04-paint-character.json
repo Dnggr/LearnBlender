@@ -135,7 +135,7 @@
     },
     {
       "id": "s13",
-      "text": "Select Shirt in the same way and go back with Tab. In the second bar, click X beside the small butterfly at the right end. Each stroke is on both sides of the body now. Click Paint Soft in the row of brushes at the bottom: rest the mouse on it to see its name. Set Strength to 0.7.",
+      "text": "Select Shirt and go back with Tab. In the second bar, click X beside the small butterfly at the right end. Not there? Roll the wheel over the bar. Each stroke is on both sides now. Click Paint Soft in the row of brushes at the bottom: rest the mouse on it to see its name. Set Strength to 0.7.",
       "menu": "Brushes at the bottom > Paint Soft",
       "model": "base",
       "mode": "paint",

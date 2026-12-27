@@ -394,7 +394,7 @@
     },
     {
       "id": "s25",
-      "text": "Right-click the name Crates in the Outliner and click Select Objects. All three crates are selected at once. Now go to Your turn and sort the scene another way.",
+      "text": "Right-click the name Crates in the Outliner and click Select Objects. All three crates are selected at once.",
       "key": "Right Click",
       "model": "yard",
       "mode": "object",
@@ -405,6 +405,27 @@
         { "name": "Camera", "kind": "camera", "depth": 2 },
         { "name": "Light", "kind": "light", "depth": 2 },
         { "name": "Crates", "kind": "collection", "depth": 1, "point": "name" },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Barrels", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2 }
+      ]
+    },
+    {
+      "id": "s26",
+      "text": "Is your screen small? Then bars and panels may be cut off:\n- Roll the mouse wheel over a bar, and it slides sideways. Over a panel, it slides up and down.\n- Drag the line between two areas to make one wider. Then you can read the names.\nNow go to Your turn and sort the scene another way.",
+      "model": "yard",
+      "mode": "object",
+      "select": ["red_crate", "blue_crate", "yellow_crate"],
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Crates", "kind": "collection", "depth": 1 },
         { "name": "Blue Crate", "kind": "mesh", "depth": 2, "selected": true },
         { "name": "Red Crate", "kind": "mesh", "depth": 2, "selected": true },
         { "name": "Yellow Crate", "kind": "mesh", "depth": 2, "selected": true },

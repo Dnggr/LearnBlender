@@ -76,7 +76,7 @@
     },
     {
       "id": "s8",
-      "text": "Click Remesh at the top right of the viewport. A small panel opens. Voxel Size is 0.1 m. That is how large each new face will be.",
+      "text": "Click Remesh at the top right of the viewport. Not there? Roll the mouse wheel over that bar. A small panel opens. Voxel Size is 0.1 m. That is how large each new face will be.",
       "menu": "Remesh > Voxel Size",
       "model": "parts",
       "mode": "sculpt"

@@ -172,7 +172,7 @@
     },
     {
       "id": "s15",
-      "text": "Click Ground, open Geometry Nodes and press New. Build these nodes. The numbers in the blue frames are for this arena. The stones stay out of the middle, because the ground has the vertex group Rubble. Realize Instances comes last, or Unity gets no stones. Stuck? Lesson 9-05.",
+      "text": "Click Ground, open Geometry Nodes (not there? Roll the wheel over the top row) and press New. Build these nodes. The numbers in the blue frames are for this arena. The stones stay out of the middle, because the ground has the vertex group Rubble. Realize Instances comes last, or Unity gets no stones. Stuck? Lesson 9-05.",
       "key": "Shift + A",
       "menu": "Geometry Nodes, in the row at the top of the window",
       "model": "rubble",
