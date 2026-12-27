@@ -616,6 +616,15 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - `coil_outward` is there because the wire of a Screw is open at both ends, so `faces_outward` can't judge it. Both ends lie in a plane through the axis, so the volume seen from the axis needs no faces there.
 - `limb_tips` counts ends as the peaks of the way from the foot. A branch counts when it sticks out by a tenth of the longest way.
 
+## A prop of several parts: 11-06
+
+The lantern has no starter and no fixed parts. Its checks take every mesh in the collection `Lantern`, as in the arena project, and only the post has a fixed name. The rules are in `modifier_rules.py`.
+
+- `stack_kinds` counts the kinds of modifiers that change something. Two Simple Deforms are one kind, and a modifier that is off, or has Strength or Thickness at 0, does not count. `stack_order` names a pair that stands the wrong way round, such as a Bend above a Twist.
+- `parts_joined` starts at the part that stands lowest and goes on to each part that touches one it has, or comes within 3 cm. What it never gets to hangs in the air.
+- `parts_closed` lets the wire of a Screw stay open at its two ends. A Solidify or a Wireframe has no such excuse.
+- `parts_fbx` is `arena_fbx` and then `fbx_same_size` for each part. A new angle of a Bend changes neither the place nor the count of triangles, so without the second one an old file would pass.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

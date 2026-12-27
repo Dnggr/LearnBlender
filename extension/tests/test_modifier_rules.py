@@ -1,7 +1,9 @@
 """Tests of the rules about models that a modifier makes of a simpler one."""
 
 import math
+import tempfile
 import unittest
+from pathlib import Path
 
 import bmesh
 import bpy
@@ -479,6 +481,126 @@ class Coil(unittest.TestCase):
         self.horn.modifiers.clear()
         for name, rule in (("Spring", "coil_turns"), ("Spring", "coil_closed"), ("Spring", "coil_outward"), ("Antler", "limb_tips"), ("Antler", "limb_tips_thin")):
             self.check(rule, f'"{name}" has no faces', name=name)
+
+
+class Prop(unittest.TestCase):
+    """A model of several parts in one collection: a post, a lamp on it and a roof."""
+
+    def setUp(self):
+        scenes.reset()
+        self.home = bpy.data.collections.new("Lantern")
+        bpy.context.scene.collection.children.link(self.home)
+        self.post = self.block("Post", (0.2, 0.2, 2), (0, 0, 1))
+        self.lamp = self.block("Lamp", (0.3, 0.3, 0.4), (0, 0, 2.2))
+        self.roof = self.block("Roof", (0.5, 0.5, 0.1), (0, 0, 2.45))
+        self.glow = self.lamp.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+        self.glow.default_value = 5
+
+    def block(self, name, size, place):
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Diagonal((*size, 1)))
+        obj = scenes._placed(bm, name, place)
+        obj.data.materials.append(bpy.data.materials.new(name))
+        for old in list(obj.users_collection):
+            old.objects.unlink(obj)
+        self.home.objects.link(obj)
+        return obj
+
+    def check(self, rule, start="", **more):
+        bpy.context.view_layer.update()
+        ok, detail = checker._run_check(bpy.context, {"rule": rule, "label": "", "hint": "", "collection": "Lantern", **more})
+        self.assertEqual(ok, not start, detail)
+        self.assertTrue(detail.startswith(start), detail)
+
+    def test_good(self):
+        for rule in ("stack_order", "parts_joined", "parts_closed", "parts_colored"):
+            self.check(rule)
+        self.check("model_size", height=[1.8, 4], width=2.5)
+
+    def test_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            bpy.ops.wm.save_as_mainfile(filepath=str(path / "lantern.blend"))
+            self.check("parts_fbx", 'No file named "lantern.fbx"', file="lantern.fbx")
+            twist = self.post.modifiers.new("Twist", "SIMPLE_DEFORM")
+            bpy.ops.export_scene.fbx(filepath=str(path / "lantern.fbx"), apply_scale_options="FBX_SCALE_ALL", bake_space_transform=True)
+            self.check("parts_fbx", file="lantern.fbx")
+            twist.angle = 0
+            self.check("parts_fbx", '"Post" is 1.92 m long in "lantern.fbx", and 2 m now', file="lantern.fbx")
+
+    def test_kinds(self):
+        self.check("stack_kinds", "There are 0 of the modifiers of this level. It needs 4")
+        self.post.modifiers.new("Twist", "SIMPLE_DEFORM")
+        self.post.modifiers.new("Bend", "SIMPLE_DEFORM")
+        self.check("stack_kinds", "There is 1 of the modifiers of this level: Simple Deform. It needs 4")
+        solidify = self.roof.modifiers.new("Solidify", "SOLIDIFY")
+        self.lamp.modifiers.new("Wireframe", "WIREFRAME")
+        displace = self.roof.modifiers.new("Displace", "DISPLACE")
+        self.check("stack_kinds", count=4)
+        displace.strength = 0
+        self.check("stack_kinds", 'Displace on "Roof" has Strength at 0')
+        displace.strength, solidify.show_render = 1, False
+        self.check("stack_kinds", 'Solidify on "Roof" is switched off')
+        self.roof.modifiers.remove(solidify)
+        self.roof.modifiers.new("Lattice", "LATTICE")
+        self.check("stack_kinds", 'Lattice on "Roof" has no lattice at Object')
+
+    def test_order(self):
+        for kind in ("BEND", "TWIST"):
+            self.post.modifiers.new(kind, "SIMPLE_DEFORM").deform_method = kind
+        self.check("stack_order", '"Post": Twist must be above Bend')
+        self.post.modifiers.move(1, 0)
+        self.check("stack_order")
+        self.lamp.modifiers.new("Subdivision", "SUBSURF")
+        self.lamp.modifiers.new("Skin", "SKIN")
+        self.check("stack_order", '"Lamp": Skin must be above Subdivision')
+
+    def test_in_the_air(self):
+        self.roof.location.z += 0.02
+        self.check("parts_joined")
+        self.roof.location.z += 0.05
+        self.check("parts_joined", '"Roof" touches no other part')
+        self.lamp.location.x += 1
+        self.check("parts_joined", '"Lamp" and 1 more touch no other part')
+        self.lamp.location = (0, 0, 1)
+        self.check("parts_joined", '"Roof" touches')
+
+    def test_a_flame_in_a_cage(self):
+        flame = self.block("Flame", (0.05, 0.05, 0.05), (0, 0, 2.2))
+        self.check("parts_joined")
+        flame.location.x = 0.4
+        self.check("parts_joined", '"Flame" touches')
+
+    def test_size(self):
+        self.check("model_size", "It is 2.50 m high", height=[1, 2], width=2.5)
+        self.check("model_size", "It is 0.50 m wide", height=[1, 4], width=0.4)
+        self.post.location.z = 1.3
+        self.check("model_size", 'The lowest part, "Post", starts 30 cm over the floor', height=[1, 4], width=2)
+        self.post.location.z = 0.95
+        self.check("model_size", height=[1, 4], width=2)
+        self.post.location.z = 0.8
+        self.check("model_size", 'The lowest part, "Post", goes down to 20 cm under the floor', height=[1, 4], width=2)
+
+    def test_open_part(self):
+        bm = bmesh.new()
+        bm.from_mesh(self.roof.data)
+        bmesh.ops.delete(bm, geom=[bm.faces[:][0]], context="FACES")
+        bm.to_mesh(self.roof.data)
+        bm.free()
+        self.check("parts_closed", '"Roof": The surface has a hole')
+        self.roof.modifiers.new("Solidify", "SOLIDIFY").thickness = 0.02
+        self.check("parts_closed")
+
+    def test_colors(self):
+        self.glow.default_value = 0
+        self.check("parts_colored", "No part glows")
+        self.roof.data.materials.clear()
+        self.check("parts_colored", '"Roof" has no material yet')
+
+    def test_no_collection(self):
+        bpy.data.collections.remove(self.home)
+        for rule in ("stack_kinds", "stack_order", "parts_joined", "parts_closed", "parts_colored"):
+            self.assertFalse(checker._run_check(bpy.context, {"rule": rule, "label": "", "hint": "", "collection": "Lantern"})[0])
 
 
 if __name__ == "__main__":

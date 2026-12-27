@@ -101,6 +101,16 @@ DRAWN_IN_C = {
         lambda out, mod: out.prop(mod, "use_smooth_shade"),
         lambda out, mod: [out._add(None, button=name) for name in ("Create Armature", "Add Skin Data", "Mark Loose", "Clear Loose", "Mark Root", "Equalize Radii")],
     ),
+    "WIREFRAME": (
+        lambda out, mod: out.prop(mod, "thickness"),
+        lambda out, mod: out.prop(mod, "offset"),
+        lambda out, mod: out.prop(mod, "use_boundary", text="Boundary"),
+        lambda out, mod: out.prop(mod, "use_replace", text="Replace Original"),
+        lambda out, mod: out.ticks("Thickness", mod, use_even_offset="Even", use_relative_offset="Relative"),
+        lambda out, mod: out.ticked_number("Crease Edges", mod, "use_crease", "crease_weight"),
+        lambda out, mod: out.prop(mod, "material_offset", text="Material Offset"),
+        lambda out, mod: out.header("Vertex Group", inside=True, closed=True),
+    ),
     "SOLIDIFY": (
         lambda out, mod: out.prop(mod, "solidify_mode"),
         lambda out, mod: out.prop(mod, "thickness"),
