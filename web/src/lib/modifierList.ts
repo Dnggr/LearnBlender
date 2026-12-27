@@ -74,7 +74,7 @@ export const MODIFIER_GROUPS: ModifierGroup[] = [
       taught("Lattice", "Bends a whole model with a few points of a cage", "11-02", "cage bend"),
       other("Mesh Deform", "Like Lattice, but the cage is a mesh in any form", "modeling/modifiers/deform/mesh_deform", "cage"),
       taught("Shrinkwrap", "Lays a mesh onto the surface of another", "5-04", "retopology project"),
-      other("Simple Deform", "Twists, bends, tapers or stretches a model", "modeling/modifiers/deform/simple_deform", "twist bend taper stretch"),
+      taught("Simple Deform", "Twists, bends, tapers or stretches a model", "11-03"),
       other("Smooth", "Evens out bumps. The model gets a bit smaller", "modeling/modifiers/deform/smooth"),
       other("Smooth Corrective", "Repairs dents that bones make at elbows and knees", "modeling/modifiers/deform/corrective_smooth", "corrective smooth"),
       other("Smooth Laplacian", "Evens out noise and keeps the shape better than Smooth", "modeling/modifiers/deform/laplacian_smooth", "laplacian smooth scan"),
@@ -128,7 +128,10 @@ export const MODIFIER_GROUPS: ModifierGroup[] = [
     id: "grease-pencil",
     name: "Grease Pencil",
     about: "A drawing has modifiers of its own. These are the ones in the lessons.",
-    rows: [taught("Thickness", "Makes lines thicker or thinner, also from start to end", "13-02", "stroke width")],
+    rows: [
+      taught("Line Art", "Draws the outlines of a model by itself, like a comic", "13-03", "outline contour ink"),
+      taught("Thickness", "Makes lines thicker or thinner, also from start to end", "13-02", "stroke width"),
+    ],
   },
 ];
 

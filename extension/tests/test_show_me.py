@@ -924,6 +924,7 @@ WITH_A_PLACE = {
     "body_holds", "bodies_apart", "fall_saved", "stands_first", "falls_down", "lies_on_ground",
     "cloth_pinned", "cloth_fine", "collides", "wind_blows", "still_mesh", "still_carried", "still_apart",
     "limb_slim", "limb_tapers", "limb_bends", "limb_smooth",
+    "lineart_from", "lineart_draws", "lineart_kinds", "lineart_width", "lineart_ink",
 }  # fmt: skip
 # What such a rule says when the thing that it is about is not there, so that there is nothing to select.
 NOTHING_THERE = (

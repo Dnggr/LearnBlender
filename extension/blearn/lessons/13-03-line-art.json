@@ -1,0 +1,858 @@
+{
+  "id": "13-03-line-art",
+  "level": 13,
+  "order": 3,
+  "title": "Comic lines by themselves",
+  "manual": "https://docs.blender.org/manual/en/5.2/grease_pencil/modifiers/generate/line_art.html",
+  "why": "To draw an outline round a fighter by hand takes an hour, and after a new pose you begin again. The modifier Line Art looks at your model through the camera and draws all lines for you, in a moment.",
+  "goal": {
+    "model": "lines",
+    "caption": "The fighter as a comic: thick lines outside, thin lines inside, flat colors.",
+    "render": {
+      "file": "final.webp",
+      "label": "A fighter with a sword and a shield in flat colors with dark comic lines, and a brazier behind it without lines"
+    }
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In a new file, press A, then Delete. Press N, pick this lesson in the Blearn tab and load its starter file. A fighter strikes, behind it stands a brazier, and a camera looks at both. Press N again. The bones of the fighter are there too, but hidden, because you don't need them today.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "start",
+      "mode": "object",
+      "select": [
+        "fighter",
+        "sword",
+        "shield",
+        "brazier"
+      ],
+      "active": "brazier"
+    },
+    {
+      "id": "s2",
+      "text": "Hold the mouse over the viewport and press 0 on the numpad. No numpad? View > Cameras > Active Camera. Now you look through the camera. That matters today: Blender will draw lines for this one view, as an artist draws a scene from one place.",
+      "key": "Numpad 0",
+      "menu": "View > Cameras > Active Camera",
+      "model": "start",
+      "mode": "object",
+      "view": "front",
+      "select": [
+        "fighter",
+        "sword",
+        "shield",
+        "brazier"
+      ],
+      "active": "brazier"
+    },
+    {
+      "id": "s3",
+      "text": "The fighter is three objects. Put them into one collection:\n- Click the shirt. Hold Shift and click the sword, then the shield.\n- Press M and choose New Collection.\n- Type Hero, press Enter and click Create.\nStuck? Lesson 1-04.",
+      "key": "M",
+      "menu": "Object > Collection > Move to Collection",
+      "model": "start",
+      "mode": "object",
+      "view": "front",
+      "select": [
+        "fighter",
+        "sword",
+        "shield"
+      ],
+      "active": "shield"
+    },
+    {
+      "id": "s4",
+      "text": "Click the shirt again, so that only the body is selected. With the mouse over an empty place in the viewport, press Shift + A and choose Grease Pencil > Object Line Art. Press F2, type Lines and press Enter. Click an empty place. Hair-thin dark lines run along the body. Nobody drew them.",
+      "key": "Shift + A",
+      "menu": "Add > Grease Pencil > Object Line Art",
+      "model": "start",
+      "mode": "object",
+      "view": "front",
+      "select": []
+    },
+    {
+      "id": "s5",
+      "text": "They come from a modifier. Click one of the lines, or its name in the Outliner. Open the Modifiers tab with the blue wrench. Click the middle of the number beside Line Radius, type 0.01 and press Enter. The selected lines are orange. Click an empty place: the lines are dark, and the Modifiers tab still shows them.",
+      "menu": "Modifiers tab > Line Radius",
+      "model": "start",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {
+            "header": "Lineart"
+          },
+          {
+            "label": "Source Type",
+            "menu": "Object"
+          },
+          {
+            "label": "Object",
+            "object": "Fighter"
+          },
+          {
+            "more": true
+          },
+          {
+            "label": "Line Radius",
+            "number": "0.01",
+            "point": true
+          },
+          {
+            "more": true
+          }
+        ],
+        "point": true
+      },
+      "render": {
+        "file": "body.webp",
+        "label": "The body has dark lines, the sword and the shield have none"
+      }
+    },
+    {
+      "id": "s6",
+      "text": "Sword and shield have no lines, because Source Type is Object. Change it to Collection. All lines are gone, and the small picture at the top of the modifier turns red: it has no collection yet. Click the empty field Collection and choose Hero.",
+      "menu": "Source Type > Collection",
+      "model": "lines",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {
+            "header": "Lineart"
+          },
+          {
+            "label": "Source Type",
+            "menu": "Collection",
+            "point": true
+          },
+          {
+            "label": "Collection",
+            "object": "Hero",
+            "point": true
+          },
+          {
+            "more": true
+          }
+        ]
+      },
+      "render": {
+        "file": "hero.webp",
+        "label": "Body, sword and shield have dark lines, the brazier has none"
+      }
+    },
+    {
+      "id": "s7",
+      "text": "Which edges get a line? Open Edge Types. Each box is one kind of line. Take the tick away from Crease and from Intersections. What is left is Contour, the outline: lines where the model ends, or where one part covers another. This alone already looks like a drawing.",
+      "menu": "Edge Types > Contour",
+      "model": "lines",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {
+            "header": "Lineart"
+          },
+          {
+            "more": true
+          },
+          {
+            "header": "Edge Types",
+            "inside": true,
+            "point": "arrow"
+          },
+          {
+            "more": true
+          },
+          {
+            "tick": true,
+            "name": "Contour"
+          },
+          {
+            "tick": false,
+            "name": "Crease",
+            "point": true
+          },
+          {
+            "tick": false,
+            "name": "Intersections",
+            "point": true
+          },
+          {
+            "tick": false,
+            "name": "Material Borders"
+          },
+          {
+            "more": true
+          }
+        ]
+      },
+      "render": {
+        "file": "contour.webp",
+        "label": "Only the outer edge of the figure and of its arms and legs has a line. The face has none"
+      }
+    },
+    {
+      "id": "s8",
+      "text": "Tick Material Borders. Now there is a line wherever two materials meet: round the eyes, at the hair, at the end of a sleeve. So good materials give good lines. A painted picture on one material has no such borders.",
+      "menu": "Edge Types > Material Borders",
+      "model": "lines",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {
+            "header": "Lineart"
+          },
+          {
+            "more": true
+          },
+          {
+            "header": "Edge Types",
+            "inside": true
+          },
+          {
+            "more": true
+          },
+          {
+            "tick": true,
+            "name": "Contour"
+          },
+          {
+            "tick": false,
+            "name": "Crease"
+          },
+          {
+            "tick": false,
+            "name": "Intersections"
+          },
+          {
+            "tick": true,
+            "name": "Material Borders",
+            "point": true
+          },
+          {
+            "more": true
+          }
+        ]
+      },
+      "render": {
+        "file": "borders.webp",
+        "label": "Now eyes, hair, sleeves and boots have lines too"
+      }
+    },
+    {
+      "id": "s9",
+      "text": "Tick Crease and Intersections again. Crease draws the edges where the surface bends. Its number is an angle: with 170° many edges get a line, with 90° only sharp corners. Try both, then type 140. Intersections draws where one part goes into another, such as the hand and the sword.",
+      "menu": "Edge Types > Crease",
+      "model": "lines",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {
+            "header": "Lineart"
+          },
+          {
+            "more": true
+          },
+          {
+            "header": "Edge Types",
+            "inside": true
+          },
+          {
+            "more": true
+          },
+          {
+            "tick": true,
+            "name": "Contour"
+          },
+          {
+            "tick": true,
+            "name": "Crease",
+            "point": true
+          },
+          {
+            "tick": true,
+            "name": "Intersections",
+            "point": true
+          },
+          {
+            "tick": true,
+            "name": "Material Borders"
+          },
+          {
+            "more": true
+          }
+        ]
+      },
+      "render": {
+        "file": "inside.webp",
+        "label": "Knees, chest, gloves and the edge of the blade have lines too"
+      }
+    },
+    {
+      "id": "s10",
+      "text": "Black is hard. Many comics use a very dark brown or blue. Open the Material tab. Under Stroke, click the color beside Base Color. Click the field Hex, type 24140E and press Enter. Click anywhere outside of the picker to close it.",
+      "menu": "Material tab > Stroke > Base Color",
+      "model": "lines",
+      "mode": "object",
+      "view": "front",
+      "select": []
+    },
+    {
+      "id": "s11",
+      "text": "Hold the middle mouse button over the viewport and turn the view. From here the lines are wrong: some are missing, others hang in the air. They are right only for the camera. Press 0 on the numpad again, or choose View > Cameras > Active Camera.",
+      "key": "Middle mouse",
+      "menu": "View > Cameras > Active Camera",
+      "model": "lines",
+      "mode": "object",
+      "select": []
+    },
+    {
+      "id": "s12",
+      "text": "The lines are alive. Click the dashed frame of the camera. Press G and move the mouse: Blender draws all lines again for each new view. Press the right mouse button, and the camera goes back. The same happens when the fighter gets another pose.",
+      "key": "G",
+      "menu": "Object > Transform > Move",
+      "model": "lines",
+      "mode": "object",
+      "view": "front",
+      "select": []
+    },
+    {
+      "id": "s13",
+      "text": "Now a trick of comic artists: thick outside, thin inside. Click a line of the fighter. In the Modifiers tab, click the small arrow at the top of the modifier and choose Duplicate. Close the first one with the arrow at its left. In the second, tick Use Cache: it uses the work of the first, and that saves time.",
+      "menu": "Modifier menu > Duplicate",
+      "model": "lines",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {
+            "header": "Lineart",
+            "closed": true,
+            "point": [
+              "menu",
+              "arrow"
+            ]
+          },
+          {
+            "header": "Lineart.001"
+          },
+          {
+            "tick": true,
+            "name": "Use Cache",
+            "point": true
+          },
+          {
+            "label": "Source Type",
+            "menu": "Collection"
+          },
+          {
+            "more": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14",
+      "text": "The second one makes the outside. Under Edge Types, leave the tick at Contour and take it away from Crease, Intersections and Material Borders. Click the middle of the number beside Line Radius, type 0.02 and press Enter.",
+      "menu": "Edge Types > Contour",
+      "model": "lines",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {
+            "header": "Lineart",
+            "closed": true
+          },
+          {
+            "header": "Lineart.001"
+          },
+          {
+            "more": true
+          },
+          {
+            "label": "Line Radius",
+            "number": "0.02",
+            "point": true
+          },
+          {
+            "more": true
+          },
+          {
+            "header": "Edge Types",
+            "inside": true
+          },
+          {
+            "more": true
+          },
+          {
+            "tick": true,
+            "name": "Contour"
+          },
+          {
+            "tick": false,
+            "name": "Crease",
+            "point": true
+          },
+          {
+            "tick": false,
+            "name": "Intersections",
+            "point": true
+          },
+          {
+            "tick": false,
+            "name": "Material Borders",
+            "point": true
+          },
+          {
+            "more": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "s15",
+      "text": "The first one makes the inside. Close the second, open the first and take the tick away from Contour. It keeps 0.01. Now the figure stands out clearly, and the lines in it stay fine.",
+      "menu": "Edge Types > Contour",
+      "model": "lines",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          {
+            "header": "Lineart"
+          },
+          {
+            "more": true
+          },
+          {
+            "label": "Line Radius",
+            "number": "0.01"
+          },
+          {
+            "more": true
+          },
+          {
+            "header": "Edge Types",
+            "inside": true
+          },
+          {
+            "more": true
+          },
+          {
+            "tick": false,
+            "name": "Contour",
+            "point": true
+          },
+          {
+            "tick": true,
+            "name": "Crease"
+          },
+          {
+            "tick": true,
+            "name": "Intersections"
+          },
+          {
+            "tick": true,
+            "name": "Material Borders"
+          },
+          {
+            "more": true
+          },
+          {
+            "header": "Lineart.001",
+            "closed": true
+          }
+        ]
+      },
+      "render": {
+        "file": "thick.webp",
+        "label": "A thick line runs round the whole figure, and the lines inside are half as thick"
+      }
+    },
+    {
+      "id": "s16",
+      "text": "Comic lines want flat colors. Open the Render tab and set Render Engine to Workbench. It is the engine behind the Solid view, so it is very fast, also on an old laptop. Under Lighting, click Flat. The viewport stays as it is: only the rendered picture gets flat.",
+      "menu": "Render tab > Render Engine > Workbench",
+      "model": "lines",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "panel": {
+        "tab": "Render",
+        "point": true,
+        "rows": [
+          {
+            "label": "Render Engine",
+            "menu": "Workbench",
+            "point": true
+          },
+          {
+            "more": true
+          },
+          {
+            "header": "Lighting"
+          },
+          {
+            "buttons": [
+              "Studio",
+              "MatCap",
+              "Flat"
+            ],
+            "on": [
+              "Flat"
+            ],
+            "point": "Flat"
+          },
+          {
+            "header": "Object Color"
+          },
+          {
+            "more": true
+          }
+        ]
+      },
+      "render": {
+        "file": "flat.webp",
+        "label": "The rendered picture: flat colors without any light, dark lines, a dark background"
+      }
+    },
+    {
+      "id": "s17",
+      "text": "Workbench takes the background from the World tab. Open it, and there Viewport Display. Click the color, click the field Hex, type F2D9A0 and press Enter. Click outside of the picker to close it. The color looks calmer in the picture than in the picker.",
+      "menu": "World tab > Viewport Display > Color",
+      "model": "lines",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "panel": {
+        "tab": "World",
+        "point": true,
+        "rows": [
+          {
+            "header": "Viewport Display",
+            "point": "arrow"
+          },
+          {
+            "label": "Color",
+            "color": "#F2D9A0",
+            "point": true
+          }
+        ]
+      },
+      "render": {
+        "file": "final.webp",
+        "label": "The same picture on a background like old paper"
+      }
+    },
+    {
+      "id": "s18",
+      "text": "Save your file. Press F12. In the window with the picture, choose Image > Save As and save it beside the .blend.\nA game engine doesn't know Line Art. The lines are made for one camera, in Blender. Use them for pictures: a cover, a loading screen, a comic. Outlines that move in a game are made in the engine.",
+      "key": "F12",
+      "menu": "Render > Render Image",
+      "model": "lines",
+      "mode": "object",
+      "view": "front",
+      "select": [],
+      "render": {
+        "file": "final.webp",
+        "label": "The finished comic picture of the fighter"
+      }
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "outside",
+      "label": "Outline",
+      "at": [
+        -0.434,
+        0.019,
+        1.278
+      ],
+      "also": [
+        [
+          -0.152,
+          -0.266,
+          0.812
+        ]
+      ],
+      "models": [
+        "lines"
+      ],
+      "faces": [
+        "outline"
+      ],
+      "from": "s3",
+      "make": [
+        {
+          "text": "Add Object Line Art to the fighter. Set Source Type to Collection and choose Hero. The outline is the kind Contour.",
+          "model": "lines",
+          "mode": "object",
+          "view": "front",
+          "select": [
+            "lines"
+          ],
+          "active": "lines",
+          "main": true
+        }
+      ],
+      "how": "Contour depends on where you look from. Turn this model, and you see that the line is right only from the front.",
+      "key": "Shift + A",
+      "step": "s14"
+    },
+    {
+      "id": "inside",
+      "label": "Lines inside",
+      "at": [
+        -0.224,
+        -0.203,
+        0.794
+      ],
+      "also": [
+        [
+          -0.958,
+          -0.609,
+          1.14
+        ]
+      ],
+      "models": [
+        "lines"
+      ],
+      "faces": [
+        "inside"
+      ],
+      "how": "Crease, Intersections and Material Borders. They are half as thick as the outline, so the figure stays easy to read.",
+      "step": "s15"
+    },
+    {
+      "id": "sword",
+      "label": "Sword",
+      "at": [
+        -0.959,
+        -0.578,
+        1.165
+      ],
+      "models": [
+        "start",
+        "lines"
+      ],
+      "faces": [
+        "sword",
+        "inside",
+        "outline"
+      ],
+      "how": "An object of its own. It gets lines only because it is in the collection Hero.",
+      "step": "s6"
+    },
+    {
+      "id": "shirt",
+      "label": "Shirt",
+      "at": [
+        -0.116,
+        0.002,
+        0.974
+      ],
+      "models": [
+        "start"
+      ],
+      "faces": [
+        "shirt"
+      ],
+      "how": "The body has six materials, one for each color. Between two of them Line Art can draw a line.",
+      "step": "s8"
+    },
+    {
+      "id": "brazier",
+      "label": "Brazier",
+      "at": [
+        1.35,
+        0.631,
+        0.777
+      ],
+      "models": [
+        "start",
+        "lines"
+      ],
+      "faces": [
+        "iron",
+        "bronze"
+      ],
+      "how": "It stands behind the fighter. In Your turn it gets lines of its own.",
+      "step": "s1"
+    }
+  ],
+  "exerciseModel": "both",
+  "exerciseContinues": true,
+  "exerciseRender": {
+    "file": "both.webp",
+    "label": "The same picture, and now the brazier has thin brown lines too: its outline, and one line under the rim"
+  },
+  "exercise": "The brazier still has no lines. Give it its own, and make them quieter than those of the fighter, because it stands behind.\n- Add a second Line Art drawing, named Brazier Lines. It makes lines for the brazier and not for the fighter.\n- It draws the outline and the border between bronze and iron, but no line at the bends of the bowl.\n- On the picture, its lines are 2 to 10 pixels thick.\n- They are dark, but not black.\n- A new picture lies beside the saved file, 1280 pixels wide or more.",
+  "mistakes": [
+    {
+      "problem": "You added Line Art and see no lines at all.",
+      "fix": "Is Lines still selected? Then they are orange. Click an empty place. Still nothing? Set Line Radius to 0.01. And there must be a camera: Line Art draws only what it sees."
+    },
+    {
+      "problem": "The small picture at the top of the modifier is red.",
+      "fix": "One of its fields is empty: Object or Collection, Layer, or Material. Click the empty field and choose something."
+    },
+    {
+      "problem": "The model is full of lines, like a net.",
+      "fix": "The angle at Crease is too high. Set it to 140 or lower. A round model needs no Crease at all."
+    },
+    {
+      "problem": "The lines hang beside the model.",
+      "fix": "You are not looking through the camera. Press 0 on the numpad, or choose View > Cameras > Active Camera."
+    },
+    {
+      "problem": "Blender gets slow when you move something.",
+      "fix": "Line Art works again after each change. Click the small screen at the top of the modifier to turn it off while you work. The camera beside it stays on, so the picture still has lines."
+    },
+    {
+      "problem": "The window with the picture shows a warning about Grease Pencil and passes.",
+      "fix": "You can leave it. It is about drawings that stand behind a model, and your lines are right."
+    }
+  ],
+  "checks": [
+    {
+      "rule": "pencil_object",
+      "label": "There is a drawing named Brazier Lines",
+      "name": "Brazier Lines",
+      "hint": "In Object Mode, click the brazier, press Shift + A and choose Grease Pencil > Object Line Art. Press F2, type Brazier Lines and press Enter."
+    },
+    {
+      "rule": "lineart_from",
+      "label": "It makes lines for the brazier only",
+      "name": "Brazier Lines",
+      "of": [
+        "Brazier"
+      ],
+      "without": [
+        "Fighter"
+      ],
+      "hint": "In the Modifiers tab, set Source Type to Object. Click the field Object and choose Brazier."
+    },
+    {
+      "rule": "lineart_draws",
+      "label": "The camera sees its lines",
+      "name": "Brazier Lines",
+      "hint": "Look at the top of the modifier: is the small picture red? Then a field is empty. The small screen and the camera beside it must be on."
+    },
+    {
+      "rule": "lineart_kinds",
+      "label": "It draws the outline and the border of the materials",
+      "name": "Brazier Lines",
+      "kinds": [
+        "contour",
+        "material"
+      ],
+      "hint": "Open Edge Types in the modifier. Contour and Material Borders need a tick."
+    },
+    {
+      "rule": "lineart_kinds",
+      "label": "The bends of the bowl have no lines",
+      "name": "Brazier Lines",
+      "kinds": [],
+      "without": [
+        "crease"
+      ],
+      "hint": "Open Edge Types in the modifier and take the tick away from Crease."
+    },
+    {
+      "rule": "lineart_width",
+      "label": "Its lines are thin, but you can see them",
+      "name": "Brazier Lines",
+      "share": [
+        0.0016,
+        0.0095
+      ],
+      "hint": "Line Radius is 0.002 at first, and that is too thin here. Try 0.01. If you have a modifier Thickness too, look at its factor."
+    },
+    {
+      "rule": "lineart_ink",
+      "label": "Its lines are dark, but not black",
+      "name": "Brazier Lines",
+      "hint": "Click the drawing and open the Material tab. Under Stroke, click the color beside Base Color and type 4A3B36 at Hex."
+    },
+    {
+      "rule": "still_picture",
+      "label": "A rendered picture lies beside the file",
+      "long": 1280,
+      "hint": "Save your file first. Press F12. In the window with the picture, choose Image > Save As and save it as a .png in the same folder."
+    }
+  ],
+  "hints": [
+    "It is the same way as for the fighter, only shorter: one object, one modifier. Begin with a click on the brazier, so that Object Line Art takes it by itself.",
+    "Look at the modifier from top to bottom: Object is Brazier, Line Radius 0.01, and under Edge Types only Contour and Material Borders do something. The color is not in the modifier but in the Material tab.",
+    "Click the brazier. Shift + A > Grease Pencil > Object Line Art. F2, Brazier Lines. Line Radius 0.01. Edge Types: Crease and Intersections off, Material Borders on. Material tab: Stroke, Base Color, Hex 4A3B36. Ctrl + S, F12, Image > Save As."
+  ],
+  "selfCheck": [
+    {
+      "ask": "Look at the picture as small as a stamp. Do you see the fighter first?",
+      "fix": "Make the outline of the fighter thicker, or the lines of the brazier thinner and lighter."
+    },
+    {
+      "ask": "Is there a place where many lines run together to a dark spot?",
+      "fix": "Set Crease to a smaller angle, or make the inner lines thinner."
+    },
+    {
+      "ask": "Does each line tell you something: an edge, a color, a part in front?",
+      "fix": "Turn the kinds under Edge Types off, one after another. If you don't miss one, leave it off."
+    },
+    {
+      "ask": "Do the lines and the colors fit together?",
+      "fix": "Take a very dark tone of the largest color for the lines."
+    }
+  ],
+  "cards": [
+    {
+      "q": "What does Line Art need before it draws a line?",
+      "a": "A model and an active camera that sees it"
+    },
+    {
+      "q": "Which three sources can Line Art have?",
+      "a": "Scene, Collection or Object. The field Source Type"
+    },
+    {
+      "q": "What is a Contour?",
+      "a": "The outline: where the model ends for the camera, or one part covers another"
+    },
+    {
+      "q": "What does the angle at Crease do?",
+      "a": "A higher angle gives more lines. Only edges that bend more sharply get one"
+    },
+    {
+      "q": "How do you get thick lines outside and thin ones inside?",
+      "a": "Two Line Art modifiers: one with Contour only and a large Line Radius, one without Contour"
+    },
+    {
+      "q": "Which engine renders flat colors very fast?",
+      "a": "Workbench, with Lighting on Flat"
+    },
+    {
+      "q": "Can a game engine use these lines live?",
+      "a": "No. They are for pictures. In a game, outlines are made in the engine"
+    }
+  ]
+}

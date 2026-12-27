@@ -509,6 +509,168 @@ def pencil_at(context, name: str, other: str, reach: float) -> Result:
     return OK
 
 
+# Line Art
+
+
+# How dark the ink of far things may be, and how light, from 0 to 1 as a Hex code gives it.
+BLACK, PALE = 0.1, 0.5
+
+
+def _line_arts(context, name: str):
+    """(drawing, its Line Art modifiers, None), or (None, None, what is wrong)."""
+    obj, problem = _drawing(context, name)
+    if problem:
+        return None, None, problem
+    found = [modifier for modifier in obj.modifiers if modifier.type == "LINEART"]
+    if not found:
+        return None, None, Fault("This drawing has no Line Art modifier. Add it with Shift + A > Grease Pencil > Object Line Art", objects_at(obj))
+    here = objects_at(obj)
+    on = [modifier for modifier in found if modifier.show_viewport and modifier.show_render]
+    if not on:
+        return None, None, Fault(f'The modifier "{found[0].name}" is turned off. Click the small screen and the camera at its top', here)
+    return obj, on, None
+
+
+def _lined_by(context, modifier) -> set:
+    """The names of the meshes that a Line Art modifier makes lines for."""
+    meshes = {obj.name for obj in context.scene.objects if obj.type == "MESH"}
+    if modifier.source_type == "SCENE":
+        return meshes
+    if modifier.source_type == "OBJECT":
+        return meshes & ({modifier.source_object.name} if modifier.source_object else set())
+    if modifier.source_collection is None:
+        return set()
+    inside = {obj.name for obj in modifier.source_collection.all_objects}
+    return meshes - inside if modifier.use_invert_collection else meshes & inside
+
+
+def lineart_from(context, name: str, of: list, without: list = ()) -> Result:
+    """The Line Art modifiers of a drawing must make lines for each object in `of`, and for none in `without`."""
+    obj, found, problem = _line_arts(context, name)
+    if problem:
+        return problem
+    here = objects_at(obj)
+    for modifier in found:
+        lined = _lined_by(context, modifier)
+        if not lined:
+            kind = "Object" if modifier.source_type == "OBJECT" else "Collection"
+            return Fault(f'The field {kind} of the modifier "{modifier.name}" is empty, so it makes no lines', here)
+        if extra := [other for other in without if other in lined]:
+            return Fault(f'The modifier "{modifier.name}" also makes lines for "{extra[0]}". It has lines of its own, so set Source Type to Object and choose "{of[0]}"', here)
+    together = set().union(*(_lined_by(context, modifier) for modifier in found))
+    for wanted in of:
+        if wanted not in context.scene.objects:
+            return False, f'There is no "{wanted}" in this scene. Load the starter file again'
+        if wanted not in together:
+            return Fault(f'The modifier makes no lines for "{wanted}", but for "{sorted(together)[0]}". Change the field below Source Type', here)
+    return OK
+
+
+@kept
+def _shown_lines(context, obj) -> list[Line]:
+    """The strokes that a drawing shows now, with all its modifiers."""
+    shown = obj.evaluated_get(context.evaluated_depsgraph_get())
+    frame = context.scene.frame_current
+    return [line for layer in shown.data.layers if not layer.hide for line in _lines(shown, layer, frame) if line.drawn]
+
+
+def _width_on_picture(context, lines: list[Line]) -> float | None:
+    """How thick the lines are in the middle of all, as a share of the height of the picture. None when all are outside of it."""
+    scene = context.scene
+    camera = scene.camera
+    render = scene.render
+    wide, high = render.resolution_x * render.pixel_aspect_x, render.resolution_y * render.pixel_aspect_y
+    frame = numpy.array(camera.data.view_frame(scene=scene))
+    turned = numpy.array(camera.matrix_world.normalized().inverted())
+    left, right, low, top, deep = frame[:, 0].min(), frame[:, 0].max(), frame[:, 1].min(), frame[:, 1].max(), -frame[0, 2]
+    widths = []
+    for line in lines:
+        seen = line.points @ turned[:3, :3].T + turned[:3, 3]
+        far = -seen[:, 2] / deep if camera.data.type != "ORTHO" else numpy.ones(len(seen))
+        ahead = -seen[:, 2] > camera.data.clip_start
+        far = numpy.where(ahead, far, 1.0)
+        x, y = seen[:, 0] / far, seen[:, 1] / far
+        inside = ahead & (x >= left) & (x <= right) & (y >= low) & (y <= top)
+        widths.extend(line.thickness[inside] / far[inside] / (top - low))
+    return float(numpy.median(widths)) if widths and wide and high else None
+
+
+def lineart_draws(context, name: str) -> Result:
+    """The Line Art modifiers must really make lines, and the active camera must see them."""
+    obj, found, problem = _line_arts(context, name)
+    if problem:
+        return problem
+    here = objects_at(obj)
+    if context.scene.camera is None:
+        return False, "The scene has no active camera, and Line Art makes its lines for the camera. Click a camera and press Ctrl + Numpad 0, or choose View > Cameras > Set Active Object as Camera"
+    layers = {layer.name for layer in obj.data.layers}
+    for modifier in found:
+        if modifier.target_layer not in layers:
+            return Fault(f'The field Layer of the modifier "{modifier.name}" is empty. Choose the layer of the drawing there', here)
+        if modifier.target_material is None or modifier.target_material.name not in obj.material_slots:
+            return Fault(f'The field Material of the modifier "{modifier.name}" is empty. Choose the material of the drawing there', here)
+    lines = [line for line in _shown_lines(context, obj) if line.length > 0.001]
+    if not lines:
+        return Fault("The modifier makes no lines. Tick Contour under Edge Types, and look through the camera: the model must be in its picture", here)
+    if _width_on_picture(context, lines) is None:
+        return Fault("All lines are outside of the picture. Look through the camera with Numpad 0", here)
+    return OK
+
+
+_KINDS = {"contour": "Contour", "crease": "Crease", "intersection": "Intersections", "material": "Material Borders"}
+
+
+def lineart_kinds(context, name: str, kinds: list, without: list = ()) -> Result:
+    """Together, the Line Art modifiers of a drawing must have these Edge Types on, and those in `without` off."""
+    obj, found, problem = _line_arts(context, name)
+    if problem:
+        return problem
+    here = objects_at(obj)
+    for kind in kinds:
+        if not any(getattr(modifier, f"use_{kind}") for modifier in found):
+            return Fault(f"{_KINDS[kind]} is not ticked. Open Edge Types in the modifier and tick it", here)
+    for kind in without:
+        for modifier in found:
+            if getattr(modifier, f"use_{kind}"):
+                return Fault(f'{_KINDS[kind]} is still ticked in the modifier "{modifier.name}". Take the tick away, so that this model stays calm', here)
+    return OK
+
+
+def lineart_width(context, name: str, share: list) -> Result:
+    """On the picture, the lines must be this thick: the least and the most, as shares of its height."""
+    obj, _found, problem = _line_arts(context, name)
+    if problem:
+        return problem
+    lines = _shown_lines(context, obj) if context.scene.camera else []
+    wide = _width_on_picture(context, lines) if lines else None
+    if wide is None:
+        return False, "First the camera must see lines"
+    if share[0] <= wide <= share[1]:
+        return OK
+    pixels = context.scene.render.resolution_y * context.scene.render.resolution_percentage / 100
+    say = f"The lines are {wide * pixels:.1f} pixels thick, and {share[0] * pixels:.0f} to {share[1] * pixels:.0f} are good here. "
+    return Fault(say + ("Set a higher Line Radius" if wide < share[0] else "Set a lower Line Radius"), objects_at(obj))
+
+
+def lineart_ink(context, name: str) -> Result:
+    """The lines must have a dark color that is not black."""
+    obj, found, problem = _line_arts(context, name)
+    if problem:
+        return problem
+    here = objects_at(obj)
+    for modifier in found:
+        material = modifier.target_material
+        if material is None or material.grease_pencil is None:
+            return Fault(f'The field Material of the modifier "{modifier.name}" is empty. Choose the material of the drawing there', here)
+        color = _hex(material.grease_pencil.color)
+        light = 0.3 * color[0] + 0.59 * color[1] + 0.11 * color[2]
+        if max(color) < BLACK:
+            return Fault('The lines are black. In the Material tab, click the color beside Base Color under Stroke and choose a dark color, such as 4A3B36', here)
+        if light > PALE:
+            return Fault("The lines are so light that nobody takes them for ink. Choose a darker color for Base Color under Stroke", here)
+    return OK
+
+
 PENCIL_RULES = {
     "pencil_object": pencil_object,
     "pencil_layers": pencil_layers,
@@ -523,5 +685,10 @@ PENCIL_RULES = {
     "pencil_gone": pencil_gone,
     "pencil_thickness": pencil_thickness,
     "pencil_at": pencil_at,
+    "lineart_from": lineart_from,
+    "lineart_draws": lineart_draws,
+    "lineart_kinds": lineart_kinds,
+    "lineart_width": lineart_width,
+    "lineart_ink": lineart_ink,
 }
 rules.RULES |= PENCIL_RULES
