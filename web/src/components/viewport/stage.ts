@@ -319,8 +319,26 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   /* drawing: only when something changed --------------------------------- */
   let raf = 0;
   let drawnAt = 0;
+  /**
+   * Whether the graphics card has compiled the shaders. It does that beside the page, but the page stands still when it
+   * draws with one that is not done. So the model waits for all of them, also for those that a later step needs.
+   */
+  let compiled = false;
+  const compile = () => {
+    // A part that folds shows both sides of its faces, and that is another shader. See `faces` in model.ts.
+    for (const side of [THREE.DoubleSide, THREE.FrontSide]) {
+      for (const { faces } of [model.body, model.bones]) faces.material.side = side;
+      renderer.compile(scene, camera);
+    }
+    compiled = false;
+  };
+  /** three.js has this on a program, and leaves it out of its types. */
+  const isDone = (program: object) => (program as { isReady(): boolean }).isReady();
   const draw = () => {
     raf = 0;
+    compiled ||= renderer.info.programs!.every(isDone);
+    model.group.visible = compiled;
+    if (!compiled) requestDraw();
     moveGlide();
     const now = performance.now();
     const passed = Math.min(0.1, (now - drawnAt) / 1000);
@@ -423,6 +441,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     setBuild(next) {
       build = next;
       model.setBuild(next);
+      if (next) compile();
       ride = null;
       arrows.set([]);
       for (const [name, scene] of Object.entries(scenes)) {

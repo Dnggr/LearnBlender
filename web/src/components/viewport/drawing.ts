@@ -369,6 +369,16 @@ export function lineSegments(color: string, linewidth: number, order: number, op
   return lines;
 }
 
+/**
+ * A shape without any points yet, that names what it will have. Three.js compiles another shader for a shape with normals
+ * than for one without, so with a plain empty one, what the stage compiles ahead would be the wrong one.
+ */
+export const emptyGeometry = (...names: ("position" | "normal")[]) => {
+  const geometry = new THREE.BufferGeometry();
+  for (const name of names) geometry.setAttribute(name, new THREE.Float32BufferAttribute([], 3));
+  return geometry;
+};
+
 /** Three.js works these out again when it needs them. */
 const forgetBounds = (geometry: THREE.BufferGeometry) => {
   geometry.boundingBox = null;
@@ -406,7 +416,7 @@ export function objectOutline(number: number, first = 0) {
   const marked = { transparent: true, depthWrite: false, stencilWrite: true, stencilRef: first + number + 1 };
   const outside = { ...marked, stencilFunc: THREE.NotEqualStencilFunc };
   const mask = new THREE.Mesh(
-    new THREE.BufferGeometry(),
+    emptyGeometry("position"),
     new THREE.MeshBasicMaterial({ ...marked, colorWrite: false, depthTest: false, stencilZPass: THREE.ReplaceStencilOp }),
   );
   mask.renderOrder = order;
@@ -449,7 +459,10 @@ export function arrowGroup() {
   const cone = new THREE.ConeGeometry(ARROW_HEAD.radius, ARROW_HEAD.length, 16);
   const material = new THREE.MeshBasicMaterial({ color: COLOR.select });
   const heads = new THREE.Group();
-  group.add(shafts, heads);
+  // Never drawn: with it, the shader of the heads is compiled ahead with all others.
+  const first = new THREE.Mesh(cone, material);
+  first.visible = false;
+  group.add(shafts, heads, first);
   return {
     group,
     set(arrows: { from: [number, number, number]; to: [number, number, number] }[]) {

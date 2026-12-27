@@ -8,6 +8,7 @@ import { jointsOf, selectedParts, type Joints } from "../../lib/selection";
 import {
   COLOR,
   EDGE_WIDTH,
+  emptyGeometry,
   endPoints,
   faceMaterial,
   GHOST_DASH,
@@ -160,9 +161,9 @@ function putInFront(object: THREE.Object3D) {
  */
 export function createModel(pixelRatio: number, bones = false) {
   /** The parts of the model. Which of them show depends on the look. */
-  const faces = new THREE.Mesh(new THREE.BufferGeometry(), faceMaterial());
+  const faces = new THREE.Mesh(emptyGeometry("position", "normal"), faceMaterial());
   faces.renderOrder = ORDER.faces;
-  const points = new THREE.Points(new THREE.BufferGeometry(), pointMaterial(pixelRatio));
+  const points = new THREE.Points(emptyGeometry("position"), pointMaterial(pixelRatio));
   points.renderOrder = ORDER.points;
   const edges = lineSegments(COLOR.edge, EDGE_WIDTH, ORDER.edges);
   // The dark edges are in the same place, so these are moved forward a little.
