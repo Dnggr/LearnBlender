@@ -75,6 +75,26 @@ There are 10 levels and 71 lessons (the first plan had 8 levels and 53 lessons).
 | 10-07 | The attack hits | A sword that finds the enemy | The hit point at the hit frame, clips, the .fbx |
 | 10-08 | Project | The learner's own finished fighter | All of the above that fits |
 
+**Added on 2026-12-27: levels 11, 12 and 13.** The owner asked for the tools that the first ten levels leave out: more modifiers, physics (rigid body, cloth, liquid, smoke) and Grease Pencil. They stand after the fighter, because a game character needs none of them.
+
+| Lesson | Skill | You build | What the extension checks |
+| --- | --- | --- | --- |
+| 11-01 | Solidify | Armor for the fighter from a thin sheet | Real thickness, even and on the right side, no doubled walls |
+| 11-02 | Lattice | A straight tower that becomes a crooked one | A lattice around the model, bound to it, and a changed shape without broken faces |
+| 11-03 | Simple Deform | A twisted iron post and a bent arch | Enough loops to bend, angle, axis and origin |
+| 11-04 | Screw and Skin | A big bolt, and a dead tree from a few lines | A profile that turns to a closed shape, a skin with sensible thickness |
+| 11-05 | Displace and Wireframe | A rough rock and an iron cage | A texture that moves the points, a cage with clean bars, few enough triangles |
+| 11-06 | Project | A lantern on a crooked post | The order of a stack of modifiers, and all of the above that fits |
+| 12-01 | Rigid Body | A wall that a ball knocks down, saved as keyframes | Active and passive bodies, shapes, mass, a wall that stands first and falls later |
+| 12-02 | Cloth | A flag in the wind and a cape on the fighter | Pinned points, enough faces, collision, no cloth inside the body |
+| 12-03 | Liquid | Water that runs into a stone basin | Domain, flow and effector, a mesh, water that stays inside |
+| 12-04 | Smoke and fire | A burning brazier | Domain, flow, a material that shows it, a picture that is not empty |
+| 12-05 | Project | The siege: a wall breaks, a flag waves, a fire burns | All of the above that fits, in one shot |
+| 13-01 | Drawing with Grease Pencil | A drawn emblem in ink and color | Strokes on layers, line and fill materials |
+| 13-02 | A drawing that moves | A slash effect, frame by frame | Several drawings on the timeline, timing, thickness that fades |
+| 13-03 | Line Art | Comic outlines around the fighter | The modifier, its source, layer and material, lines that show from the camera |
+| 13-04 | Project | A comic panel with the fighter | All of the above that fits, and a picture |
+
 Level 8 finishes inside Unity. The extension checks the Blender side, and you tick a short checklist for the Unity side.
 
 ## Lesson format
