@@ -904,7 +904,7 @@ WITH_A_PLACE = {
     "rings_between", "rings_round", "faces_off", "hugs", "uv_area", "uv_inside", "uv_no_overlap", "uv_stretch", "uv_whole_picture",
     "material_on_faces", "material_look", "mirror_one_side", "mirror_no_inner_faces", "stands_free", "objects_in_place", "each",
     "follows_rig", "region_follows", "below_follows", "none_above_follow", "bones_per_point", "weights_add_up", "bone_parents", "bones_inside",
-    "bone_ends", "bones_mirrored", "free_controls", "joints_at", "keys_at", "loops", "holds_still", "same_pose", "mirrored", "stride",
+    "arms_in_given_body", "bone_ends", "bones_mirrored", "free_controls", "joints_at", "keys_at", "loops", "holds_still", "same_pose", "mirrored", "stride",
     "scatter_on_ground", "scatter_keeps_off", "scatter_upright",
     "tube_thickness", "hangs_down", "touches", "triangle_budget", "ends_closed", "size_applied",
     "ground_size", "one_sheet", "flat_middle", "hills_round", "way_in", "soft_slopes",

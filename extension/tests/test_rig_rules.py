@@ -3,6 +3,7 @@
 import math
 import unittest
 
+import bmesh
 import bpy
 from blearn import checker, rig_rules
 
@@ -288,6 +289,75 @@ class RigRuleTests(unittest.TestCase):
         for vert in lower:
             body.vertex_groups["Hips"].add([vert], 1, "REPLACE")
         self.check("below_follows", '2 of 2 points there follow "Leg.L" too little', **low)
+
+    def cross(self, wide=1.6, arms=None, name="Body"):
+        """A body of three boxes: a trunk and an arm on each side, up to `wide` across. Its hands hang where `arms` says."""
+        bm = bmesh.new()
+        for size, middle in (((0.4, 0.3, 1.8), (0, 0, 0.9)), *(((wide / 2 - 0.1, 0.2, 0.2), (side * (wide / 2 + 0.1) / 2, 0, 1.4)) for side in (-1, 1))):
+            made = bmesh.ops.create_cube(bm, size=1)["verts"]
+            bmesh.ops.scale(bm, vec=size, verts=made)
+            bmesh.ops.translate(bm, vec=middle, verts=made)
+        body = scenes._placed(bm, name, (0, 0, 0))
+        hands = arms or {side: ((0.6, 0, 1.4), (0.75, 0, 1.4)) for side in "LR"}
+        turned = {"L": 1, "R": -1}
+        obj = rig({"Leg.L": None, "Leg.R": None, **{f"Hand.{side}": (*[(turned[side] * x, y, z) for x, y, z in ends], "Hips") for side, ends in hands.items()}})
+        body.parent = obj
+        body.modifiers.new("Armature", "ARMATURE").object = obj
+        bpy.context.view_layer.update()
+        return obj, body
+
+    # What the painted body of a lesson hangs on: its corners, and the rig of another fighter whose hands are lower.
+    CROSS = {"rig": RIG, "name": "Body", "arms": ["Hand", "Tail"], "places": [[x, y, z] for x in (-0.8, 0.8) for y in (-0.1, 0.1) for z in (1.3, 1.5)] + [[x, y, z] for x in (-0.2, 0.2) for y in (-0.15, 0.15) for z in (0, 1.8)]}
+    LOW = ((0.6, 0, 1.2), (0.7, 0, 1.1))
+
+    def test_the_body_of_a_lesson_on_the_rig_of_another_fighter(self):
+        self.cross()
+        self.check("arms_in_given_body", **self.CROSS)
+        scenes.reset()
+        obj, body = self.cross(arms={"L": self.LOW, "R": self.LOW})
+        wrong = '"Hand.L" and "Hand.R" stick 20 cm out of "Body". This body does not fit this rig'
+        self.check("arms_in_given_body", wrong, **self.CROSS)
+        self.assertEqual(rig_rules.arms_in_given_body(bpy.context, **self.CROSS).place.parts, ("Hand.L", "Hand.R"))
+        # Where it stands and how it is posed change nothing, and neither does the mode of the body.
+        obj.location, obj.rotation_euler.z = (3, 1, 0.2), -1.2
+        obj.pose.bones["Hand.L"].rotation_mode = "XYZ"
+        obj.pose.bones["Hand.L"].rotation_euler.x = 1
+        bpy.context.view_layer.update()
+        self.check("arms_in_given_body", wrong, **self.CROSS)
+        click(body)
+        for mode in ("EDIT", "WEIGHT_PAINT", "OBJECT"):
+            bpy.ops.object.mode_set(mode=mode)
+            self.assertEqual(rig_rules.arms_in_given_body(bpy.context, **self.CROSS)[:], (False, wrong), mode)
+
+    def test_hands_outside_a_body_that_may_be_right(self):
+        """Any other body: its hands can be objects of their own, float, or be missing. A single long bone can hold a weapon."""
+        inside = ((0.6, 0, 1.4), (0.75, 0, 1.4))
+        for arms, wide in (({"L": self.LOW, "R": self.LOW}, 1.2), ({"L": self.LOW, "R": self.LOW}, 2), ({"L": inside, "R": self.LOW}, 1.6), ({"R": self.LOW}, 1.6), ({"L": ((0.6, 0, 1.4), (0.84, 0, 1.4)), "R": ((0.6, 0, 1.4), (0.84, 0, 1.4))}, 1.6)):
+            scenes.reset()
+            self.cross(wide, arms)
+            self.check("arms_in_given_body", **self.CROSS)
+        scenes.reset()
+        obj, body = self.cross(arms={"L": self.LOW, "R": self.LOW})
+        for bone in obj.data.bones:
+            bone.use_deform = False
+        self.check("arms_in_given_body", **self.CROSS)
+        for bone in obj.data.bones:
+            bone.use_deform = True
+        # Only one half yet, and a mirror for the other.
+        click(body)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bm = bmesh.from_edit_mesh(body.data)
+        bmesh.ops.delete(bm, geom=[vert for vert in bm.verts if vert.co.x < 0], context="VERTS")
+        bpy.ops.object.mode_set(mode="OBJECT")
+        body.modifiers.new("Mirror", "MIRROR")
+        self.check("arms_in_given_body", **self.CROSS)
+
+    def test_the_body_of_a_lesson_without_a_rig(self):
+        block()
+        self.check("arms_in_given_body", 'No object named "Rig"', **self.CROSS)
+        rig()
+        self.check("arms_in_given_body", **self.CROSS)
+        self.check("arms_in_given_body", 'No object named "Nobody"', **{**self.CROSS, "name": "Nobody"})
 
     def test_none_above_follow(self):
         _obj, body = self.bound()

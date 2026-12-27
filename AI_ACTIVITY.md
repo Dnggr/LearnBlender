@@ -742,3 +742,4 @@ Tested:
 - The checks of an exported .fbx see when a movement or a shape was changed after the export, and ask for a new one. Before, they only looked at the length and the size.
 - The lessons were looked at in the window of a small laptop and with everything drawn 1.5 times as large. Where a name or a button is cut off, the text says how to reach it.
 - The site was used with a screen reader and without a mouse. It now says each step, each picture and each key, the arrow keys turn the model, and the first Tab skips the menu.
+- The last project notices when the painted body of 10-04 hangs on the rig of a fighter with other proportions, and says to take the own body.

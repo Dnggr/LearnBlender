@@ -535,6 +535,8 @@ The last lesson joins the parts of ten lessons, and its rules in `finish_rules.p
 - `arena.blend` is a download of a step, the ruins of 9-08 with the palette packed. Only the page has it; the add-on ships the starter alone. The solution script writes it before the shapes, because it empties the folder first.
 - The body in `build.json` wears two pictures of 512 pixels. `export_rig` knows no pictures, so the solution script adds them in between.
 
+- `arms_in_given_body` in `rig_rules.py` knows the body that 10-04 hands out by some of its corners, and fails when both twins of an arm bone reach out of it by more than 3% of its height. Every other body passes: hands that are objects of their own leave the bones outside too, up to 12.7% in right fighters, so a rule for all bodies would fail correct work.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
