@@ -3,7 +3,9 @@ import { BEFORE, captionInWords, EXPORT, panelInWords } from "@/lib/spoken";
 import { DOTS } from "./NodeStrip";
 import { CLOSED_EYE, EYE } from "./Outliner";
 
-/** The picture on a tab, on a square of 16. */
+/** The sign of a vertex group: some points, and one of them larger. */
+const GROUP = <path d="M4 4h.01M8 4h.01M12 4h.01M4 8h.01M12 8h.01M4 12h.01M8 12h.01M12 12h.01M7.4 8a.6.6 0 1 0 1.2 0 .6.6 0 1 0-1.2 0" />;
+
 const TABS: Record<Exclude<PanelPicture["tab"], "Data">, React.ReactNode> = {
   Modifiers: <path d="M13.6 4.6l-2.3 2.3-2.2-2.2 2.3-2.3a3.6 3.6 0 0 0-4.7 4.6L2.4 11.3a1.6 1.6 0 0 0 2.3 2.3L9 9.3a3.6 3.6 0 0 0 4.6-4.7z" />,
   Bone: <path d="M4.7 9.4l4.7-4.7a2 2 0 1 1 3.2-1.3 2 2 0 1 1-1.3 3.2l-4.7 4.7a2 2 0 1 1-3.2 1.3 2 2 0 1 1 1.3-3.2z" />,
@@ -16,6 +18,10 @@ const TABS: Record<Exclude<PanelPicture["tab"], "Data">, React.ReactNode> = {
   // a ball of which one quarter is dark
   Material: <><path d="M8 2.2a5.8 5.8 0 1 1 0 11.6A5.8 5.8 0 0 1 8 2.2z" /><path d="M8 8V2.2A5.8 5.8 0 0 1 13.8 8zM8 8v5.8A5.8 5.8 0 0 1 2.2 8z" fill="currentColor" /></>,
   Object: <path d="M3.5 5v7.5H11V5zM3.5 5L6 2.8h6.5V10L11 12.5M11 5l1.5-2.2" />,
+  // a small body on its way around a point
+  Physics: <><path d="M8 2.4a5.6 5.6 0 1 1-5.4 4.1" /><path d="M8 6.4a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z" fill="currentColor" /><path d="M4 3.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z" /></>,
+  // a cone, a ball and a light
+  Scene: <path d="M5.6 3.4L2.4 12h6.4zM11 8.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM11.6 2.6v2.6M10.3 3.9h2.6" />,
   "Export FBX": <path d="M3 8.5v5h9v-5M7.5 10.5V2.5M4.5 5.5l3-3 3 3" />,
 };
 /** The Data tab has another picture for each kind of object. */
@@ -128,6 +134,7 @@ function Controls({ row }: { row: PanelRow }) {
       {row.node !== undefined && <span className={FIELD}><span className="truncate">{row.node}</span></span>}
       {row.object !== undefined && <span className={FIELD}><Mark>{OBJECT}</Mark><span className="truncate">{row.object}</span></span>}
       {row.bone !== undefined && <span className={FIELD}><Mark>{TABS.Bone}</Mark><span className="truncate">{row.bone}</span></span>}
+      {row.group !== undefined && <span className={FIELD}><Mark>{GROUP}</Mark><span className="truncate">{row.group}</span></span>}
     </>
   );
 }

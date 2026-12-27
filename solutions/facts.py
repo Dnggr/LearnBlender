@@ -267,7 +267,7 @@ def check_hotspots(lesson: dict, build: dict, near: float = 0.01) -> dict:
     """
     counts = {}
     for name in sorted(common.lesson_models(lesson)):
-        flat = build["shapes"][name]
+        flat = common.shape_of(build, name)
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata([flat[start : start + 3] for start in range(0, len(flat), 3)], [], build["faces"])
         mesh.update()

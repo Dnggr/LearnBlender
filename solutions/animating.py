@@ -178,7 +178,8 @@ class Show:
         """`parts` maps a group of the build to the name of an object, and `colors` to its paint."""
         self.parts, self.colors = parts, colors
         self.shapes, self.clips, self.meshes = {}, {}, {}
-        self.apart, self.ways = set(), {}
+        self.apart, self.ways, self.moved = set(), {}, {}
+        self.rims = {}  # the name of some edges that a step selects: their part, and the numbers of their points in its mesh
 
     def read(self) -> dict:
         """Where every corner of each part is now, as a list of numbers. A part that the scene does not have is left out."""
@@ -223,10 +224,11 @@ class Show:
             self.shape(names[-1], lambda part=part: make(part))
         self.ways.setdefault(one, {})[other] = names
 
-    def clip(self, name: str, start: str, make, first: int, last: int, end: int | None = None, obj: str | None = None, graph=None, true_to: float = TRUE_TO):
+    def clip(self, name: str, start: str, make, first: int, last: int, end: int | None = None, obj: str | None = None, graph=None, true_to: float = TRUE_TO, at=()):
         """What plays from frame to frame in the scene that `make` builds. `start` is the shape of its first frame.
 
         `obj` is the object whose keyframes the Timeline shows, and `graph` its channels for the Graph Editor.
+        `at` are the frames to show, for a movement that a straight line can't follow well.
         """
         common.reset_scene()
         make()
@@ -237,14 +239,16 @@ class Show:
         if start in self.shapes and self._off(self.shapes[start], frames[first]) > 1e-4:
             common.fail(f"the clip {name} does not start with the shape {start}")
         self.shapes.setdefault(start, frames[first])
-        keys = [frame for frame in key_frames(bpy.data.objects[obj]) if first <= frame <= last]
+        keys = [frame for frame in key_frames(bpy.data.objects[obj]) if first <= frame <= last] if obj else []
         flat = {frame: [value for part in places.values() for value in part] for frame, places in frames.items()}
         shown = []
-        for frame in thin(flat, true_to, keep=keys):
+        baked = len(keys) > len(frames) / 2  # a keyframe in every frame says nothing about where the movement turns
+        for frame in at or thin(flat, true_to, keep=() if baked else keys):
             same = start if frame == first else next((other for other, places in self.shapes.items() if self._off(places, frames[frame]) < 5e-4), None)
             if same is None:
                 same = f"{name}_{frame:03}"
                 self.shapes[same] = frames[frame]
+                self.moved[same] = start
             shown.append([frame, same])
         self.clips[name] = {"frames": shown, "keys": keys}
         if end:
@@ -252,12 +256,27 @@ class Show:
         if graph:
             self.clips[name]["curves"] = graph_of(bpy.data.objects[obj], graph, first, last)
 
-    def write(self, path):
+    @staticmethod
+    def _edges_of(mesh, rims: dict) -> dict | None:
+        """The numbers that the edges in `rims` have in the mesh of the build."""
+        numbers = {tuple(sorted(edge.vertices)): edge.index for edge in mesh.edges}
+        return {name: [numbers[tuple(sorted(edge))] for edge in edges] for name, edges in rims.items()} or None
+
+    def groups_of(self, part: str, faces: list) -> dict:
+        """The groups of the build that a part has, with their faces. A part with several colors needs one for each."""
+        return {part: faces}
+
+    def write(self, path, stiff: bool = False, bends: bool = False):
+        """Writes the file. With `stiff` the frames of the clips say only where each part is, because none changes its form.
+        With `bends` every shape says only which parts are not as in the first one, and where the points of those are."""
         common.reset_scene()
         sizes = {part: next(len(places[part]) for places in self.shapes.values() if part in places) for part in self.meshes}
-        faces, groups, first = [], {}, 0
+        faces, groups, objects, rims, first = [], {}, {}, {}, 0
         for part, own in self.meshes.items():
-            groups[part] = list(range(len(faces), len(faces) + len(own)))
+            made = self.groups_of(part, list(range(len(faces), len(faces) + len(own))))
+            groups |= made
+            objects[part] = list(made)
+            rims |= {name: [tuple(first + point for point in edge) for edge in edges] for name, (at, edges) in self.rims.items() if at == part}
             faces += [tuple(first + vertex for vertex in face) for face in own]
             first += sizes[part] // 3
         points = {}
@@ -267,8 +286,8 @@ class Show:
             points[name] = [tuple(flat[i : i + 3]) for i in range(0, len(flat), 3)]
         mesh = bpy.data.meshes.new("Parts")
         mesh.from_pydata(next(iter(points.values())), [], faces)
-        paint = {part: {"metallic": 0, "roughness": 0.7, **self.colors[part]} for part in self.meshes}
-        common.export_build(path, mesh, points, groups, objects=list(self.meshes), clips=self.clips, paints=dict.fromkeys(points, paint), apart=sorted(self.apart) or None, between=self.ways or None)
+        paint = {group: {"metallic": 0, "roughness": 0.7, **self.colors[group]} for group in groups}
+        common.export_build(path, mesh, points, groups, objects=list(objects) if list(groups) == list(objects) else objects, edge_groups=self._edges_of(mesh, rims), clips=self.clips, paints=dict.fromkeys(points, paint), apart=sorted(self.apart) or None, between=self.ways or None, moved=dict.fromkeys(list(points)[1:], next(iter(points))) if bends else self.moved if stiff else None, bends=bends)
 
 
 # --- The Timeline on the page -----------------------------------------------------------------------------------------
@@ -452,6 +471,7 @@ class Following:
         self.steps = {step["id"]: step for step in lesson["steps"]}
         self.build = json.loads((common.repo_root() / "lessons/assets" / lesson["id"] / "build.json").read_text())
         self.parts, self.meshes, self.seen, self.unfolded = parts, meshes, [], False
+        self.show = None  # a Show of the lesson's own, when its parts are not just objects
         facts.load_starter(lesson)
 
     def at(self, name: str):
@@ -482,18 +502,17 @@ class Following:
         self.seen.append(name)
 
     def _same_shape(self, name: str, step: dict):
-        shape = self.build["shapes"][step["model"]]
+        shape = common.shape_of(self.build, step["model"])
         if self.meshes:
             bpy.context.view_layer.update()
             graph = bpy.context.evaluated_depsgraph_get()
             objects = [bpy.data.objects[mesh].evaluated_get(graph) for mesh in self.meshes]
             here = [value for obj in objects for vert in obj.data.vertices for value in obj.matrix_world @ vert.co]
             there = shape[: len(here)]
-        elif self.parts:
-            places = Show(self.parts, {}).read()
+        elif self.parts or self.show:
+            places = (self.show or Show(self.parts, {})).read()
             here = [value for places_of in places.values() for value in places_of]
-            groups = self.build["groups"]
-            there = [value for part in places for vertex in sorted({vertex for face in groups[part] for vertex in self.build["faces"][face]}) for value in shape[3 * vertex : 3 * vertex + 3]]
+            there = [value for part in places for vertex in common.corners_of(self.build, part) for value in shape[3 * vertex : 3 * vertex + 3]]
         else:
             return
         far = max((abs(a - b) for a, b in zip(here, there)), default=0)

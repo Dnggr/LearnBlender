@@ -138,6 +138,7 @@ def number_text(prop, value: float) -> str:
         "CAMERA": (" mm", value),
         "COLOR_TEMPERATURE": (" K", value),
         "TIME_ABSOLUTE": (" s", value),
+        "MASS": (" kg", value),
     }[prop.unit]
     if prop.unit == "TIME_ABSOLUTE" and value >= 60:
         common.fail(f"{prop.name} is {value}: Blender shows minutes, which are not worked out here")
@@ -265,7 +266,7 @@ class Layout:
 
     def prop_search(self, owner, name, _place, collection, text=None, **_rest):
         label = owner.bl_rna.properties[name].name if text is None else text
-        self._add(label, **{"bone" if collection == "bones" else "text": getattr(owner, name)})
+        self._add(label, **{{"bones": "bone", "vertex_groups": "group"}.get(collection, "text"): getattr(owner, name)})
 
     def template_node_view(self, _tree, _node, socket):
         """An input and what is connected to it, as `ui_node_draw_input` in node_templates.cc draws them. Each has a small dot before its field, which the page adds."""
@@ -563,6 +564,10 @@ def _scripted(tab, open_panels, rows):
         engine=scene.render.engine,
         world=scene.world,
         object=obj,
+        selected_editable_objects=list(bpy.context.selected_objects),
+        rigid_body=obj.rigid_body if obj else None,
+        cloth=next((modifier for modifier in obj.modifiers if modifier.type == "CLOTH"), None) if obj else None,
+        collision=next((modifier for modifier in obj.modifiers if modifier.type == "COLLISION"), None) if obj else None,
         camera=data if obj and obj.type == "CAMERA" else None,
         light=data if obj and obj.type == "LIGHT" else None,
         armature=data if obj and obj.type == "ARMATURE" else None,

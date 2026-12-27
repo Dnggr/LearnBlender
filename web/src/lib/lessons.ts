@@ -150,6 +150,8 @@ export interface PanelRow {
   /** the name in a field for an object or a bone; empty when nothing is chosen */
   object?: string;
   bone?: string;
+  /** The field for a vertex group. */
+  group?: string;
   button?: string;
   /** a sign that Blender has more rows here */
   more?: true;
@@ -174,7 +176,7 @@ export interface PanelRow {
 /** One tab of the Properties editor, the settings at the right side of an export window, or Unity's Inspector. */
 export interface PanelPicture {
   /** as Blender calls it when the mouse is over it, the name of the button that exports, or "Inspector" */
-  tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output" | "Inspector" | "Render" | "World" | "Object" | "Export FBX" | "Material";
+  tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output" | "Inspector" | "Render" | "World" | "Object" | "Export FBX" | "Material" | "Physics" | "Scene";
   /** what the Inspector is about, as its top line says it */
   of?: string;
   /** for the Data tab: what the active object is, which gives the tab its picture */
